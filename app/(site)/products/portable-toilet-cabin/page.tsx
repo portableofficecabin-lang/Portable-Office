@@ -27,7 +27,8 @@ const TOILET_LOCATION_LINKS = CATEGORY_LINKS["portable-toilet-cabins"]?.location
 export const revalidate = 1800; // 30 minutes
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Portable Toilet Types & Specifications",
+  // Absolute title (2026-11-30): ≤ 60 characters without the layout's brand suffix (was 62 with it).
+  absoluteTitle: "Portable Toilet Types & Specifications",
   description: DESCRIPTION,
   keywords:
     "portable toilet types, portable toilet specifications, MS portable toilet, GI portable toilet, FRP portable toilet, bio toilet cabin, construction site toilet",
