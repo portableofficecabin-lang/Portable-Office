@@ -25,7 +25,7 @@ export function PrefabPortaCabinContent() {
     },
     {
       q: "Can porta cabins be relocated?",
-      a: "Yes. Units are designed for 5–10 relocations over their lifespan without structural degradation. The bolted construction enables disassembly and reassembly at new locations.",
+      a: "Yes. The bolted construction enables disassembly and reassembly at new locations.",
     },
     {
       q: "Do I need a permanent foundation?",
@@ -131,7 +131,7 @@ export function PrefabPortaCabinContent() {
           {[
             { icon: Zap, title: "Rapid Deployment", desc: "Far less time on site than RCC buildings" },
             { icon: Shield, title: "Cost Effectiveness", desc: "Less civil work and less waste than conventional construction" },
-            { icon: RotateCcw, title: "Relocatable Design", desc: "Units can be shifted 5–10 times over their lifespan without structural degradation" },
+            { icon: RotateCcw, title: "Relocatable Design", desc: "The bolted construction enables disassembly and reassembly at new locations" },
             { icon: Thermometer, title: "Energy Efficiency", desc: "PUF insulation cuts heat gain, so the AC works less in extreme heat" },
             { icon: Settings, title: "Weather Resistance", desc: "Anti-corrosion coatings and proper drainage handle monsoons" },
             { icon: Leaf, title: "Eco Friendly Construction", desc: "Recyclable steel, minimal construction debris, solar panel compatibility" },
@@ -143,9 +143,6 @@ export function PrefabPortaCabinContent() {
             </div>
           ))}
         </div>
-        <p className="text-muted-foreground mt-6">
-          Durability is a key strength. Well-maintained porta cabins achieve 15–25+ years of service life, making them cost effective for both short-term construction sites and longer-term applications.
-        </p>
       </section>
 
       {/* Applications */}
@@ -444,7 +441,7 @@ export function PrefabPortaCabinContent() {
           Maintenance & Lifespan of Porta Cabins
         </h2>
         <p className="text-muted-foreground mb-6">
-          Well-maintained porta cabins achieve 15–25+ years of service life. Routine maintenance includes:
+          Routine maintenance includes:
         </p>
         <div className="grid sm:grid-cols-2 gap-3">
           {[
