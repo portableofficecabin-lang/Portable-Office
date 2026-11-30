@@ -2218,7 +2218,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-attibele",
     city: "Attibele",
     listTitle: "Portable Cabins in Attibele",
-    metaTitle: "Portable Cabins in Attibele | Office, Security & Labour Cabins",
+    metaTitle: "Portable Cabins in Attibele | Office, Security & Labour",
     metaDescription:
       "Buy or rent portable cabins in Attibele and along Hosur Road. Custom site offices, security cabins, labour rooms and storage units. Request a quote.",
     keywords:
@@ -2752,7 +2752,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         title: "Shared Shop Row Features",
         text: "Possible features include individual rolling shutters, separate locks, individual electrical meter or sub-meter provisions, a shared canopy, common exterior lighting, uniform exterior colours, signage panels, a waste collection area, accessible pedestrian circulation and suitable toilet facilities. Electrical metering and utility connections must follow the applicable utility provider's rules, and the final shop-row layout must consider setbacks, fire access, sanitation, parking, accessibility and approvals.",
-        link: { label: "Portable toilet cabins for a shop row", href: "/products/portable-toilet-cabin" },
+        link: { label: "Portable toilet cabins for a shop row", href: "/products/category/portable-toilet-cabins" },
       },
     ],
 
@@ -2990,7 +2990,7 @@ export const CITY_PAGES: CityPage[] = [
     relatedLinks: [
       { label: "Portable Shop Cabin, 10 ft × 10 ft", href: "/products/portable-shop-cabin" },
       { label: "Container Cafe and Food Kiosks", href: "/products/container-cafe-restaurant" },
-      { label: "Portable Toilet Cabins", href: "/products/portable-toilet-cabin" },
+      { label: "Portable Toilet Cabins", href: "/products/category/portable-toilet-cabins" },
       { label: "Security Cabins", href: "/products/category/security-cabins" },
       { label: "Portable Office Cabins", href: "/products/category/portable-cabins" },
       { label: "Site Office Containers", href: "/products/category/site-office-containers" },
@@ -4834,7 +4834,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "container-office-in-sandur-ballari",
     city: "Sandur",
     listTitle: "Container Office in Sandur, Ballari",
-    metaTitle: "Container Office in Sandur, Ballari | Mine & Site Cabins | Portable Office Cabin",
+    metaTitle: "Container Office in Sandur, Ballari | Mine & Site Cabins",
     metaDescription:
       "Insulated container offices in Sandur, Ballari with dust-sealing options for mines, steel plant contractors, transporters and site teams. Buy or rent.",
     keywords:
@@ -5271,7 +5271,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "container-office-devanahalli-airport",
     city: "Devanahalli",
     listTitle: "Container Offices near Devanahalli Airport",
-    metaTitle: "Container Offices in Devanahalli | Near Bengaluru Airport | Portable Office Cabin",
+    metaTitle: "Container Offices in Devanahalli | Near Bengaluru Airport",
     metaDescription:
       "Ready-to-use container offices for Devanahalli and the airport belt: insulated, wired and fitted out at our factory, then placed on your prepared base.",
     keywords:
@@ -5983,7 +5983,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "container-office-in-kudankulam-tirunelveli",
     city: "Kudankulam",
     listTitle: "Container Office in Kudankulam, Tirunelveli",
-    metaTitle: "Container Office in Kudankulam, Tirunelveli | Portable Office Cabin",
+    metaTitle: "Container Office in Kudankulam, Tirunelveli",
     metaDescription:
       "Container offices in Kudankulam, Tirunelveli for project sites, wind farms, crews and shops. Coastal coating and insulation options; delivery quoted per site.",
     keywords:
@@ -6251,7 +6251,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-container-office-in-thoothukudi",
     city: "Thoothukudi",
     listTitle: "Portable Container Office in Thoothukudi",
-    metaTitle: "Portable Container Office in Thoothukudi | Portable Office Cabin",
+    metaTitle: "Portable Container Office in Thoothukudi",
     metaDescription:
       "Portable container offices in Thoothukudi for port yards, SIPCOT factories, salt pans and construction sites. Custom sizes, purchase, rental and delivery options.",
     keywords:
@@ -8646,7 +8646,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "container-office-in-kalpakkam",
     city: "Kalpakkam",
     listTitle: "Container Office in Kalpakkam",
-    metaTitle: "Container Office in Kalpakkam, Chengalpattu | Portable Office Cabin",
+    metaTitle: "Container Office in Kalpakkam, Chengalpattu",
     metaDescription:
       "Container offices in Kalpakkam for industrial contractors, ECR construction sites and coastal projects. Custom sizes, purchase and rental options, and delivery.",
     keywords:
@@ -8959,7 +8959,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "container-office-in-hoskote",
     city: "Hoskote",
     listTitle: "Container Office in Hoskote",
-    metaTitle: "Container Office in Hoskote – Portable Site Office Manufacturer",
+    metaTitle: "Container Office in Hoskote – Site Office Manufacturer",
     metaDescription:
       "Container office in Hoskote — insulated, wired, customizable portable site offices in 10 to 40 ft sizes for construction sites, factories and warehouses. Buy or rent.",
     keywords:
@@ -11151,7 +11151,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-shop-cabin-sira",
     city: "Sira",
     listTitle: "Portable Shop Cabins in Sira",
-    metaTitle: "Portable Shop Cabin in Sira | NH 48 Kiosks & Industrial Shops",
+    metaTitle: "Portable Shop Cabin in Sira | NH 48 Kiosks & Shops",
     metaDescription:
       "Portable shop cabins in Sira for NH 48 truck-driver kiosks, industrial retail and relocatable shops near Mudigere Kaval. Explore insulated cabin designs.",
     keywords:
@@ -12287,7 +12287,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-shop-cabin-hassan",
     city: "Hassan",
     listTitle: "Portable Shops in Hassan",
-    metaTitle: "Portable Shop Cabin in Hassan | KIADB, Highway & Retail Kiosks",
+    metaTitle: "Portable Shop Cabin in Hassan | KIADB & Highway Kiosks",
     metaDescription:
       "Portable shop cabins in Hassan for KIADB areas, highway kiosks, agri-input shops and heritage retail. Explore custom shop designs, sizes and fittings.",
     keywords:
@@ -12689,7 +12689,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-in-kanakapura",
     city: "Kanakapura",
     listTitle: "Portable Cabins in Kanakapura",
-    metaTitle: "Portable Cabins in Kanakapura | Office, Security & Staff Cabins",
+    metaTitle: "Portable Cabins in Kanakapura | Office, Security & Staff",
     metaDescription:
       "Custom portable cabins in Kanakapura for quarries, resorts, farms and construction sites. Office, security and staff cabins. Request a quote.",
     keywords:
@@ -12965,7 +12965,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-manufacturer-devanahalli-airport",
     city: "Devanahalli",
     listTitle: "Portable Cabins near Devanahalli Airport",
-    metaTitle: "Portable Cabin Manufacturer Devanahalli Airport | Portable Office Cabin",
+    metaTitle: "Portable Cabin Manufacturer Devanahalli Airport",
     metaDescription:
       "Ready-to-install portable cabins for Devanahalli Airport sites: site offices, security cabins, bunkhouses & more. Delivery quoted per site in North Bengaluru.",
     keywords:
@@ -13835,7 +13835,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-vemgal-industrial-area",
     city: "Vemgal",
     listTitle: "Portable Cabins in Vemgal Industrial Area",
-    metaTitle: "Portable Cabins in Vemgal Industrial Area, Kolar | Buy or Rent",
+    metaTitle: "Portable Cabins in Vemgal Industrial Area | Buy or Rent",
     metaDescription:
       "Buy or rent portable cabins in Vemgal Industrial Area, Kolar. Custom site offices, security cabins and labour rooms delivered to your plot. Get a quote.",
     keywords:
@@ -14099,7 +14099,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-tindivanam",
     city: "Tindivanam",
     listTitle: "Portable Cabins in Tindivanam",
-    metaTitle: "Portable Cabin Manufacturers in Tindivanam SIPCOT | Portable Office Cabin",
+    metaTitle: "Portable Cabin Manufacturers in Tindivanam SIPCOT",
     metaDescription:
       "Portable cabin manufacturers supplying office cabins, security cabins, site offices, container offices and PUF cabins in Tindivanam SIPCOT and Viluppuram. Request a quote.",
     keywords:
@@ -15580,7 +15580,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-shop-shivamogga-machenahalli",
     city: "Shivamogga",
     listTitle: "Portable Shops in Shivamogga, Machenahalli",
-    metaTitle: "Portable Shop in Shivamogga | Machenahalli Industrial Area Kiosks",
+    metaTitle: "Portable Shop in Shivamogga, Machenahalli Industrial Area",
     metaDescription:
       "Portable shop manufacturers in Shivamogga (Shimoga). Prefabricated canteen kiosks, tea stalls, PPE shops and rain-protected retail cabins for Machenahalli.",
     keywords:
@@ -18223,7 +18223,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "container-office-in-athipattu",
     city: "Athipattu",
     listTitle: "Container Office in Athipattu",
-    metaTitle: "Container Office in Athipattu, Tiruvallur | Portable Office Cabin",
+    metaTitle: "Container Office in Athipattu, Tiruvallur",
     metaDescription:
       "Container offices in Athipattu, Tiruvallur for port yards, plant contractors and construction sites. Custom sizes, purchase or rental options and delivery.",
     keywords:
@@ -20766,7 +20766,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-rajarajeshwari-nagar",
     city: "Rajarajeshwari Nagar",
     listTitle: "Shipping & Storage Containers in Rajarajeshwari Nagar (RR Nagar)",
-    metaTitle: "Shipping Container in RR Nagar | Shoot House & Motorsport Storage",
+    metaTitle: "Shipping Container in RR Nagar | Shoot House & Motorsport",
     metaDescription:
       "Shipping and storage containers in RR Nagar for homeowners storing furniture during film shoots and college motorsport teams storing race cars, tools and spares.",
     keywords:
@@ -23586,7 +23586,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-bannerghatta-road",
     city: "Bannerghatta Road",
     listTitle: "Portable Cabins on Bannerghatta Road",
-    metaTitle: "Portable Cabin on Bannerghatta Road | Shelter & Caretaker Rooms",
+    metaTitle: "Portable Cabin on Bannerghatta Road | Shelter & Caretaker",
     metaDescription:
       "Portable cabins on Bannerghatta Road for animal shelter isolation and treatment rooms, farmhouse caretaker quarters and nature-camp classrooms. Request a quote.",
     keywords:
@@ -24048,7 +24048,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-btm-layout",
     city: "BTM Layout",
     listTitle: "Shipping & Storage Containers in BTM Layout",
-    metaTitle: "Shipping Container in BTM Layout | Storage & Cargo Containers",
+    metaTitle: "Shipping & Storage Containers in BTM Layout",
     metaDescription:
       "Shipping and storage containers in BTM Layout for delivery hub parcel overflow, festival equipment and bike rental gear. Explore sizes and request a quote.",
     keywords:
@@ -27726,7 +27726,7 @@ export const CITY_PAGES: CityPage[] = [
     city: "Kanakapura Road",
     listTitle: "Shipping & Storage Containers on Kanakapura Road",
     directoryLabel: "Shipping containers along Kanakapura Road",
-    metaTitle: "Shipping Container on Kanakapura Road | Solar & Borewell Storage",
+    metaTitle: "Shipping Container on Kanakapura Road | Solar & Borewell",
     metaDescription:
       "Shipping and storage containers on Kanakapura Road for rooftop solar installers, panel staging, borewell pipes, pumps and contractor equipment. Request a quote.",
     keywords:
@@ -28535,7 +28535,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-shivamogga-machenahalli",
     city: "Shivamogga",
     listTitle: "Shipping Container in Shivamogga",
-    metaTitle: "Shipping Container in Shivamogga | 20ft & 40ft Cargo Containers",
+    metaTitle: "Shipping Container in Shivamogga | 20ft & 40ft Containers",
     metaDescription:
       "Explore new and used shipping containers in Shivamogga (Shimoga). 20ft and 40ft cargo containers for industrial storage, areca stock and Machenahalli sites.",
     keywords:
@@ -34005,8 +34005,8 @@ export const CITY_PAGES: CityPage[] = [
         text: "Line by line, against your own plot and your own drawing — free, and yours to take to another builder for comparison.",
       },
       {
-        title: "An ISO 9001:2015 certified company",
-        text: "Certificate QT-99968/0726, alongside GST registration and Udyam registration — all verifiable, all stated in full on our contact page.",
+        title: "GST and Udyam registered",
+        text: "GST registration and Udyam registration — both verifiable, both stated in full on our contact page.",
       },
     ],
 
@@ -34260,7 +34260,7 @@ export const CITY_PAGES: CityPage[] = [
 
     solutionsHeading: "What a Complete Camp from Us Includes",
     solutionsIntro:
-      "Everything is built at our factory at Kamandoddi, near Hosur, under our ISO 9001:2015 system, delivered on trailers and placed by hydra. Your written quotation sets out the programme for your camp; a 500-worker camp is phased so the first blocks are occupied while the rest are being built. Block by block, this is what you get. For unit specifications and pricing, see the Labour Colony and Workmen Accommodation product pages linked at the end of this page.",
+      "Everything is built at our factory at Kamandoddi, near Hosur, delivered on trailers and placed by hydra. Your written quotation sets out the programme for your camp; a 500-worker camp is phased so the first blocks are occupied while the rest are being built. Block by block, this is what you get. For unit specifications and pricing, see the Labour Colony and Workmen Accommodation product pages linked at the end of this page.",
     solutions: [
       {
         title: "Dormitory blocks",
@@ -34390,8 +34390,8 @@ export const CITY_PAGES: CityPage[] = [
         text: "Every block has lifting lugs and goes to your next site on a trailer. If you would rather not keep it, ask us about buy-back.",
       },
       {
-        title: "An ISO 9001:2015 certified company",
-        text: `Certificate ${COMPANY.isoCertificate}, alongside GST registration and Udyam (MSME) registration — all verifiable, all stated in full in the footer of every page, including our contact page.`,
+        title: "GST and Udyam (MSME) registered",
+        text: `GST registration and Udyam (MSME) registration — both verifiable, both stated in full in the footer of every page, including our contact page.`,
       },
     ],
 
@@ -34482,7 +34482,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Container Office in Bommasandra", href: "/cities-we-serve/container-office-in-bommasandra" },
     ],
 
-    disclaimer: `Portable Office Cabin — ISO 9001:2015 certified (${COMPANY.isoCertificate}), Udyam (MSME) registered. Factory: ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, ${COMPANY.addresses.tamilNaduFactory.region} ${COMPANY.addresses.tamilNaduFactory.postalCode}. Bangalore office: Electronic City Phase 1, Bengaluru ${COMPANY.addresses.bangaloreOffice.postalCode}. The compliance notes on this page summarise the Building and Other Construction Workers Act, the Contract Labour (Regulation and Abolition) Act and related rules as planning guidance only; they are not legal advice. The Karnataka labour department and local authorities are independent statutory bodies with which Portable Office Cabin is not affiliated.`,
+    disclaimer: `Portable Office Cabin — Udyam (MSME) registered. Factory: ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, ${COMPANY.addresses.tamilNaduFactory.region} ${COMPANY.addresses.tamilNaduFactory.postalCode}. Bangalore office: Electronic City Phase 1, Bengaluru ${COMPANY.addresses.bangaloreOffice.postalCode}. The compliance notes on this page summarise the Building and Other Construction Workers Act, the Contract Labour (Regulation and Abolition) Act and related rules as planning guidance only; they are not legal advice. The Karnataka labour department and local authorities are independent statutory bodies with which Portable Office Cabin is not affiliated.`,
   },
   /* ────────────────────────────────────────────────────────────────────────────────────────
    * HOUSE CONSTRUCTION SERVICES AND CONTRACTOR IN ELECTRONIC CITY, BANGALORE
@@ -34540,7 +34540,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "house-construction-contractor-services-in-electronic-city-bangalore",
     city: "Bangalore",
     listTitle: "House Construction in Electronic City",
-    metaTitle: "House Construction Services & Contractor in Electronic City, Bangalore",
+    metaTitle: "House Construction Contractor in Electronic City, Bangalore",
     metaDescription:
       "House construction contractor in Electronic City, Bangalore — individual houses, duplexes and G+1 and G+2 homes on your plot, quoted after a site visit.",
     keywords:
@@ -34877,7 +34877,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "building-contractor-neeladri-road-neeladri-nagar",
     city: "Bangalore",
     listTitle: "Building Contractor in Neeladri Road",
-    metaTitle: "Building Contractor in Neeladri Road, Neeladri Nagar, Bangalore",
+    metaTitle: "Building Contractor in Neeladri Road, Neeladri Nagar",
     metaDescription:
       "Building contractor for Neeladri Road and Neeladri Nagar, Electronic City Phase 1. Houses, added floors, rental blocks and renovation. Call 97318 97976.",
     keywords:
@@ -35549,7 +35549,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-vasanthapura-industrial-area",
     city: "Vasanthapura",
     listTitle: "Portable Cabins in Vasanthapura",
-    metaTitle: "Portable Cabins in Vasanthapura Industrial Area | Buy or Rent",
+    metaTitle: "Portable Cabins, Vasanthapura Industrial Area | Buy or Rent",
     metaDescription:
       "Buy or rent portable cabins in Vasanthapura, Bengaluru. Site offices, security cabins, labour rooms and custom cabins. Request a free quote.",
     keywords:
@@ -38541,7 +38541,7 @@ export const CITY_PAGES: CityPage[] = [
     listTitle: "Portable Cabins in Kanchipuram Town",
     // The brief's anchor for the Cities We Serve hub (Tamil Nadu group).
     directoryLabel: "Portable cabins in Kanchipuram town",
-    metaTitle: "Portable Cabin & Porta Cabin in Kanchipuram Town | Weaving Sheds, Temples & Services",
+    metaTitle: "Portable & Porta Cabins in Kanchipuram Town | Weaving Sheds",
     metaDescription:
       "Portable cabins and porta cabins in Kanchipuram town for weaving work-sheds, temple works, festival control rooms, service counters and footwear deposit counters, with heritage-friendly placement.",
     keywords:
@@ -38818,7 +38818,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-shop-cabin-sriperumbudur",
     city: "Sriperumbudur",
     listTitle: "Portable Shop Cabins in Sriperumbudur",
-    metaTitle: "Portable Shop Cabin in Sriperumbudur | Industrial Area Kiosks",
+    metaTitle: "Portable Shop Cabin in Sriperumbudur | Industrial Kiosks",
     metaDescription:
       "Portable shop cabins in Sriperumbudur for worker hostels, bus pickup points and factory campuses. Explore ironing, salon, tea, retail and franchise kiosks.",
     keywords:
@@ -39245,7 +39245,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-sakkarakottai-pattinamkathan",
     city: "Sakkarakottai and Pattinamkathan, Ramanathapuram",
     listTitle: "Portable Cabins in Sakkarakottai & Pattinamkathan",
-    metaTitle: "Portable Cabins in Sakkarakottai & Pattinamkathan | Ramanathapuram",
+    metaTitle: "Portable Cabins in Sakkarakottai & Pattinamkathan",
     metaDescription:
       "Portable offices, security cabins, toilet units and labour cabins for Sakkarakottai, Pattinamkathan and Ramanathapuram project sites. Request a quote.",
     keywords:
@@ -40917,7 +40917,7 @@ export const CITY_PAGES: CityPage[] = [
     city: "Krishnagiri",
     listTitle: "Portable Security Cabins in Krishnagiri",
     // The brief's title ("… | Guard Cabin Manufacturers", 66 chars) is one over the 65-char limit.
-    metaTitle: "Portable Security Cabin in Krishnagiri | Guard Cabin Manufacturer",
+    metaTitle: "Portable Security Cabin in Krishnagiri | Guard Cabins",
     metaDescription:
       "Portable security cabin manufacturers in Krishnagiri supplying guard rooms, watchman cabins and gate booths for factories, quarries and warehouses. Get a quote.",
     keywords:
@@ -41220,7 +41220,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Cabin Insulation and Cooling", href: "/products/portable-cabin/insulation-and-cooling" },
       { label: "Office Portable Cabin", href: "/products/office-portable-cabin" },
       { label: "Container Site Office", href: "/products/container-site-office" },
-      { label: "Portable Toilet Cabin", href: "/products/portable-toilet-cabin" },
+      { label: "Portable Toilet Cabin", href: "/products/category/portable-toilet-cabins" },
       { label: "Portable Toilets in Krishnagiri", href: "/cities-we-serve/portable-toilet-krishnagiri" },
       { label: "MS Container Office Cabin", href: "/products/ms-container-office-cabin" },
       { label: "Security Cabin in Tamil Nadu", href: "/promotions/security-cabin-in-tamil-nadu" },
@@ -41297,7 +41297,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-shop-krishnagiri",
     city: "Krishnagiri",
     listTitle: "Portable Shops in Krishnagiri",
-    metaTitle: "Portable Shop in Krishnagiri | Readymade Shop Cabins & Kiosks",
+    metaTitle: "Portable Shop in Krishnagiri | Readymade Shop Cabins",
     metaDescription:
       "Portable shop manufacturers in Krishnagiri offering readymade shop cabins, tea stalls, retail kiosks and petty shops with shutters and custom display fronts.",
     keywords:
@@ -41964,7 +41964,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "PUF Insulation and Cooling Options", href: "/products/portable-cabin/insulation-and-cooling" },
       { label: "Insulated Office Portable Cabin", href: "/products/office-portable-cabin" },
       { label: "MS Portable Cabin", href: "/products/ms-portable-cabin" },
-      { label: "Portable Toilet Cabins", href: "/products/portable-toilet-cabin" },
+      { label: "Portable Toilet Cabins", href: "/products/category/portable-toilet-cabins" },
       { label: "Security Cabins Across Tamil Nadu", href: "/promotions/security-cabin-in-tamil-nadu" },
     ],
     nearbyLinks: {
@@ -42029,7 +42029,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-security-cabin-shoolagiri",
     city: "Shoolagiri",
     listTitle: "Portable Security Cabins in Shoolagiri",
-    metaTitle: "Portable Security Cabin in Shoolagiri | Gatehouses & Guard Cabins",
+    metaTitle: "Portable Security Cabin in Shoolagiri | Gatehouses",
     metaDescription:
       "Portable security cabin manufacturers in Shoolagiri. Explore guard cabins, gatehouses and access-control-ready booths for industrial and warehouse sites.",
     keywords:
@@ -42347,7 +42347,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Security Cabins", href: "/products/category/security-cabins" },
       { label: "Security Cabin", href: "/products/security-cabin" },
       { label: "Guard Security Cabin", href: "/products/guard-security-cabin" },
-      { label: "Portable Toilet Cabin", href: "/products/portable-toilet-cabin" },
+      { label: "Portable Toilet Cabin", href: "/products/category/portable-toilet-cabins" },
       { label: "Planning a cabin with a toilet", href: "/products/portable-cabin/with-toilet-and-pantry" },
       { label: "Cabin insulation and cooling guide", href: "/products/portable-cabin/insulation-and-cooling" },
       { label: "MS and PUF cabin materials compared", href: "/guides/portable-cabin-materials-ms-vs-puf" },
@@ -42444,7 +42444,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-security-cabin-rajarajeshwari-nagar",
     city: "Rajarajeshwari Nagar",
     listTitle: "Portable Security Cabins in Rajarajeshwari Nagar (RR Nagar)",
-    metaTitle: "Portable Security Cabin in RR Nagar | Gate & Site Guard Cabins",
+    metaTitle: "Portable Security Cabin in RR Nagar | Gate & Guard Cabins",
     metaDescription:
       "Portable security cabins in RR Nagar for apartment gates, gated communities, TV and film shoot locations, and house construction sites. Request a quotation.",
     keywords:
@@ -42957,7 +42957,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-toilet-cabin-dharmapuri",
     city: "Dharmapuri",
     listTitle: "Portable Toilet Cabins in Dharmapuri",
-    metaTitle: "Portable Toilet Cabin in Dharmapuri | SIPCOT Site Toilet Blocks",
+    metaTitle: "Portable Toilet Cabin in Dharmapuri | SIPCOT Toilet Blocks",
     metaDescription:
       "Portable toilet cabins in Dharmapuri for SIPCOT projects, road crews, industrial sites and vendor parks. Explore insulated, multi-seat and water-saving options.",
     keywords:
@@ -43863,7 +43863,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-toilet-cabin-doddaballapur",
     city: "Doddaballapur",
     listTitle: "Portable Toilet Cabins in Doddaballapur",
-    metaTitle: "Portable Toilet Cabin in Doddaballapur | Factory Toilet Blocks",
+    metaTitle: "Portable Toilet Cabin in Doddaballapur | Factory Toilets",
     metaDescription:
       "Enquire about portable toilet cabins in Doddaballapur for garment units, factories and warehouses. Discuss layouts, fittings, connections and delivery.",
     keywords:
@@ -44676,7 +44676,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-kasturi-nagar",
     city: "Kasturi Nagar",
     listTitle: "Shipping & Storage Containers in Kasturi Nagar",
-    metaTitle: "Shipping Container in Kasturi Nagar | Aquarium & Trophy Storage",
+    metaTitle: "Shipping Container in Kasturi Nagar | Aquarium & Trophy",
     metaDescription:
       "Shipping and storage containers in Kasturi Nagar for aquarium shops' empty tanks, filters and maintenance kits, and trophy sellers' awards and plaques.",
     keywords:
@@ -47847,7 +47847,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-ramamurthy-nagar",
     city: "Ramamurthy Nagar",
     listTitle: "Shipping & Storage Containers in Ramamurthy Nagar",
-    metaTitle: "Shipping Container in Ramamurthy Nagar | Signage & Medical Storage",
+    metaTitle: "Shipping Container in Ramamurthy Nagar | Signage & Medical",
     metaDescription:
       "Shipping and storage containers in Ramamurthy Nagar for flex printing materials, signboards and home healthcare equipment rental depots. Request a quote.",
     keywords:
@@ -48278,7 +48278,7 @@ export const CITY_PAGES: CityPage[] = [
     city: "Vijayanagar, Bengaluru",
     listTitle: "Shipping & Storage Containers in Vijayanagar, Bengaluru",
     directoryLabel: "Shipping containers in Vijayanagar, Bengaluru",
-    metaTitle: "Shipping Container in Vijayanagar, Bengaluru | Storage Solutions",
+    metaTitle: "Shipping & Storage Containers in Vijayanagar, Bengaluru",
     metaDescription:
       "Shipping and storage containers in Vijayanagar, Bengaluru for upholstery and mattress workshops storing foam and fabrics, and agarbatti units storing dry stock.",
     keywords:
@@ -51892,7 +51892,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-rajajinagar",
     city: "Rajajinagar",
     listTitle: "Shipping & Storage Containers in Rajajinagar",
-    metaTitle: "Shipping Container in Rajajinagar | Print & Packaging Storage",
+    metaTitle: "Shipping Container in Rajajinagar | Print & Packaging",
     metaDescription:
       "Shipping and storage containers in Rajajinagar for printing presses and packaging units storing paper, board, finished cartons, labels, cutting dies and press spares.",
     keywords:
@@ -53167,7 +53167,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-yeshwanthpur",
     city: "Yeshwanthpur",
     listTitle: "Shipping & Storage Containers in Yeshwanthpur",
-    metaTitle: "Shipping Container in Yeshwanthpur | Grain & Transport Storage",
+    metaTitle: "Shipping Container in Yeshwanthpur | Grain & Transport",
     metaDescription:
       "Shipping and storage containers in Yeshwanthpur for grain, pulse and spice traders, plus lorry transporters storing tarpaulins, lashing gear and spares.",
     keywords:
@@ -66253,7 +66253,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-kaggadasapura",
     city: "Kaggadasapura",
     listTitle: "Shipping & Storage Containers in Kaggadasapura",
-    metaTitle: "Shipping Container in Kaggadasapura | Contractor & Recycling Storage",
+    metaTitle: "Shipping Container in Kaggadasapura | Contractor Storage",
     metaDescription:
       "Shipping and storage containers in Kaggadasapura for electrical and plumbing contractors storing cables, pipes and fittings, and recyclers handling sorted dry materials.",
     keywords:
@@ -66742,7 +66742,7 @@ export const CITY_PAGES: CityPage[] = [
     listTitle: "Portable Cabins in Madurai",
     // The brief's anchor for the Cities We Serve hub (Tamil Nadu group).
     directoryLabel: "Portable cabins in Madurai",
-    metaTitle: "Portable Cabin & Porta Cabin in Madurai | Hospitals, Jasmine Packing & Godowns",
+    metaTitle: "Portable & Porta Cabins in Madurai | Hospitals & Godowns",
     metaDescription:
       "Portable cabins and porta cabins in Madurai for hospital waiting areas and help desks, jasmine packing rooms, Ring Road godown offices and Kappalur units.",
     keywords:
@@ -68047,7 +68047,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-toilet-cabin-shoolagiri",
     city: "Shoolagiri",
     listTitle: "Portable Toilet Cabins in Shoolagiri",
-    metaTitle: "Portable Toilet Cabin in Shoolagiri | Site & Industrial Toilet Blocks",
+    metaTitle: "Portable Toilet Cabin in Shoolagiri | Site Toilet Blocks",
     metaDescription:
       "Portable toilet cabins in Shoolagiri for industrial sites, construction projects and labour camps. Explore single, multi-seat, ladies and bathing cabin options.",
     keywords:
@@ -68360,7 +68360,6 @@ export const CITY_PAGES: CityPage[] = [
     },
     relatedLinksHeading: "Related Products",
     relatedLinks: [
-      { label: "Portable Toilet Cabin Range", href: "/products/portable-toilet-cabin" },
       { label: "Portable Toilet Block - 4 Unit", href: "/products/portable-toilet-block-4-unit" },
       { label: "Compare Portable Toilet Cabins", href: "/products/category/portable-toilet-cabins" },
       { label: "Cabins with an Attached Toilet", href: "/products/portable-cabin/with-toilet-and-pantry" },
@@ -68693,7 +68692,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-toilet-cabin-bargur",
     city: "Bargur",
     listTitle: "Portable Toilet Cabins in Bargur",
-    metaTitle: "Portable Toilet Cabin in Bargur | SIPCOT & SIDCO Toilet Blocks",
+    metaTitle: "Portable Toilet Cabin in Bargur | SIPCOT & SIDCO Toilets",
     metaDescription:
       "Portable toilet cabins in Bargur, Krishnagiri district. Explore compact toilets for SIDCO units and prefabricated toilet blocks for SIPCOT and industrial sites.",
     keywords:
@@ -69313,7 +69312,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-jayanagar",
     city: "Jayanagar",
     listTitle: "Portable Cabins in Jayanagar",
-    metaTitle: "Portable Cabin in Jayanagar | Elder Rooms, Clinics & Dance Studios",
+    metaTitle: "Portable Cabin in Jayanagar | Elder, Clinic & Dance Rooms",
     metaDescription:
       "Portable cabins in Jayanagar for senior-friendly rooms, private doctor and physiotherapy consultations, counselling rooms and dance practice studios. Get a quote.",
     keywords:
@@ -70202,7 +70201,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-cabin-mahadevapura",
     city: "Mahadevapura",
     listTitle: "Portable Cabins in Mahadevapura",
-    metaTitle: "Portable Cabin in Mahadevapura | Rider Rest & EV Lounge Cabins",
+    metaTitle: "Portable Cabin in Mahadevapura | Rider Rest & EV Lounge",
     metaDescription:
       "Portable cabins in Mahadevapura for delivery rider rest points, EV charging lounges and apartment gyms, playrooms and reading rooms. Request a quote.",
     keywords:
@@ -71850,7 +71849,7 @@ export const CITY_PAGES: CityPage[] = [
         inlineLinks: [
           {
             before: "For a standalone washroom rather than an occupied cabin, see our",
-            link: { label: "standalone portable toilets", href: "/products/portable-toilet-cabin" },
+            link: { label: "standalone portable toilets", href: "/products/category/portable-toilet-cabins" },
             after: ".",
           },
           {
@@ -76683,7 +76682,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "portable-shop-cabin-rajarajeshwari-nagar",
     city: "Rajarajeshwari Nagar",
     listTitle: "Portable Shop Cabins in Rajarajeshwari Nagar (RR Nagar)",
-    metaTitle: "Portable Shop Cabin in RR Nagar | Oil, Millet & Community Shops",
+    metaTitle: "Portable Shop Cabin in RR Nagar | Oil & Millet Shops",
     metaDescription:
       "Portable shop cabins in RR Nagar for cold-pressed oil shops, millet and organic stores, and gated-community convenience shops. Custom layouts and quotations.",
     keywords:
@@ -77267,7 +77266,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-hsr-layout",
     city: "HSR Layout",
     listTitle: "Shipping & Storage Containers in HSR Layout",
-    metaTitle: "Shipping Container in HSR Layout | Storage & Cargo Containers",
+    metaTitle: "Shipping & Storage Containers in HSR Layout",
     metaDescription:
       "Explore shipping and storage containers in HSR Layout for home construction materials, household moves and community equipment. Request a quote.",
     keywords:
@@ -78483,7 +78482,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-brookefield",
     city: "Brookefield",
     listTitle: "Shipping & Storage Containers in Brookefield",
-    metaTitle: "Shipping Container in Brookefield | Furniture & Donation Storage",
+    metaTitle: "Shipping Container in Brookefield | Furniture & Donation",
     metaDescription:
       "Shipping and storage containers in Brookefield for furniture rental mini-hubs, appliance returns, NGO donation drives and CSR collections. Request a quote.",
     keywords:

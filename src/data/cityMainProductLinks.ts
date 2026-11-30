@@ -29,6 +29,12 @@ interface AnchorVariant {
   before: string;
   label: string;
   after: string;
+  /**
+   * Overrides the rule's href for this anchor only — used where the WORDING points somewhere else in
+   * the family (owner 2026-11-27: "browse models / prices" wording → the category; "specifications"
+   * wording → the types page).
+   */
+  href?: string;
 }
 
 interface MainProductRule {
@@ -44,8 +50,8 @@ export const CITY_MAIN_PRODUCT_RULES: MainProductRule[] = [
     match: /^portable-toilet/,
     href: "/products/portable-toilet-cabin",
     variants: [
-      { before: "Unit types, fittings and sizes for the whole range are on our", label: "portable toilet cabin", after: " page." },
-      { before: "To compare single units, blocks and fittings, see the", label: "portable toilet cabin range", after: "." },
+      { before: "Unit types, fittings and sizes for the whole range are on our", label: "portable toilet types and specifications", after: " page." },
+      { before: "To compare single units, blocks and fittings, see the", label: "portable toilet cabin range", after: ".", href: "/products/category/portable-toilet-cabins" },
     ],
   },
   {
@@ -163,7 +169,16 @@ function variantFor(slug: string, count: number): number {
 export function cityMainProductLink(page: CityPage): CityPageInlineLink | undefined {
   const rule = cityMainProductRule(page.slug);
   if (!rule) return undefined;
-  if (cityPageHrefs(page).has(rule.href)) return undefined;
-  const v = rule.variants[variantFor(page.slug, rule.variants.length)];
-  return { before: v.before, link: { label: v.label, href: rule.href }, after: v.after };
+  const hrefs = cityPageHrefs(page);
+  if (hrefs.has(rule.href)) return undefined;
+  let v: AnchorVariant | undefined = rule.variants[variantFor(page.slug, rule.variants.length)];
+  // The picked anchor points elsewhere in the family (e.g. the toilet category) and the page already
+  // links that page, but not the main product: use the anchor that points at the main product itself
+  // (its effective href is rule.href), so the page still reaches it. #364 (owner 2026-11-27) removed the
+  // Shoolagiri toilet page's duplicate category-worded link to the types page; this keeps it reaching
+  // that page through the specifications-worded anchor. No such anchor → no link, as before.
+  if (v.href && hrefs.has(v.href)) v = rule.variants.find((x) => (x.href ?? rule.href) === rule.href);
+  if (!v) return undefined;
+  const href = v.href ?? rule.href;
+  return { before: v.before, link: { label: v.label, href }, after: v.after };
 }

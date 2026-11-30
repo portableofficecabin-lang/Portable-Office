@@ -38,7 +38,8 @@ import { ProductGuidesSection } from "@/components/products/ProductGuidesSection
 const SITE = "https://portableofficecabin.com";
 const PATH = "/products/portable-cabin";
 const CATEGORY_PATH = "/products/category/portable-cabins";
-/* The root layout appends " | Portable Office Cabin" once. */
+/* Rendered as an ABSOLUTE title (2026-11-30, owner brief: product titles ≤ 60 characters, search term
+   first, no " | Portable Office Cabin" suffix). With the suffix it rendered 69 characters. */
 const TITLE = "Portable Cabin Sizes, Specifications & Prices";
 /* Mirrored by PortableCabinGuideLinks (HUB_LABEL) as the anchor text pointing here — change both. */
 const H1 = "Portable Cabin: Sizes, Specifications & Prices";
@@ -54,7 +55,7 @@ const IMAGE = `${SITE}/images/products/portable-cabin.webp`;
 export const revalidate = 1800; // 30 minutes
 
 export const metadata: Metadata = buildPageMetadata({
-  title: TITLE,
+  absoluteTitle: TITLE,
   description: DESCRIPTION,
   keywords:
     "portable cabin, portable cabin sizes, portable cabin specifications, portable cabin price, portable cabin price India, prefab portable cabin, MS portable cabin, PUF portable cabin, site office cabin",
