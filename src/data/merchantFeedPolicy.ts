@@ -161,16 +161,6 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "from a second URL. Images and copy are feed-clean — pick ONE of the two SKUs for Shopping "
       + "(or give them distinct priced configurations) and remove this entry.",
   },
-
-  /* ── Submitted to Merchant Center manually by the owner ──────────────────────────────────── */
-  "POC-CSO-4010": {
-    category: "manual-submission",
-    reason:
-      "owner submits this SKU to Merchant Center by hand — feeding it would create a duplicate offer. "
-      + "UNVERIFIED: whether the manual item is currently ACTIVE in Merchant Center cannot be checked "
-      + "from this codebase. If it has lapsed, the product is in NEITHER the feed nor the account — "
-      + "confirm in Merchant Center, and if it is gone, delete this entry to feed it automatically.",
-  },
 };
 
 /**
