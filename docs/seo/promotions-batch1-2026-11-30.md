@@ -110,27 +110,34 @@ Owner decision, 30 Nov 2026: *"Confirm the page-by-page brief. No new redirects.
 | 65 | `/promotions/labour-colony-in-telangana` | Labour Colony | Telangana | 635 | 7.5% | 83.3% (`portable-cabin-in-telangana`) | 2 (0) | unavailable | unavailable | 7.5% unique text; 83.3% also on portable-cabin-in-telangana; 2 internal links in, 0 from city pages; Zone 3 (₹28,000, 3–5 days); no labour colony city page in Telangana (nearest same-family page is 592 km away (IN-KA)) |
 | 66 | `/promotions/labour-colony-in-west-bengal` | Labour Colony | West Bengal | 667 | 6.2% | 85.2% (`portable-cabin-in-west-bengal`) | 2 (0) | unavailable | unavailable | 6.2% unique text; 85.2% also on portable-cabin-in-west-bengal; 2 internal links in, 0 from city pages; Zone 4 (₹45,000, 5–10 days); no labour colony city page in West Bengal (nearest same-family page is 1554 km away (IN-KA)) |
 
-## Your two separate choices
+## Your choices
 
-| Choice | What changes | What does not change | Draft PR |
+**The noindex choice can only ship together with the sitemap removal.** The site's own checks reject a noindexed page that is still listed in the sitemap:
+- `scripts/seo-audit.mjs` in CI fails with "noindex meta on public page";
+- `scripts/deploy/verify-release.mjs` runs after every deploy and fails the same way.
+
+So the draft noindex PR (#379) also contains the sitemap removal (#380). The sitemap removal can ship on its own.
+
+| Choice | PR to approve | What changes | What does not change |
 |---|---|---|---|
-| **1. noindex,follow** | The 66 pages' `<meta name="robots">` changes from `index, follow` to `noindex, follow` | 200, self-canonical, links, sitemaps, every other URL | "promotions batch 1: noindex,follow" |
-| **2. Sitemap removal** | The 66 URLs leave `/sitemap.xml` and `/sitemaps/promotions.xml` (100 → 34 promotion entries) | The pages themselves (200, indexable unless choice 1, self-canonical, linked) | "promotions batch 1: sitemap removal" |
+| **A. Sitemap removal only** | **#380** | The 66 URLs leave `/sitemap.xml` and `/sitemaps/promotions.xml` (100 → 34 promotion entries) | Every page: 200, `index, follow`, self-canonical, linked |
+| **B. Noindex + sitemap removal** | **#379** (includes #380) | As A, plus the 66 pages' `<meta name="robots">` goes from `index, follow` to `noindex, follow` | 200, self-canonical, links; every other URL |
+| **C. Neither** | none | nothing | nothing |
 
-**How the two choices interact:**
-- Google has to crawl a page again to see a noindex. A URL still listed in the sitemap gets that recrawl sooner.
-- Removing a URL from the sitemap on its own does not take it out of Google's index.
+**Timing:**
+- B can follow A later: approve #380 now and #379 afterwards, for example once Search Console data arrives.
+- Or approve #379 alone, and #380 closes as included.
 
-**The usual combinations:**
-- **(a)** noindex only.
-- **(b)** noindex now, and sitemap removal later, once Search Console shows the pages have dropped out.
-- **(c)** both together.
-- **(d)** neither.
+**How it plays with Google:**
+- Removing a URL from the sitemap does not by itself take it out of Google's index.
+- A noindex takes effect when Google recrawls the page. Each of the 66 stays linked from `/promotions` and its sibling pages, so they remain discoverable.
 
-Both drafts carry the same `src/data/promotionBatch1.ts` list, byte for byte, so either can be approved and merged on its own.
+**Not offered:** noindex while still listed in the sitemap would need both checks above relaxed for these 66 pages. That would be a separate change, and I don't recommend it: sitemaps should list only indexable pages.
+
+Both drafts carry the same `src/data/promotionBatch1.ts` list, byte for byte.
 
 ## Checks after an approved release
 
-1. Each of the 66 returns 200 with its self-canonical and stays linked. Its robots meta is `noindex, follow` (choice 1), and it is absent from both sitemaps (choice 2).
+1. Each of the 66 returns 200 with its self-canonical and stays linked. It is absent from both sitemaps (A and B), and its robots meta is `noindex, follow` (B only).
 2. Every other URL is unchanged: status, canonical, robots, title, H1, JSON-LD and page text (a crawl of all sitemap URLs before and after).
 3. The Merchant feed, `robots.txt` and all other sitemaps are byte-identical.
