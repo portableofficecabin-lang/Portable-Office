@@ -1,10 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
+import { products } from "./products";
 
 /**
- * #361 (owner, 2026-11-30): unsupported wind, seismic and salt-spray figures and the unverified 80/60 μm
- * paint thicknesses are not submitted to Google Shopping, and removing a row never promotes another
- * unverified row into the highlights. Rows marked `feedHighlight: false` stay in product_detail.
+ * #361 (owner, 2026-11-30): unsupported wind, seismic and salt-spray figures, the unverified 80/60 μm paint
+ * thicknesses and the Prefab Porta Cabin's unsupported "Service Life" / "Relocations" rows are not on the
+ * page spec tables or in Google Shopping, and no removal promotes another unsupported row into the
+ * highlights.
  */
 async function feedItems(): Promise<Map<string, string>> {
   const xml = await merchantFeedGET().text();
@@ -26,16 +28,22 @@ describe("Shopping spec rows carry no unsupported claims (#361)", () => {
     }
   });
 
-  it("Prefab Porta Cabin: the removed highlight is not refilled by an unverified row", async () => {
+  it("Prefab Porta Cabin: Service Life and Relocations are gone from the page specs and the feed", async () => {
+    const ppcb = products.find((p) => p.sku === "POC-PC-PPCB");
+    expect(ppcb).toBeTruthy();
+    const labels = ppcb!.specifications.map((s) => s.label);
+    expect(labels.includes("Service Life")).toBe(false);
+    expect(labels.includes("Relocations")).toBe(false);
+    expect(labels.includes("Wind Load")).toBe(false);
+
     const item = (await feedItems()).get("POC-PC-PPCB");
     expect(item).toBeTruthy();
-    const h = highlights(item!);
-    expect(h.some((x) => x.startsWith("Service Life:"))).toBe(false);
-    expect(h.some((x) => x.startsWith("Relocations:"))).toBe(false);
-    expect(h.length).toBe(5);
-    // Still submitted as product details, exactly as the page shows them.
-    expect(detailNames(item!).includes("Service Life")).toBe(true);
-    expect(detailNames(item!).includes("Relocations")).toBe(true);
+    const names = detailNames(item!);
+    expect(names.includes("Service Life")).toBe(false);
+    expect(names.includes("Relocations")).toBe(false);
+    // Five rows remain, so the removed highlight slot stays empty: five highlights, one per row.
+    expect(highlights(item!).length).toBe(5);
+    expect(highlights(item!).length).toBe(labels.length);
   });
 
   it("Labour hutments keep the frame material their product record states", async () => {

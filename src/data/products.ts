@@ -49,12 +49,6 @@ export interface Product {
   specifications: {
     label: string;
     value: string;
-    /** `false` = submit this row to Google Shopping as a <g:product_detail> only, never as a
-     *  <g:product_highlight>. For rows with no supporting record: when an unsupported row is
-     *  removed, the next row would otherwise move up into the six highlights, so a removal must
-     *  not promote another unverified figure (owner, 2026-11-30, #361). The row still shows in the
-     *  page's spec table and in product_detail. Feed-only; the page and JSON-LD ignore it. */
-    feedHighlight?: false;
   }[];
   features: string[];
   /**
@@ -1246,11 +1240,9 @@ export const products: Product[] = [
       { label: "Sizes", value: "8x10 ft to 20x40 ft (80–800 sq ft), custom sizes available" },
       { label: "Flooring", value: "18mm cement board or marine plywood with vinyl/tile finish" },
       { label: "Installation", value: "Optional — added at checkout" },
-      // No record supports these two rows (initial import, 2026-06-16), so they are never
-      // promoted into the Shopping highlights in place of the removed "Wind Load" row (owner,
-      // 2026-11-30, #361). They stay in the spec table; the wider June-import audit is separate.
-      { label: "Service Life", value: "15–25+ years with proper maintenance", feedHighlight: false },
-      { label: "Relocations", value: "5–10 times without structural degradation", feedHighlight: false },
+      // "Wind Load", "Service Life" and "Relocations" were removed (owner, 2026-11-30, #361): no
+      // record supports them (initial import, 2026-06-16). Five rows remain, so no unsupported row
+      // can move up into the Shopping highlights.
     ],
     features: [
       "40–60% lower cost than conventional RCC construction with minimal waste",
