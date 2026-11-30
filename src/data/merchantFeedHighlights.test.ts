@@ -46,6 +46,15 @@ describe("Shopping spec rows carry no unsupported claims (#361)", () => {
     expect(highlights(item!).length).toBe(labels.length);
   });
 
+  it("Prefab Porta Cabin page copy states no service-life or relocation figures", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { stripComments } = await import("../lib/seo/cityBlocks");
+    const ppcb = products.find((p) => p.sku === "POC-PC-PPCB")!;
+    const copy = [ppcb.description, ppcb.shortDescription, ...ppcb.features, stripComments(readFileSync("src/components/products/PrefabPortaCabinContent.tsx", "utf8"))].join("\n");
+    expect(/15\s*[–-]\s*25\+?\s*(-\s*)?years?/i.test(copy)).toBe(false);
+    expect(/5\s*[–-]\s*10\s*(times|relocations)/i.test(copy)).toBe(false);
+  });
+
   it("Labour hutments keep the frame material their product record states", async () => {
     const item = (await feedItems()).get("POC-LH-WORKER")!;
     expect(highlights(item)).toContain("Structure: Galvanized steel frames");

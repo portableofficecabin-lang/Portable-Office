@@ -1232,7 +1232,7 @@ export const products: Product[] = [
     name: "Prefab Porta Cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
-    description: "Complete prefab porta cabin solutions for India — factory-fabricated modular buildings with MS steel frameworks and insulated sandwich panels. 40–60% cheaper than RCC construction with 15–25+ year service life. Available in sizes from 80 sq ft security cabins to 800 sq ft offices and G+1 labour colonies.",
+    description: "Complete prefab porta cabin solutions for India — factory-fabricated modular buildings with MS steel frameworks and insulated sandwich panels. 40–60% cheaper than RCC construction. Available in sizes from 80 sq ft security cabins to 800 sq ft offices and G+1 labour colonies.",
     shortDescription: "Factory-built porta cabin with MS frame and insulated panels for site offices, accommodation & storage",
     specifications: [
       { label: "Frame", value: "MS structural sections (ISMC/ISMB), 4mm thickness with epoxy/anti-rust coating" },
@@ -1247,7 +1247,7 @@ export const products: Product[] = [
     features: [
       "40–60% lower cost than conventional RCC construction with minimal waste",
       "Far less time on site than traditional buildings",
-      "Relocatable 5–10 times over lifespan with bolted joint assembly",
+      "Relocatable with bolted joint assembly",
       "PUF insulation reduces AC loads by up to 30% in extreme heat",
       "90% recyclable materials with zero construction debris",
       "Available as site offices, bunkhouses, security cabins, prefab homes, and G+1 colonies",
