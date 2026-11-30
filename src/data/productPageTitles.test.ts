@@ -39,6 +39,11 @@ describe("product page titles separate from Shopping titles", () => {
     }
   });
 
+  it("no website title repeats a claim the owner review found unverified (ISO, BIS, IS 800, stackable, 360°, worker ranges)", () => {
+    const unverified = /\bISO\b|\bBIS\b|certified|\bIS[ -]?800\b|stackable|360|\b50\s*[-–]\s*500\b|G\+1 and G\+2|10\s*ft to 40\s*ft/i;
+    for (const [sku, title] of entries) expect({ sku, title, unverified: unverified.test(title) }).toEqual({ sku, title, unverified: false });
+  });
+
   it("website titles are unique", () => {
     const titles = entries.map(([, t]) => t.toLowerCase());
     expect(new Set(titles).size).toBe(titles.length);

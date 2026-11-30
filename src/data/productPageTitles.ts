@@ -19,38 +19,43 @@
  *   • keyed by SKU, which is the feed's <g:id>, and only for a SKU that is currently feed-eligible;
  *   • ≤ 60 characters, search term first, no " | Portable Office Cabin" suffix;
  *   • different from the feed title and unique across product pages (productPageMeta.test.ts);
- *   • no new claims: words come from the product's own feed title or H1.
+ *   • ONLY verified facts for THAT SKU's fixed-price configuration: every word comes from its own
+ *     catalogue record (productCommerce size / material / bestFor / h1Title and products.ts
+ *     specifications). A dimension or material is named only when the priced configuration states it.
+ *     Left out on purpose (2026-11-30 owner review): "ISO", "BIS Certified", "IS 800", "Stackable",
+ *     "360 Degree Visibility", "50-500 Workers", "G+1 and G+2", size ranges, panel types or thicknesses
+ *     offered as options, and anything on a "Custom sizes" SKU whose priced unit is not stated.
  * A fed SKU WITHOUT an entry keeps the previous behaviour: its page title is its feed title.
  */
 export const PRODUCT_PAGE_TITLES: Readonly<Record<string, string>> = {
   "POC-PC-20EX": "Executive Portable Cabin 20ft x 10ft PUF Insulated",
   "POC-PSC-1010": "Portable Shop Cabin 10 ft x 10 ft with Glass Front",
-  "POC-PC-MSPC": "MS Portable Cabin — Insulated Steel Site Office Cabin",
+  "POC-PC-MSPC": "MS Portable Cabin for Site Offices",
   "POC-CSC-2040": "Storage Container 20ft Corten Steel for Secure Site Storage",
-  "POC-PC-PREFAB": "Prefabricated Portable Cabin — Factory-Built",
-  "POC-SC-40HC": "Shipping Container 20ft GP ISO Steel for Storage",
-  "POC-CC-FS": "Cargo Container 20ft & 40ft Steel for Storage",
-  "POC-PC-OFFICE": "Office Portable Cabin, Insulated Mild Steel Frame",
+  "POC-PC-PREFAB": "Prefabricated Portable Cabin, Galvanized MS Frame",
+  "POC-SC-40HC": "Shipping Container 20ft GP Corrugated Steel for Storage",
+  "POC-CC-FS": "Cargo Container for Sale, Used 20ft Corten Steel",
+  "POC-PC-OFFICE": "Office Portable Cabin, Mild Steel Frame, Insulated",
   "POC-LH-STAFF": "Prefab Labour Hutment for Worker & Staff Accommodation",
-  "POC-PC-PPCB": "Prefab Porta Cabin ISMC Steel Frame Insulated",
+  "POC-PC-PPCB": "Prefab Porta Cabin, MS Steel Frame, Insulated",
   "POC-LH-WORKER": "Labour Hutment Galvanized Steel for Worker Accommodation",
-  "POC-PC-CABPORT": "Portable Cabin PUF Sandwich Panel 50-75mm for Site Offices",
+  "POC-PC-CABPORT": "Sandwich Panel Portable Cabin for Site Offices",
   "POC-CO-CABIN": "Modular Office Cabin with Glass Partitions",
-  "POC-SOC-SPOC": "Steel Office Container 10ft to 40ft, Stackable",
+  "POC-SOC-SPOC": "Steel Office Container, Insulated, for Site Offices",
   "POC-CSC-PINK": "Pink Cargo Storage Container 20ft x 8ft for Kiosks & Cafes",
   "POC-SOC-20ST": "Standard Site Office Container 20ft x 8ft Corten Steel",
   "POC-PC-40BH": "Portable Cabin 40ft Bunkhouse with Bathroom",
-  "POC-CO-40MD": "Modern Container Office 40ft x 8ft Insulated for Workspaces",
+  "POC-CO-40MD": "Modern Container Office 40ft x 8ft for Workspaces",
   "POC-PT-4UT": "Portable Toilet Block 20ft 4-Unit for Construction Sites",
-  "POC-SC-6GD": "Guard Security Cabin 20ft x 10ft with 360 Degree Visibility",
+  "POC-SC-6GD": "Guard Security Cabin 20ft x 10ft with 4-Side Glass Windows",
   "POC-PC-PORTA": "Porta Cabin 40ft x 12ft MS Steel for Offices & Accommodation",
   "POC-PH-2BHK": "Family Prefab Home 2BHK Light Gauge Steel",
   "POC-PH-3LUX": "Luxury Prefab Villa G+1 3BHK for Residential Use",
-  "POC-LC-PREFAB": "Prefab Labour Colony G+1 and G+2 Modular for 50-500 Workers",
-  "POC-SOC-MFR": "Site Office Container Manufacturing for Project Offices",
-  "POC-SC-CARGO": "Cargo Shipping Container Corten Steel for Freight & Storage",
-  "POC-MO-CNTR": "Marketing Office Container Sales Gallery",
-  "POC-PMO-165": "Prefab Marketing Office Sales Gallery Built to Plan",
+  "POC-LC-PREFAB": "Prefab Labour Colony G+2, 80 ft x 24 ft",
+  "POC-SOC-MFR": "Site Office Container Manufacturers — MS Frame, Insulated",
+  "POC-SC-CARGO": "Cargo Shipping Container 20 ft Corten Steel for Storage",
+  "POC-MO-CNTR": "Marketing Office Container Sales Gallery, 40 ft x 65 ft",
+  "POC-PMO-165": "Prefab Marketing Office Sales Gallery, 165 ft x 58 ft",
 };
 
 /** The website <title> for a SKU, or undefined when the page should keep its feed title. */
