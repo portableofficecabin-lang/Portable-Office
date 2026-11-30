@@ -47,7 +47,7 @@ export const CATEGORY_META: Record<string, CategoryMetaOverride> = {
   /* Was "Portable Cabins in India — Prices, Sizes & Manufacturer" (79 rendered) with a 172-char
      description quoting "from ₹2.36 lakh", "ISO 9001 manufacturer" and "15+ years' experience". */
   "portable-cabins": {
-    title: "Portable Cabins — Models, Sizes & Prices",
+    title: "Portable Cabins: Models & Prices", // 2026-11-30: 56 rendered (was 64)
     description:
       "Factory-built portable cabins in MS and PUF: site offices, bunkhouses, staff housing, shop and cafe cabins. Compare models, sizes and GST-inclusive prices.",
     keywords:
@@ -58,7 +58,7 @@ export const CATEGORY_META: Record<string, CategoryMetaOverride> = {
      title and description avoid the head terms its own children compete for. Description trimmed
      from 173 to ≤ 160 characters on 2026-11-25; wording otherwise unchanged. */
   "home-construction": {
-    title: "Home Construction Services in Bangalore",
+    title: "Home Construction in Bangalore", // 2026-11-30: 54 rendered (was 63)
     description:
       "RCC houses built on your own plot in Bangalore and Hosur. Find contractor services, what a build includes and what it costs, or the area you are building in.",
     keywords:
@@ -77,8 +77,13 @@ export const CATEGORY_META: Record<string, CategoryMetaOverride> = {
       + "prefab marketing office, modular building India",
   },
   /* Title-only overrides: the computed landing description stays. */
-  "cargo-storage-shipping-containers": { title: "Shipping & Storage Containers for Sale" }, // was 84 rendered
+  "cargo-storage-shipping-containers": { title: "Shipping & Storage Containers" }, // 53 rendered (was 62; 84 before 2026-11-25)
   "g1-workmen-accommodation": { title: "G+1 Workmen Accommodation Blocks" }, // was 74 rendered
+  /* 2026-11-30 (owner brief: titles ≤ 60 characters). The default "<name> — Models & Prices" renders
+     64 for these two names. The empty categories are left untouched on purpose: the owner asked for
+     them to stay unchanged while the evidence is reviewed. */
+  "site-office-containers": { title: "Site Office Containers & Prices" }, // 55 rendered (was 64)
+  "portable-toilet-cabins": { title: "Portable Toilet Cabins & Prices" }, // 55 rendered (was 64)
 };
 
 /**
