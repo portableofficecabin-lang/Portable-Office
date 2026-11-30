@@ -162,15 +162,14 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "(or give them distinct priced configurations) and remove this entry.",
   },
 
-  /* ── Submitted to Merchant Center manually by the owner ──────────────────────────────────── */
-  "POC-CSO-4010": {
-    category: "manual-submission",
-    reason:
-      "owner submits this SKU to Merchant Center by hand — feeding it would create a duplicate offer. "
-      + "UNVERIFIED: whether the manual item is currently ACTIVE in Merchant Center cannot be checked "
-      + "from this codebase. If it has lapsed, the product is in NEITHER the feed nor the account — "
-      + "confirm in Merchant Center, and if it is gone, delete this entry to feed it automatically.",
-  },
+  /* POC-CSO-4010 (Container Site Office, 40 ft x 10 ft, 15 workstations) — RELEASED to the feed.
+   * It was held as "manual-submission": the owner had submitted it to Merchant Center by hand.
+   * Checked 2026-11-30 against all four release checks above: one configuration at one fixed
+   * price (₹7,31,600 incl. GST); real photographs with no baked-in text; no second ₹ figure on its
+   * page; and the merchant-url-audit checks for its URL (complete server HTML, JSON-LD price and
+   * availability equal to the feed, Add to Cart in the server HTML, same result with ?srsltid).
+   * The owner removes or confirms the absence of the hand-submitted item in Merchant Center
+   * BEFORE this ships, so the account never holds two offers for this SKU. */
 };
 
 /**
