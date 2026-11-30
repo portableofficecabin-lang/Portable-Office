@@ -1,5 +1,7 @@
 # D1 — the 99 template promotion pages: keep, improve, consolidate or noindex
 
+> **WITHDRAWN: owner decision, 30 Nov 2026.** No new redirects: "No new redirects. The eight proposed redirects in #347 are withdrawn. Keep all 100 promotion pages live and linked, and preserve every existing redirect." The page-by-page brief replaces this inventory as the plan. The 3 KEEP pages stay indexed. The 31 hubs (this document's Keep 8, Improve 13 and Consolidate 10) stay unchanged until Search Console data arrives. Only the 66 rows marked Noindex here are proposed, as two separate approvals (noindex,follow; sitemap removal). The Consolidate rows will not be redirected. This document is kept as a record only; nothing in it will be applied.
+
 **Status: recommendation only.** This document changes no page, robots directive, sitemap entry or redirect. Nothing here is applied until the owner approves it by number, and the promotion indexing rules need a separate approval.
 
 - Source: `main` at `3827f98` (26 Nov 2026), 177 city pages.

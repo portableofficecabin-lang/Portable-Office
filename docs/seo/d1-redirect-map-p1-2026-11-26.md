@@ -1,5 +1,7 @@
 # D1, priority 1: the eight clearest old → new URL mappings
 
+> **WITHDRAWN: owner decision, 30 Nov 2026.** No new redirects: "No new redirects. The eight proposed redirects in #347 are withdrawn. Keep all 100 promotion pages live and linked, and preserve every existing redirect." This document is kept as a record only; nothing in it will be applied.
+
 **Status: proposal for review. Nothing is redirected, noindexed or delisted.** Each mapping needs your separate approval for the promotion indexing and redirect rules. These are the eight "Priority 1" rows of `d1-promotions-2026-11-26.md`. Each has a clear same-intent replacement that is already a strong page: a city page, the hand-written Bangalore page, or a hub the D1 list keeps. They are ordered by how many internal links must move first, fewest first.
 
 **Data that is missing:** Search Console (no access) and the click logs (`page_views` / `click_events`, admin-only). With either, any old URL that shows real clicks, impressions or Call/WhatsApp clicks would be re-checked before its redirect. Every reason below rests on what the site itself shows.
