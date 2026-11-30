@@ -200,6 +200,26 @@ export const FEED_IMAGE_DROPS: Readonly<Record<string, readonly string[]>> = {
     "marketing-office-main",
     "marketing-office-front-branded",
   ],
+  /* Owner's Shopping brief (2026-11-30): "Use images that accurately show the item being sold."
+   * All 5 reviewed by eye. The gallery's first image is a timber-lined garden pod (not a 40 ft x 10 ft
+   * bunkhouse); -angle, -dimensions and -rear-utilities show the right cabin but carry baked-in
+   * dimension/caption text. -side is the single 40 ft metal-clad cabin with no overlay, so it
+   * becomes the sole feed image. */
+  "POC-PC-40BH": [
+    "portable-cabin-40ft-bunkhouse-front",
+    "portable-cabin-40ft-bunkhouse-angle",
+    "portable-cabin-40ft-bunkhouse-dimensions",
+    "portable-cabin-40ft-bunkhouse-rear-utilities",
+  ],
+  /* Same brief. The listing prices ONE 80 ft x 24 ft G+2 block; the aerial and new-2/new-3 show a
+   * whole camp of ~10 blocks and new-4 is a roofless cutaway. new-1 shows the single G+2 block,
+   * so it becomes the sole feed image. */
+  "POC-LC-PREFAB": [
+    "labour-colony-aerial",
+    "labour-colony-new-2",
+    "labour-colony-new-3",
+    "labour-colony-new-4",
+  ],
 };
 
 /** The exclusion for a SKU, or undefined when it may be fed. */
