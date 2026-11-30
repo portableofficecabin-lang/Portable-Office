@@ -133,10 +133,20 @@ function variantOffer(family: ProductFamily, variant: SizeVariant) {
  * the page's robots directive, the sitemap, the Product node and the feed — never re-derived
  * here, so the group can never disagree with the pages it points at.
  */
-function siblingVariantRef(family: ProductFamily, variant: SizeVariant) {
+function siblingVariantRef(family: ProductFamily, variant: SizeVariant, gallery: string[]) {
   if (!variantIsSearchEligible(family, variant)) return null;
   const offer = variantOffer(family, variant);
   if (!offer) return null;
+
+  /* PROTECTED-FLOW CHANGE (needs "I approve changing the protected Merchant purchase flow."
+   * before merge): the variant node carries an `image` — without one, Merchant listings reports
+   * it invalid ("Missing field 'image'"). Only the picture its OWN landing page shows: the size's
+   * own photograph, or — for the size the parent page itself sells (rendersAtParent) — the family
+   * gallery, which is exactly what that page displays and already declares on its own Product
+   * node. A family photo is never attached to a different size (see SizeVariant.mainImage).
+   * Name, url, sku, size and offer are unchanged; feed eligibility is still decided only by
+   * merchantFeedPolicy.ts. */
+  const image = variant.mainImage ? [absolute(variant.mainImage)] : variant.rendersAtParent ? gallery : [];
 
   return {
     "@type": "Product",
@@ -145,6 +155,7 @@ function siblingVariantRef(family: ProductFamily, variant: SizeVariant) {
     url: variantUrl(family, variant),
     sku: variant.sku,
     size: variant.sizeLabelPlain,
+    ...(image.length > 0 ? { image } : {}),
     offers: offer,
   };
 }
@@ -164,7 +175,7 @@ function siblingVariantRef(family: ProductFamily, variant: SizeVariant) {
 export function generateProductGroupSchema(family: ProductFamily, images: string[] = []) {
   const gallery = Array.from(new Set(images.filter(Boolean).map(absolute)));
   const variants = publishedVariants(family)
-    .map((v) => siblingVariantRef(family, v))
+    .map((v) => siblingVariantRef(family, v, gallery))
     .filter(Boolean);
 
   if (variants.length === 0) return null;

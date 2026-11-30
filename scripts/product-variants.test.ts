@@ -1173,6 +1173,21 @@ section("13. Editorial gate (contentComplete)");
       (group?.hasVariant ?? []).every((v) => !!v.offers),
       "every hasVariant entry carries its own Offer",
     );
+    /* Merchant listings require `image` on every Product with an Offer ("Missing field 'image'").
+     * POC-CO-GEN is served at the parent page (rendersAtParent), so its image is exactly the
+     * family gallery that page displays — the same array as the ProductGroup's own `image`. */
+    const groupImages = (group as { image?: string[] } | null)?.image ?? [];
+    const genNode = (group?.hasVariant ?? []).find((v) => v.sku === "POC-CO-GEN") as
+      | { image?: string[] }
+      | undefined;
+    check(
+      (group?.hasVariant ?? []).every((v) => ((v as { image?: string[] }).image ?? []).length > 0),
+      "every hasVariant entry carries an image (Merchant listings required field)",
+    );
+    check(
+      groupImages.length > 0 && JSON.stringify(genNode?.image) === JSON.stringify(groupImages),
+      "POC-CO-GEN: hasVariant image is the parent page's own gallery (same array as ProductGroup.image)",
+    );
 
     // ── 2. the five incomplete sizes are excluded ─────────────────────────────────────
     const INCOMPLETE = ["POC-CO-10X10", "POC-CO-20X8", "POC-CO-20X10", "POC-CO-30X10", "POC-CO-40X10"];
