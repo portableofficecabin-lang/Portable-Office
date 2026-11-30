@@ -26,12 +26,13 @@
  * Deliberately NOT restated for the 20 ft unit: "Can stack two high if needed" (a structural claim)
  * and "We've delivered hundreds of these" (a delivery-volume claim). Neither is verified.
  *
- * PORTABLE TOILET BLOCK - 4 UNIT (owner, via the 28 Nov ranking-audit relay): its product page renders the
- * general PortableToiletContent guide, which is also the main content of the /products/portable-toilet-cabin
- * types-and-specifications page (#358, kept exactly as it is). The audit measured 86% shared text between
- * the two. The block now gets a section about the block itself, from its own record. Not restated:
- * "No bad smells — ventilation sorted" (a performance claim). Where the general guide belongs is the same
- * Search Console decision as for the site-office pair.
+ * PORTABLE TOILET BLOCK - 4 UNIT (owner, via the 28 Nov ranking-audit relay): its product page used to render
+ * the general PortableToiletContent guide, which is also the main content of the /products/portable-toilet-cabin
+ * types-and-specifications page (#358, kept exactly as it is); the audit measured 86% shared text between the
+ * two. Owner, 30 Nov 2026: keep the toilet types guide separate from the 4-unit product — so the guide no longer
+ * renders on the block page (ProductDetailServer), and this section is the block's own buyer content, from its
+ * own record. Its guideNote therefore never shows (it renders only while a shared guide is on the page).
+ * Not restated: "No bad smells — ventilation sorted" (a performance claim).
  */
 
 export interface OwnSectionItem {
