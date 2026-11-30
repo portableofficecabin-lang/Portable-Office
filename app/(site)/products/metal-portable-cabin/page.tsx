@@ -45,7 +45,8 @@ const DESCRIPTION =
 const IMAGE = `${SITE}/images/products/metal-portable-cabin/metal-portable-cabin-front.webp`;
 
 export const metadata: Metadata = buildPageMetadata({
-  absoluteTitle: "Metal Portable Cabin | MS, GI & Colour-Coated Options | India",
+  // 2026-11-30: shortened from 61 to 52 characters (owner brief: product titles ≤ 60).
+  absoluteTitle: "Metal Portable Cabin: MS, GI & Colour-Coated Options",
   description: DESCRIPTION,
   keywords:
     "metal portable cabin, metal cabin manufacturer India, MS portable cabin, GI portable cabin, " +
