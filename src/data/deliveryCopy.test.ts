@@ -7,6 +7,9 @@ import {
   INSTALLATION_OPTION_LINE,
   OTHER_ZONES_LINE,
   QUOTED_MODELS_NOTE,
+  INSTALLATION_OPTIONAL_LINE,
+  PRODUCT_DELIVERY_SECTION_IDS,
+  productDeliveryGroups,
   WHATS_INCLUDED_CATEGORY_SLUGS,
   whatsIncludedGroups,
 } from "./deliveryCopy";
@@ -90,5 +93,35 @@ describe("card image disclosure", () => {
       expect(getImageAltText(`/images/products/${file}`)).toBe(d.alt);
       expect(getImageLabel(`/images/products/${file}`)).toBe(d.label);
     }
+  });
+});
+
+describe("product-page delivery and installation block", () => {
+  const groups = productDeliveryGroups();
+  const lines = groups.flatMap((g) => g.lines);
+
+  it("delivery is exactly the shared free-PIN and zone lines", () => {
+    expect(groups.find((g) => g.kind === "delivery")!.lines).toEqual([FREE_DELIVERY_LINE, OTHER_ZONES_LINE]);
+  });
+
+  it("installation is the optional line plus exactly INSTALLATION_SCOPE; exclusions exactly INSTALLATION_NOT_COVERED", () => {
+    expect(groups.find((g) => g.kind === "installation")!.lines).toEqual([
+      INSTALLATION_OPTIONAL_LINE,
+      ...INSTALLATION_SCOPE.map((s) => `${s.title}: ${s.text}`),
+    ]);
+    expect(groups.find((g) => g.kind === "excluded")!.lines).toEqual([...INSTALLATION_NOT_COVERED]);
+  });
+
+  it("states no ₹ figure at all (the product page carries one price, its own)", () => {
+    expect(lines.join(" ")).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b/);
+    expect(INSTALLATION_OPTIONAL_LINE).not.toContain(formatINR(INSTALLATION.rate));
+  });
+
+  it("says nothing about plumbing or fittings", () => {
+    expect(lines.join(" ")).not.toMatch(/plumb|fitting|sanitar|tank|septic|wash ?basin|urinal|\bWC\b/i);
+  });
+
+  it("renders only for the 4-unit toilet block", () => {
+    expect([...PRODUCT_DELIVERY_SECTION_IDS]).toEqual(["5"]);
   });
 });
