@@ -481,8 +481,12 @@ function specAttributes(product: Product, variantHit?: VariantHit): string {
     )
     .join("\n");
 
-  // Up to 6 highlights, each a factual "Label: Value" spec, deduped and length-capped.
+  // Up to 6 highlights, each a factual "Label: Value" spec, deduped and length-capped. A row
+  // marked `feedHighlight: false` (no supporting record) is product_detail only: it never fills a
+  // highlight slot, so removing an unsupported row leaves the slot empty instead of promoting
+  // another unverified figure (owner, 2026-11-30, #361).
   const highlights = specs
+    .filter((s) => s.feedHighlight !== false)
     .slice(0, 6)
     .map((s) => `      <g:product_highlight>${xmlEscape(trimToWordBoundary(`${s.label.trim()}: ${s.value.trim()}`, 150))}</g:product_highlight>`)
     .join("\n");
