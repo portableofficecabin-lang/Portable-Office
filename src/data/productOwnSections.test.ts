@@ -1,11 +1,14 @@
 import { describe, it, expect } from "vitest";
 
-import { SITE_OFFICE_OWN_SECTIONS, type OwnSectionItem } from "./siteOfficeOwnSections";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+import { PRODUCT_OWN_SECTIONS, type OwnSectionItem } from "./productOwnSections";
 import { products, getProductDetailPath, categories } from "./products";
 import { getCommerce } from "./productCommerce";
 
 /**
- * The two site-office sections render on Merchant landing pages, so they are held to the buyer-guide
+ * These sections render on Merchant landing pages, so they are held to the buyer-guide
  * rules (src/data/productBuyerGuides.test.ts): no second price, no invented facts. On top of that,
  * every line must rest on facts that appear verbatim in the product's own catalogue record.
  */
@@ -28,7 +31,7 @@ function recordText(productId: string): string {
 }
 
 function allText(): { productId: string; text: string }[] {
-  return SITE_OFFICE_OWN_SECTIONS.flatMap((s) =>
+  return PRODUCT_OWN_SECTIONS.flatMap((s) =>
     [
       s.heading,
       s.guideNote,
@@ -43,21 +46,24 @@ function allText(): { productId: string; text: string }[] {
 
 const productPaths = new Set(products.map((p) => getProductDetailPath(p)));
 const categoryPaths = new Set(categories.map((c) => `/products/category/${c.slug}`));
+// Static hub pages outside the catalogue that a section may point to (each must exist as a route).
+const HUB_PATHS = new Set(["/products/portable-toilet-cabin"]);
 
-describe("site-office own sections", () => {
-  it("cover exactly the two site-office products, at their current URLs, with confirmed prices", () => {
+describe("product own sections", () => {
+  it("cover exactly the site-office pair and the 4-unit toilet block, at their current URLs, with confirmed prices", () => {
     const byId = Object.fromEntries(
-      SITE_OFFICE_OWN_SECTIONS.map((s) => [s.productId, getProductDetailPath(products.find((p) => p.id === s.productId)!)]),
+      PRODUCT_OWN_SECTIONS.map((s) => [s.productId, getProductDetailPath(products.find((p) => p.id === s.productId)!)]),
     );
     expect(byId).toEqual({
       "42": "/products/container-site-office",
       "2": "/products/standard-site-office-container",
+      "5": "/products/portable-toilet-block-4-unit",
     });
     for (const id of Object.keys(byId)) expect(getCommerce(id)?.priceConfirmed).toBe(true);
   });
 
   it("every line rests on facts found in the line itself and in the product's own catalogue record", () => {
-    for (const s of SITE_OFFICE_OWN_SECTIONS) {
+    for (const s of PRODUCT_OWN_SECTIONS) {
       const record = recordText(s.productId);
       const items: OwnSectionItem[] = [s.intro, ...s.groups.flatMap((g) => g.items)];
       for (const item of items) {
@@ -76,7 +82,7 @@ describe("site-office own sections", () => {
   });
 
   it("facts stated about a linked product come from that product's record", () => {
-    for (const s of SITE_OFFICE_OWN_SECTIONS) {
+    for (const s of PRODUCT_OWN_SECTIONS) {
       for (const l of s.links) {
         if (!l.facts?.length) continue;
         const target = products.find((p) => getProductDetailPath(p) === l.link.href);
@@ -117,19 +123,25 @@ describe("site-office own sections", () => {
   });
 
   it("links only to live product or category pages, never to the page itself", () => {
-    for (const s of SITE_OFFICE_OWN_SECTIONS) {
+    for (const s of PRODUCT_OWN_SECTIONS) {
       const self = getProductDetailPath(products.find((p) => p.id === s.productId)!);
       for (const l of s.links) {
-        const ok = productPaths.has(l.link.href) || categoryPaths.has(l.link.href);
+        const ok =
+          productPaths.has(l.link.href) ||
+          categoryPaths.has(l.link.href) ||
+          (HUB_PATHS.has(l.link.href) && existsSync(join(process.cwd(), "app/(site)", l.link.href, "page.tsx")));
         expect({ productId: s.productId, href: l.link.href, ok }).toEqual({ productId: s.productId, href: l.link.href, ok: true });
         expect(l.link.href).not.toBe(self);
       }
     }
   });
 
-  it("the two sections share no heading or line (no templated copy between the pair)", () => {
-    const [a, b] = SITE_OFFICE_OWN_SECTIONS.map((s) => new Set(allText().filter((t) => t.productId === s.productId && t.text !== s.guideNote).map((t) => norm(t.text))));
-    const shared = [...a].filter((x) => b.has(x));
+  it("no two sections share a heading or line (no templated copy between them)", () => {
+    const sets = PRODUCT_OWN_SECTIONS.map((s) => ({ id: s.productId, lines: new Set(allText().filter((t) => t.productId === s.productId && t.text !== s.guideNote).map((t) => norm(t.text))) }));
+    const shared: string[] = [];
+    for (let i = 0; i < sets.length; i++)
+      for (let j = i + 1; j < sets.length; j++)
+        for (const x of sets[i].lines) if (sets[j].lines.has(x)) shared.push(`${sets[i].id}/${sets[j].id}: ${x}`);
     expect(shared).toEqual([]);
   });
 });

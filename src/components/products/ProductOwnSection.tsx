@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 
-import { getSiteOfficeOwnSection } from "@/data/siteOfficeOwnSections";
+import { getProductOwnSection } from "@/data/productOwnSections";
 
 /**
- * SITE-OFFICE OWN SECTION: the product's own buyer section for the two site-office products that
- * also render the shared SiteOfficeContainerContent guide (content and sourcing rules in
- * src/data/siteOfficeOwnSections.ts). Renders nothing for every other product, so mounting it on
+ * PRODUCT OWN SECTION: the product's own buyer section for the product pages that also render a
+ * shared, general guide (the two site-office products and the 4-unit toilet block; content and
+ * sourcing rules in src/data/productOwnSections.ts). Renders nothing for every other product, so mounting it on
  * every product page is free.
  *
  * Server component, plain HTML: no structured data, no price, no buttons. The buy box above it is
@@ -16,15 +16,15 @@ import { getSiteOfficeOwnSection } from "@/data/siteOfficeOwnSections";
 const p = "leading-relaxed text-muted-foreground";
 const linkClass = "font-medium text-foreground underline underline-offset-4 hover:text-primary";
 
-export function SiteOfficeOwnSection({
+export function ProductOwnSection({
   productId,
   sharedGuideBelow,
 }: {
   productId: string;
-  /** True while the shared site-office guide renders further down the same page. */
+  /** True while the shared guide renders further down the same page. */
   sharedGuideBelow: boolean;
 }) {
-  const section = getSiteOfficeOwnSection(productId);
+  const section = getProductOwnSection(productId);
   if (!section) return null;
 
   return (

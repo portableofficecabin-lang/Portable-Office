@@ -1,5 +1,9 @@
 /**
- * SITE-OFFICE PAIR: each product's OWN buyer section (owner request, 27 Nov 2026).
+ * PRODUCT OWN SECTIONS: a product's OWN buyer section, for product pages that also render a shared,
+ * general guide. Rendered by src/components/products/ProductOwnSection.tsx directly under the page's
+ * Specifications table.
+ *
+ * SITE-OFFICE PAIR (owner request, 27 Nov 2026; live in #369):
  *
  * /products/container-site-office (id 42, the 40 ft × 10 ft office with 15 workstations) and
  * /products/standard-site-office-container (id 2, the 20 ft × 8 ft Corten unit) are different
@@ -13,7 +17,7 @@
  *
  * SOURCING RULE: every line restates the product's own catalogue record in src/data/products.ts
  * (specifications, features, description). Each item lists the exact `facts` it rests on;
- * siteOfficeOwnSections.test.ts fails if a fact is missing from the line or from the record.
+ * productOwnSections.test.ts fails if a fact is missing from the line or from the record.
  * Never here: a ₹ figure (the price box is the page's only price, and both pages are Merchant
  * landing pages), a year, a warranty period, a certification, a project or customer claim, or a
  * performance figure. Both URLs and every Merchant field are untouched: nothing in products.ts or
@@ -21,6 +25,13 @@
  *
  * Deliberately NOT restated for the 20 ft unit: "Can stack two high if needed" (a structural claim)
  * and "We've delivered hundreds of these" (a delivery-volume claim). Neither is verified.
+ *
+ * PORTABLE TOILET BLOCK - 4 UNIT (owner, via the 28 Nov ranking-audit relay): its product page renders the
+ * general PortableToiletContent guide, which is also the main content of the /products/portable-toilet-cabin
+ * types-and-specifications page (#358, kept exactly as it is). The audit measured 86% shared text between
+ * the two. The block now gets a section about the block itself, from its own record. Not restated:
+ * "No bad smells — ventilation sorted" (a performance claim). Where the general guide belongs is the same
+ * Search Console decision as for the site-office pair.
  */
 
 export interface OwnSectionItem {
@@ -43,11 +54,11 @@ export interface OwnSectionLink {
   facts?: string[];
 }
 
-export interface SiteOfficeOwnSection {
+export interface ProductOwnSection {
   /** Static catalogue id (the commerce identity key) of the ONE product this section renders on. */
   productId: string;
   heading: string;
-  /** Shown only while the shared site-office guide still renders further down the same page. */
+  /** Shown only while the shared guide still renders further down the same page. */
   guideNote: string;
   intro: OwnSectionItem;
   groups: OwnSectionGroup[];
@@ -55,7 +66,7 @@ export interface SiteOfficeOwnSection {
   links: OwnSectionLink[];
 }
 
-export const SITE_OFFICE_OWN_SECTIONS: SiteOfficeOwnSection[] = [
+export const PRODUCT_OWN_SECTIONS: ProductOwnSection[] = [
   {
     // 40 ft × 10 ft Container Site Office: its verified layout and fittings.
     productId: "42",
@@ -163,8 +174,52 @@ export const SITE_OFFICE_OWN_SECTIONS: SiteOfficeOwnSection[] = [
       },
     ],
   },
+  {
+    // Portable Toilet Block - 4 Unit: kept to its own specification and fittings.
+    productId: "5",
+    heading: "The 4-unit toilet block on this page",
+    guideNote:
+      "The guide further down this page covers portable toilets in general. The unit sold here is the one in the Specifications table above.",
+    intro: {
+      text: "4 toilets in one 20ft x 8ft x 8ft block, fitted with ceramic sanitaryware:",
+      facts: ["4 toilets", "20ft x 8ft x 8ft", "ceramic sanitaryware"],
+    },
+    groups: [
+      {
+        heading: "Water and waste",
+        items: [
+          { text: "500L overhead water tank", facts: ["500L overhead"] },
+          { text: "1000L septic tank", facts: ["1000L", "septic tank"] },
+          { text: "Low-flow taps and flushes", facts: ["Low-flow taps and flushes"] },
+        ],
+      },
+      {
+        heading: "Ventilation and lighting",
+        items: [
+          { text: "Exhaust fans for ventilation", facts: ["Exhaust fans"] },
+          { text: "LED lighting inside", facts: ["LED lighting inside"] },
+        ],
+      },
+      {
+        heading: "Access",
+        items: [{ text: "Wheelchair accessible option", facts: ["Wheelchair accessible option"] }],
+      },
+    ],
+    links: [
+      {
+        before: "For every toilet type and its specification, see",
+        link: { href: "/products/portable-toilet-cabin", label: "portable toilet types and specifications" },
+        after: ".",
+      },
+      {
+        before: "To compare toilet models and their prices, see",
+        link: { href: "/products/category/portable-toilet-cabins", label: "all portable toilet cabins" },
+        after: ".",
+      },
+    ],
+  },
 ];
 
-export function getSiteOfficeOwnSection(productId: string): SiteOfficeOwnSection | undefined {
-  return SITE_OFFICE_OWN_SECTIONS.find((s) => s.productId === productId);
+export function getProductOwnSection(productId: string): ProductOwnSection | undefined {
+  return PRODUCT_OWN_SECTIONS.find((s) => s.productId === productId);
 }

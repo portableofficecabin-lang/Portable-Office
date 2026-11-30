@@ -83,7 +83,7 @@ import { PrefabMarketingOfficeContent } from "@/components/products/PrefabMarket
 import { ConstructionIndividualBuildingContent } from "@/components/products/ConstructionIndividualBuildingContent";
 import { ContainerCafeRestaurantContent } from "@/components/products/ContainerCafeRestaurantContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
-import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
+import { ProductOwnSection } from "@/components/products/ProductOwnSection";
 
 const SITE = "https://portableofficecabin.com";
 
@@ -292,13 +292,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   /* The shared site-office guide (SiteOfficeContainerContent) renders on the static site-office
      products that have no content component of their own: today the 20 ft × 8 ft Standard Site
      Office Container (id 2) and the 40 ft × 10 ft Container Site Office (id 42). Each of those two
-     also gets its own section under its Specifications table (SiteOfficeOwnSection), which mentions
+     also gets its own section under its Specifications table (ProductOwnSection), which mentions
      the guide only while the guide is still on the page. Where the guide belongs is decided from
      Search Console data (owner, 27 Nov 2026). */
   const rendersSharedSiteOfficeGuide =
     isStaticProduct &&
     cs === "site-office-containers" &&
     !["construction-site-portable-office", "site-office-container-manufacturers", "steel-portable-office-container"].includes(slug);
+
+  /* The shared toilet guide (PortableToiletContent) renders on every static portable-toilet product: today
+     the 4-unit toilet block (id 5). The same guide is the main content of the /products/portable-toilet-cabin
+     types page (#358). The block also gets its own section (ProductOwnSection), as above. */
+  const rendersSharedToiletGuide = isStaticProduct && cs === "portable-toilet-cabins";
 
   /**
    * TRUE for a product whose build specification the owner has not yet confirmed — today only
@@ -733,12 +738,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
             </div>
           </div>
 
-          {/* Site-office pair: the product's OWN section, directly under its Specifications table.
-              Renders nothing for any product without an entry in src/data/siteOfficeOwnSections.ts. */}
-          <SiteOfficeOwnSection productId={product.id} sharedGuideBelow={rendersSharedSiteOfficeGuide} />
+          {/* The product's OWN section, directly under its Specifications table (site-office pair, 4-unit
+              toilet block). Renders nothing for any product without an entry in src/data/productOwnSections.ts. */}
+          <ProductOwnSection productId={product.id} sharedGuideBelow={rendersSharedSiteOfficeGuide || rendersSharedToiletGuide} />
 
           {/* Category-specific content (server-rendered) */}
-          {isStaticProduct && cs === "portable-toilet-cabins" && <div className="mt-16"><PortableToiletContent offer={contentOffer} /></div>}
+          {rendersSharedToiletGuide && <div className="mt-16"><PortableToiletContent offer={contentOffer} /></div>}
           {cs === "portable-cabins" && slug === "porta-cabin" && <div className="mt-16"><PortaCabinContent offer={contentOffer} /></div>}
           {cs === "portable-cabins" && slug === "ms-portable-cabin" && <div className="mt-16"><MSPortableCabinContent /></div>}
           {cs === "portable-cabins" && slug === "steel-portable-cabin" && <div className="mt-16"><SteelPortableCabinContent /></div>}
