@@ -36,7 +36,7 @@ import { GST_PERCENT_LABEL, formatINR, gstAmount, sellPrice } from "@/lib/pricin
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateProductStructuredData, generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 import { getProductH1, getProductSEO } from "@/data/productSEO";
-import { PortableToiletContent } from "@/components/products/PortableToiletContent";
+import { ProductDeliveryInstallation } from "@/components/products/ProductDeliveryInstallation";
 import { ConstructionSitePortableOfficeContent } from "@/components/products/ConstructionSitePortableOfficeContent";
 import { SiteOfficeContainerManufacturersContent } from "@/components/products/SiteOfficeContainerManufacturersContent";
 import { ContainerOfficeContent } from "@/components/products/ContainerOfficeContent";
@@ -188,7 +188,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const isBuiltToBrief = commerce?.kind === "custom";
 
   /**
-   * Handed to the long-form category content (ContainerOfficeContent, PortableToiletContent,
+   * Handed to the long-form category content (ContainerOfficeContent,
    * PortaCabinContent). When set, those components suppress every generic ₹ range / per-sq-ft
    * claim and show THIS figure instead — so the content section can never publish a number that
    * contradicts the buy box, the cart, the JSON-LD or the Merchant feed. Quote-only pages get
@@ -746,9 +746,14 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {/* Site-office pair: the product's OWN section, directly under its Specifications table.
               Renders nothing for any product without an entry in src/data/siteOfficeOwnSections.ts. */}
           <SiteOfficeOwnSection productId={product.id} sharedGuideBelow={rendersSharedSiteOfficeGuide} />
+          {/* Delivery and installation terms in the HTML, from the checkout constants (deliveryCopy.ts).
+              Renders only for PRODUCT_DELIVERY_SECTION_IDS (the 4-unit toilet block). */}
+          <ProductDeliveryInstallation productId={product.id} />
 
           {/* Category-specific content (server-rendered) */}
-          {isStaticProduct && cs === "portable-toilet-cabins" && <div className="mt-16"><PortableToiletContent offer={contentOffer} /></div>}
+          {/* No general toilet guide on portable-toilet PRODUCT pages (owner, 30 Nov 2026): PortableToiletContent is
+              the main content of the /products/portable-toilet-cabin types page (#358) and stays there only. Rendering
+              it here too made the 4-unit block page ~86% the same text as that page. */}
           {cs === "portable-cabins" && slug === "porta-cabin" && <div className="mt-16"><PortaCabinContent offer={contentOffer} /></div>}
           {cs === "portable-cabins" && slug === "ms-portable-cabin" && <div className="mt-16"><MSPortableCabinContent /></div>}
           {cs === "portable-cabins" && slug === "steel-portable-cabin" && <div className="mt-16"><SteelPortableCabinContent /></div>}

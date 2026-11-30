@@ -69,3 +69,35 @@ export function whatsIncludedGroups(): WhatsIncludedGroup[] {
 
 /** Shown under the block when a rental or "Price on request" model is listed. */
 export const QUOTED_MODELS_NOTE = `Rental and "Price on request" models: ${TRANSPORT_BY_QUOTATION_LINE.charAt(0).toLowerCase()}${TRANSPORT_BY_QUOTATION_LINE.slice(1)}; ${INSTALLATION_BY_QUOTATION_LINE.charAt(0).toLowerCase()}${INSTALLATION_BY_QUOTATION_LINE.slice(1)}.`;
+
+/* ──────────────────────────────────────────────────────────────────────────────────────────────
+ *  PRODUCT-PAGE "Delivery and installation" (owner decision, 30 Nov 2026)
+ * ────────────────────────────────────────────────────────────────────────────────────────────── */
+
+/**
+ * Product pages that show the "Delivery and installation" block in their HTML. Today only the
+ * Portable Toilet Block - 4 Unit (id 5): the owner kept the general toilet guide on the
+ * /products/portable-toilet-cabin types page and asked for ONLY verified delivery and installation
+ * details on the product page — plumbing and fittings stay off until confirmed.
+ */
+export const PRODUCT_DELIVERY_SECTION_IDS: readonly string[] = ["5"];
+
+/** The paid option's lead line WITHOUT its ₹ amount: a product page carries one price, its own. */
+export const INSTALLATION_OPTIONAL_LINE = `Optional ${INSTALLATION.label.toLowerCase()}, added at checkout`;
+
+/**
+ * The block's content, built ONLY from the lines above and shippingZones.ts. Dispatch and transit
+ * times are not repeated here: the product header already prints them from the same constants.
+ * No ₹ figure: the installation charge is shown at checkout, where it is added.
+ */
+export function productDeliveryGroups(): WhatsIncludedGroup[] {
+  return [
+    { title: "Delivery", kind: "delivery", lines: [FREE_DELIVERY_LINE, OTHER_ZONES_LINE] },
+    {
+      title: "Installation",
+      kind: "installation",
+      lines: [INSTALLATION_OPTIONAL_LINE, ...INSTALLATION_SCOPE.map((s) => `${s.title}: ${s.text}`)],
+    },
+    { title: "Not included in installation", kind: "excluded", lines: [...INSTALLATION_NOT_COVERED] },
+  ];
+}

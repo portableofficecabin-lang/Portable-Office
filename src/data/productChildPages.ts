@@ -210,7 +210,7 @@ export const productChildGroups: ProductChildGroup[] = [
       {
         slug: "layouts-and-interiors",
         keyword: "portable cabin interior layout",
-        title: "Portable Cabin Layouts & Interior Ideas",
+        title: "Portable Cabin Layouts & Interiors",
         metaDescription:
           "Practical portable cabin layout ideas: site office plans, partitioned offices, pantry and toilet placement, furniture that fits, and finishes that last.",
         h1: "Portable Cabin Layouts & Interior Ideas",
@@ -307,7 +307,7 @@ export const productChildGroups: ProductChildGroup[] = [
       {
         slug: "for-schools-and-classrooms",
         keyword: "portable cabin for school classroom",
-        title: "Portable Cabins for Schools & Classrooms",
+        title: "School & Classroom Portable Cabins",
         metaDescription:
           "Portable classrooms for schools and institutions: sizes per class strength, ventilation and lighting, safety points, and delivery timed to the academic term.",
         h1: "Portable Cabins for Schools & Classrooms",
@@ -356,7 +356,7 @@ export const productChildGroups: ProductChildGroup[] = [
       {
         slug: "insulation-and-cooling",
         keyword: "insulated portable cabin",
-        title: "Insulated Portable Cabins & PUF Panels",
+        title: "PUF Insulated Portable Cabins",
         metaDescription:
           "How PUF-insulated portable cabins stay cool in Indian summers: panel construction, insulation thickness, AC sizing, and when plain sheet walls are enough.",
         h1: "Insulated Portable Cabins: PUF Panels & Cooling",
@@ -404,7 +404,7 @@ export const productChildGroups: ProductChildGroup[] = [
       {
         slug: "installation-and-site-preparation",
         keyword: "portable cabin installation",
-        title: "Portable Cabin Installation & Site Prep",
+        title: "Portable Cabin Installation Guide",
         metaDescription:
           "How a portable cabin is installed: base preparation, crane access, levelling, utility hook-ups and the day-of-delivery sequence, step by step.",
         h1: "Portable Cabin Installation & Site Preparation",
@@ -453,7 +453,7 @@ export const productChildGroups: ProductChildGroup[] = [
       {
         slug: "maintenance-and-lifespan",
         keyword: "portable cabin lifespan",
-        title: "Portable Cabin Lifespan & Maintenance",
+        title: "Portable Cabin Lifespan & Upkeep",
         metaDescription:
           "How long a portable cabin lasts and the maintenance that gets it there: coatings, seals, roof care, electrical checks and a simple annual routine.",
         h1: "Portable Cabin Lifespan & Maintenance Guide",
@@ -602,7 +602,7 @@ export const productChildGroups: ProductChildGroup[] = [
       {
         slug: "materials-ms-vs-puf",
         keyword: "portable cabin material ms vs puf",
-        title: "Portable Cabin Materials: MS vs PUF Panel",
+        title: "Portable Cabin Materials: MS vs PUF",
         metaDescription:
           "MS sheet walls or PUF sandwich panels? A straight comparison of the two portable cabin wall systems — comfort, cost, durability and which use suits each.",
         h1: "Portable Cabin Materials: MS Sheet vs PUF Panel",
