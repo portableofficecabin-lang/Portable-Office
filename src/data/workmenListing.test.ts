@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products } from "./products";
+import { feedExclusionFor } from "./merchantFeedPolicy";
 
 /**
  * Owner, 2026-12-01 (#392): the Workmen Accommodation (POC-WA-G1) Shopping listing carries no
@@ -18,6 +19,15 @@ async function feedItem(sku: string): Promise<string | undefined> {
 }
 
 describe("Workmen Accommodation listing (#392)", () => {
+  /* Owner, 2026-12-01: POC-WA-G1 stays OUT of the Merchant feed until the real ₹23,60,000 package
+   * and a matching photo are verified. Releasing it later is deliberate: the same PR that deletes
+   * its merchantFeedPolicy.ts entry must delete this test, with the owner's number + Merchant
+   * approval. */
+  it("POC-WA-G1 is held by merchantFeedPolicy and absent from the feed", async () => {
+    expect(feedExclusionFor("POC-WA-G1")).toBeTruthy();
+    expect(await feedItem("POC-WA-G1")).toBeUndefined();
+  });
+
   it("spec rows, which become feed highlights and details, carry no BIS / NBC claim", () => {
     const wa = products.find((p) => p.sku === "POC-WA-G1");
     expect(wa).toBeTruthy();
