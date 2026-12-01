@@ -1829,7 +1829,9 @@ export const products: Product[] = [
       { label: "Insulation", value: "40–60 mm PUF for hot and coastal climates" },
       { label: "Installation", value: "On-site time depends on the camp size, layout and site readiness" },
       { label: "Cost Savings", value: "20–40% lower than conventional RCC construction" },
-      { label: "Compliance", value: "BIS, NBC 2016, BOCW Act, EHS/ESG guidelines" },
+      // Owner 2026-12-01: unsupported "BIS, NBC 2016" removed from the Shopping listing (this row is
+      // submitted as a g:product_detail). BOCW Act / EHS-ESG still await the owner's confirmation.
+      { label: "Compliance", value: "BOCW Act, EHS/ESG guidelines" },
     ],
     features: [
       "G+1 double-storey modular colonies for land-constrained urban sites and metro rail projects",
