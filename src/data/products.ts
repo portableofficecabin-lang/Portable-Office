@@ -1760,7 +1760,7 @@ export const products: Product[] = [
       "Same ISO-grade structural strength as regular shipping containers",
       "Available as shops, cafés, offices, homes, security cabins, and washroom blocks",
       "Customisable in RAL 3015, Pantone hot pink, or brand-matched shades",
-      "Used container conversions available at 20–30% lower cost",
+      "This listing is a used (second-hand) 20 ft × 8 ft container, finished in pink",
       "Rental option available for events and campaigns — quoted monthly",
       "PAN-India delivery with hydra crane setup and installation support",
     ],

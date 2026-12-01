@@ -351,6 +351,9 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     feedTitle: "Pink Cargo Storage Container 20ft x 8ft Used Shipping Container for Retail Kiosks & Cafes | Portable Office Cabin",
     size: "20ft x 8ft x 8.5ft", material: "Corten Steel / Mild Steel (IS 2062)", bestFor: "Retail Kiosks & Cafes",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
+    // Owner confirmed 2026-12-01: the listed price buys a second-hand container. Page chip only;
+    // the feed's <g:condition> and the JSON-LD itemCondition come from src/data/productCondition.ts.
+    extraSpecs: [{ label: "Condition", value: "Used (second-hand)" }],
   },
   {
     id: "41", sku: "POC-VIP-40", basePrice: 800000, priceConfirmed: true, kind: "product", inStock: true,
