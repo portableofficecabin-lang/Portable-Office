@@ -15,7 +15,13 @@ import {
 } from "./deliveryCopy";
 import { FREE_DELIVERY_PIN_PREFIXES_TEXT, INSTALLATION, INSTALLATION_NOT_COVERED, INSTALLATION_SCOPE } from "./shippingZones";
 import { CATEGORY_LANDING_SLUGS } from "./categoryLandings";
-import { CARD_IMAGE_DISCLOSURE, RENDER_LABEL, getCardImageDisclosure, imageFileBasename } from "./productImageDisclosure";
+import {
+  CARD_IMAGE_DISCLOSURE,
+  EXAMPLE_LABEL,
+  RENDER_LABEL,
+  getCardImageDisclosure,
+  imageFileBasename,
+} from "./productImageDisclosure";
 import { getImageAltText, getImageLabel } from "./productImageCaptions";
 import { formatINR, GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 
@@ -74,13 +80,15 @@ describe("card image disclosure", () => {
     expect(getCardImageDisclosure("/_next/static/media/standard-site-office-container.3f2a1b9c.webp")?.label).toBe(RENDER_LABEL);
   });
 
-  it("every listed image exists, renders are labelled and say so, the photograph is not labelled", () => {
+  it("every listed image exists, renders and examples are labelled and say so, the photograph is not labelled", () => {
     for (const [file, d] of Object.entries(CARD_IMAGE_DISCLOSURE)) {
       const exists = existsSync(join(ROOT, "public/images/products", file)) || existsSync(join(ROOT, "src/assets/products", file));
       expect({ file, exists }).toEqual({ file, exists: true });
       if (d.label) {
-        expect(d.label).toBe(RENDER_LABEL);
-        expect({ file, render: d.alt.startsWith("Illustrative render") }).toEqual({ file, render: true });
+        // "Illustrative render" for a generated illustration, "Illustrative example" for an image of a
+        // similar unit (Container Office, 2026-12-01); the alt text opens with the same words.
+        expect([RENDER_LABEL, EXAMPLE_LABEL]).toContain(d.label);
+        expect({ file, says: d.alt.startsWith(d.label) }).toEqual({ file, says: true });
       } else {
         expect({ file, photo: d.alt.startsWith("Photograph") }).toEqual({ file, photo: true });
       }

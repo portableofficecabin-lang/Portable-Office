@@ -182,6 +182,21 @@ export function getProductGalleryNote(slug: string): string | undefined {
 }
 
 /**
+ * The gallery note on a family's STANDARD-SIZE pages (/products/<family>/<size>), keyed by family
+ * slug. Those pages show the family gallery, so the parent page's note — which names the parent's
+ * own size — would misstate the size on every other size page. Takes the size shown on the page.
+ */
+const sizeGalleryNotes: Record<string, (sizeLabel: string) => string> = {
+  "container-office": (sizeLabel) =>
+    `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and differ from it in size and layout. Standard height is 8 ft 6 in; other sizes and heights are made to order. What the unit includes is set out in its specifications.`,
+};
+
+/** The visible gallery note for one standard-size page of a family, if the family has one. */
+export function getSizeGalleryNote(familySlug: string, sizeLabel: string): string | undefined {
+  return sizeGalleryNotes[familySlug]?.(sizeLabel);
+}
+
+/**
  * How a product's gallery fits its images into the 4:3 frame, keyed by canonical slug. Unlisted
  * products keep the default "cover" (fills the frame, may trim edges). "contain" shows every image
  * whole, never cropped or stretched — for galleries whose images differ in shape and must be seen

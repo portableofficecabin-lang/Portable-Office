@@ -15,6 +15,7 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { primaryImageFor } from "@/lib/seo/productPageMeta";
 import { variantIsSearchEligible } from "@/data/productFamilies";
+import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 
 /**
  * SERVER-SIDE METADATA for one standard size — /products/<family>/<size>.
@@ -106,7 +107,9 @@ export function buildVariantPageMetadata(
     ].join(", "),
     // SELF-REFERENCING canonical on the size URL. Never the parent.
     path: variantPath(family, variant),
-    image: primaryImageFor(variantProduct),
+    // No photograph of the family's unit (productImageDisclosure.ts, keyed by the parent product):
+    // no social image at all.
+    image: hasExactProductPhoto({ id: family.parentProductId }) ? primaryImageFor(variantProduct) : null,
     imageAlt: `${family.groupTitle} — ${family.categoryName} by ${family.brand}`,
     ogType: "website",
     /* A standard size is withheld from search until it is search-eligible: a confirmed price

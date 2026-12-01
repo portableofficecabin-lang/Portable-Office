@@ -61,8 +61,12 @@ export function buildPageMetadata({
    * (and the same one <g:image_link> sends to Merchant Center). Absolute or root-relative;
    * it is absolutised for you. OPTIONAL — omit it and the site-wide og-image.jpg is used,
    * exactly as before.
+   *
+   * `null` = publish NO social image at all (no og:image, no twitter:image, a "summary" card):
+   * for a product with no photograph of the unit sold (productImageDisclosure.ts), where both a
+   * render and the site default (a photo of a different unit) would misrepresent it.
    */
-  image?: string;
+  image?: string | null;
   /** @deprecated Older alias for `image`. Kept so existing callers keep working. */
   ogImage?: string;
   /** Alt text for the social image. Optional. */
@@ -84,7 +88,7 @@ export function buildPageMetadata({
   geo?: GeoMeta;
 }) {
   const canonical = buildCanonical(path);
-  const resolvedImage = toAbsoluteImage(image ?? ogImage ?? siteConfig.defaultOgImage);
+  const resolvedImage = image === null ? null : toAbsoluteImage(image ?? ogImage ?? siteConfig.defaultOgImage);
   const resolvedTitle = absoluteTitle ?? title ?? siteConfig.name;
   const titleField = absoluteTitle ? { absolute: absoluteTitle } : resolvedTitle;
   const geoMeta = geo ?? {
@@ -123,21 +127,27 @@ export function buildPageMetadata({
       description,
       url: canonical,
       siteName: siteConfig.name,
-      images: [
-        {
-          ...(imageAlt ? { url: resolvedImage, alt: imageAlt } : { url: resolvedImage }),
-          ...(imageWidth && imageHeight ? { width: imageWidth, height: imageHeight } : {}),
-        },
-      ],
+      ...(resolvedImage
+        ? {
+            images: [
+              {
+                ...(imageAlt ? { url: resolvedImage, alt: imageAlt } : { url: resolvedImage }),
+                ...(imageWidth && imageHeight ? { width: imageWidth, height: imageHeight } : {}),
+              },
+            ],
+          }
+        : {}),
       type: ogType,
       locale: "en_IN",
     },
-    twitter: {
-      card: "summary_large_image" as const,
-      title: resolvedTitle,
-      description,
-      images: [resolvedImage],
-    },
+    twitter: resolvedImage
+      ? {
+          card: "summary_large_image" as const,
+          title: resolvedTitle,
+          description,
+          images: [resolvedImage],
+        }
+      : { card: "summary" as const, title: resolvedTitle, description },
     other: {
       "geo.region": geoMeta.region,
       "geo.placename": geoMeta.placename,

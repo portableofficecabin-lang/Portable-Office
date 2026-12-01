@@ -4,6 +4,7 @@ import { createContext, useContext, useState, useEffect, useRef, ReactNode, useC
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
 import { getCommerce, isPurchasable } from "@/data/productCommerce";
+import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 import { sellPrice } from "@/lib/pricing/gst";
 import {
   readGuestCart,
@@ -94,7 +95,11 @@ async function enrichWithProductData(
             name: localProduct.name,
             price: commerce && isPurchasable(row.product_id) ? sellPrice(commerce.basePrice) : null,
             sku: commerce?.sku ?? null,
-            image_url: getBestProductImage(localProduct.id, localProduct.categorySlug, localProduct.images?.[0], localProduct.sku),
+            // No photograph of the unit sold (productImageDisclosure.ts): no thumbnail rather than a
+            // render standing in for the product. The cart line keeps its empty image box.
+            image_url: hasExactProductPhoto(localProduct)
+              ? getBestProductImage(localProduct.id, localProduct.categorySlug, localProduct.images?.[0], localProduct.sku)
+              : null,
             category: localProduct.category,
           }
         : undefined,

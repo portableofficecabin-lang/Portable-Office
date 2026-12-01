@@ -14,6 +14,7 @@ import { ArrowRight, Eye, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAllProductsMerged } from "@/lib/products/server";
 import { getBestProductImage } from "@/data/productImages";
+import { EXAMPLE_LABEL, hasExactProductPhoto } from "@/data/productImageDisclosure";
 import { getProductDetailPath } from "@/data/products";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { getCommerce, isPurchasable } from "@/data/productCommerce";
@@ -85,6 +86,14 @@ export async function FeaturedProducts() {
                   <div className="absolute top-4 left-4 bg-gradient-to-r from-accent to-amber-light text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
                     ⭐ Featured
                   </div>
+                )}
+
+                {/* No photograph of the unit sold (productImageDisclosure.ts): the card image is an
+                    illustrative example and says so. */}
+                {!hasExactProductPhoto(product) && (
+                  <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
+                    {EXAMPLE_LABEL}
+                  </span>
                 )}
 
                 {/* Product Name on Image — a visual label only. The card's ONE heading is the <h3>
