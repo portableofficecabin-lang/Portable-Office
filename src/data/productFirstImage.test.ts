@@ -1,12 +1,15 @@
 import { describe, it, expect } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products } from "./products";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
 /**
  * Owner, 1 Dec 2026: on the 40 ft Bunkhouse and Labour Colony product pages the FIRST image is the
- * photo the owner approved for Google Shopping in #388 (it shows the exact configuration sold).
- * Only the order changed: every existing gallery file stays on the page.
+ * photo the owner approved for Google Shopping in #388, and each product gallery (which is also the
+ * Product JSON-LD image list) holds only images that represent the unit sold. Images taken out of
+ * a gallery keep their files.
  */
 
 /** "…/labour-colony-new-1.00000000.webp" or "…/labour-colony-new-1.webp" -> "labour-colony-new-1". */
@@ -22,35 +25,43 @@ async function feedImageLink(sku: string): Promise<string> {
 const CASES = [
   {
     sku: "POC-PC-40BH",
-    first: "portable-cabin-40ft-bunkhouse-side",
-    all: [
+    gallery: [
       "portable-cabin-40ft-bunkhouse-side",
-      "portable-cabin-40ft-bunkhouse-front",
       "portable-cabin-40ft-bunkhouse-angle",
       "portable-cabin-40ft-bunkhouse-dimensions",
       "portable-cabin-40ft-bunkhouse-rear-utilities",
     ],
+    // a timber garden pod, a different model: out of the gallery, file kept
+    keptOut: ["public/images/products/portable-cabin-40ft-bunkhouse-front.webp"],
   },
   {
     sku: "POC-LC-PREFAB",
-    first: "labour-colony-new-1",
-    all: ["labour-colony-new-1", "labour-colony-aerial", "labour-colony-new-2", "labour-colony-new-3", "labour-colony-new-4"],
+    gallery: ["labour-colony-new-1"],
+    // whole-camp images and the roofless cutaway: out of the gallery, files kept
+    keptOut: [
+      "src/assets/products/labour-colony-aerial.png",
+      "src/assets/products/labour-colony-new-2.webp",
+      "src/assets/products/labour-colony-new-3.webp",
+      "src/assets/products/labour-colony-new-4.webp",
+    ],
   },
 ];
 
-describe("product page first image = approved Shopping photo (owner, 1 Dec 2026)", () => {
+describe("product galleries show the unit sold, led by the approved Shopping photo (owner, 1 Dec 2026)", () => {
   for (const c of CASES) {
-    it(`${c.sku}: gallery opens on ${c.first} and keeps all five files`, () => {
+    it(`${c.sku}: gallery is exactly ${c.gallery.join(", ")}`, () => {
       const product = products.find((p) => p.sku === c.sku);
       expect(product).toBeTruthy();
-      const gallery = (product!.images || []).map((i) => stem(resolveImageUrl(i)));
-      expect(gallery[0]).toBe(c.first);
-      expect(gallery).toEqual(c.all);
+      expect((product!.images || []).map((i) => stem(resolveImageUrl(i)))).toEqual(c.gallery);
     });
 
     it(`${c.sku}: the page's first image is the feed's <g:image_link>`, async () => {
       const product = products.find((p) => p.sku === c.sku)!;
       expect(stem(await feedImageLink(c.sku))).toBe(stem(resolveImageUrl(product.images[0])));
+    });
+
+    it(`${c.sku}: images taken out of the gallery keep their files`, () => {
+      for (const f of c.keptOut) expect({ f, exists: existsSync(join(process.cwd(), f)) }).toEqual({ f, exists: true });
     });
   }
 });
