@@ -591,12 +591,15 @@ export const products: Product[] = [
       "Common sitting area",
       "Emergency exit on both ends",
     ],
+    // First image = the owner-approved Google Shopping photo (#388): the single 40 ft x 10 ft
+    // metal-clad cabin with no printed text (owner, 1 Dec 2026). Order change only; every file is
+    // kept. "-front" (a timber garden pod, a different model) is flagged for separate review.
     images: [
+      "/images/products/portable-cabin-40ft-bunkhouse-side.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-front.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-angle.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-dimensions.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-rear-utilities.webp",
-      "/images/products/portable-cabin-40ft-bunkhouse-side.webp",
     ],
     price: 965000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -1877,9 +1880,12 @@ export const products: Product[] = [
     // Five-image gallery. The page previously fell back to a single image because this
     // array was empty (see galleryImages in ProductDetailServer) — these five assets
     // were already in the repo but only the aerial one was ever reachable.
+    // First image = the owner-approved Google Shopping photo (#388): ONE 80 ft x 24 ft G+2 block,
+    // the configuration this listing prices (owner, 1 Dec 2026). Order change only; every file is
+    // kept. The aerial / new-2 / new-3 (whole camp) and new-4 (cutaway) stay after it.
     images: [
-      labourColonyAerial,
       labourColonyNew1,
+      labourColonyAerial,
       labourColonyNew2,
       labourColonyNew3,
       labourColonyNew4,
