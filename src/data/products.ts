@@ -613,7 +613,7 @@ export const products: Product[] = [
     shortDescription: "Portable, prefabricated modular cabin for offices, accommodation & more",
     specifications: [
       { label: "Dimensions", value: "L 40ft x W 12ft x H 9ft" },
-      { label: "Frame", value: "BIS-certified MS steel (ISMC, RHS, SHS)" },
+      { label: "Frame", value: "MS steel (ISMC, RHS, SHS)" },
       { label: "Wall Panels", value: "40–50mm PUF/EPS/Rockwool sandwich panels" },
       { label: "Roofing", value: "Sloped PPGI sheets or insulated panels" },
       { label: "Flooring", value: "16–19mm marine plywood with vinyl/laminate" },

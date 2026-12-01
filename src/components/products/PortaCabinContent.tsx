@@ -290,8 +290,10 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         </div>
       </section>
 
-      {/* Technical Specifications */}
-      <TechnicalSpecsPreset />
+      {/* Technical Specifications. Porta Cabin passes its own intro: the preset's default sentence
+          claims "follows BIS/NBC guidelines", which nothing on file supports (owner's Shopping brief,
+          30 Nov — keep only verified details). The other page using the preset is unchanged. */}
+      <TechnicalSpecsPreset description="Below is our standard premium build preset for structural design, fabrication, insulation and safety:" />
 
 
       {/* Applications */}
@@ -581,9 +583,9 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
-            { title: "Design Capability", desc: "In-house CAD layouts, 3D visualizations, and BIS/NBC compliance. Every design accounts for specific site conditions." },
+            { title: "Design Capability", desc: "In-house CAD layouts and 3D visualizations. Every design accounts for specific site conditions." },
             { title: "Comprehensive Range", desc: "From small security cabins to multi-storey container offices, labour colonies, portable toilets, prefab classrooms, and PEB-backed warehouses." },
-            { title: "Quality & Safety", desc: "Certified steel, branded panels, strict welding checks, safe electrical practices, and fire-safety considerations in all layouts." },
+            { title: "Quality & Safety", desc: "Steel frames, branded panels, strict welding checks, safe electrical practices, and fire-safety considerations in all layouts." },
             { title: "Customisation & Branding", desc: "Corporate colours, logo applications, glass façades, luxury finishes, and plug-and-play HVAC and IT infrastructure." },
             { title: "Delivery Capability", desc: "Experience with construction firms, institutions, industrial clients, and government departments. Scalable production capacity." },
             { title: "After-Sales Support", desc: "Installation supervision, relocation needs, repairs, modifications, and expansion planning. Relationship extends beyond delivery." },
