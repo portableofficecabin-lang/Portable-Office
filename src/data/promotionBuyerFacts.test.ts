@@ -65,6 +65,12 @@ describe("promotion buyer facts — catalogue and checkout data only", () => {
     }
   });
 
+  it("the Bengaluru portable-cabin page keeps Porta Cabin's facts exactly as before #387 (owner, 1 Dec: page unchanged during the promotion review)", () => {
+    const porta = promotionBuyerFacts("portable-cabin-in-bangalore")!.rows.flatMap((r) => r.items).find((i) => i.id === "9")!;
+    expect(porta).toBeTruthy();
+    expect(porta.specs.some((s) => s.label === "Frame")).toBe(false);
+  });
+
   it("delivery and installation come straight from the checkout constants", () => {
     const d = deliveryInstallationFacts();
     expect(d.dispatch).toBe(`${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`);

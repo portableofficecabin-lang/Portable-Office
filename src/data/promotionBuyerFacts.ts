@@ -53,6 +53,12 @@ export const SPEC_LABELS = /^(dimensions|size|priced configuration|configuration
  *  "BIS-certified" — claims inventory E10) or a lifespan / warranty / percentage figure. */
 export const SPEC_CLAIM = /certif|life|warrant|acoustic|cheaper|%|\byears?\b/i;
 
+/** Build rows held back from promotion pages while the owner's promotion review is open (owner,
+ *  1 Dec 2026: "Keep /promotions/portable-cabin-in-bangalore unchanged"). Porta Cabin's (id 9) "Frame"
+ *  row was hidden by SPEC_CLAIM while it read "BIS-certified MS steel"; #387 made it claim-free, which
+ *  would otherwise ADD it to that page. Remove an entry only with the owner's say-so. */
+export const PROMOTION_HELD_SPECS: Readonly<Record<string, readonly string[]>> = { "9": ["Frame"] };
+
 export const PROMOTION_BUYER_FACTS: Record<
   string,
   { place: string; rows: readonly { type: string; productIds: readonly string[] }[]; whatsappText: string }
@@ -108,6 +114,7 @@ export function promotionBuyerFacts(slug: string): PromotionBuyerFactsData | nul
       const product = products.find((p) => String(p.id) === item.id);
       const specs = ((product?.specifications ?? []) as { label: string; value: string }[])
         .filter((s) => SPEC_LABELS.test(String(s.label).trim()) && !SPEC_CLAIM.test(`${s.label} ${s.value}`))
+        .filter((s) => !(PROMOTION_HELD_SPECS[item.id] ?? []).includes(String(s.label).trim()))
         .map((s) => ({ label: String(s.label), value: String(s.value) }));
       return { ...item, specs };
     }),
