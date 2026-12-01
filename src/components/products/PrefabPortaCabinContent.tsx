@@ -431,7 +431,7 @@ export function PrefabPortaCabinContent() {
           ))}
         </div>
         <p className="text-sm text-muted-foreground mt-4 italic">
-          Certified premium materials and factory quality control distinguish professional solutions from makeshift structures.
+          Premium materials and factory quality control distinguish professional solutions from makeshift structures.
         </p>
       </section>
 
