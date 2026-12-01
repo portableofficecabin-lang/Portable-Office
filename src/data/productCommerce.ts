@@ -351,6 +351,9 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     feedTitle: "Pink Cargo Storage Container 20ft x 8ft Used Shipping Container for Retail Kiosks & Cafes | Portable Office Cabin",
     size: "20ft x 8ft x 8.5ft", material: "Corten Steel / Mild Steel (IS 2062)", bestFor: "Retail Kiosks & Cafes",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
+    // Owner confirmed 2026-12-01: the listed price buys a second-hand container. Page chip only;
+    // the feed's <g:condition> and the JSON-LD itemCondition come from src/data/productCondition.ts.
+    extraSpecs: [{ label: "Condition", value: "Used (second-hand)" }],
   },
   {
     id: "41", sku: "POC-VIP-40", basePrice: 800000, priceConfirmed: true, kind: "product", inStock: true,
@@ -479,8 +482,11 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "9", sku: "POC-PC-PORTA", basePrice: 1400000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Porta Cabin",
-    feedTitle: "Porta Cabin 40ft x 12ft BIS Certified MS Steel for Offices & Accommodation | Portable Office Cabin",
-    size: "40ft x 12ft x 9ft", material: "BIS-Certified MS Steel (ISMC, RHS, SHS)", bestFor: "Offices & Accommodation",
+    // "BIS Certified" removed 2026-11-30 (owner's Shopping brief: keep only verified details; claims
+    // inventory E10 — no BIS certificate on file). Re-add only with the certificate. The title still
+    // leads with the product type and its priced size.
+    feedTitle: "Porta Cabin 40ft x 12ft MS Steel for Offices & Accommodation | Portable Office Cabin",
+    size: "40ft x 12ft x 9ft", material: "MS Steel (ISMC, RHS, SHS)", bestFor: "Offices & Accommodation",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
 

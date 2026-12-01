@@ -25,6 +25,7 @@
 import { readFile } from "node:fs/promises";
 import { allChildParams, getChildPage } from "../src/data/productChildPages";
 import { feedExclusionFor } from "../src/data/merchantFeedPolicy";
+import { conditionFor } from "../src/data/productCondition";
 import {
   PRODUCT_COMMERCE,
   feedEligible,
@@ -708,7 +709,8 @@ await (async () => {
       `feed ${id}: g:price == sellPrice(base) with an INR suffix`,
     );
     check(/^\d+\.\d{2} INR$/.test(price ?? ""), `feed ${id}: price is serialised as "<amount>.00 INR"`);
-    check(tag(item, "condition") === "new", `feed ${id}: condition is new`);
+    // "new" for every SKU not listed in src/data/productCondition.ts; the listed one otherwise.
+    check(tag(item, "condition") === conditionFor(id), `feed ${id}: condition is ${conditionFor(id)}`);
     check(!!tag(item, "availability"), `feed ${id}: availability stated`);
     check(!!tag(item, "brand"), `feed ${id}: brand stated`);
     check(!!tag(item, "google_product_category"), `feed ${id}: Google category stated`);
