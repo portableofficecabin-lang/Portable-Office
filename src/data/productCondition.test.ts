@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products, getProductById, getProductDetailPath } from "./products";
-import { PRODUCT_COMMERCE, isOutrightSale } from "./productCommerce";
+import { PRODUCT_COMMERCE, getKeySpecs, isOutrightSale } from "./productCommerce";
 import { variantCommerceRows } from "./productFamilies";
 import { PRODUCT_CONDITIONS, conditionFor, schemaOrgConditionFor } from "./productCondition";
 import { generateProductStructuredData } from "../lib/seo/structured-data";
@@ -76,5 +76,32 @@ describe("Per-product condition (feed + JSON-LD)", () => {
     expect(offerFor("POC-CSC-PINK")?.itemCondition).toBe("https://schema.org/UsedCondition");
     expect(offerFor("POC-SC-KRMG")?.itemCondition).toBe("https://schema.org/UsedCondition");
     expect(offerFor("POC-PC-20EX")?.itemCondition).toBe("https://schema.org/NewCondition");
+  });
+
+  it("every fed item that is not new says so on its page (H1 or a Condition chip under the price)", async () => {
+    for (const [id, item] of await feedItems()) {
+      const condition = field(item, "condition");
+      if (condition === "new") continue;
+      const c = PRODUCT_COMMERCE.find((x) => x.sku === id)!;
+      const chip = getKeySpecs(c).find((s) => s.label === "Condition")?.value ?? "";
+      const visible = new RegExp(`\\b${condition}\\b`, "i").test(`${c.h1Title} ${chip}`);
+      expect({ id, condition, visible }).toEqual({ id, condition, visible: true });
+    }
+  });
+
+  it("Pink's page states the priced unit is used and no longer frames used as a cheaper alternative (owner, 2026-12-01)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { stripComments } = await import("../lib/seo/cityBlocks");
+    const pink = products.find((p) => p.sku === "POC-CSC-PINK")!;
+    const content = stripComments(readFileSync("src/components/products/CargoStorageContainersPinkContent.tsx", "utf8"));
+    const copy = [pink.description, pink.shortDescription, ...pink.features, content].join("\n");
+    for (const gone of [/conversions available at 20–30% lower cost/, /or newly fabricated modular units/, /converted used containers \(lower cost\)/, /Can I buy a used container/, /lower cost than new fabrications/, /high-grade mild steel/]) {
+      expect({ gone: gone.source, found: gone.test(copy) }).toEqual({ gone: gone.source, found: false });
+    }
+    expect(pink.features).toContain("This listing is a used (second-hand) 20 ft × 8 ft container, finished in pink");
+    expect(/unit priced on this page is a used \(second-hand\) container/.test(content)).toBe(true);
+    expect(/Is the container on this page new or used\?/.test(content)).toBe(true);
+    const pinkCommerce = PRODUCT_COMMERCE.find((x) => x.sku === "POC-CSC-PINK")!;
+    expect(getKeySpecs(pinkCommerce).find((s) => s.label === "Condition")).toEqual({ label: "Condition", value: "Used (second-hand)" });
   });
 });
