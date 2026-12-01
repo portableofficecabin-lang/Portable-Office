@@ -61,10 +61,9 @@ export const productImages: Record<string, string | StaticImageData> = {
   "4": "/images/products/family-prefab-home-2bhk-main.webp",
   "POC-PH-2BHK": "/images/products/family-prefab-home-2bhk-main.webp",
   "family-prefab-home-2bhk": "/images/products/family-prefab-home-2bhk-main.webp",
-  // 2026-12-01: follows the Container Office gallery's new lead image (products.ts id 10).
-  "10": "/images/products/container-office-3.webp",
-  "POC-CO-GEN": "/images/products/container-office-3.webp",
-  "container-office": "/images/products/container-office-3.webp",
+  "10": "/images/products/container-office-front.webp",
+  "POC-CO-GEN": "/images/products/container-office-front.webp",
+  "container-office": "/images/products/container-office-front.webp",
   "11": "/images/products/ms-portable-cabin-front.webp",
   "POC-PC-MSPC": "/images/products/ms-portable-cabin-front.webp",
   "ms-portable-cabin": "/images/products/ms-portable-cabin-front.webp",

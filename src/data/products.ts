@@ -651,13 +651,9 @@ export const products: Product[] = [
     description: "The way businesses approach workspace infrastructure has shifted dramatically. Our container offices deliver functional, professional workspaces in a fraction of the time and cost of conventional buildings. From metro construction sites in Mumbai to logistics parks in Gujarat, these modular workspaces are the preferred choice for organizations that need to move fast without compromising on quality.",
     shortDescription: "Modern workspace solution — rapid deployment, fully customizable, relocatable",
     specifications: [
-      // 2026-12-01 owner decision: the standard height is 8 ft 6 in (the family's standardHeightFt);
-      // other heights and sizes are made to the client's requirement. The old "Sizes Available:
-      // 20ft x 8ft / 40ft x 8ft" and "Floor Area: 160–320+ sq ft" ranges described other units —
-      // 25 × 14 ft is 350 sq ft — and the unconfirmed "H 9 ft" is replaced by the stated standard.
-      { label: "Dimensions", value: "L 25 ft x W 14 ft x H 8 ft 6 in (standard height)" },
-      { label: "Floor Area", value: "350 sq ft" },
-      { label: "Custom Builds", value: "Other sizes and heights made to client requirement" },
+      { label: "Dimensions", value: "L 25 ft x W 14 ft x H 9 ft" },
+      { label: "Sizes Available", value: "20ft x 8ft / 40ft x 8ft / Custom" },
+      { label: "Floor Area", value: "160–320+ sq ft" },
       { label: "Frame", value: "High-tensile MS / Corten steel" },
       { label: "Wall Panels", value: "50mm PUF / EPS / Rockwool sandwich panels" },
       { label: "Flooring", value: "Vinyl or laminate finish on cement board" },
@@ -673,19 +669,12 @@ export const products: Product[] = [
       "Integrates solar panels, LED & energy-efficient systems",
       "Wind-resistant, weatherproof all-steel construction",
     ],
-    // 2026-12-01 owner decision: the previous five renders showed a dark timber/composite-clad
-    // garden module, not an MS steel container office. These owner-supplied steel container-office
-    // images show the right construction but a standard container body, not the 25 × 14 ft unit,
-    // so each is labelled "Illustrative example" with a gallery note (productImageCaptions.ts) and
-    // shown whole (productGalleryFit "contain"), as on the MS Container Office Cabin page. They are
-    // not grounds for releasing POC-CO-GEN to the Merchant feed (merchantFeedPolicy.ts): that still
-    // needs a photograph of an actual 25 × 14 ft unit.
     images: [
-      "/images/products/container-office-3.webp",
-      "/images/products/container-office-5.webp",
-      "/images/products/container-office-2.webp",
-      "/images/products/container-office-1.webp",
-      "/images/products/container-office-4.webp",
+      "/images/products/container-office-front.webp",
+      "/images/products/container-office-side.webp",
+      "/images/products/container-office-rear.webp",
+      "/images/products/container-office-interior-meeting.webp",
+      "/images/products/container-office-interior-lounge.webp",
     ],
     price: 1200000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
