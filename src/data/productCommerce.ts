@@ -482,8 +482,11 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "9", sku: "POC-PC-PORTA", basePrice: 1400000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Porta Cabin",
-    feedTitle: "Porta Cabin 40ft x 12ft BIS Certified MS Steel for Offices & Accommodation | Portable Office Cabin",
-    size: "40ft x 12ft x 9ft", material: "BIS-Certified MS Steel (ISMC, RHS, SHS)", bestFor: "Offices & Accommodation",
+    // "BIS Certified" removed 2026-11-30 (owner's Shopping brief: keep only verified details; claims
+    // inventory E10 — no BIS certificate on file). Re-add only with the certificate. The title still
+    // leads with the product type and its priced size.
+    feedTitle: "Porta Cabin 40ft x 12ft MS Steel for Offices & Accommodation | Portable Office Cabin",
+    size: "40ft x 12ft x 9ft", material: "MS Steel (ISMC, RHS, SHS)", bestFor: "Offices & Accommodation",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
 
