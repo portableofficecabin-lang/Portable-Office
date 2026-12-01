@@ -132,14 +132,21 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "one unconfirmed 'H 9 ft'; those are owner copy and need the owner's decision.",
   },
 
-  /* POC-WA-G1 (Workmen Accommodation, G+1, 70 ft x 20 ft, 14 rooms, 56 workers) — RELEASED to the
-   * feed 2026-12-01. It was held as "pending-review" because the page offered single-storey OR G+1
-   * for 50 to 500+ workers with no built-up area. Commit f04f23c3 states one priced configuration,
-   * as POC-LC-PREFAB does: 70 ft x 20 ft, G+1, 14 rooms of 20 ft x 10 ft, 2,800 sq ft built-up,
-   * 56 workers, at ₹23,60,000 incl. GST. Checked 2026-12-01 against all four release checks above:
-   * one configuration at one fixed price; a clean render with no baked-in text, logo or watermark;
-   * no second ₹ figure and no "starting from" wording on its page; and merchant-url-audit passes
-   * for its URL. */
+  /* POC-WA-G1 (Workmen Accommodation, ₹23,60,000 incl. GST) — STILL HELD (owner, 2026-12-01).
+   * Held since 2026-08-18 because the page offered single-storey OR G+1 for 50 to 500+ workers.
+   * #392 now states "70 ft x 20 ft, G+1, 14 rooms of 20 ft x 10 ft, 56 workers", but those numbers
+   * were estimated from the render and a price-per-sq-ft comparison, not supplied by the owner, and
+   * the render itself shows about 9 rooms per floor (about 18 rooms), not 14. The owner decided to
+   * keep this SKU out of the feed until they state the real package (size, storeys, rooms, workers,
+   * structure, included fittings) and supply a photo or render that shows that block. Then delete
+   * this entry. */
+  "POC-WA-G1": {
+    category: "pending-review",
+    reason:
+      "package not verified — the owner must state what ₹23,60,000 buys (size, storeys, rooms, "
+      + "workers, structure, included fittings) and supply a matching photo; the current render "
+      + "shows ~18 rooms, not the 14 the page states. Then remove this entry.",
+  },
 
   /* Steel Portable Cabin (added 2026-09-04). Its six renders are clean — no baked-in text, logo
    * or watermark — and its landing copy carries no ₹ figure, so it fails neither of those tests.
