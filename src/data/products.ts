@@ -1810,11 +1810,20 @@ export const products: Product[] = [
     name: "Workmen Accommodation",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
-    description: "Prefabricated workmen accommodation — labour colonies, portable camps, and modular dormitory blocks for 50–500 workers. G+1 double-storey designs with PUF insulation, sanitary blocks, kitchens, and dining halls. 20–40% cheaper than RCC, installed across India.",
-    shortDescription: "Prefab labour colonies & portable camps for 50–500 workers — G+1 modular blocks, delivered and installed on site.",
+    description: "Prefabricated G+1 workmen accommodation block — 70 ft × 20 ft, Ground + 1 Floor, with 14 rooms of 20 ft × 10 ft (2,800 sq ft built-up) housing 56 workers at 4 per room. Larger labour colonies and portable camps for up to 500+ workers, with sanitary blocks, kitchens, and dining halls, are planned to each site. PUF insulation, 20–40% cheaper than RCC, installed across India.",
+    shortDescription: "G+1 prefab workmen accommodation block — 70 ft × 20 ft, 14 rooms for 56 workers, delivered and installed on site.",
     specifications: [
+      // First rows on purpose: this is the ONE configuration the fixed price on the page buys,
+      // stated the same way as POC-LC-PREFAB's "Priced Configuration" row. Owner decision
+      // 2026-12-01: read off the product photo (a G+1 row of 20 ft × 10 ft rooms with a front
+      // veranda), sized so the price lines up with the Labour Colony rate. 7 rooms per floor × 2
+      // floors × 200 sq ft = 2,800 sq ft, which puts ₹20,00,000 ex-GST at ~₹714/sq ft (Labour
+      // Colony: ~₹729/sq ft). 4 workers per 200 sq ft room = ~4.6 sqm each, inside the 4–6 sqm
+      // per worker this page's own design guidance states.
+      { label: "Priced Configuration", value: "70 ft × 20 ft, Ground + 1 Floor (G+1) — 14 rooms of 20 ft × 10 ft, 2,800 sq ft built-up" },
+      { label: "Capacity (Priced Configuration)", value: "56 workers — 4 per room" },
       { label: "Capacity Range", value: "50–500+ workers per colony" },
-      { label: "Configuration", value: "Single-storey & G+1 double-storey modular blocks" },
+      { label: "Configurations", value: "Single-storey & G+1 double-storey modular blocks" },
       { label: "Structural System", value: "Steel framework, PEB structures, containerized modules" },
       { label: "Wall/Roof Panels", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
       { label: "Insulation", value: "40–60 mm PUF for hot and coastal climates" },

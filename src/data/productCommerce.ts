@@ -537,10 +537,13 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   {
     id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Workmen Accommodation",
-    feedTitle: "G+1 Workmen Accommodation Prefab Camp for 50-500 Workers | Portable Office Cabin",
-    size: "G+1, 50–500 workers", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    // 2026-12-01 owner decision: the title and size chip name the ONE configuration the fixed price
+    // buys (see the "Priced Configuration" row in products.ts) instead of a 50–500 worker range.
+    // Presentation text only — basePrice, kind and stock are unchanged.
+    feedTitle: "G+1 Workmen Accommodation 70 ft x 20 ft, 14 Rooms for 56 Workers | Portable Office Cabin",
+    size: "70 ft × 20 ft, G+1 — 14 rooms, 56 workers", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
-    note: "Project-scale build, priced by the labour-colony calculator.",
+    note: "Project-scale build, priced by the labour-colony calculator. Priced configuration: 70 ft × 20 ft G+1 block, 14 rooms of 20 ft × 10 ft, 56 workers.",
   },
   {
     // ₹42,00,000 ex-GST → ₹49,56,000 incl. 18% GST for the stated 80ft × 24ft G+2 configuration.

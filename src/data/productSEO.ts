@@ -296,7 +296,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   },
   "39": {
     title: "Workmen Accommodation – Prefab Labour Colonies",
-    description: "Prefab workmen accommodation for 50–500 workers — G+1 modular colonies with dormitories, kitchens & sanitary blocks. 20–40% cheaper than RCC. Get a free quote!",
+    description: "Prefab G+1 workmen accommodation block — 70 ft × 20 ft, 14 rooms for 56 workers. Larger colonies for up to 500+ workers with kitchens & sanitary blocks. 20–40% cheaper than RCC. Get a free quote!",
     keywords: "workmen accommodation, prefab labour colony, worker housing India, labour camp, prefab dormitory, G+1 worker accommodation, construction site housing, labour hutments, portable camp India",
   },
   "40": {
