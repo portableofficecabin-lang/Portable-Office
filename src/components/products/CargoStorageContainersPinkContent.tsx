@@ -76,8 +76,8 @@ const faqs = [
     a: "No. The paint system uses marine-grade epoxy primer and UV-resistant polyurethane topcoat, providing the same 15–20 year exterior life as standard container finishes. Repaint services are available every 5 years.",
   },
   {
-    q: "Can I buy a used container and get it painted pink?",
-    a: "Yes. Portable Office Cabin offers converted used containers at a lower cost than new fabrications. We inspect structural integrity, repair as needed, and apply the pink finish with full interior fit-out options.",
+    q: "Is the container on this page new or used?",
+    a: "Used. The 20 ft × 8 ft unit priced on this page is a second-hand shipping container. We inspect structural integrity, repair as needed, and apply the pink finish. Newly fabricated units are quoted separately.",
   },
 ];
 
@@ -98,13 +98,13 @@ export function CargoStorageContainersPinkContent({ offer }: { offer?: FixedOffe
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-4">
             <p className="text-muted-foreground leading-relaxed">
-              Pink cargo storage containers are standard ISO shipping containers—or newly fabricated modular units—finished in vibrant pink shades for branding, retail, and workspace applications. Businesses across India increasingly use them to stand out in visually competitive urban environments.
+              Pink cargo storage containers are ISO shipping containers finished in vibrant pink shades for branding, retail, and workspace applications. The 20 ft × 8 ft unit priced on this page is a used (second-hand) container; newly fabricated units are quoted separately. Businesses across India increasingly use them to stand out in visually competitive urban environments.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Typical uses include pop-up stores at malls, container cafés in IT parks, site offices on metro projects, and registration booths at college festivals.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Pink cargo containers are made from high-grade mild steel, ensuring durability for shipping and storage, and are painted with weather-resistant coatings, making them suitable for long-term outdoor storage. They are fully ventilated to keep stored items in good condition. Repurposing shipping containers for storage is an eco-friendly choice that prevents the energy-intensive process of melting them down.
+              Pink cargo containers are made from high-grade steel, ensuring durability for shipping and storage, and are painted with weather-resistant coatings, making them suitable for long-term outdoor storage. They are fully ventilated to keep stored items in good condition. Repurposing shipping containers for storage is an eco-friendly choice that prevents the energy-intensive process of melting them down.
             </p>
           </div>
           <OptimizedImage
@@ -200,7 +200,7 @@ export function CargoStorageContainersPinkContent({ offer }: { offer?: FixedOffe
               ))}
             </ul>
             <p className="text-muted-foreground text-sm">
-              You can buy converted used containers (lower cost) or new fabrications from MS sections. Interiors can remain neutral while exteriors shine pink. Units come foundation-ready or fully portable with forklift pockets and corner castings.
+              The unit priced on this page is a used container. New fabrications from MS sections are quoted separately. Interiors can remain neutral while exteriors shine pink. Units come foundation-ready or fully portable with forklift pockets and corner castings.
             </p>
           </div>
           <OptimizedImage

@@ -6,6 +6,7 @@ import {
   hasGenuineSalePrice,
   isOutrightSale,
 } from "@/data/productCommerce";
+import { schemaOrgConditionFor } from "@/data/productCondition";
 import { priceForFeed, sellPrice } from "@/lib/pricing/gst";
 import {
   DISPATCH_WORKING_DAYS,
@@ -391,7 +392,8 @@ export function generateProductStructuredData(product: {
             availability: commerce.inStock
               ? "https://schema.org/InStock"
               : "https://schema.org/BackOrder",
-            itemCondition: "https://schema.org/NewCondition",
+            // Same per-SKU value as the feed's <g:condition> (src/data/productCondition.ts).
+            itemCondition: schemaOrgConditionFor(commerce.sku),
             // Both ends of the validity window. validFrom answers Google's "Missing field
             // 'validFrom'" notice — without it the offer declares an expiry but no start.
             validFrom: todayISO(),
