@@ -132,20 +132,14 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "one unconfirmed 'H 9 ft'; those are owner copy and need the owner's decision.",
   },
 
-  /* POC-WA-G1 — HELD 2026-08-18 on the fixed-configuration audit, not on images (its render is
-   * clean and representative). The listing does not describe one deliverable thing: "Configuration:
-   * Single-storey & G+1 double-storey modular blocks" and "Capacity Range: 50-500+ workers per
-   * colony", with no built-up area or overall dimension anywhere. One fixed price of ₹23,60,000
-   * cannot honestly cover a 50-worker single-storey block AND a 500-worker G+1 camp. Compare
-   * POC-LC-PREFAB, which solves exactly this by naming a "Priced Configuration" row; do the same
-   * here and it can be released. */
-  "POC-WA-G1": {
-    category: "pending-review",
-    reason:
-      "no single priced configuration — spec table offers single-storey OR G+1 for 50 to 500+ "
-      + "workers with no built-up area. State one priced configuration (as POC-LC-PREFAB does) "
-      + "before feeding a fixed price.",
-  },
+  /* POC-WA-G1 (Workmen Accommodation, G+1, 70 ft x 20 ft, 14 rooms, 56 workers) — RELEASED to the
+   * feed 2026-12-01. It was held as "pending-review" because the page offered single-storey OR G+1
+   * for 50 to 500+ workers with no built-up area. Commit f04f23c3 states one priced configuration,
+   * as POC-LC-PREFAB does: 70 ft x 20 ft, G+1, 14 rooms of 20 ft x 10 ft, 2,800 sq ft built-up,
+   * 56 workers, at ₹23,60,000 incl. GST. Checked 2026-12-01 against all four release checks above:
+   * one configuration at one fixed price; a clean render with no baked-in text, logo or watermark;
+   * no second ₹ figure and no "starting from" wording on its page; and merchant-url-audit passes
+   * for its URL. */
 
   /* Steel Portable Cabin (added 2026-09-04). Its six renders are clean — no baked-in text, logo
    * or watermark — and its landing copy carries no ₹ figure, so it fails neither of those tests.
@@ -157,9 +151,10 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   "POC-PC-STEEL": {
     category: "pending-review",
     reason:
-      "duplicate of POC-PC-MSPC: same basePrice 440000 (₹5,19,200 incl. GST) and same cabin, fed "
-      + "from a second URL. Images and copy are feed-clean — pick ONE of the two SKUs for Shopping "
-      + "(or give them distinct priced configurations) and remove this entry.",
+      "same cabin as POC-PC-MSPC: the owner confirmed on 2026-12-01 that Steel Portable Cabin and "
+      + "MS Portable Cabin are the same cabin (same basePrice 440000, ₹5,19,200 incl. GST). "
+      + "POC-PC-MSPC is the Shopping offer, so this SKU stays held — feeding both would put two "
+      + "identical offers into Shopping from two URLs. Keep this entry.",
   },
 
   /* POC-CSO-4010 (Container Site Office, 40 ft x 10 ft, 15 workstations) — RELEASED to the feed.
