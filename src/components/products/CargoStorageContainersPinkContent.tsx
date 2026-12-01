@@ -292,7 +292,7 @@ export function CargoStorageContainersPinkContent({ offer }: { offer?: FixedOffe
               </table>
             </div>
             <p className="text-muted-foreground text-sm mt-4">
-              <strong>Paint system:</strong> Epoxy primer (80 microns) with polyurethane topcoat (60 microns) in gloss or matte finishes.
+              <strong>Paint system:</strong> Epoxy primer with polyurethane topcoat in gloss or matte finishes.
             </p>
           </div>
           <div className="space-y-3">
