@@ -669,12 +669,19 @@ export const products: Product[] = [
       "Integrates solar panels, LED & energy-efficient systems",
       "Wind-resistant, weatherproof all-steel construction",
     ],
+    // 2026-12-01 owner decision: the previous five renders showed a dark timber/composite-clad
+    // garden module, not an MS steel container office. These owner-supplied steel container-office
+    // images show the right construction but a standard container body, not the 25 × 14 ft unit,
+    // so each is labelled "Illustrative example" with a gallery note (productImageCaptions.ts) and
+    // shown whole (productGalleryFit "contain"), as on the MS Container Office Cabin page. They are
+    // not grounds for releasing POC-CO-GEN to the Merchant feed (merchantFeedPolicy.ts): that still
+    // needs a photograph of an actual 25 × 14 ft unit.
     images: [
-      "/images/products/container-office-front.webp",
-      "/images/products/container-office-side.webp",
-      "/images/products/container-office-rear.webp",
-      "/images/products/container-office-interior-meeting.webp",
-      "/images/products/container-office-interior-lounge.webp",
+      "/images/products/container-office-3.webp",
+      "/images/products/container-office-5.webp",
+      "/images/products/container-office-2.webp",
+      "/images/products/container-office-1.webp",
+      "/images/products/container-office-4.webp",
     ],
     price: 1200000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",

@@ -103,6 +103,19 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative example of the long side of a white and blue container office cabin, with three windows fitted with grilles",
   "container-office-cabin-roof-aerial-example.webp":
     "Illustrative example of a container office cabin seen from above, showing its blue profiled roof sheets",
+  // Container Office (id 10, 25 ft x 14 ft), 2026-12-01. Owner-supplied steel container-office
+  // images showing a standard container body, not the 25 × 14 ft unit, so each alt says
+  // "illustrative example" and names only what is visible: no size claim.
+  "container-office-3.webp":
+    "Illustrative example of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
+  "container-office-5.webp":
+    "Illustrative example of a white and blue steel container office seen side-on, with a steel door between two aluminium sliding windows",
+  "container-office-2.webp":
+    "Illustrative example of a white and blue steel container office, showing its windowed side and corrugated end wall",
+  "container-office-1.webp":
+    "Illustrative example of a white and blue steel container office seen from above, showing its corrugated steel roof and corner lifting lugs",
+  "container-office-4.webp":
+    "Illustrative example of a finished container office interior with wood-grain wall and ceiling panels, wood-look flooring, ceiling fans and roller blinds",
   // The first version's 4:3 crops of two of them. No longer in the gallery; the files are kept so
   // URLs already crawled (og:image, JSON-LD) resolve, and stay labelled if ever shown again.
   "container-office-cabin-exterior-example.webp":
@@ -127,6 +140,11 @@ export const productImageLabels: Record<string, string> = {
   "container-office-cabin-roof-aerial-example.webp": "Illustrative example",
   "container-office-cabin-exterior-example.webp": "Illustrative example",
   "container-office-cabin-interior-example.webp": "Illustrative example",
+  "container-office-1.webp": "Illustrative example",
+  "container-office-2.webp": "Illustrative example",
+  "container-office-3.webp": "Illustrative example",
+  "container-office-4.webp": "Illustrative example",
+  "container-office-5.webp": "Illustrative example",
   // Renders among the category card images (productImageDisclosure.ts).
   ...Object.fromEntries(
     Object.entries(CARD_IMAGE_DISCLOSURE).flatMap(([file, d]) => (d.label ? [[file, d.label]] : [])),
@@ -145,6 +163,8 @@ export const productGalleryNotes: Record<string, string> = {
     "All images on this page are illustrative renders of container cafe concepts, not photographs of a completed project.",
   "ms-container-office-cabin":
     "Images marked “Illustrative example” show container office cabins and may differ from the 15 ft × 10 ft unit sold on this page in size, layout and finish. What the unit includes is set out in its specifications.",
+  "container-office":
+    "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Product SEO pass 2026-11-25 (brief: identify generated product illustrations accurately).
   // products.ts records both galleries as renders ("Owner-supplied render set", id 8; "six renders
   // supplied 2026-09-04", id 46), and every frame was checked by eye: all are 3D renders.
@@ -162,6 +182,21 @@ export function getProductGalleryNote(slug: string): string | undefined {
 }
 
 /**
+ * The gallery note on a family's STANDARD-SIZE pages (/products/<family>/<size>), keyed by family
+ * slug. Those pages show the family gallery, so the parent page's note — which names the parent's
+ * own size — would misstate the size on every other size page. Takes the size shown on the page.
+ */
+const sizeGalleryNotes: Record<string, (sizeLabel: string) => string> = {
+  "container-office": (sizeLabel) =>
+    `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
+};
+
+/** The visible gallery note for one standard-size page of a family, if the family has one. */
+export function getSizeGalleryNote(familySlug: string, sizeLabel: string): string | undefined {
+  return sizeGalleryNotes[familySlug]?.(sizeLabel);
+}
+
+/**
  * How a product's gallery fits its images into the 4:3 frame, keyed by canonical slug. Unlisted
  * products keep the default "cover" (fills the frame, may trim edges). "contain" shows every image
  * whole, never cropped or stretched — for galleries whose images differ in shape and must be seen
@@ -169,6 +204,7 @@ export function getProductGalleryNote(slug: string): string | undefined {
  */
 export const productGalleryFit: Record<string, "contain"> = {
   "ms-container-office-cabin": "contain",
+  "container-office": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
