@@ -1387,7 +1387,7 @@ export const products: Product[] = [
     name: "Cabins in Office",
     category: "Container Offices",
     categorySlug: "container-offices",
-    description: "Modern modular office cabins — glass-and-steel prefabricated workspaces including manager cabins, team pods, phone booths, meeting rooms, and executive suites. 30–40 dB acoustic performance with double-glazed glass. Install 4–6 cabins over a weekend with minimal disruption.",
+    description: "Modern modular office cabins — glass-and-steel prefabricated workspaces including manager cabins, team pods, phone booths, meeting rooms, and executive suites.",
     shortDescription: "Modern modular office cabins — glass partitions, acoustic booths, meeting pods & executive suites for hybrid workspaces",
     specifications: [
       { label: "Frame Material", value: "Powder-coated aluminium or steel" },
