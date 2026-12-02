@@ -1358,7 +1358,6 @@ export const products: Product[] = [
       { label: "Windows", value: "Powder-coated aluminum/UPVC sliding with grill" },
       { label: "Electrical", value: "MCB protection, LED lighting, AC provision" },
       { label: "Dispatch Time", value: "7–15 working days (standard sizes bought online)" },
-      { label: "Service Life", value: "10–25 years with maintenance" },
     ],
     features: [
       "8 ft × 8 ft MS steel cabin with PUF insulation; GI, FRP, ACP and PVC builds quoted separately",
