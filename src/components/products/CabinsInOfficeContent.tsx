@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "What materials are used in modern office cabins?",
-    a: "Common materials include powder-coated aluminium frames, laminated or tempered glass (clear, frosted, or tinted), modular gypsum or PUF insulated panels, and LVT or carpet flooring. Double-glazed glass provides 30–40 dB sound reduction."
+    a: "Common materials include powder-coated aluminium frames, laminated or tempered glass (clear, frosted, or tinted), modular gypsum or PUF insulated panels, and LVT or carpet flooring."
   },
   {
     q: "What does the office cabin on this page cost?",
@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: "Are prefab office cabins weather-resistant?",
-    a: "Yes. Built with steel frames and insulated panels (PUF or EPS), prefab offices withstand heavy rainfall, strong winds, and extreme temperatures. With proper maintenance, they last 15–20+ years."
+    a: "Yes. Built with steel frames and insulated panels (PUF or EPS), prefab offices withstand heavy rainfall, strong winds, and extreme temperatures."
   },
   {
     q: "Can small businesses benefit from modular offices?",
@@ -120,7 +120,7 @@ export function CabinsInOfficeContent() {
         <h2 className="text-2xl font-bold text-foreground mb-6">Key Features of Modern Office Cabins</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
-            { icon: Volume2, title: "Acoustic Performance", items: ["30–40 dB sound reduction with double-glazed glass", "Acoustic ceiling tiles and sealed partitions", "Prevention of sound flanking through floors and ceilings"] },
+            { icon: Volume2, title: "Acoustic Performance", items: ["Double-glazed glass option", "Acoustic ceiling tiles and sealed partitions", "Prevention of sound flanking through floors and ceilings"] },
             { icon: Paintbrush, title: "Materials & Construction", items: ["Powder-coated aluminium frames in slim profiles", "Laminated or tempered glass (clear, frosted, tinted)", "Modular gypsum or PUF insulated panels"] },
             { icon: Lightbulb, title: "Integrated Services", items: ["LED lighting with motion sensors at 3000K", "Floor/skirting trunking for power and data", "Concealed HVAC diffusers for ventilation"] },
             { icon: Layout, title: "Ergonomic Elements", items: ["Adjustable desks and durable task chairs", "Under-desk storage and cable management", "Optimized for 60–90 min deep work sessions"] },
@@ -221,7 +221,7 @@ export function CabinsInOfficeContent() {
           </p>
           <div className="grid sm:grid-cols-3 gap-4 mt-6">
             {[
-              { title: "Weather Resistance", desc: "Steel frames and PUF/EPS insulated panels withstand heavy rainfall, strong winds, and extreme temperatures. 15–20+ year lifespan with proper maintenance." },
+              { title: "Weather Resistance", desc: "Steel frames and PUF/EPS insulated panels withstand heavy rainfall, strong winds, and extreme temperatures." },
               { title: "Customization", desc: "From layout and design to materials and finishes — integrated washrooms, kitchens, meeting rooms. Fully self-contained workspaces matching brand identity." },
               { title: "Small Business Ready", desc: "Fast installation, minimal disruption. Easily relocated or expanded as business grows. Energy-efficient systems and eco-friendly materials available." },
             ].map((card, i) => (
