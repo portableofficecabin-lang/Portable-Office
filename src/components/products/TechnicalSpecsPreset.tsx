@@ -72,7 +72,9 @@ interface Props {
 
 export function TechnicalSpecsPreset({
   title = "Technical Specifications & Materials",
-  description = "Portable Office Cabin follows BIS/NBC guidelines and industry best practices for structural design, fabrication, insulation, and safety. Below is our standard premium build preset:",
+  // Default intro no longer claims "follows BIS/NBC guidelines" (nothing on file supports it; owner,
+  // 1 Dec 2026). Since #387 the only page using this default is Prefab Porta Cabin.
+  description = "Below is our standard premium build preset for structural design, fabrication, insulation and safety:",
 }: Props) {
   return (
     <section>
