@@ -24,9 +24,32 @@ const productFor = (sku: string) => {
 describe("product page titles separate from Shopping titles", () => {
   const entries = Object.entries(PRODUCT_PAGE_TITLES);
 
+  /**
+   * The ONE exception (owner, 2026-12-02): Porta Cabin is temporarily held out of the feed until
+   * verified photos of the 40 ft x 12 ft unit exist (merchantFeedPolicy.ts), and keeps its website
+   * title meanwhile so the page does not change. Only this SKU, only while it is held: when the
+   * hold is lifted the SKU is fed again and the exception must be deleted (the test below fails
+   * until it is).
+   */
+  const TEMPORARILY_HELD_WITH_TITLE = new Set(["POC-PC-PORTA"]);
+
   it("only feed-eligible SKUs get a separate website title", () => {
     expect(entries.length).toBeGreaterThan(0);
-    for (const [sku] of entries) expect({ sku, fed: fedSkus.has(sku) }).toEqual({ sku, fed: true });
+    for (const [sku] of entries) {
+      if (TEMPORARILY_HELD_WITH_TITLE.has(sku)) continue;
+      expect({ sku, fed: fedSkus.has(sku) }).toEqual({ sku, fed: true });
+    }
+  });
+
+  it("the temporary title exception covers only Porta Cabin, and only while it is held", () => {
+    expect([...TEMPORARILY_HELD_WITH_TITLE]).toEqual(["POC-PC-PORTA"]);
+    for (const sku of TEMPORARILY_HELD_WITH_TITLE) {
+      // Still a feed-eligible commerce SKU (fixed price, purchasable) …
+      expect({ sku, eligible: feedEligible().some((c) => c.sku === sku) }).toEqual({ sku, eligible: true });
+      // … held back by the policy file — once the hold is removed, delete the exception.
+      expect({ sku, held: !!feedExclusionFor(sku) }).toEqual({ sku, held: true });
+      expect({ sku, hasTitle: !!PRODUCT_PAGE_TITLES[sku] }).toEqual({ sku, hasTitle: true });
+    }
   });
 
   it("every website title is ≤ 60 characters, has no brand suffix and differs from the feed title", () => {
