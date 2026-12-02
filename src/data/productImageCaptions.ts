@@ -174,13 +174,10 @@ export const productGalleryNotes: Record<string, string> = {
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":
     "All images on this page are illustrative renders of steel portable cabins, not photographs of a delivered unit. Doors, windows, colours and finish may differ from the priced 20 × 10 ft build, and furniture shown inside is not included.",
-  // Owner, 2026-12-02: window grills are fitted as standard on both cabins, but no image in either
-  // gallery shows them. The spec rows (products.ts) state the grill; this note is the one visible
-  // place that says the images do not show it. Keyed by slug, so it also shows when an admin DB row
-  // overrides the specification text (POC-PC-20EX has one).
+  // Owner, 2026-12-02: window grills are fitted as standard on the Porta Cabin, but no image in its
+  // gallery shows them. The spec row (products.ts) states the grill; this note is the one visible
+  // place that says the images do not show it.
   "porta-cabin":
-    "Window grills are fitted as standard on this cabin but are not shown in the images on this page.",
-  "executive-portable-cabin-20ft":
     "Window grills are fitted as standard on this cabin but are not shown in the images on this page.",
 };
 
