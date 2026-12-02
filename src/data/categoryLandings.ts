@@ -146,17 +146,17 @@ export interface ResolvedCategoryLanding extends Omit<CategoryLandingCopy, "meta
 const GUIDE = {
   installation: {
     name: "Installation and site preparation",
-    href: "/products/portable-cabin/installation-and-site-preparation",
+    href: "/guides/portable-cabin-installation-and-site-preparation",
     description: "Base, access and crane planning before a unit arrives.",
   },
   transport: {
     name: "Transport and delivery",
-    href: "/products/portable-cabin/transport-and-delivery",
+    href: "/guides/portable-cabin-transport-and-delivery",
     description: "Trucks, cranes and what to check on the route to site.",
   },
   layouts: {
     name: "Layouts and interiors",
-    href: "/products/portable-cabin/layouts-and-interiors",
+    href: "/guides/portable-cabin-layouts-and-interiors",
     description: "Planning desks, partitions, storage and services inside a cabin.",
   },
   insulation: {
@@ -166,7 +166,7 @@ const GUIDE = {
   },
   materials: {
     name: "MS vs PUF panel construction",
-    href: "/products/portable-cabin/materials-ms-vs-puf",
+    href: "/guides/portable-cabin-materials-ms-vs-puf",
     description: "How the two common wall builds differ in heat, cost and life.",
   },
   toiletPantry: {
@@ -176,12 +176,12 @@ const GUIDE = {
   },
   newVsUsed: {
     name: "Buying new vs used",
-    href: "/products/portable-cabin/buying-guide-new-vs-used",
+    href: "/guides/portable-cabin-new-vs-used",
     description: "What to inspect before paying for a second-hand unit.",
   },
   maintenance: {
     name: "Maintenance and lifespan",
-    href: "/products/portable-cabin/maintenance-and-lifespan",
+    href: "/guides/portable-cabin-maintenance-and-lifespan",
     description: "The routine checks that keep a steel structure in service.",
   },
 } satisfies Record<string, LinkItem>;
@@ -224,6 +224,8 @@ export const CATEGORY_LINKS: Record<string, CategoryLinks> = {
       { name: "SIPCOT Hosur", href: "/cities-we-serve/container-office-in-sipcot-hosur" },
       { name: "Bommasandra", href: "/cities-we-serve/container-office-in-bommasandra" },
       { name: "Jigani", href: "/cities-we-serve/container-office-in-jigani" },
+      // Search Console phase (2026-11-27): Hoskote, the second site-office market named in the brief.
+      { name: "Hoskote", href: "/cities-we-serve/container-office-in-hoskote" },
     ],
     guideLinks: [GUIDE.installation, GUIDE.transport, GUIDE.layouts, GUIDE.insulation],
     relatedCategorySlugs: ["container-offices", "portable-cabins", "cargo-storage-shipping-containers"],
@@ -231,12 +233,14 @@ export const CATEGORY_LINKS: Record<string, CategoryLinks> = {
   },
   "security-cabins": {
     locationHeading: "Security cabins by location",
-    // The four promotion pages, then the security-cabin city pages (Krishnagiri, Salem and Shoolagiri, 2026-11-05).
+    // The four promotion pages, then the security-cabin city pages (Krishnagiri, Salem and Shoolagiri, 2026-11-05;
+    // Rajarajeshwari Nagar, 2026-11-18, appended so the live links keep their positions).
     locationLinks: [
       ...promotionLocations("security-cabin"),
       { name: "Krishnagiri", href: "/cities-we-serve/portable-security-cabin-krishnagiri" },
       { name: "Salem", href: "/cities-we-serve/portable-security-cabin-salem" },
       { name: "Shoolagiri", href: "/cities-we-serve/portable-security-cabin-shoolagiri" },
+      { name: "Rajarajeshwari Nagar", href: "/cities-we-serve/portable-security-cabin-rajarajeshwari-nagar" },
     ],
     guideLinks: [GUIDE.materials, GUIDE.insulation, GUIDE.installation],
     relatedCategorySlugs: ["portable-cabins", "site-office-containers"],
@@ -311,6 +315,8 @@ export const CATEGORY_LINKS: Record<string, CategoryLinks> = {
       { name: "Shipping containers on Hennur Road", href: "/cities-we-serve/shipping-container-hennur-road" },
       // Yelahanka storage page (owner brief, 2026-11-16: a link back from the main shipping container page).
       { name: "Shipping containers in Yelahanka", href: "/cities-we-serve/shipping-container-yelahanka" },
+      // Yelahanka New Town storage page (owner brief, 2026-11-19: a link back from the main shipping container page).
+      { name: "Storage containers in Yelahanka New Town", href: "/cities-we-serve/shipping-container-yelahanka-new-town" },
       // Horamavu storage page (owner brief, 2026-11-16: a link back from the main shipping container page).
       { name: "Shipping containers in Horamavu", href: "/cities-we-serve/shipping-container-horamavu" },
       // Kanakapura Road storage page (owner brief, 2026-11-16: a link back from the main shipping container page).
@@ -321,6 +327,94 @@ export const CATEGORY_LINKS: Record<string, CategoryLinks> = {
       { name: "Shipping containers in Ramamurthy Nagar", href: "/cities-we-serve/shipping-container-ramamurthy-nagar" },
       // Hebbal, Bengaluru storage page (owner brief, 2026-11-17: a link back from the main shipping container page).
       { name: "Commercial storage containers in Hebbal, Bengaluru", href: "/cities-we-serve/shipping-container-hebbal-bengaluru" },
+      // Panathur storage page (owner brief, 2026-11-17: a link back from the main shipping container page).
+      { name: "Storage containers in Panathur", href: "/cities-we-serve/shipping-container-panathur" },
+      // Kaggadasapura storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Commercial storage containers in Kaggadasapura", href: "/cities-we-serve/shipping-container-kaggadasapura" },
+      // Banashankari storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Commercial storage containers in Banashankari", href: "/cities-we-serve/shipping-container-banashankari" },
+      // Varthur storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Commercial storage containers in Varthur", href: "/cities-we-serve/shipping-container-varthur" },
+      // Rajajinagar storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Commercial storage containers in Rajajinagar", href: "/cities-we-serve/shipping-container-rajajinagar" },
+      // RR Nagar storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers in RR Nagar", href: "/cities-we-serve/shipping-container-rajarajeshwari-nagar" },
+      // Kasturi Nagar storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers in Kasturi Nagar", href: "/cities-we-serve/shipping-container-kasturi-nagar" },
+      // Yeshwanthpur storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers in Yeshwanthpur", href: "/cities-we-serve/shipping-container-yeshwanthpur" },
+      // Kalyan Nagar storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers in Kalyan Nagar", href: "/cities-we-serve/shipping-container-kalyan-nagar" },
+      // Domlur storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers in Domlur", href: "/cities-we-serve/shipping-container-domlur" },
+      // Vijayanagar, Bengaluru storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers in Vijayanagar, Bengaluru", href: "/cities-we-serve/shipping-container-vijayanagar-bengaluru" },
+      // RT Nagar storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers in RT Nagar", href: "/cities-we-serve/shipping-container-rt-nagar" },
+      // Banaswadi storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers in Banaswadi", href: "/cities-we-serve/shipping-container-banaswadi" },
+      // Kasavanahalli storage page (owner brief, 2026-11-19: a link back from the main shipping container page).
+      { name: "Storage containers in Kasavanahalli", href: "/cities-we-serve/shipping-container-kasavanahalli" },
+      // Bilekahalli storage page (owner brief, 2026-11-19: a link back from the main shipping container page).
+      { name: "Storage containers in Bilekahalli", href: "/cities-we-serve/shipping-container-bilekahalli" },
+      // Begur Road storage page (owner brief, 2026-11-18: a link back from the main shipping container page).
+      { name: "Storage containers on Begur Road", href: "/cities-we-serve/shipping-container-begur-road" },
+      // Chandapura storage page (owner brief, 2026-11-19: a link back from the main shipping container page).
+      { name: "Storage containers in Chandapura", href: "/cities-we-serve/shipping-container-chandapura" },
+      // Malleshwaram storage page (owner brief, 2026-11-19: a link back from the main shipping container page).
+      { name: "Storage containers in Malleshwaram", href: "/cities-we-serve/shipping-container-malleshwaram" },
+      // Vidyaranyapura storage page (owner brief, 2026-11-19: a link back from the main shipping container page).
+      { name: "Storage containers in Vidyaranyapura", href: "/cities-we-serve/shipping-container-vidyaranyapura" },
+      // Kadubeesanahalli storage page (owner brief, 2026-11-21: a link back from the main shipping container page).
+      { name: "Storage containers in Kadubeesanahalli", href: "/cities-we-serve/shipping-container-kadubeesanahalli" },
+      // Jalahalli West storage page (owner brief, 2026-11-21: a link back from the main shipping container page).
+      { name: "Storage containers in Jalahalli West", href: "/cities-we-serve/shipping-container-jalahalli-west" },
+      // Hoskote storage page (owner brief, 2026-11-21: a link back from the main shipping container page).
+      { name: "Storage containers in Hoskote", href: "/cities-we-serve/shipping-container-hoskote" },
+      // Mysore Road storage page (owner brief, 2026-11-21: a link back from the main shipping container page).
+      { name: "Storage containers on Mysore Road", href: "/cities-we-serve/shipping-container-mysore-road" },
+      // Murugeshpalya storage page (owner brief, 2026-11-21: a link back from the main shipping container page).
+      { name: "Storage containers in Murugeshpalya", href: "/cities-we-serve/shipping-container-murugeshpalya" },
+      // Munnekollal storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in Munnekollal", href: "/cities-we-serve/shipping-container-munnekollal" },
+      // Basaveshwara Nagar storage page (owner brief, 2026-11-21: a link back from the main shipping container page).
+      { name: "Storage containers in Basaveshwara Nagar", href: "/cities-we-serve/shipping-container-basaveshwara-nagar" },
+      // Sahakara Nagar storage page (owner brief, 2026-11-21: a link back from the main shipping container page).
+      { name: "Storage containers in Sahakara Nagar", href: "/cities-we-serve/shipping-container-sahakara-nagar" },
+      // Nagarbhavi storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in Nagarbhavi", href: "/cities-we-serve/shipping-container-nagarbhavi" },
+      // TC Palya Road storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers on TC Palya Road", href: "/cities-we-serve/shipping-container-tc-palya-road" },
+      // Kudlu Gate storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in Kudlu Gate", href: "/cities-we-serve/shipping-container-kudlu-gate" },
+      // Sanjaynagar storage page (owner brief, 2026-11-22: a link back from the main shipping container category).
+      { name: "Storage containers in Sanjaynagar", href: "/cities-we-serve/shipping-container-sanjaynagar" },
+      // Mathikere storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in Mathikere", href: "/cities-we-serve/shipping-container-mathikere" },
+      // Singasandra storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in Singasandra", href: "/cities-we-serve/shipping-container-singasandra" },
+      // Shigehalli storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in Shigehalli", href: "/cities-we-serve/shipping-container-shigehalli" },
+      // New Thippasandra storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in New Thippasandra", href: "/cities-we-serve/shipping-container-new-thippasandra" },
+      // HRBR Layout storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in HRBR Layout", href: "/cities-we-serve/shipping-container-hrbr-layout" },
+      // Kodigehalli storage page (owner brief, 2026-11-22: a link back from the main shipping container page).
+      { name: "Storage containers in Kodigehalli", href: "/cities-we-serve/shipping-container-kodigehalli" },
+      // Kengeri storage page (owner brief, 2026-11-25: a link back from the main shipping container page).
+      { name: "Storage containers in Kengeri", href: "/cities-we-serve/shipping-container-kengeri" },
+      // Channasandra storage page (owner brief, 2026-11-25: a link back from the main shipping container page).
+      { name: "Storage containers in Channasandra", href: "/cities-we-serve/shipping-container-channasandra" },
+      // Nagavara storage page (owner brief, 2026-11-25: a link back from the main shipping container page).
+      { name: "Storage containers in Nagavara", href: "/cities-we-serve/shipping-container-nagavara" },
+      // SMV Layout storage page (owner brief, 2026-11-25: a link back from the main shipping container page).
+      { name: "Storage containers in SMV Layout", href: "/cities-we-serve/shipping-container-vishweshwaraiah-layout" },
+      // Babusapalya storage page (owner brief, 2026-11-25: a link back from the main shipping container page).
+      { name: "Storage containers in Babusapalya", href: "/cities-we-serve/shipping-container-babusa-palya" },
+      // Frazer Town page (owner brief, 2026-11-25, §21: the brief's anchor, from the main shipping container page).
+      { name: "Shipping containers in Frazer Town", href: "/cities-we-serve/shipping-container-frazer-town" },
+      // Richmond Town page (owner brief, 2026-11-25, §28: the brief's category anchor).
+      { name: "Shipping containers in Richmond Town", href: "/cities-we-serve/shipping-container-richmond-town" },
       // Kundalahalli storage page (owner brief, 2026-11-17: a link back from the main shipping container page).
       { name: "Shipping containers in Kundalahalli", href: "/cities-we-serve/shipping-container-kundalahalli" },
     ],

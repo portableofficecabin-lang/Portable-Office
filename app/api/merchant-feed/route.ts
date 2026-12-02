@@ -10,6 +10,7 @@ import { SHIPPING_ZONES, DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { getBestProductImage } from "@/data/productImages";
 import { excludedSkus, feedExclusionFor, feedImageDropsFor } from "@/data/merchantFeedPolicy";
+import { conditionFor } from "@/data/productCondition";
 
 /**
  * ══════════════════════════════════════════════════════════════════════════════════════
@@ -583,7 +584,7 @@ ${additional ? `${additional}\n` : ""}      <g:availability>${commerce.feedAvail
       <g:price>${listPrice}</g:price>
 ${salePrice ? `      <g:sale_price>${salePrice}</g:sale_price>\n` : ""}      <g:brand>${xmlEscape(BRAND)}</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:condition>new</g:condition>
+      <g:condition>${conditionFor(commerce.sku)}</g:condition>
 ${grouping}      <g:product_type>${xmlEscape(commerce.productType)}</g:product_type>
       <g:google_product_category>${xmlEscape(commerce.googleProductCategory)}</g:google_product_category>
 ${specAttributes(product, variantHit)}      <g:min_handling_time>${DISPATCH_WORKING_DAYS.min}</g:min_handling_time>

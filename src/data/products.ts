@@ -1,13 +1,9 @@
 import officePortableCabinMain from "@/assets/products/office-portable-cabin-main.webp";
 import labourHutmentsMain from "@/assets/products/labour-hutments-staff-accommodation-1.webp";
-// Labour Colony gallery (product id 40): the existing aerial image (already the live
-// main image, via the single-image map in productImages.ts) followed by four
-// owner-supplied site photos of real prefab labour colonies. Five images total.
-import labourColonyAerial from "@/assets/products/labour-colony-aerial.png";
+// Labour Colony gallery (product id 40): only the image of the block sold (owner, 1 Dec 2026).
+// The whole-camp images (labour-colony-aerial.png, -new-2, -new-3) and the roofless cutaway
+// (-new-4) stay in src/assets/products/ but are not in this product's gallery.
 import labourColonyNew1 from "@/assets/products/labour-colony-new-1.webp";
-import labourColonyNew2 from "@/assets/products/labour-colony-new-2.webp";
-import labourColonyNew3 from "@/assets/products/labour-colony-new-3.webp";
-import labourColonyNew4 from "@/assets/products/labour-colony-new-4.webp";
 // Standard size variants. productFamilies.ts imports only TYPES from here, so there is no
 // runtime cycle — see the COMMERCE BRIDGE note in that file.
 import { getVariantById, variantAsProduct } from "@/data/productFamilies";
@@ -591,12 +587,16 @@ export const products: Product[] = [
       "Common sitting area",
       "Emergency exit on both ends",
     ],
+    // First image = the owner-approved Google Shopping photo (#388): the single 40 ft x 10 ft
+    // metal-clad cabin with no printed text (owner, 1 Dec 2026). "-front" (a timber garden pod, a
+    // different model) is NOT in this gallery or its structured data; the file stays in
+    // public/images/products/ (product cards and the cart thumbnail still use it via
+    // productImages.ts, left for a separate review).
     images: [
-      "/images/products/portable-cabin-40ft-bunkhouse-front.webp",
+      "/images/products/portable-cabin-40ft-bunkhouse-side.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-angle.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-dimensions.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-rear-utilities.webp",
-      "/images/products/portable-cabin-40ft-bunkhouse-side.webp",
     ],
     price: 965000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -613,12 +613,14 @@ export const products: Product[] = [
     shortDescription: "Portable, prefabricated modular cabin for offices, accommodation & more",
     specifications: [
       { label: "Dimensions", value: "L 40ft x W 12ft x H 9ft" },
-      { label: "Frame", value: "BIS-certified MS steel (ISMC, RHS, SHS)" },
+      { label: "Frame", value: "MS steel (ISMC, RHS, SHS)" },
       { label: "Wall Panels", value: "40–50mm PUF/EPS/Rockwool sandwich panels" },
       { label: "Roofing", value: "Sloped PPGI sheets or insulated panels" },
       { label: "Flooring", value: "16–19mm marine plywood with vinyl/laminate" },
       { label: "Doors", value: "Powder-coated steel or flush doors" },
-      { label: "Windows", value: "Aluminium or uPVC with MS grills" },
+      // Grills confirmed standard by the owner (2026-12-02). That the gallery images do not show
+      // them is said once, in the gallery note (productGalleryNotes), not in this spec row.
+      { label: "Windows", value: "Aluminium or uPVC with MS grills (fitted as standard)" },
       { label: "Electrical", value: "MCB-protected circuits, LED lights, AC provision" },
       { label: "Lifespan", value: "15–25 years with proper maintenance" },
     ],
@@ -630,12 +632,16 @@ export const products: Product[] = [
       "70–80% less construction waste",
       "Fully customizable layouts and finishes",
     ],
+    // Four of the five are EDITED renders (owner, 2026-12-02): the lettering on a third-party-style
+    // wall nameplate is blurred so the plate reads blank; nothing else in the image changed. They are
+    // served under new "-v2" file names, so no browser, server or Merchant cache can keep showing the
+    // old version under the same URL. The original files stay in public/images/products unchanged.
     images: [
-      "/images/products/porta-cabin-front.webp",
+      "/images/products/porta-cabin-front-v2.webp",
       "/images/products/porta-cabin-side.webp",
-      "/images/products/porta-cabin-rear.webp",
-      "/images/products/porta-cabin-interior-office.webp",
-      "/images/products/porta-cabin-interior-kitchen.webp",
+      "/images/products/porta-cabin-rear-v2.webp",
+      "/images/products/porta-cabin-interior-office-v2.webp",
+      "/images/products/porta-cabin-interior-kitchen-v2.webp",
     ],
     price: 1400000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -669,12 +675,19 @@ export const products: Product[] = [
       "Integrates solar panels, LED & energy-efficient systems",
       "Wind-resistant, weatherproof all-steel construction",
     ],
+    // 2026-12-01 owner decision: the previous five renders showed a dark timber/composite-clad
+    // garden module, not an MS steel container office. These owner-supplied steel container-office
+    // images show the right construction but a standard container body, not the 25 × 14 ft unit,
+    // so each is labelled "Illustrative example" with a gallery note (productImageCaptions.ts) and
+    // shown whole (productGalleryFit "contain"), as on the MS Container Office Cabin page. They are
+    // not grounds for releasing POC-CO-GEN to the Merchant feed (merchantFeedPolicy.ts): that still
+    // needs a photograph of an actual 25 × 14 ft unit.
     images: [
-      "/images/products/container-office-front.webp",
-      "/images/products/container-office-side.webp",
-      "/images/products/container-office-rear.webp",
-      "/images/products/container-office-interior-meeting.webp",
-      "/images/products/container-office-interior-lounge.webp",
+      "/images/products/container-office-3.webp",
+      "/images/products/container-office-5.webp",
+      "/images/products/container-office-2.webp",
+      "/images/products/container-office-1.webp",
+      "/images/products/container-office-4.webp",
     ],
     price: 1200000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -1085,7 +1098,6 @@ export const products: Product[] = [
       { label: "Doors", value: "Powder-coated steel or flush doors" },
       { label: "Windows", value: "Aluminium sliding with security grills" },
       { label: "Electrical", value: "Plug-and-play fittings, MCB protected" },
-      { label: "Wind Resistance", value: "Up to 180 km/h" },
       { label: "Acoustic Insulation", value: "Up to 40dB noise reduction" },
       { label: "Lifespan", value: "20+ years with low maintenance" },
     ],
@@ -1233,22 +1245,22 @@ export const products: Product[] = [
     name: "Prefab Porta Cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
-    description: "Complete prefab porta cabin solutions for India — factory-fabricated modular buildings with MS steel frameworks and insulated sandwich panels. 40–60% cheaper than RCC construction with 15–25+ year service life. Available in sizes from 80 sq ft security cabins to 800 sq ft offices and G+1 labour colonies.",
+    description: "Complete prefab porta cabin solutions for India — factory-fabricated modular buildings with MS steel frameworks and insulated sandwich panels. 40–60% cheaper than RCC construction. Available in sizes from 80 sq ft security cabins to 800 sq ft offices and G+1 labour colonies.",
     shortDescription: "Factory-built porta cabin with MS frame and insulated panels for site offices, accommodation & storage",
     specifications: [
       { label: "Frame", value: "MS structural sections (ISMC/ISMB), 4mm thickness with epoxy/anti-rust coating" },
       { label: "Panels", value: "50–75mm PUF/EPS/Rockwool sandwich panels, fire-rated options available" },
       { label: "Sizes", value: "8x10 ft to 20x40 ft (80–800 sq ft), custom sizes available" },
       { label: "Flooring", value: "18mm cement board or marine plywood with vinyl/tile finish" },
-      { label: "Wind Load", value: "Designed per IS 875 (150–200 km/h for coastal areas)" },
       { label: "Installation", value: "Optional — added at checkout" },
-      { label: "Service Life", value: "15–25+ years with proper maintenance" },
-      { label: "Relocations", value: "5–10 times without structural degradation" },
+      // "Wind Load", "Service Life" and "Relocations" were removed (owner, 2026-11-30, #361): no
+      // record supports them (initial import, 2026-06-16). Five rows remain, so no unsupported row
+      // can move up into the Shopping highlights.
     ],
     features: [
       "40–60% lower cost than conventional RCC construction with minimal waste",
       "Far less time on site than traditional buildings",
-      "Relocatable 5–10 times over lifespan with bolted joint assembly",
+      "Relocatable with bolted joint assembly",
       "PUF insulation reduces AC loads by up to 30% in extreme heat",
       "90% recyclable materials with zero construction debris",
       "Available as site offices, bunkhouses, security cabins, prefab homes, and G+1 colonies",
@@ -1268,7 +1280,7 @@ export const products: Product[] = [
     description: "Prefabricated labor hutments for construction sites, infrastructure projects, and industrial locations. PUF/EPS insulated panels, galvanized steel frames, move-in ready with electrical and sanitary fixtures. G+1/G+2 configurations for 50–1,000+ workers.",
     shortDescription: "Prefab worker accommodation with insulated panels and steel frames for construction and industrial sites",
     specifications: [
-      { label: "Structure", value: "Galvanized steel frames, wind resistance up to 150 km/h, seismic zones III–IV" },
+      { label: "Structure", value: "Galvanized steel frames" },
       { label: "Panels", value: "30–60mm PUF/EPS insulated sandwich panels" },
       { label: "Worker Density", value: "6–12 workers per room with bunk beds" },
       { label: "Configurations", value: "Single-story, G+1, G+2 with staircases and corridors" },
@@ -1308,7 +1320,6 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF/EPS/Rockwool – R-values up to 30" },
       { label: "Windows", value: "Powder-coated Aluminum or UPVC" },
       { label: "Electrical", value: "Pre-wired with MCBs, LED lighting, split AC provision" },
-      { label: "Wind Resistance", value: "Up to 150 km/h (container-based)" },
       { label: "Service Life", value: "10-25 years with basic maintenance" },
       { label: "Installation", value: "Optional — added at checkout" },
       { label: "Warranty", value: "As per our published warranty policy (structural cover by material)" },
@@ -1447,7 +1458,7 @@ export const products: Product[] = [
     // Renamed + explicit slug (Aug 2026 GMC correction): distinct configuration per city SKU,
     // URL unchanged. Same pattern for the five sibling city products below.
     name: "Used 20 ft Shipping Container (As-Is Grade)",
-    slug: "shipping-container-in-kormangala",
+    slug: "used-20ft-shipping-container-as-is-grade", // was "shipping-container-in-kormangala" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
@@ -1455,12 +1466,9 @@ export const products: Product[] = [
     shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–15 working days when bought online.",
     description: "Portable Office Cabin sells this used 20 ft Corten steel shipping container in as-is grade online at one fixed price, GST included, for storage and offices. Fitted offices, cafés, homes and other conversions are quoted separately to your specification. Our Bangalore office and our Tamil Nadu factory near Hosur handle dispatch and after-sales support.",
     specifications: [
-      { label: "Sizes Available", value: "20 ft, 40 ft standard & high cube" },
-      { label: "Grades", value: "Cargo-worthy, WWT, refurbished, one-trip" },
-      { label: "Insulation", value: "PUF panels 50–100 mm" },
-      { label: "AC Provision", value: "1.5–2 ton split AC" },
-      { label: "Acoustic Reduction", value: "Up to 40 dB" },
-      { label: "Delivery Area", value: "Koramangala 1st–8th Block, HSR Layout, Ejipura, Domlur" },
+      { label: "Size", value: "20 ft" },
+      { label: "Grade", value: "As-is" },
+      { label: "Material", value: "Corten steel" },
       { label: "Dispatch Time", value: "7–15 working days (bought online); custom builds per written quotation" },
     ],
     features: [
@@ -1486,7 +1494,7 @@ export const products: Product[] = [
     id: "30",
     sku: "POC-SC-KRSH",
     name: "Refurbished 20 ft Shipping Container (Premium)",
-    slug: "shipping-container-in-krishnagiri",
+    slug: "refurbished-20ft-shipping-container-premium", // was "shipping-container-in-krishnagiri" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers in Krishnagiri — storage, site offices, container homes, cafés & labour camps with delivery across Hosur, Rayakottai & Dharmapuri.",
@@ -1523,19 +1531,15 @@ export const products: Product[] = [
     id: "31",
     sku: "POC-SC-SIPCOT",
     name: "Refurbished 20 ft Shipping Container (Industrial)",
-    slug: "shipping-container-in-sipcot",
+    slug: "refurbished-20ft-shipping-container-industrial", // was "shipping-container-in-sipcot" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers for SIPCOT industrial estates — storage, site offices, labour colonies & security cabins across Sriperumbudur, Oragadam, Hosur & Gummidipoondi.",
     description: "Portable Office Cabin manufactures and supplies shipping containers and container-based structures designed specifically for SIPCOT industrial estates across Tamil Nadu. From storage containers and site offices to prefab labour colonies and security cabins, we serve automotive, electronics, FMCG, and engineering companies in Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur, with 7–15 working-day dispatch for units bought online and estate-to-estate relocation support.",
     specifications: [
-      { label: "Sizes Available", value: "20 ft, 40 ft standard & high cube" },
-      { label: "Container Types", value: "Dry, insulated, modified, high cube" },
-      { label: "Insulation", value: "PUF panels 50–100 mm" },
-      { label: "AC Provision", value: "1.5–2 ton split AC" },
-      { label: "Service Area", value: "All SIPCOT estates — Sriperumbudur, Oragadam, Hosur, Gummidipoondi, Ranipet" },
+      { label: "Size", value: "20 ft" },
+      { label: "Grade", value: "Refurbished (Industrial)" },
       { label: "Dispatch Time", value: "7–15 working days (bought online)" },
-      { label: "Design Life", value: "20–25 years with maintenance" },
     ],
     features: [
       "20 ft and 40 ft ISO containers — standard and high cube",
@@ -1560,7 +1564,7 @@ export const products: Product[] = [
     id: "32",
     sku: "POC-SC-CHN",
     name: "Used 20 ft Shipping Container (WWT)",
-    slug: "shipping-container-in-chennai",
+    slug: "used-20ft-shipping-container-wind-water-tight", // was "shipping-container-in-chennai" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers in Chennai — storage, offices, homes, cafés & labour camps, dispatched within 7–15 working days when bought online.",
@@ -1598,7 +1602,7 @@ export const products: Product[] = [
     id: "33",
     sku: "POC-SC-NRSP",
     name: "Refurbished 20 ft Shipping Container",
-    slug: "shipping-container-in-narsapura-industrial",
+    slug: "refurbished-20ft-shipping-container", // was "shipping-container-in-narsapura-industrial" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     description: "Shipping containers for Narsapura Industrial Area — storage, offices, labour colonies, and modular solutions for KIADB plots along NH-75. New, used, and refurbished units from 10 ft to 40 ft with customization for Honda, Volvo, and Lumax corridor factories.",
@@ -1633,7 +1637,7 @@ export const products: Product[] = [
     id: "34",
     sku: "POC-SC-PNYA",
     name: "Used 20 ft Shipping Container (Cargo-Worthy)",
-    slug: "shipping-container-in-peenya-industrial",
+    slug: "used-20ft-shipping-container-cargo-worthy", // was "shipping-container-in-peenya-industrial" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     description: "Shipping containers for Peenya Industrial Area, Bengaluru — new and used 20 ft & 40 ft ISO units for storage, container offices, security cabins, labour accommodation, and modular conversions. Supplied across all four phases of Asia's largest industrial hub.",
@@ -1745,7 +1749,7 @@ export const products: Product[] = [
     specifications: [
       { label: "Sizes Available", value: "20ft x 8ft (this listing); 10ft / 40ft on quotation" },
       { label: "Material", value: "Corten Steel or Mild Steel (IS 2062)" },
-      { label: "Paint System", value: "Epoxy primer 80μm + PU topcoat 60μm, 5000hr salt spray" },
+      { label: "Paint System", value: "Epoxy primer + PU topcoat" },
       { label: "Colour Options", value: "RAL 3015 Light Pink, Pantone Hot Pink, Custom Brand Match" },
       { label: "Floor Load", value: "250–500 kg/sqm" },
       { label: "20ft Volume", value: "~33 cubic metres" },
@@ -1758,7 +1762,7 @@ export const products: Product[] = [
       "Same ISO-grade structural strength as regular shipping containers",
       "Available as shops, cafés, offices, homes, security cabins, and washroom blocks",
       "Customisable in RAL 3015, Pantone hot pink, or brand-matched shades",
-      "Used container conversions available at 20–30% lower cost",
+      "This listing is a used (second-hand) 20 ft × 8 ft container, finished in pink",
       "Rental option available for events and campaigns — quoted monthly",
       "PAN-India delivery with hydra crane setup and installation support",
     ],
@@ -1827,7 +1831,6 @@ export const products: Product[] = [
       { label: "Structural System", value: "Steel framework, PEB structures, containerized modules" },
       { label: "Wall/Roof Panels", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
       { label: "Insulation", value: "40–60 mm PUF for hot and coastal climates" },
-      { label: "Wind Resistance", value: "Up to 44 m/s" },
       { label: "Installation", value: "On-site time depends on the camp size, layout and site readiness" },
       { label: "Cost Savings", value: "20–40% lower than conventional RCC construction" },
       { label: "Compliance", value: "BIS, NBC 2016, BOCW Act, EHS/ESG guidelines" },
@@ -1884,16 +1887,10 @@ export const products: Product[] = [
       "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards",
       "Pan-India delivery across Mumbai, Ahmedabad, Hyderabad, Kanpur, and 20+ states with after-sales support",
     ],
-    // Five-image gallery. The page previously fell back to a single image because this
-    // array was empty (see galleryImages in ProductDetailServer) — these five assets
-    // were already in the repo but only the aerial one was ever reachable.
-    images: [
-      labourColonyAerial,
-      labourColonyNew1,
-      labourColonyNew2,
-      labourColonyNew3,
-      labourColonyNew4,
-    ],
+    // Only the image that represents the block sold (owner, 1 Dec 2026): the owner-approved Google
+    // Shopping photo (#388), ONE 80 ft x 24 ft G+2 block. The whole-camp images and the cutaway
+    // are not in this gallery or its structured data (files kept; see the import note above).
+    images: [labourColonyNew1],
     price: 4200000,
     priceLabel: "Starting Price (GST & Transport Extra)",
     featured: true,
