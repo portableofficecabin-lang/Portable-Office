@@ -162,6 +162,20 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "(or give them distinct priced configurations) and remove this entry.",
   },
 
+  /* POC-PC-PORTA (Porta Cabin, 40 ft x 12 ft x 9 ft, ₹16,52,000 incl. GST) — TEMPORARY HOLD, owner
+   * 2026-12-02. Every image of it is a render (the four nameplate-blurred "-v2" files from #396 and
+   * porta-cabin-side.webp). They show a single-storey studio about 20–25 ft long, not the 40 ft x
+   * 12 ft MS cabin the listing sells, and no verified photograph of the actual unit exists yet.
+   * Feed-only: the product page, gallery, structured data, price, Add to Cart and website title
+   * (productPageTitles.ts) are unchanged. Delete this entry once verified photos of the 40 ft x
+   * 12 ft cabin are in its gallery. */
+  "POC-PC-PORTA": {
+    category: "image-policy",
+    reason:
+      "TEMPORARY: no verified photo of the actual 40 ft x 12 ft cabin; the renders show a smaller "
+      + "single-storey studio. Supply photos of the real unit, put them in the gallery, then remove this entry.",
+  },
+
   /* POC-CSO-4010 (Container Site Office, 40 ft x 10 ft, 15 workstations) — RELEASED to the feed.
    * It was held as "manual-submission": the owner had submitted it to Merchant Center by hand.
    * Checked 2026-11-30 against all four release checks above: one configuration at one fixed
