@@ -234,7 +234,9 @@ export const products: Product[] = [
       { label: "Wall Panels", value: "50mm PUF Insulated" },
       { label: "Flooring", value: "18mm Marine Plywood" },
       { label: "Electrical", value: "Complete wiring with MCB" },
-      { label: "Windows", value: "Sliding aluminum with grill" },
+      // Grills confirmed standard by the owner (2026-12-02). That the gallery images do not show
+      // them is said once, in the gallery note (productGalleryNotes), not in this spec row.
+      { label: "Windows", value: "Sliding aluminum with grill (fitted as standard)" },
     ],
     features: [
       "Handles monsoon and summer heat well",
@@ -447,12 +449,15 @@ export const products: Product[] = [
       "Attached washroom option",
       "Reception counter can be added",
     ],
+    // First image = main image (product page, structured data, Merchant feed). The front photo
+    // shows children's toys in the foreground, which is wrong for an office product, so it moves
+    // from first to last (owner, 2026-12-02). No image is removed.
     images: [
-      "/images/products/modern-container-office-40ft-front.webp",
-      "/images/products/modern-container-office-40ft-installation.webp",
       "/images/products/modern-container-office-40ft-left-back.webp",
+      "/images/products/modern-container-office-40ft-installation.webp",
       "/images/products/modern-container-office-40ft-left-side.webp",
       "/images/products/modern-container-office-40ft-right-side.webp",
+      "/images/products/modern-container-office-40ft-front.webp",
     ],
     price: 1600000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -618,7 +623,9 @@ export const products: Product[] = [
       { label: "Roofing", value: "Sloped PPGI sheets or insulated panels" },
       { label: "Flooring", value: "16–19mm marine plywood with vinyl/laminate" },
       { label: "Doors", value: "Powder-coated steel or flush doors" },
-      { label: "Windows", value: "Aluminium or uPVC with MS grills" },
+      // Grills confirmed standard by the owner (2026-12-02). That the gallery images do not show
+      // them is said once, in the gallery note (productGalleryNotes), not in this spec row.
+      { label: "Windows", value: "Aluminium or uPVC with MS grills (fitted as standard)" },
       { label: "Electrical", value: "MCB-protected circuits, LED lights, AC provision" },
       { label: "Lifespan", value: "15–25 years with proper maintenance" },
     ],
