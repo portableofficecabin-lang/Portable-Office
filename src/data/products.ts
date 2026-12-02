@@ -1,13 +1,9 @@
 import officePortableCabinMain from "@/assets/products/office-portable-cabin-main.webp";
 import labourHutmentsMain from "@/assets/products/labour-hutments-staff-accommodation-1.webp";
-// Labour Colony gallery (product id 40): the existing aerial image (already the live
-// main image, via the single-image map in productImages.ts) followed by four
-// owner-supplied site photos of real prefab labour colonies. Five images total.
-import labourColonyAerial from "@/assets/products/labour-colony-aerial.png";
+// Labour Colony gallery (product id 40): only the image of the block sold (owner, 1 Dec 2026).
+// The whole-camp images (labour-colony-aerial.png, -new-2, -new-3) and the roofless cutaway
+// (-new-4) stay in src/assets/products/ but are not in this product's gallery.
 import labourColonyNew1 from "@/assets/products/labour-colony-new-1.webp";
-import labourColonyNew2 from "@/assets/products/labour-colony-new-2.webp";
-import labourColonyNew3 from "@/assets/products/labour-colony-new-3.webp";
-import labourColonyNew4 from "@/assets/products/labour-colony-new-4.webp";
 // Standard size variants. productFamilies.ts imports only TYPES from here, so there is no
 // runtime cycle — see the COMMERCE BRIDGE note in that file.
 import { getVariantById, variantAsProduct } from "@/data/productFamilies";
@@ -591,12 +587,16 @@ export const products: Product[] = [
       "Common sitting area",
       "Emergency exit on both ends",
     ],
+    // First image = the owner-approved Google Shopping photo (#388): the single 40 ft x 10 ft
+    // metal-clad cabin with no printed text (owner, 1 Dec 2026). "-front" (a timber garden pod, a
+    // different model) is NOT in this gallery or its structured data; the file stays in
+    // public/images/products/ (product cards and the cart thumbnail still use it via
+    // productImages.ts, left for a separate review).
     images: [
-      "/images/products/portable-cabin-40ft-bunkhouse-front.webp",
+      "/images/products/portable-cabin-40ft-bunkhouse-side.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-angle.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-dimensions.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-rear-utilities.webp",
-      "/images/products/portable-cabin-40ft-bunkhouse-side.webp",
     ],
     price: 965000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -1874,16 +1874,10 @@ export const products: Product[] = [
       "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards",
       "Pan-India delivery across Mumbai, Ahmedabad, Hyderabad, Kanpur, and 20+ states with after-sales support",
     ],
-    // Five-image gallery. The page previously fell back to a single image because this
-    // array was empty (see galleryImages in ProductDetailServer) — these five assets
-    // were already in the repo but only the aerial one was ever reachable.
-    images: [
-      labourColonyAerial,
-      labourColonyNew1,
-      labourColonyNew2,
-      labourColonyNew3,
-      labourColonyNew4,
-    ],
+    // Only the image that represents the block sold (owner, 1 Dec 2026): the owner-approved Google
+    // Shopping photo (#388), ONE 80 ft x 24 ft G+2 block. The whole-camp images and the cutaway
+    // are not in this gallery or its structured data (files kept; see the import note above).
+    images: [labourColonyNew1],
     price: 4200000,
     priceLabel: "Starting Price (GST & Transport Extra)",
     featured: true,
