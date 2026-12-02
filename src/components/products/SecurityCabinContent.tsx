@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Can security cabins be relocated?",
-    a: "Yes. MS portable security cabins feature forklift pockets and lifting hooks for easy relocation. Transport and crane setup for a later move are arranged and quoted separately at the time. Cabins can be safely relocated 4–6 times with structural integrity checks."
+    a: "Yes. MS portable security cabins feature forklift pockets and lifting hooks for easy relocation. Transport and crane setup for a later move are arranged and quoted separately at the time. Relocation depends on the cabin’s condition, lifting points, and site access. Contact us to confirm whether your cabin can be moved."
   },
   {
     q: "Do I need permissions to install a security cabin?",
