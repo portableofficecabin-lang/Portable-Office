@@ -618,7 +618,9 @@ export const products: Product[] = [
       { label: "Roofing", value: "Sloped PPGI sheets or insulated panels" },
       { label: "Flooring", value: "16–19mm marine plywood with vinyl/laminate" },
       { label: "Doors", value: "Powder-coated steel or flush doors" },
-      { label: "Windows", value: "Aluminium or uPVC with MS grills" },
+      // Grills confirmed standard by the owner (2026-12-02). That the gallery images do not show
+      // them is said once, in the gallery note (productGalleryNotes), not in this spec row.
+      { label: "Windows", value: "Aluminium or uPVC with MS grills (fitted as standard)" },
       { label: "Electrical", value: "MCB-protected circuits, LED lights, AC provision" },
       { label: "Lifespan", value: "15–25 years with proper maintenance" },
     ],
@@ -630,12 +632,16 @@ export const products: Product[] = [
       "70–80% less construction waste",
       "Fully customizable layouts and finishes",
     ],
+    // Four of the five are EDITED renders (owner, 2026-12-02): the lettering on a third-party-style
+    // wall nameplate is blurred so the plate reads blank; nothing else in the image changed. They are
+    // served under new "-v2" file names, so no browser, server or Merchant cache can keep showing the
+    // old version under the same URL. The original files stay in public/images/products unchanged.
     images: [
-      "/images/products/porta-cabin-front.webp",
+      "/images/products/porta-cabin-front-v2.webp",
       "/images/products/porta-cabin-side.webp",
-      "/images/products/porta-cabin-rear.webp",
-      "/images/products/porta-cabin-interior-office.webp",
-      "/images/products/porta-cabin-interior-kitchen.webp",
+      "/images/products/porta-cabin-rear-v2.webp",
+      "/images/products/porta-cabin-interior-office-v2.webp",
+      "/images/products/porta-cabin-interior-kitchen-v2.webp",
     ],
     price: 1400000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
