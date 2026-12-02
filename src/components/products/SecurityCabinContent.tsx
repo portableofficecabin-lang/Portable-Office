@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: "How long does a security cabin last?",
-    a: "MS cabins last 10–15 years with periodic repainting. GI cabins serve 12–18 years with minimal maintenance. Steel and container-based units can last 15–25 years. FRP cabins offer 15+ years with virtually no corrosion maintenance required."
+    a: "Service life depends on the material, the site conditions and how the cabin is maintained. MS cabins need periodic repainting; GI resists corrosion better in coastal or high-rainfall areas; FRP needs virtually no corrosion maintenance."
   },
   {
     q: "Can security cabins be air-conditioned?",

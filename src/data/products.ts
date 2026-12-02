@@ -1366,7 +1366,7 @@ export const products: Product[] = [
       "Anti-skid flooring with FRP coating",
       "Pre-wired electrical with MCB protection and AC provision",
       "Forklift pockets and lifting hooks for easy relocation",
-      "Powder-coated exterior for 10–15 year rust protection",
+      "Powder-coated exterior",
       "Custom branding, corporate colours, and logo panels",
       "Police booth, toll booth, and container office variants",
       "Pan-India delivery; dispatched within 7–15 working days",
