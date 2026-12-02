@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { type Product } from "@/data/products";
 import { getProductSEO } from "@/data/productSEO";
 import { getBestProductImage } from "@/data/productImages";
+import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 import { getCommerce, isPurchasable, priceUnitSuffix, type ProductCommerce } from "@/data/productCommerce";
 import { productPageTitleFor } from "@/data/productPageTitles";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
@@ -128,7 +129,8 @@ export function buildProductPageMetadata(product: Product, path: string): Metada
     description,
     keywords: seo.keywords,
     path,
-    image: primaryImageFor(product),
+    // No photograph of the unit sold (productImageDisclosure.ts): no social image at all.
+    image: hasExactProductPhoto(product) ? primaryImageFor(product) : null,
     imageAlt: commerce?.h1Title || product.name,
     ogType: "website",
   });

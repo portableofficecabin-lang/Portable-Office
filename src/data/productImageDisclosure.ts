@@ -20,6 +20,8 @@ export interface ImageDisclosure {
 }
 
 export const RENDER_LABEL = "Illustrative render";
+/** Label for an image of a similar unit, not the unit sold (productImageCaptions.ts uses the same text). */
+export const EXAMPLE_LABEL = "Illustrative example";
 
 export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
   // Site office containers
@@ -44,7 +46,31 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     label: RENDER_LABEL,
   },
   "security-cabin-residential-gate.webp": { alt: "Illustrative render of a glazed security cabin", label: RENDER_LABEL },
+  // Container Office, 25 ft x 14 ft (id 10). Its card image is one of the owner-supplied steel
+  // container-office images: the right construction but a standard container body, not the unit
+  // sold (owner, 2026-12-01). Same alt text as its gallery entry in productImageCaptions.ts.
+  "container-office-3.webp": {
+    alt: "Illustrative example of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
+    label: EXAMPLE_LABEL,
+  },
 };
+
+/**
+ * Products with NO photograph of the unit actually sold (owner, 2026-12-01). Their pages show
+ * labelled illustrative examples only, and NO image is published as the product's own photo:
+ * not in the Product / ProductGroup JSON-LD, not as og:image / twitter:image, and not as the cart
+ * thumbnail. The Merchant feed holds them out separately (merchantFeedPolicy.ts). Keyed by the
+ * catalogue id and the SKU, as productImages.ts is.
+ *
+ * POC-CO-GEN leaves this list only when the owner supplies a verified photograph of the actual
+ * 25 ft x 14 ft MS steel unit.
+ */
+const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN"]);
+
+/** False when the product has no photograph of the unit sold, so no image may stand for it. */
+export function hasExactProductPhoto(product: { id: string; sku?: string | null }): boolean {
+  return !NO_EXACT_PRODUCT_PHOTO.has(product.id) && !(product.sku && NO_EXACT_PRODUCT_PHOTO.has(product.sku));
+}
 
 /**
  * File basename of an image URL or path, without a query string and without the content hash Next
