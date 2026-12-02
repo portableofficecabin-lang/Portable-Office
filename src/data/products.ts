@@ -1396,7 +1396,6 @@ export const products: Product[] = [
       { label: "Lighting", value: "LED with motion sensors, 3000K warm tone" },
       { label: "Size Range", value: "1 m² phone booth to 18+ m² executive cabin" },
       { label: "Installation", value: "Depends on the number of cabins and the office layout" },
-      { label: "Service Life", value: "15–20+ years with proper maintenance" },
     ],
     features: [
       "Single or double-glazed glass options",

@@ -50,7 +50,7 @@ const faqs = [
   },
   {
     q: "Are prefab office cabins weather-resistant?",
-    a: "Yes. Built with steel frames and insulated panels (PUF or EPS), prefab offices withstand heavy rainfall, strong winds, and extreme temperatures. With proper maintenance, they last 15–20+ years."
+    a: "Yes. Built with steel frames and insulated panels (PUF or EPS), prefab offices withstand heavy rainfall, strong winds, and extreme temperatures."
   },
   {
     q: "Can small businesses benefit from modular offices?",
@@ -221,7 +221,7 @@ export function CabinsInOfficeContent() {
           </p>
           <div className="grid sm:grid-cols-3 gap-4 mt-6">
             {[
-              { title: "Weather Resistance", desc: "Steel frames and PUF/EPS insulated panels withstand heavy rainfall, strong winds, and extreme temperatures. 15–20+ year lifespan with proper maintenance." },
+              { title: "Weather Resistance", desc: "Steel frames and PUF/EPS insulated panels withstand heavy rainfall, strong winds, and extreme temperatures." },
               { title: "Customization", desc: "From layout and design to materials and finishes — integrated washrooms, kitchens, meeting rooms. Fully self-contained workspaces matching brand identity." },
               { title: "Small Business Ready", desc: "Fast installation, minimal disruption. Easily relocated or expanded as business grows. Energy-efficient systems and eco-friendly materials available." },
             ].map((card, i) => (
