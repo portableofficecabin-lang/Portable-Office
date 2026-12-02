@@ -1392,7 +1392,6 @@ export const products: Product[] = [
     specifications: [
       { label: "Frame Material", value: "Powder-coated aluminium or steel" },
       { label: "Glass Options", value: "Clear, frosted, tinted — single or double-glazed" },
-      { label: "Acoustic Rating", value: "30–40 dB sound reduction" },
       { label: "Insulation", value: "PUF/EPS/Gypsum modular panels" },
       { label: "Lighting", value: "LED with motion sensors, 3000K warm tone" },
       { label: "Size Range", value: "1 m² phone booth to 18+ m² executive cabin" },
@@ -1400,7 +1399,7 @@ export const products: Product[] = [
       { label: "Service Life", value: "15–20+ years with proper maintenance" },
     ],
     features: [
-      "30–40 dB acoustic performance with double-glazed glass",
+      "Single or double-glazed glass options",
       "Powder-coated aluminium frames with slim modern profiles",
       "LED lighting with motion sensors at 3000K warm tones",
       "Floor/skirting trunking for power and data cabling",
