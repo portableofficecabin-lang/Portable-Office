@@ -78974,7 +78974,7 @@ export const CITY_PAGES: CityPage[] = [
     slug: "shipping-container-kundalahalli",
     city: "Kundalahalli",
     listTitle: "Shipping & Storage Containers in Kundalahalli",
-    metaTitle: "Shipping Container in Kundalahalli | Linen & Camera Gear Storage",
+    metaTitle: "Shipping Container in Kundalahalli | Linen & Camera Storage",
     metaDescription:
       "Shipping and storage containers in Kundalahalli for laundry and linen services, photographers, studios and camera rental businesses. Enquire about options.",
     keywords:
