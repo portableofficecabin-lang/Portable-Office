@@ -66,10 +66,13 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
     category: "image-policy",
     reason: "only image has an embedded 'MST' logo — supply a clean photo",
   },
-  "POC-SC-SECAB": {
-    category: "image-policy",
-    reason: "only image has 'SECURITY' text + a logo baked in — supply a clean photo",
-  },
+  /* POC-SC-SECAB (Security Cabin) — RELEASED to the feed, 2026-12-02.
+   * Its old hold reason ("only image has 'SECURITY' text + a logo baked in") was stale: the page and
+   * feed use the text-free render security-cabin-residential-gate.webp. The real blocker was "Custom
+   * sizes" in seven materials with no stated unit. The owner confirmed on 2026-12-02 that ₹3,30,400
+   * (incl. GST) buys ONE 8 ft × 8 ft cabin in MS steel with PUF insulation and that the current photo
+   * shows that unit; the size chip, the "Size" and "Material" spec rows, the description and the
+   * landing copy now state it, and other sizes and materials are marked as quoted separately. */
   "POC-VIP-40": {
     category: "image-policy",
     reason: "every gallery image carries a 'MODU-L' brand wordmark — supply a clean photo",

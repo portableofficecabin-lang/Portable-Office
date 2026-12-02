@@ -319,8 +319,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   {
     id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Security Cabin",
-    feedTitle: "Security Guard Cabin MS Steel Insulated for Gate & Watchman Posts | Portable Office Cabin",
-    size: "Custom sizes", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
+    feedTitle: "Security Guard Cabin 8ft x 8ft MS Steel PUF Insulated for Gate & Watchman Posts | Portable Office Cabin",
+    size: "8 ft × 8 ft", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Security Cabins",
   },
   {

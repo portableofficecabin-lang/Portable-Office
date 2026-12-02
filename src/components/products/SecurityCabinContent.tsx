@@ -31,7 +31,7 @@ const applicationAreas = [
 const faqs = [
   {
     q: "What sizes are available for portable security cabins?",
-    a: "Standard sizes range from 3'×3' compact kiosks to 10'×8' multi-person cabins. Popular mid-sizes include 4'×4', 4'×6', 6'×4', and 8'×5'. Custom dimensions are available on request to match specific site requirements."
+    a: "The cabin sold online on this page is 8 ft × 8 ft, in MS steel with PUF insulation. Other standard sizes range from 3'×3' compact kiosks to 10'×8' multi-person cabins; popular mid-sizes include 4'×4', 4'×6', 6'×4', and 8'×5'. These and custom dimensions are made to order and quoted separately to match specific site requirements."
   },
   {
     q: "Which material is best for security cabins — MS, GI, or FRP?",
@@ -111,7 +111,7 @@ export function SecurityCabinContent() {
             <p>
               A portable security guard cabin serves as a compact shelter for guards stationed at residential gates, industrial entrances, and commercial complexes. These cabins are designed for single or two-person operations with quick deployment capabilities.
             </p>
-            <h4 className="font-semibold text-foreground">Standard sizes available:</h4>
+            <h4 className="font-semibold text-foreground">Other standard guard-cabin sizes (quoted separately):</h4>
             <ul className="list-disc list-inside space-y-1 text-sm">
               <li>4' × 4' × 8' (compact single-guard)</li>
               <li>4' × 6' × 8.5' (two-person use)</li>
@@ -119,7 +119,7 @@ export function SecurityCabinContent() {
               <li>Custom sizes on request</li>
             </ul>
             <p className="text-sm bg-primary/5 rounded-lg p-3 border border-primary/20">
-              <strong className="text-foreground">Pricing:</strong> The cabin sold on this page is priced at the amount shown above, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode.
+              <strong className="text-foreground">Pricing:</strong> The cabin sold on this page is the 8 ft × 8 ft MS steel cabin with PUF insulation, priced at the amount shown above, inclusive of 18% GST. The sizes listed above are made to order and quoted separately. Transport and optional installation are calculated at checkout from your delivery pincode.
             </p>
           </div>
           <div className="space-y-4">
@@ -454,7 +454,7 @@ export function SecurityCabinContent() {
           </table>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
-          The security cabin listed on this page is sold at the single price shown above, inclusive of 18% GST. Transport and optional installation are added at checkout from your delivery pincode. Other materials, sizes and custom layouts are quoted separately.
+          The 8 ft × 8 ft MS steel security cabin with PUF insulation listed on this page is sold at the single price shown above, inclusive of 18% GST. Transport and optional installation are added at checkout from your delivery pincode. Other materials, sizes and custom layouts are quoted separately.
         </p>
         <div className="grid md:grid-cols-2 gap-6">
           <div>
