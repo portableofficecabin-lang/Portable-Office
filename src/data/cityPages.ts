@@ -69815,7 +69815,7 @@ export const CITY_PAGES: CityPage[] = [
     // SEO pass 2026-11-22: the price guide (live, 200) answers "portable cabin price" without a ₹ figure here.
     customLinks: [
       { label: "Portable cabin rental service", href: "/rental-service" },
-      { label: "Portable cabin price and cost guide", href: "/products/portable-cabin/price-and-cost-guide" },
+      { label: "Portable cabin price and cost guide", href: "/guides/portable-cabin-price-and-cost" },
     ],
 
     areasHeading: "Areas we serve in Virudhunagar district",
@@ -69919,7 +69919,7 @@ export const CITY_PAGES: CityPage[] = [
         ],
         links: [
           { label: "Warranty coverage and exclusions", href: "/warranty" },
-          { label: "MS sheet or PUF panel: choosing the wall system", href: "/products/portable-cabin/materials-ms-vs-puf" },
+          { label: "MS sheet or PUF panel: choosing the wall system", href: "/guides/portable-cabin-materials-ms-vs-puf" },
         ],
         placement: "afterSolutions",
       },
@@ -69951,7 +69951,7 @@ export const CITY_PAGES: CityPage[] = [
         ],
         links: [
           { label: "Shipping and delivery zones", href: "/shipping" },
-          { label: "Portable cabin transport and delivery guide", href: "/products/portable-cabin/transport-and-delivery" },
+          { label: "Portable cabin transport and delivery guide", href: "/guides/portable-cabin-transport-and-delivery" },
         ],
         placement: "afterSolutions",
       },
