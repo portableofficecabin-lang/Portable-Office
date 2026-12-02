@@ -247,8 +247,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   {
     id: "15", sku: "POC-SOC-CSPO", basePrice: 300000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Construction Site Portable Office",
-    feedTitle: "Construction Site Portable Office MS Frame for Project Control Rooms | Portable Office Cabin",
-    size: "Custom sizes", material: "IS-Grade MS Frame, Insulated Panels", bestFor: "Construction Site Offices",
+    feedTitle: "Construction Site Portable Office 20ft x 8ft MS Frame for Project Control Rooms | Portable Office Cabin",
+    size: "20 ft × 8 ft", material: "IS-Grade MS Frame, Insulated Panels", bestFor: "Construction Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Site Office Containers",
   },
   {

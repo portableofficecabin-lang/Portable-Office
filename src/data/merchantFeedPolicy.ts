@@ -58,10 +58,13 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    * promotional or brand TEXT over the product. (Genuine, incidental container ID markings on a
    * real container photo are NOT a violation and are left alone.) The page stays live and
    * indexable throughout — only the Shopping offer pauses until clean photography is supplied. */
-  "POC-SOC-CSPO": {
-    category: "image-policy",
-    reason: "only image has 'SITE OFFICE' text baked in — supply a clean photo",
-  },
+  /* POC-SOC-CSPO (Construction Site Portable Office) — RELEASED to the feed, 2026-12-02.
+   * Its old hold reason ("only image has 'SITE OFFICE' text baked in") was stale: the page and feed
+   * have used the text-free render construction-site-portable-office-site-office.webp since the
+   * gallery change. The real blocker was "Custom sizes" with no stated unit. The owner confirmed on
+   * 2026-12-02 that ₹3,54,000 (incl. GST) buys ONE 20 ft × 8 ft site office and that the current
+   * photo shows that unit; the size chip, the "Size" spec row, the description and the landing copy
+   * now state it, and 40 ft / custom 55 ft units are marked as quoted separately. */
   "POC-CO-MSCO": {
     category: "image-policy",
     reason: "only image has an embedded 'MST' logo — supply a clean photo",

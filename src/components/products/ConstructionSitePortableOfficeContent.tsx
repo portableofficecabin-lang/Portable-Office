@@ -105,9 +105,9 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           </p>
           <div className="space-y-3">
             {[
-              "20 ft container offices for compact team setups",
-              "40 ft container offices for larger crews and multiple workstations",
-              "Custom 55 ft office containers for premium installations",
+              "20 ft × 8 ft site office for compact team setups — the unit sold on this page",
+              "40 ft container offices for larger crews and multiple workstations (quoted separately)",
+              "Custom 55 ft office containers for premium installations (quoted separately)",
               "Manager cabins, meeting rooms, and office-plus-storage combinations",
             ].map((item) => (
               <div key={item} className="flex items-start gap-3">
@@ -119,7 +119,7 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         </div>
 
         <div className="rounded-3xl border border-border bg-muted/30 p-8">
-          <h3 className="font-display text-2xl font-bold text-foreground mb-4">Typical 40 ft × 10 ft layout</h3>
+          <h3 className="font-display text-2xl font-bold text-foreground mb-4">Example layout: a larger 40 ft × 10 ft office (quoted separately)</h3>
           {/* overflow-x-auto, not overflow-hidden: on a narrow phone the table scrolls sideways
               inside its rounded box instead of having its last column cut off. */}
           <div className="overflow-x-auto rounded-2xl border border-border bg-background">
@@ -268,7 +268,7 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         )}
         <p className="text-sm text-muted-foreground mt-4">
           {offer
-            ? "The price above is fixed for this configuration—transport and installation are calculated separately by delivery pincode at checkout."
+            ? "The price above is fixed for the 20 ft × 8 ft site office sold on this page—transport and installation are calculated separately by delivery pincode at checkout."
             : "Final pricing depends on size, insulation thickness, windows, electrical grade, furnishings, HVAC, transport distance, and site access constraints."}
         </p>
       </section>

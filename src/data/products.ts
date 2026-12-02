@@ -1024,10 +1024,10 @@ export const products: Product[] = [
     name: "Construction Site Portable Office",
     category: "Site Office Containers",
     categorySlug: "site-office-containers",
-    description: "Construction site portable offices are prefabricated, relocatable cabins and container offices that act as the control hub for project planning, billing, meetings, documentation, and coordination. Built for Indian site conditions with insulated wall systems, durable steel structures, and office-ready electrical fit-outs, these units help contractors, developers, EPC firms, and infrastructure teams deploy organised workspaces quickly across active project locations.",
+    description: "A 20 ft × 8 ft construction site portable office: a prefabricated, relocatable cabin that acts as the control hub for project planning, billing, meetings, documentation, and coordination. Built for Indian site conditions with insulated walls, a durable steel structure, and office-ready electrical fit-outs, it gives contractors, developers, EPC firms, and infrastructure teams an organised workspace on site quickly. 40 ft and custom 55 ft units are built to order and quoted separately.",
     shortDescription: "Portable site office cabin for project control, meetings, and daily coordination",
     specifications: [
-      { label: "Popular Sizes", value: "20 ft / 40 ft / custom 55 ft office containers" },
+      { label: "Size", value: "20 ft × 8 ft" },
       { label: "Primary Use", value: "Project office, manager cabin, meeting room, office + storage" },
       { label: "Structure", value: "IS-grade MS frame / insulated panel build / container-based options" },
       { label: "Insulation", value: "PUF panels or rockwool for thermal and acoustic comfort" },
