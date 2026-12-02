@@ -16,11 +16,13 @@ import {
   SHIPPING_CONTAINER_CATEGORY_PATH,
   SHIPPING_CONTAINER_DIRECTORY_PATH,
   cityDirectoryLabel,
+  cityFamily,
   cityPagePath,
   cityPagesByState,
   cityPlaceLine,
   cityState,
   shippingContainerSiblings,
+  shippingContainerStatesText,
   type CityFamily,
 } from "@/data/cityDirectory";
 import { cityPageBySlug } from "@/data/cityPages";
@@ -87,7 +89,8 @@ export function ShippingContainerNearbyBlock({
   motion?: boolean;
 }) {
   const page = cityPageBySlug(slug);
-  if (!page || !slug.startsWith("shipping-container-in-")) return null;
+  // Family test, not a slug prefix: it also covers "shipping-container-<place>" slugs (see cityDirectory.ts).
+  if (!page || cityFamily(page) !== "shipping-container") return null;
   const mc = (cls: string) => (motion ? ` ${cls}` : "");
   const skip = new Set(existingHrefs);
   const state = cityState(page);
@@ -119,7 +122,10 @@ export function ShippingContainerNearbyBlock({
       )}
       <p className="text-sm leading-relaxed text-muted-foreground">
         <Link href={SHIPPING_CONTAINER_DIRECTORY_PATH} className="font-medium text-foreground underline underline-offset-4">
-          All shipping container locations in Karnataka and Tamil Nadu
+          {/* Derived from the pages, so the anchor stays accurate as states are added ("Karnataka and
+              Tamil Nadu" until the first Andhra Pradesh page, 2026-11-07). One template string, so it
+              renders as a single text node, exactly as the fixed text did. */}
+          {`All shipping container locations in ${shippingContainerStatesText()}`}
         </Link>
         {showCategory && (
           <>

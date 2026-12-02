@@ -121,6 +121,11 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
   m("metadata", "canonical = page URL", `rel="canonical" href="${pageUrl}"`);
   m("metadata", "og:url = page URL", `property="og:url" content="${pageUrl}"`);
   items.push({ group: "metadata", label: "og:image = hero image", test: (mk) => new RegExp(`property="og:image" content="[^"]*${p.heroImage.src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`).test(mk) });
+  // Optional og:image dimensions (since 2026-11-07): the hero's width and height.
+  if (p.ogImageDimensions) {
+    m("metadata", "og:image:width = hero width", `property="og:image:width" content="${p.heroImage.width}"`);
+    m("metadata", "og:image:height = hero height", `property="og:image:height" content="${p.heroImage.height}"`);
+  }
   items.push({ group: "metadata", label: "no noindex robots meta", test: (mk) => !/name="robots" content="[^"]*noindex/i.test(mk) });
   m("metadata", "geo.region", `name="geo.region" content="${p.geo.region}"`);
 
@@ -156,9 +161,14 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
 
   // body copy
   p.intro.slice(1).forEach((s, i) => t("intro", `intro paragraph ${i + 2}`, s));
-  t("why", "why heading", p.whyHeading);
-  t("why", "why intro", p.whyIntro);
-  p.whyBullets.forEach((b, i) => { t("why", `why bullet ${i + 1} title`, b.title ?? ""); t("why", `why bullet ${i + 1} text`, b.text); });
+  // Optional intro links (since 2026-11-07): label text and href.
+  (p.introLinks ?? []).forEach((l, i) => { t("intro", `intro link ${i + 1} "${l.label}"`, l.label); m("intro", `intro link ${i + 1} href ${l.href}`, `href="${l.href}"`); });
+  // Optional section (since 2026-11-07): audited whenever the page sets it.
+  if (p.whyHeading) {
+    t("why", "why heading", p.whyHeading);
+    t("why", "why intro", p.whyIntro ?? "");
+  }
+  (p.whyBullets ?? []).forEach((b, i) => { t("why", `why bullet ${i + 1} title`, b.title ?? ""); t("why", `why bullet ${i + 1} text`, b.text); });
   // Optional why table (since 2026-11-04): caption, every header and every cell.
   if (p.whyTable) {
     t("why", "why table caption", p.whyTable.caption);
@@ -167,31 +177,80 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
     items.push({ group: "why", label: "why table is a <table> with row headers", test: (mk) => /<table[\s\S]*<th[^>]*scope="row"/.test(mk) });
   }
   if (p.whyOutro) t("why", "why outro", p.whyOutro);
+  // Optional why links (since 2026-11-09): label text and href.
+  (p.whyLinks ?? []).forEach((l, i) => { t("why", `why link ${i + 1} "${l.label}"`, l.label); m("why", `why link ${i + 1} href ${l.href}`, `href="${l.href}"`); });
+  // Optional why inline link (since 2026-11-10): the sentence before it, the label and the href.
+  if (p.whyInlineLink) {
+    t("why", "why inline link lead-in", p.whyInlineLink.before);
+    t("why", `why inline link "${p.whyInlineLink.link.label}"`, p.whyInlineLink.link.label);
+    m("why", `why inline link href ${p.whyInlineLink.link.href}`, `href="${p.whyInlineLink.link.href}"`);
+  }
   if (p.featureImage) {
     items.push({ group: "images", label: "feature image src", test: (mk) => imageNeedle(p.featureImage!.src).test(mk) });
     m("images", "feature image alt", `alt="${p.featureImage.alt}"`);
     t("images", "feature image caption", p.featureImage.caption);
   }
-  t("solutions", "solutions heading", p.solutionsHeading);
-  t("solutions", "solutions intro", p.solutionsIntro);
-  p.solutions.forEach((s, i) => { t("solutions", `layout ${i + 1} title`, s.title ?? ""); t("solutions", `layout ${i + 1} text`, s.text); });
-  p.solutions.forEach((s, i) => { if (s.link) t("solutions", `layout ${i + 1} link`, s.link.label); });
-  t("features", "features heading", p.featuresHeading);
-  t("features", "features intro", p.featuresIntro);
-  p.features.forEach((f, i) => t("features", `feature line ${i + 1}`, f));
-  t("features", "sizes note", p.sizesNote);
+  // Optional section (since 2026-11-08): audited whenever the page sets it.
+  if (p.solutionsHeading) {
+    t("solutions", "solutions heading", p.solutionsHeading);
+    t("solutions", "solutions intro", p.solutionsIntro ?? "");
+    (p.solutions ?? []).forEach((s, i) => { t("solutions", `layout ${i + 1} title`, s.title ?? ""); t("solutions", `layout ${i + 1} text`, s.text); });
+    (p.solutions ?? []).forEach((s, i) => { if (s.link) t("solutions", `layout ${i + 1} link`, s.link.label); });
+    // Optional checklist under a solutions item (since 2026-11-16): every bullet's title and text.
+    (p.solutions ?? []).forEach((s, i) => s.bullets?.forEach((b, j) => {
+      if (b.title) t("solutions", `layout ${i + 1} bullet ${j + 1} title`, b.title);
+      t("solutions", `layout ${i + 1} bullet ${j + 1} text`, b.text);
+    }));
+    // Optional captioned images under a solutions item (since 2026-11-05): src, alt and caption.
+    (p.solutions ?? []).forEach((s, i) => s.images?.forEach((img, j) => {
+      items.push({ group: "images", label: `layout ${i + 1} image ${j + 1} src`, test: (mk) => imageNeedle(img.src).test(mk) });
+      m("images", `layout ${i + 1} image ${j + 1} alt`, `alt="${img.alt}"`);
+      t("images", `layout ${i + 1} image ${j + 1} caption`, img.caption);
+    }));
+    // Optional solutions table (since 2026-11-07): caption, headers and every cell.
+    if (p.solutionsTable) {
+      t("solutions", "solutions table caption", p.solutionsTable.caption);
+      p.solutionsTable.headers.forEach((x, j) => t("solutions", `solutions table header ${j + 1}`, x));
+      p.solutionsTable.rows.forEach((row, r) => row.forEach((x, c) => t("solutions", `solutions table row ${r + 1} cell ${c + 1}`, x)));
+    }
+    // Optional solutions outro (since 2026-11-08).
+    if (p.solutionsOutro) t("solutions", "solutions outro", p.solutionsOutro);
+  }
+  // Optional section (since 2026-11-08): audited whenever the page sets it.
+  if (p.featuresHeading) {
+    t("features", "features heading", p.featuresHeading);
+    t("features", "features intro", p.featuresIntro ?? "");
+    (p.features ?? []).forEach((f, i) => t("features", `feature line ${i + 1}`, f));
+    t("features", "sizes note", p.sizesNote ?? "");
+    // Optional features links (since 2026-11-08): label text and href.
+    (p.featuresLinks ?? []).forEach((l, i) => { t("features", `features link ${i + 1} "${l.label}"`, l.label); m("features", `features link ${i + 1} href ${l.href}`, `href="${l.href}"`); });
+    // Optional inline-link paragraph after those links (since 2026-11-15): lead-in, link text and href.
+    if (p.featuresInlineLink) { const il = p.featuresInlineLink; t("features", "features inline link lead-in", il.before); t("features", `features inline link "${il.link.label}"`, il.link.label); m("features", `features inline link href ${il.link.href}`, `href="${il.link.href}"`); }
+  }
   p.gallery?.forEach((g, i) => { items.push({ group: "images", label: `gallery ${i + 1} src`, test: (mk) => imageNeedle(g.src).test(mk) }); m("images", `gallery ${i + 1} alt`, `alt="${g.alt}"`); });
+  // Optional gallery captions (since 2026-11-05): audited whenever an image sets one.
+  p.gallery?.forEach((g, i) => { if (g.caption) t("images", `gallery ${i + 1} caption`, g.caption); });
   // Optional section (since 2026-10-21): audited whenever the page sets it.
   if (p.industriesHeading) {
     t("industries", "industries heading", p.industriesHeading);
     t("industries", "industries intro", p.industriesIntro ?? "");
     (p.industries ?? []).forEach((b, i) => { t("industries", `industry ${i + 1} title`, b.title ?? ""); t("industries", `industry ${i + 1} text`, b.text); });
   }
-  t("custom", "custom heading", p.customHeading);
-  if (p.interiorImage) { items.push({ group: "images", label: "interior image src", test: (mk) => imageNeedle(p.interiorImage!.src).test(mk) }); m("images", "interior image alt", `alt="${p.interiorImage.alt}"`); }
-  t("custom", "custom intro", p.customIntro);
-  p.customBullets.forEach((b, i) => { t("custom", `custom bullet ${i + 1} title`, b.title ?? ""); t("custom", `custom bullet ${i + 1} text`, b.text); });
-  t("custom", "custom outro", p.customOutro);
+  // Optional visible caption on the hero image (audited since 2026-11-05).
+  if (p.heroImage.caption) t("images", "hero caption", p.heroImage.caption);
+  // Optional section (since 2026-11-07): audited whenever the page sets it; the interior image renders
+  // inside it.
+  if (p.customHeading) {
+    t("custom", "custom heading", p.customHeading);
+    if (p.interiorImage) { items.push({ group: "images", label: "interior image src", test: (mk) => imageNeedle(p.interiorImage!.src).test(mk) }); m("images", "interior image alt", `alt="${p.interiorImage.alt}"`); }
+    // Optional visible caption on the interior image (audited since 2026-11-05).
+    if (p.interiorImage?.caption) t("images", "interior caption", p.interiorImage.caption);
+    t("custom", "custom intro", p.customIntro ?? "");
+    (p.customBullets ?? []).forEach((b, i) => { t("custom", `custom bullet ${i + 1} title`, b.title ?? ""); t("custom", `custom bullet ${i + 1} text`, b.text); });
+    t("custom", "custom outro", p.customOutro ?? "");
+    // Optional custom links (since 2026-11-05): label text and href.
+    (p.customLinks ?? []).forEach((l, i) => { t("custom", `custom link ${i + 1} "${l.label}"`, l.label); m("custom", `custom link ${i + 1} href ${l.href}`, `href="${l.href}"`); });
+  }
   // Optional section (since 2026-10-21): audited whenever the page sets it.
   if (p.whyUsHeading) {
     t("whyUs", "why-us heading", p.whyUsHeading);
@@ -200,12 +259,33 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
   }
   t("areas", "areas heading", p.areasHeading);
   t("areas", "areas text", p.areasText);
-  t("how", "how heading", p.howHeading);
-  if (p.howIntro) t("how", "how intro", p.howIntro);
-  p.howSteps.forEach((s, i) => { t("how", `step ${i + 1} title`, s.title ?? ""); if (s.text) t("how", `step ${i + 1} text`, s.text); });
-  if (p.howOutro) t("how", "how outro", p.howOutro);
+  // Optional areas links (since 2026-11-07): label text and href.
+  (p.areasLinks ?? []).forEach((l, i) => { t("areas", `areas link ${i + 1} "${l.label}"`, l.label); m("areas", `areas link ${i + 1} href ${l.href}`, `href="${l.href}"`); });
+  // Optional areas inline link (since 2026-11-16 in this audit): lead-in, label and href.
+  if (p.areasInlineLink) {
+    const il = p.areasInlineLink;
+    t("areas", "areas inline link lead-in", il.before);
+    t("areas", `areas inline link "${il.link.label}"`, il.link.label);
+    m("areas", `areas inline link href ${il.link.href}`, `href="${il.link.href}"`);
+  }
+  // Optional section (since 2026-11-07): audited whenever the page sets it.
+  if (p.howHeading) {
+    t("how", "how heading", p.howHeading);
+    if (p.howIntro) t("how", "how intro", p.howIntro);
+    (p.howSteps ?? []).forEach((s, i) => { t("how", `step ${i + 1} title`, s.title ?? ""); if (s.text) t("how", `step ${i + 1} text`, s.text); });
+    if (p.howOutro) t("how", "how outro", p.howOutro);
+    // Optional how links (since 2026-11-08): label text and href.
+    (p.howLinks ?? []).forEach((l, i) => { t("how", `how link ${i + 1} "${l.label}"`, l.label); m("how", `how link ${i + 1} href ${l.href}`, `href="${l.href}"`); });
+  }
   (p.extraSections ?? []).forEach((s, i) => {
     t("extra", `extra section ${i + 1} heading`, s.heading);
+    // Optional image (since 2026-11-07): src, alt and caption.
+    if (s.image) {
+      const img = s.image;
+      items.push({ group: "images", label: `extra section ${i + 1} image src`, test: (mk) => imageNeedle(img.src).test(mk) });
+      m("images", `extra section ${i + 1} image alt`, `alt="${img.alt}"`);
+      if (img.caption) t("images", `extra section ${i + 1} image caption`, img.caption);
+    }
     (s.paragraphs ?? []).forEach((x, j) => t("extra", `extra section ${i + 1} paragraph ${j + 1}`, x));
     // Optional table (since 2026-11-04): caption, every header and every cell.
     if (s.table) {
@@ -215,17 +295,65 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
       items.push({ group: "extra", label: `extra section ${i + 1} table is a <table> with row headers`, test: (mk) => /<table[\s\S]*<th[^>]*scope="row"/.test(mk) });
     }
     (s.bullets ?? []).forEach((b, j) => { t("extra", `extra section ${i + 1} bullet ${j + 1} title`, b.title ?? ""); t("extra", `extra section ${i + 1} bullet ${j + 1} text`, b.text); });
+    // Optional numbered list (since 2026-11-07): the section's bullets render inside an <ol>.
+    if (s.ordered && s.bullets && s.bullets.length > 0) m("extra", `extra section ${i + 1} numbered list`, `<ol class="list-decimal pl-6`);
     (s.closing ?? []).forEach((x, j) => t("extra", `extra section ${i + 1} closing ${j + 1}`, x));
+    // Optional links (since 2026-11-05): label text and href.
+    (s.links ?? []).forEach((l, j) => { t("extra", `extra section ${i + 1} link ${j + 1} "${l.label}"`, l.label); m("extra", `extra section ${i + 1} link ${j + 1} href ${l.href}`, `href="${l.href}"`); });
+    // Optional inline-link paragraphs (since 2026-11-10): lead-in, label and href.
+    (s.inlineLinks ?? []).forEach((il, j) => {
+      t("extra", `extra section ${i + 1} inline link ${j + 1} lead-in`, il.before);
+      t("extra", `extra section ${i + 1} inline link ${j + 1} "${il.link.label}"`, il.link.label);
+      m("extra", `extra section ${i + 1} inline link ${j + 1} href ${il.link.href}`, `href="${il.link.href}"`);
+    });
+    // Optional H3 sub-sections (since 2026-11-16), at the end of the section: the heading inside an <h3>,
+    // then paragraphs, bullets, the numbered-list markup when `ordered`, and closing paragraphs.
+    (s.subsections ?? []).forEach((sub, k) => {
+      const at = `extra section ${i + 1} subsection ${k + 1}`;
+      const headRe = new RegExp(`<h3[^>]*>${squash(sub.heading).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</h3>`);
+      items.push({ group: "extra", label: `${at} heading is an <h3>`, test: (mk) => headRe.test(mk) });
+      (sub.paragraphs ?? []).forEach((x, j) => t("extra", `${at} paragraph ${j + 1}`, x));
+      (sub.bullets ?? []).forEach((b, j) => { t("extra", `${at} bullet ${j + 1} title`, b.title ?? ""); t("extra", `${at} bullet ${j + 1} text`, b.text); });
+      if (sub.ordered && sub.bullets && sub.bullets.length > 0) m("extra", `${at} numbered list`, `<ol class="list-decimal pl-6`);
+      (sub.closing ?? []).forEach((x, j) => t("extra", `${at} closing ${j + 1}`, x));
+      // Optional inline-link paragraphs (since 2026-11-17): lead-in, label and href.
+      (sub.inlineLinks ?? []).forEach((il, j) => {
+        t("extra", `${at} inline link ${j + 1} lead-in`, il.before);
+        t("extra", `${at} inline link ${j + 1} "${il.link.label}"`, il.link.label);
+        m("extra", `${at} inline link ${j + 1} href ${il.link.href}`, `href="${il.link.href}"`);
+      });
+    });
     // Optional placement (since 2026-11-04): an "afterSolutions" section sits between the solutions
-    // heading and the features heading in the visible text.
+    // heading and the next fixed heading in the visible text. A page without those optional sections
+    // (since 2026-11-07/08) is checked against the headings either side instead: before it the why
+    // heading (else the H1, which always renders first); after it the first later section the page sets
+    // (features, industries, custom, why-us), else the areas heading.
     if (s.placement === "afterSolutions") {
+      const before = p.solutionsHeading ?? p.whyHeading ?? p.h1;
+      const after = p.featuresHeading ?? p.industriesHeading ?? p.customHeading ?? p.whyUsHeading ?? p.areasHeading;
       items.push({
         group: "extra",
         label: `extra section ${i + 1} renders after the solutions`,
         test: (_mk, tx) => {
-          const a = tx.indexOf(squash(p.solutionsHeading));
+          const a = tx.indexOf(squash(before));
           const b = a >= 0 ? tx.indexOf(squash(s.heading), a) : -1;
-          const c = b >= 0 ? tx.indexOf(squash(p.featuresHeading), b) : -1;
+          const c = b >= 0 ? tx.indexOf(squash(after), b) : -1;
+          return a >= 0 && b > a && c > b;
+        },
+      });
+    }
+    // Optional placement (since 2026-11-10): an "afterIntro" section sits between the first intro
+    // paragraph and the why heading in the visible text (a page without a why section: the first
+    // later section it sets, as for "afterSolutions" above, else the areas heading).
+    if (s.placement === "afterIntro") {
+      const after = p.whyHeading ?? p.solutionsHeading ?? p.featuresHeading ?? p.industriesHeading ?? p.customHeading ?? p.whyUsHeading ?? p.areasHeading;
+      items.push({
+        group: "extra",
+        label: `extra section ${i + 1} renders after the intro`,
+        test: (_mk, tx) => {
+          const a = tx.indexOf(squash(p.intro[0] ?? p.h1));
+          const b = a >= 0 ? tx.indexOf(squash(s.heading), a) : -1;
+          const c = b >= 0 ? tx.indexOf(squash(after), b) : -1;
           return a >= 0 && b > a && c > b;
         },
       });
@@ -240,11 +368,19 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
   (p.ctaSecondaryLinks ?? [{ label: "Explore Container Offices", href: "/products" }, { label: "Container Office on Rent", href: "/rental-service" }]).forEach((l) => { t("cta", `secondary button "${l.label}"`, l.label); m("cta", `secondary href ${l.href}`, `href="${l.href}"`); });
   // Optional hero contact row and on-page enquiry form (since 2026-11-04).
   if (p.heroCta) m("cta", "hero quotation button target", p.enquiryForm ? `href="#category-enquiry"` : `href="/contact"`);
+  // Optional Call / WhatsApp button labels (since 2026-11-07), when the contact buttons are shown.
+  if ((p.ctaContactButtons ?? true) || p.heroCta) {
+    if (p.callButtonLabel) t("cta", `call button "${p.callButtonLabel}"`, p.callButtonLabel);
+    if (p.whatsappButtonLabel) t("cta", `WhatsApp button "${p.whatsappButtonLabel}"`, p.whatsappButtonLabel);
+  }
   if (p.enquiryForm) {
     t("form", "enquiry form heading", p.enquiryForm.heading);
     t("form", "enquiry form intro", p.enquiryForm.intro);
     for (const label of ["Size required", "Quantity *", "Delivery town or city *", "Additional specifications"]) t("form", `enquiry form field "${label}"`, label);
     m("form", "enquiry form anchor", `id="category-enquiry"`);
+    // Optional rental exclusion (since 2026-11-05): no <option> in the form names a rental model.
+    if (p.enquiryForm.excludeRentalModels)
+      items.push({ group: "form", label: "enquiry form lists no rental model", test: (mk) => !/<option[^>]*>[^<]*\bRental\b/i.test(mk) });
   }
   if (p.relatedLinksHeading) t("links", "related links heading", p.relatedLinksHeading);
   p.relatedLinks?.forEach((l) => { t("links", `related "${l.label}"`, l.label); m("links", `related href ${l.href}`, `href="${l.href}"`); });
@@ -397,7 +533,13 @@ async function auditPage(p: CityPage): Promise<PageResult> {
     if (s !== 200) linksBroken.push(`${h} → ${s}`);
   }
   // images: every page-data image must be fetchable as the raw file and through the optimizer URL used in the HTML
-  const imgSrcs = [p.heroImage.src, p.featureImage?.src, p.interiorImage?.src, ...(p.gallery ?? []).map((g) => g.src)].filter(Boolean) as string[];
+  const imgSrcs = [
+    p.heroImage.src,
+    p.featureImage?.src,
+    p.interiorImage?.src,
+    ...(p.gallery ?? []).map((g) => g.src),
+    ...(p.solutions ?? []).flatMap((s) => (s.images ?? []).map((img) => img.src)),
+  ].filter(Boolean) as string[];
   const imagesBroken: string[] = [];
   for (const src of imgSrcs) {
     const s = await headStatus(origin + src);

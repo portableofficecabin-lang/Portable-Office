@@ -10,7 +10,8 @@ import { createStaticClient } from "@/lib/supabase/static";
 export const revalidate = 3600;
 
 export const metadata = buildPageMetadata({
-  title: "Blog — Prefab Cabin Guides",
+  // 2026-11-30: ≤ 60 characters with the layout's " | Portable Office Cabin" suffix (was 63).
+  title: "Portable Cabin & Prefab Blog",
   description:
     "Guides, cost breakdowns and comparisons on portable cabins, prefab homes, labour colonies and container offices from Portable Office Cabin.",
   path: "/blog",

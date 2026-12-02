@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { type Product } from "@/data/products";
 import { getProductSEO } from "@/data/productSEO";
 import { getBestProductImage } from "@/data/productImages";
+import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 import { getCommerce, isPurchasable, priceUnitSuffix, type ProductCommerce } from "@/data/productCommerce";
+import { productPageTitleFor } from "@/data/productPageTitles";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -109,10 +111,11 @@ export function buildProductPageMetadata(product: Product, path: string): Metada
   const seo = getProductSEO(product.id, product.name);
   const commerce = getCommerce(product.id);
 
-  // The <title> IS the feed's <g:title>. Google uses a feed-title ↔ landing-page-title match as a
-  // relevance signal, so the clean commercial title wins over the keyword-stuffed SEO title.
-  // Only a product with no commerce row at all falls back to the old SEO title.
-  const title = commerce?.feedTitle || seo.title || product.name;
+  // The <title>: a Merchant-fed SKU uses its own website title (≤ 60 characters, owner decision
+  // 2026-11-30, src/data/productPageTitles.ts), kept SEPARATE from the Google Shopping title. The
+  // feed's <g:title> and the Product JSON-LD name still read `feedTitle` and are unchanged.
+  // Any other SKU keeps its feed title, and a product with no commerce row falls back to the SEO title.
+  const title = productPageTitleFor(commerce?.sku) || commerce?.feedTitle || seo.title || product.name;
 
   // Purchasable → a price-bearing description. Quote-only SKUs (custom/rental/service/guide/
   // location, or priceConfirmed:false) keep the existing description and mention NO price.
@@ -126,7 +129,8 @@ export function buildProductPageMetadata(product: Product, path: string): Metada
     description,
     keywords: seo.keywords,
     path,
-    image: primaryImageFor(product),
+    // No photograph of the unit sold (productImageDisclosure.ts): no social image at all.
+    image: hasExactProductPhoto(product) ? primaryImageFor(product) : null,
     imageAlt: commerce?.h1Title || product.name,
     ogType: "website",
   });

@@ -162,15 +162,28 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "(or give them distinct priced configurations) and remove this entry.",
   },
 
-  /* ── Submitted to Merchant Center manually by the owner ──────────────────────────────────── */
-  "POC-CSO-4010": {
-    category: "manual-submission",
+  /* POC-PC-PORTA (Porta Cabin, 40 ft x 12 ft x 9 ft, ₹16,52,000 incl. GST) — TEMPORARY HOLD, owner
+   * 2026-12-02. Every image of it is a render (the four nameplate-blurred "-v2" files from #396 and
+   * porta-cabin-side.webp). They show a single-storey studio about 20–25 ft long, not the 40 ft x
+   * 12 ft MS cabin the listing sells, and no verified photograph of the actual unit exists yet.
+   * Feed-only: the product page, gallery, structured data, price, Add to Cart and website title
+   * (productPageTitles.ts) are unchanged. Delete this entry once verified photos of the 40 ft x
+   * 12 ft cabin are in its gallery. */
+  "POC-PC-PORTA": {
+    category: "image-policy",
     reason:
-      "owner submits this SKU to Merchant Center by hand — feeding it would create a duplicate offer. "
-      + "UNVERIFIED: whether the manual item is currently ACTIVE in Merchant Center cannot be checked "
-      + "from this codebase. If it has lapsed, the product is in NEITHER the feed nor the account — "
-      + "confirm in Merchant Center, and if it is gone, delete this entry to feed it automatically.",
+      "TEMPORARY: no verified photo of the actual 40 ft x 12 ft cabin; the renders show a smaller "
+      + "single-storey studio. Supply photos of the real unit, put them in the gallery, then remove this entry.",
   },
+
+  /* POC-CSO-4010 (Container Site Office, 40 ft x 10 ft, 15 workstations) — RELEASED to the feed.
+   * It was held as "manual-submission": the owner had submitted it to Merchant Center by hand.
+   * Checked 2026-11-30 against all four release checks above: one configuration at one fixed
+   * price (₹7,31,600 incl. GST); real photographs with no baked-in text; no second ₹ figure on its
+   * page; and the merchant-url-audit checks for its URL (complete server HTML, JSON-LD price and
+   * availability equal to the feed, Add to Cart in the server HTML, same result with ?srsltid).
+   * The owner removes or confirms the absence of the hand-submitted item in Merchant Center
+   * BEFORE this ships, so the account never holds two offers for this SKU. */
 };
 
 /**
@@ -199,6 +212,26 @@ export const FEED_IMAGE_DROPS: Readonly<Record<string, readonly string[]>> = {
   "POC-MO-CNTR": [
     "marketing-office-main",
     "marketing-office-front-branded",
+  ],
+  /* Owner's Shopping brief (2026-11-30): "Use images that accurately show the item being sold."
+   * All 5 reviewed by eye. The gallery's first image is a timber-lined garden pod (not a 40 ft x 10 ft
+   * bunkhouse); -angle, -dimensions and -rear-utilities show the right cabin but carry baked-in
+   * dimension/caption text. -side is the single 40 ft metal-clad cabin with no overlay, so it
+   * becomes the sole feed image. */
+  "POC-PC-40BH": [
+    "portable-cabin-40ft-bunkhouse-front",
+    "portable-cabin-40ft-bunkhouse-angle",
+    "portable-cabin-40ft-bunkhouse-dimensions",
+    "portable-cabin-40ft-bunkhouse-rear-utilities",
+  ],
+  /* Same brief. The listing prices ONE 80 ft x 24 ft G+2 block; the aerial and new-2/new-3 show a
+   * whole camp of ~10 blocks and new-4 is a roofless cutaway. new-1 shows the single G+2 block,
+   * so it becomes the sole feed image. */
+  "POC-LC-PREFAB": [
+    "labour-colony-aerial",
+    "labour-colony-new-2",
+    "labour-colony-new-3",
+    "labour-colony-new-4",
   ],
 };
 
