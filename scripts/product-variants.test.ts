@@ -25,6 +25,7 @@
 import { readFile } from "node:fs/promises";
 import { allChildParams, getChildPage } from "../src/data/productChildPages";
 import { feedExclusionFor } from "../src/data/merchantFeedPolicy";
+import { conditionFor } from "../src/data/productCondition";
 import {
   PRODUCT_COMMERCE,
   feedEligible,
@@ -181,7 +182,8 @@ section("2. Reserved child slugs");
 
   // Known existing guide pages must still resolve — the size ladder must not have
   // displaced them.
-  for (const slug of ["price-and-cost-guide", "sizes-and-dimensions", "materials-ms-vs-puf"]) {
+  // (Since D5 the informational guides live at /guides — src/data/guideMoves.ts; the three below stay nested.)
+  for (const slug of ["with-toilet-and-pantry", "for-schools-and-classrooms", "insulation-and-cooling"]) {
     check(!!getChildPage("portable-cabin", slug), `existing guide /products/portable-cabin/${slug} still resolves`);
   }
 }
@@ -707,7 +709,8 @@ await (async () => {
       `feed ${id}: g:price == sellPrice(base) with an INR suffix`,
     );
     check(/^\d+\.\d{2} INR$/.test(price ?? ""), `feed ${id}: price is serialised as "<amount>.00 INR"`);
-    check(tag(item, "condition") === "new", `feed ${id}: condition is new`);
+    // "new" for every SKU not listed in src/data/productCondition.ts; the listed one otherwise.
+    check(tag(item, "condition") === conditionFor(id), `feed ${id}: condition is ${conditionFor(id)}`);
     check(!!tag(item, "availability"), `feed ${id}: availability stated`);
     check(!!tag(item, "brand"), `feed ${id}: brand stated`);
     check(!!tag(item, "google_product_category"), `feed ${id}: Google category stated`);
@@ -1113,7 +1116,8 @@ await (async () => {
   }
 
   // Nothing the size work touched may have removed an existing URL.
-  check(urls.some((u) => u.endsWith("/products/portable-cabin/price-and-cost-guide")), "sitemap still lists the guide pages");
+  check(urls.some((u) => u.endsWith("/products/portable-cabin/insulation-and-cooling")), "sitemap still lists the nested guide pages");
+  check(urls.some((u) => u.endsWith("/guides/portable-cabin-price-and-cost")), "sitemap lists the guides moved to /guides");
   check(urls.some((u) => u === `${SITE}/products`), "sitemap still lists /products");
   check(urls.every((u) => !u.includes("?")), "no query-parameter URL entered the sitemap");
   check(urls.every((u) => !u.endsWith(".html")), "no .html URL entered the sitemap");

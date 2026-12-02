@@ -6,6 +6,7 @@ import {
   hasGenuineSalePrice,
   isOutrightSale,
 } from "@/data/productCommerce";
+import { schemaOrgConditionFor } from "@/data/productCondition";
 import { priceForFeed, sellPrice } from "@/lib/pricing/gst";
 import {
   DISPATCH_WORKING_DAYS,
@@ -27,7 +28,7 @@ export const seoData = {
   home: {
     title: "Portable Office Cabin Manufacturer Serving Bangalore | India",
     description:
-      "Leading portable office cabin manufacturer serving Bangalore from our Hosur factory. Container offices, site cabins & prefab structures. 7–15 working-day dispatch. Call now!",
+      "Portable office cabin manufacturer serving Bangalore from our Hosur factory. Container offices, site cabins & prefab structures. 7–15 working-day dispatch. Call now!",
     keywords:
       "portable office cabin manufacturer Bangalore, container office, site cabin, prefab structure, porta cabin India",
   },
@@ -41,7 +42,7 @@ export const seoData = {
   about: {
     title: "About Us | Portable Office Cabin Manufacturer",
     description:
-      "Portable Office Cabin: 15+ years building portable cabins & prefab solutions across India. 500+ projects delivered.",
+      "Portable Office Cabin builds portable cabins & prefab solutions at its own Tamil Nadu factory near Hosur and delivers across India.",
     keywords:
       "portable cabin manufacturer, prefab company India, modular building supplier, portable office manufacturer, about portable cabin company",
   },
@@ -391,7 +392,8 @@ export function generateProductStructuredData(product: {
             availability: commerce.inStock
               ? "https://schema.org/InStock"
               : "https://schema.org/BackOrder",
-            itemCondition: "https://schema.org/NewCondition",
+            // Same per-SKU value as the feed's <g:condition> (src/data/productCondition.ts).
+            itemCondition: schemaOrgConditionFor(commerce.sku),
             // Both ends of the validity window. validFrom answers Google's "Missing field
             // 'validFrom'" notice — without it the offer declares an expiry but no start.
             validFrom: todayISO(),
@@ -577,16 +579,10 @@ export const organizationStructuredData = {
   "@type": "Organization",
   name: "Portable Office Cabin",
   description:
-    "Leading manufacturer of portable cabins, container offices, and prefab solutions in India",
+    "Manufacturer of portable cabins, container offices and prefab structures in India",
   url: "https://portableofficecabin.com",
   logo: "https://portableofficecabin.com/logo.jpeg",
   taxID: "33FVKPK6238Q1ZT",
-  hasCertification: {
-    "@type": "Certification",
-    name: "ISO 9001:2015",
-    about: "Quality Management System",
-    certificationIdentification: "QT-99968/0726",
-  },
   identifier: {
     "@type": "PropertyValue",
     propertyID: "Udyam Registration Number",
@@ -637,12 +633,6 @@ export const localBusinessStructuredData = {
   priceRange: "₹₹₹",
   image: "https://portableofficecabin.com/logo.jpeg",
   taxID: "33FVKPK6238Q1ZT",
-  hasCertification: {
-    "@type": "Certification",
-    name: "ISO 9001:2015",
-    about: "Quality Management System",
-    certificationIdentification: "QT-99968/0726",
-  },
   identifier: {
     "@type": "PropertyValue",
     propertyID: "Udyam Registration Number",
@@ -751,7 +741,7 @@ export const serviceAreaStructuredData = {
     },
   ],
   description:
-    "Pan-India portable cabin, container office, prefab home, and modular building manufacturing with delivery and installation support across Bangalore, Chennai, Hyderabad, Mumbai, Pune, Delhi NCR, Ahmedabad, Kolkata, and 500+ cities.",
+    "Pan-India portable cabin, container office, prefab home, and modular building manufacturing with delivery and installation support across Bangalore, Chennai, Hyderabad, Mumbai, Pune, Delhi NCR, Ahmedabad and Kolkata.",
 };
 
 export function generatePromotionStructuredData(content: {

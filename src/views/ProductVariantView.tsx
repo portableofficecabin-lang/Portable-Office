@@ -3,7 +3,6 @@ import { Check, ChevronRight, Ruler, Truck } from "lucide-react";
 
 import { Layout } from "@/components/layout/Layout";
 import { JsonLd } from "@/components/JsonLd";
-import { IsoCertificationBadge } from "@/components/IsoCertificationBadge";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { ProductActions } from "@/components/products/ProductActions";
 import { ProductKeySpecs } from "@/components/products/ProductKeySpecs";
@@ -11,7 +10,14 @@ import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
 import { RelatedProductFamilies } from "@/components/products/RelatedProductFamilies";
 import { getProductApplication } from "@/data/productApplications";
 import { getBestProductImage } from "@/data/productImages";
-import { getImageCaption } from "@/data/productImageCaptions";
+import {
+  getImageAltText,
+  getImageCaption,
+  getImageLabel,
+  getProductGalleryFit,
+  getSizeGalleryNote,
+} from "@/data/productImageCaptions";
+import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 import { getCommerce, isOutrightSale } from "@/data/productCommerce";
 import {
   builtUpAreaSqFt,
@@ -113,11 +119,14 @@ export function ProductVariantView({
    * isVariantOf + its Offer, plus the breadcrumb. Rendered into the initial HTML — never
    * injected after hydration. There is exactly ONE Product node on this page: the generic
    * product schema is deliberately NOT rendered here, so nothing can conflict with it. */
+  /* No photograph of the unit sold (productImageDisclosure.ts): the gallery still shows its labelled
+   * examples, but no image is published as the product's own photo in the JSON-LD. */
+  const exactPhoto = hasExactProductPhoto(parentProduct);
   const groupSchema = generateProductGroupSchema(
     family,
-    (parentProduct.images || []).map((i) => resolveImageUrl(i)).filter(Boolean),
+    exactPhoto ? (parentProduct.images || []).map((i) => resolveImageUrl(i)).filter(Boolean) : [],
   );
-  const variantSchema = generateSizeVariantProductSchema(family, variant, galleryImages);
+  const variantSchema = generateSizeVariantProductSchema(family, variant, exactPhoto ? galleryImages : []);
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Home", url: SITE },
     { name: "Products", url: `${SITE}/products` },
@@ -133,12 +142,17 @@ export function ProductVariantView({
   const imageTitle = `${family.groupTitle} | ${family.categoryName} — Portable Office Cabin`;
   const imageMeta = galleryImages.map((img, i) => {
     const caption = getImageCaption(img);
-    return caption
+    const meta = caption
       ? {
           alt: `${family.groupTitle} — ${caption} | ${family.categoryName} by Portable Office Cabin`,
           title: `${family.groupTitle} — ${caption} | Portable Office Cabin`,
         }
       : { alt: `${imageAlt} – view ${i + 1}`, title: `${imageTitle} – view ${i + 1}` };
+    /* As on the parent page (ProductDetailServer): an image recorded as an illustrative example
+     * says so in its alt text and carries the visible on-image label. */
+    const exampleAlt = getImageAltText(img);
+    const label = getImageLabel(img);
+    return { ...meta, ...(exampleAlt ? { alt: exampleAlt } : {}), ...(label ? { label } : {}) };
   });
 
   return (
@@ -185,6 +199,8 @@ export function ProductVariantView({
               imageMeta={imageMeta}
               inStock={variant.availability === "in_stock"}
               purchasable={purchasable}
+              note={getSizeGalleryNote(family.slug, variant.sizeLabel)}
+              fit={getProductGalleryFit(family.slug)}
             />
 
             <div>
@@ -220,7 +236,7 @@ export function ProductVariantView({
                 </span>
               </div>
 
-              <IsoCertificationBadge className="mb-5" />
+              {/* ISO 9001:2015 badge not shown while the owner's certificate is pending (see ProductDetailServer). */}
 
               <p className="text-lg text-muted-foreground mb-6">
                 {variantDescription(family, variant)}
