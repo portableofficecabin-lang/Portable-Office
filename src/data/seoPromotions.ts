@@ -830,6 +830,9 @@ const CITY_LINKS_BY_PROMOTION: Record<string, { name: string; href: string }[]> 
     // Richmond Town, central Bengaluru (office, hotel and restaurant refurbishment storage, event equipment;
     // owner brief 2026-11-25), appended so the live links keep their positions.
     { name: "Shipping Containers in Richmond Town", href: "/cities-we-serve/shipping-container-richmond-town" },
+    // Kundalahalli (clean linen and laundry stock, camera, lighting and production gear stores; owner
+    // brief 2026-11-17), appended so the live links keep their positions.
+    { name: "Shipping Containers in Kundalahalli", href: "/cities-we-serve/shipping-container-kundalahalli" },
   ],
 };
 

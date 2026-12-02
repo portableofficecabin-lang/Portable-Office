@@ -415,6 +415,8 @@ export const CATEGORY_LINKS: Record<string, CategoryLinks> = {
       { name: "Shipping containers in Frazer Town", href: "/cities-we-serve/shipping-container-frazer-town" },
       // Richmond Town page (owner brief, 2026-11-25, §28: the brief's category anchor).
       { name: "Shipping containers in Richmond Town", href: "/cities-we-serve/shipping-container-richmond-town" },
+      // Kundalahalli storage page (owner brief, 2026-11-17: a link back from the main shipping container page).
+      { name: "Shipping containers in Kundalahalli", href: "/cities-we-serve/shipping-container-kundalahalli" },
     ],
     guideLinks: [GUIDE.newVsUsed, GUIDE.transport, GUIDE.maintenance],
     relatedCategorySlugs: ["container-offices", "site-office-containers"],
