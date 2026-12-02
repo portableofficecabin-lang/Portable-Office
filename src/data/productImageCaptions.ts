@@ -164,7 +164,7 @@ export const productGalleryNotes: Record<string, string> = {
   "ms-container-office-cabin":
     "Images marked “Illustrative example” show container office cabins and may differ from the 15 ft × 10 ft unit sold on this page in size, layout and finish. What the unit includes is set out in its specifications.",
   "container-office":
-    "Images marked “Illustrative example” show our steel container office construction and differ from the 25 ft × 14 ft unit sold on this page in size and layout. Standard height is 8 ft 6 in; other sizes and heights are made to order. What the unit includes is set out in its specifications.",
+    "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Product SEO pass 2026-11-25 (brief: identify generated product illustrations accurately).
   // products.ts records both galleries as renders ("Owner-supplied render set", id 8; "six renders
   // supplied 2026-09-04", id 46), and every frame was checked by eye: all are 3D renders.
@@ -188,7 +188,7 @@ export function getProductGalleryNote(slug: string): string | undefined {
  */
 const sizeGalleryNotes: Record<string, (sizeLabel: string) => string> = {
   "container-office": (sizeLabel) =>
-    `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and differ from it in size and layout. Standard height is 8 ft 6 in; other sizes and heights are made to order. What the unit includes is set out in its specifications.`,
+    `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
 };
 
 /** The visible gallery note for one standard-size page of a family, if the family has one. */
