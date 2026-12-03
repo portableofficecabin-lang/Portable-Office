@@ -90,20 +90,20 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative render of a stacked container cafe concept seen from above, with a lawn and outdoor seating",
   "container-cafe-restaurant-dining-interior.webp":
     "Illustrative render of the upper-floor dining room in a container restaurant concept, with full-height glazing",
-  // MS Container Office Cabin (id 20). Owner-supplied photographs; on 2026-12-03 the owner confirmed
-  // they are real ("remove the text as it's real"), so they carry no "Illustrative example" label,
-  // alt prefix or gallery note. Each alt names only what is visible: no size, material or
-  // included-fitting claims. The five full-frame images in the gallery:
+  // MS Container Office Cabin (id 20). Owner-supplied real photographs (owner, 2026-12-03), shown as
+  // REFERENCE PHOTOS: not confirmed as the 15 ft x 10 ft unit sold, so each alt says "Reference photo"
+  // and names only what is visible (no size, material or included-fitting claims), and one gallery
+  // note says the cabin shown may differ. No on-image label. The five full-frame images in the gallery:
   "container-office-cabin-exterior-door-side-example.webp":
-    "White and blue container office cabin with a door and three windows fitted with grilles",
+    "Reference photo of a white and blue container office cabin with a door and three windows fitted with grilles",
   "container-office-cabin-interior-wide-example.webp":
-    "Container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
+    "Reference photo of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
   "container-office-cabin-exterior-end-view-example.webp":
-    "White and blue container office cabin seen from one end, with an outdoor wall light and three windows fitted with grilles",
+    "Reference photo of a white and blue container office cabin seen from one end, with an outdoor wall light and three windows fitted with grilles",
   "container-office-cabin-exterior-long-side-example.webp":
-    "Long side of a white and blue container office cabin, with three windows fitted with grilles",
+    "Reference photo of the long side of a white and blue container office cabin, with three windows fitted with grilles",
   "container-office-cabin-roof-aerial-example.webp":
-    "Container office cabin seen from above, showing its blue profiled roof sheets",
+    "Reference photo of a container office cabin seen from above, showing its blue profiled roof sheets",
   // Container Office (id 10, 25 ft x 14 ft), 2026-12-01. Owner-supplied steel container-office
   // images showing a standard container body, not the 25 × 14 ft unit, so each alt says
   // "illustrative example" and names only what is visible: no size claim.
@@ -120,9 +120,9 @@ export const productImageAltText: Record<string, string> = {
   // The first version's 4:3 crops of two of them. No longer in the gallery; the files are kept so
   // URLs already crawled (og:image, JSON-LD) resolve.
   "container-office-cabin-exterior-example.webp":
-    "White and blue container office cabin with a door and three windows fitted with grilles",
+    "Reference photo of a white and blue container office cabin with a door and three windows fitted with grilles",
   "container-office-cabin-interior-example.webp":
-    "Container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
+    "Reference photo of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
   // Site-office-container, portable-toilet and security-cabin card images (2026-11-27) — see
   // productImageDisclosure.ts; the same alt text is used on the category cards.
   ...Object.fromEntries(Object.entries(CARD_IMAGE_DISCLOSURE).map(([file, d]) => [file, d.alt])),
@@ -155,6 +155,8 @@ export const productGalleryNotes: Record<string, string> = {
     "All images on this page are illustrative renders of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
   "container-cafe-restaurant":
     "All images on this page are illustrative renders of container cafe concepts, not photographs of a completed project.",
+  "ms-container-office-cabin":
+    "Reference photos. The cabin shown may differ in size and layout from the 15 × 10 ft unit listed on this page.",
   "container-office":
     "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Product SEO pass 2026-11-25 (brief: identify generated product illustrations accurately).
