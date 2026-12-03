@@ -1410,7 +1410,7 @@ export const products: Product[] = [
     name: "Steel Portable Office Container",
     category: "Site Office Containers",
     categorySlug: "site-office-containers",
-    description: "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–15 working days; on-site placement depends on site readiness. Reusable for 8–10 project cycles.",
+    description: "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–15 working days; on-site placement depends on site readiness. Reusable across multiple projects.",
     shortDescription: "Prefabricated steel office containers — 10 ft to 40 ft with factory-fitted interiors, insulation & rapid deployment",
     specifications: [
       { label: "Frame Material", value: "ISMC / RHS structural steel" },
@@ -1431,7 +1431,7 @@ export const products: Product[] = [
       "Stackable G+1 and G+2 configurations with staircase",
       "Modular partitions for cabins, meeting rooms, and open-plan layouts",
       "30–50% cost savings over brick-and-mortar site offices",
-      "Reusable for 8–10 project cycles — 40–60% less embodied carbon",
+      "Reusable across multiple projects — 40–60% less embodied carbon",
       "Pre-dispatch quality: ultrasonic weld testing, rain leakage testing",
       "ACP facade and branding customization available",
     ],
