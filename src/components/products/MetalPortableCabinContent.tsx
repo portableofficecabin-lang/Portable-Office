@@ -121,7 +121,6 @@ const SPEC: [string, string][] = [
   ["Windows", "Aluminium sliding 3 × 4 ft, tinted glass"],
   ["Electricals", "Concealed wiring, MCB board, LED lights, 6–10 points per 200 sq ft"],
   ["Lifting", "Four lifting lugs, crane and hydra ready"],
-  ["Service life", "15–20+ years; longer with GI or PPGI"],
 ];
 
 const SIZES: { size: string; area: string; use: string; priced?: boolean }[] = [
