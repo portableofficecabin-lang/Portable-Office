@@ -960,19 +960,22 @@ export const products: Product[] = [
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     slug: "cargo-container-for-sale",
-    description: "Cargo containers for sale in India for storage, transport, and modular conversions. Available in 10 ft, 20 ft GP, 30 ft custom, 40 ft GP, 40 ft HC, and reefer formats with pan-India supply.",
+    // Owner confirmed 2026-12-03: the listed price buys ONE used, cargo-worthy 20 ft container. The
+    // description and the first spec rows say so (they become the feed's description, highlights
+    // and details); other sizes and grades are kept, marked as quoted separately.
+    description: "One used, cargo-worthy 20 ft cargo container for storage, transport, and modular conversions. New, one-trip, and other sizes (10 ft, 30 ft, 40 ft GP, 40 ft HC, and reefer) are quoted separately, with pan-India supply.",
     shortDescription: "Buy cargo containers across India with delivery and fabrication support",
     specifications: [
-      { label: "Popular Sizes", value: "10 ft fabricated / 20 ft GP / 30 ft custom / 40 ft GP / 40 ft HC" },
-      { label: "Condition Grades", value: "One-trip / Cargo-Worthy / Wind & Water Tight / As-Is" },
+      { label: "Size", value: "20 ft" },
+      { label: "Condition", value: "Used, cargo-worthy" },
       { label: "Construction", value: "Corten steel shell with marine plywood or chequered steel flooring" },
       { label: "Applications", value: "Storage, transport, office conversion, homes, cafés, labour accommodation" },
       { label: "Supply Model", value: "Outright sale and turnkey conversion" },
       { label: "Coverage", value: "Pan-India delivery from major ports and inland depots" },
-      { label: "Condition Options", value: "Cargo-worthy used 20 ft containers — this listing is priced above" },
+      { label: "Other Sizes & Grades", value: "10 ft fabricated / 30 ft custom / 40 ft GP / 40 ft HC; new, one-trip, wind & water tight and as-is: quoted separately" },
     ],
     features: [
-      "New, used, and custom-length cargo containers available",
+      "This listing is one used, cargo-worthy 20 ft container; new, one-trip, and other sizes are quoted separately",
       "Suitable for storage, shipping, offices, homes, and modular infrastructure",
       "Pan-India transport, unloading, and installation coordination",
       "In-house conversion for insulated offices and prefab structures",

@@ -53,11 +53,32 @@ describe("Per-product condition (feed + JSON-LD)", () => {
     }
   });
 
-  it("Pink cargo storage container is submitted as used; it is the only fed item that is not new", async () => {
+  it("Pink and Cargo Container for Sale are submitted as used; they are the only fed items that are not new", async () => {
     const items = await feedItems();
     expect(field(items.get("POC-CSC-PINK")!, "condition")).toBe("used");
-    const notNew = [...items].filter(([, item]) => field(item, "condition") !== "new").map(([id]) => id);
-    expect(notNew).toEqual(["POC-CSC-PINK"]);
+    expect(field(items.get("POC-CC-FS")!, "condition")).toBe("used");
+    const notNew = [...items].filter(([, item]) => field(item, "condition") !== "new").map(([id]) => id).sort();
+    expect(notNew).toEqual(["POC-CC-FS", "POC-CSC-PINK"]);
+  });
+
+  it("Cargo Container for Sale says what its price buys: one used, cargo-worthy 20 ft container (owner, 2026-12-03)", async () => {
+    const item = (await feedItems()).get("POC-CC-FS")!;
+    const title = field(item, "title") ?? "";
+    expect(/\bUsed\b/.test(title) && /\b20ft\b/.test(title) && /Cargo-Worthy/.test(title)).toBe(true);
+    expect(/40\s?ft/i.test(title)).toBe(false);
+    expect(field(item, "description")).toMatch(/^One used, cargo-worthy 20 ft cargo container/);
+    const p = products.find((x) => x.sku === "POC-CC-FS")!;
+    expect(p.specifications.slice(0, 2)).toEqual([
+      { label: "Size", value: "20 ft" },
+      { label: "Condition", value: "Used, cargo-worthy" },
+    ]);
+    for (const gone of ["Popular Sizes", "Condition Grades", "Condition Options"]) {
+      expect({ gone, found: p.specifications.some((s) => s.label === gone) }).toEqual({ gone, found: false });
+    }
+    const c = PRODUCT_COMMERCE.find((x) => x.sku === "POC-CC-FS")!;
+    expect(c.size).toBe("20 ft");
+    expect(getKeySpecs(c).find((s) => s.label === "Condition")).toEqual({ label: "Condition", value: "Used, cargo-worthy" });
+    expect(offerFor("POC-CC-FS")?.itemCondition).toBe("https://schema.org/UsedCondition");
   });
 
   it("no SKU whose title says used or refurbished can be submitted as new", () => {
