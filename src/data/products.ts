@@ -622,7 +622,6 @@ export const products: Product[] = [
       // them is said once, in the gallery note (productGalleryNotes), not in this spec row.
       { label: "Windows", value: "Aluminium or uPVC with MS grills (fitted as standard)" },
       { label: "Electrical", value: "MCB-protected circuits, LED lights, AC provision" },
-      { label: "Lifespan", value: "15–25 years with proper maintenance" },
     ],
     features: [
       "Optional on-site installation, added at checkout",
@@ -770,13 +769,11 @@ export const products: Product[] = [
       { label: "Windows", value: "Aluminium sliding windows with tinted glass" },
       { label: "Electrical", value: "6–10 points per 200 sq ft with MCB and LED lights" },
       { label: "Paint System", value: "Epoxy zinc phosphate primer with PU top coat" },
-      { label: "Lifespan", value: "15–20+ years with basic maintenance" },
       { label: "Applications", value: "Office, security, labour accommodation, toilet, classroom" },
     ],
     features: [
       "Ready-to-use deployment with fast factory-built installation",
       "Relocatable structure for repeated use across project sites",
-      "15–20+ year service life with periodic repainting",
       "Custom layouts, finishes, windows, branding, and utilities",
       "Cost-efficient alternative to permanent construction",
       "Suitable for offices, security cabins, bunk houses, toilets, and classrooms",
@@ -815,7 +812,7 @@ export const products: Product[] = [
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
     description:
-      "Factory-built steel cabins for site offices, staff rooms, security posts and worker housing — delivered ready to use anywhere in India. The whole cabin is built in our factory — welded MS frame, insulated walls, sloping roof, flooring, wiring, doors and windows — then loaded onto a truck and placed on your site, arriving finished rather than built on site. A steel cabin takes monsoon rain, dust, forklifts brushing past and repeated crane lifts in its stride; with a proper primer and topcoat the frame and walls last 15 to 20 years or more on basic maintenance. When one site finishes, the same cabin goes on a truck to the next one.",
+      "Factory-built steel cabins for site offices, staff rooms, security posts and worker housing — delivered ready to use anywhere in India. The whole cabin is built in our factory — welded MS frame, insulated walls, sloping roof, flooring, wiring, doors and windows — then loaded onto a truck and placed on your site, arriving finished rather than built on site. A steel cabin takes monsoon rain, dust, forklifts brushing past and repeated crane lifts in its stride. When one site finishes, the same cabin goes on a truck to the next one.",
     shortDescription:
       "Factory-built insulated steel cabin, priced here as the 20 × 10 ft build — site offices, staff rooms, security posts and worker housing, delivered ready to use.",
     specifications: [
@@ -829,7 +826,6 @@ export const products: Product[] = [
       { label: "Electricals", value: "6–10 points per 200 sq ft, concealed wiring, MCB board, LED lights, modular switches" },
       { label: "Paint System", value: "Epoxy zinc phosphate primer + PU topcoat, in the colour of your choice" },
       { label: "Standard Sizes Built", value: "10 × 8, 20 × 8, 20 × 10, 30 × 10 and 40 × 10 ft" },
-      { label: "Expected Life", value: "15–20+ years with basic maintenance" },
       // Labelled door-to-door on purpose: the template renders a "Dispatch: Within 7–15 working
       // days" chip from DISPATCH_WORKING_DAYS, and JSON-LD handlingTime carries the same 7–15. An
       // unqualified "Lead Time" beside it read as a contradiction; door-to-door is dispatch + transit.
@@ -1102,7 +1098,6 @@ export const products: Product[] = [
       { label: "Windows", value: "Aluminium sliding with security grills" },
       { label: "Electrical", value: "Plug-and-play fittings, MCB protected" },
       { label: "Acoustic Insulation", value: "Up to 40dB noise reduction" },
-      { label: "Lifespan", value: "20+ years with low maintenance" },
     ],
     features: [
       /* Was "2-4 hour on-site assembly — no foundation needed". That contradicted the page
@@ -1190,7 +1185,6 @@ export const products: Product[] = [
       { label: "Flooring", value: "18 mm marine plywood with vinyl or cement board finish" },
       { label: "Windows", value: "uPVC or aluminium sliding windows" },
       { label: "Electrical", value: "Concealed wiring, MCB box, LED lights, 5A/15A sockets, AC point" },
-      { label: "Design Life", value: "10–15 years with proper maintenance" },
       { label: "Installation", value: "Optional — added at checkout" },
     ],
     features: [
@@ -1222,7 +1216,6 @@ export const products: Product[] = [
       { label: "Configurations", value: "G, G+1, G+2 dormitory and staff blocks" },
       { label: "Capacity", value: "8–24 persons per module (bunk bed layout)" },
       { label: "Installation", value: "Optional — on-site time depends on the number of units, the layout and site readiness" },
-      { label: "Design Life", value: "10–15+ years, reusable across 3–5 project sites" },
       { label: "Compliance", value: "BOCW Act, NBC 2016, IS 456/800/875" },
     ],
     features: [
@@ -1289,7 +1282,6 @@ export const products: Product[] = [
       { label: "Configurations", value: "Single-story, G+1, G+2 with staircases and corridors" },
       { label: "Capacity", value: "50–1,000+ workers per colony" },
       { label: "Installation", value: "Optional — on-site time depends on the number of units, the layout and site readiness" },
-      { label: "Service Life", value: "1–3 years temporary, up to 15–20 years semi-permanent" },
       { label: "Reusability", value: "3–10 project cycles with 90–95% material recovery" },
     ],
     features: [
@@ -1312,7 +1304,7 @@ export const products: Product[] = [
     name: "Cabin Portable",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
-    description: "Complete cabin portable solutions including site offices, worker accommodation, security cabins, portable toilets, and container conversions. MS, GI, FRP, and sandwich panel construction with 10-25 year lifespan. 40-60% cheaper than RCC construction, delivered across India.",
+    description: "Complete cabin portable solutions including site offices, worker accommodation, security cabins, portable toilets, and container conversions. MS, GI, FRP, and sandwich panel construction. 40-60% cheaper than RCC construction, delivered across India.",
     shortDescription: "Complete guide to portable cabins, offices & site solutions – MS, GI, container-based units for construction, industrial & commercial projects across India.",
     specifications: [
       { label: "Structure Types", value: "MS Framed, GI Modular, Container Conversion, Sandwich Panel" },
@@ -1323,14 +1315,12 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF/EPS/Rockwool – R-values up to 30" },
       { label: "Windows", value: "Powder-coated Aluminum or UPVC" },
       { label: "Electrical", value: "Pre-wired with MCBs, LED lighting, split AC provision" },
-      { label: "Service Life", value: "10-25 years with basic maintenance" },
       { label: "Installation", value: "Optional — added at checkout" },
       { label: "Warranty", value: "As per our published warranty policy (structural cover by material)" },
     ],
     features: [
       "40-60% cheaper than RCC construction",
       "Optional on-site installation, added at checkout",
-      "10-25 year lifespan with basic maintenance",
       "PUF/EPS/Rockwool insulated panels for climate control",
       "Pre-wired electrical systems with MCBs & LED lighting",
       "Relocatable design – shift across 3-5 projects",
@@ -1361,7 +1351,6 @@ export const products: Product[] = [
       { label: "Windows", value: "Powder-coated aluminum/UPVC sliding with grill" },
       { label: "Electrical", value: "MCB protection, LED lighting, AC provision" },
       { label: "Dispatch Time", value: "7–15 working days (standard sizes bought online)" },
-      { label: "Service Life", value: "10–25 years with maintenance" },
     ],
     features: [
       "MS, GI, FRP, ACP, PVC, PUF & steel options for every budget",
@@ -1370,7 +1359,7 @@ export const products: Product[] = [
       "Anti-skid flooring with FRP coating",
       "Pre-wired electrical with MCB protection and AC provision",
       "Forklift pockets and lifting hooks for easy relocation",
-      "Powder-coated exterior for 10–15 year rust protection",
+      "Powder-coated exterior",
       "Custom branding, corporate colours, and logo panels",
       "Police booth, toll booth, and container office variants",
       "Pan-India delivery; dispatched within 7–15 working days",
@@ -1421,7 +1410,7 @@ export const products: Product[] = [
     name: "Steel Portable Office Container",
     category: "Site Office Containers",
     categorySlug: "site-office-containers",
-    description: "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–15 working days; on-site placement depends on site readiness. Reusable for 8–10 project cycles with 10–25 year service life.",
+    description: "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–15 working days; on-site placement depends on site readiness. Reusable for 8–10 project cycles.",
     shortDescription: "Prefabricated steel office containers — 10 ft to 40 ft with factory-fitted interiors, insulation & rapid deployment",
     specifications: [
       { label: "Frame Material", value: "ISMC / RHS structural steel" },
@@ -1431,7 +1420,6 @@ export const products: Product[] = [
       { label: "Roof", value: "Insulated panels with slope for rainwater drainage" },
       { label: "Sizes Available", value: "10 ft, 20 ft, 30 ft, 40 ft lengths; 8.5–9.5 ft height" },
       { label: "Weight (20 ft)", value: "2000–2200 kg empty" },
-      { label: "Design Life", value: "10–25 years with periodic maintenance" },
       { label: "Electrical", value: "Factory-fitted copper wiring, MCB panel, 6–12 LEDs, 15A sockets" },
       { label: "Delivery", value: "Dispatched within 7–15 working days; on-site placement depends on site readiness" },
     ],
@@ -1507,7 +1495,6 @@ export const products: Product[] = [
       { label: "AC Provision", value: "1.5–2 ton split AC" },
       { label: "Delivery Area", value: "Krishnagiri, Hosur, Rayakottai, Dharmapuri, Vellore" },
       { label: "Dispatch Time", value: "7–15 working days (bought online); custom builds per written quotation" },
-      { label: "Design Life", value: "25+ years with maintenance" },
     ],
     features: [
       "20 ft and 40 ft ISO containers — standard and high cube",
@@ -1795,7 +1782,7 @@ export const products: Product[] = [
     ],
     features: [
       "ISO 668 compliant — compatible with every port, rail terminal, and truck chassis worldwide",
-      "Corten weathering steel construction with self-passivating rust patina for 25–50 year lifespan",
+      "Corten weathering steel construction with self-passivating rust patina",
       "CSC-certified with safety plate showing max gross weight, stacking limits, and racking strength",
       "Available as dry storage, high cube, reefer, open top, flat rack, and tank configurations",
       "Converts into offices, homes, labour colonies, cafés, security cabins, and rooftop sheds",

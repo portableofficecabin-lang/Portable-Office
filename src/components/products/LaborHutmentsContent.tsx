@@ -11,7 +11,7 @@ export function LaborHutmentsContent() {
     { q: "How quickly can a 100-person labor camp be installed?", a: "A 100-person camp needs far less time on site than masonry construction. Most fabrication happens off site, and on-site erection begins once materials reach the location." },
     { q: "What does the labor hutment unit on this page cost?", a: "It is sold at the single price shown at the top of this page, inclusive of 18% GST, with transport and optional installation calculated at checkout from your delivery pincode. Larger colonies are sized to the brief — panel thickness, interior furnishings, sanitary provisions, and number of floors all change the build — so those are quoted separately." },
     { q: "Can labor hutments be relocated to another project?", a: "Yes. Hutments can be dismantled and relocated, unlike fixed buildings requiring demolition. Units are designed for 3–10 project reuses." },
-    { q: "What is the service life of prefab labor hutments?", a: "Can be temporary (1–3 years) or semi-permanent (up to 15–20 years) depending on specifications, foundation type, and maintenance practices. Anti-corrosive coatings and galvanized steel ensure long-term durability." },
+    { q: "What is the service life of prefab labor hutments?", a: "Can be temporary or semi-permanent depending on specifications, foundation type, and maintenance practices. Anti-corrosive coatings and galvanized steel ensure long-term durability." },
     { q: "Do you offer G+1 and G+2 configurations?", a: "Yes. Single-story, G+1, and G+2 options are available with staircases, corridors, and balcony walkways to address land availability constraints on urban and remote sites." },
     { q: "What compliance standards do your hutments meet?", a: "Designs adapt for PSU tenders requiring minimum 2.5–3.5 sqm per worker and specified sanitation ratios. Electrical layouts include MCBs, earthing, and optional fire-retardant linings meeting safety regulations." },
     { q: "Can you supply integrated colony packages?", a: "Absolutely. We supply complete solutions including dormitories, canteens, prefabricated kitchens, container cafes, portable toilets, recreation halls, prayer rooms, and security cabins." },
@@ -62,7 +62,7 @@ export function LaborHutmentsContent() {
           {[
             { title: "Building Types", desc: "Single-story hutments, G+1 (ground plus one), and G+2 labor blocks function as dormitories, dining halls, common toilets, and recreation rooms" },
             { title: "Worker Density", desc: "Designed for 6–12 workers per room with bunk beds, meeting typical Indian site requirements while allowing compliance with government norms" },
-            { title: "Service Life", desc: "Can be temporary (1–3 years) or semi-permanent (up to 15–20 years) depending on specifications, foundation type, and maintenance practices" },
+            { title: "Service Life", desc: "Can be temporary or semi-permanent depending on specifications, foundation type, and maintenance practices" },
             { title: "Compliance", desc: "Layouts can meet client HSE standards or PSU tender requirements specifying minimum 2.5–3.5 sqm per worker" },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3 p-4 bg-muted/50 rounded-lg">
@@ -182,7 +182,7 @@ export function LaborHutmentsContent() {
         </p>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { title: "Durability", desc: "Anti-corrosive coatings and galvanized steel ensure 10–20 year service life with basic maintenance; durable against dust and moisture" },
+            { title: "Durability", desc: "Anti-corrosive coatings and galvanized steel, durable against dust and moisture with basic maintenance" },
             { title: "Resistance", desc: "Steel structures perform well in seismic zones; fire-retardant panels available; termite immunity versus timber/masonry" },
             { title: "Weather Protection", desc: "Sloped roof design prevents leakage; insulated panels handle extreme temperatures across states like Rajasthan and Tamil Nadu" },
             { title: "Hygiene", desc: "Proper ventilation, drainage, washable surfaces, and wet/dry zone segregation prevent mold and health risks" },
@@ -241,7 +241,7 @@ export function LaborHutmentsContent() {
             <tbody>
               {[
                 ["Specification Drivers", "Panel thickness (30mm vs 60mm), floors, interior furnishings, sanitary provisions, foundation"],
-                ["Lifecycle Value", "Cost spread over 5–10 years through reusability across 3–10 projects"],
+                ["Lifecycle Value", "Cost spread through reusability across 3–10 projects"],
                 ["Ownership Value", "Buying prefab hutments makes them a company asset — full control over layout, and reuse across 3–10 projects"],
               ].map((row, i) => (
                 <tr key={i} className={i % 2 === 0 ? "bg-muted/30" : ""}>

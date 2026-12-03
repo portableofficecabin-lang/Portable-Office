@@ -224,7 +224,6 @@ export function CargoStorageContainersContent() {
               <ul className="text-sm text-muted-foreground space-y-1">
                 <li>• 250 MPa yield strength, lower cost than corten</li>
                 <li>• Requires epoxy primers + polyurethane topcoats (150–200 μm DFT)</li>
-                <li>• 15–20 year lifespan with proper maintenance</li>
                 <li>• Common for inland storage and prefab applications</li>
               </ul>
             </div>
@@ -265,7 +264,7 @@ export function CargoStorageContainersContent() {
       {/* Modular Building Solutions */}
       <section>
         <h2 className="text-2xl font-bold text-foreground mb-6">From Cargo Storage to Modular Buildings: Solutions by Portable Office Cabin</h2>
-        <p className="text-muted-foreground mb-6">Repurposing extends container life by 20–30 years in static applications. Portable Office Cabin transforms GP and HC units through frame-preserving cuts (laser-guided), welding reinforcements per IS 800, and comprehensive fit-outs.</p>
+        <p className="text-muted-foreground mb-6">Portable Office Cabin transforms GP and HC units through frame-preserving cuts (laser-guided), welding reinforcements per IS 800, and comprehensive fit-outs.</p>
         
         <div className="grid md:grid-cols-2 gap-8 mb-8">
           <OptimizedImage

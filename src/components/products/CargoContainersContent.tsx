@@ -60,7 +60,7 @@ const faqs = [
   },
   {
     q: "Can cargo containers be converted into offices or homes?",
-    a: "Yes. Portable Office Cabin converts GP and High Cube containers into offices, homes, cafés, labour colonies, and security cabins with insulation, electrical fit-outs, HVAC, and plumbing—extending container life by 20–30 years.",
+    a: "Yes. Portable Office Cabin converts GP and High Cube containers into offices, homes, cafés, labour colonies, and security cabins with insulation, electrical fit-outs, HVAC, and plumbing.",
   },
   {
     q: "What is a High Cube container and when should I use one?",
@@ -68,7 +68,7 @@ const faqs = [
   },
   {
     q: "How do I choose between new and used cargo containers?",
-    a: "New containers offer pristine condition and 30+ year life at a higher cost, while used wind-water-tight units suit static storage on a tighter budget. For offices, refurbished or one-trip containers are recommended.",
+    a: "New containers offer pristine condition at a higher cost, while used wind-water-tight units suit static storage on a tighter budget. For offices, refurbished or one-trip containers are recommended.",
   },
   {
     q: "What materials are cargo containers made from?",

@@ -122,7 +122,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         </h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            A porta cabin is a portable, prefabricated building constructed using MS steel structural frames and insulated sandwich panels made from PUF (Polyurethane Foam), EPS (Expanded Polystyrene), or Rockwool materials. These modular cabins are engineered for durability, typically offering 15–25 years of service life when fabricated with quality materials and maintained properly in Indian conditions.
+            A porta cabin is a portable, prefabricated building constructed using MS steel structural frames and insulated sandwich panels made from PUF (Polyurethane Foam), EPS (Expanded Polystyrene), or Rockwool materials. These modular cabins are engineered for durability when fabricated with quality materials and maintained properly in Indian conditions.
           </p>
           <p>
             Unlike conventional brick-and-mortar structures, porta cabins are manufactured in controlled factory environments where precision engineering ensures consistent quality. The completed units are then transported to site by truck and lifted into position using cranes or hydra equipment. Smaller modules can be placed using simpler manual methods.
@@ -498,7 +498,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
           Durability, Maintenance & Sustainability
         </h2>
         <p className="text-muted-foreground mb-8 leading-relaxed">
-          With quality materials and proper care, porta cabins deliver 15–25 years of dependable service life in Indian conditions. Regular maintenance extends lifespan and maintains appearance standards.
+          Regular maintenance extends lifespan and maintains appearance standards.
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -614,7 +614,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
             },
             {
               q: "How long does a porta cabin last?",
-              a: "With proper fabrication and maintenance, porta cabins typically last 15–25 years. Factors influencing lifespan include installation location, usage intensity, climate exposure, and adherence to recommended maintenance schedules.",
+              a: "Service life depends on fabrication and maintenance. Factors influencing it include installation location, usage intensity, climate exposure, and adherence to recommended maintenance schedules.",
             },
             {
               q: "What sizes are available?",

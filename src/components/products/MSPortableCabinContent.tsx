@@ -56,7 +56,6 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption: stri
 const advantages = [
   "Speed: Ready-to-use cabins arrive at your site, eliminating months of construction time",
   "Portability: Relocate the same cabin multiple times across project sites",
-  "Durability: 15–20+ year lifespan with basic maintenance",
   "Customisation: Interior layouts, finishes and services tailored to your requirements",
   "Cost efficiency: Lower capital expenditure compared to permanent structures",
 ];
@@ -99,7 +98,7 @@ const keyFeatures = [
     icon: Wrench,
     title: "Durability and lifespan",
     description:
-      "A well-maintained mild steel portable cabin typically delivers 15–20+ years of service and tolerates repeated relocation without structural compromise.",
+      "A well-maintained mild steel portable cabin tolerates repeated relocation without structural compromise.",
   },
   {
     icon: Blend,
@@ -188,7 +187,7 @@ const faqs = [
   },
   {
     q: "How long does an MS portable cabin last?",
-    a: "With quality fabrication and periodic repainting, most MS portable cabins deliver 15–20+ years of service, even when shifted between multiple sites over their lifespan.",
+    a: "Service life depends on fabrication quality and periodic repainting, and the cabins can be shifted between multiple sites.",
   },
   {
     q: "What sizes are commonly available?",

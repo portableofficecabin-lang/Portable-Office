@@ -65,7 +65,6 @@ const featureBlocks = [
       "Thermal insulation suitable for 45°C+ summers",
       "Sound reduction through insulated panel density",
       "Natural light through uPVC or aluminium windows",
-      "Design life of 10–15 years with proper maintenance",
     ],
   },
 ];
@@ -152,7 +151,7 @@ const faqs = [
   {
     question: "Can these cabins be used as permanent offices?",
     answer:
-      "Yes. Although designed for portability, they also work very well as semi-permanent or permanent offices and can deliver 10–15 years or more of service with regular maintenance.",
+      "Yes. Although designed for portability, they also work very well as semi-permanent or permanent offices with regular maintenance.",
   },
   {
     question: "Are office portable cabins suitable for heavy rain and extreme heat?",

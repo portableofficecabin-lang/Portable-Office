@@ -65,7 +65,6 @@ const technicalSpecs = [
   ["Flooring", "MS base frame with cement board / marine plywood and vinyl, laminate, or tile finish"],
   ["Roof design", "Leak-proof insulated roof with self-draining slope and flashing details"],
   ["Electrical", "IS-marked copper wiring, MCB DB, LED lights, fan points, AC provision, earthing"],
-  ["Lifespan", "Typically 10–20 years with proper maintenance and corrosion protection"],
 ];
 
 const fitOutOptions = [
@@ -140,7 +139,7 @@ export function SiteOfficeContainerManufacturersContent() {
           <p className="text-base leading-7 text-muted-foreground">
             Portable Office Cabin manufactures turnkey site office containers in India for project managers, EPC contractors, developers, industrial clients, and institutional buyers who need secure, relocatable, and professional workspace infrastructure.
           </p>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
               <div className="text-sm text-muted-foreground">Popular sizes</div>
               <div className="mt-2 font-display text-2xl font-bold text-foreground">10 ft–40 ft</div>
@@ -148,10 +147,6 @@ export function SiteOfficeContainerManufacturersContent() {
             <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
               <div className="text-sm text-muted-foreground">Deployment speed</div>
               <div className="mt-2 font-display text-2xl font-bold text-foreground">Far less time on site</div>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <div className="text-sm text-muted-foreground">Typical lifespan</div>
-              <div className="mt-2 font-display text-2xl font-bold text-foreground">10–20 years</div>
             </div>
           </div>
         </div>

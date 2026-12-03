@@ -750,7 +750,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
           {[
             {
               q: "How long does an office container last with regular maintenance in Indian conditions?",
-              a: "With proper maintenance—annual touch-up painting, AC servicing, and electrical checks—a quality container office lasts 15-20 years. Units deployed in coastal areas benefit from additional anti-corrosion treatment every 3-4 years.",
+              a: "Service life depends on the build, the site and maintenance: annual touch-up painting, AC servicing, and electrical checks. Units deployed in coastal areas benefit from additional anti-corrosion treatment every 3-4 years.",
             },
             {
               q: "Can a container office be stacked to create G+1 structures?",
