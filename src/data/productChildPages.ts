@@ -458,7 +458,7 @@ export const productChildGroups: ProductChildGroup[] = [
           "How long a portable cabin lasts and the maintenance that gets it there: coatings, seals, roof care, electrical checks and a simple annual routine.",
         h1: "Portable Cabin Lifespan & Maintenance Guide",
         intro: [
-          "A steel cabin built and coated properly is a long-term asset — our cabins are built to last 15 to 25 years with basic care. The care itself is modest; this page is the entire routine.",
+          "A steel cabin built and coated properly is a long-term asset. The care itself is modest; this page is the entire routine.",
         ],
         sections: [
           {
@@ -488,7 +488,7 @@ export const productChildGroups: ProductChildGroup[] = [
           },
         ],
         faqs: [
-          { q: "How long does a portable cabin last?", a: "Built to last 15–25 years with proper care — the routine is minimal: periodic cleaning, seal and joint checks, and clear drainage." },
+          { q: "How long does a portable cabin last?", a: "Service life depends on the build, the site and care — the routine is minimal: periodic cleaning, seal and joint checks, and clear drainage." },
           { q: "Do cabins rust?", a: "The structure is primed and painted against corrosion and the skins are pre-painted steel. Rust starts at neglected scratches — touch them up and the cabin stays sound." },
           { q: "Can worn parts be replaced?", a: "Yes — panels, doors, windows, flooring and fittings are all serviceable or replaceable, which is what makes refurbishment economical." },
           { q: "Does relocation shorten a cabin's life?", a: "Not when lifted correctly from its lifting points onto a level base. Re-check levelness after every move — that is the one post-move task that matters." },
@@ -639,7 +639,7 @@ export const productChildGroups: ProductChildGroup[] = [
           { q: "Is a PUF cabin stronger than a sheet cabin?", a: "Structurally they share the same welded MS frame. The PUF panel itself is stiffer than single sheet, but strength and lifespan come from the frame in both cases." },
           { q: "How much more does PUF cost?", a: "PUF panels carry a real premium over sheet per square metre of wall. Whether it pays back depends on occupancy: for daily-occupied spaces it usually does, via comfort and smaller AC." },
           { q: "Can a sheet cabin be upgraded to PUF later?", a: "Walls can be re-skinned, but it is site work and costs more than choosing PUF at the factory. If AC or all-day occupancy is likely, start with PUF." },
-          { q: "Which lasts longer?", a: "Lifespan tracks the structure and coating care, not the wall system — both builds reach the same 15–25 year service life with basic maintenance." },
+          { q: "Which lasts longer?", a: "Lifespan tracks the structure and coating care, not the wall system." },
           { q: "What is GI used for?", a: "Galvanized steel appears in purlins and skins where extra corrosion protection helps — coastal and high-humidity sites benefit most." },
         ],
         related: [
