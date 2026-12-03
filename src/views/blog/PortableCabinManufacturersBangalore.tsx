@@ -52,7 +52,7 @@ const articleStructuredData = {
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How long does a portable cabin last?",
-    answer: "Service life depends on the build and maintenance. Bi-annual repainting and roof silicone seals protect the cabin in Bangalore weather conditions.",
+    answer: "Service life depends on the build and maintenance. In Bangalore weather, inspect the roof seals and touch up the paint as needed.",
   },
   {
     question: "Do I need BBMP approvals?",
@@ -60,7 +60,7 @@ const FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Can cabins be relocated?",
-    answer: "Yes—4–6 relocations are safe with proper lifting hooks and structural checks. Budget ₹10,000+ per move for engineering inspection.",
+    answer: "Relocation depends on the cabin's condition, lifting points and site access, and transport is quoted per move. Contact us to confirm whether your cabin can be moved.",
   },
   {
     question: "What foundation is needed?",
@@ -263,7 +263,7 @@ export default function PortableCabinManufacturersBangalore() {
             { icon: Layers, title: "Flooring", desc: "Marine plywood or cement board with vinyl finish handles high-traffic areas in site offices and labour accommodation" },
             { icon: Zap, title: "Utilities", desc: "Pre-fitted wiring with MCBs, LED panels, sockets, plumbing lines, and split AC provision ensures plug-and-play functionality on delivery" },
             { icon: Wrench, title: "Customization Options", desc: "Flexibility in layout from 8x10 ft guard cabins to 40ft offices, with partitions, pantries, attached toilets, and company branding" },
-            { icon: Truck, title: "Mobility & Reusability", desc: "Lifting hooks, skid base, and modular design support 4–6 relocations across Karnataka with 90% material integrity" },
+            { icon: Truck, title: "Mobility & Reusability", desc: "Lifting hooks, skid base and modular design allow relocation, subject to the cabin's condition and site access" },
           ].map((feature, idx) => (
             <div key={idx} className="bg-muted/30 border border-border/30 rounded-xl p-5">
               <div className="flex items-center gap-3 mb-2">

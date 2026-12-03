@@ -15,11 +15,11 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 const FAQS: { question: string; answer: string }[] = [
   {
     question: "How many workers can be accommodated in a typical prefabricated labour shed?",
-    answer: "Capacity scales modularly based on project requirements. Individual dormitory rooms commonly house 8–12 workers depending on layout and bed configuration. These standardized rooms combine to create colonies accommodating 50, 100, 300, or even 1,000+ workers through repeated dormitory blocks. Portable Office Cabin designs colonies based on detailed headcount briefs from clients.",
+    answer: "Capacity scales modularly based on project requirements. Individual dormitory rooms commonly house 8–12 workers depending on layout and bed configuration. These standardized rooms combine to create colonies accommodating 50, 100 or 300 workers through repeated dormitory blocks. Portable Office Cabin designs colonies based on detailed headcount briefs from clients.",
   },
   {
     question: "What is the usual lifespan of a prefab labour shed structure?",
-    answer: "Service life depends on the panels, the site and maintenance. Regular painting protects exterior surfaces. Sealant checks prevent water infiltration. Actual service life varies depending on environment—coastal areas accelerate corrosion, while projects typically use structures for 2–5 years before relocating.",
+    answer: "Service life depends on the panels, the site and maintenance. Regular painting protects exterior surfaces. Sealant checks prevent water infiltration. Actual service life varies depending on environment—coastal areas accelerate corrosion.",
   },
   {
     question: "Do prefabricated labour sheds require building approvals or permissions?",
