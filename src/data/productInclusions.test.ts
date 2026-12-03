@@ -9,6 +9,8 @@ import { SITE_OFFICE_OWN_SECTIONS } from "./siteOfficeOwnSections";
 import { PRODUCT_COMMERCE } from "./productCommerce";
 import { products } from "./products";
 import { CATEGORY_LANDING_SLUGS } from "./categoryLandings";
+import { getProductImageById } from "./productImages";
+import { getImageAltText, getImageLabel } from "./productImageCaptions";
 
 const text = (l: InclusionLine) => (typeof l === "string" ? l : l.text);
 const idOf = (sku: string) => PRODUCT_COMMERCE.find((c) => c.sku === sku)!.id;
@@ -92,5 +94,16 @@ describe("What's included at this price (owner brief, 2026-12-03)", () => {
     // The warranty and delivery terms are written once, in this section, not again in the KRMG content block.
     const content = readFileSync(join(process.cwd(), "src/components/products/ShippingContainerKormangalaContent.tsx"), "utf8");
     expect(/Warranty: 12 months|Delivery: transport/.test(content)).toBe(false);
+  });
+});
+
+describe("KRMG images (owner brief, 2026-12-03)", () => {
+  it("its main image, a render, is labelled \"Illustrative image\" on the product page, in the label and the alt", () => {
+    // No verified photograph of the used unit exists yet (the images supplied on 2026-12-03 could not be
+    // verified). When one replaces this render, update this test with the photo and its feed image.
+    const img = getProductImageById("29", "POC-SC-KRMG");
+    expect(img).toBe("/images/products/shipping-container-kormangala-crane.webp");
+    expect(getImageLabel(img!)).toBe("Illustrative image");
+    expect(getImageAltText(img!)).toMatch(/^Illustrative image of /);
   });
 });
