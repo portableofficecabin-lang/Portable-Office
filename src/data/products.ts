@@ -1152,12 +1152,11 @@ export const products: Product[] = [
     // The owner's five images (2026-10-19), uncropped: the exterior with the door first, the
     // interior second, then the other exterior views and the roof. The original "MST" render was
     // removed from the gallery on the owner's instruction (it still illustrates the content section).
-    // None is confirmed as the 15ft x 10ft unit listed here, so all five are shown as illustrative
-    // examples: per-image alt text and on-image label, and the gallery note (productImageCaptions.ts),
-    // displayed whole (productGalleryFit "contain"). The first image is also the JSON-LD, OG and
-    // product-card image. This SKU is held out of the Merchant feed (merchantFeedPolicy.ts,
-    // image-policy), so the feed is unchanged; these examples are not grounds for releasing it
-    // until the owner confirms they show this model.
+    // 2026-12-03: the owner confirmed these are real photographs, so they are no longer labelled
+    // "Illustrative example" (productImageCaptions.ts); they are displayed whole (productGalleryFit
+    // "contain"). The first image is also the JSON-LD, OG and product-card image. This SKU is still
+    // held out of the Merchant feed (merchantFeedPolicy.ts, image-policy), so the feed is unchanged;
+    // releasing it needs its own Merchant-approved PR.
     images: [
       "/images/products/ms-container-office-cabin/container-office-cabin-exterior-door-side-example.webp",
       "/images/products/ms-container-office-cabin/container-office-cabin-interior-wide-example.webp",
