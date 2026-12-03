@@ -662,8 +662,9 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
 
   // ═════════ LOCATION LANDING PAGES — the SAME container at six different prices ═════════
   // Aug 2026: purchasable on-site (owner confirmed each city's stored price when directing
-  // sitewide Buy Now). PERMANENTLY feed-blocked: feeding six prices for one item is exactly
-  // the conflicting-offer mismatch that gets a Merchant account suspended.
+  // sitewide Buy Now). Feed-blocked until one exact unit is defined per page: feeding six prices
+  // for one item is exactly the conflicting-offer mismatch that gets a Merchant account suspended.
+  // POC-SC-KRMG is defined (owner, 2026-12-03) and fed; the other five stay held.
   {
     id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: true, kind: "product", inStock: true,
     // Aug 2026 owner GMC correction: the six city SKUs were near-identical "Shipping Container
@@ -673,11 +674,15 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // 2026-11-15 owner decision: "Koramangala Bangalore Delivery" dropped from the title (the same
     // correction as POC-SC-KRSH below). The city page /cities-we-serve/shipping-container-koramangala
     // now owns "shipping container in Koramangala"; this title (= the page <title>, 65 chars) names the
-    // unit. The SKU stays feed-blocked (merchantFeedPolicy), so the feed itself is unchanged.
+    // unit.
+    // 2026-12-03 owner: FED as one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade (its own grade and
+    // price, so not the same offer as the other five), with a 12-month warranty on the structure. Delivery is
+    // the site rule: the zone charge is transport only; crane/hydra unloading is the optional installation line.
     h1Title: "Used 20 ft Shipping Container (As-Is Grade)",
     feedTitle: "Used 20 ft Shipping Container As-Is Grade | Portable Office Cabin",
-    size: "20 ft × 8 ft — used, as-is grade", material: "Corten Steel", bestFor: "Storage & Offices",
+    size: "20 ft × 8 ft × 8 ft 6 in — used, as-is grade", material: "Corten Steel", bestFor: "Storage & Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
+    extraSpecs: [{ label: "Warranty", value: "12 months, structure" }],
   },
   {
     id: "30", sku: "POC-SC-KRSH", basePrice: 150000, priceConfirmed: true, kind: "product", inStock: true,
