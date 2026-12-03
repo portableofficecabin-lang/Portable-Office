@@ -1431,7 +1431,7 @@ export const products: Product[] = [
       "Stackable G+1 and G+2 configurations with staircase",
       "Modular partitions for cabins, meeting rooms, and open-plan layouts",
       "30–50% cost savings over brick-and-mortar site offices",
-      "Reusable across multiple projects — 40–60% less embodied carbon",
+      "Reusable across multiple projects",
       "Pre-dispatch quality: ultrasonic weld testing, rain leakage testing",
       "ACP facade and branding customization available",
     ],
