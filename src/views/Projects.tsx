@@ -92,7 +92,7 @@ const prefabShowcase = [
 // ── WHY CHOOSE US ──
 const whyChoose = [
   { icon: Container, title: "Custom-Built Solutions", desc: "Every structure tailored to your exact project requirements." },
-  { icon: Shield, title: "Premium Materials", desc: "GI, ACP, PUF panels — built to last decades, not months." },
+  { icon: Shield, title: "Premium Materials", desc: "GI, ACP and PUF panels." },
   // Was "On-Time Delivery" / "7–30 day turnarounds": an unconfirmed promise in bare days. Now the
   // confirmed dispatch window for online orders; custom work follows its written quotation.
   { icon: Clock, title: "Clear Timelines", desc: `Online orders dispatch within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days; custom projects follow the timeline in your written quotation.` },

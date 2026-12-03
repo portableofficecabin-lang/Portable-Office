@@ -263,7 +263,7 @@ export default function PortableCabinManufacturersBangalore() {
         </p>
         <div className="grid md:grid-cols-2 gap-5">
           {[
-            { icon: Hammer, title: "Structure & Materials", desc: "Specify 1–1.2mm MS sheet with red oxide primer and 80-micron PU paint for 10–15 year rust protection; sandwich panels ensure better insulation" },
+            { icon: Hammer, title: "Structure & Materials", desc: "Specify 1–1.2mm MS sheet with red oxide primer and 80-micron PU paint for rust protection; sandwich panels ensure better insulation" },
             { icon: Thermometer, title: "Insulation & Comfort", desc: "Rockwool or PUF panels (50–75mm thick) maintain comfortable indoor temperatures and reduce traffic noise by 30–40dB" },
             { icon: Layers, title: "Flooring", desc: "Marine plywood or cement board with vinyl finish handles high-traffic areas in site offices and labour accommodation" },
             { icon: Zap, title: "Utilities", desc: "Pre-fitted wiring with MCBs, LED panels, sockets, plumbing lines, and split AC provision ensures plug-and-play functionality on delivery" },

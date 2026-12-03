@@ -111,7 +111,7 @@ export const portableCabinsFaqs: { question: string; answer: string }[] = [
   {
     question: "How long does a portable cabin last?",
     answer:
-      "A well-maintained MS portable cabin lasts 15–20 years or more. Weatherproof coatings protect against monsoon moisture and UV exposure, and individual panels can be repaired or replaced over the cabin's life.",
+      "Service life depends on the build and maintenance. Weatherproof coatings protect against monsoon moisture and UV exposure, and individual panels can be repaired or replaced over the cabin's life.",
   },
   {
     question: "Can I get a portable cabin with a toilet and pantry?",
@@ -247,7 +247,7 @@ export function PortableCabinsCategoryContent({ products }: { products: Product[
             <h3 className="font-display text-lg font-bold mb-1">MS (Mild Steel) Cabins</h3>
             <p className="text-muted-foreground leading-relaxed">
               The workhorse of Indian project sites. A fully welded mild-steel body handles rough
-              handling, repeated relocation and 15–20 years of service with basic maintenance.
+              handling and repeated relocation with basic maintenance.
               Choose MS when the cabin will move between multiple sites or face heavy industrial use.
             </p>
           </div>

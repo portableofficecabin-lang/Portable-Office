@@ -27,7 +27,7 @@ const faqStructuredData = {
       name: "What is the usual lifespan of a prefab labour shed structure?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Steel-frame prefabricated labour sheds with quality panels can serve 8–15 years or more with proper maintenance. Regular painting protects exterior surfaces. Sealant checks prevent water infiltration. Minor repairs address wear from daily use."
+        text: "Service life depends on the panels, the site and maintenance. Regular painting protects exterior surfaces. Sealant checks prevent water infiltration. Minor repairs address wear from daily use."
       }
     },
     {
@@ -136,7 +136,7 @@ export default function LabourShedPrefabricatedStructures() {
                 "Prefabricated labour sheds are factory-made, quickly installed worker accommodations widely used on Indian construction and infrastructure projects since around 2010.",
                 "Portable Office Cabin designs and manufactures complete prefab labour colonies—including sleeping blocks, toilets, canteens, and first-aid rooms—whose installation time depends on capacity and site readiness.",
                 "Contractors benefit from faster deployment than traditional brick structures, predictable per-square-foot pricing, reusability across multiple sites, and built-in compliance with basic welfare norms and IS codes.",
-                "Labour sheds are constructed using durable PUF/EPS insulated panels and galvanized steel frames, engineered for Indian climates ranging from 45°C heat to heavy monsoon rains, with 8–15+ years of service life.",
+                "Labour sheds are constructed using durable PUF/EPS insulated panels and galvanized steel frames, engineered for Indian climates ranging from 45°C heat to heavy monsoon rains.",
                 "Portable Office Cabin serves both B2B clients and government tenders across India, offering comprehensive prefab building solutions including labour accommodation, site offices, container toilets, and complete modular building projects."
               ].map((item, i) => (
                 <li key={i} className="flex gap-3 text-muted-foreground">
@@ -477,7 +477,7 @@ export default function LabourShedPrefabricatedStructures() {
                   },
                   {
                     q: "What is the usual lifespan of a prefab labour shed structure?",
-                    a: "Steel-frame prefabricated labour sheds with quality panels can serve 8–15 years or more with proper maintenance. Regular painting protects exterior surfaces. Sealant checks prevent water infiltration. Actual service life varies depending on environment—coastal areas accelerate corrosion, while projects typically use structures for 2–5 years before relocating."
+                    a: "Service life depends on the panels, the site and maintenance. Regular painting protects exterior surfaces. Sealant checks prevent water infiltration. Actual service life varies depending on environment—coastal areas accelerate corrosion, while projects typically use structures for 2–5 years before relocating."
                   },
                   {
                     q: "Do prefabricated labour sheds require building approvals or permissions?",
