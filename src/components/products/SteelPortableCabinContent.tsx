@@ -67,7 +67,7 @@ const WHY_STEEL = [
     icon: ShieldCheck,
     title: "It survives the site",
     body:
-      "A steel cabin does not care about monsoon rain, dust, a forklift brushing past it, or being lifted by a crane for the fourth time. With a proper primer and topcoat, the frame and walls last 15 to 20 years or more on basic maintenance.",
+      "A steel cabin does not care about monsoon rain, dust, a forklift brushing past it, or being lifted by a crane for the fourth time.",
   },
   {
     icon: Truck,
@@ -162,7 +162,7 @@ const STEEL_PORTABLE_CABIN_FAQS: { question: string; answer: string }[] = [
   {
     question: "How long does a steel portable cabin last?",
     answer:
-      "With the epoxy zinc phosphate primer and PU topcoat we use, 15 to 20 years is normal. Repaint every few years and keep the roof drains clear and it will go longer.",
+      "Service life depends on the paint system and upkeep. We use an epoxy zinc phosphate primer and PU topcoat; repaint every few years and keep the roof drains clear.",
   },
   {
     question: "Does it get hot inside?",

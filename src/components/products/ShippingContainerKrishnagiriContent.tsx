@@ -56,7 +56,7 @@ const pricingRows = [
 
 const faqs = [
   { q: "What sizes of shipping containers are available in Krishnagiri?", a: "We supply standard 10 ft, 20 ft, and 40 ft containers in both standard height (8.6 ft) and high cube (9.6 ft) variants. Custom sizes can be fabricated on request." },
-  { q: "Can shipping containers be used as permanent structures?", a: "Yes. With proper foundation, insulation, anti-corrosive coatings, and periodic maintenance, containers can serve as permanent structures lasting 25+ years." },
+  { q: "Can shipping containers be used as permanent structures?", a: "Yes. With proper foundation, insulation, anti-corrosive coatings, and periodic maintenance, containers can serve as permanent structures." },
   { q: "Do I need approvals for placing a container in Krishnagiri?", a: "Check with your local panchayat or municipal authority. Commercial uses and structures on agricultural land may require specific permissions. We provide AutoCAD drawings to support your application." },
   { q: "What is the delivery timeline for containers in Krishnagiri?", a: "The standard unit bought online is dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Custom-built containers with interior fit-out follow the timeline in your written quotation." },
   { q: "Can I relocate the container later?", a: "Absolutely. Containers are designed for relocation via crane and flatbed trailer. We handle logistics for moves within Tamil Nadu and across India." },

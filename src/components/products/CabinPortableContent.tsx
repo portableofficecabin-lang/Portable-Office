@@ -45,7 +45,6 @@ export function CabinPortableContent() {
           {[
             { icon: IndianRupee, title: "Lower Site Costs", desc: "Usually no reinforced cement concrete (RCC) foundation or long civil works — a level base of concrete blocks or RCC pads, confirmed at the site assessment" },
             { icon: Clock, title: "Optional Installation", desc: "On-site installation & positioning can be added at checkout" },
-            { icon: Shield, title: "10-20+ Year Lifespan", desc: "Lifespan extending 10-20+ years with basic maintenance like periodic repainting and sealant checks" },
             { icon: Zap, title: "Dynamic Environments", desc: "Ideal for dynamic project environments where traditional construction is too slow or costly" },
           ].map((item, idx) => (
             <div key={idx} className="bg-card border border-border/40 rounded-xl p-5">
@@ -176,7 +175,6 @@ export function CabinPortableContent() {
             <tbody>
               {[
                 ["Weight", "Lighter, easier transport", "Heavier (2-4 tons for 20ft)"],
-                ["Durability", "10-15 years", "15-25 years"],
                 ["Customization", "Highly flexible sizes", "Fixed ISO dimensions"],
                 ["Aesthetics", "Good with ACP cladding", "Industrial, robust"],
               ].map(([feature, ms, container], idx) => (
@@ -457,24 +455,6 @@ export function CabinPortableContent() {
           </div>
         </div>
 
-        <h3 className="text-lg font-semibold text-foreground mb-3">Expected lifespan with proper maintenance:</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border border-border/40 rounded-xl overflow-hidden">
-            <thead><tr className="bg-primary/10"><th className="text-left p-3 font-semibold text-foreground border-b border-border/30">Type</th><th className="text-left p-3 font-semibold text-foreground border-b border-border/30">Lifespan</th></tr></thead>
-            <tbody>
-              {[
-                ["Standard MS porta cabins", "10-15 years"],
-                ["Container-based units", "15-25 years"],
-                ["Sandwich panel structures", "10-20 years depending on environment"],
-              ].map(([type, life], idx) => (
-                <tr key={idx} className={idx % 2 === 0 ? "bg-card" : "bg-muted/20"}>
-                  <td className="p-3 font-medium text-foreground border-b border-border/20">{type}</td>
-                  <td className="p-3 text-muted-foreground border-b border-border/20">{life}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </section>
 
       {/* Process: Enquiry to Move-In */}
@@ -617,7 +597,7 @@ export function CabinPortableContent() {
         </p>
         <Accordion type="single" collapsible className="w-full space-y-3">
           {[
-            { q: "How long does a portable cabin last?", a: "With proper maintenance, MS cabins last 10-15 years, while container-based units can serve 15-25 years depending on environment and care." },
+            { q: "How long does a portable cabin last?", a: "Service life depends on the build type, the environment and maintenance such as periodic repainting and sealant checks." },
             { q: "Can we get multi-storey (G+1 or G+2) cabins?", a: "G+1 configurations are common and well-established. G+2 requires additional structural engineering and is available from leading manufacturer firms with the right expertise." },
             { q: "Is permission required from local authorities?", a: "Temporary structures under 200 sqm often need minimal permissions. For placements exceeding one year, check with local panchayat or municipal authorities." },
             { q: "Can cabins be air-conditioned?", a: "Yes, portable cabins come with pre-provisioned AC points and electrical capacity for split AC units." },

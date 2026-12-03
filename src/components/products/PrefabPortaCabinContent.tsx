@@ -192,7 +192,7 @@ export function PrefabPortaCabinContent() {
           ))}
         </div>
         <p className="text-sm text-muted-foreground mt-4 italic">
-          These modular structures serve temporary accommodation needs lasting 6 months or semi-permanent installations running 10–15 years.
+          These modular structures serve temporary accommodation needs lasting 6 months or semi-permanent installations.
         </p>
       </section>
 

@@ -46,7 +46,6 @@ const sipcotEstates = [
 
 const whyBuy = [
   { factor: "Best for", purchase: "Permanent plant offices, long-term stores, fixed labour colonies" },
-  { factor: "Service life", purchase: "20–25 years with proper foundation and maintenance" },
   { factor: "Price", purchase: `${sipcotPrice} incl. GST — buy online` },
   { factor: "Customization", purchase: "Full flexibility" },
   { factor: "Includes", purchase: "Container + delivery" },
@@ -55,7 +54,7 @@ const whyBuy = [
 const faqs = [
   { q: "Which SIPCOT estates do you serve?", a: "We deliver to all major SIPCOT estates including Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur." },
   { q: "What container sizes are available for SIPCOT projects?", a: "We offer 20 ft, 40 ft standard and high cube containers. Custom lengths and multi-container complexes can be fabricated to your specifications." },
-  { q: "Can containers be used as permanent plant offices?", a: "Yes. With proper foundation, insulation, anti-corrosive coatings, and periodic maintenance, containers serve as permanent structures lasting 20–25 years." },
+  { q: "Can containers be used as permanent plant offices?", a: "Yes. With proper foundation, insulation, anti-corrosive coatings, and periodic maintenance, containers serve as permanent structures." },
   { q: "How quickly can you deliver to SIPCOT Sriperumbudur?", a: "Standard units bought online are dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Custom builds follow the timeline in your written quotation." },
   { q: "Can I relocate containers between SIPCOT estates?", a: "Absolutely. We provide relocation support via crane and flatbed trailer between estates like Sriperumbudur and Oragadam with scheduled deliveries to minimise production disruption." },
   { q: "What customization options are available?", a: "Full customization including partitions, restrooms, pantry sections, data cabling, extra doors/windows, company branding, and documentation support for plant engineering teams." },

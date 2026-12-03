@@ -21,13 +21,7 @@ const listedPrice = formatINR(sellPrice(getCommerce(LABOUR_COLONY_ID)!.basePrice
 const materialRows = [
   ["Economy EPS Panel", "Budget-friendly", "Short-term projects (3–5 years)"],
   ["Standard PUF Panel", "Mid-range", "Metro, highway, industrial sites"],
-  ["Premium PEB Systems", "Premium", "Long-life installations (25+ years)"],
-];
-
-const lifespanRows = [
-  ["Basic EPS/Sheet", "10–15 years"],
-  ["Standard PUF Panel", "15–25 years"],
-  ["Premium PEB", "25–40+ years"],
+  ["Premium PEB Systems", "Premium", "Long-life installations"],
 ];
 
 const highlights = [
@@ -56,7 +50,7 @@ const faqs = [
   { q: "What is the cost of a prefab labour colony?", a: `The listed 80 ft × 24 ft G+2 labour colony configuration has a fixed price of ${listedPrice} including 18% GST and can be purchased online with secure payment. Custom capacities, configurations, insulation, and fit-out levels are priced separately — contact us for a tailored proposal.` },
   { q: "What compliance standards do your labour colonies meet?", a: "Our designs comply with BIS standards, NBC 2016, BOCW Act guidelines, and client-specified EHS/ESG audit requirements. We provide documentation for tender submissions and third-party inspections." },
   { q: "Do you provide integrated facilities like kitchens and toilets?", a: "Yes. We deliver complete labour colony ecosystems including dormitories, prefab canteens, portable toilets, kitchens, dining halls, recreation rooms, first-aid cabins, and security cabins." },
-  { q: "What is the lifespan of a prefab labour colony?", a: "Economy EPS panels last 10–15 years, standard PUF panels 15–25 years, and premium PEB systems 25–40+ years with proper maintenance including periodic repainting and fastener checks." },
+  { q: "What is the lifespan of a prefab labour colony?", a: "Service life depends on the panel system, the site and maintenance, including periodic repainting and fastener checks." },
 ];
 
 export function LabourColonyContent() {
@@ -230,25 +224,7 @@ export function LabourColonyContent() {
 
       {/* Lifespan Table */}
       <section>
-        <h2 className="text-2xl font-bold text-foreground mb-6">Durability, Lifespan & Maintenance</h2>
-        <div className="bg-card rounded-xl shadow-card overflow-hidden border border-border mb-6">
-          <table className="w-full">
-            <thead>
-              <tr className="bg-accent/10">
-                <th className="px-6 py-4 text-left font-semibold text-foreground">System Type</th>
-                <th className="px-6 py-4 text-left font-semibold text-foreground">Expected Lifespan</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lifespanRows.map((row, i) => (
-                <tr key={i} className={i % 2 === 0 ? "bg-muted/30" : "bg-card"}>
-                  <td className="px-6 py-4 font-medium text-foreground">{row[0]}</td>
-                  <td className="px-6 py-4 text-muted-foreground">{row[1]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <h2 className="text-2xl font-bold text-foreground mb-6">Durability & Maintenance</h2>
         <p className="text-muted-foreground text-sm">Protective measures include anti-rust coatings (275 gsm zinc), proper flashing, and sealants at joints. Maintenance involves periodic repainting every 4–5 years and quarterly fastener checks. After-sales support available for repairs, expansion, and relocation.</p>
       </section>
 

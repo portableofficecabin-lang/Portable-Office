@@ -73,7 +73,7 @@ const faqs = [
   },
   {
     q: "Does the pink paint affect durability?",
-    a: "No. The paint system uses marine-grade epoxy primer and UV-resistant polyurethane topcoat, providing the same 15–20 year exterior life as standard container finishes. Repaint services are available every 5 years.",
+    a: "No. The paint system uses marine-grade epoxy primer and UV-resistant polyurethane topcoat, the same system as standard container finishes. Repaint services are available every 5 years.",
   },
   {
     q: "Is the container on this page new or used?",

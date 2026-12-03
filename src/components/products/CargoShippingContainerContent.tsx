@@ -32,7 +32,7 @@ const conditionGrades = [
 
 const faqs = [
   { q: "What are the most common container sizes?", a: "The 20 ft (33 m³, 1 TEU) and 40 ft (67 m³, 2 TEU) containers dominate global trade. The 40 ft High Cube (76 m³) provides extra height for bulky cargo or conversion projects." },
-  { q: "How long does a cargo shipping container last?", a: "In active shipping, containers typically serve 10–15 years and travel approximately 500,000 km. Converted to buildings with proper maintenance—repainting every 5–7 years, floor recoating, rust treatment—they can last 25–50 years." },
+  { q: "How long does a cargo shipping container last?", a: "In active shipping, containers typically serve 10–15 years and travel approximately 500,000 km. Converted to buildings, their service life depends on maintenance—repainting every 5–7 years, floor recoating, rust treatment." },
   { q: "What maintenance do containers require?", a: "Shipping containers need CSC re-inspection every 30 months. Building conversions require periodic exterior repainting (marine-grade paint), floor surface maintenance, and seal checks on doors and windows." },
   { q: "Can containers be stacked safely on-site?", a: "Yes, within limits. Each ISO container's permitted stacking load is stated on its CSC safety-approval plate, and units are locked together at the corner castings with twistlocks. For a building, how many levels are possible depends on a structural design for the site, its foundations and the connections between units." },
   { q: "What approvals are needed for container buildings in India?", a: "Container structures require local building permissions from the municipal corporation or panchayat. NBC Part 4 mandates 2-hour fire rating for certain occupancy types. Electrical installations must comply with IS 1642 standards." },
@@ -275,7 +275,6 @@ export function CargoShippingContainerContent() {
           </p>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mt-4">
             {[
-              "Structural lifespan of 30+ years",
               "Stackable for multi-level layouts, subject to structural design",
               "Faster deployment than site-built structures",
               "Minimal foundation requirements",

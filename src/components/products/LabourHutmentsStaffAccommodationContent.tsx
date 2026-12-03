@@ -12,7 +12,7 @@ export function LabourHutmentsStaffAccommodationContent() {
   const comparisonRows = [
     ["Installation time", "Far shorter — set out in your written quotation", "4–6 months"],
     ["Foundation needs", "Simple plinth", "Full RCC footings"],
-    ["Reusability", "3–5 sites over 10 years", "Fixed location"],
+    ["Reusability", "3–5 sites", "Fixed location"],
     ["Monsoon delays", "Minimal", "Significant"],
   ];
 
@@ -37,7 +37,7 @@ export function LabourHutmentsStaffAccommodationContent() {
     { q: "Can labour hutments be relocated to another project site?", a: "Yes. Bolt-together assembly allows easy dismantling for transport and reinstallation at subsequent sites, making them highly cost-effective over multiple project cycles." },
     { q: "What compliance standards do your labour hutments meet?", a: "Our structures comply with BOCW Act requirements, NBC 2016 fire safety and egress norms, IS 456/800/875 structural standards, and client-specific HSE requirements. Complete documentation including drawings, test certificates, and O&M manuals is provided." },
     { q: "Do you offer multi-storey labour accommodation?", a: "Yes, we offer G+1 and G+2 configurations that maximise space on land-scarce urban sites. Multi-storey units use heavy-duty steel framing designed for Zone V earthquake compliance." },
-    { q: "What is the design life of prefab labour hutments?", a: "Design life is 10–15+ years with proper maintenance. The steel keeps a salvage value at end of life, panels can be individually replaced without full disassembly, and repainting is recommended every 3–5 years." },
+    { q: "What is the design life of prefab labour hutments?", a: "Design life depends on specification and maintenance. The steel keeps a salvage value at end of life, panels can be individually replaced without full disassembly, and repainting is recommended every 3–5 years." },
     { q: "Can you supply integrated colony packages with canteen and toilets?", a: "Absolutely. We supply complete colony packages including dormitory blocks, staff quarters, prefab canteens (50–200 pax), first-aid centres, portable toilets, and security cabins — all from one location for uniform quality." },
     { q: "What insulation options are available for extreme climates?", a: "Panel thickness ranges from 40–80mm based on climate zone. PUF/EPS core with density 32–40 kg/m³ provides thermal conductivity of 0.022–0.028 W/mK, keeping interiors comfortable from -5°C to 50°C ambient temperatures." },
   ];
@@ -334,7 +334,6 @@ export function LabourHutmentsStaffAccommodationContent() {
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { label: "Design Life", value: "10–15+ years with proper maintenance" },
             { label: "Reuse Potential", value: "3–5 project cycles, with steel salvage value at end of life" },
             { label: "Repainting", value: "Every 3–5 years (coastal/industrial areas)" },
             { label: "Panel Replacement", value: "Individual sections replaceable without full disassembly" },
