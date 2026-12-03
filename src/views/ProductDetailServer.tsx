@@ -37,6 +37,7 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateProductStructuredData, generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 import { getProductH1, getProductSEO } from "@/data/productSEO";
 import { ProductDeliveryInstallation } from "@/components/products/ProductDeliveryInstallation";
+import { WhatsIncludedAtThisPrice } from "@/components/products/WhatsIncludedAtThisPrice";
 import { ConstructionSitePortableOfficeContent } from "@/components/products/ConstructionSitePortableOfficeContent";
 import { SiteOfficeContainerManufacturersContent } from "@/components/products/SiteOfficeContainerManufacturersContent";
 import { ContainerOfficeContent } from "@/components/products/ContainerOfficeContent";
@@ -744,6 +745,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {/* Delivery and installation terms in the HTML, from the checkout constants (deliveryCopy.ts).
               Renders only for PRODUCT_DELIVERY_SECTION_IDS (the 4-unit toilet block). */}
           <ProductDeliveryInstallation productId={product.id} />
+          {/* "What's included at this price" + a separate section for other sizes, grades and packages.
+              Renders only for products with a verified entry in src/data/productInclusions.ts. */}
+          <WhatsIncludedAtThisPrice productId={product.id} />
 
           {/* Category-specific content (server-rendered) */}
           {/* No general toilet guide on portable-toilet PRODUCT pages (owner, 30 Nov 2026): PortableToiletContent is

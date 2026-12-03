@@ -22,6 +22,8 @@ import { primaryPhone } from "@/lib/site-navigation";
  * 2026-12-03 (owner): the listing is one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade with a 12-month
  * warranty on its structure (claims as on /warranty). Delivery follows the site rule in src/data/shippingZones.ts:
  * the zone charge is transport only; crane/hydra unloading and positioning are the optional installation line.
+ * Those terms are listed once, in the page's "What's included at this price" section (src/data/productInclusions.ts),
+ * so they are not repeated here.
  */
 
 const PRODUCT_NAME = "Used 20 ft Shipping Container (As-Is Grade)";
@@ -64,19 +66,6 @@ export function ShippingContainerKormangalaContent() {
           This listing is one used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its
           current condition at one fixed online price with GST included: the same amount you pay at checkout. Fitted
           offices, cafés, homes and other conversions are quoted separately to your specification.
-        </p>
-        <p className="mb-4 leading-relaxed text-muted-foreground">
-          Warranty: 12 months from delivery on the structure (frame, corner posts and rails). Claims are handled as set
-          out on our{" "}
-          <Link href="/warranty" className="text-accent hover:underline">
-            Warranty page
-          </Link>
-          .
-        </p>
-        <p className="mb-4 leading-relaxed text-muted-foreground">
-          Delivery: transport is charged by delivery PIN code and shown at checkout before you pay. Unloading by crane
-          or hydra and positioning on site are included only if you add the optional on-site installation line at
-          checkout; without it, you arrange the unloading.
         </p>
         <p className="mb-6 leading-relaxed text-muted-foreground">
           Planning separately lockable storage bays, restaurant equipment storage or a bicycle room in Koramangala? See{" "}
