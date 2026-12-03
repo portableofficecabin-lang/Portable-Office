@@ -96,7 +96,6 @@ const SPEC: [string, string][] = [
   ["Windows", "Aluminium sliding 3 × 4 ft, tinted glass"],
   ["Electricals", "6–10 points per 200 sq ft, MCB, LED, concealed wiring"],
   ["Finish", "Zinc phosphate primer + PU topcoat"],
-  ["Life", "15–20+ years with basic upkeep"],
 ];
 
 const SIZES: { size: string; area: string; use: string }[] = [
