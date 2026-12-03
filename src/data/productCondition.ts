@@ -57,6 +57,10 @@ export const PRODUCT_CONDITIONS: Readonly<Record<string, ConditionEntry>> = {
     condition: "used",
     basis: "feed title and page title say \"Used Shipping Container\"",
   },
+  "POC-CC-FS": {
+    condition: "used",
+    basis: "owner confirmed 2026-12-03: the listed price buys one used, cargo-worthy 20 ft container",
+  },
 
   /* ── Held out of the feed (merchantFeedPolicy.ts); listed so their pages are truthful now ──── */
   "POC-SC-KRMG": { condition: "used", basis: "H1 \"Used 20 ft Shipping Container (As-Is Grade)\"" },

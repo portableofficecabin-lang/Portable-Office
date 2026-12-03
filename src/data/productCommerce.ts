@@ -254,9 +254,13 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   {
     id: "17", sku: "POC-CC-FS", basePrice: 125000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Cargo Container for Sale",
-    feedTitle: "Cargo Container 20ft & 40ft Steel for Storage & Modular Conversion | Portable Office Cabin",
-    size: "20ft / 40ft", material: "Corten Steel", bestFor: "Storage & Conversion",
+    feedTitle: "Used Cargo Container 20ft Cargo-Worthy Corten Steel for Storage & Modular Conversion | Portable Office Cabin",
+    size: "20 ft", material: "Corten Steel", bestFor: "Storage & Conversion",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
+    // Owner confirmed 2026-12-03: the listed price buys ONE used, cargo-worthy 20 ft container. It
+    // previously read "20ft & 40ft" / "20ft / 40ft" and was submitted as new. Page chip only; the
+    // feed's <g:condition> and the JSON-LD itemCondition come from src/data/productCondition.ts.
+    extraSpecs: [{ label: "Condition", value: "Used, cargo-worthy" }],
   },
   {
     /**
