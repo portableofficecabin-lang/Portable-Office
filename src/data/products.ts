@@ -1631,9 +1631,13 @@ export const products: Product[] = [
     slug: "used-20ft-shipping-container-cargo-worthy", // was "shipping-container-in-peenya-industrial" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    description: "Shipping containers for Peenya Industrial Area, Bengaluru — new and used 20 ft & 40 ft ISO units for storage, container offices, security cabins, labour accommodation, and modular conversions. Supplied across all four phases of Asia's largest industrial hub.",
+    // 2026-12-04: the description listed new and used 20 ft and 40 ft units; the price buys one used,
+    // cargo-worthy 20 ft container (H1, owner Aug 2026). Other sizes and fit-outs are quoted separately.
+    description: "One used, cargo-worthy 20 ft shipping container in Corten steel with a marine plywood floor, for storage at factories and warehouses in Peenya Industrial Area, Bengaluru. 40 ft and high-cube units, container offices, security cabins and other conversions are quoted separately.",
     shortDescription: "Shipping containers for Peenya Industrial Area — storage, offices & modular solutions along Tumkur Road",
     specifications: [
+      { label: "Size", value: "20 ft" },
+      { label: "Condition", value: "Used, cargo-worthy" },
       { label: "Sizes Available", value: "20 ft, 40 ft GP & 40 ft HC" },
       { label: "Material", value: "Corten steel — ISO-grade with marine plywood flooring" },
       { label: "Insulation", value: "PUF 50–100mm or Rockwool for office conversions" },
@@ -1642,7 +1646,7 @@ export const products: Product[] = [
       { label: "Dispatch Time", value: "7–15 working days from our Tamil Nadu factory (bought online)" },
     ],
     features: [
-      "20 ft and 40 ft ISO storage containers for raw materials, spares, and finished goods",
+      "This listing is one used, cargo-worthy 20 ft container for raw materials, spares, and finished goods; 40 ft and high-cube units are quoted separately",
       "Container offices with PUF insulation, UPVC windows, split AC, and data cabling",
       "Portable security cabins with three-side windows, desk, and electrical fittings",
       "Labour accommodation blocks with bunk beds and ventilation for contract workers",

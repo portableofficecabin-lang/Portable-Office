@@ -722,8 +722,12 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     id: "34", sku: "POC-SC-PNYA", basePrice: 139830.51, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Used 20 ft Shipping Container (Cargo-Worthy)",
     feedTitle: "Used 20 ft Cargo-Worthy Shipping Container | Portable Office Cabin",
-    size: "20ft / 40ft", material: "Corten Steel, Marine Plywood Floor", bestFor: "Storage & Offices",
+    size: "20 ft", material: "Corten Steel, Marine Plywood Floor", bestFor: "Storage & Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
+    // 2026-12-04: the size chip read "20ft / 40ft", but the price buys the unit the H1 names (owner,
+    // Aug 2026): one used, cargo-worthy 20 ft container. 40 ft and high-cube units are quoted
+    // separately. Display only: price, purchasability and the feed hold are unchanged.
+    extraSpecs: [{ label: "Condition", value: "Used, cargo-worthy" }],
   },
 
   /**
