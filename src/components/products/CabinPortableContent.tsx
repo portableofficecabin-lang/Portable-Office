@@ -6,7 +6,6 @@ import cabinPortableInterior from "@/assets/products/cabin-portable-interior.web
 import cabinPortableSite from "@/assets/products/cabin-portable-site.webp";
 import cabinPortableOffice from "@/assets/products/cabin-portable-office.webp";
 import cabinPortableContainer from "@/assets/products/cabin-portable-container.webp";
-import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { DISPATCH_WORKING_DAYS, FREE_DELIVERY_PIN_PREFIXES_TEXT, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
 
 export function CabinPortableContent() {
@@ -29,7 +28,7 @@ export function CabinPortableContent() {
       {/* Hero Image */}
       <div className="rounded-2xl overflow-hidden shadow-xl border border-border/20">
         <OptimizedImage
-          src={resolveImageUrl(cabinPortableSite)}
+          src={cabinPortableSite}
           alt="Cabin portable unit deployed at a construction site with workers and crane in Bangalore by Portable Office Cabin"
           className="w-full h-auto object-cover"
         />
@@ -221,7 +220,7 @@ export function CabinPortableContent() {
       {/* Interior Image */}
       <div className="rounded-2xl overflow-hidden shadow-xl border border-border/20">
         <OptimizedImage
-          src={resolveImageUrl(cabinPortableInterior)}
+          src={cabinPortableInterior}
           alt="Modern cabin portable office interior with workstations, AC, LED lighting, and insulated panel walls by Portable Office Cabin"
           className="w-full h-auto object-cover"
         />
@@ -333,7 +332,7 @@ export function CabinPortableContent() {
       {/* Office Exterior Image */}
       <div className="rounded-2xl overflow-hidden shadow-xl border border-border/20">
         <OptimizedImage
-          src={resolveImageUrl(cabinPortableOffice)}
+          src={cabinPortableOffice}
           alt="Portable office cabin exterior with MS steel frame, insulated sandwich panels, and UPVC windows by Portable Office Cabin in Peenya industrial area"
           className="w-full h-auto object-cover"
         />
@@ -403,7 +402,7 @@ export function CabinPortableContent() {
       {/* Container Image */}
       <div className="rounded-2xl overflow-hidden shadow-xl border border-border/20">
         <OptimizedImage
-          src={resolveImageUrl(cabinPortableContainer)}
+          src={cabinPortableContainer}
           alt="Portable container cabin deployed at a solar energy farm site for control room operations by Portable Office Cabin"
           className="w-full h-auto object-cover"
         />
