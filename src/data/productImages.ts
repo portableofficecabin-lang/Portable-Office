@@ -15,16 +15,41 @@ import msPortableCabin from "@/assets/products/ms-portable-cabin.webp";
 import shippingContainerMain from "@/assets/products/shipping-container-stacked.webp";
 import usedShippingContainerMain from "@/assets/products/used-shipping-container-main.webp";
 import usedShippingContainerDisplay from "@/assets/products/used-shipping-container-third.webp";
-import cargoContainerForSaleMain from "@/assets/products/cargo-container-for-sale-main.webp";
-import labourHutmentsMain from "@/assets/products/labour-hutments-staff-accommodation-1.webp";
-import prefabPortaCabinCrane from "@/assets/products/prefab-porta-cabin-exterior.webp";
-import laborHutmentsAerial from "@/assets/products/labor-hutments-aerial.webp";
-import cabinPortableSite from "@/assets/products/cabin-portable-site.webp";
 import cabinsInOfficeModern from "@/assets/products/cabins-in-office-modern.webp";
-import steelPortableOfficeContainerCrane from "@/assets/products/steel-portable-office-container-crane.webp";
 import cargoStorageContainersMain from "@/assets/products/cargo-storage-containers-main.webp";
 import cargoContainersMain from "@/assets/products/cargo-containers-main.webp";
-import cargoStorageContainersPinkMain from "@/assets/products/cargo-storage-containers-pink-main.webp";
+
+/*
+ * FEED IMAGE = PAGE IMAGE (owner brief 2026-12-04: "check that the feed image URL loads and that
+ * the pictured model matches the landing page").
+ *
+ * Seven fed SKUs below, and the Office Portable Cabin (products.ts id 21), used a bundled asset
+ * (src/assets/products) as their lead image. The Merchant feed instead sent the public file of the
+ * same name, which is a DIFFERENT picture: route.ts STABLE_IMAGE_BASENAMES rewrites the bundled URL
+ * to /images/products/<same name>. Now the lead image IS that public file. The product page, its
+ * card, og:image, the Product JSON-LD image and the feed show one picture, and the submitted feed
+ * image is unchanged. The bundled scenes stay in the content sections that import them.
+ *
+ * Why each takes the feed's picture rather than the page's:
+ *   CC-FS (17) ......... the page showed a port stack of many containers, not the unit sold
+ *   LH-STAFF (22) ...... the page showed a multi-block G+1 colony; the price buys one hutment
+ *   LH-WORKER (24) ..... the page showed an aerial view of a whole colony; same reason
+ *   PPCB (23) .......... the page scene has printed lettering on the workers' vests
+ *   CABPORT (25) ....... the page scene shows a CAT-branded excavator (another company's brand)
+ *   SPOC (28) .......... the page scene shows brand lettering on the crane boom
+ *   PINK (37) .......... both are clean renders; the submitted image is kept
+ * Both versions of each are renders, not photographs of a delivered unit.
+ * CO-CABIN (27) is NOT changed: its record runs from a 1 m² phone booth to an 18+ m² executive
+ * cabin. The feed shows a booth and the page an executive cabin, and only the owner can say which
+ * one the price buys.
+ */
+const CC_FS_LEAD = "/images/products/cargo-container-for-sale-main.webp";
+const LH_STAFF_LEAD = "/images/products/labour-hutments-staff-accommodation-1.webp";
+const PPCB_LEAD = "/images/products/prefab-porta-cabin-exterior.webp";
+const LH_WORKER_LEAD = "/images/products/labor-hutments-aerial.webp";
+const CABPORT_LEAD = "/images/products/cabin-portable-site.webp";
+const SPOC_LEAD = "/images/products/steel-portable-office-container-crane.webp";
+const PINK_LEAD = "/images/products/cargo-storage-containers-pink-main.webp";
 
 // Category-level images
 export const categoryImages: Record<string, string | StaticImageData> = {
@@ -95,9 +120,9 @@ export const productImages: Record<string, string | StaticImageData> = {
   "16": usedShippingContainerDisplay,
   "POC-SC-USED": usedShippingContainerDisplay,
   "used-shipping-container-for-sale": usedShippingContainerDisplay,
-  "17": cargoContainerForSaleMain,
-  "POC-CC-FS": cargoContainerForSaleMain,
-  "cargo-container-for-sale": cargoContainerForSaleMain,
+  "17": CC_FS_LEAD,
+  "POC-CC-FS": CC_FS_LEAD,
+  "cargo-container-for-sale": CC_FS_LEAD,
   "18": "/images/products/shipping-container-rental-yard.webp",
   "POC-SC-RENT": "/images/products/shipping-container-rental-yard.webp",
   "shipping-container-rental": "/images/products/shipping-container-rental-yard.webp",
@@ -107,31 +132,31 @@ export const productImages: Record<string, string | StaticImageData> = {
   "19": "/images/products/site-office-container-manufacturers-exterior.webp",
   "POC-SOC-MFR": "/images/products/site-office-container-manufacturers-exterior.webp",
   "site-office-container-manufacturers": "/images/products/site-office-container-manufacturers-exterior.webp",
-  "22": labourHutmentsMain,
-  "POC-LH-STAFF": labourHutmentsMain,
-  "prefabricated-labour-hutments-&-staff-accommodation": labourHutmentsMain,
-  "23": prefabPortaCabinCrane,
+  "22": LH_STAFF_LEAD,
+  "POC-LH-STAFF": LH_STAFF_LEAD,
+  "prefabricated-labour-hutments-&-staff-accommodation": LH_STAFF_LEAD,
+  "23": PPCB_LEAD,
   /* Was prefabPortaCabinCrane — the SIBLING product's photo, borrowed because this SKU had
      no image of its own. It is what the live Merchant feed was sending as g:image_link. Now
      points at the product's own factory-yard photo. getProductImageById() wins over
      products.ts images[0], so this line is the one that actually decides the feed image. */
   "POC-PC-PREFAB": "/images/products/prefabricated-portable-cabin/prefabricated-portable-cabin-factory-yard.webp",
-  "prefab-porta-cabin": prefabPortaCabinCrane,
-  "24": laborHutmentsAerial,
-  "POC-LH-WORKER": laborHutmentsAerial,
-  "labor-hutments": laborHutmentsAerial,
-  "25": cabinPortableSite,
-  "POC-PC-CABPORT": cabinPortableSite,
-  "cabin-portable": cabinPortableSite,
+  "prefab-porta-cabin": PPCB_LEAD,
+  "24": LH_WORKER_LEAD,
+  "POC-LH-WORKER": LH_WORKER_LEAD,
+  "labor-hutments": LH_WORKER_LEAD,
+  "25": CABPORT_LEAD,
+  "POC-PC-CABPORT": CABPORT_LEAD,
+  "cabin-portable": CABPORT_LEAD,
   "26": "/images/products/security-cabin-residential-gate.webp",
   "POC-SC-SECAB": "/images/products/security-cabin-residential-gate.webp",
   "security-cabin": "/images/products/security-cabin-residential-gate.webp",
   "27": cabinsInOfficeModern,
   "POC-CO-CABIN": cabinsInOfficeModern,
   "cabins-in-office": cabinsInOfficeModern,
-  "28": steelPortableOfficeContainerCrane,
-  "POC-SOC-SPOC": steelPortableOfficeContainerCrane,
-  "steel-portable-office-container": steelPortableOfficeContainerCrane,
+  "28": SPOC_LEAD,
+  "POC-SOC-SPOC": SPOC_LEAD,
+  "steel-portable-office-container": SPOC_LEAD,
   "29": "/images/products/shipping-container-kormangala-crane.webp",
   "POC-SC-KRMG": "/images/products/shipping-container-kormangala-crane.webp",
   "used-20ft-shipping-container-as-is-grade": "/images/products/shipping-container-kormangala-crane.webp",
@@ -156,9 +181,9 @@ export const productImages: Record<string, string | StaticImageData> = {
   "36": cargoContainersMain,
   "POC-CC-GUIDE": cargoContainersMain,
   "cargo-containers": cargoContainersMain,
-  "37": cargoStorageContainersPinkMain,
-  "POC-CSC-PINK": cargoStorageContainersPinkMain,
-  "cargo-storage-containers-pink": cargoStorageContainersPinkMain,
+  "37": PINK_LEAD,
+  "POC-CSC-PINK": PINK_LEAD,
+  "cargo-storage-containers-pink": PINK_LEAD,
   "38": "/images/products/cargo-shipping-container-main.webp",
   "POC-SC-CARGO": "/images/products/cargo-shipping-container-main.webp",
   "cargo-shipping-container": "/images/products/cargo-shipping-container-main.webp",
