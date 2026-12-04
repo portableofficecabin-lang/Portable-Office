@@ -25,12 +25,17 @@ const metaFor = (sku: string) => {
 const entries = Object.entries(HELD_PRODUCT_PAGE_META);
 
 describe("held-out product pages: website title and meta description", () => {
-  it("lists only purchasable SKUs that the feed policy currently holds back, and never KRMG (Merchant PR #408)", () => {
+  it("lists only SKUs that the feed policy currently holds back, each purchasable unless enquiry-only, and never KRMG (Merchant PR #408)", () => {
     expect(entries.length).toBeGreaterThan(0);
     for (const [sku] of entries) {
       expect({ sku, commerce: bySku.has(sku) }).toEqual({ sku, commerce: true });
       expect({ sku, held: !!feedExclusionFor(sku) }).toEqual({ sku, held: true });
-      expect({ sku, purchasable: isPurchasable(bySku.get(sku)!.id) }).toEqual({ sku, purchasable: true });
+      // An enquiry-only SKU (priceConfirmed: false, e.g. the MS Container Office Cabin in #426) keeps its title;
+      // the last test checks that its description then carries no price. Every other held SKU must be purchasable.
+      const commerce = bySku.get(sku)!;
+      if (commerce.priceConfirmed !== false) {
+        expect({ sku, purchasable: isPurchasable(commerce.id) }).toEqual({ sku, purchasable: true });
+      }
     }
     expect(HELD_PRODUCT_PAGE_META["POC-SC-KRMG"]).toBeUndefined();
   });
@@ -118,6 +123,11 @@ describe("held-out product pages: website title and meta description", () => {
       expect({ sku, og: (meta.openGraph as { title?: string } | undefined)?.title }).toEqual({ sku, og: expectedTitle });
 
       const description = String(meta.description ?? "");
+      if (!isPurchasable(commerce.id)) {
+        // Enquiry-only (see the first test): no held lead and no price; the page's own SEO description is used.
+        expect({ sku, rupees: description.match(/₹[\d,]+/g) }).toEqual({ sku, rupees: null });
+        continue;
+      }
       const price = formatINR(sellPrice(commerce.basePrice));
       expect({ sku, fits: description.length <= 160 }).toEqual({ sku, fits: true });
       expect({ sku, lead: description.startsWith(entry.descriptionLead) }).toEqual({ sku, lead: true });
