@@ -29,7 +29,8 @@
  *     any size for a SKU whose record says "Custom sizes";
  *   • a place is named only where the page's own record names it, and never a place that has its
  *     own page for the same product (no keyword cannibalisation, owner rule 2026-11-05): Hosur,
- *     Hoskote, Rajajinagar and Yeshwanthpur are deliberately absent;
+ *     Hoskote, Rajajinagar and Yeshwanthpur are deliberately absent, and a container entry never
+ *     names a place that has its own shipping-container city page (checked against cityPages.ts);
  *   • no ₹ figure in the lead (the price comes from the commerce record).
  *
  * Not listed: POC-SC-KRMG (its page is being changed in Merchant PR #408) and every fed SKU.
@@ -78,7 +79,9 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
   /* ── Location container pages (each owns "shipping container" × its own place) ───────────── */
   "POC-SC-KRSH": {
     title: "Shipping Container in Krishnagiri, Refurbished 20 ft Premium",
-    descriptionLead: "Refurbished 20 ft x 8 ft premium-grade container for Krishnagiri, Rayakottai and Dharmapuri.",
+    // Dharmapuri and Vellore (also in this SKU's delivery-area record) have their own
+    // shipping-container city pages, so they are not named here.
+    descriptionLead: "Refurbished 20 ft x 8 ft premium-grade Corten steel container for Krishnagiri and Rayakottai.",
   },
   "POC-SC-SIPCOT": {
     title: "Shipping Container for SIPCOT Estates, Refurbished 20 ft",

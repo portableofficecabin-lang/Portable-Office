@@ -7,6 +7,7 @@ import { feedExclusionFor } from "./merchantFeedPolicy";
 import { products, getProductDetailPath } from "./products";
 import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { CITY_PAGES } from "./cityPages";
 
 /**
  * Website <title> and meta description for product pages held OUT of the Merchant feed
@@ -79,6 +80,22 @@ describe("held-out product pages: website title and meta description", () => {
     const ownedElsewhere = /\bHosur\b|\bHoskote\b|\bRajajinagar\b|\bYeshwanthpur\b|\bKoramangala\b/i;
     for (const [sku, entry] of entries) {
       expect({ sku, owned: ownedElsewhere.test(`${entry.title ?? ""} ${entry.descriptionLead}`) }).toEqual({ sku, owned: false });
+    }
+  });
+
+  it("no shipping-container title or lead names a place that has its own shipping-container city page", () => {
+    // "Mettur, Salem" → "Mettur"; "Hubballi–Dharwad" → both; "Vijayanagar, Bengaluru" → "Vijayanagar".
+    const places = CITY_PAGES.filter((p) => /^shipping-containers?-/.test(p.slug)).flatMap((p) =>
+      p.city.split(",")[0].split("–").map((s) => s.trim()),
+    );
+    expect(places.length).toBeGreaterThan(0);
+    const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    for (const [sku, entry] of entries) {
+      const { product } = metaFor(sku);
+      if (product.categorySlug !== "cargo-storage-shipping-containers") continue;
+      const text = `${entry.title ?? ""} ${entry.descriptionLead}`;
+      const named = places.filter((place) => new RegExp(`\\b${escape(place)}\\b`, "i").test(text));
+      expect({ sku, named }).toEqual({ sku, named: [] });
     }
   });
 
