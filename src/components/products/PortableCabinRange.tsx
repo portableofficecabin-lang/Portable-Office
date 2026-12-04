@@ -25,10 +25,24 @@ function Price({ model }: { model: RangeModel }) {
     );
   }
   return (
-    <span data-price={model.price}>
-      <span className="font-display text-xl font-bold text-foreground tabular-nums">{inr(model.price)}</span>{" "}
-      <span className="text-xs text-muted-foreground">incl. GST</span>
-    </span>
+    <>
+      <span data-price={model.price}>
+        <span className="font-display text-xl font-bold text-foreground tabular-nums">{inr(model.price)}</span>{" "}
+        <span className="text-xs text-muted-foreground">incl. GST</span>
+      </span>
+      {model.confirmConfiguration && (
+        <>
+          {" "}
+          <Link
+            href="/contact"
+            className="inline-block text-xs font-semibold text-accent hover:underline"
+            data-config="confirm"
+          >
+            Confirm configuration for this price
+          </Link>
+        </>
+      )}
+    </>
   );
 }
 
@@ -206,12 +220,6 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
                 <h3 className="mt-1 font-display text-lg font-bold text-foreground">
                   <Link href={m.href} className="hover:text-accent">{m.name}</Link>
                 </h3>
-                {m.alsoListedAs?.map((a) => (
-                  <p key={a.href} className="mt-1 text-xs text-muted-foreground" data-also-listed={a.href}>
-                    Same construction and price as the{" "}
-                    <Link href={a.href} className="font-medium text-accent hover:underline">{a.name}</Link>.
-                  </p>
-                ))}
                 <dl className="mt-3 space-y-1 text-sm">
                   <div className="flex gap-2">
                     <dt className="shrink-0 text-muted-foreground">Size:</dt>

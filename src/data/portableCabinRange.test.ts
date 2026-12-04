@@ -4,12 +4,11 @@ import { join } from "node:path";
 
 import {
   MAX_COMPARE,
+  CONFIRM_CONFIGURATION,
   RANGE_GROUPS,
-  SAME_CABIN_AS,
   UNCONFIRMED_CONSTRUCTION,
   UNCONFIRMED_SIZE,
   VERIFIED_MODEL_PHOTOS,
-  isSameCabin,
   portableCabinRangeModels,
   rangeGroupOf,
 } from "./portableCabinRange";
@@ -29,10 +28,10 @@ const RANGE_CATEGORIES = [
 ];
 
 describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () => {
-  it("shows the 22 models of the five groups on the current catalogue", () => {
-    expect(models.length).toBe(22);
+  it("shows the 23 models of the five groups on the current catalogue", () => {
+    expect(models.length).toBe(23);
     expect(Object.fromEntries(RANGE_GROUPS.map((g) => [g.label, models.filter((m) => m.group === g.id).length]))).toEqual({
-      "Office & Site": 12,
+      "Office & Site": 13,
       Security: 2,
       Shops: 2,
       Toilets: 1,
@@ -40,14 +39,10 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     });
   });
 
-  it("links every product of the five categories exactly once (a card, or the same cabin's card), and nothing else", () => {
-    const inRange = products.filter((p) => RANGE_CATEGORIES.includes(p.categorySlug));
-    const linked = models.flatMap((m) => [m.href, ...(m.alsoListedAs ?? []).map((a) => a.href)]);
-    expect([...linked].sort()).toEqual(inRange.map((p) => getProductDetailPath(p)).sort());
-    expect(new Set(linked).size).toBe(linked.length);
+  it("includes every product of the five categories exactly once, and nothing else", () => {
+    const expected = products.filter((p) => RANGE_CATEGORIES.includes(p.categorySlug)).map((p) => p.id).sort();
+    expect(models.map((m) => m.id).sort()).toEqual(expected);
     expect(new Set(models.map((m) => m.id)).size).toBe(models.length);
-    const cardIds = new Set(models.map((m) => m.id));
-    for (const p of inRange) expect({ id: p.id, card: cardIds.has(p.id) }).toEqual({ id: p.id, card: !(p.id in SAME_CABIN_AS) });
     for (const p of products.filter((x) => !RANGE_CATEGORIES.includes(x.categorySlug))) {
       expect({ id: p.id, group: rangeGroupOf(p) }).toEqual({ id: p.id, group: undefined });
     }
@@ -64,25 +59,49 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     expect(groupOf("POC-PT-4UT")).toBe("toilets");
   });
 
-  it("shows the MS and Steel Portable Cabin (same construction, ₹5,19,200) as one MS card linking both pages", () => {
-    const ms = products.find((p) => p.sku === "POC-PC-MSPC")!;
-    const steel = products.find((p) => p.sku === "POC-PC-STEEL")!;
-    expect(SAME_CABIN_AS).toEqual({ [steel.id]: ms.id });
-    expect(sellPrice(getCommerce(ms.id)!.basePrice)).toBe(519200);
-    expect(sellPrice(getCommerce(steel.id)!.basePrice)).toBe(519200);
-    expect(isSameCabin(steel.id, ms.id)).toBe(true);
-    expect(models.some((m) => m.sku === "POC-PC-STEEL")).toBe(false);
-    const card = models.find((m) => m.sku === "POC-PC-MSPC")!;
-    expect({ name: card.name, href: card.href, price: card.price, size: card.size }).toEqual({
+  it("Steel Portable Cabin shows 20 × 10 × 8.5 ft at ₹5,19,200; MS Portable Cabin shows ₹5,19,200 with Confirm size for this price", () => {
+    const pick = (sku: string) => {
+      const m = models.find((x) => x.sku === sku)!;
+      return { name: m.name, href: m.href, price: m.price, size: m.size, confirmConfiguration: m.confirmConfiguration };
+    };
+    expect(pick("POC-PC-STEEL")).toEqual({
+      name: "Steel Portable Cabin",
+      href: "/products/steel-portable-cabin",
+      price: 519200,
+      size: "20 ft × 10 ft × 8.5 ft (200 sq ft)",
+      confirmConfiguration: false,
+    });
+    expect(pick("POC-PC-MSPC")).toEqual({
       name: "MS Portable Cabin",
       href: "/products/ms-portable-cabin",
       price: 519200,
       size: null, // "Confirm size for this price"
+      confirmConfiguration: false,
     });
-    expect(card.alsoListedAs).toEqual([{ name: "Steel Portable Cabin", href: "/products/steel-portable-cabin" }]);
-    expect(models.filter((m) => m.alsoListedAs).map((m) => m.sku)).toEqual(["POC-PC-MSPC"]);
-    // A different price is a different offer: the merge must not hide it.
-    expect(isSameCabin(steel.id, products.find((p) => p.sku === "POC-PC-20EX")!.id)).toBe(false);
+  });
+
+  it("the 11 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
+    // Every id maps to the SKU named beside it.
+    for (const [id, sku] of Object.entries(CONFIRM_CONFIGURATION)) {
+      expect({ id, sku: products.find((p) => p.id === id)?.sku }).toEqual({ id, sku });
+    }
+    const flagged = models.filter((m) => m.confirmConfiguration).map((m) => m.sku).sort();
+    expect(flagged).toEqual([
+      "POC-LH-STAFF", "POC-LH-WORKER", "POC-PC-CABPORT", "POC-PC-OFFICE", "POC-PC-PPCB", "POC-PC-PREFAB",
+      "POC-SC-SECAB", "POC-SOC-CSPO", "POC-SOC-MFR", "POC-SOC-SPOC", "POC-WA-G1",
+    ]);
+    for (const m of models.filter((x) => x.confirmConfiguration)) {
+      // The size stays visible (the commerce text), and the price is still the fixed GST-inclusive price.
+      expect({ sku: m.sku, size: m.size, fixed: m.price !== null }).toEqual({ sku: m.sku, size: getCommerce(m.id)!.size, fixed: true });
+    }
+    // The rule behind the list: a fixed price beside "Custom sizes" or a range. A new model like that
+    // fails here until it is added to CONFIRM_CONFIGURATION (or UNCONFIRMED_SIZE, as the MS cabin is).
+    const openSize = (size: string) => /custom sizes/i.test(size) || /\bto\b|–/.test(size);
+    const byRule = models
+      .filter((m) => m.price !== null && !(m.id in UNCONFIRMED_SIZE) && openSize(getCommerce(m.id)!.size))
+      .map((m) => m.sku)
+      .sort();
+    expect(byRule).toEqual(flagged);
   });
 
   it("prices are the commerce sellPrice (GST-inclusive); only models not sold online say Request a quote", () => {
@@ -114,7 +133,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     expect(models.filter((m) => m.construction === null).map((m) => m.sku)).toEqual(["POC-LH-STAFF"]);
     expect(Object.keys(UNCONFIRMED_CONSTRUCTION)).toEqual([products.find((p) => p.sku === "POC-LH-STAFF")!.id]);
     for (const m of models) {
-      const shown = [m.name, m.size ?? "", m.construction ?? "", m.bestFor, m.imageAlt, ...(m.alsoListedAs ?? []).map((a) => a.name)].join(" | ");
+      const shown = [m.name, m.size ?? "", m.construction ?? "", m.bestFor, m.imageAlt].join(" | ");
       expect({ sku: m.sku, is800: /IS[\s-]?800/i.test(shown) }).toEqual({ sku: m.sku, is800: false });
     }
   });

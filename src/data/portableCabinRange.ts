@@ -1,6 +1,6 @@
 /**
  * PORTABLE CABIN RANGE — the photo cards, filters and comparison on /products/portable-cabin
- * (owner brief, 2026-12-03).
+ * (owner brief, 2026-12-03; display rules of 2026-12-04).
  *
  * WHICH MODELS: every catalogue product in the five categories behind the page's five groups:
  *   Office & Site ........ portable-cabins (office types) + site-office-containers
@@ -15,11 +15,12 @@
  * WHAT A CARD SAYS: the commerce record's H1 (the destination page's <h1>), size and build, and
  * sellPrice(basePrice): the same GST-inclusive figure as the product page, cart, checkout and feed.
  * Nothing here types a price. A product that cannot be bought online shows "Request a quote".
- * A build the records do not establish (UNCONFIRMED_CONSTRUCTION) shows "Confirm construction", and a
- * size the records do not tie to the card's price (UNCONFIRMED_SIZE) shows "Confirm size for this price".
- *
- * ONE CARD PER CABIN: a product listed under a second name (SAME_CABIN_AS) has no card of its own; its
- * link sits on the main model's card instead, so both product pages stay linked from the range.
+ * Where the records do not settle what the price buys, the range says so instead of guessing:
+ *   UNCONFIRMED_SIZE ............ "Confirm size for this price" in place of the size
+ *   CONFIRM_CONFIGURATION ....... "Confirm configuration for this price" beside the price (the size
+ *                                 range or "Custom sizes" stays visible)
+ *   UNCONFIRMED_CONSTRUCTION .... "Confirm construction" in place of the build
+ * These are range-page display rules only: product pages, commerce records and the feed are unchanged.
  *
  * IMAGES: the product's existing catalogue card image (getBestProductImage, the same image as its
  * category card). Every card carries the visible "Illustrative example" label, EXCEPT a model listed
@@ -76,19 +77,36 @@ export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, st
 };
 
 /**
- * The same cabin sold under a second name (secondary id → main id, owner brief 2026-12-04). The
- * secondary product gets no card; the main card links to it. Applied only while both are sold online
- * at the same base price (isSameCabin), so a later price change brings the second card back.
+ * Sizes the records do not tie to the card's price: the card and the comparison say "Confirm size for
+ * this price" instead of the commerce `size` text (id → why). Owner display rule, 2026-12-04.
  */
-export const SAME_CABIN_AS: Readonly<Record<string, string>> = {
-  // Steel Portable Cabin (id 46, POC-PC-STEEL) → MS Portable Cabin (id 11, POC-PC-MSPC): basePrice
-  // 440000 each (₹5,19,200 incl. GST) and the same frame, wall, roof, floor, window, electrical and
-  // paint rows. productCommerce.ts / products.ts / merchantFeedPolicy.ts call it "the same cabin sold
-  // under its material name"; the MS page (MSPortableCabinContent.tsx, 2026-10-10) calls them two
-  // listings of the same construction — Steel the standard 20 ft × 10 ft build sold as listed, MS
-  // built to the buyer's size. So the card says "same construction and price", and the MS size is
-  // in UNCONFIRMED_SIZE until the owner confirms what ₹5,19,200 buys on the MS page.
-  "46": "11",
+export const UNCONFIRMED_SIZE: Readonly<Record<string, string>> = {
+  // MS Portable Cabin (POC-PC-MSPC, ₹5,19,200 incl. GST): its commerce size is "Custom sizes", its spec
+  // rows and feed item list four "popular sizes" (8x20, 10x20, 10x30, 40x10 ft), and its page FAQ
+  // (MSPortableCabinContent.tsx, 2026-10-10) calls it "the same construction built to your own size"
+  // while it sells one fixed price. The Steel Portable Cabin (id 46) at the same price is the standard
+  // 20 ft × 10 ft × 8.5 ft build and keeps its own card with that size.
+  "11": "MS record gives Custom sizes and four popular sizes, not the size ₹5,19,200 buys",
+};
+
+/**
+ * Fixed-price models whose price sits beside a size range or "Custom sizes": the size stays visible and
+ * "Confirm configuration for this price" is shown beside the price, on the card and in the comparison
+ * (id → SKU). Owner display rule, 2026-12-04: the 11 such models on that day. A test fails if a
+ * fixed-price model with a size range or "Custom sizes" is added without a decision here.
+ */
+export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
+  "28": "POC-SOC-SPOC", // 10ft to 40ft
+  "13": "POC-PC-PREFAB", // Custom sizes
+  "23": "POC-PC-PPCB", // Custom sizes
+  "25": "POC-PC-CABPORT", // Custom sizes
+  "19": "POC-SOC-MFR", // Custom sizes
+  "21": "POC-PC-OFFICE", // Custom sizes
+  "15": "POC-SOC-CSPO", // Custom sizes
+  "26": "POC-SC-SECAB", // Custom sizes
+  "24": "POC-LH-WORKER", // Custom sizes
+  "22": "POC-LH-STAFF", // Custom sizes
+  "39": "POC-WA-G1", // G+1, 50–500 workers
 };
 
 /**
@@ -100,25 +118,6 @@ export const UNCONFIRMED_CONSTRUCTION: Readonly<Record<string, string>> = {
   // ranges (3–5 mm sections; 40–60 mm PUF or EPS panels; G, G+1 or G+2), not one priced build.
   "22": "IS 800 claim unverified; frame, panel and storey configuration given only as ranges",
 };
-
-/**
- * Sizes the records do not tie to the card's price: the card and the comparison say "Confirm size for
- * this price" instead of the commerce `size` text (id → why). The product page itself is unchanged.
- */
-export const UNCONFIRMED_SIZE: Readonly<Record<string, string>> = {
-  // MS Portable Cabin (POC-PC-MSPC, ₹5,19,200 incl. GST; owner brief 2026-12-04): its commerce size is
-  // "Custom sizes", its spec rows and feed item list four "popular sizes" (8x20, 10x20, 10x30, 40x10 ft),
-  // and its page calls it "the same construction built to your own size" while selling one fixed price.
-  // Only the Steel record (id 46) names a size for ₹5,19,200: 20 ft × 10 ft × 8.5 ft.
-  "11": "MS record gives Custom sizes and four popular sizes, not the size ₹5,19,200 buys",
-};
-
-/** True while two catalogue ids are both sold online at the same commerce base price. */
-export function isSameCabin(secondaryId: string, mainId: string): boolean {
-  const a = getCommerce(secondaryId);
-  const b = getCommerce(mainId);
-  return !!a && !!b && isOutrightSale(secondaryId) && isOutrightSale(mainId) && a.basePrice === b.basePrice;
-}
 
 export interface RangeModel {
   id: string;
@@ -132,13 +131,13 @@ export interface RangeModel {
   bestFor: string;
   /** GST-inclusive price in whole rupees, or null when the model is sold on quotation. */
   price: number | null;
+  /** True when "Confirm configuration for this price" is shown beside the price. */
+  confirmConfiguration: boolean;
   href: string;
   image: string;
   imageAlt: string;
   /** "Illustrative example", or undefined for a verified photograph of the model. */
   imageLabel?: string;
-  /** The same cabin's other product pages (SAME_CABIN_AS), linked from this card. */
-  alsoListedAs?: { name: string; href: string }[];
 }
 
 export function rangeGroupOf(product: Pick<Product, "id" | "categorySlug">): RangeGroupId | undefined {
@@ -149,24 +148,17 @@ export function rangeGroupOf(product: Pick<Product, "id" | "categorySlug">): Ran
 /** The range, grouped in RANGE_GROUPS order; within a group by price, quote-only models last. */
 export function portableCabinRangeModels(products: Product[]): RangeModel[] {
   const order = new Map(RANGE_GROUPS.map((g, i) => [g.id, i]));
-  const byId = new Map(products.map((p) => [p.id, p]));
-  const merged = (id: string): boolean => {
-    const main = SAME_CABIN_AS[id];
-    return !!main && byId.has(main) && rangeGroupOf(byId.get(main)!) !== undefined && isSameCabin(id, main);
-  };
   const models: RangeModel[] = [];
   for (const p of products) {
     const group = rangeGroupOf(p);
     const c = getCommerce(p.id);
-    if (!group || !c || merged(p.id)) continue;
-    const alsoListedAs = products
-      .filter((x) => SAME_CABIN_AS[x.id] === p.id && merged(x.id))
-      .map((x) => ({ name: getCommerce(x.id)?.h1Title || x.name, href: getProductDetailPath(x) }));
+    if (!group || !c) continue;
     const image = getBestProductImage(p.id, p.categorySlug, p.images?.[0], p.sku);
     const verified = VERIFIED_MODEL_PHOTOS[p.id];
     const isVerifiedPhoto = !!verified && imageFileBasename(image) === verified[0];
     const name = c.h1Title || p.name;
     const disclosureAlt = getCardImageDisclosure(image)?.alt;
+    const price = isOutrightSale(p.id) ? sellPrice(c.basePrice) : null;
     models.push({
       id: p.id,
       sku: p.sku,
@@ -175,14 +167,14 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       size: p.id in UNCONFIRMED_SIZE ? null : c.size,
       construction: p.id in UNCONFIRMED_CONSTRUCTION ? null : c.material,
       bestFor: c.bestFor,
-      price: isOutrightSale(p.id) ? sellPrice(c.basePrice) : null,
+      price,
+      confirmConfiguration: price !== null && p.id in CONFIRM_CONFIGURATION,
       href: getProductDetailPath(p),
       image,
       imageAlt: isVerifiedPhoto
         ? (disclosureAlt ?? `Photograph of the ${name}`)
         : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example) of /, "")}` : ""}`,
       imageLabel: isVerifiedPhoto ? undefined : EXAMPLE_LABEL,
-      ...(alsoListedAs.length ? { alsoListedAs } : {}),
     });
   }
   return models.sort(
