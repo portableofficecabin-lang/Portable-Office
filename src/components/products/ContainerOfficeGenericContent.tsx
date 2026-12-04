@@ -436,7 +436,7 @@ export function ContainerOfficeGenericContent() {
             <AccordionTrigger className="text-lg font-semibold">Container Sizes</AccordionTrigger>
             <AccordionContent>
               <p className="text-muted-foreground">
-                Container sizes follow standard dimensions—20' x 8' and 40' x 8' being most common—with custom widths available using fabricated frames for specific requirements. Average internal clear height ranges from 8–8.5 ft, providing comfortable workspace proportions for standard office activities.
+                Container sizes follow standard dimensions—20' x 8' and 40' x 8' being most common—with custom widths available using fabricated frames for specific requirements.
               </p>
             </AccordionContent>
           </AccordionItem>
