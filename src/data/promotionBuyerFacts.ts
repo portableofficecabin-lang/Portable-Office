@@ -64,14 +64,15 @@ export const PROMOTION_BUYER_FACTS: Record<
   { place: string; rows: readonly { type: string; productIds: readonly string[] }[]; whatsappText: string }
 > = {
   /* Portable cabins, Bengaluru (D1: Keep hub — linked from 11 Bengaluru city pages). Catalogue sizes:
-   * 48 "10 ft × 10 ft (100 sq ft)" · 20 "15ft x 10ft" · 1 "20ft x 10ft x 9.5ft" · 46 "20 ft × 10 ft ×
-   * 8.5 ft" · 7 "40ft x 10ft x 9.5ft" · 9 "40ft x 12ft x 9ft". "Custom sizes" listings are left out:
-   * one price cannot stand for every size. */
+   * 48 "10 ft × 10 ft (100 sq ft)" · 1 "20ft x 10ft x 9.5ft" · 46 "20 ft × 10 ft × 8.5 ft" · 7 "40ft x
+   * 10ft x 9.5ft" · 9 "40ft x 12ft x 9ft". "Custom sizes" listings are left out: one price cannot stand
+   * for every size. The MS Container Office Cabin (id 20, "15 × 10 ft site office cabin") row was
+   * removed on 2026-12-04: that listing is enquiry-only until its outside dimensions and fittings are
+   * verified (productCommerce.ts), so it has neither a confirmed size nor an online price to show. */
   "portable-cabin-in-bangalore": {
     place: "Bengaluru",
     rows: [
       { type: "10 × 10 ft cabin (shop or kiosk)", productIds: ["48"] },
-      { type: "15 × 10 ft site office cabin", productIds: ["20"] },
       { type: "20 × 10 ft office cabin", productIds: ["1", "46"] },
       { type: "40 × 10 ft bunkhouse (8–12 persons)", productIds: ["7"] },
       { type: "40 × 12 ft porta cabin", productIds: ["9"] },
