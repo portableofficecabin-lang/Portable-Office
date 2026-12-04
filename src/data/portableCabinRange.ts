@@ -1,0 +1,187 @@
+/**
+ * PORTABLE CABIN RANGE — the photo cards, filters and comparison on /products/portable-cabin
+ * (owner brief, 2026-12-03; display rules of 2026-12-04).
+ *
+ * WHICH MODELS: every catalogue product in the five categories behind the page's five groups:
+ *   Office & Site ........ portable-cabins (office types) + site-office-containers
+ *   Security ............. security-cabins
+ *   Shops ................ portable-cabins: the shop cabin and the container café
+ *   Toilets .............. portable-toilet-cabins
+ *   Worker Accommodation . portable-cabins: bunkhouse and hutments + g1-workmen-accommodation
+ * A category default puts a new product in its group automatically; GROUP_BY_ID moves the few
+ * portable-cabins products that are not offices. Container offices, shipping containers, prefab homes
+ * and prefab buildings have their own pages and are not part of this range.
+ *
+ * WHAT A CARD SAYS: the commerce record's H1 (the destination page's <h1>), size and build, and
+ * sellPrice(basePrice): the same GST-inclusive figure as the product page, cart, checkout and feed.
+ * Nothing here types a price. A product that cannot be bought online shows "Request a quote".
+ * Where the records do not settle what the price buys, the range says so instead of guessing:
+ *   UNCONFIRMED_SIZE ............ "Confirm size for this price" in place of the size
+ *   CONFIRM_CONFIGURATION ....... "Confirm configuration for this price" beside the price (the size
+ *                                 range or "Custom sizes" stays visible)
+ *   UNCONFIRMED_CONSTRUCTION .... "Confirm construction" in place of the build
+ * These are range-page display rules only: product pages, commerce records and the feed are unchanged.
+ *
+ * IMAGES: the product's existing catalogue card image (getBestProductImage, the same image as its
+ * category card). Every card carries the visible "Illustrative example" label, EXCEPT a model listed
+ * in VERIFIED_MODEL_PHOTOS, whose card image is a recorded photograph of that model. Renders, and
+ * photographs of a different or unconfirmed configuration, are always labelled.
+ */
+import type { Product } from "@/data/products";
+import { getProductDetailPath } from "@/data/products";
+import { getBestProductImage } from "@/data/productImages";
+import { getCommerce, isOutrightSale } from "@/data/productCommerce";
+import { EXAMPLE_LABEL, getCardImageDisclosure, imageFileBasename } from "@/data/productImageDisclosure";
+import { sellPrice } from "@/lib/pricing/gst";
+
+/** The most models a buyer can compare side by side. */
+export const MAX_COMPARE = 3;
+
+export type RangeGroupId = "office-site" | "security" | "shops" | "toilets" | "worker-accommodation";
+
+export const RANGE_GROUPS: ReadonlyArray<{ id: RangeGroupId; label: string }> = [
+  { id: "office-site", label: "Office & Site" },
+  { id: "security", label: "Security" },
+  { id: "shops", label: "Shops" },
+  { id: "toilets", label: "Toilets" },
+  { id: "worker-accommodation", label: "Worker Accommodation" },
+];
+
+/** Category → group. Every product in these categories is in the range. */
+const GROUP_BY_CATEGORY: Readonly<Record<string, RangeGroupId>> = {
+  "portable-cabins": "office-site",
+  "site-office-containers": "office-site",
+  "security-cabins": "security",
+  "portable-toilet-cabins": "toilets",
+  "g1-workmen-accommodation": "worker-accommodation",
+};
+
+/** Portable-cabins products that are not offices (catalogue id → group). */
+const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
+  "48": "shops", // Portable Shop Cabin — 10 ft × 10 ft
+  "47": "shops", // Container Cafe and Restaurant (quote only)
+  "7": "worker-accommodation", // Portable Cabin 40ft Bunkhouse
+  "22": "worker-accommodation", // Prefabricated Labour Hutments & Staff Accommodation
+  "24": "worker-accommodation", // Labor Hutments
+};
+
+/**
+ * Models whose card image is a recorded photograph OF THAT MODEL (id → [file basename, source]).
+ * Only these cards are shown without the "Illustrative example" label.
+ */
+export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, string]>> = {
+  // Container Site Office, 40 ft × 10 ft (POC-CSO-4010): real exterior and interior photographs of the
+  // 40 × 10 ft unit, checked when it was released to the feed (PR #389, 2026-11-30); recorded as a
+  // photograph in productImageDisclosure.ts.
+  "42": ["container-site-office-main.webp", "PR #389 (2026-11-30): photographs of the 40 ft × 10 ft unit"],
+};
+
+/**
+ * Sizes the records do not tie to the card's price: the card and the comparison say "Confirm size for
+ * this price" instead of the commerce `size` text (id → why). Owner display rule, 2026-12-04.
+ */
+export const UNCONFIRMED_SIZE: Readonly<Record<string, string>> = {
+  // MS Portable Cabin (POC-PC-MSPC, ₹5,19,200 incl. GST): its commerce size is "Custom sizes", its spec
+  // rows and feed item list four "popular sizes" (8x20, 10x20, 10x30, 40x10 ft), and its page FAQ
+  // (MSPortableCabinContent.tsx, 2026-10-10) calls it "the same construction built to your own size"
+  // while it sells one fixed price. The Steel Portable Cabin (id 46) at the same price is the standard
+  // 20 ft × 10 ft × 8.5 ft build and keeps its own card with that size.
+  "11": "MS record gives Custom sizes and four popular sizes, not the size ₹5,19,200 buys",
+};
+
+/**
+ * Fixed-price models whose price sits beside a size range or "Custom sizes": the size stays visible and
+ * "Confirm configuration for this price" is shown beside the price, on the card and in the comparison
+ * (id → SKU). Owner display rule, 2026-12-04: the 11 such models on that day. A test fails if a
+ * fixed-price model with a size range or "Custom sizes" is added without a decision here.
+ */
+export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
+  "28": "POC-SOC-SPOC", // 10ft to 40ft
+  "13": "POC-PC-PREFAB", // Custom sizes
+  "23": "POC-PC-PPCB", // Custom sizes
+  "25": "POC-PC-CABPORT", // Custom sizes
+  "19": "POC-SOC-MFR", // Custom sizes
+  "21": "POC-PC-OFFICE", // Custom sizes
+  "15": "POC-SOC-CSPO", // Custom sizes
+  "26": "POC-SC-SECAB", // Custom sizes
+  "24": "POC-LH-WORKER", // Custom sizes
+  "22": "POC-LH-STAFF", // Custom sizes
+  "39": "POC-WA-G1", // G+1, 50–500 workers
+};
+
+/**
+ * Builds the records do not establish: the card says "Confirm construction" instead of the commerce
+ * `material` text (id → why). The product page itself is unchanged.
+ */
+export const UNCONFIRMED_CONSTRUCTION: Readonly<Record<string, string>> = {
+  // Staff Hutment (POC-LH-STAFF): the "IS 800" frame claim is unverified, and the records give only
+  // ranges (3–5 mm sections; 40–60 mm PUF or EPS panels; G, G+1 or G+2), not one priced build.
+  "22": "IS 800 claim unverified; frame, panel and storey configuration given only as ranges",
+};
+
+export interface RangeModel {
+  id: string;
+  sku: string;
+  group: RangeGroupId;
+  name: string;
+  /** The size from the commerce record, or null where the records do not tie it to the price. */
+  size: string | null;
+  /** The build from the commerce record, or null where the records do not establish it. */
+  construction: string | null;
+  bestFor: string;
+  /** GST-inclusive price in whole rupees, or null when the model is sold on quotation. */
+  price: number | null;
+  /** True when "Confirm configuration for this price" is shown beside the price. */
+  confirmConfiguration: boolean;
+  href: string;
+  image: string;
+  imageAlt: string;
+  /** "Illustrative example", or undefined for a verified photograph of the model. */
+  imageLabel?: string;
+}
+
+export function rangeGroupOf(product: Pick<Product, "id" | "categorySlug">): RangeGroupId | undefined {
+  if (!(product.categorySlug in GROUP_BY_CATEGORY)) return undefined;
+  return GROUP_BY_ID[product.id] ?? GROUP_BY_CATEGORY[product.categorySlug];
+}
+
+/** The range, grouped in RANGE_GROUPS order; within a group by price, quote-only models last. */
+export function portableCabinRangeModels(products: Product[]): RangeModel[] {
+  const order = new Map(RANGE_GROUPS.map((g, i) => [g.id, i]));
+  const models: RangeModel[] = [];
+  for (const p of products) {
+    const group = rangeGroupOf(p);
+    const c = getCommerce(p.id);
+    if (!group || !c) continue;
+    const image = getBestProductImage(p.id, p.categorySlug, p.images?.[0], p.sku);
+    const verified = VERIFIED_MODEL_PHOTOS[p.id];
+    const isVerifiedPhoto = !!verified && imageFileBasename(image) === verified[0];
+    const name = c.h1Title || p.name;
+    const disclosureAlt = getCardImageDisclosure(image)?.alt;
+    const price = isOutrightSale(p.id) ? sellPrice(c.basePrice) : null;
+    models.push({
+      id: p.id,
+      sku: p.sku,
+      group,
+      name,
+      size: p.id in UNCONFIRMED_SIZE ? null : c.size,
+      construction: p.id in UNCONFIRMED_CONSTRUCTION ? null : c.material,
+      bestFor: c.bestFor,
+      price,
+      confirmConfiguration: price !== null && p.id in CONFIRM_CONFIGURATION,
+      href: getProductDetailPath(p),
+      image,
+      imageAlt: isVerifiedPhoto
+        ? (disclosureAlt ?? `Photograph of the ${name}`)
+        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example) of /, "")}` : ""}`,
+      imageLabel: isVerifiedPhoto ? undefined : EXAMPLE_LABEL,
+    });
+  }
+  return models.sort(
+    (a, b) =>
+      order.get(a.group)! - order.get(b.group)! ||
+      (a.price === null ? 1 : 0) - (b.price === null ? 1 : 0) ||
+      (a.price ?? 0) - (b.price ?? 0) ||
+      a.name.localeCompare(b.name),
+  );
+}

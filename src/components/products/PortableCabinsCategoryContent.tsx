@@ -56,7 +56,7 @@ export function portableCabinModels(products: Product[]) {
         slug: getProductSlug(p),
         price: sellPrice(c.basePrice),
         bestFor: c.bestFor,
-        // Added 2026-10-10 for the hub page's models table (PortableCabinModelsTable): the commerce
+        // Added 2026-10-10 for the hub page's models table (PortableCabinModelsTable; since 2026-12-03 the hub renders PortableCabinRangeSection): the commerce
         // H1 (so an anchor matches the destination page's <h1>), the size and the build. The
         // category table above keeps using `name`.
         id: p.id,
