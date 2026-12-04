@@ -7,7 +7,6 @@ import peenyaYard from "@/assets/products/shipping-container-peenya-yard.webp";
 import peenyaStorage from "@/assets/products/shipping-container-peenya-storage.webp";
 import peenyaPort from "@/assets/products/shipping-container-peenya-port.webp";
 import peenyaOffice from "@/assets/products/shipping-container-peenya-office.webp";
-import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
@@ -101,12 +100,12 @@ export function ShippingContainerPeenyaContent() {
       {/* Hero Images */}
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
-          src={resolveImageUrl(peenyaIndustrial)}
+          src={peenyaIndustrial}
           alt="Shipping container at Peenya Industrial Area warehouse loading dock by Portable Office Cabin"
           className="w-full rounded-xl shadow-lg"
         />
         <OptimizedImage
-          src={resolveImageUrl(peenyaYard)}
+          src={peenyaYard}
           alt="20ft ISO shipping container at Bengaluru container yard for Peenya industrial supply by Portable Office Cabin"
           className="w-full rounded-xl shadow-lg"
         />
@@ -171,7 +170,7 @@ export function ShippingContainerPeenyaContent() {
             </p>
           </div>
           <OptimizedImage
-            src={resolveImageUrl(peenyaStorage)}
+            src={peenyaStorage}
             alt="Used shipping container for industrial storage at Peenya 2nd Stage Bengaluru by Portable Office Cabin"
             className="w-full rounded-xl shadow-lg"
           />
@@ -249,7 +248,7 @@ export function ShippingContainerPeenyaContent() {
             </ul>
           </div>
           <OptimizedImage
-            src={resolveImageUrl(peenyaPort)}
+            src={peenyaPort}
             alt="New one-trip shipping container for Peenya industrial office conversion by Portable Office Cabin"
             className="w-full rounded-xl shadow-lg"
           />
@@ -276,7 +275,7 @@ export function ShippingContainerPeenyaContent() {
         <h2 className="text-2xl font-bold text-foreground mb-4">Support Facilities: Security Cabins, Toilets, and Canteens</h2>
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <OptimizedImage
-            src={resolveImageUrl(peenyaOffice)}
+            src={peenyaOffice}
             alt="40ft shipping container for Peenya factory office with ISO certification by Portable Office Cabin"
             className="w-full rounded-xl shadow-lg"
           />

@@ -7,7 +7,8 @@ import { generateGeoAlt, generateImageTitle } from "@/utils/imageGeoTagging";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
 interface OptimizedImageProps {
-  src: string | { src: string };
+  /** A URL, or a static import (StaticImageData), whose width/height enable next/image on auto-height slots. */
+  src: string | { src: string; width?: number; height?: number };
   alt: string;
   title?: string;
   className?: string;
@@ -113,9 +114,21 @@ export function OptimizedImage({
   // so a plain <img> is always used there.
   const isFixedBox = aspectRatio !== "auto";
 
+  // A static import (StaticImageData) carries the file's own width and height, so an auto-height
+  // image can still go through next/image WITHOUT a reserved box: the intrinsic size comes from the
+  // file and the CSS classes are the plain <img>'s (w-full h-full), so the layout is unchanged while
+  // the browser fetches a variant sized by `sizes` instead of the original file. A string path has
+  // no known size, so it keeps the plain <img>.
+  const intrinsic =
+    typeof src === "object" && src !== null && typeof src.width === "number" && typeof src.height === "number"
+      ? { width: src.width, height: src.height }
+      : null;
+  const canOptimize = isFixedBox || intrinsic !== null;
+
   // Stage selection (mutually exclusive):
   const useOptimized = isFixedBox && !!resolvedSrc && !optimizedFailed;
-  const useRaw = !!resolvedSrc && !rawFailed && (!isFixedBox || optimizedFailed);
+  const useOptimizedAuto = !isFixedBox && intrinsic !== null && !!resolvedSrc && !optimizedFailed;
+  const useRaw = !!resolvedSrc && !rawFailed && (!canOptimize || optimizedFailed);
   const showUnavailable = !resolvedSrc || rawFailed;
 
   return (
@@ -147,8 +160,27 @@ export function OptimizedImage({
         />
       )}
 
-      {/* (2) Original file via plain <img> — the auto-height path, and the fallback
-          for a fixed box when the optimizer failed (fills the reserved box). */}
+      {/* (1b) Optimized — auto-height static imports, sized by the file's own dimensions. */}
+      {useOptimizedAuto && intrinsic && (
+        <Image
+          src={resolvedSrc}
+          alt={geoAlt}
+          title={imgTitle}
+          width={intrinsic.width}
+          height={intrinsic.height}
+          sizes={sizes}
+          priority={priority}
+          {...(prefetch && !priority
+            ? { loading: "eager" as const, fetchPriority: "low" as const }
+            : {})}
+          onLoad={onLoad}
+          onError={() => setOptimizedFailed(true)}
+          className={cn("w-full h-full", objectFitClass)}
+        />
+      )}
+
+      {/* (2) Original file via plain <img> — the auto-height path for string paths, and the
+          fallback when the optimizer failed (fills a reserved box, or the auto-height slot). */}
       {useRaw && (
         // Intentional un-optimized fallback to the original static file.
         <img

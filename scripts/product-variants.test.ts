@@ -26,6 +26,7 @@ import { readFile } from "node:fs/promises";
 import { allChildParams, getChildPage } from "../src/data/productChildPages";
 import { feedExclusionFor } from "../src/data/merchantFeedPolicy";
 import { conditionFor } from "../src/data/productCondition";
+import { isOwnManufacture } from "../src/data/productIdentifiers";
 import {
   PRODUCT_COMMERCE,
   feedEligible,
@@ -509,7 +510,8 @@ for (const family of publishedFamilies()) {
     check(node["@type"] === "Product", `${variant.sku}: @type is Product`);
     check(node.url === `${SITE}${variantPath(family, variant)}`, `${variant.sku}: url is the variant canonical`);
     check(node.sku === variant.sku, `${variant.sku}: sku present`);
-    check(node.mpn === (variant.mpn ?? variant.sku), `${variant.sku}: mpn present (never fabricated)`);
+    // The SKU is the website's own code, never a manufacturer part number (productIdentifiers.ts).
+    check(node.mpn === variant.mpn, `${variant.sku}: mpn only when a genuine one exists (never the SKU)`);
     check(node.size === variant.sizeLabelPlain, `${variant.sku}: size states the selected size`);
     check(node.material === family.material, `${variant.sku}: material present`);
     check(node.itemCondition === "https://schema.org/NewCondition", `${variant.sku}: condition is New`);
@@ -712,7 +714,11 @@ await (async () => {
     // "new" for every SKU not listed in src/data/productCondition.ts; the listed one otherwise.
     check(tag(item, "condition") === conditionFor(id), `feed ${id}: condition is ${conditionFor(id)}`);
     check(!!tag(item, "availability"), `feed ${id}: availability stated`);
-    check(!!tag(item, "brand"), `feed ${id}: brand stated`);
+    // Our brand for what we manufacture; NO brand for a resold second-hand unit (productIdentifiers.ts).
+    check(
+      isOwnManufacture(id) ? !!tag(item, "brand") : !item.includes("<g:brand>"),
+      `feed ${id}: brand ${isOwnManufacture(id) ? "stated" : "omitted (resold unit)"}`,
+    );
     check(!!tag(item, "google_product_category"), `feed ${id}: Google category stated`);
     check(!!tag(item, "product_type"), `feed ${id}: product type stated`);
     check(item.includes("<g:shipping>"), `feed ${id}: carries real shipping information`);
