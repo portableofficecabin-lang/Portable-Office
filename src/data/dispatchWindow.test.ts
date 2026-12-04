@@ -10,6 +10,7 @@ import {
   SHIPPING_ZONES,
   deliveryEstimate,
 } from "./shippingZones";
+import { getPromotionSlug, seoPromotions } from "./seoPromotions";
 
 /**
  * Owner instruction 2026-12-04: standard products bought online are dispatched within 7 working days
@@ -31,6 +32,17 @@ describe("dispatch window: 7 working days", () => {
       "zone-4": { min: 12, max: 17 },
     });
     expect(DELIVERY_WORKING_DAYS).toEqual({ min: 8, max: 17 });
+  });
+
+  it("promotion titles: the dispatch suffix kept its length, so the same four pages carry it and no other title moved", () => {
+    const withSuffix = seoPromotions.filter((p) => p.title.endsWith(" | Ships: 7 Workdays")).map((p) => getPromotionSlug(p.keyword, p.location));
+    expect(withSuffix.sort()).toEqual([
+      "cargo-storage-container-in-maharashtra",
+      "container-office-in-west-bengal",
+      "security-cabin-in-andhra-pradesh",
+      "site-office-container-in-maharashtra",
+    ]);
+    expect(seoPromotions.some((p) => /Day Dispatch/.test(p.title))).toBe(false);
   });
 
   it("no page source still promises the old 7–15 dispatch or 8–25 door-to-door window", () => {
@@ -57,6 +69,29 @@ describe("dispatch window: 7 working days", () => {
         if (STALE.some((re) => re.test(line))) hits.push(`${f}:${i + 1}: ${line.trim().slice(0, 120)}`);
       });
     }
+    expect(hits).toEqual([]);
+  });
+
+  it("published text prints the window through DISPATCH_WORKING_DAYS_TEXT, never as a raw min–max pair (which renders \"7 – 7\")", () => {
+    const ROOT = process.cwd();
+    // Numeric uses only: zone arithmetic, JSON-LD handlingTime, the feed's handling times, and the promotion
+    // facts helper days(min, max), which already prints one number when min === max.
+    const NUMERIC = new Set([
+      "src/data/shippingZones.ts",
+      "src/lib/seo/structured-data.ts",
+      "app/api/merchant-feed/route.ts",
+      "src/data/promotionBuyerFacts.ts",
+    ]);
+    const hits = execFileSync("git", ["ls-files", "src", "app"], { cwd: ROOT, encoding: "utf8" })
+      .split("\n")
+      .filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f) && !NUMERIC.has(f))
+      .flatMap((f) =>
+        readFileSync(join(ROOT, f), "utf8")
+          .split("\n")
+          .map((line, i) => ({ f, i, line }))
+          .filter(({ line }) => !/^\s*(\*|\/\/|\/\*|\{\/\*)/.test(line) && /DISPATCH_WORKING_DAYS\.(min|max)\b/.test(line))
+          .map(({ f, i, line }) => `${f}:${i + 1}: ${line.trim().slice(0, 120)}`),
+      );
     expect(hits).toEqual([]);
   });
 });

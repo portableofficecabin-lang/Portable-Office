@@ -22,7 +22,7 @@ import { motion } from "@/components/ui/static-motion";
 import {
   SHIPPING_ZONES,
   deliveryEstimate,
-  DISPATCH_WORKING_DAYS,
+  DISPATCH_WORKING_DAYS_TEXT,
   FREE_DELIVERY_PIN_PREFIXES_TEXT,
   INSTALLATION,
   INSTALLATION_NOT_COVERED,
@@ -121,7 +121,7 @@ export default function ShippingDeliveryPage() {
 
             <InfoCard icon={Clock} title="Delivery Timelines" index={1}>
               <ul className="space-y-3">
-                <Bullet><strong>Manufacturing &amp; dispatch:</strong> {DISPATCH_WORKING_DAYS.min} – {DISPATCH_WORKING_DAYS.max} working days after order confirmation and payment. Larger or fully customised projects take longer — see Manufacturing &amp; Lead Time below.</Bullet>
+                <Bullet><strong>Manufacturing &amp; dispatch:</strong> {DISPATCH_WORKING_DAYS_TEXT} working days after order confirmation and payment. Larger or fully customised projects take longer — see Manufacturing &amp; Lead Time below.</Bullet>
                 <Bullet><strong>Transit:</strong> additional, and it varies by zone — see the zone table below for the window that applies to your area.</Bullet>
                 <Bullet><strong>Express delivery:</strong> not a checkout option — ask our team before you order (see below).</Bullet>
                 <Bullet>Ask our team for shipment status updates once your order is dispatched.</Bullet>
@@ -201,7 +201,7 @@ export default function ShippingDeliveryPage() {
                             {estimate.min} – {estimate.max} working days
                           </span>
                           <span className="block text-xs mt-1">
-                            {DISPATCH_WORKING_DAYS.min} – {DISPATCH_WORKING_DAYS.max} working days
+                            {DISPATCH_WORKING_DAYS_TEXT} working days
                             dispatch + {zone.transitDaysMin} – {zone.transitDaysMax} working days transit
                           </span>
                         </td>
@@ -214,7 +214,7 @@ export default function ShippingDeliveryPage() {
 
             <ul className="space-y-3 mt-6">
               <Bullet>
-                <strong>Dispatch:</strong> {DISPATCH_WORKING_DAYS.min} – {DISPATCH_WORKING_DAYS.max}{" "}
+                <strong>Dispatch:</strong> {DISPATCH_WORKING_DAYS_TEXT}{" "}
                 working days after order confirmation and payment.
               </Bullet>
               <Bullet>
@@ -294,7 +294,7 @@ export default function ShippingDeliveryPage() {
               standard products bought online, or the agreed advance for custom, made-to-order projects.
             </p>
             <ul className="space-y-3">
-              <Bullet><strong>Standard products bought online:</strong> dispatched within {DISPATCH_WORKING_DAYS.min} – {DISPATCH_WORKING_DAYS.max} working days of order confirmation and payment — the window shown on every product page.</Bullet>
+              <Bullet><strong>Standard products bought online:</strong> dispatched within {DISPATCH_WORKING_DAYS_TEXT} working days of order confirmation and payment — the window shown on every product page.</Bullet>
               <Bullet><strong>Custom and made-to-order projects:</strong> the timeline is set out in your written quotation.</Bullet>
             </ul>
             <p className="text-sm text-muted-foreground mt-4 italic">

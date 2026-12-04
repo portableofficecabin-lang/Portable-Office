@@ -7,7 +7,7 @@ import labourColonyNew1 from "@/assets/products/labour-colony-new-1.webp";
 // Standard size variants. productFamilies.ts imports only TYPES from here, so there is no
 // runtime cycle — see the COMMERCE BRIDGE note in that file.
 import { getVariantById, variantAsProduct } from "@/data/productFamilies";
-import { DELIVERY_WORKING_DAYS, DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
+import { DELIVERY_WORKING_DAYS, DISPATCH_WORKING_DAYS_TEXT, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
 
 /**
  * The "Door-to-Door Lead Time" spec value, derived from the confirmed windows in shippingZones.ts

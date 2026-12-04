@@ -30,11 +30,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  DISPATCH_WORKING_DAYS,
+  DISPATCH_WORKING_DAYS_TEXT,
   INSTALLATION_NOT_COVERED,
   INSTALLATION_SCOPE,
   TRANSIT_WORKING_DAYS,
-  DISPATCH_WORKING_DAYS_TEXT,
 } from "@/data/shippingZones";
 import {
   FREE_DELIVERY_LINE,

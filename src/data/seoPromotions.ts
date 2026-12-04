@@ -933,7 +933,9 @@ const titleSuffixes = [
   " | Free Quote",
   " | Fast Delivery",
   " | Pan-India",
-  " | 7-Day Dispatch",
+  // Same-length swap (2026-12-04, dispatch now 7 working days): " | 7-15 Day Dispatch" → " | Ships: 7 Workdays"
+  // (both 20 characters), so the same four promotion titles carry it and no other title moves.
+  " | Ships: 7 Workdays",
   " | Custom Sizes",
   " | Custom Built",
   " | Factory Direct",
