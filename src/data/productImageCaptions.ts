@@ -164,6 +164,10 @@ export const productGalleryNotes: Record<string, string> = {
   // supplied 2026-09-04", id 46), and every frame was checked by eye: all are 3D renders.
   "luxury-prefab-villa-g-1-floors":
     "All images on this page are illustrative design renders of the villa, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
+  // Security Cabin (id 26), owner brief 2026-12-04: no photograph of the cabin sold at the listed
+  // price is on file, so the page says its images are renders and the buyer confirms the cabin.
+  "security-cabin":
+    "All images on this page are illustrative renders of security cabins, not photographs of the cabin sold here. The cabin you order may differ in size, windows and finish, so confirm them with us before you order.",
   // The renders show a wood-finish door, grilled windows and office furniture; the priced build has
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":

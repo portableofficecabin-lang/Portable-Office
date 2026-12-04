@@ -45,7 +45,13 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Illustrative render of a grey-framed security cabin with glazed walls and an open glass door showing a desk and chair inside",
     label: RENDER_LABEL,
   },
-  "security-cabin-residential-gate.webp": { alt: "Illustrative render of a glazed security cabin", label: RENDER_LABEL },
+  // The Security Cabin (id 26) card and gallery image, /images/products/. Its src/assets/ namesake
+  // (a different render) is only used with its own inline alt text (SecurityCabinContent,
+  // industriesData), so this alt describes the public render alone (owner brief 2026-12-04).
+  "security-cabin-residential-gate.webp": {
+    alt: "Illustrative render of a security cabin with glazed upper walls, a half-glazed door, dark grey lower panels and a flat overhanging roof",
+    label: RENDER_LABEL,
+  },
   // Container Office, 25 ft x 14 ft (id 10). Its card image is one of the owner-supplied steel
   // container-office images: the right construction but a standard container body, not the unit
   // sold (owner, 2026-12-01). Same alt text as its gallery entry in productImageCaptions.ts.
