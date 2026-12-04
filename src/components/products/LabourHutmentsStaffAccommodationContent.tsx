@@ -4,7 +4,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { OptimizedImage } from "@/components/OptimizedImage";
 import labourHutments2 from "@/assets/products/labour-hutments-staff-accommodation-2.webp";
 import labourHutments3 from "@/assets/products/labour-hutments-staff-accommodation-3.webp";
-import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
 export function LabourHutmentsStaffAccommodationContent() {
   // No "cost per bed" row: this page sells one unit at one fixed, GST-inclusive price, and a
@@ -60,12 +59,12 @@ export function LabourHutmentsStaffAccommodationContent() {
       {/* Image Gallery */}
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
-          src={resolveImageUrl(labourHutments2)}
+          src={labourHutments2}
           alt="G+2 prefabricated labour hutments with external staircase at construction site by Portable Office Cabin"
           className="rounded-xl w-full h-auto"
         />
         <OptimizedImage
-          src={resolveImageUrl(labourHutments3)}
+          src={labourHutments3}
           alt="Construction workers walking past numbered portable labour accommodation units at industrial project site"
           className="rounded-xl w-full h-auto"
         />
