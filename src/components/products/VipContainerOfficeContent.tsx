@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { getCommerce, isPurchasable, priceUnitSuffix } from "@/data/productCommerce";
+import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import {
   Sparkles, ShieldCheck, HardHat, Building2, Megaphone, Factory, PartyPopper,
   CheckCircle2, Phone, MessageCircle, ChevronRight, Truck, IndianRupee,
@@ -21,6 +23,17 @@ const CONTACT = {
   email: "sales@portableofficecabin.com",
 };
 
+/**
+ * This page's listed price as displayed ("₹9,44,000"): read from the commerce record with the same
+ * GST rounding as the buy box, cart, checkout and Product JSON-LD, never typed by hand. Undefined if
+ * the product ever stops being purchasable, so the FAQ then names no price.
+ */
+const VIP_LISTED_PRICE: string | undefined = (() => {
+  const commerce = getCommerce("41");
+  if (!commerce || !isPurchasable("41")) return undefined;
+  return `${formatINR(sellPrice(commerce.basePrice))}${priceUnitSuffix("41")}`;
+})();
+
 export const VIP_FAQS: { question: string; answer: string }[] = [
   {
     question: "What is a VIP container office?",
@@ -34,8 +47,10 @@ export const VIP_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Is the VIP container office air-conditioned?",
-    answer:
-      "Yes. Split air conditioning is fitted as standard, along with insulation for year-round comfort.",
+    // Owner, 2026-12-04: the split AC is included in the listed price; executive furniture is a paid add-on.
+    answer: VIP_LISTED_PRICE
+      ? `Yes. Split air conditioning is fitted as standard and included in the listed price of ${VIP_LISTED_PRICE} (inclusive of 18% GST), along with insulation for year-round comfort. Executive furniture is available as a paid add-on.`
+      : "Yes. Split air conditioning is fitted as standard and included in the listed price, along with insulation for year-round comfort. Executive furniture is available as a paid add-on.",
   },
   {
     question: "Can the VIP container office be customised?",
