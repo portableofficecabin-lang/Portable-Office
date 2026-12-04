@@ -82,7 +82,7 @@ describe("redirected product URLs (src/data/redirectedProducts.ts)", () => {
     }
   });
 
-  it("next.config.ts 301s the old URL and its .html form straight to the target, above the generic rule", () => {
+  it("next.config.ts 301s the old URL and its .html form in one hop, above the generic rule", () => {
     const generic = config.indexOf(`{ source: "/products/:slug.html"`);
     expect(generic).toBeGreaterThan(0);
     for (const [from, to] of Object.entries(REDIRECTED_PRODUCT_SLUGS)) {
