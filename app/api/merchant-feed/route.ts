@@ -11,6 +11,7 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { getBestProductImage } from "@/data/productImages";
 import { excludedSkus, feedExclusionFor, feedImageDropsFor } from "@/data/merchantFeedPolicy";
 import { conditionFor } from "@/data/productCondition";
+import { isOwnManufacture } from "@/data/productIdentifiers";
 
 /**
  * ══════════════════════════════════════════════════════════════════════════════════════
@@ -502,6 +503,13 @@ function specAttributes(product: Product, variantHit?: VariantHit): string {
  * supplied identifier and ignoring the flag, which weakens product matching and can raise an
  * "incorrect identifier" disapproval. One statement about identifiers, not two. Do not re-add an
  * identifier element unless a genuine GTIN/MPN exists, in which case identifier_exists must go.
+ *
+ * ── <g:brand> ONLY FOR WHAT WE MANUFACTURE ──────────────────────────────────────────────────────
+ * Google allows the store name as the brand only when the store manufactures the product. A
+ * second-hand container we resell was built by another container maker, whose name differs from
+ * unit to unit and is not on record, so its item carries no <g:brand> at all ("when in doubt don't
+ * provide a brand"). The list of resold units, and the record behind each, is
+ * src/data/productIdentifiers.ts — the same list the page JSON-LD and the visible Brand row use.
  */
 function buildItem(
   commerce: ProductCommerce,
@@ -582,8 +590,7 @@ function buildItem(
       <g:image_link>${xmlEscape(primaryImage)}</g:image_link>
 ${additional ? `${additional}\n` : ""}      <g:availability>${commerce.feedAvailability ?? (commerce.inStock ? "in_stock" : "out_of_stock")}</g:availability>
       <g:price>${listPrice}</g:price>
-${salePrice ? `      <g:sale_price>${salePrice}</g:sale_price>\n` : ""}      <g:brand>${xmlEscape(BRAND)}</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
+${salePrice ? `      <g:sale_price>${salePrice}</g:sale_price>\n` : ""}${isOwnManufacture(commerce.sku) ? `      <g:brand>${xmlEscape(BRAND)}</g:brand>\n` : ""}      <g:identifier_exists>no</g:identifier_exists>
       <g:condition>${conditionFor(commerce.sku)}</g:condition>
 ${grouping}      <g:product_type>${xmlEscape(commerce.productType)}</g:product_type>
       <g:google_product_category>${xmlEscape(commerce.googleProductCategory)}</g:google_product_category>

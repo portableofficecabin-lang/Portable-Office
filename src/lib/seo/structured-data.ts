@@ -7,6 +7,7 @@ import {
   isOutrightSale,
 } from "@/data/productCommerce";
 import { schemaOrgConditionFor } from "@/data/productCondition";
+import { isOwnManufacture } from "@/data/productIdentifiers";
 import { priceForFeed, sellPrice } from "@/lib/pricing/gst";
 import {
   DISPATCH_WORKING_DAYS,
@@ -263,9 +264,10 @@ export function shippingDetailsForAllZones() {
 /**
  * RETURNS. This mirrors /refund-policy EXACTLY and must keep doing so.
  *
- * That page states: every unit is custom-built to order, so "we do not accept returns" once
- * the product has been manufactured and delivered; an order may be cancelled within 48 hours
- * of confirmation for a full refund only if manufacturing has not started.
+ * That page states: "we do not accept returns" of a delivered unit, new or used — new units are
+ * manufactured to order, and a used container is sold as an individual unit in its stated
+ * condition; an order may be cancelled within 48 hours of confirmation for a full refund only
+ * if manufacturing has not started.
  *
  * A cancellation window is NOT a return window, so the correct category is
  * MerchantReturnNotPermitted. Claiming a 30-day return here would look better in Shopping and
@@ -409,8 +411,13 @@ export function generateProductStructuredData(product: {
         }
       : {};
 
-  // No GTINs exist for these products, so identity is brand + mpn, and mpn is the SKU.
+  /* Identity is the SKU alone. No GTIN exists, and no manufacturer part number is assigned (our
+   * quotations and invoices carry only HSN/SAC codes), so NO `mpn` is emitted: the SKU is the
+   * website's own code, not a manufacturer part number, and the Merchant feed says the same
+   * thing with identifier_exists = no. Brand and manufacturer are stated only for products we
+   * build ourselves; a resold second-hand container states neither. See productIdentifiers.ts. */
   const sku = commerce?.sku || product.sku || "POC-GENERIC";
+  const ownManufacture = isOwnManufacture(sku);
 
   // Absolute — the catalog hands us bundler-hashed paths like /_next/static/media/….webp,
   // which a crawler cannot resolve. Deduped so a hero passed twice isn't emitted twice.
@@ -487,7 +494,7 @@ export function generateProductStructuredData(product: {
    *
    * So when the node would carry neither, we emit schema.org Service instead. That is the
    * accurate type for an unpriced, quote-only offering — Service does not require offers, and
-   * it keeps the description, image, category, brand and provider. sku/mpn/isVariantOf are
+   * it keeps the description, image, category, brand and provider. sku/isVariantOf are
    * dropped because they are Product-only and meaningless without a sellable unit. */
   const isRichResultEligible =
     Object.keys(offerBlock).length > 0 || Object.keys(reviewBlock).length > 0;
@@ -518,16 +525,19 @@ export function generateProductStructuredData(product: {
     url: productUrl,
     ...(images.length > 0 ? { image: images } : {}),
     sku,
-    mpn: sku,
-    brand: {
-      "@type": "Brand",
-      name: BRAND,
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: BRAND,
-      url: SITE_URL,
-    },
+    ...(ownManufacture
+      ? {
+          brand: {
+            "@type": "Brand",
+            name: BRAND,
+          },
+          manufacturer: {
+            "@type": "Organization",
+            name: BRAND,
+            url: SITE_URL,
+          },
+        }
+      : {}),
     /* This product is also one standard size of a family — state the size and bind the node
      * to the family's ProductGroup by its stable @id. See `sizeVariantOf` above. */
     ...(product.sizeVariantOf

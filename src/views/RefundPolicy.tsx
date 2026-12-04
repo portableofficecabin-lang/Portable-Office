@@ -64,7 +64,7 @@ export default function RefundPolicyPage() {
       <section className="section-padding">
         <div className="container-custom max-w-4xl">
           <p className="text-muted-foreground leading-relaxed mb-10">
-            <strong>Last updated:</strong> October 2026
+            <strong>Last updated:</strong> December 2026
           </p>
           <p className="text-muted-foreground leading-relaxed mb-10">
             At Portable Office Cabin, we understand that plans can change. This policy outlines the rules and conditions around order cancellations, refunds, and how we handle unexpected situations — so you know exactly where you stand.
@@ -86,7 +86,12 @@ export default function RefundPolicyPage() {
               <div>
                 <h2 className="font-display text-lg font-bold text-foreground mb-2">No Returns Accepted</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Our products are <strong>manufactured to order</strong> — each unit is built against your confirmed order rather than taken from shelf stock. Because a unit is produced specifically for your order, <strong>we do not accept returns</strong> once it has been manufactured and delivered. This applies both to standard fixed-price products bought online and to customised or project builds. Please review all specifications carefully before confirming your order. See our{" "}
+                  {/* 2026-12-04: the old wording explained the no-returns rule only by "manufactured to order",
+                      which is not true of a used (second-hand) container sold from a single existing unit
+                      (Pink, Cargo Container for Sale). The rule itself is unchanged: it already applied to
+                      every standard fixed-price product bought online. Merchant Center's return policy and
+                      the JSON-LD (MerchantReturnNotPermitted) say the same. */}
+                  Our new cabins, containers and structures are <strong>manufactured to order</strong> — each unit is built against your confirmed order rather than taken from shelf stock. <strong>Used (second-hand) containers</strong> are sold as individual units, in the condition stated on their product page. <strong>We do not accept returns</strong> of a delivered unit, new or used. This applies to standard fixed-price products bought online, to used containers, and to customised or project builds. Please review all specifications — and, for a used container, its stated condition — carefully before confirming your order. See our{" "}
                   <Link href="/custom-product-policy" className="text-accent hover:underline">Custom Product Policy</Link> for full details. Damaged or defective units on delivery are handled separately, under the sections below.
                 </p>
               </div>
