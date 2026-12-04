@@ -28,6 +28,7 @@ import {
 } from "@/data/productImageCaptions";
 import { getProductApplication } from "@/data/productApplications";
 import { getCommerce, hasGenuineSalePrice, isPurchasable } from "@/data/productCommerce";
+import { brandRowLabel } from "@/data/productIdentifiers";
 import { getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
 import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
 import { generateProductGroupSchema, productGroupNodeId } from "@/lib/seo/productGroupSchema";
@@ -514,11 +515,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 </p>
               )}
 
-              {/* Brand, Application & Steel Grade — shown on all product pages */}
+              {/* Brand, Application & Steel Grade — shown on all product pages. A resold second-hand
+                  unit we did not build says "Sold by" instead of "Brand" (productIdentifiers.ts). */}
               <div className="border border-border/60 rounded-xl p-4 mb-6 bg-card/50">
                 <dl className="space-y-3 text-sm">
                   <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
-                    <dt className="font-semibold text-foreground sm:w-32 shrink-0">Brand</dt>
+                    <dt className="font-semibold text-foreground sm:w-32 shrink-0">{brandRowLabel(commerce?.sku ?? product.sku)}</dt>
                     <dd className="text-muted-foreground">Portable Office Cabin</dd>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 border-t border-border/40 pt-3">

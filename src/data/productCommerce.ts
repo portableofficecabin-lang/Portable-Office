@@ -37,6 +37,7 @@
  */
 import { variantCommerceRows } from "@/data/productFamilies";
 import { DELIVERY_WORKING_DAYS } from "@/data/shippingZones";
+import { brandRowLabel } from "@/data/productIdentifiers";
 
 export type ProductKind = "product" | "custom" | "rental" | "service" | "guide" | "location";
 
@@ -62,7 +63,8 @@ export interface KeySpec {
 export interface ProductCommerce {
   /** Product.id from src/data/products.ts — the join key. */
   id: string;
-  /** UNIQUE. Becomes <g:id> + <g:mpn> in the feed and sku/mpn in JSON-LD. No GTINs exist. */
+  /** UNIQUE. Becomes <g:id> in the feed and `sku` in JSON-LD. It is the website's own code, not a
+   *  manufacturer part number, so it is never sent as an MPN. No GTINs exist. */
   sku: string;
 
   // ── MONEY ─────────────────────────────────────────────────────────────────────────
@@ -885,7 +887,8 @@ export function getKeySpecs(c: ProductCommerce): KeySpec[] {
     { label: "Range", value: c.productType },
     { label: "Delivery", value: c.deliveryDays },
     { label: "Frame / Material", value: c.material },
-    { label: "Brand", value: BRAND },
+    // "Sold by" for a resold second-hand unit we did not build (productIdentifiers.ts).
+    { label: brandRowLabel(c.sku), value: BRAND },
     { label: "Best For", value: c.bestFor },
     ...(c.extraSpecs ?? []),
   ];
