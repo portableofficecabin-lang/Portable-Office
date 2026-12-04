@@ -102,17 +102,6 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative render of a porta cabin interior set up as an office, with a desk, a chair, a wood-look floor and full-height windows",
   "porta-cabin-interior-kitchen-v2.webp":
     "Illustrative render of a porta cabin interior with a kitchenette counter, full-height windows and a bed in the foreground",
-  // VIP Container Office (id 41). The lettering on these renders is not our brand and is not named.
-  "vip-container-office.webp":
-    "Illustrative render of a grey container office with a glazed section, a steel door and wall lights, on a gravel plot with planting",
-  "vip-container-office-exterior.webp":
-    "Illustrative render of a grey container office seen at an angle, showing its glazed end, a steel door and a timber step",
-  "vip-container-office-entrance.webp":
-    "Illustrative render of the front of a grey container office, with floor-to-ceiling glazing, a desk visible inside and a steel door",
-  "vip-container-office-side.webp":
-    "Illustrative render of the long, windowless side of a grey corrugated container office",
-  "vip-container-office-interior.webp":
-    "Illustrative render of a container office interior with a desk, an office chair, timber wall panels and a full-height window",
   // Workmen Accommodation (id 39): its one gallery image.
   "workmen-accommodation-g1-main.webp":
     "Illustrative render of two-storey prefab accommodation blocks with an upper walkway, railings and external steps",
@@ -199,9 +188,8 @@ export const productGalleryNotes: Record<string, string> = {
   // place that says the images do not show it.
   "porta-cabin":
     "Window grills are fitted as standard on this cabin but are not shown in the images on this page.",
-  // Held cabin pages, 2026-12-04: every image on these two pages is a render.
-  "vip-container-office":
-    "All images on this page are illustrative renders of a container office, not photographs of the unit sold here. Lettering shown on the renders is not part of the product.",
+  // Held cabin page, 2026-12-04: every image on this page is a render. (The VIP Container Office renders
+  // leave its gallery in #429, so it has no render note or render alts here.)
   "workmen-accommodation":
     "All images on this page are illustrative renders of prefab accommodation blocks, not photographs of a completed camp.",
 };
