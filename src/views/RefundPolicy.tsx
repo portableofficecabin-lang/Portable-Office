@@ -64,7 +64,7 @@ export default function RefundPolicyPage() {
       <section className="section-padding">
         <div className="container-custom max-w-4xl">
           <p className="text-muted-foreground leading-relaxed mb-10">
-            <strong>Last updated:</strong> October 2026
+            <strong>Last updated:</strong> December 2026
           </p>
           <p className="text-muted-foreground leading-relaxed mb-10">
             At Portable Office Cabin, we understand that plans can change. This policy outlines the rules and conditions around order cancellations, refunds, and how we handle unexpected situations — so you know exactly where you stand.
@@ -86,7 +86,12 @@ export default function RefundPolicyPage() {
               <div>
                 <h2 className="font-display text-lg font-bold text-foreground mb-2">No Returns Accepted</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Our products are <strong>manufactured to order</strong> — each unit is built against your confirmed order rather than taken from shelf stock. Because a unit is produced specifically for your order, <strong>we do not accept returns</strong> once it has been manufactured and delivered. This applies both to standard fixed-price products bought online and to customised or project builds. Please review all specifications carefully before confirming your order. See our{" "}
+                  {/* 2026-12-04: the old wording explained the no-returns rule only by "manufactured to order",
+                      which is not true of a used (second-hand) container sold from a single existing unit
+                      (Pink, Cargo Container for Sale). The rule itself is unchanged: it already applied to
+                      every standard fixed-price product bought online. Merchant Center's return policy and
+                      the JSON-LD (MerchantReturnNotPermitted) say the same. */}
+                  Our new cabins, containers and structures are <strong>manufactured to order</strong> — each unit is built against your confirmed order rather than taken from shelf stock. <strong>Used (second-hand) containers</strong> are sold as individual units, in the condition stated on their product page. <strong>We do not accept returns</strong> of a delivered unit, new or used. This applies to standard fixed-price products bought online, to used containers, and to customised or project builds. Please review all specifications — and, for a used container, its stated condition — carefully before confirming your order. See our{" "}
                   <Link href="/custom-product-policy" className="text-accent hover:underline">Custom Product Policy</Link> for full details. Damaged or defective units on delivery are handled separately, under the sections below.
                 </p>
               </div>
@@ -99,10 +104,17 @@ export default function RefundPolicyPage() {
                   "a full refund of any advance payment" did not describe them. Same 48-hour window and the same
                   "manufacturing has not yet commenced" condition for both; the online wording matches the
                   published Container Offices FAQ ("cancelled for a full refund within 48 hours"). Owner decision (2026-10-19): the
-                  online refund is everything paid (transport, installation and GST included) with no gateway-fee deduction. */}
-              <li><strong>Online orders (paid in full at checkout) — within 48 hours of order confirmation:</strong> You may cancel your order and receive a full refund of the amount paid, including transport, installation and GST, with no deduction for payment-gateway fees, provided manufacturing has not yet commenced.</li>
+                  online refund is everything paid (transport, installation and GST included) with no gateway-fee deduction.
+                  USED CONTAINERS (owner decision, 2026-12-04): a used (second-hand) container is not manufactured to
+                  order, so "manufacturing has not yet commenced" cannot be its cutoff. The owner's rule, worded as given:
+                  48 hours from order confirmation, provided the container has not been dispatched; full refund of the
+                  amount paid incl. GST and any prepaid transport and installation, no gateway deduction; no voluntary
+                  cancellation after that cutoff; damaged, defective or incorrect deliveries are handled separately.
+                  The used units are the products whose page states the condition as used (productCondition.ts). */}
+              <li><strong>Online orders of new products (paid in full at checkout) — within 48 hours of order confirmation:</strong> You may cancel your order and receive a full refund of the amount paid, including transport, installation and GST, with no deduction for payment-gateway fees, provided manufacturing has not yet commenced.</li>
+              <li><strong>Used (second-hand) containers bought online — within 48 hours of order confirmation, provided the container has not been dispatched:</strong> You may cancel your order and receive a full refund of the amount paid, including GST and any prepaid transport and installation, with no deduction for payment-gateway fees. After 48 hours, or once the container has been dispatched, voluntary cancellation is not available. Damaged, defective or incorrect deliveries are not cancellations and are handled separately (see section 7 for damaged or defective units). A used container is a product whose page states its condition as used.</li>
               <li><strong>Custom orders (advance paid on the quotation route) — within 48 hours of order confirmation:</strong> You may cancel your order and receive a full refund of the advance payment, provided manufacturing has not yet commenced.</li>
-              <li><strong>After 48 hours / manufacturing started:</strong> If production has already begun, the order cannot be fully cancelled. Cancellation charges will apply based on the extent of work completed and materials consumed.</li>
+              <li><strong>New products, after 48 hours / manufacturing started:</strong> If production has already begun, the order cannot be fully cancelled. Cancellation charges will apply based on the extent of work completed and materials consumed.</li>
               <li><strong>Custom orders:</strong> Products built to your specific dimensions, design, or layout requirements are non-cancellable once manufacturing has started, as these units cannot be repurposed for other customers.</li>
             </ul>
           </Section>
@@ -139,7 +151,8 @@ export default function RefundPolicyPage() {
           <Section title="4. Refund Eligibility" index={3}>
             <p>You may be eligible for a refund in the following situations:</p>
             <ul className="list-disc pl-6 space-y-2 mt-3">
-              <li>The order is cancelled within 48 hours and no manufacturing has begun.</li>
+              <li>An order for a new product is cancelled within 48 hours and no manufacturing has begun.</li>
+              <li>An order for a used container is cancelled within 48 hours of order confirmation and before the container has been dispatched.</li>
               <li>We are unable to fulfil your order due to production constraints or material unavailability (full refund).</li>
               <li>The delivered product has significant defects that were not caused during unloading or installation at your site.</li>
             </ul>
@@ -149,6 +162,7 @@ export default function RefundPolicyPage() {
             <p>Refunds will not be provided in the following cases:</p>
             <ul className="list-disc pl-6 space-y-2 mt-3">
               <li>Cancellation of custom-built units after manufacturing has started.</li>
+              <li>A used container after 48 hours of order confirmation or once it has been dispatched, when voluntary cancellation is not available.</li>
               <li>Freight or transport charges already incurred on an order that has been dispatched or is in transit.</li>
               <li>Delays caused by factors outside our control — such as natural disasters, transportation strikes, government restrictions, or site-related issues on your end.</li>
               <li>Damage caused during unloading, installation, or usage after delivery.</li>
