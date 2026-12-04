@@ -4,7 +4,6 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import laborHutmentsAerial from "@/assets/products/labor-hutments-aerial.webp";
 import laborHutmentsConstruction from "@/assets/products/labor-hutments-construction.webp";
-import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
 export function LaborHutmentsContent() {
   const faqs = [
@@ -39,12 +38,12 @@ export function LaborHutmentsContent() {
       {/* Image Gallery */}
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
-          src={resolveImageUrl(laborHutmentsAerial)}
+          src={laborHutmentsAerial}
           alt="Aerial view of prefabricated labor hutment colony with modular accommodation units and workers at construction site by Portable Office Cabin"
           className="rounded-xl w-full h-auto"
         />
         <OptimizedImage
-          src={resolveImageUrl(laborHutmentsConstruction)}
+          src={laborHutmentsConstruction}
           alt="Steel frame construction of prefabricated labor hutment with insulated sandwich panel installation by workers at industrial site"
           className="rounded-xl w-full h-auto"
         />

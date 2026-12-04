@@ -6,7 +6,6 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import prefabPortaCabinExterior from "@/assets/products/prefab-porta-cabin-exterior.webp";
 import prefabPortaCabinBunkhouse from "@/assets/products/prefab-porta-cabin-bunkhouse.webp";
-import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
 export function PrefabPortaCabinContent() {
   const sizeRows = [
@@ -77,12 +76,12 @@ export function PrefabPortaCabinContent() {
       {/* Image Gallery */}
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
-          src={resolveImageUrl(prefabPortaCabinExterior)}
+          src={prefabPortaCabinExterior}
           alt="Modern prefab porta cabin exterior with glass facade and insulated panel cladding by Portable Office Cabin"
           className="rounded-xl w-full h-auto"
         />
         <OptimizedImage
-          src={resolveImageUrl(prefabPortaCabinBunkhouse)}
+          src={prefabPortaCabinBunkhouse}
           alt="Interior view of prefab porta cabin bunkhouse dormitory with triple-tier bunk beds for labour accommodation"
           className="rounded-xl w-full h-auto"
         />
