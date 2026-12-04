@@ -294,9 +294,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "20ft & 40ft cargo shipping containers in Bangalore & across India. ISO-certified new & used units for storage, freight & office use. Contact us for pricing.",
     keywords: "cargo shipping container for sale Bangalore, buy cargo container India, 20ft shipping container price Bangalore, 40ft cargo container India, ISO shipping container Bangalore, used cargo container for sale, shipping container price India, cargo container manufacturer Bangalore",
   },
+  /* Workmen Accommodation (id 39). `description` is what the Product JSON-LD reads, so it is the same
+   * sentence as the visible description in products.ts (owner brief 2026-12-04: no worker range or
+   * camp contents beside the fixed price; those are custom camps, quoted separately). */
   "39": {
     title: "Workmen Accommodation – Prefab Labour Colonies",
-    description: "Prefab workmen accommodation for 50–500 workers — G+1 modular colonies with dormitories, kitchens & sanitary blocks. 20–40% cheaper than RCC. Get a free quote!",
+    description: "G+1 (two-storey) prefabricated workmen accommodation on a modular steel frame, sold online at one fixed GST-inclusive price. Confirm with our team which rooms, beds and fittings that price covers before you order. Larger camps and other layouts are quoted separately.",
     keywords: "workmen accommodation, prefab labour colony, worker housing India, labour camp, prefab dormitory, G+1 worker accommodation, construction site housing, labour hutments, portable camp India",
   },
   "40": {

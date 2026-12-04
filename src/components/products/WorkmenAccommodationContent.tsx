@@ -16,24 +16,29 @@ const listedPrice = fixedPriceText("39");
 
 export const WorkmenAccommodationContent = () => {
   const keyFeatures = [
-    { icon: Building2, title: "Steel & PEB Framework", desc: "Designed for wind speeds up to 44 m/s with PUF/EPS sandwich panels and PPGI sheets" },
+    // Owner brief 2026-12-04: no wind-speed figure or building-code claim. No document for this build supports them.
+    { icon: Building2, title: "Steel & PEB Framework", desc: "Modular steel frame with PUF/EPS sandwich panels and PPGI sheets" },
     { icon: Clock, title: "Rapid Deployment", desc: "Factory-built units mean far less time on site than conventional construction" },
-    { icon: Shield, title: "Fire & Safety Compliant", desc: "Extinguisher points, emergency exits, fire-resistant materials per NBC 2016" },
+    { icon: Shield, title: "Fire & Safety Provisions", desc: "Extinguisher points and emergency exits planned into the camp layout" },
+    { icon: Leaf, title: "Sustainable Build", desc: "Recyclable steel, factory-controlled fabrication, solar rooftop integration options" },
+  ];
+
+  /** Custom camps only: these are quoted separately and are not what the fixed online price buys. */
+  const customCampFeatures = [
     { icon: Users, title: "Scalable Capacity", desc: "From 50-bed single-storey to 500-bed double-storey modular colonies" },
     { icon: Wrench, title: "Complete Ecosystem", desc: "Dormitories, kitchens, dining halls, toilets, recreation rooms, security cabins" },
-    { icon: Leaf, title: "Sustainable Build", desc: "Recyclable steel, factory-controlled fabrication, solar rooftop integration options" },
   ];
 
   const benefits = [
     { label: "Time Savings", value: "Far less time on site than RCC for a 10,000 sq ft camp" },
     { label: "Cost Optimisation", value: "Savings through lower cost per bed and relocatable structures" },
     { label: "Worker Wellbeing", value: "Better ventilation, lighting, and sanitation help reduce absenteeism" },
-    { label: "Compliance", value: "Meets client EHS audits, ESG requirements, and third-party inspections" },
     { label: "Sustainability", value: "Recyclable steel, reduced material wastage, solar rooftop integration" },
   ];
 
+  /** What can be specified for a custom camp (no wind-speed or zinc-coating figure: none is documented). */
   const specRows = [
-    ["Structural System", "Steel framework, PEB structures, containerized modules (wind speed up to 44 m/s)"],
+    ["Structural System", "Steel framework, PEB structures, containerized modules"],
     ["Wall/Roof Materials", "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels, insulated roofs"],
     ["Thermal Insulation", "40–60 mm PUF for hot climates and coastal humidity"],
     ["Electrical", "Concealed wiring, LED fittings, ceiling fans, AC provisions in offices"],
@@ -41,7 +46,7 @@ export const WorkmenAccommodationContent = () => {
     ["Hygiene", "Toilet blocks with Indian/Western WCs, 2,000–10,000 L overhead tanks, septic/STP"],
     ["Fire Safety", "Extinguisher points, emergency exits, fire-resistant materials"],
     ["Flooring", "Cement boards on steel joists, PVC vinyl in dormitories, anti-skid tiles in toilets"],
-    ["Corrosion Protection", "275 gsm zinc coating, epoxy primer + PU topcoat for coastal locations"],
+    ["Corrosion Protection", "Epoxy primer + PU topcoat for coastal locations"],
     ["Roof Drainage", "PVC gutters (150mm diameter) with flashings for heavy monsoon rainfall"],
   ];
 
@@ -73,12 +78,12 @@ export const WorkmenAccommodationContent = () => {
   ];
 
   const faqs = [
-    { q: "How quickly can a workmen accommodation camp be installed?", a: "A prefabricated labour camp needs far less time on site than conventional RCC or brick structures; installation time depends on the camp's size, layout and site readiness, and your written quotation sets out the programme. Portable Office Cabin handles turnkey delivery including foundations, structure erection, utility connections, and furnishings." },
-    { q: "What is the capacity range for prefab labour colonies?", a: "We deliver camps ranging from 50-bed single-storey setups for small projects to 500+ bed double-storey modular colonies for large infrastructure, metro rail, and refinery projects. Capacity depends on land availability and layout design." },
+    { q: "How quickly can a workmen accommodation camp be installed?", a: "A prefabricated labour camp needs far less time on site than conventional RCC or brick structures; installation time depends on the camp's size, layout and site readiness, and your written quotation sets out the programme and whether foundations, structure erection, utility connections and furnishings are included." },
+    { q: "What is the capacity range for prefab labour colonies?", a: "Custom camps range from 50-bed single-storey setups for small projects to 500+ bed double-storey modular colonies for large infrastructure, metro rail, and refinery projects, and are quoted separately. Capacity depends on land availability and layout design. The rooms and beds covered by the fixed online price on this page are confirmed with you before you order." },
     { q: "Can workmen accommodation be relocated to another project site?", a: "Yes. Prefabricated and container-based accommodation is designed for disassembly, transport, and reinstallation. This eliminates demolition waste and preserves your capital investment across multiple projects." },
-    { q: "What compliance standards do your labour camps meet?", a: "Our designs comply with BIS standards, NBC 2016 building codes, BOCW Act requirements, and client-specified EHS/ESG guidelines. Proper documentation supports tender submissions and third-party audits on large EPC contracts." },
+    { q: "Can you provide compliance documents for a tender or site audit?", a: "This page does not claim certification or code compliance for the accommodation listed here. If your contract or client audit needs particular documents or standards, tell us before you order, and your written quotation will state which documents are provided." },
     { q: "What materials are used for insulation in hot Indian climates?", a: "We use 40–60 mm PUF (Polyurethane Foam) or EPS sandwich panels for thermal insulation, suitable for both hot dry climates like Rajasthan and humid coastal conditions in Mumbai, Chennai, and Mangaluru." },
-    { q: "Do you provide complete turnkey solutions including furniture?", a: "Yes. Our turnkey delivery includes bunk beds, mattresses, dining tables, kitchen equipment, sanitary fittings, and all utility connections. We deliver a move-in ready camp with as-built documentation and maintenance guidelines." },
+    { q: "Do you provide complete turnkey solutions including furniture?", a: "For a custom camp, yes: the quotation can include bunk beds, mattresses, dining tables, kitchen equipment, sanitary fittings and utility connections, with as-built documentation and maintenance guidelines. What the fixed online price on this page includes is confirmed with you before you order." },
     { q: "What is the typical cost saving compared to traditional construction?", a: "Savings come from lower upfront cost per bed, reduced rework, minimal on-site labour requirements, and the ability to relocate structures to the next project instead of abandoning sunk civil works." },
     { q: "Which regions across India do you serve?", a: "Portable Office Cabin delivers workmen accommodation across 20+ Indian states, including Delhi NCR, Mumbai-Pune, Chennai, Bengaluru, Hyderabad, Ahmedabad, Kolkata, Jaipur, and remote project locations in Odisha, Jharkhand, Rajasthan, and Gujarat." },
   ];
@@ -154,24 +159,6 @@ export const WorkmenAccommodationContent = () => {
         </div>
       </section>
 
-      {/* Types of Accommodation */}
-      <section>
-        <h2 className="text-2xl font-display font-bold text-foreground mb-6">
-          Types of Workmen Accommodation Solutions
-        </h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {accommodationTypes.map((type, i) => (
-            <div key={i} className="flex items-start gap-3 bg-card rounded-xl p-4 shadow-card">
-              <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" />
-              <span className="text-muted-foreground">{type}</span>
-            </div>
-          ))}
-        </div>
-        <p className="text-muted-foreground mt-4">
-          These structures accommodate both short-term (3–12 months) and long-term (1–5 years) deployments with durability designed accordingly.
-        </p>
-      </section>
-
       {/* Key Features */}
       <section>
         <h2 className="text-2xl font-display font-bold text-foreground mb-6">
@@ -188,11 +175,42 @@ export const WorkmenAccommodationContent = () => {
         </div>
       </section>
 
-      {/* Technical Specifications Table */}
-      <section>
-        <h2 className="text-2xl font-display font-bold text-foreground mb-6">
-          Technical Specifications
+      {/* Custom camps (owner brief 2026-12-04): worker ranges, single-storey options, turnkey camp
+          contents and construction options sit here, apart from the fixed online price, because no
+          record states which of them that price buys. */}
+      <section id="custom-camps" className="bg-muted/30 rounded-2xl p-6 sm:p-10">
+        <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+          Larger Camps and Custom Layouts (Quoted Separately)
         </h2>
+        <p className="text-muted-foreground mb-6">
+          The fixed price at the top of this page is for the G+1 workmen accommodation listed here, and the rooms, beds and fittings it covers are confirmed with you before you order. Everything in this section is designed for your headcount and site, and quoted separately in writing.
+        </p>
+        <div className="grid sm:grid-cols-2 gap-6">
+          {customCampFeatures.map((feature) => (
+            <div key={feature.title} className="bg-card rounded-xl p-6 shadow-card border border-border">
+              <feature.icon className="h-10 w-10 text-accent mb-4" />
+              <h3 className="font-display font-semibold text-foreground mb-2">{feature.title}</h3>
+              <p className="text-sm text-muted-foreground">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+        <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
+          Types of Workmen Accommodation We Quote
+        </h3>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {accommodationTypes.map((type, i) => (
+            <div key={i} className="flex items-start gap-3 bg-card rounded-xl p-4 shadow-card">
+              <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+              <span className="text-muted-foreground">{type}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-muted-foreground mt-4">
+          These structures accommodate both short-term (3–12 months) and long-term (1–5 years) deployments with durability designed accordingly.
+        </p>
+        <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
+          Construction Options for Custom Camps
+        </h3>
         <div className="bg-card rounded-xl shadow-card overflow-hidden">
           <table className="w-full">
             <thead>
@@ -342,7 +360,7 @@ export const WorkmenAccommodationContent = () => {
           {[
             { step: "1", title: "Requirement Capture", desc: "Workers count, site location, project duration, climatic zone, compliance standards" },
             { step: "2", title: "Concept Layout", desc: "CAD drawings showing dormitories, toilets, kitchen, admin areas with detailed BOQ" },
-            { step: "3", title: "Design Finalisation", desc: "Structural checks for wind and seismic loads per Indian standards" },
+            { step: "3", title: "Design Finalisation", desc: "Layout, structure and finishes agreed in writing before fabrication" },
             { step: "4", title: "Manufacturing", desc: "Factory lead time depends on camp size and is set out in your written quotation" },
             { step: "5", title: "Logistics & Installation", desc: "Transport to site, foundation work, structure erection, utility connections" },
             { step: "6", title: "Handover", desc: "As-built documentation, maintenance guidelines, support contacts" },
@@ -358,13 +376,13 @@ export const WorkmenAccommodationContent = () => {
         </div>
       </section>
 
-      {/* Compliance */}
+      {/* Welfare requirements: what contractors ask for, not a compliance claim for this build. */}
       <section>
         <h2 className="text-2xl font-display font-bold text-foreground mb-4">
-          Regulatory, Safety & Welfare Compliance
+          Welfare Requirements to Plan For
         </h2>
         <div className="space-y-4 text-muted-foreground">
-          <p>Many principal contractors insist on minimum welfare standards for labour accommodation backed by Indian labour welfare rules and international EHS guidelines.</p>
+          <p>Many principal contractors set minimum welfare standards for labour accommodation, drawn from Indian labour welfare rules and their own health and safety policies. Share yours when you enquire so the layout and quotation can address them. Typical requirements include:</p>
           <div className="grid sm:grid-cols-2 gap-4 mt-4">
             {[
               "Adequate space per worker (3.5–4.5 sqm in dormitories)",

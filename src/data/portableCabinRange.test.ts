@@ -97,8 +97,12 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     // The rule behind the list: a fixed price beside "Custom sizes" or a range. A new model like that
     // fails here until it is added to CONFIRM_CONFIGURATION (or UNCONFIRMED_SIZE, as the MS cabin is).
     const openSize = (size: string) => /custom sizes/i.test(size) || /\bto\b|–/.test(size);
+    // WA-G1 (owner brief 2026-12-04): its size text no longer carries a worker range, but no record
+    // states the rooms and beds its price buys, so it stays flagged by decision rather than by rule.
+    const unrecordedPackage = new Set(["POC-WA-G1"]);
     const byRule = models
-      .filter((m) => m.price !== null && !(m.id in UNCONFIRMED_SIZE) && openSize(getCommerce(m.id)!.size))
+      .filter((m) => m.price !== null && !(m.id in UNCONFIRMED_SIZE)
+        && (openSize(getCommerce(m.id)!.size) || unrecordedPackage.has(m.sku)))
       .map((m) => m.sku)
       .sort();
     expect(byRule).toEqual(flagged);

@@ -547,12 +547,16 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Owner-confirmed fixed price for the base G+1 3BHK configuration (Aug 2026); custom briefs quoted separately. Feed-blocked pending review.",
   },
   {
+    // Owner brief 2026-12-04: no worker range beside the fixed price. "50–500 workers" and the other
+    // floor options are custom camps, quoted separately (WorkmenAccommodationContent.tsx). No record
+    // (quotation, floor plan, job card) states the rooms, beds or outside size this price buys, so
+    // none is shown; the page asks the buyer to confirm them before ordering. Still held from the feed.
     id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Workmen Accommodation",
-    feedTitle: "G+1 Workmen Accommodation Prefab Camp for 50-500 Workers | Portable Office Cabin",
-    size: "G+1, 50–500 workers", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    feedTitle: "G+1 Prefab Workmen Accommodation, Modular Steel Frame | Portable Office Cabin",
+    size: "G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
-    note: "Project-scale build, priced by the labour-colony calculator.",
+    note: "₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became this fixed price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
   },
   {
     // ₹42,00,000 ex-GST → ₹49,56,000 incl. 18% GST for the stated 80ft × 24ft G+2 configuration.
