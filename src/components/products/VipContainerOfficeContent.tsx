@@ -128,13 +128,15 @@ export function VipContainerOfficeContent() {
       <section>
         <SectionHeading id="what-is" icon={Sparkles}>What Is a VIP Container Office?</SectionHeading>
         <div className="space-y-4 text-muted-foreground leading-relaxed max-w-3xl">
-          {/* What this page sells, from its own record (products.ts specifications), then how to buy it. */}
+          {/* What this page sells (its record's frame and panels), then how to buy it. Its size, air conditioning
+              and furnishing are not confirmed by any quotation on file (and its record lists furniture both as
+              included and as an add-on), so the buyer confirms them first; nothing here states them. */}
           <p>
-            The VIP container office sold on this page measures 40 ft × 14 ft × 9 ft: a heavy-gauge, corrosion-resistant steel frame, insulated PUF or rockwool sandwich panels, anti-skid vinyl or laminated wood-finish flooring, a false ceiling with concealed LED lighting, a glass façade or sliding glass windows with a secure steel door, and a split AC fitted as standard{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. A washroom, pantry, partitions, executive furniture and branding are available as add-ons.
+            The VIP container office on this page is an executive site office on a heavy-gauge, corrosion-resistant steel frame with insulated PUF or rockwool sandwich panels{listedPrice ? `, at a fixed ${listedPrice} including GST. Call or WhatsApp us to confirm the size, air conditioning and furnishing this price covers before you order` : ""}. The specifications below describe the finish we build these offices to.
           </p>
           {listedPrice && (
             <p>
-              {DELIVERY_SENTENCES} Add it to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. For a 25 ft × 14 ft unit with a standard finish, see the{" "}
+              {DELIVERY_SENTENCES} Once those are agreed, add it to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Compare it with our 25 ft × 14 ft{" "}
               <Link href="/products/container-office" className="font-medium text-accent hover:underline">container office</Link>
               .
             </p>

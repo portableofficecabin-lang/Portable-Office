@@ -134,13 +134,14 @@ export function MSContainerOfficeCabinContent() {
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
             MS Container Office Cabin
           </h2>
-          {/* What this listing is, from its own record (products.ts specifications), then how to buy it. */}
+          {/* What this listing is (its record's frame and walls), then how to buy it. Its size and fittings are
+              not confirmed by any quotation on file, so the buyer confirms them first; nothing here states them. */}
           <p className="text-lg leading-relaxed text-muted-foreground">
-            This listing is one 15 ft × 10 ft MS container office cabin: a heavy-duty ISMB / ISMC frame, MS or GI corrugated walls with 40–60 mm insulation, a sloped double-skin roof, an MS chequered base with 18 mm marine plywood and vinyl, concealed copper wiring with an MCB board, LED lights, sockets and AC points, and powder-coated steel or aluminium windows with safety grills{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. Other sizes, from 10 ft × 10 ft to 10 ft × 40 ft, are built on quotation.
+            This listing is an MS container office cabin with a heavy-duty ISMB / ISMC frame and insulated walls{listedPrice ? `, at a fixed ${listedPrice} including GST. Call or WhatsApp us to confirm the size and fittings this price covers before you order` : ""}. The specifications below describe how we build these cabins; sizes from 10 ft × 10 ft to 10 ft × 40 ft are made to order on quotation.
           </p>
           {listedPrice && (
             <p className="text-muted-foreground">
-              {DELIVERY_SENTENCES} Add the cabin to your cart, enter your PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Weighing mild steel against PUF panels? Read our{" "}
+              {DELIVERY_SENTENCES} Once the size and fittings are agreed, add the cabin to your cart, enter your PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Weighing mild steel against PUF panels? Read our{" "}
               <Link href="/guides/portable-cabin-materials-ms-vs-puf" className="font-medium text-accent hover:underline">MS vs PUF materials guide</Link>
               , or see all our{" "}
               <Link href="/products/category/container-offices" className="font-medium text-accent hover:underline">container offices</Link>

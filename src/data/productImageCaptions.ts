@@ -201,7 +201,7 @@ export const productGalleryNotes: Record<string, string> = {
     "Window grills are fitted as standard on this cabin but are not shown in the images on this page.",
   // Held cabin pages, 2026-12-04: every image on these two pages is a render.
   "vip-container-office":
-    "All images on this page are illustrative renders of a container office, not photographs of the 40 ft × 14 ft unit sold here. Lettering shown on the renders is not part of the product.",
+    "All images on this page are illustrative renders of a container office, not photographs of the unit sold here. Lettering shown on the renders is not part of the product.",
   "workmen-accommodation":
     "All images on this page are illustrative renders of prefab accommodation blocks, not photographs of a completed camp.",
 };

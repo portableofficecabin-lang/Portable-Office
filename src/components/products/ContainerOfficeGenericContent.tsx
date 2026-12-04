@@ -22,15 +22,17 @@ export function ContainerOfficeGenericContent() {
         <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
           Container Office 25 ft × 14 ft in High-Tensile MS Steel
         </h2>
-        {/* What this page sells, from its own record (products.ts specifications), then how to buy it. */}
+        {/* What this page sells: the owner-pinned 25 ft x 14 ft size and the material from its commerce record,
+            then how to buy it. Height and fittings are not stated here: the record's 9 ft height conflicts with
+            the family's 8.5 ft, and no quotation on file confirms the fittings included at this price. */}
         <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
           <p>
-            The container office sold on this page measures 25 ft × 14 ft × 9 ft. It is built in high-tensile MS / Corten steel with 50 mm insulated sandwich wall panels (PUF, EPS or rockwool), vinyl or laminate flooring on cement board, concealed copper wiring with an MCB board and LED lighting, and powder-coated aluminium or uPVC windows{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. Project teams use it as a site office, a meeting room or a supervisor&apos;s cabin, and move it to the next site when the work ends.
+            The container office sold on this page measures 25 ft × 14 ft and is built in high-tensile MS / Corten steel{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. Project teams use it as a site office, a meeting room or a supervisor&apos;s cabin, and move it to the next site when the work ends.
           </p>
           {listedPrice && (
             <p>
               {DELIVERY_SENTENCES} To order, add it to your cart, give the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Need a smaller cabin? Compare the{" "}
-              <Link href="/products/ms-container-office-cabin" className="font-medium text-accent hover:underline">15 ft × 10 ft MS container office cabin</Link>{" "}
+              <Link href="/products/ms-container-office-cabin" className="font-medium text-accent hover:underline">MS container office cabin</Link>{" "}
               and the rest of our{" "}
               <Link href="/products/category/container-offices" className="font-medium text-accent hover:underline">container offices</Link>
               .

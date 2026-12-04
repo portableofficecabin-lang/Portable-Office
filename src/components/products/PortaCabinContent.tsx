@@ -28,9 +28,10 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-6">
           Porta Cabin 40 ft × 12 ft for Offices and Accommodation
         </h2>
-        {/* What this page sells, from its own record (products.ts specifications), then how to buy it. */}
+        {/* What this page sells: the owner-confirmed 40 ft x 12 ft model and window grills, and the frame from its
+            commerce record, then how to buy it. Other fittings are left to the specification table. */}
         <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-          The porta cabin on this page is 40 ft × 12 ft × 9 ft, on an MS steel frame of ISMC, RHS and SHS sections, with insulated sandwich wall panels, marine plywood flooring with a vinyl or laminate finish, MCB-protected wiring, LED lights and an AC provision, and window grills fitted as standard.{offer ? ` It costs a fixed ${formatINR(offer.sellPriceInr)} including GST.` : ""} It is used as a project office, a staff room or accommodation at plants, campuses and building sites.
+          The porta cabin on this page is 40 ft × 12 ft, on an MS steel frame of ISMC, RHS and SHS sections, with window grills fitted as standard.{offer ?` It costs a fixed ${formatINR(offer.sellPriceInr)} including GST.` : ""} It is used as a project office, a staff room or accommodation at plants, campuses and building sites.
         </p>
         {offer && (
           <p className="text-muted-foreground leading-relaxed mb-6">
