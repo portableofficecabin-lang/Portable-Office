@@ -1135,7 +1135,9 @@ export const products: Product[] = [
     description: "Purpose-built MS container office cabin for Indian projects with insulated walls, office-ready electricals, strong mild steel construction, and quick relocation for site offices, industrial blocks, schools, and petrol bunks.",
     shortDescription: "Purpose-built mild steel office cabin for fast deployment and repeat relocation",
     specifications: [
-      { label: "Popular Sizes", value: "10x10 ft, 10x15 ft, 10x20 ft, 20x10 ft, 10x30 ft, 10x40 ft" },
+      // Owner, 2026-12-04 (#426): the generic "Popular Sizes" list (10x10 to 10x40 ft) is replaced
+      // while this listing is enquiry-only: no size is stated until the outside dimensions are verified.
+      { label: "Sizes", value: "Dimensions confirmed in your quotation." },
       { label: "Frame", value: "Heavy-duty MS sections using ISMB / ISMC profiles" },
       { label: "Walls", value: "MS or GI corrugated sheets with 40–60 mm insulation" },
       { label: "Roof", value: "Sloped double-skin roof with waterproof coating" },
@@ -1148,7 +1150,8 @@ export const products: Product[] = [
       { label: "Configuration", value: "Size and fittings confirmed in your written quotation" },
     ],
     features: [
-      "Ready-to-use delivery with flooring and basic electricals included",
+      // Owner, 2026-12-04 (#426): no fittings are stated as included until they are verified.
+      "Flooring and electrical options can be specified in your quotation.",
       "Built for monsoons, heat, and frequent project relocation",
       "Custom layouts for offices, meeting rooms, pantries, and attached toilets",
       "Pan-India transport and hydra crane installation support",

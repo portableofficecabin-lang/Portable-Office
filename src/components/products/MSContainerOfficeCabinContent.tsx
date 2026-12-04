@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 
 const quickHighlights = [
-  "Ready-to-use office delivery with flooring and basic electricals included",
+  "Flooring and electrical options can be specified in your quotation.",
   "Weather-resistant construction for monsoons, heat, and industrial conditions",
   "Custom layouts for site offices, petrol bunks, schools, and admin blocks",
   "Pan-India transport with hydra crane unloading and fast installation",

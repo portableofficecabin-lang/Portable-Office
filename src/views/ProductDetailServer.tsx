@@ -42,6 +42,7 @@ import { ConstructionSitePortableOfficeContent } from "@/components/products/Con
 import { SiteOfficeContainerManufacturersContent } from "@/components/products/SiteOfficeContainerManufacturersContent";
 import { ContainerOfficeContent } from "@/components/products/ContainerOfficeContent";
 import { MSContainerOfficeCabinContent } from "@/components/products/MSContainerOfficeCabinContent";
+import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 import { ContainerOfficeGenericContent } from "@/components/products/ContainerOfficeGenericContent";
 import { FreshInsightSection } from "@/components/products/FreshInsightSection";
 import { ProductGuidesSection } from "@/components/products/ProductGuidesSection";
@@ -687,6 +688,14 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   this order?"). Do NOT let the price or the availability enum drift from the markup. */}
               {commerce && (
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-sm">
+                  {/* A quote-only SKU listed in quoteOnlyDeliveryNotes.ts states no window at all
+                      (owner, 2026-12-04: MS Container Office Cabin, #426); every other SKU is unchanged. */}
+                  {quoteOnlyDeliveryNote(commerce.sku, purchasable) ? (
+                    <span className="flex items-start gap-1.5 text-muted-foreground">
+                      <Truck className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+                      <span>{quoteOnlyDeliveryNote(commerce.sku, purchasable)}</span>
+                    </span>
+                  ) : (
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     <Truck className="h-4 w-4 text-accent" />
                     <span className="font-medium text-foreground">
@@ -696,6 +705,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       ? `Within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`
                       : commerce.deliveryDays}
                   </span>
+                  )}
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground">
                     <span
                       className={`h-2 w-2 rounded-full ${commerce.inStock ? "bg-green-500" : "bg-amber-500"}`}

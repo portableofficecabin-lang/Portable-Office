@@ -8,6 +8,7 @@ import { PROMOTION_BUYER_FACTS } from "./promotionBuyerFacts";
 import { getProductSEO } from "./productSEO";
 import { containerOfficeModels } from "@/components/products/containerOfficesCategoryData";
 import { computeTotals } from "@/lib/pricing/orderTotals";
+import { quoteOnlyDeliveryNote, skusWithQuoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 
 /**
  * MS Container Office Cabin (id "20", POC-CO-MSCO) is ENQUIRY-ONLY (owner, 2026-12-04) until the
@@ -76,6 +77,31 @@ describe("MSCO is enquiry-only until its size and fittings are verified", () => 
     const description = seo().description;
     expect(description).not.toMatch(UNVERIFIED_SIZE);
     expect(description).not.toMatch(/buy online|order online|add to cart/i);
+  });
+
+  it("states no size list and no included fittings in its specifications, features or page highlights (#426 revision)", () => {
+    const product = products.find((p) => String(p.id) === ID)!;
+    // Owner: replace the generic "Popular Sizes" list (it included 10 × 15 ft) with one line.
+    expect(product.specifications.some((s) => s.label === "Popular Sizes")).toBe(false);
+    expect(product.specifications.find((s) => s.label === "Sizes")?.value).toBe("Dimensions confirmed in your quotation.");
+    for (const s of product.specifications) expect(`${s.label}: ${s.value}`).not.toMatch(ANY_DIMENSION);
+    // Owner: no fittings stated as included until they are verified.
+    expect(product.features?.[0]).toBe("Flooring and electrical options can be specified in your quotation.");
+    for (const f of product.features ?? []) {
+      expect(f).not.toMatch(/flooring and basic electricals included/i);
+      expect(f).not.toMatch(ANY_DIMENSION);
+    }
+    const source = readFileSync("src/components/products/MSContainerOfficeCabinContent.tsx", "utf8");
+    expect(source).not.toMatch(/flooring and basic electricals included/i);
+  });
+
+  it("states no delivery window: the quotation note replaces it, for MSCO only and only while it is not sold online", () => {
+    const NOTE = "Dispatch and delivery estimates are confirmed in your quotation.";
+    expect(quoteOnlyDeliveryNote(SKU, isPurchasable(ID))).toBe(NOTE);
+    // A purchasable SKU always shows its real dispatch window (it matches the feed and JSON-LD).
+    expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
+    expect(skusWithQuoteOnlyDeliveryNote()).toEqual([SKU]);
+    expect(quoteOnlyDeliveryNote(undefined, false)).toBeUndefined();
   });
 
   it("is not listed with a size on any promotion page", () => {
