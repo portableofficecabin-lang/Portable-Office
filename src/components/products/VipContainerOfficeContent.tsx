@@ -8,6 +8,7 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { JsonLd } from "@/components/JsonLd";
 import { generateFAQSchema } from "@/lib/seo/structured-data";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME, fixedPriceText } from "@/data/productBuyingFacts";
 
 // Rich, non-duplicative marketing content for the VIP Container Office PRODUCT page.
 // The product template (ProductDetailServer) already renders the image gallery,
@@ -115,6 +116,9 @@ const WHY_US = [
   "End-to-end service — design, delivery, installation, and support handled for you",
 ];
 
+/** The listed price of this page's unit (undefined if it ever stops being purchasable). */
+const listedPrice = fixedPriceText("41");
+
 export function VipContainerOfficeContent() {
   return (
     <div className="space-y-16">
@@ -124,6 +128,17 @@ export function VipContainerOfficeContent() {
       <section>
         <SectionHeading id="what-is" icon={Sparkles}>What Is a VIP Container Office?</SectionHeading>
         <div className="space-y-4 text-muted-foreground leading-relaxed max-w-3xl">
+          {/* What this page sells, from its own record (products.ts specifications), then how to buy it. */}
+          <p>
+            The VIP container office sold on this page measures 40 ft × 14 ft × 9 ft: a heavy-gauge, corrosion-resistant steel frame, insulated PUF or rockwool sandwich panels, anti-skid vinyl or laminated wood-finish flooring, a false ceiling with concealed LED lighting, a glass façade or sliding glass windows with a secure steel door, and a split AC fitted as standard{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. A washroom, pantry, partitions, executive furniture and branding are available as add-ons.
+          </p>
+          {listedPrice && (
+            <p>
+              {DELIVERY_SENTENCES} Add it to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. For a 25 ft × 14 ft unit with a standard finish, see the{" "}
+              <Link href="/products/container-office" className="font-medium text-accent hover:underline">container office</Link>
+              .
+            </p>
+          )}
           <p>
             A <strong className="text-foreground">VIP container office</strong> is a premium grade of portable office cabin built on a durable steel frame and finished to executive standards. Unlike a basic site cabin meant only for shelter and storage, a VIP container office is engineered for comfort and presentation — high-grade insulation, modern interiors, climate control, and large glass windows that flood the space with natural light.
           </p>

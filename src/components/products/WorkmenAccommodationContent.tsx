@@ -8,6 +8,11 @@ import workmenSite from "@/assets/products/workmen-accommodation-site.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
+import Link from "next/link";
+import { DELIVERY_SENTENCES, fixedPriceText } from "@/data/productBuyingFacts";
+
+/** The listed price of this page's unit (undefined if it ever stops being purchasable). */
+const listedPrice = fixedPriceText("39");
 
 export const WorkmenAccommodationContent = () => {
   const keyFeatures = [
@@ -87,11 +92,21 @@ export const WorkmenAccommodationContent = () => {
         </h2>
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-4 text-muted-foreground">
+            {/* What this page lists; the package behind the price is not stated, so the buyer confirms it first. */}
+            <p>
+              This page lists G+1 (two-storey) workmen accommodation built on a modular steel frame{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. How many rooms and beds that covers depends on the block layout, so call or WhatsApp us with your headcount and site to confirm what it includes before you order. {DELIVERY_SENTENCES} Compare our{" "}
+              <Link href="/products/category/g1-workmen-accommodation" className="font-medium text-accent hover:underline">G+1 workmen accommodation</Link>{" "}
+              and{" "}
+              <Link href="/products/category/labour-colony" className="font-medium text-accent hover:underline">labour colony</Link>{" "}
+              ranges, or read about{" "}
+              <Link href="/blog/labour-shed-prefabricated-structures" className="font-medium text-accent hover:underline">prefabricated labour sheds</Link>
+              .
+            </p>
             <p>
               In the Indian construction and industrial context, workmen accommodation refers to temporary and semi-permanent housing for site workers, technicians, labourers, and support staff. These facilities are essential on construction sites, metro rail developments, highways, refineries, and power projects where a skilled workforce migrates from rural areas and requires on-site living arrangements.
             </p>
             <p>
-              Portable Office Cabin designs, manufactures, and installs prefabricated workmen accommodation across India. Delivery and installation time for camps of 100–300 workers depends on location and layout complexity. Key benefits include quick installation, cost-effective construction, worker retention, and compliance with BIS and labour welfare guidelines.
+              Portable Office Cabin designs, manufactures, and installs prefabricated workmen accommodation across India. Delivery and installation time for camps of 100–300 workers depends on location and layout complexity. Key benefits include quick installation, cost-effective construction and better worker retention.
             </p>
             <p>
               Prefab labour camps provide sleeping quarters, restrooms, kitchens, and communal areas with waste management systems, sanitation facilities, and clean water supplies. These structures are built with sturdy materials and construction techniques to withstand diverse environmental conditions.
@@ -100,7 +115,8 @@ export const WorkmenAccommodationContent = () => {
           <div className="rounded-xl overflow-hidden">
             <OptimizedImage
               src={resolveImageUrl(workmenMain)}
-              alt="Prefabricated workmen accommodation colony with G+1 modular blocks by Portable Office Cabin in Bengaluru"
+              alt="Illustrative render of two-storey prefab accommodation blocks with upper walkways and external steps, beside floodlit paving"
+              title="Illustrative render: two-storey prefab accommodation blocks"
               className="rounded-xl"
               aspectRatio="4/3"
             />
@@ -114,9 +130,9 @@ export const WorkmenAccommodationContent = () => {
           Workmen Accommodation Gallery
         </h2>
         <div className="grid sm:grid-cols-3 gap-4">
-          <OptimizedImage src={resolveImageUrl(workmenDouble)} alt="Double-storey prefabricated workmen accommodation block with external staircases in industrial area" className="rounded-xl" aspectRatio="4/3" />
-          <OptimizedImage src={resolveImageUrl(workmenModular)} alt="Modular G+1 worker housing colony with balconies and covered walkways at construction site" className="rounded-xl" aspectRatio="4/3" />
-          <OptimizedImage src={resolveImageUrl(workmenSite)} alt="Prefab labour colony installation with workers and crane at project site in South India" className="rounded-xl" aspectRatio="4/3" />
+          <OptimizedImage src={resolveImageUrl(workmenDouble)} alt="Illustrative render of a two-storey prefab accommodation block with an external steel staircase, behind temporary site fencing" className="rounded-xl" aspectRatio="4/3" />
+          <OptimizedImage src={resolveImageUrl(workmenModular)} alt="Illustrative render of two-storey prefab units with balconies, an external staircase and a covered upper walkway" className="rounded-xl" aspectRatio="4/3" />
+          <OptimizedImage src={resolveImageUrl(workmenSite)} alt="Illustrative render of a row of two-storey prefab accommodation blocks with blue trim, with workers in safety vests on site" className="rounded-xl" aspectRatio="4/3" />
         </div>
       </section>
 

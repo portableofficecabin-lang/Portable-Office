@@ -4,6 +4,9 @@ import { TechnicalSpecsPreset } from "./TechnicalSpecsPreset";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
+import Link from "next/link";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME } from "@/data/productBuyingFacts";
+import { formatINR } from "@/lib/pricing/gst";
 
 /**
  * `offer` is present when the CURRENT product page is purchasable (passed in by
@@ -23,11 +26,21 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
           <span className="text-accent font-semibold uppercase tracking-wider text-sm">COMPLETE GUIDE</span>
         </div>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-6">
-          Porta Cabin: Portable Cabins, Container Offices & Modular Buildings
+          Porta Cabin 40 ft × 12 ft for Offices and Accommodation
         </h2>
+        {/* What this page sells, from its own record (products.ts specifications), then how to buy it. */}
         <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-          If you're looking for a fast, cost-effective way to set up offices, accommodation, or utility spaces at your project site, a porta cabin might be exactly what you need. A modular cabin is a prefabricated, customizable, and easy-to-assemble structure made with steel frameworks and insulated panels, offering versatility for site offices, accommodations, and infrastructure with features like quick installation, durability, and compliance with safety standards.
+          The porta cabin on this page is 40 ft × 12 ft × 9 ft, on an MS steel frame of ISMC, RHS and SHS sections, with insulated sandwich wall panels, marine plywood flooring with a vinyl or laminate finish, MCB-protected wiring, LED lights and an AC provision, and window grills fitted as standard.{offer ? ` It costs a fixed ${formatINR(offer.sellPriceInr)} including GST.` : ""} It is used as a project office, a staff room or accommodation at plants, campuses and building sites.
         </p>
+        {offer && (
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            {DELIVERY_SENTENCES} Add the cabin to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Before it arrives, read our{" "}
+            <Link href="/guides/portable-cabin-installation-and-site-preparation" className="font-medium text-accent hover:underline">installation and site preparation guide</Link>
+            ; other sizes are in our{" "}
+            <Link href="/products/category/portable-cabins" className="font-medium text-accent hover:underline">portable cabins</Link>{" "}
+            range.
+          </p>
+        )}
         <p className="text-muted-foreground leading-relaxed mb-8">
           This guide covers everything from pricing and specifications to installation timelines and industry applications across India.
         </p>

@@ -7,6 +7,7 @@ import securityCabinResidential from "@/assets/products/security-cabin-residenti
 import securityCabinIndustrial from "@/assets/products/security-cabin-industrial-gate.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { COMPANY } from "@/lib/company";
+import { DELIVERY_SENTENCES, fixedPriceText } from "@/data/productBuyingFacts";
 
 // Cabin families and where each one fits. No price column: the cabin sold on this page has
 // one fixed, GST-inclusive price (shown in the header above), and publishing ranges alongside
@@ -63,6 +64,9 @@ const faqs = [
   },
 ];
 
+/** The listed price of this page's unit (undefined if it ever stops being purchasable). */
+const listedPrice = fixedPriceText("26");
+
 export function SecurityCabinContent() {
   return (
     <div className="space-y-16">
@@ -73,6 +77,12 @@ export function SecurityCabinContent() {
         </h2>
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-4 text-muted-foreground leading-relaxed">
+            {/* What this page sells, from its own record; its size is not stated, so the buyer confirms it first. */}
+            <p>
+              The security cabin sold on this page is an MS steel guard cabin with PUF insulation{listedPrice ? `, listed at a fixed ${listedPrice} including GST` : ""}. Our cabins run from 3 ft × 3 ft kiosks to 10 ft × 8 ft multi-person cabins, so call or WhatsApp us to confirm the size and fittings this price covers before you order; then add it to your cart, enter the gate&apos;s PIN code at checkout and pay online. {DELIVERY_SENTENCES} Every model is in our{" "}
+              <Link href="/products/category/security-cabins" className="font-medium text-accent hover:underline">security cabins</Link>{" "}
+              range.
+            </p>
             <p>
               Security cabins have become essential infrastructure across India. From residential society gates to industrial plants, toll plazas, and construction sites, these prefabricated structures provide protected working environments for security personnel manning entry points and checkpoints.
             </p>

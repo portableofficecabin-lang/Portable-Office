@@ -1,6 +1,8 @@
 import msContainerOfficeCabinMain from "@/assets/products/ms-container-office-cabin-main.webp";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
+import Link from "next/link";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME, fixedPriceText } from "@/data/productBuyingFacts";
 import {
   Accordion,
   AccordionContent,
@@ -121,6 +123,9 @@ const faqs = [
   },
 ];
 
+/** The listed price of this page's unit (undefined if it ever stops being purchasable). */
+const listedPrice = fixedPriceText("20");
+
 export function MSContainerOfficeCabinContent() {
   return (
     <div className="space-y-16">
@@ -129,7 +134,20 @@ export function MSContainerOfficeCabinContent() {
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
             MS Container Office Cabin
           </h2>
+          {/* What this listing is, from its own record (products.ts specifications), then how to buy it. */}
           <p className="text-lg leading-relaxed text-muted-foreground">
+            This listing is one 15 ft × 10 ft MS container office cabin: a heavy-duty ISMB / ISMC frame, MS or GI corrugated walls with 40–60 mm insulation, a sloped double-skin roof, an MS chequered base with 18 mm marine plywood and vinyl, concealed copper wiring with an MCB board, LED lights, sockets and AC points, and powder-coated steel or aluminium windows with safety grills{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. Other sizes, from 10 ft × 10 ft to 10 ft × 40 ft, are built on quotation.
+          </p>
+          {listedPrice && (
+            <p className="text-muted-foreground">
+              {DELIVERY_SENTENCES} Add the cabin to your cart, enter your PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Weighing mild steel against PUF panels? Read our{" "}
+              <Link href="/guides/portable-cabin-materials-ms-vs-puf" className="font-medium text-accent hover:underline">MS vs PUF materials guide</Link>
+              , or see all our{" "}
+              <Link href="/products/category/container-offices" className="font-medium text-accent hover:underline">container offices</Link>
+              .
+            </p>
+          )}
+          <p className="text-muted-foreground">
             When project timelines are tight and mobility matters, an MS container office cabin gives you a ready-to-use workspace with far less time on site than conventional construction. Businesses across India choose these mild steel office cabins for structural strength, weather resistance, and easy relocation.
           </p>
           <p className="text-muted-foreground">
@@ -148,8 +166,8 @@ export function MSContainerOfficeCabinContent() {
         <div className="overflow-hidden rounded-2xl bg-card shadow-card">
           <OptimizedImage
             src={resolveImageUrl(msContainerOfficeCabinMain)}
-            alt="MS container office cabin installed at a construction project site in India"
-            title="MS Container Office Cabin"
+            alt="Illustrative render of a white container office cabin with a door, two windows and a wall-mounted AC unit on a construction site, with engineers reviewing a drawing"
+            title="Illustrative render: container office cabin on a construction site"
             productName="MS Container Office Cabin"
             aspectRatio="4/3"
             className="rounded-2xl"
