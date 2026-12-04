@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, EXAMPLE_LABEL } from "./productImageDisclosure";
 import { getProductBySlug } from "./products";
+import { getImageAltText, getProductGalleryNote } from "./productImageCaptions";
 import { getFamilyBySlug, publishedVariants, variantAsProduct } from "./productFamilies";
 import { buildProductPageMetadata } from "../lib/seo/productPageMeta";
 import { buildVariantPageMetadata } from "../lib/seo/variantPageMeta";
@@ -98,5 +99,13 @@ describe("VIP Container Office: no MODU-L render, no image published as its phot
     const meta = buildProductPageMetadata(vip, "/products/vip-container-office");
     expect(meta.openGraph && "images" in meta.openGraph).toBe(false);
     expect(meta.twitter && "images" in meta.twitter).toBe(false);
+  });
+
+  it("no gallery note or alt text describes a render the page no longer shows", () => {
+    // The gallery shows only the notice, so a note or alt about renders or lettering would be false.
+    // Draft PR #415 adds both; this fails whichever of the two PRs merges second.
+    const note = getProductGalleryNote("vip-container-office");
+    expect({ note, describesRenders: !!note && /render|lettering/i.test(note) }).toEqual({ note, describesRenders: false });
+    expect(getImageAltText(notice)).toBe(getCardImageDisclosure(notice)?.alt);
   });
 });
