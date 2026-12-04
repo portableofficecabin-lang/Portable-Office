@@ -32,6 +32,18 @@ function Price({ model }: { model: RangeModel }) {
   );
 }
 
+/** The commerce build, or a "Confirm construction" link where the records do not establish it. */
+function Construction({ model }: { model: RangeModel }) {
+  if (model.construction === null) {
+    return (
+      <Link href="/contact" className="font-semibold text-accent hover:underline" data-construction="confirm">
+        Confirm construction
+      </Link>
+    );
+  }
+  return <>{model.construction}</>;
+}
+
 export function PortableCabinRange({ models }: { models: RangeModel[] }) {
   const [filter, setFilter] = useState<RangeGroupId | "all">("all");
   const [selected, setSelected] = useState<string[]>([]);
@@ -120,7 +132,7 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
                     ["Price", (m: RangeModel) => <Price model={m} />],
                     ["Type", (m: RangeModel) => groupLabel(m.group)],
                     ["Size", (m: RangeModel) => m.size],
-                    ["Construction", (m: RangeModel) => m.construction],
+                    ["Construction", (m: RangeModel) => <Construction model={m} />],
                     ["Best for", (m: RangeModel) => m.bestFor],
                   ] as const
                 ).map(([label, cell]) => (
@@ -182,6 +194,13 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
                 <h3 className="mt-1 font-display text-lg font-bold text-foreground">
                   <Link href={m.href} className="hover:text-accent">{m.name}</Link>
                 </h3>
+                {m.alsoListedAs?.map((a) => (
+                  <p key={a.href} className="mt-1 text-xs text-muted-foreground" data-also-listed={a.href}>
+                    Also listed as{" "}
+                    <Link href={a.href} className="font-medium text-accent hover:underline">{a.name}</Link>, the same
+                    cabin at the same price.
+                  </p>
+                ))}
                 <dl className="mt-3 space-y-1 text-sm">
                   <div className="flex gap-2">
                     <dt className="shrink-0 text-muted-foreground">Size:</dt>
@@ -189,7 +208,7 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
                   </div>
                   <div className="flex gap-2">
                     <dt className="shrink-0 text-muted-foreground">Construction:</dt>
-                    <dd className="text-foreground">{m.construction}</dd>
+                    <dd className="text-foreground"><Construction model={m} /></dd>
                   </div>
                 </dl>
                 <div className="mt-auto pt-4">

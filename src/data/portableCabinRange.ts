@@ -15,6 +15,10 @@
  * WHAT A CARD SAYS: the commerce record's H1 (the destination page's <h1>), size and build, and
  * sellPrice(basePrice): the same GST-inclusive figure as the product page, cart, checkout and feed.
  * Nothing here types a price. A product that cannot be bought online shows "Request a quote".
+ * A build the records do not establish (UNCONFIRMED_CONSTRUCTION) shows "Confirm construction".
+ *
+ * ONE CARD PER CABIN: a product listed under a second name (SAME_CABIN_AS) has no card of its own; its
+ * link sits on the main model's card instead, so both product pages stay linked from the range.
  *
  * IMAGES: the product's existing catalogue card image (getBestProductImage, the same image as its
  * category card). Every card carries the visible "Illustrative example" label, EXCEPT a model listed
@@ -70,13 +74,44 @@ export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, st
   "42": ["container-site-office-main.webp", "PR #389 (2026-11-30): photographs of the 40 ft × 10 ft unit"],
 };
 
+/**
+ * The same cabin sold under a second name (secondary id → main id, owner brief 2026-12-04). The
+ * secondary product gets no card; the main card links to it. Applied only while both are sold online
+ * at the same base price (isSameCabin), so a later price change brings the second card back.
+ */
+export const SAME_CABIN_AS: Readonly<Record<string, string>> = {
+  // Steel Portable Cabin (id 46, POC-PC-STEEL) → MS Portable Cabin (id 11, POC-PC-MSPC). Both records
+  // say so: basePrice 440000 each (₹5,19,200 incl. GST), the same frame, wall, roof, floor, window,
+  // electrical and paint specification, and productCommerce.ts / products.ts / merchantFeedPolicy.ts
+  // all call it "the same cabin sold under its material name" (restored 2026-09-05).
+  "46": "11",
+};
+
+/**
+ * Builds the records do not establish: the card says "Confirm construction" instead of the commerce
+ * `material` text (id → why). The product page itself is unchanged.
+ */
+export const UNCONFIRMED_CONSTRUCTION: Readonly<Record<string, string>> = {
+  // Staff Hutment (POC-LH-STAFF): the "IS 800" frame claim is unverified, and the records give only
+  // ranges (3–5 mm sections; 40–60 mm PUF or EPS panels; G, G+1 or G+2), not one priced build.
+  "22": "IS 800 claim unverified; frame, panel and storey configuration given only as ranges",
+};
+
+/** True while two catalogue ids are both sold online at the same commerce base price. */
+export function isSameCabin(secondaryId: string, mainId: string): boolean {
+  const a = getCommerce(secondaryId);
+  const b = getCommerce(mainId);
+  return !!a && !!b && isOutrightSale(secondaryId) && isOutrightSale(mainId) && a.basePrice === b.basePrice;
+}
+
 export interface RangeModel {
   id: string;
   sku: string;
   group: RangeGroupId;
   name: string;
   size: string;
-  construction: string;
+  /** The build from the commerce record, or null where the records do not establish it. */
+  construction: string | null;
   bestFor: string;
   /** GST-inclusive price in whole rupees, or null when the model is sold on quotation. */
   price: number | null;
@@ -85,6 +120,8 @@ export interface RangeModel {
   imageAlt: string;
   /** "Illustrative example", or undefined for a verified photograph of the model. */
   imageLabel?: string;
+  /** The same cabin's other product pages (SAME_CABIN_AS), linked from this card. */
+  alsoListedAs?: { name: string; href: string }[];
 }
 
 export function rangeGroupOf(product: Pick<Product, "id" | "categorySlug">): RangeGroupId | undefined {
@@ -95,11 +132,19 @@ export function rangeGroupOf(product: Pick<Product, "id" | "categorySlug">): Ran
 /** The range, grouped in RANGE_GROUPS order; within a group by price, quote-only models last. */
 export function portableCabinRangeModels(products: Product[]): RangeModel[] {
   const order = new Map(RANGE_GROUPS.map((g, i) => [g.id, i]));
+  const byId = new Map(products.map((p) => [p.id, p]));
+  const merged = (id: string): boolean => {
+    const main = SAME_CABIN_AS[id];
+    return !!main && byId.has(main) && rangeGroupOf(byId.get(main)!) !== undefined && isSameCabin(id, main);
+  };
   const models: RangeModel[] = [];
   for (const p of products) {
     const group = rangeGroupOf(p);
     const c = getCommerce(p.id);
-    if (!group || !c) continue;
+    if (!group || !c || merged(p.id)) continue;
+    const alsoListedAs = products
+      .filter((x) => SAME_CABIN_AS[x.id] === p.id && merged(x.id))
+      .map((x) => ({ name: getCommerce(x.id)?.h1Title || x.name, href: getProductDetailPath(x) }));
     const image = getBestProductImage(p.id, p.categorySlug, p.images?.[0], p.sku);
     const verified = VERIFIED_MODEL_PHOTOS[p.id];
     const isVerifiedPhoto = !!verified && imageFileBasename(image) === verified[0];
@@ -111,7 +156,7 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       group,
       name,
       size: c.size,
-      construction: c.material,
+      construction: p.id in UNCONFIRMED_CONSTRUCTION ? null : c.material,
       bestFor: c.bestFor,
       price: isOutrightSale(p.id) ? sellPrice(c.basePrice) : null,
       href: getProductDetailPath(p),
@@ -120,6 +165,7 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
         ? (disclosureAlt ?? `Photograph of the ${name}`)
         : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example) of /, "")}` : ""}`,
       imageLabel: isVerifiedPhoto ? undefined : EXAMPLE_LABEL,
+      ...(alsoListedAs.length ? { alsoListedAs } : {}),
     });
   }
   return models.sort(

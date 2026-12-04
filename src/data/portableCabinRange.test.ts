@@ -5,7 +5,10 @@ import { join } from "node:path";
 import {
   MAX_COMPARE,
   RANGE_GROUPS,
+  SAME_CABIN_AS,
+  UNCONFIRMED_CONSTRUCTION,
   VERIFIED_MODEL_PHOTOS,
+  isSameCabin,
   portableCabinRangeModels,
   rangeGroupOf,
 } from "./portableCabinRange";
@@ -25,10 +28,10 @@ const RANGE_CATEGORIES = [
 ];
 
 describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () => {
-  it("shows the 23 models of the five groups on the current catalogue", () => {
-    expect(models.length).toBe(23);
+  it("shows the 22 models of the five groups on the current catalogue", () => {
+    expect(models.length).toBe(22);
     expect(Object.fromEntries(RANGE_GROUPS.map((g) => [g.label, models.filter((m) => m.group === g.id).length]))).toEqual({
-      "Office & Site": 13,
+      "Office & Site": 12,
       Security: 2,
       Shops: 2,
       Toilets: 1,
@@ -36,10 +39,14 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     });
   });
 
-  it("includes every product of the five categories exactly once, and nothing else", () => {
-    const expected = products.filter((p) => RANGE_CATEGORIES.includes(p.categorySlug)).map((p) => p.id).sort();
-    expect(models.map((m) => m.id).sort()).toEqual(expected);
+  it("links every product of the five categories exactly once (a card, or the same cabin's card), and nothing else", () => {
+    const inRange = products.filter((p) => RANGE_CATEGORIES.includes(p.categorySlug));
+    const linked = models.flatMap((m) => [m.href, ...(m.alsoListedAs ?? []).map((a) => a.href)]);
+    expect([...linked].sort()).toEqual(inRange.map((p) => getProductDetailPath(p)).sort());
+    expect(new Set(linked).size).toBe(linked.length);
     expect(new Set(models.map((m) => m.id)).size).toBe(models.length);
+    const cardIds = new Set(models.map((m) => m.id));
+    for (const p of inRange) expect({ id: p.id, card: cardIds.has(p.id) }).toEqual({ id: p.id, card: !(p.id in SAME_CABIN_AS) });
     for (const p of products.filter((x) => !RANGE_CATEGORIES.includes(x.categorySlug))) {
       expect({ id: p.id, group: rangeGroupOf(p) }).toEqual({ id: p.id, group: undefined });
     }
@@ -54,6 +61,26 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     }
     expect(groupOf("POC-SC-6GD")).toBe("security");
     expect(groupOf("POC-PT-4UT")).toBe("toilets");
+  });
+
+  it("shows the MS and Steel Portable Cabin (the same cabin at ₹5,19,200) as one MS card linking both pages", () => {
+    const ms = products.find((p) => p.sku === "POC-PC-MSPC")!;
+    const steel = products.find((p) => p.sku === "POC-PC-STEEL")!;
+    expect(SAME_CABIN_AS).toEqual({ [steel.id]: ms.id });
+    expect(sellPrice(getCommerce(ms.id)!.basePrice)).toBe(519200);
+    expect(sellPrice(getCommerce(steel.id)!.basePrice)).toBe(519200);
+    expect(isSameCabin(steel.id, ms.id)).toBe(true);
+    expect(models.some((m) => m.sku === "POC-PC-STEEL")).toBe(false);
+    const card = models.find((m) => m.sku === "POC-PC-MSPC")!;
+    expect({ name: card.name, href: card.href, price: card.price }).toEqual({
+      name: "MS Portable Cabin",
+      href: "/products/ms-portable-cabin",
+      price: 519200,
+    });
+    expect(card.alsoListedAs).toEqual([{ name: "Steel Portable Cabin", href: "/products/steel-portable-cabin" }]);
+    expect(models.filter((m) => m.alsoListedAs).map((m) => m.sku)).toEqual(["POC-PC-MSPC"]);
+    // A different price is a different offer: the merge must not hide it.
+    expect(isSameCabin(steel.id, products.find((p) => p.sku === "POC-PC-20EX")!.id)).toBe(false);
   });
 
   it("prices are the commerce sellPrice (GST-inclusive); only models not sold online say Request a quote", () => {
@@ -73,11 +100,20 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
         sku: m.sku,
         name: c.h1Title || p.name,
         size: c.size,
-        construction: c.material,
+        construction: m.id in UNCONFIRMED_CONSTRUCTION ? null : c.material,
       });
       expect(m.href).toBe(getProductDetailPath(p));
       expect(m.href).toMatch(/^\/products\/[a-z0-9-]+$/);
       expect(`${m.name} ${m.size} ${m.construction}`).not.toMatch(/₹/);
+    }
+  });
+
+  it("shows Confirm construction for the Staff Hutment, and no IS 800 claim anywhere in the range", () => {
+    expect(models.filter((m) => m.construction === null).map((m) => m.sku)).toEqual(["POC-LH-STAFF"]);
+    expect(Object.keys(UNCONFIRMED_CONSTRUCTION)).toEqual([products.find((p) => p.sku === "POC-LH-STAFF")!.id]);
+    for (const m of models) {
+      const shown = [m.name, m.size, m.construction ?? "", m.bestFor, m.imageAlt, ...(m.alsoListedAs ?? []).map((a) => a.name)].join(" | ");
+      expect({ sku: m.sku, is800: /IS[\s-]?800/i.test(shown) }).toEqual({ sku: m.sku, is800: false });
     }
   });
 
