@@ -137,9 +137,10 @@ export function MSContainerOfficeCabinContent() {
             MS Container Office Cabin
           </h2>
           {/* What this listing is (its record's frame and walls), then how to buy it. Its size and fittings are
-              not confirmed by any quotation on file, so the buyer confirms them first; nothing here states them. */}
+              not confirmed by any quotation on file, so the buyer confirms them first; nothing here states them.
+              Owner rule 2026-12-04: only verified dimensions on this listing, so no size range either. */}
           <p className="text-lg leading-relaxed text-muted-foreground">
-            This listing is an MS container office cabin with a heavy-duty ISMB / ISMC frame and insulated walls{listedPrice ? `, at a fixed ${listedPrice} including GST. Call or WhatsApp us to confirm the size and fittings this price covers before you order` : ""}. The specifications below describe how we build these cabins; sizes from 10 ft × 10 ft to 10 ft × 40 ft are made to order on quotation.
+            This listing is an MS container office cabin with a heavy-duty ISMB / ISMC frame and insulated walls{listedPrice ? `, at a fixed ${listedPrice} including GST. Call or WhatsApp us to confirm the size and fittings this price covers before you order` : ""}. The specifications below describe how we build these cabins; other sizes are made to order on quotation.
           </p>
           {listedPrice && (
             <p className="text-muted-foreground">
