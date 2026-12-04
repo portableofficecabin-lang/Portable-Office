@@ -3,14 +3,22 @@ import shippingContainerLift from "@/assets/products/shipping-container-for-sale
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BadgeIndianRupee, CheckCircle2, MapPin, Package, Settings, ShieldCheck, Truck, Wrench } from "lucide-react";
+import { deliveryInstallationFacts } from "@/data/promotionBuyerFacts";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
+
+/** The online dispatch window as text ("N working days" or "N–M working days"): the DISPATCH_WORKING_DAYS
+ *  figure that checkout, the Product JSON-LD and the Merchant feed use, printed by the shared helper. */
+const DISPATCH = deliveryInstallationFacts().dispatch;
 
 const highlights = [
   {
     icon: Package,
-    title: "20 ft GP ready stock",
-    description: "Standard ISO containers available for immediate dispatch across major Indian cities.",
+    // 2026-12-04: "ready stock" / "immediate dispatch" contradicted the dispatch window that checkout,
+    // the Product JSON-LD and the Merchant feed state (DISPATCH_WORKING_DAYS, printed as DISPATCH). No
+    // record shows ready stock that ships faster (claims issue #107, Q5, unanswered).
+    title: "20 ft GP containers",
+    description: `Dispatched within ${DISPATCH} of order confirmation, with delivery across India.`,
   },
   {
     icon: Truck,
@@ -176,12 +184,12 @@ export function ShippingContainerForSaleContent({ offer }: { offer?: FixedOffer 
           <h3 className="mb-4 font-display text-2xl font-bold text-foreground">Affordable shipping containers for sale across India</h3>
           <p className="mb-5 leading-relaxed text-muted-foreground">
             Portable Office Cabin is a supplier and manufacturer of containers designed for both storage and prefabricated building
-            applications. We support construction firms, industrial plants, educational institutions, and businesses with immediate availability,
-            professional logistics, and fit-out capability.
+            applications. We support construction firms, industrial plants, educational institutions, and businesses with dispatch within{" "}
+            {DISPATCH}, professional logistics, and fit-out capability.
           </p>
           <div className="space-y-3">
             {[
-              "20 ft GP containers in stock for immediate dispatch",
+              `20 ft GP containers dispatched within ${DISPATCH} of order confirmation`,
               "Delivery and installation support for sites, factories, and campuses",
               "Multiple grades including cargo-grade, one-trip, and fully converted units",
               "Custom conversions for offices, homes, cafés, labour blocks, and security cabins",

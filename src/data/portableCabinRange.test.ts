@@ -59,7 +59,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     expect(groupOf("POC-PT-4UT")).toBe("toilets");
   });
 
-  it("Steel Portable Cabin shows 20 × 10 × 8.5 ft at ₹5,19,200; MS Portable Cabin shows ₹5,19,200 with Confirm size for this price", () => {
+  it("Steel Portable Cabin and MS Portable Cabin both show 20 × 10 × 8.5 ft at ₹5,19,200 (the same product, owner 2026-12-04)", () => {
     const pick = (sku: string) => {
       const m = models.find((x) => x.sku === sku)!;
       return { name: m.name, href: m.href, price: m.price, size: m.size, confirmConfiguration: m.confirmConfiguration };
@@ -75,7 +75,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       name: "MS Portable Cabin",
       href: "/products/ms-portable-cabin",
       price: 519200,
-      size: null, // "Confirm size for this price"
+      size: "20 ft × 10 ft × 8.5 ft (200 sq ft)",
       confirmConfiguration: false,
     });
   });
@@ -95,7 +95,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       expect({ sku: m.sku, size: m.size, fixed: m.price !== null }).toEqual({ sku: m.sku, size: getCommerce(m.id)!.size, fixed: true });
     }
     // The rule behind the list: a fixed price beside "Custom sizes" or a range. A new model like that
-    // fails here until it is added to CONFIRM_CONFIGURATION (or UNCONFIRMED_SIZE, as the MS cabin is).
+    // fails here until it is added to CONFIRM_CONFIGURATION (or UNCONFIRMED_SIZE).
     const openSize = (size: string) => /custom sizes/i.test(size) || /\bto\b|–/.test(size);
     const byRule = models
       .filter((m) => m.price !== null && !(m.id in UNCONFIRMED_SIZE) && openSize(getCommerce(m.id)!.size))
@@ -138,16 +138,19 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     }
   });
 
-  it("MS card says Confirm size for this price: its records do not name the size ₹5,19,200 buys", () => {
+  it("MS and Steel state the same priced build: the owner confirmed they are the same product (2026-12-04)", () => {
     const ms = products.find((p) => p.sku === "POC-PC-MSPC")!;
     const steel = products.find((p) => p.sku === "POC-PC-STEEL")!;
-    expect(Object.keys(UNCONFIRMED_SIZE)).toEqual([ms.id]);
-    expect(models.filter((m) => m.size === null).map((m) => m.sku)).toEqual(["POC-PC-MSPC"]);
-    // The evidence: the MS record names no size; only the Steel record names one for the same price.
-    expect(getCommerce(ms.id)!.size).toBe("Custom sizes");
-    expect(getCommerce(steel.id)!.size).toBe("20 ft × 10 ft × 8.5 ft (200 sq ft)");
-    expect(steel.specifications.find((s) => s.label === "Priced Configuration")?.value).toBe("20 ft × 10 ft × 8.5 ft — 200 sq ft");
-    expect(ms.specifications.some((s) => s.label === "Priced Configuration")).toBe(false);
+    expect(Object.keys(UNCONFIRMED_SIZE)).toEqual([]);
+    expect(models.filter((m) => m.size === null).map((m) => m.sku)).toEqual([]);
+    // Same price, same size, same build, and the same "Priced Configuration" spec row on both records.
+    expect(sellPrice(getCommerce(ms.id)!.basePrice)).toBe(sellPrice(getCommerce(steel.id)!.basePrice));
+    expect(getCommerce(ms.id)!.size).toBe("20 ft × 10 ft × 8.5 ft (200 sq ft)");
+    expect(getCommerce(ms.id)!.size).toBe(getCommerce(steel.id)!.size);
+    expect(getCommerce(ms.id)!.material).toBe(getCommerce(steel.id)!.material);
+    const priced = (p: typeof ms) => p.specifications.find((s) => s.label === "Priced Configuration")?.value;
+    expect(priced(ms)).toBe("20 ft × 10 ft × 8.5 ft — 200 sq ft");
+    expect(priced(ms)).toBe(priced(steel));
   });
 
   it("reuses an existing catalogue image for every card", () => {
