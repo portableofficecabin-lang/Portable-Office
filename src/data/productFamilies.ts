@@ -109,18 +109,15 @@ export interface SizeVariant {
    * steel structures with no MPN and no GTIN, so this is deliberately undefined for every
    * variant today.
    *
-   * ── THE RULE IS ABOUT THE FEED, NOT THE PAGE ────────────────────────────────────────
-   * An earlier version of this comment read "Do NOT set it to the SKU", full stop, which
-   * contradicted productGroupSchema.ts — that file emits `mpn: variant.mpn ?? variant.sku`.
-   * Both are right, because they are talking about different places:
-   *
+   * ── DO NOT SET IT TO THE SKU — IN THE FEED OR ON THE PAGE ──────────────────────────
    *   • MERCHANT FEED — emits NO <g:mpn> and declares <g:identifier_exists>no</g:identifier_exists>.
    *     Submitting an internal SKU as an MPN there would contradict that declaration and
    *     weaken product matching. Never add one unless a real MPN exists, in which case
    *     identifier_exists must go.
-   *   • PAGE JSON-LD — falls back to the SKU, which is the convention every other product
-   *     page already follows (see `mpn: sku` in lib/seo/structured-data.ts). schema.org
-   *     makes no identifier-existence declaration to contradict.
+   *   • PAGE JSON-LD — emits `mpn` ONLY from this field. It used to fall back to the SKU,
+   *     which told Google the page has a manufacturer part number while the feed said it has
+   *     none; the SKU is the website's own code (quotations and invoices carry only HSN/SAC),
+   *     so the fallback was removed (2026-12-04). See src/data/productIdentifiers.ts.
    *
    * Set this field only when a genuine manufacturer part number exists; it is never
    * fabricated in either place.
