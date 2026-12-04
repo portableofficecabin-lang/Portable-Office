@@ -5,6 +5,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/layout/PageHero";
 import { Shield, ChevronRight, Mail, Phone } from "lucide-react";
 import { motion } from "@/components/ui/static-motion";
+import { GCR_PRIVACY_NOTICE, isGoogleCustomerReviewsEnabled } from "@/data/googleCustomerReviews";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -120,6 +121,14 @@ export default function PrivacyPolicyPage() {
             <ul className="list-disc pl-6 space-y-2 mt-3">
               <li><strong>Logistics partners:</strong> To coordinate delivery and installation at your site.</li>
               <li><strong>Analytics providers:</strong> Such as Google Analytics, to help us understand website usage.</li>
+              {/* Shown only while Google Customer Reviews is switched on (src/data/googleCustomerReviews.ts),
+                  so the policy never describes a programme the checkout is not running, nor omits one it is. */}
+              {isGoogleCustomerReviewsEnabled() && (
+                <li>
+                  <strong>{GCR_PRIVACY_NOTICE.label}:</strong> {GCR_PRIVACY_NOTICE.text} (
+                  <a href={GCR_PRIVACY_NOTICE.googlePrivacyUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google Privacy Policy</a>).
+                </li>
+              )}
               <li><strong>Legal authorities:</strong> If required by law or to protect our rights.</li>
             </ul>
           </Section>
