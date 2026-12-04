@@ -93,7 +93,7 @@ const COMPARISON = [
   { aspect: "Interiors", standard: "Functional", vip: "Premium finish & false ceiling" },
   { aspect: "Climate control", standard: "AC-ready", vip: "Split AC fitted" },
   { aspect: "Windows", standard: "Standard", vip: "Large glass / glass façade" },
-  { aspect: "Furniture", standard: "Optional / basic", vip: "Executive options included" },
+  { aspect: "Furniture", standard: "Optional / basic", vip: "Executive furniture available" },
   { aspect: "Look & feel", standard: "Utilitarian", vip: "Modern & professional" },
 ];
 
@@ -196,9 +196,6 @@ export function VipContainerOfficeContent() {
             </p>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground mt-4">
-          Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
-        </p>
       </section>
 
       {/* Process */}
@@ -256,7 +253,7 @@ export function VipContainerOfficeContent() {
       <section className="bg-gradient-to-br from-primary via-primary/95 to-secondary text-primary-foreground rounded-3xl p-8 lg:p-12 text-center">
         <h2 className="font-display text-2xl sm:text-3xl font-bold mb-4">Ready for Your VIP Container Office?</h2>
         <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-7">
-          Get a fully furnished, air-conditioned, premium workspace delivered to your site — without the cost and delay of construction. Portable Office Cabin builds VIP container offices that make the right impression.
+          Get a premium, insulated workspace delivered to your site — without the cost and delay of construction. Portable Office Cabin builds VIP container offices that make the right impression.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a href={`tel:${CONTACT.tel}`} className="inline-flex items-center gap-2 bg-white text-primary font-bold px-6 py-3 rounded-full hover:bg-white/90 transition-colors">

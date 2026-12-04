@@ -1888,6 +1888,8 @@ export const products: Product[] = [
     inStock: true,
   },
   {
+    // Owner, 2026-12-04: the listed price includes the split AC; executive furniture is an optional
+    // add-on (not "fully furnished"); built in-house. Sale only: rental is its own listing, not this page.
     id: "41",
     sku: "POC-VIP-40",
     name: "VIP Container Office",
@@ -1895,9 +1897,9 @@ export const products: Product[] = [
     categorySlug: "container-offices",
     slug: "vip-container-office",
     description:
-      "The VIP Container Office is a premium, fully furnished portable office built on a heavy-gauge 40 ft steel container footprint and finished to executive standards. Air-conditioned, insulated and fitted with a glass façade, modern interiors and a false ceiling with concealed lighting, it delivers the polish of a permanent office with the flexibility of a relocatable one. Available for sale and on rent across India, every unit arrives ready to use — ideal for project offices, real estate sales lounges, corporate meeting rooms and executive cabins.",
+      "The VIP Container Office is a premium portable office built on a heavy-gauge 40 ft steel container footprint and finished to executive standards. Air-conditioned, insulated and fitted with a glass façade, modern interiors and a false ceiling with concealed lighting, it delivers the polish of a permanent office with the flexibility of a relocatable one. Sold across India, every unit arrives finished with its split AC fitted; executive furniture is an optional add-on. Ideal for project offices, real estate sales lounges, corporate meeting rooms and executive cabins.",
     shortDescription:
-      "Premium, fully furnished VIP container office — AC, insulated, glass façade and executive interiors. 40×14×9 ft. For sale & on rent across India.",
+      "Premium VIP container office — split AC fitted, insulated, glass façade and executive interiors; furniture is an optional add-on. 40×14×9 ft. For sale across India.",
     specifications: [
       { label: "Overall Size", value: "40 ft (L) × 14 ft (W) × 9 ft (H)" },
       { label: "Structure", value: "Heavy-gauge steel frame, corrosion-resistant" },
@@ -1914,7 +1916,7 @@ export const products: Product[] = [
       "Split air conditioning fitted as standard",
       "Ambient LED lighting and ample power points",
       "Glass façade / large windows for natural light and a contemporary, high-end look",
-      "Executive furniture options — desks, conference table, cabinets and seating",
+      "Executive furniture as an optional add-on — desks, conference table, cabinets and seating",
       "Attached washroom & pantry — self-contained configurations on request",
       "Branding-ready exterior — wrapped or painted in your company colours",
     ],

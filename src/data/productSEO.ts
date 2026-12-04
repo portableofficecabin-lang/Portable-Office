@@ -308,7 +308,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "41": {
     title: "VIP Container Office — Luxury Portable Office Cabin India",
     h1: "VIP Container Office",
-    description: "Premium VIP container office for sale & rent in India. Fully furnished, AC, insulated, glass façade & executive interiors. Get a free quote from Portable Office Cabin.",
+    description: "Premium VIP container office for sale in India. Split AC fitted, insulated, glass façade & executive interiors; executive furniture is an optional add-on. Get a free quote from Portable Office Cabin.",
     keywords: "VIP container office, luxury container office, VIP portable office cabin, executive container office, premium office container, VIP container office price, furnished container office, modern container office, VIP office cabin India",
   },
   "42": {
