@@ -350,7 +350,8 @@ export function MSContainerOfficeCabinContent() {
           <div className="mt-4 space-y-3 text-muted-foreground">
             <p>Define the purpose first: admin office, control room, petrol bunk cabin, school office, security room, or multi-function site office.</p>
             <p>Then align the layout with headcount, climate, mobility needs, attached facilities, and budget approach.</p>
-            <p>A 10’x15’ cabin suits 4–5 staff, while a 10’x30’ configuration can handle 10–12 occupants with furniture and support space.</p>
+            {/* Owner, 2026-12-04 (#426): the 10-by-15 ft example is removed; the quotation states the size. */}
+            <p>Your quotation then states the dimensions that fit your headcount, furniture and support space.</p>
           </div>
         </div>
       </section>

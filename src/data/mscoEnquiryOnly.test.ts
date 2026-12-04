@@ -93,6 +93,9 @@ describe("MSCO is enquiry-only until its size and fittings are verified", () => 
     }
     const source = readFileSync("src/components/products/MSContainerOfficeCabinContent.tsx", "utf8");
     expect(source).not.toMatch(/flooring and basic electricals included/i);
+    // Owner: "including 10 × 15 ft" — the page names neither 10 × 15 nor 15 × 10 anywhere.
+    expect(source).not.toMatch(/\b10\s*(?:ft|feet|’|′|')?\s*[x×]\s*15\b/i);
+    expect(source).not.toMatch(UNVERIFIED_SIZE);
   });
 
   it("states no delivery window: the quotation note replaces it, for MSCO only and only while it is not sold online", () => {
@@ -102,6 +105,11 @@ describe("MSCO is enquiry-only until its size and fittings are verified", () => 
     expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
     expect(skusWithQuoteOnlyDeliveryNote()).toEqual([SKU]);
     expect(quoteOnlyDeliveryNote(undefined, false)).toBeUndefined();
+    // The buy box and the trust strip both read the note (no "Delivery: <window>", no dispatch window).
+    const view = readFileSync("src/views/ProductDetailServer.tsx", "utf8");
+    expect(view).toContain("const deliveryNote = quoteOnlyDeliveryNote(commerce?.sku, purchasable);");
+    expect(view).toContain("{!deliveryNote && (");
+    expect(view).toContain("{deliveryNote ? (");
   });
 
   it("is not listed with a size on any promotion page", () => {

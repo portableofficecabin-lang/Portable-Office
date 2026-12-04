@@ -159,6 +159,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   // Add to Cart CTA and the JSON-LD `offers` block, so the three can never disagree.
   const commerce = getCommerce(product.id);
   const purchasable = isPurchasable(product.id);
+  /** Set only for a quote-only SKU that states no delivery window (quoteOnlyDeliveryNotes.ts). */
+  const deliveryNote = quoteOnlyDeliveryNote(commerce?.sku, purchasable);
   const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
 
   /**
@@ -496,7 +498,11 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   <div className="flex items-center gap-1.5 text-muted-foreground">
                     <Truck className="h-4 w-4 text-accent" />
                     <span className="font-medium text-foreground">Pan-India Delivery</span>
+                    {/* No window for a quote-only SKU with a delivery note (quoteOnlyDeliveryNotes.ts):
+                        its estimate comes with the quotation, as the buy box says. */}
+                    {!deliveryNote && (
                     <span>{`· Dispatch ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days + ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days transit`}</span>
+                    )}
                   </div>
                 )}
               </div>
@@ -690,10 +696,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-sm">
                   {/* A quote-only SKU listed in quoteOnlyDeliveryNotes.ts states no window at all
                       (owner, 2026-12-04: MS Container Office Cabin, #426); every other SKU is unchanged. */}
-                  {quoteOnlyDeliveryNote(commerce.sku, purchasable) ? (
+                  {deliveryNote ? (
                     <span className="flex items-start gap-1.5 text-muted-foreground">
                       <Truck className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
-                      <span>{quoteOnlyDeliveryNote(commerce.sku, purchasable)}</span>
+                      <span>{deliveryNote}</span>
                     </span>
                   ) : (
                   <span className="flex items-center gap-1.5 text-muted-foreground">
