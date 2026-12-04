@@ -48,6 +48,13 @@ describe("Product identifiers (feed + JSON-LD + page)", () => {
     }
   });
 
+  it("every second-hand product is a resold unit, so the used-container cancellation rule and the no-brand rule cover the same SKUs", () => {
+    // /refund-policy and /terms-and-conditions define a used container as "a product whose page
+    // states its condition as used" (owner decision 2026-12-04). That set must equal RESOLD_UNITS.
+    const secondHand = PRODUCT_COMMERCE.map((c) => c.sku).filter((sku): sku is string => !!sku && conditionFor(sku) !== "new");
+    expect(new Set(secondHand)).toEqual(new Set(Object.keys(RESOLD_UNITS)));
+  });
+
   it("the feed sends no GTIN and no MPN, and declares identifier_exists = no, on every item", async () => {
     const items = await feedItems();
     expect(items.size).toBeGreaterThan(0);
@@ -64,9 +71,12 @@ describe("Product identifiers (feed + JSON-LD + page)", () => {
     }
   });
 
-  it("the resold units in the feed today are exactly Cargo Container for Sale and Pink", async () => {
-    const resoldFed = [...(await feedItems()).keys()].filter((id) => !isOwnManufacture(id)).sort();
-    expect(resoldFed).toEqual(["POC-CC-FS", "POC-CSC-PINK"]);
+  it("Cargo Container for Sale and Pink are fed as resold units, and every resold unit in the feed is a listed one", async () => {
+    // Not an exact list: a PR that adds a held resold unit to the feed (e.g. #408, POC-SC-KRMG) must
+    // not have to edit this test. The brand rule for every fed item is checked in the test above.
+    const resoldFed = new Set([...(await feedItems()).keys()].filter((id) => !isOwnManufacture(id)));
+    for (const sku of ["POC-CC-FS", "POC-CSC-PINK"]) expect({ sku, fedAsResold: resoldFed.has(sku) }).toEqual({ sku, fedAsResold: true });
+    for (const sku of resoldFed) expect({ sku, listed: Object.prototype.hasOwnProperty.call(RESOLD_UNITS, sku) }).toEqual({ sku, listed: true });
   });
 
   it("page JSON-LD never sends the SKU as an mpn, and names brand + manufacturer only for our own products", () => {
