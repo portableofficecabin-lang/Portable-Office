@@ -179,10 +179,10 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * build: sellPrice(440000) = 519200, matching the owner-supplied ₹5,19,200 incl. 18% GST.
      *
      * SAME BASE PRICE AS POC-PC-MSPC, deliberately — it is the same cabin under its material
-     * name. Two identical fixed-price offers would read as duplicates in Google Shopping, so
-     * this SKU stays held out of the automated feed via merchantFeedPolicy.ts. It is fully
-     * purchasable on-site. Note the MS page still carries "Steel" in its feedTitle and copy
-     * from the (now reversed) consolidation — see the handover note before deploying. */
+     * name. The owner confirmed on 2026-12-04 that Steel Portable Cabin and MS Portable Cabin are
+     * the same product: Google gets ONE offer, under the already-submitted id POC-PC-MSPC, which
+     * now states this same 20 × 10 × 8.5 ft build. This SKU stays held out of the automated feed
+     * via merchantFeedPolicy.ts and stays fully purchasable on-site. */
     id: "46", sku: "POC-PC-STEEL", basePrice: 440000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Steel Portable Cabin",
     feedTitle: "Steel Portable Cabin 20ft x 10ft Insulated MS Frame for Site Offices | Portable Office Cabin",
@@ -203,15 +203,19 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
-    /* feedTitle carries "Steel Portable Cabin" since 2026-09-04: /products/steel-portable-cabin
-     * 301s to this page, so this is now the canonical page for that phrase too, and <title> IS
-     * <g:title> (productPageMeta.ts) — the two must stay identical. The OFFER is untouched:
-     * same <g:id> POC-PC-MSPC, same basePrice, same availability, so the feed history carries
-     * over. It is also 5 chars shorter than the title it replaces. */
+    /* THE PRICED BUILD (owner confirmation 2026-12-04: "Steel Portable Cabin and MS Portable Cabin
+     * are the same product. Keep one Merchant offer and preserve the existing submitted offer ID").
+     * The offer keeps <g:id> POC-PC-MSPC, basePrice 440000 and its availability, so the feed history
+     * carries over. What the price buys is the owner-supplied Steel Portable Cabin record of
+     * 2026-09-04 (id 46, commit 7bc756a8): ₹5,19,200 incl. 18% GST for the 20 ft × 10 ft × 8.5 ft
+     * (200 sq ft) build, and sellPrice(440000) = 519200 for both SKUs. size and material are that
+     * record's, word for word. Other sizes stay available as made-to-order work, quoted separately
+     * (products.ts id 11 "Other Sizes" row). <title> comes from productPageTitles.ts, so this
+     * feedTitle is the Shopping title and the Product JSON-LD name only. */
     id: "11", sku: "POC-PC-MSPC", basePrice: 440000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "MS Portable Cabin",
-    feedTitle: "MS Portable Cabin — Insulated Steel Site Office Cabin | Portable Office Cabin",
-    size: "Custom sizes", material: "1.5–2 mm MS Sheet, 30–50 mm Insulation", bestFor: "Site Offices",
+    feedTitle: "MS Portable Cabin 20ft x 10ft x 8.5ft Insulated Steel Site Office Cabin | Portable Office Cabin",
+    size: "20 ft × 10 ft × 8.5 ft (200 sq ft)", material: "Welded MS Frame, 1.5–2 mm MS Sheet, 30–50 mm Insulation", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
@@ -238,10 +242,13 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
+    /* "ISO" / "ISO-Grade" removed 2026-12-04. ISO is not a steel grade, and no record shows the
+     * unit's certification (docs/claims: the ISO/IS-grade rows). "Corrugated Steel" is what the
+     * spec row and the owner-approved website title (2026-11-30) already say. */
     id: "14", sku: "POC-SC-40HC", basePrice: 135000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Shipping Container GP",
-    feedTitle: "Shipping Container 20ft GP ISO Steel for Storage & Office Conversion | Portable Office Cabin",
-    size: "20 ft GP", material: "ISO-Grade Corrugated Steel", bestFor: "Storage & Office Conversion",
+    feedTitle: "Shipping Container 20ft GP Corrugated Steel for Storage & Office Conversion | Portable Office Cabin",
+    size: "20 ft GP", material: "Corrugated Steel", bestFor: "Storage & Office Conversion",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
@@ -277,17 +284,25 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Container Offices",
   },
   {
+    /* "IS-Standard" removed 2026-12-04: no record shows which Indian Standard the frame meets
+     * (claims inventory docs/claims/sitewide-claims-2026-11-26.md, E10 and the IS/ISO-grade rows).
+     * The frame is a welded mild steel frame, as the spec row says. */
     id: "21", sku: "POC-PC-OFFICE", basePrice: 285000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Office Portable Cabin",
     feedTitle: "Office Portable Cabin Insulated Mild Steel Frame for Site Offices | Portable Office Cabin",
-    size: "Custom sizes", material: "IS-Standard Mild Steel Frame", bestFor: "Site Offices",
+    size: "Custom sizes", material: "Mild Steel Frame", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
+    /* "IS 800" removed 2026-12-04 (owner brief: remove it wherever it appears unless evidence
+     * supports it). No design calculation, drawing or mill certificate on record shows the frame is
+     * designed to IS 800, which is a design code and not a steel grade. The claim has waited for that
+     * evidence since 2026-11-26 (docs/claims/sitewide-claims-2026-11-26.md, E10). The title and
+     * material now name only what the record supports: a modular steel frame with 3–5 mm sections. */
     id: "22", sku: "POC-LH-STAFF", basePrice: 250000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Prefab Labour Hutments & Staff Accommodation",
-    feedTitle: "Prefab Labour Hutment IS 800 Steel for Worker & Staff Accommodation | Portable Office Cabin",
-    size: "Custom sizes", material: "IS 800 Modular Steel Frame, 3–5mm", bestFor: "Worker Accommodation",
+    feedTitle: "Prefab Labour Hutment Modular Steel Frame for Worker & Staff Accommodation | Portable Office Cabin",
+    size: "Custom sizes", material: "Modular Steel Frame, 3–5 mm Sections", bestFor: "Worker Accommodation",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
@@ -337,8 +352,13 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   {
     id: "28", sku: "POC-SOC-SPOC", basePrice: 160000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Steel Office Container",
-    feedTitle: "Steel Office Container 10ft to 40ft Stackable for Site Offices | Portable Office Cabin",
-    size: "10ft to 40ft", material: "ISMC / RHS Steel Frame, PUF Insulated", bestFor: "Site Offices",
+    /* 2026-12-04: "10ft to 40ft" and "Stackable" taken out of the Shopping title, as the
+     * owner-approved website title already did (2026-11-30): one unit is priced, not a range.
+     * "PUF Insulated" became "Insulated Walls & Roof": the spec rows list PUF, EPS, glass wool or rock
+     * wool, so PUF alone is not established. `size` still shows the range until the owner states
+     * the length the price buys. */
+    feedTitle: "Steel Office Container with Insulated Walls & Roof for Site Offices | Portable Office Cabin",
+    size: "10ft to 40ft", material: "ISMC / RHS Steel Frame, Insulated Walls & Roof", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Site Office Containers",
   },
   {
@@ -353,7 +373,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     id: "37", sku: "POC-CSC-PINK", basePrice: 250000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Pink Cargo Storage Container",
     feedTitle: "Pink Cargo Storage Container 20ft x 8ft Used Shipping Container for Retail Kiosks & Cafes | Portable Office Cabin",
-    size: "20ft x 8ft x 8.5ft", material: "Corten Steel / Mild Steel (IS 2062)", bestFor: "Retail Kiosks & Cafes",
+    // "(IS 2062)" removed 2026-12-04: no mill certificate or record supports the grade (docs/claims E10).
+    size: "20ft x 8ft x 8.5ft", material: "Corten Steel / Mild Steel", bestFor: "Retail Kiosks & Cafes",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
     // Owner confirmed 2026-12-01: the listed price buys a second-hand container. Page chip only;
     // the feed's <g:condition> and the JSON-LD itemCondition come from src/data/productCondition.ts.
@@ -590,7 +611,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     id: "19", sku: "POC-SOC-MFR", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Site Office Container Manufacturers",
     feedTitle: "Site Office Container Manufacturing MS Frame for Project Offices | Portable Office Cabin",
-    size: "Custom sizes", material: "IS-Grade MS Frame, Insulated Panels", bestFor: "Project Offices",
+    // "IS-Grade" removed 2026-12-04: no record names the grade (docs/claims, IS/ISO-grade rows).
+    size: "Custom sizes", material: "MS Frame, Insulated Panels", bestFor: "Project Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Site Office Containers",
     note: "Capability page sold as the base custom-size site office at the owner-confirmed price (Aug 2026). Feed-blocked pending review.",
   },
@@ -613,7 +635,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   {
     id: "38", sku: "POC-SC-CARGO", basePrice: 145000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Cargo Shipping Container",
-    feedTitle: "Cargo Shipping Container Corten Steel ISO for Freight & Storage | Portable Office Cabin",
+    // "ISO" removed 2026-12-04 (no certification on record for the unit sold); "20ft" is its size.
+    feedTitle: "Cargo Shipping Container 20ft Corten Steel for Freight & Storage | Portable Office Cabin",
     size: "20 ft × 8 ft", material: "Corten Weathering Steel (2–4mm)", bestFor: "Freight & Storage",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },

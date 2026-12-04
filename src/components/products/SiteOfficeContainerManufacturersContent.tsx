@@ -59,12 +59,12 @@ const productTypes = [
 ];
 
 const technicalSpecs = [
-  ["Frame structure", "IS-grade MS sections, welded bracing, lifting hooks, and handling-ready base frame"],
+  ["Frame structure", "MS sections, welded bracing, lifting hooks, and handling-ready base frame"],
   ["Exterior cladding", "GI or MS sheets with anti-corrosive primer and PU / powder-coated finish"],
   ["Insulation", "PUF, rock wool, or glass wool sandwich panel systems"],
   ["Flooring", "MS base frame with cement board / marine plywood and vinyl, laminate, or tile finish"],
   ["Roof design", "Leak-proof insulated roof with self-draining slope and flashing details"],
-  ["Electrical", "IS-marked copper wiring, MCB DB, LED lights, fan points, AC provision, earthing"],
+  ["Electrical", "Copper wiring, MCB DB, LED lights, fan points, AC provision, earthing"],
 ];
 
 const fitOutOptions = [

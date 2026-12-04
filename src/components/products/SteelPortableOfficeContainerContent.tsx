@@ -37,7 +37,7 @@ const faqs = [
   { q: "What is the expected lifespan of a steel portable office container?", a: "Service life depends on upkeep, including triennial repainting and annual sealant inspection. Well-maintained units can be relocated across multiple projects." },
   { q: "How do steel portable offices compare to traditional brick-and-mortar site offices?", a: "Total project time is far shorter than for a brick-and-mortar site office, translating to faster mobilization and earlier revenue generation. The unit is relocatable rather than written off at the end of the project, and it produces far less onsite debris. The container listed on this page is sold at the single price shown above, inclusive of 18% GST." },
   { q: "What customization options are available?", a: "Full customization includes external branding (company colours, logo vinyls, ACP facades), internal partitioning with modular 75 mm panels, reinforced security doors for server rooms, and extensions like verandahs and canopies. Modules can be connected with common doors or weatherproof passages." },
-  { q: "What compliance and safety standards do these containers meet?", a: "Our units adhere to IS 800 for structural steel design, IS 732 for electrical installations, and NBC fire safety norms. Pre-dispatch quality checks include ultrasonic weld testing, insulation continuity verification, alignment checks, and simulated rain leakage testing." },
+  { q: "What compliance and safety standards do these containers meet?", a: "Our units adhere to IS 732 for electrical installations and NBC fire safety norms. Pre-dispatch quality checks include ultrasonic weld testing, insulation continuity verification, alignment checks, and simulated rain leakage testing." },
 ];
 
 export function SteelPortableOfficeContainerContent() {
@@ -317,7 +317,8 @@ export function SteelPortableOfficeContainerContent() {
           <div className="bg-muted/30 rounded-xl p-6 border border-border">
             <h3 className="font-semibold text-foreground mb-3">Standards Compliance</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>• IS 800 for structural steel design and fabrication</li>
+              {/* "IS 800 for structural steel design and fabrication" removed 2026-12-04: no record
+                  supports it (docs/claims/sitewide-claims-2026-11-26.md, E10). */}
               <li>• IS 732 for electrical installations</li>
               <li>• NBC fire safety norms (1-hour fire rating optional)</li>
             </ul>

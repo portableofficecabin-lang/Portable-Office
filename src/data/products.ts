@@ -755,20 +755,25 @@ export const products: Product[] = [
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
     slug: "ms-portable-cabin",
-    // Year-free since 2026-11-25 (product SEO pass): "for 2024–2025 buyers" dated the copy on every
-    // card that shows it (/products and all category grids) and in <g:description>; "price ranges"
-    // is gone too — this SKU is sold at one fixed GST-inclusive price.
-    description: "Mild steel (MS) portable cabins built in India: how they are constructed, standard sizes, applications, customisation options and installation guidance.",
-    shortDescription: "Insulated mild steel portable cabins: construction, sizes and uses",
+    // Year-free since 2026-11-25 (product SEO pass). Since 2026-12-04 the copy names the ONE build
+    // the fixed price buys. The owner confirmed that day that this SKU and Steel Portable Cabin
+    // (id 46) are the same product, so the priced build is id 46's owner-supplied 20 × 10 ft record
+    // (2026-09-04). The spec rows from "Priced Configuration" to "Paint System" are that record's
+    // rows, word for word. The size table that was here ("Popular Sizes") is now the made-to-order
+    // "Other Sizes" row, so the listing no longer reads as one price for four sizes.
+    description: "Insulated MS (mild steel) portable cabin, sold at one fixed price as the standard 20 ft × 10 ft × 8.5 ft build (200 sq ft): a welded MS frame, 1.5–2 mm MS sheet walls with 30–50 mm glass wool or rock wool insulation, a sloping insulated MS roof, a cement board floor with vinyl finish, aluminium sliding windows, an MS flush door and concealed wiring. Other sizes and layouts are made to order and quoted separately.",
+    shortDescription: "Insulated mild steel portable cabin, sold as the standard 20 × 10 × 8.5 ft build; other sizes made to order",
     specifications: [
-      { label: "Popular Sizes", value: "8x20 ft, 10x20 ft, 10x30 ft, 40x10 ft" },
-      { label: "Frame Material", value: "MS C-channel 75x40 mm or RHS 50x50x3 mm" },
-      { label: "Wall Panels", value: "1.5–2 mm MS sheet with 30–50 mm insulation" },
-      { label: "Roofing", value: "Sloping MS roof with insulation and EPDM waterproofing" },
-      { label: "Flooring", value: "18 mm cement board with 2 mm vinyl finish" },
-      { label: "Windows", value: "Aluminium sliding windows with tinted glass" },
-      { label: "Electrical", value: "6–10 points per 200 sq ft with MCB and LED lights" },
-      { label: "Paint System", value: "Epoxy zinc phosphate primer with PU top coat" },
+      { label: "Priced Configuration", value: "20 ft × 10 ft × 8.5 ft — 200 sq ft" },
+      { label: "Structural Frame", value: "Welded MS C-channel 75 × 40 mm or RHS 50 × 50 × 3 mm, galvanised C and Z purlins" },
+      { label: "Wall Panels", value: "1.5–2 mm MS sheet outside, 30–50 mm glass wool or rock wool insulation, interior finish sheet" },
+      { label: "Roof", value: "Sloping insulated MS roof with EPDM waterproofing" },
+      { label: "Flooring", value: "18 mm cement board base with 2 mm vinyl finish" },
+      { label: "Windows", value: "Aluminium sliding 3 × 4 ft, tinted glass, mosquito mesh on request" },
+      { label: "Doors", value: "MS flush door 3 × 7 ft with lock, handle and stopper" },
+      { label: "Electricals", value: "6–10 points per 200 sq ft, concealed wiring, MCB board, LED lights, modular switches" },
+      { label: "Paint System", value: "Epoxy zinc phosphate primer + PU topcoat, in the colour of your choice" },
+      { label: "Other Sizes", value: "8 × 20, 10 × 30 and 10 × 40 ft, or your own size and layout — made to order and quoted separately" },
       { label: "Applications", value: "Office, security, labour accommodation, toilet, classroom" },
     ],
     features: [
@@ -929,11 +934,12 @@ export const products: Product[] = [
     specifications: [
       { label: "Formats", value: "20 ft GP" },
       { label: "Primary Use", value: "Storage, site office, modular building, cargo support" },
-      { label: "Structure", value: "ISO-grade corrugated steel container shell" },
+      // "ISO-grade" and "certified" removed 2026-12-04: no record shows a grade or certification.
+      { label: "Structure", value: "Corrugated steel container shell" },
       { label: "Coverage", value: "Pan-India supply, delivery, and installation support" },
       { label: "Condition Options", value: "Used storage grade / wind-and-water tight / one-trip / converted" },
       { label: "Customization", value: "Doors, windows, insulation, electrical, plumbing, interior fit-out" },
-      { label: "Condition Options", value: "New and certified used 20 ft units — this listing is priced above" },
+      { label: "Condition Options", value: "New and used 20 ft units — this listing is priced above" },
       { label: "Applications", value: "Storage, offices, homes, cafés, accommodation, security cabins" },
     ],
     features: [
@@ -1062,10 +1068,11 @@ export const products: Product[] = [
     shortDescription: "Prefabricated site office containers for project offices, modular complexes, and turnkey workspace setups",
     specifications: [
       { label: "Popular Sizes", value: "10 ft / 20 ft / 40 ft / joined modular office blocks" },
-      { label: "Structure", value: "IS-grade MS frame with insulated wall and roof systems" },
+      // "IS-grade" / "IS-marked" removed 2026-12-04: no record names a grade or BIS mark.
+      { label: "Structure", value: "MS frame with insulated wall and roof systems" },
       { label: "Insulation", value: "PUF / rock wool / glass wool sandwich panel options" },
       { label: "Interior Options", value: "Workstations, partitions, toilet, pantry, storage, executive fit-out" },
-      { label: "Electrical", value: "MCB DB, IS-marked copper wiring, LED lights, AC provision" },
+      { label: "Electrical", value: "MCB DB, copper wiring, LED lights, AC provision" },
       { label: "Mobility", value: "Crane-liftable, transport-ready, reusable across projects" },
       { label: "Applications", value: "Construction, EPC, mining, logistics, real estate, government projects" },
     ],
@@ -1183,7 +1190,8 @@ export const products: Product[] = [
     shortDescription: "Prefab office cabin for fast deployment, daily comfort, and repeat relocation",
     specifications: [
       { label: "Popular Sizes", value: "10x8 ft, 20x8 ft, 20x10 ft, 30x10 ft, 40x10 ft" },
-      { label: "Frame", value: "IS-standard mild steel frame with welded joints" },
+      // "IS-standard" removed 2026-12-04: no record names the standard.
+      { label: "Frame", value: "Mild steel frame with welded joints" },
       { label: "Panels", value: "40–50 mm PUF or EPS insulated sandwich panels" },
       { label: "Flooring", value: "18 mm marine plywood with vinyl or cement board finish" },
       { label: "Windows", value: "uPVC or aluminium sliding windows" },
@@ -1210,16 +1218,21 @@ export const products: Product[] = [
     name: "Prefabricated Labour Hutments & Staff Accommodation",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
-    description: "Modular, factory-built labour hutments and staff accommodation for rapid deployment at construction sites, industrial plants, and infrastructure projects. Insulated sandwich panels, IS 800 compliant steel frames, and plug-and-play MEP fittings. G+1/G+2 configurations available.",
+    // 2026-12-04: "IS 800" removed everywhere (description, Structure row, features), and the
+    // Compliance row ("BOCW Act, NBC 2016, IS 456/800/875") removed from the listing. No record
+    // supports these standards claims (docs/claims/sitewide-claims-2026-11-26.md, E10). Spec rows
+    // are submitted to Google as product highlights and details, so an unsupported compliance row
+    // cannot stay there. `features` render on the page only: the BOCW/NBC and BS 476 lines stay
+    // there until the owner sends evidence or approves their removal.
+    description: "Modular, factory-built labour hutments and staff accommodation for rapid deployment at construction sites, industrial plants, and infrastructure projects. Insulated sandwich panels, modular steel frames, and plug-and-play MEP fittings. G+1/G+2 configurations available.",
     shortDescription: "Prefab worker dormitories & staff housing for construction and industrial projects",
     specifications: [
-      { label: "Structure", value: "IS 800 compliant modular steel frame, 3–5mm sections" },
+      { label: "Structure", value: "Modular steel frame, 3–5mm sections" },
       { label: "Panels", value: "40–60mm PUF/EPS insulated sandwich panels (0.4–0.5mm PPGI)" },
       { label: "Thermal Range", value: "-5°C to 50°C ambient" },
       { label: "Configurations", value: "G, G+1, G+2 dormitory and staff blocks" },
       { label: "Capacity", value: "8–24 persons per module (bunk bed layout)" },
       { label: "Installation", value: "Optional — on-site time depends on the number of units, the layout and site readiness" },
-      { label: "Compliance", value: "BOCW Act, NBC 2016, IS 456/800/875" },
     ],
     features: [
       "20–30% cheaper than traditional RCC/brick construction with 80% material recovery on relocation",
@@ -1227,7 +1240,7 @@ export const products: Product[] = [
       "Fire-retardant panels (BS 476 Class 1) with concealed FRLS wiring",
       "Cross-ventilation with MS grill windows, mosquito nets, and AC provisions",
       "Complete colony packages: dormitories, canteens, toilets, first-aid centres, security cabins",
-      "Compliant with BOCW Act, NBC 2016, and IS structural standards",
+      "Compliant with BOCW Act and NBC 2016",
     ],
     images: [labourHutmentsMain],
     price: 250000,
@@ -1427,7 +1440,8 @@ export const products: Product[] = [
       { label: "Delivery", value: "Dispatched within 7–15 working days; on-site placement depends on site readiness" },
     ],
     features: [
-      "ISMC/RHS structural steel framework — IS 800 compliant",
+      // "— IS 800 compliant" removed 2026-12-04: no record supports it (docs/claims E10).
+      "ISMC/RHS structural steel framework",
       "PUF/EPS/rock wool insulation for Indian climate extremes",
       "Factory-fitted electricals with MCB panel and LED lighting",
       "1.5-ton split AC provision maintaining 24–28°C indoors",
@@ -1735,11 +1749,13 @@ export const products: Product[] = [
     name: "Cargo Storage Containers Pink",
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    description: "Pink cargo storage containers — ISO shipping containers finished in vibrant pink shades for branding, retail pop-ups, cafés, offices, and modular buildings. Available in 20ft and 40ft sizes with full customisation.",
+    // "ISO shipping containers" → "steel shipping containers" 2026-12-04: no record shows a certification.
+    description: "Pink cargo storage containers — steel shipping containers finished in vibrant pink shades for branding, retail pop-ups, cafés, offices, and modular buildings. Available in 20ft and 40ft sizes with full customisation.",
     shortDescription: "Vibrant pink cargo containers for retail, cafés, offices, and branding — 20ft & 40ft sizes with full fit-out options.",
     specifications: [
       { label: "Sizes Available", value: "20ft x 8ft (this listing); 10ft / 40ft on quotation" },
-      { label: "Material", value: "Corten Steel or Mild Steel (IS 2062)" },
+      // "(IS 2062)" removed 2026-12-04: no mill certificate or record supports the grade.
+      { label: "Material", value: "Corten Steel or Mild Steel" },
       { label: "Paint System", value: "Epoxy primer + PU topcoat" },
       { label: "Colour Options", value: "RAL 3015 Light Pink, Pantone Hot Pink, Custom Brand Match" },
       { label: "Floor Load", value: "250–500 kg/sqm" },
@@ -1750,7 +1766,7 @@ export const products: Product[] = [
     features: [
       "Vibrant pink finish with UV-resistant marine-grade polyurethane topcoat",
       "40% more visual attention than standard grey or blue containers",
-      "Same ISO-grade structural strength as regular shipping containers",
+      "Same structural strength as regular shipping containers",
       "Available as shops, cafés, offices, homes, security cabins, and washroom blocks",
       "Customisable in RAL 3015, Pantone hot pink, or brand-matched shades",
       "This listing is a used (second-hand) 20 ft × 8 ft container, finished in pink",
@@ -1769,17 +1785,22 @@ export const products: Product[] = [
     name: "Cargo Shipping Container",
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    description: "Cargo shipping container — ISO standardized steel boxes for intermodal freight transport and modular building conversions. 20ft, 40ft, and 40ft High Cube units available for offices, homes, labour colonies, and site facilities across India.",
-    shortDescription: "ISO cargo shipping containers for freight, storage, and modular conversions — 20ft, 40ft & HC sizes with pan-India delivery.",
+    // "ISO standardized" / "ISO" removed from both descriptions 2026-12-04 (no CSC plate or certificate on
+    // record for the unit sold); the material named instead is the Material row below.
+    description: "Cargo shipping container — corten steel boxes for intermodal freight transport and modular building conversions. 20ft, 40ft, and 40ft High Cube units available for offices, homes, labour colonies, and site facilities across India.",
+    shortDescription: "Corten steel cargo shipping containers for freight, storage, and modular conversions — 20ft, 40ft & HC sizes with pan-India delivery.",
     specifications: [
       { label: "Size (L × W)", value: "20 ft × 8 ft" },
       { label: "Standard Sizes", value: "20 ft GP, 40 ft GP, 40 ft High Cube" },
-      { label: "Standards", value: "ISO 668, ISO 6346, CSC 1972" },
+      // "Standards: ISO 668, ISO 6346, CSC 1972" removed from the listing 2026-12-04: no CSC plate or
+      // certificate is on record for the unit sold. The page text explaining the standards stays.
       { label: "Material", value: "Corten Weathering Steel (2–4 mm sidewalls)" },
       { label: "20 ft Volume", value: "~33 m³ (1 TEU)" },
+      // The 20 ft payload row sits here so that the feed's six highlights (the first six rows) stay
+      // about the 20 ft unit sold, instead of promoting the 40 ft HC row when the Standards row went.
+      { label: "Max Payload (20 ft)", value: "28,280 kg" },
       { label: "40 ft Volume", value: "~67 m³ (2 TEU)" },
       { label: "40 ft HC Volume", value: "~76 m³" },
-      { label: "Max Payload (20 ft)", value: "28,280 kg" },
       { label: "Floor Load", value: "7.1 tons/m²" },
       { label: "Stacking", value: "Up to 9 high with twistlocks" },
     ],

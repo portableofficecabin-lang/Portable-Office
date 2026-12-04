@@ -35,7 +35,7 @@ export function LabourHutmentsStaffAccommodationContent() {
     { q: "How quickly can a 100-bed labour colony be installed?", a: "For a 100-bed G+1 modular labour hutment colony, your written quotation sets out factory preparation and site installation, which starts once civil work is ready. Work progresses parallel to main site mobilisation, saving valuable project time." },
     { q: "What does the labour hutment unit on this page cost?", a: "It is sold at the single price shown at the top of this page, inclusive of 18% GST, with transport and optional installation calculated at checkout from your delivery pincode. Full colony packages are sized to the brief — configuration, panel thickness, and amenities all change the build — so those are quoted separately. Either way, it carries the added benefit of reusability across 3–5 project sites." },
     { q: "Can labour hutments be relocated to another project site?", a: "Yes. Bolt-together assembly allows easy dismantling for transport and reinstallation at subsequent sites, making them highly cost-effective over multiple project cycles." },
-    { q: "What compliance standards do your labour hutments meet?", a: "Our structures comply with BOCW Act requirements, NBC 2016 fire safety and egress norms, IS 456/800/875 structural standards, and client-specific HSE requirements. Complete documentation including drawings, test certificates, and O&M manuals is provided." },
+    { q: "What compliance standards do your labour hutments meet?", a: "Our structures comply with BOCW Act requirements, NBC 2016 fire safety and egress norms, and client-specific HSE requirements. Complete documentation including drawings, test certificates, and O&M manuals is provided." },
     { q: "Do you offer multi-storey labour accommodation?", a: "Yes, we offer G+1 and G+2 configurations that maximise space on land-scarce urban sites. Multi-storey units use heavy-duty steel framing designed for Zone V earthquake compliance." },
     { q: "What is the design life of prefab labour hutments?", a: "Design life depends on specification and maintenance. The steel keeps a salvage value at end of life, panels can be individually replaced without full disassembly, and repainting is recommended every 3–5 years." },
     { q: "Can you supply integrated colony packages with canteen and toilets?", a: "Absolutely. We supply complete colony packages including dormitory blocks, staff quarters, prefab canteens (50–200 pax), first-aid centres, portable toilets, and security cabins — all from one location for uniform quality." },
@@ -130,7 +130,7 @@ export function LabourHutmentsStaffAccommodationContent() {
             {
               icon: Shield,
               title: "Structural System",
-              desc: "Heavy-duty modular steel framing (IS 800 compliant, 3–5mm sections). 40–50mm PUF/EPS insulated panels providing thermal insulation from -5°C to 50°C. GI/PPGI roofing with weather resistant specifications.",
+              desc: "Heavy-duty modular steel framing (3–5mm sections). 40–50mm PUF/EPS insulated panels providing thermal insulation from -5°C to 50°C. GI/PPGI roofing with weather resistant specifications.",
             },
             {
               icon: Settings,
@@ -279,7 +279,9 @@ export function LabourHutmentsStaffAccommodationContent() {
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
           {[
-            { title: "Structural Steel", specs: ["IS 2062 grade (Fy 250 MPa)", "Epoxy primer (80 microns) + PU topcoat (50 microns) for sturdy construction"] },
+            /* "IS 2062 grade (Fy 250 MPa)" replaced 2026-12-04 by the record's own frame row: no mill
+               certificate supports the grade (docs/claims/sitewide-claims-2026-11-26.md, E10). */
+            { title: "Structural Steel", specs: ["Modular steel frame, 3–5mm sections", "Epoxy primer (80 microns) + PU topcoat (50 microns) for sturdy construction"] },
             { title: "Wall Panels", specs: ["40–60mm EPS/PUF core (density 32–40 kg/m³)", "Thermal conductivity 0.022–0.028 W/mK", "0.4–0.5mm pre-painted GI sheets"] },
             { title: "Electrical", specs: ["Concealed 2.5 sqmm copper wiring", "ISI-marked switches, 6A MCBs", "20 lux minimum lighting levels"] },
             { title: "Plumbing", specs: ["CPVC/uPVC piping", "Standard sanitary fittings (Jaquar/equivalent)", "Hot water line readiness available"] },
@@ -434,7 +436,9 @@ export function LabourHutmentsStaffAccommodationContent() {
           <div>
             <h3 className="font-semibold text-foreground mb-3">Standards Compliance</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              {["BOCW Act requirements for worker housing", "NBC 2016 fire safety and egress norms", "IS 456/800/875 structural standards", "Client-specific HSE requirements"].map((item) => (
+              {/* "IS 456/800/875 structural standards" removed 2026-12-04: no record supports it
+                  (docs/claims/sitewide-claims-2026-11-26.md, E10). */}
+              {["BOCW Act requirements for worker housing", "NBC 2016 fire safety and egress norms", "Client-specific HSE requirements"].map((item) => (
                 <li key={item} className="flex items-start gap-2"><ClipboardCheck className="h-4 w-4 text-accent shrink-0 mt-0.5" />{item}</li>
               ))}
             </ul>
