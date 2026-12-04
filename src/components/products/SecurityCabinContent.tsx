@@ -79,7 +79,7 @@ export function SecurityCabinContent() {
           <div className="space-y-4 text-muted-foreground leading-relaxed">
             {/* What this page sells, from its own record; its size is not stated, so the buyer confirms it first. */}
             <p>
-              The security cabin sold on this page is an MS steel guard cabin with PUF insulation{listedPrice ? `, listed at a fixed ${listedPrice} including GST` : ""}. Our cabins run from 3 ft × 3 ft kiosks to 10 ft × 8 ft multi-person cabins, so call or WhatsApp us to confirm the size and fittings this price covers before you order; then add it to your cart, enter the gate&apos;s PIN code at checkout and pay online. {DELIVERY_SENTENCES} Every model is in our{" "}
+              The security cabin sold on this page is an MS steel guard cabin with PUF insulation{listedPrice ? `, listed at a fixed ${listedPrice} including GST` : ""}. Its size and fittings are not stated on this listing, so call or WhatsApp us to confirm what this price covers before you order; then add it to your cart, enter the gate&apos;s PIN code at checkout and pay online. {DELIVERY_SENTENCES} Every model is in our{" "}
               <Link href="/products/category/security-cabins" className="font-medium text-accent hover:underline">security cabins</Link>{" "}
               range.
             </p>
