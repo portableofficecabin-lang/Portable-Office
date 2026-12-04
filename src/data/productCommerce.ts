@@ -268,8 +268,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     /**
      * ENQUIRY-ONLY FROM 2026-12-04 (owner): "make MSCO enquiry-only until we verify the outside
      * dimensions and fittings of the ₹2,83,200 offer". priceConfirmed is false, so isPurchasable()
-     * and feedEligible() both refuse this SKU: the page shows Request a Quote instead of a price and
-     * Add to Cart, its JSON-LD carries no offer, and the cart and the Razorpay order route (both via
+     * and feedEligible() both refuse this SKU: the page shows "Contact us for pricing" instead of a
+     * price and Add to Cart, its JSON-LD carries no offer, and the cart and the Razorpay order route (both via
      * computeTotals) refuse to charge for it. basePrice is kept unchanged so the sale can be restored
      * by setting priceConfirmed back to true, together with the verified size, once the unit is checked.
      *
