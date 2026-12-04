@@ -224,11 +224,12 @@ export function generateSizeVariantProductSchema(
     url: variantUrl(family, variant),
     ...(gallery.length > 0 ? { image: gallery } : {}),
     sku: variant.sku,
-    /* No GTIN exists for a made-to-order steel structure, so identity is brand + part
-     * number, and the part number is the SKU — the same convention every other product
-     * page on this site already uses. `variant.mpn` is here for the day a genuine
-     * manufacturer part number exists; it is never fabricated. */
-    mpn: variant.mpn ?? variant.sku,
+    /* No GTIN exists for a made-to-order steel structure, and no manufacturer part number is
+     * assigned, so identity is brand + SKU. The SKU is the website's own code, NOT a
+     * manufacturer part number, so it is never sent as `mpn` (the Merchant feed says the same
+     * with identifier_exists = no; see src/data/productIdentifiers.ts). `variant.mpn` is emitted
+     * only on the day a genuine manufacturer part number exists; it is never fabricated. */
+    ...(variant.mpn ? { mpn: variant.mpn } : {}),
     brand: { "@type": "Brand", name: family.brand },
     manufacturer: { "@type": "Organization", name: family.brand, url: SITE_URL },
     material: family.material,
