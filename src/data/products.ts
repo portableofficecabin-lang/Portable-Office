@@ -937,7 +937,10 @@ export const products: Product[] = [
       { label: "Applications", value: "Storage, offices, homes, cafés, accommodation, security cabins" },
     ],
     features: [
-      "20 ft, 40 ft, and high cube containers available",
+      // 2026-12-04: was "20 ft, 40 ft, and high cube containers available". The fixed price buys the
+      // 20 ft GP unit (commerce size "20 ft GP"); other formats are quoted separately (same wording as
+      // POC-CC-FS, owner 2026-12-03). The SKU code keeps "40HC" because it is the item's identity.
+      "This listing is one 20 ft GP container; 40 ft GP, 40 ft High Cube, and other formats are quoted separately",
       "Suitable for storage, offices, labour blocks, and modular buildings",
       "Available in used, one-trip, and converted grades",
       "Delivery and installation support across major Indian cities",
