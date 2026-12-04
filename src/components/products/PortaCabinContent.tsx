@@ -3,7 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { TechnicalSpecsPreset } from "./TechnicalSpecsPreset";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
-import { TRANSIT_WORKING_DAYS, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
 
 /**
  * `offer` is present when the CURRENT product page is purchasable (passed in by
@@ -466,7 +466,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
             </thead>
             <tbody>
               {[
-                { phase: "Manufacturing", duration: `Dispatched within ${DISPATCH_WORKING_DAYS_TEXT} working days` },
+                { phase: "Manufacturing", duration: `Dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days` },
                 { phase: "Transport", duration: `${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days (by delivery zone)` },
                 { phase: "Installation", duration: "Optional — added at checkout" },
               ].map((row, i) => (
@@ -634,7 +634,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
             },
             {
               q: "How soon can Portable Office Cabin deliver?",
-              a: `Standard models are dispatched within ${DISPATCH_WORKING_DAYS_TEXT} working days of order confirmation, plus ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit depending on your delivery zone. If you need a unit sooner, ask our team before you order — express delivery is not a checkout option. Custom builds follow the timeline in your written quotation.`,
+              a: `Standard models are dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days of order confirmation, plus ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit depending on your delivery zone. If you need a unit sooner, ask our team before you order — express delivery is not a checkout option. Custom builds follow the timeline in your written quotation.`,
             },
           ].map((faq, i) => (
             <AccordionItem key={i} value={`faq-${i}`} className="bg-card border border-border rounded-xl px-6">

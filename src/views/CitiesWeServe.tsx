@@ -33,7 +33,7 @@ import {
 import {
   SHIPPING_ZONES,
   deliveryEstimate,
-  DISPATCH_WORKING_DAYS_TEXT,
+  DISPATCH_WORKING_DAYS,
 } from "@/data/shippingZones";
 import { formatINR } from "@/lib/pricing/gst";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
@@ -109,7 +109,7 @@ export default function CitiesWeServe() {
               },
               {
                 icon: Clock,
-                title: `Dispatch in ${DISPATCH_WORKING_DAYS_TEXT} working days`,
+                title: `Dispatch in ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`,
                 desc: "Manufacturing and quality checks happen first; transit time then depends on your zone below.",
               },
             ].map((item, i) => (

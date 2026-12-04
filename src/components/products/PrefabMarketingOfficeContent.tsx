@@ -36,7 +36,7 @@ export const PREFAB_MARKETING_OFFICE_FAQS: { question: string; answer: string }[
   {
     question: "How long does assembly take?",
     answer:
-      "On-site assembly time depends on the layout — a single hall or a full multi-room gallery — and on site readiness. Units bought online are dispatched within 7 working days; other specifications follow the timeline in your written quotation.",
+      "On-site assembly time depends on the layout — a single hall or a full multi-room gallery — and on site readiness. Units bought online are dispatched within 7–15 working days; other specifications follow the timeline in your written quotation.",
   },
   {
     question: "Does it need a foundation?",

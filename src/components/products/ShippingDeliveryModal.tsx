@@ -30,7 +30,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  DISPATCH_WORKING_DAYS_TEXT,
+  DISPATCH_WORKING_DAYS,
   INSTALLATION_NOT_COVERED,
   INSTALLATION_SCOPE,
   TRANSIT_WORKING_DAYS,
@@ -58,7 +58,7 @@ function InfoItem({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
  * described by PIN-code prefix (FREE_DELIVERY_PIN_PREFIXES_TEXT, how checkout assigns them),
  * never by distance.
  */
-const DISPATCH = `${DISPATCH_WORKING_DAYS_TEXT} working days`;
+const DISPATCH = `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`;
 
 /**
  * Lines shown in EVERY mode. The modal used to promise "GPS shipment tracking provided for all

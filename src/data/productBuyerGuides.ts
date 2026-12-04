@@ -1,8 +1,8 @@
 import { COMPANY } from "@/lib/company";
 import {
+  DISPATCH_WORKING_DAYS,
   DELIVERY_WORKING_DAYS,
   INSTALLATION_NOT_COVERED,
-  DISPATCH_WORKING_DAYS_TEXT,
 } from "@/data/shippingZones";
 
 /**
@@ -59,7 +59,7 @@ export interface ProductBuyerGuide {
   quote: { heading: string; text: string };
 }
 
-const dispatch = `${DISPATCH_WORKING_DAYS_TEXT} working days`;
+const dispatch = `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`;
 const doorToDoor = `${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} working days`;
 const foundationNotCovered = INSTALLATION_NOT_COVERED[0];
 const factoryRegion = COMPANY.addresses.tamilNaduFactory.region;

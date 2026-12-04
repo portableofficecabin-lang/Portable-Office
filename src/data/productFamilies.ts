@@ -352,7 +352,7 @@ function unpricedContainerOfficeSize(
     basePricePaise: undefined,
     priceConfirmed: false,
     availability: "in_stock",
-    // Not sold online, so the online door-to-door window (8–17 working days) does not apply (owner, 2026-10-19).
+    // Not sold online, so the online door-to-door window (8–25 working days) does not apply (owner, 2026-10-19).
     leadTime: "Set out in your written quotation",
     additionalImages: [],
     specifications: [],

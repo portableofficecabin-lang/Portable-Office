@@ -7,7 +7,7 @@ import cabinPortableSite from "@/assets/products/cabin-portable-site.webp";
 import cabinPortableOffice from "@/assets/products/cabin-portable-office.webp";
 import cabinPortableContainer from "@/assets/products/cabin-portable-container.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
-import { FREE_DELIVERY_PIN_PREFIXES_TEXT, TRANSIT_WORKING_DAYS, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, FREE_DELIVERY_PIN_PREFIXES_TEXT, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
 
 export function CabinPortableContent() {
   return (
@@ -213,7 +213,7 @@ export function CabinPortableContent() {
 
         <h3 className="text-xl font-semibold text-foreground mb-3">Delivery timelines:</h3>
         <ul className="space-y-2 text-muted-foreground">
-          <li className="flex items-start gap-2"><Clock className="w-4 h-4 text-primary mt-0.5 shrink-0" /> Standard 20 ft cabin bought online: dispatched within 7 working days of order confirmation</li>
+          <li className="flex items-start gap-2"><Clock className="w-4 h-4 text-primary mt-0.5 shrink-0" /> Standard 20 ft cabin bought online: dispatched within 7–15 working days of order confirmation</li>
           <li className="flex items-start gap-2"><Clock className="w-4 h-4 text-primary mt-0.5 shrink-0" /> Customized conference or training room cabins: timeline set out in your written quotation</li>
         </ul>
       </section>
@@ -430,7 +430,7 @@ export function CabinPortableContent() {
             <Zap className="w-8 h-8 text-primary mb-3" />
             <h3 className="font-semibold text-foreground mb-2 text-sm">Speed Benefits</h3>
             <ul className="space-y-1.5 text-xs text-muted-foreground">
-              <li>• Dispatch: within 7 working days of order confirmation</li>
+              <li>• Dispatch: within 7–15 working days of order confirmation</li>
               <li>• On-site installation: optional, added at checkout</li>
               <li>• No weather-dependent curing</li>
             </ul>
@@ -602,7 +602,7 @@ export function CabinPortableContent() {
             { q: "Is permission required from local authorities?", a: "Temporary structures under 200 sqm often need minimal permissions. For placements exceeding one year, check with local panchayat or municipal authorities." },
             { q: "Can cabins be air-conditioned?", a: "Yes, portable cabins come with pre-provisioned AC points and electrical capacity for split AC units." },
             { q: "What about fire safety?", a: "Fire-retardant panels and compliant electrical systems are available on request to meet safety norms." },
-            { q: "How do delivery timelines vary?", a: `Standard units bought online are dispatched within ${DISPATCH_WORKING_DAYS_TEXT} working days of order confirmation, plus ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit depending on your delivery zone; checkout shows the delivery estimate for your PIN code.` },
+            { q: "How do delivery timelines vary?", a: `Standard units bought online are dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days of order confirmation, plus ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit depending on your delivery zone; checkout shows the delivery estimate for your PIN code.` },
             { q: "Why buy a portable cabin outright?", a: "Outright purchase makes the cabin a company asset: it pays for itself through reuse across 3-5 projects, can be refitted internally between deployments, and gives you full control over customization and relocation." },
           ].map((faq, idx) => (
             <AccordionItem key={idx} value={`faq-${idx}`} className="border border-border/40 rounded-xl px-4 bg-card">
@@ -629,7 +629,7 @@ export function CabinPortableContent() {
           </ul>
         </div>
         <p className="text-muted-foreground leading-relaxed">
-          Standard units bought online are dispatched within 7 working days, so early confirmation helps align manufacturing and logistics with your project milestones. Send your enquiry today to ensure your site offices, accommodation, and utility units are ready when you need them.
+          Standard units bought online are dispatched within 7–15 working days, so early confirmation helps align manufacturing and logistics with your project milestones. Send your enquiry today to ensure your site offices, accommodation, and utility units are ready when you need them.
         </p>
       </section>
     </div>

@@ -633,7 +633,7 @@ export const CITY_PAGES: CityPage[] = [
 
     faqs: [
       { question: "What is the price of a container office in Jigani?", answer: "The price depends on the size, insulation type, interior finish, and add-ons you choose. A basic cabin costs much less than a fully furnished AC office container. Contact us with your requirement and we will share an exact, itemised quotation." },
-      { question: "How long does it take to deliver a container office in Jigani?", answer: "Standard cabins bought online are dispatched within 7 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Customized container offices follow the timeline in your written quotation. Delivery and installation at your Jigani site are handled by our team." },
+      { question: "How long does it take to deliver a container office in Jigani?", answer: "Standard cabins bought online are dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Customized container offices follow the timeline in your written quotation. Delivery and installation at your Jigani site are handled by our team." },
       { question: "Can I rent a container office instead of buying one?", answer: "Yes. We offer container offices on rent for project-based requirements. This is a popular option for construction companies and contractors working on short-term projects in and around Jigani." },
       { question: "Do container offices get hot in summer?", answer: "No. Our cabins are built with insulated panels (PUF/EPS/Rockwool) that keep the interior significantly cooler. With AC provision, the cabin stays comfortable throughout the year." },
       { question: "Can the container office be shifted to another site later?", answer: "Absolutely. Portability is one of the biggest advantages. The cabin can be lifted, loaded onto a truck, and relocated to any new site whenever needed." },
@@ -2581,7 +2581,7 @@ export const CITY_PAGES: CityPage[] = [
 
     faqs: [
       { question: "How much does a container office cost in Bommasandra?", answer: "Pricing depends on size, insulation, interiors, and add-ons. A basic site cabin is very economical, while fully furnished AC offices cost more. Share your requirement and we will send an exact, no-obligation quotation." },
-      { question: "How quickly can you deliver to Bommasandra?", answer: "Standard cabins bought online are dispatched within 7 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Customized offices follow the timeline in your written quotation. Bommasandra's location on Hosur Road makes transport and installation quick and easy for our team." },
+      { question: "How quickly can you deliver to Bommasandra?", answer: "Standard cabins bought online are dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Customized offices follow the timeline in your written quotation. Bommasandra's location on Hosur Road makes transport and installation quick and easy for our team." },
       { question: "Is renting available instead of buying?", answer: "Yes. Rental container offices are available for project-based needs — a popular choice for contractors and companies with temporary requirements in the industrial area." },
       { question: "Will the cabin stay cool in summer?", answer: "Yes. Insulated PUF/EPS/Rockwool panels keep the interior noticeably cooler than outside. With the AC provision we include, the cabin remains comfortable in every season." },
       { question: "Can I move the office to a different site later?", answer: "Of course. That is the core benefit of a container office — it can be lifted onto a truck and relocated to any new site whenever your project moves." },
@@ -3296,7 +3296,7 @@ export const CITY_PAGES: CityPage[] = [
       },
       {
         title: "Dispatch and delivery",
-        text: "Transportation and placement are coordinated according to the agreed responsibilities and the site's access conditions. Standard portable cabins bought online are dispatched within 7 working days of order confirmation; specialized, larger or customised cabins follow the timeline in your written quotation, and final delivery dates are confirmed when the order is accepted.",
+        text: "Transportation and placement are coordinated according to the agreed responsibilities and the site's access conditions. Standard portable cabins bought online are dispatched within 7–15 working days of order confirmation; specialized, larger or customised cabins follow the timeline in your written quotation, and final delivery dates are confirmed when the order is accepted.",
       },
     ],
 
@@ -3314,7 +3314,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         question: "How long does container office manufacturing take?",
         answer:
-          "Standard cabins bought online are dispatched within 7 working days of order confirmation. Custom cabins follow the timeline in your written quotation.",
+          "Standard cabins bought online are dispatched within 7–15 working days of order confirmation. Custom cabins follow the timeline in your written quotation.",
       },
       {
         question: "Are container offices suitable for Mysore's monsoon?",
@@ -5185,7 +5185,7 @@ export const CITY_PAGES: CityPage[] = [
 
     faqs: [
       { question: "What does a container office cost in Doddaballapura?", answer: "It depends on the size, insulation, interior finish, and add-ons. Basic site cabins are very affordable, while furnished AC offices cost more. Send us your requirement and we will share an exact, itemised quotation." },
-      { question: "How soon can you deliver to Doddaballapura?", answer: "Standard cabins bought online are dispatched within 7 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Customized offices follow the timeline in your written quotation. Doddaballapura's highway connectivity makes transport straightforward for our team." },
+      { question: "How soon can you deliver to Doddaballapura?", answer: "Standard cabins bought online are dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Customized offices follow the timeline in your written quotation. Doddaballapura's highway connectivity makes transport straightforward for our team." },
       { question: "Can I take a container office on rent?", answer: "Yes. Rental units are available for project-based requirements — ideal for contractors and companies working on temporary sites in North Bengaluru." },
       { question: "Will the cabin be comfortable in summer?", answer: "Yes. The insulated panels significantly reduce interior heat, and with the built-in AC provision the cabin stays comfortable throughout the year." },
       { question: "Can the office be relocated later?", answer: "Absolutely — that is the biggest advantage. The cabin can be loaded onto a truck and moved to any new location whenever your project shifts." },
@@ -5833,7 +5833,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         question: "How long does manufacturing and delivery take?",
         answer:
-          "Manufacturing typically depends on cabin size, design, quantity and material availability. Standard cabins bought online are dispatched within 7 working days of order confirmation, while larger or customised projects can require additional time. The confirmed manufacturing and delivery schedule will be stated in the quotation.",
+          "Manufacturing typically depends on cabin size, design, quantity and material availability. Standard cabins bought online are dispatched within 7–15 working days of order confirmation, while larger or customised projects can require additional time. The confirmed manufacturing and delivery schedule will be stated in the quotation.",
       },
       {
         question: "Are container offices suitable for wind-farm sites around Radhapuram?",
@@ -6608,7 +6608,7 @@ export const CITY_PAGES: CityPage[] = [
     whyIntro:
       "A masonry site office ties up capital, needs approvals, and cannot follow you when the project moves. On a leased SIPCOT plot with a running production line next door, that is a poor fit. A container office answers all of it at once:",
     whyBullets: [
-      { title: "Far less time on site", text: "Standard cabins bought online are dispatched within 7 working days of order confirmation. Custom builds follow the timeline in your written quotation." },
+      { title: "Far less time on site", text: "Standard cabins bought online are dispatched within 7–15 working days of order confirmation. Custom builds follow the timeline in your written quotation." },
       { title: "Built for Hosur's climate", text: "PUF or rockwool insulated panels with a weatherproof roof keep interiors workable through the peak summer months, and every cabin is wired with AC provision as standard." },
       { title: "Relocatable capital", text: "When a contract ends or the plant expands, the office is lifted onto a trailer and moved with you. Nothing is written off." },
       { title: "Zero disruption to production", text: "No foundation work, no wet construction, no debris and no shutdown of the adjacent bay while the cabin is installed." },
@@ -6700,7 +6700,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     faqs: [
-      { question: "How long does it take to get a container office in SIPCOT Hosur?", answer: "Standard cabins bought online are dispatched within 7 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Custom-built offices follow the timeline in your written quotation. Because our factory is in the Hosur belt itself, transport time into SIPCOT is short." },
+      { question: "How long does it take to get a container office in SIPCOT Hosur?", answer: "Standard cabins bought online are dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Custom-built offices follow the timeline in your written quotation. Because our factory is in the Hosur belt itself, transport time into SIPCOT is short." },
       { question: "What does a container office cost in Hosur?", answer: "It depends on the size, insulation, interior finish and add-ons you choose — a basic security cabin and a fully furnished AC admin block are very different builds. Send us your requirement and we will share an exact, itemised quotation. Standard listed cabins can also be bought outright online at a fixed, GST-inclusive price." },
       { question: "Do I need a foundation or civil work?", answer: "No. A level, firm surface is enough. On soft ground we recommend simple concrete pedestals or plinth blocks, and our team will advise you on site preparation before delivery." },
       { question: "Is a container office comfortable in Hosur's summer?", answer: "Yes, when it is insulated properly. Our PUF and rockwool panels with a weatherproof roof significantly reduce heat gain, and every cabin is wired with AC provision as standard." },
@@ -6897,7 +6897,7 @@ export const CITY_PAGES: CityPage[] = [
     faqs: [
       {
         question: "How soon can I get one?",
-        answer: "A standard unit bought online is dispatched within 7 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Built to your spec, the timeline is set out in your written quotation.",
+        answer: "A standard unit bought online is dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Built to your spec, the timeline is set out in your written quotation.",
       },
       {
         question: "Do I have to do any civil work first?",
@@ -7109,7 +7109,7 @@ export const CITY_PAGES: CityPage[] = [
     faqs: [
       {
         question: "How quickly can one reach my site?",
-        answer: "A standard unit bought online is dispatched within 7 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Built to your specification, the timeline is set out in your written quotation.",
+        answer: "A standard unit bought online is dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Built to your specification, the timeline is set out in your written quotation.",
       },
       {
         question: "Will transport to Krishnagiri cost a lot?",
@@ -7332,7 +7332,7 @@ export const CITY_PAGES: CityPage[] = [
     faqs: [
       {
         question: "How fast can you deliver?",
-        answer: "A standard unit bought online is dispatched within 7 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Built to your specification, the timeline is set out in your written quotation.",
+        answer: "A standard unit bought online is dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Built to your specification, the timeline is set out in your written quotation.",
       },
       {
         question: "Will it pass a customer audit?",
@@ -7576,7 +7576,7 @@ export const CITY_PAGES: CityPage[] = [
       },
       {
         question: "How soon can I get one?",
-        answer: "A standard unit bought online is dispatched within 7 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Built to your specification, the timeline is set out in your written quotation.",
+        answer: "A standard unit bought online is dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Built to your specification, the timeline is set out in your written quotation.",
       },
       {
         question: "Can I move it later if the layout changes?",
@@ -8160,7 +8160,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         question: "How long does it take to manufacture a container office?",
         answer:
-          "Standard configurations bought online are dispatched within 7 working days of order confirmation. Custom cabins, large project office setups and special industrial specifications follow the timeline in your written quotation. Transportation and site installation are scheduled separately.",
+          "Standard configurations bought online are dispatched within 7–15 working days of order confirmation. Custom cabins, large project office setups and special industrial specifications follow the timeline in your written quotation. Transportation and site installation are scheduled separately.",
       },
       {
         question: "Can a portable office cabin be installed inside Mettur Thermal Power Station or an industrial plant?",
@@ -9155,7 +9155,7 @@ export const CITY_PAGES: CityPage[] = [
       },
       {
         title: "Transportation and installation",
-        text: "The completed cabin is transported to the project site. Crane unloading, placement, site preparation and utility connections are handled according to the agreed scope. Standard cabins bought online are dispatched within 7 working days of order confirmation; larger custom projects follow the timeline in your written quotation.",
+        text: "The completed cabin is transported to the project site. Crane unloading, placement, site preparation and utility connections are handled according to the agreed scope. Standard cabins bought online are dispatched within 7–15 working days of order confirmation; larger custom projects follow the timeline in your written quotation.",
       },
     ],
 
@@ -9168,7 +9168,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         question: "How long does delivery take?",
         answer:
-          "Standard portable office cabins bought online are dispatched within 7 working days of order confirmation. Customized larger cabins follow the timeline in your written quotation.",
+          "Standard portable office cabins bought online are dispatched within 7–15 working days of order confirmation. Customized larger cabins follow the timeline in your written quotation.",
       },
       {
         question: "Can I rent a container office in Hoskote?",
@@ -10737,7 +10737,7 @@ export const CITY_PAGES: CityPage[] = [
       },
       {
         title: "Transportation and placement",
-        text: "The cabin is transported to the project location, with unloading and placement arranged as agreed. Standard cabins bought online are dispatched within 7 working days of order confirmation; larger or more complex cabins follow the timeline in your written quotation.",
+        text: "The cabin is transported to the project location, with unloading and placement arranged as agreed. Standard cabins bought online are dispatched within 7–15 working days of order confirmation; larger or more complex cabins follow the timeline in your written quotation.",
       },
     ],
 
@@ -10755,7 +10755,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         question: "How long does manufacturing take?",
         answer:
-          "Standard cabins bought online are dispatched within 7 working days of order confirmation. For other orders, the confirmed delivery schedule depends on order specifications, production capacity and logistics.",
+          "Standard cabins bought online are dispatched within 7–15 working days of order confirmation. For other orders, the confirmed delivery schedule depends on order specifications, production capacity and logistics.",
       },
       {
         question: "Are insulated container offices suitable for Tumkur weather?",
@@ -17167,7 +17167,7 @@ export const CITY_PAGES: CityPage[] = [
       },
       {
         title: "Order confirmation and manufacturing",
-        text: "Fabrication begins after acceptance of the quotation, drawings and applicable commercial terms. Standard portable office cabins bought online are dispatched within 7 working days of order confirmation; larger customized cabins and modular arrangements follow the timeline in your written quotation.",
+        text: "Fabrication begins after acceptance of the quotation, drawings and applicable commercial terms. Standard portable office cabins bought online are dispatched within 7–15 working days of order confirmation; larger customized cabins and modular arrangements follow the timeline in your written quotation.",
       },
       {
         title: "Inspection and dispatch",
@@ -17213,7 +17213,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         question: "What is the typical manufacturing time?",
         answer:
-          "Standard portable office cabins bought online are dispatched within 7 working days of order confirmation. Transport and unloading are assessed separately for each site.",
+          "Standard portable office cabins bought online are dispatched within 7–15 working days of order confirmation. Transport and unloading are assessed separately for each site.",
       },
       {
         question: "Can a G+1 portable cabin be installed on a small site?",
@@ -32411,7 +32411,7 @@ export const CITY_PAGES: CityPage[] = [
       {
         question: "How long does it take to manufacture and deliver a container office to Chennai?",
         answer:
-          "Standard cabins bought online are dispatched within 7 working days of order confirmation. Larger or highly customised projects follow the timeline in your written quotation. Transportation and site installation schedules are confirmed separately.",
+          "Standard cabins bought online are dispatched within 7–15 working days of order confirmation. Larger or highly customised projects follow the timeline in your written quotation. Transportation and site installation schedules are confirmed separately.",
       },
       {
         question: "Are container offices suitable for coastal locations such as Ennore and Kattupalli?",
@@ -69937,7 +69937,7 @@ export const CITY_PAGES: CityPage[] = [
         ],
         placement: "afterSolutions",
       },
-      // SEO pass 2026-11-22: /shipping and src/data/shippingZones.ts (DISPATCH_WORKING_DAYS 7 since 2026-12-04; zone-2 =
+      // SEO pass 2026-11-22: /shipping and src/data/shippingZones.ts (DISPATCH_WORKING_DAYS 7–15; zone-2 =
       // Tamil Nadu outside the 635 free zone, 2–4 working days transit; unloading / installation optional
       // and separate; foundation and civil work quoted separately; custom orders and rentals by quotation).
       {
@@ -69948,7 +69948,7 @@ export const CITY_PAGES: CityPage[] = [
         bullets: [
           {
             title: "Standard cabins bought online",
-            text: "dispatched within 7 working days of order confirmation and payment, with an estimated 2–4 working days in transit to Zone 2. The transport charge for your PIN code is shown at checkout before you pay.",
+            text: "dispatched within 7–15 working days of order confirmation and payment, with an estimated 2–4 working days in transit to Zone 2. The transport charge for your PIN code is shown at checkout before you pay.",
           },
           {
             title: "Custom cabins, multi-module orders and hire",
@@ -69997,7 +69997,7 @@ export const CITY_PAGES: CityPage[] = [
         // SEO pass 2026-11-22: the published dispatch window and Zone 2 transit (/shipping) added before
         // the brief's answer, which follows unchanged.
         answer:
-          "Standard cabins bought online are dispatched within 7 working days of order confirmation and payment, and transit to Virudhunagar district adds an estimated 2–4 working days. For custom cabins and hire, share the module list, site and target dates. Availability, hire terms and delivery schedules depend on the selected configuration and site readiness.",
+          "Standard cabins bought online are dispatched within 7–15 working days of order confirmation and payment, and transit to Virudhunagar district adds an estimated 2–4 working days. For custom cabins and hire, share the module list, site and target dates. Availability, hire terms and delivery schedules depend on the selected configuration and site readiness.",
       },
       // SEO pass 2026-11-22: two new questions answered only from /shipping, /products/portable-cabin and
       // the disclaimer's premises statement.

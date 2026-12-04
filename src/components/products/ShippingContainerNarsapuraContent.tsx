@@ -26,7 +26,7 @@ const serviceAreas: { area: string; href?: string }[] = [
 ];
 
 const highlights = [
-  { icon: Truck, title: "7-Working-Day Dispatch", desc: "Bought online: dispatched from our Tamil Nadu factory near Hosur to Narsapura Industrial Area" },
+  { icon: Truck, title: "7–15 Working-Day Dispatch", desc: "Bought online: dispatched from our Tamil Nadu factory near Hosur to Narsapura Industrial Area" },
   { icon: Factory, title: "KIADB Plot Ready", desc: "Customized for KIADB plot specifications with minimal site preparation on PCC pads" },
   { icon: Shield, title: "Corten Steel Build", desc: "350 MPa yield strength with anti-corrosive epoxy paint for Kolar's climate" },
   { icon: Thermometer, title: "Climate Resistant", desc: "Handles 37°C summer peaks and heavy monsoon rains better than temporary alternatives" },
@@ -68,7 +68,7 @@ const solutions = [
 
 const faqs = [
   { q: "What shipping container sizes are available for Narsapura Industrial Area?", a: "We supply 10 ft, 20 ft, 40 ft GP, and 40 ft High Cube containers — both new and used. Custom-built units with partitions, roller shutters, and PUF insulation are also available for KIADB plots." },
-  { q: "How quickly can you deliver containers to Narsapura?", a: "The standard unit bought online is dispatched within 7 working days of order confirmation from our Tamil Nadu factory near Hosur, just off the Bengaluru road corridor, and checkout shows the delivery estimate for your PIN code. Customized container offices and fitted units follow the timeline in your written quotation." },
+  { q: "How quickly can you deliver containers to Narsapura?", a: "The standard unit bought online is dispatched within 7–15 working days of order confirmation from our Tamil Nadu factory near Hosur, just off the Bengaluru road corridor, and checkout shows the delivery estimate for your PIN code. Customized container offices and fitted units follow the timeline in your written quotation." },
   { q: "Do you supply used shipping containers for Narsapura factories?", a: "Yes. We stock CSC-recertified used containers that are rust-treated and repainted, for storage and utility applications." },
   { q: "Can containers be relocated within Narsapura or to other industrial areas?", a: "Absolutely. Containers can be shifted within the same campus or relocated to Malur, Hoskote, or other KIADB zones as operations grow." },
   { q: "What foundation is needed for container placement on KIADB plots?", a: "Simple PCC pads or concrete blocks at the four corners are sufficient. No deep foundations or extensive site preparation is required, enabling rapid deployment." },
@@ -112,7 +112,7 @@ export function ShippingContainerNarsapuraContent() {
           Portable Office Cabin supplies and customizes shipping containers for factories, warehouses, and project sites across Narsapura Industrial Area and surrounding clusters including Vemgal, Malur, and Hoskote. Whether you need storage for raw materials, container offices for OEM administration, worker accommodation, or temporary site facilities during plant construction, our shipping container products serve as practical alternatives to traditional RCC structures.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Contact Portable Office Cabin directly — a trusted manufacturer who understands your industrial requirements — for delivery from our Tamil Nadu factory at Kamandoddi near Hosur, roughly 40 km from Bengaluru, with standard units bought online dispatched within 7 working days, customization for KIADB plot specifications, and end-to-end services from design to installation.
+          Contact Portable Office Cabin directly — a trusted manufacturer who understands your industrial requirements — for delivery from our Tamil Nadu factory at Kamandoddi near Hosur, roughly 40 km from Bengaluru, with standard units bought online dispatched within 7–15 working days, customization for KIADB plot specifications, and end-to-end services from design to installation.
         </p>
       </section>
 

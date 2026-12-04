@@ -747,7 +747,7 @@ export function ContainerOfficeContent({ offer }: { offer?: FixedOffer }) {
                 ]),
             {
               q: "How quickly can a container office be deployed?",
-              a: "Standard products bought online are dispatched within 7 working days of order confirmation; custom builds follow the timeline in your written quotation. Once delivered, installation and commissioning time depends on site readiness and service connections.",
+              a: "Standard products bought online are dispatched within 7–15 working days of order confirmation; custom builds follow the timeline in your written quotation. Once delivered, installation and commissioning time depends on site readiness and service connections.",
             },
             {
               q: "Can we relocate the container office to another city?",

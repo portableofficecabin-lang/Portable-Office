@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { generateFAQSchema } from "@/lib/seo/structured-data";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
-import { TRANSIT_WORKING_DAYS, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
 
 /**
  * PREFABRICATED PORTABLE CABIN (products.ts id 13, SKU POC-PC-PREFAB).
@@ -108,7 +108,7 @@ const SIZES: { size: string; area: string; use: string }[] = [
 
 /** Prefabricated vs built on site, on the five axes buyers actually weigh. */
 const COMPARISON: { axis: string; prefab: string; onSite: string }[] = [
-  { axis: "Time", prefab: `Dispatched within ${DISPATCH_WORKING_DAYS_TEXT} working days, then ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit by delivery zone`, onSite: "Two to four months, weather permitting" },
+  { axis: "Time", prefab: `Dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days, then ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit by delivery zone`, onSite: "Two to four months, weather permitting" },
   { axis: "Quality", prefab: "Jig-welded frame, factory-tested wiring, leak-checked before dispatch", onSite: "Depends on the crew, the weather and who is watching" },
   { axis: "Disruption", prefab: "No material dumps, no masons, no curing time on your land", onSite: "All of the above, on your site" },
   { axis: "Reuse", prefab: "Lift it, move it, use it again", onSite: "Demolish it" },
@@ -241,9 +241,9 @@ export function PrefabricatedPortableCabinContent() {
         <SectionHeading id="process" icon={ClipboardCheck}>How Your Cabin Is Built</SectionHeading>
         {/* A numbered sequence because each step depends on the one before it. The per-step "Day"
             ranges were removed (2026-10-19): they had no stated unit and ran to day 21, past the
-            confirmed 7-working-day dispatch window, which is stated once instead. */}
+            confirmed 7–15 working-day dispatch window, which is stated once instead. */}
         <p className="text-muted-foreground leading-relaxed mb-5">
-          {`All six steps happen in our factory, and the cabin is dispatched within ${DISPATCH_WORKING_DAYS_TEXT} working days of order confirmation.`}
+          {`All six steps happen in our factory, and the cabin is dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days of order confirmation.`}
         </p>
         <ol className="space-y-4">
           {STEPS.map((s) => (

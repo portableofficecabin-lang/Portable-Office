@@ -113,7 +113,7 @@ export default function CustomProductPolicyPage() {
 
           <Section title="3. Manufacturing & Delivery Timeline">
             <ul className="space-y-3">
-              <Bullet><strong>Dispatch:</strong> the dispatch date for a customised order is set out in your written quotation. (Standard products bought online are dispatched within <strong>7 working days</strong> of order confirmation and payment.)</Bullet>
+              <Bullet><strong>Dispatch:</strong> the dispatch date for a customised order is set out in your written quotation. (Standard products bought online are dispatched within <strong>7–15 working days</strong> of order confirmation and payment.)</Bullet>
               <Bullet><strong>Transit:</strong> a further <strong>{`${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days`}</strong>, depending on your delivery zone — confirmed in your written quotation.</Bullet>
               <Bullet>Timelines start only after the order is confirmed and the advance is received — not from the date of enquiry.</Bullet>
             </ul>

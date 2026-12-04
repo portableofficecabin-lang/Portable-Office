@@ -11,7 +11,7 @@
  * Facts policy: every claim below is verifiable elsewhere on this site — MSME/Udyam registration
  * and our Tamil Nadu factory address (the ISO 9001 line was removed pending the owner's certificate)
  * (Footer), 15+ years / 500+ projects / up to 60% cheaper (HeroSection, WhatSetsUsApart),
- * 7 working days dispatch plus zone transit (shippingZones.ts). Client names were removed
+ * 7–15 working days dispatch plus zone transit (shippingZones.ts). Client names were removed
  * until the owner has purchase records and logo permission on file (clientLogos.ts). Claims from
  * draft copy that could NOT be verified against site data (10×8 ft standard size, business hours,
  * "2–3 week" lead time) were corrected or omitted rather than published.
@@ -24,10 +24,10 @@ import Link from "next/link";
 import { products as catalogProducts, getProductSlug, type Product } from "@/data/products";
 import { getCommerce, isOutrightSale } from "@/data/productCommerce";
 import { sellPrice } from "@/lib/pricing/gst";
-import { TRANSIT_WORKING_DAYS, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
 
 /** Dispatch + transit as the product pages, the feed and the JSON-LD state them. Was "7–21 working days". */
-const DISPATCH_AND_TRANSIT = `${DISPATCH_WORKING_DAYS_TEXT} working days of order confirmation, plus ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit depending on your delivery zone`;
+const DISPATCH_AND_TRANSIT = `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days of order confirmation, plus ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit depending on your delivery zone`;
 
 /**
  * One-H1-per-page overrides, keyed by category slug (used by the listing view). Shared map: it

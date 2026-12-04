@@ -25,7 +25,7 @@ import {
   Bolt,
   Container,
 } from "lucide-react";
-import { DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
 
 import projectsHeroBg from "@/assets/projects/projects-hero-bg.webp";
 import portaCabin1 from "@/assets/projects/porta-cabin-project-1.jpg";
@@ -95,7 +95,7 @@ const whyChoose = [
   { icon: Shield, title: "Premium Materials", desc: "GI, ACP and PUF panels." },
   // Was "On-Time Delivery" / "7–30 day turnarounds": an unconfirmed promise in bare days. Now the
   // confirmed dispatch window for online orders; custom work follows its written quotation.
-  { icon: Clock, title: "Clear Timelines", desc: `Online orders dispatch within ${DISPATCH_WORKING_DAYS_TEXT} working days; custom projects follow the timeline in your written quotation.` },
+  { icon: Clock, title: "Clear Timelines", desc: `Online orders dispatch within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days; custom projects follow the timeline in your written quotation.` },
   { icon: IndianRupee, title: "Competitive Pricing", desc: "Factory-direct pricing with no middlemen." },
   { icon: Headphones, title: "After-Sales Support", desc: "Warranty under our warranty policy; repairs and modifications as set out in your quotation." },
 ];

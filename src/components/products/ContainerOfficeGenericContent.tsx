@@ -79,7 +79,7 @@ export function ContainerOfficeGenericContent() {
             {
               icon: Clock,
               title: "Rapid Deployment Timelines",
-              desc: "Standard products bought online are dispatched within 7 working days of order confirmation, with delivery and optional on-site installation to follow. Even a small permanent structure would require months of construction activity.",
+              desc: "Standard products bought online are dispatched within 7–15 working days of order confirmation, with delivery and optional on-site installation to follow. Even a small permanent structure would require months of construction activity.",
             },
             {
               icon: Truck,
@@ -527,7 +527,7 @@ export function ContainerOfficeGenericContent() {
             </thead>
             <tbody>
               {[
-                { config: "Standard 20 ft cabin", timeline: "Dispatched within 7 working days (bought online)" },
+                { config: "Standard 20 ft cabin", timeline: "Dispatched within 7–15 working days (bought online)" },
                 { config: "Fitted 40 ft office", timeline: "Set out in your written quotation" },
                 { config: "Multi-container complex", timeline: "Set out in your written quotation" },
                 { config: "Large custom projects", timeline: "Based on scope" },

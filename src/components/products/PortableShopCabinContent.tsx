@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppGlyph } from "@/components/WhatsAppGlyph";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { FixedPriceCallout, type FixedOffer } from "@/components/products/FixedPriceCallout";
-import { INSTALLATION, SHIPPING_ZONES, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES } from "@/data/shippingZones";
 import { generateFAQSchema } from "@/lib/seo/structured-data";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
 
@@ -133,7 +133,7 @@ const FREE_DELIVERY_LINE = FREE_ZONE
   ? ` Delivery is free to PIN codes beginning ${listOr(FREE_ZONE.pincodePrefixes)}.`
   : "";
 
-const DISPATCH = `${DISPATCH_WORKING_DAYS_TEXT} working days`;
+const DISPATCH = `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`;
 
 interface Faq {
   question: string;

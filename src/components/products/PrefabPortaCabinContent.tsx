@@ -21,7 +21,7 @@ export function PrefabPortaCabinContent() {
   const faqs = [
     {
       q: "How long does delivery take?",
-      a: "Standard cabins bought online are dispatched within 7 working days of order confirmation. Custom or larger units follow the timeline in your written quotation.",
+      a: "Standard cabins bought online are dispatched within 7–15 working days of order confirmation. Custom or larger units follow the timeline in your written quotation.",
     },
     {
       q: "Can porta cabins be relocated?",

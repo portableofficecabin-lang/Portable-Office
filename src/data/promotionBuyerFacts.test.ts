@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { PROMOTION_BUYER_FACTS, SPEC_LABELS, deliveryInstallationFacts, promotionBuyerFacts } from "./promotionBuyerFacts";
 import { products, getProductDetailPath } from "./products";
 import { getCommerce, isPurchasable } from "./productCommerce";
-import { DISPATCH_WORKING_DAYS_TEXT, INSTALLATION, INSTALLATION_NOT_COVERED, INSTALLATION_SCOPE, SHIPPING_ZONES } from "./shippingZones";
+import { DISPATCH_WORKING_DAYS, INSTALLATION, INSTALLATION_NOT_COVERED, INSTALLATION_SCOPE, SHIPPING_ZONES } from "./shippingZones";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { seoPromotions, getPromotionSlug } from "./seoPromotions";
 
@@ -73,7 +73,7 @@ describe("promotion buyer facts — catalogue and checkout data only", () => {
 
   it("delivery and installation come straight from the checkout constants", () => {
     const d = deliveryInstallationFacts();
-    expect(d.dispatch).toBe(`${DISPATCH_WORKING_DAYS_TEXT} working days`);
+    expect(d.dispatch).toBe(`${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`);
     const free = SHIPPING_ZONES.find((z) => z.rate === 0 && z.pincodePrefixes.length > 0)!;
     expect(d.freePins).toEqual([...free.pincodePrefixes]);
     expect(d.otherZones.map((z) => z.price)).toEqual(SHIPPING_ZONES.filter((z) => z !== free).map((z) => `${formatINR(z.rate)} incl. GST`));
