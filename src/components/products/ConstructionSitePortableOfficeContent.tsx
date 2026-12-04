@@ -5,6 +5,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Building2, Calendar, CheckCircle2, ClipboardCheck, IndianRupee, ShieldCheck, Truck, Users, Wrench } from "lucide-react";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
+import Link from "next/link";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME } from "@/data/productBuyingFacts";
+import { formatINR } from "@/lib/pricing/gst";
 
 const useCases = [
   "Building sites in Mumbai, Delhi, Bengaluru and Chennai",
@@ -44,7 +47,8 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         <div className="grid gap-5 md:grid-cols-2">
           <OptimizedImage
             src={resolveImageUrl(siteOfficeHero)}
-            alt="Construction site portable office cabin being lifted by crane for project deployment by Portable Office Cabin"
+            alt="Illustrative render of a white site office cabin being lifted by a crane on a building site"
+            title="Illustrative render: site office cabin lifted by crane"
             productName="Construction Site Portable Office"
             aspectRatio="16/10"
             className="rounded-3xl border border-border"
@@ -52,7 +56,8 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           />
           <OptimizedImage
             src={resolveImageUrl(siteOfficeCabin)}
-            alt="Construction site portable office cabin with site engineers at a modular site office container by Portable Office Cabin"
+            alt="Illustrative render of a white cabin marked “Site Office” on a construction site, with engineers in safety vests walking to it"
+            title="Illustrative render: site office cabin on a construction site"
             productName="Construction Site Portable Office"
             aspectRatio="16/10"
             className="rounded-3xl border border-border"
@@ -68,6 +73,21 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-5">
             Construction Site Portable Office: The Complete Guide for Indian Projects
           </h2>
+          {/* What this page sells, from its own record; its size is not stated, so the buyer confirms it first. */}
+          {offer && (
+            <>
+              <p className="text-lg text-muted-foreground leading-relaxed mb-4">
+                The construction site portable office listed here has an MS frame with insulated panels, at a fixed {formatINR(offer.sellPriceInr)} including GST. Its size, layout and fittings are not stated on this listing, so call or WhatsApp us to confirm what this price covers before you order.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Once that is agreed, add it to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online; it is dispatched in {DISPATCH_WINDOW_TEXT}. {DELIVERY_SENTENCES} More sizes and builds are in our{" "}
+                <Link href="/products/category/site-office-containers" className="font-medium text-accent hover:underline">site office containers</Link>{" "}
+                range, and the{" "}
+                <Link href="/guides/portable-cabin-layouts-and-interiors" className="font-medium text-accent hover:underline">layouts and interiors guide</Link>{" "}
+                helps plan the rooms.
+              </p>
+            </>
+          )}
           <p className="text-lg text-muted-foreground leading-relaxed mb-4">
             {offer
               ? /* Purchasable SKU: same argument, minus the ₹ figure that would sit beside the fixed offer price. */
