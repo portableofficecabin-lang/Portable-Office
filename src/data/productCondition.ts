@@ -61,9 +61,12 @@ export const PRODUCT_CONDITIONS: Readonly<Record<string, ConditionEntry>> = {
     condition: "used",
     basis: "owner confirmed 2026-12-03: the listed price buys one used, cargo-worthy 20 ft container",
   },
+  "POC-SC-KRMG": {
+    condition: "used",
+    basis: "owner confirmed 2026-12-03: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; its 12-month warranty covers the structure only and the unit is not restored, so Google's \"refurbished\" does not apply",
+  },
 
   /* ── Held out of the feed (merchantFeedPolicy.ts); listed so their pages are truthful now ──── */
-  "POC-SC-KRMG": { condition: "used", basis: "H1 \"Used 20 ft Shipping Container (As-Is Grade)\"" },
   "POC-SC-CHN": { condition: "used", basis: "H1 \"Used 20 ft Shipping Container (Wind & Water Tight)\"" },
   "POC-SC-PNYA": { condition: "used", basis: "H1 \"Used 20 ft Shipping Container (Cargo-Worthy)\"" },
   // Titled "Refurbished", but no warranty is on record, so Google's "refurbished" does not apply.

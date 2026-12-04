@@ -50,11 +50,15 @@ describe("D4 product URL renames", () => {
     for (const to of tos) expect(nested.has(to)).toBe(false);
   });
 
-  it("none of the renamed products is in the Merchant feed (no feed <g:link> changes)", () => {
-    // What the feed route submits: commerce-eligible AND not excluded by merchantFeedPolicy.ts
-    // (the six are excluded there as location pages; that protected file is not changed by D4).
+  it("no renamed product's feed <g:link> changes: the five held stay out, KRMG is fed only at its new URL", () => {
+    // What the feed route submits: commerce-eligible AND not excluded by merchantFeedPolicy.ts.
+    // All six were held as location pages when D4 renamed them, so no submitted <g:link> changed.
+    // POC-SC-KRMG (id 29) was first released on 2026-12-03 (owner) and is fed only at its NEW URL.
+    const FED_AFTER_RENAME = new Set(["29"]);
     const fed = new Set(feedEligible().filter((c) => !feedExclusionFor(c.sku)).map((c) => c.id));
-    for (const r of PRODUCT_SLUG_RENAMES) expect({ id: r.id, fed: fed.has(r.id) }).toEqual({ id: r.id, fed: false });
+    for (const r of PRODUCT_SLUG_RENAMES) expect({ id: r.id, fed: fed.has(r.id) }).toEqual({ id: r.id, fed: FED_AFTER_RENAME.has(r.id) });
+    const krmg = products.find((p) => p.id === "29")!;
+    expect(getProductDetailPath(krmg)).toBe("/products/used-20ft-shipping-container-as-is-grade");
   });
 
   it("next.config.ts 301s the old URL and its legacy-extension form straight to the new URL, above the generic rule", () => {

@@ -1456,25 +1456,26 @@ export const products: Product[] = [
     // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
     // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
     shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–15 working days when bought online.",
-    description: "Portable Office Cabin sells this used 20 ft Corten steel shipping container in as-is grade online at one fixed price, GST included, for storage and offices. Fitted offices, cafés, homes and other conversions are quoted separately to your specification. Our Bangalore office and our Tamil Nadu factory near Hosur handle dispatch and after-sales support.",
+    // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; 12-month warranty on the
+    // structure; delivery per the site rule. The description and the first spec rows become the feed's
+    // description, highlights and details. (The old feature list described the Koramangala service range.)
+    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. The price includes GST. Transport is charged by delivery PIN code at checkout; crane or hydra unloading and positioning are an optional checkout line, otherwise arranged by the buyer. Fitted offices, cafés, homes and other conversions are quoted separately.",
     specifications: [
-      { label: "Size", value: "20 ft" },
-      { label: "Grade", value: "As-is" },
+      { label: "Size", value: "20 ft × 8 ft × 8 ft 6 in (standard height)" },
+      { label: "Condition", value: "Used, as-is grade" },
+      { label: "Warranty", value: "12 months from delivery on the structure (frame, corner posts and rails)" },
       { label: "Material", value: "Corten steel" },
+      { label: "Delivery", value: "Transport charged by PIN code at checkout; crane or hydra unloading is an optional checkout line" },
       { label: "Dispatch Time", value: "7–15 working days (bought online); custom builds per written quotation" },
     ],
     features: [
-      "20 ft and 40 ft ISO containers — standard and high cube",
-      "Container offices with modular workstations for 4–12 people",
-      "Container cafés with serving counters, seating for 20–30, and branding exteriors",
-      "Container homes with bedroom, kitchenette, toilet, and balcony cutouts",
-      "Rooftop structures after RCC load checks — offices, gyms, studios",
-      "Labour accommodation with bunk layouts for 8–12 per unit",
-      "Security guard cabins, portable toilets, prefab canteens",
+      "One used 20 ft × 8 ft × 8 ft 6 in Corten steel container in as-is grade, sold in its current condition",
+      "12-month warranty from delivery on the structure: frame, corner posts and rails",
+      "Price includes GST: the amount shown is what you pay for the container at checkout",
+      "Transport charged by delivery PIN code and shown at checkout before you pay",
+      "Crane or hydra unloading and positioning: the optional installation line at checkout; without it, the buyer arranges unloading",
       "Dispatched within 7–15 working days when bought online",
-      "Available to rent or purchase with full customization",
-      "AutoCAD drawings (1:50 scale) for BBMP/BDA approvals",
-      "90% container reuse — minimal debris vs brick-and-mortar",
+      "Fitted offices, cafés, homes and other conversions are quoted separately",
     ],
     images: [],
     price: 50000,

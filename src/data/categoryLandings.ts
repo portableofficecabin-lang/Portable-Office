@@ -828,7 +828,7 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
       `GST-inclusive price: used, refurbished and new 20 ft units, plus monthly rental.`,
     intro: (f) => [
       "This category covers the steel containers we supply for storage and conversion, from used " +
-        "units sold as seen for basic dry storage to refurbished and new containers and painted units " +
+        "units for basic dry storage to refurbished and new containers and painted units " +
         "for retail use. The listings differ mainly in condition grade, size and finish, and those " +
         "three decide the price far more than anything else.",
       `${f.outrightCount === 1 ? "The outright-sale listing has" : `All ${f.outrightCount} outright-sale listings have`} ` +
@@ -864,7 +864,8 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
         text:
           "One-trip containers have made a single export voyage and are close to new. Cargo-worthy units " +
           "are structurally fit to carry cargo. Wind and water tight units keep weather out and suit " +
-          "storage but are not certified for shipping. As-is units are sold as seen and may need repair.",
+          "storage but are not certified for shipping. As-is units are sold in their current used condition " +
+          "and may need repair; our as-is 20 ft listing has a 12-month warranty on its structure.",
       },
       {
         title: "20 ft or 40 ft",
