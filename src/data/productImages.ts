@@ -42,7 +42,7 @@ import cargoStorageContainersPinkMain from "@/assets/products/cargo-storage-cont
  * Both versions of each are renders, not photographs of a delivered unit.
  *
  * NOT changed, because the right picture depends on an answer only the owner can give:
- *   PPCB (23) .......... page: two joined modules; feed: one small room. Which size is priced?
+ *   PPCB (23) .......... answered 2026-12-04 (20 ft × 20 ft); its page and feed image change in #421.
  *   CO-CABIN (27) ...... page: a glass executive cabin; feed: a 1 m² phone booth. Which is priced?
  *   SPOC (28) .......... page: a small cabin on a crane hook; feed: a long container office with
  *                        a door and two windows. Which length is priced?
