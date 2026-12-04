@@ -277,9 +277,9 @@ export const megaMenuColumns: MegaMenuColumn[] = megaMenuGroups.map((group) => (
 export const megaMenuFeatured: NavLinkItem[] = [
   { name: "View All Products", href: "/products", description: "The complete range, with specs and prices" },
   { name: "Cabins on Rent", href: "/rental-service", description: "Monthly rental with delivery and installation" },
-  { name: "Marketplace", href: "/marketplace", description: "Ready stock available for immediate dispatch" },
+  { name: "Marketplace", href: "/marketplace", description: "Location deals on cabins and containers across India" },
   { name: "Shop Portable Cabins", href: "/products/category/portable-cabins", description: "Fixed-price cabins, ready to order online" },
-  { name: "Offers & Promotions", href: "/promotions", description: "Current deals on ready-stock units" },
+  { name: "Offers & Promotions", href: "/promotions", description: "Location-wise deals across Indian cities" },
 ];
 
 /* ------------------------------------------------------------------ *
