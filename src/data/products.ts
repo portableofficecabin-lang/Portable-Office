@@ -1244,27 +1244,54 @@ export const products: Product[] = [
     name: "Prefab Porta Cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
-    description: "Complete prefab porta cabin solutions for India — factory-fabricated modular buildings with MS steel frameworks and insulated sandwich panels. 40–60% cheaper than RCC construction. Available in sizes from 80 sq ft security cabins to 800 sq ft offices and G+1 labour colonies.",
-    shortDescription: "Factory-built porta cabin with MS frame and insulated panels for site offices, accommodation & storage",
+    /* PRICED CONFIGURATION (owner, 2026-12-04): ₹3,30,400 incl. GST buys ONE 20 × 20 ft (400 sq ft)
+     * cabin made of two 20 × 10 ft modules joined together. Other sizes are made to order and quoted
+     * separately. The description, the six specification rows and the illustration caption are the
+     * owner's own text. Until then this record said "Custom sizes" / "8x10 ft to 20x40 ft", so it
+     * never stated what the fixed price bought. The description lines are separate on purpose: the
+     * page prints them on separate lines, so "Other sizes" sits directly below the priced
+     * configuration. The feed joins them into one <g:description>. */
+    description: "Prefab porta cabin sold at one fixed price as a 20 × 20 ft (400 sq ft) cabin.\nConfiguration: Two 20 × 10 ft modules joined to form one 20 × 20 ft cabin.\nOther sizes: Made to order and quoted separately.",
+    shortDescription: "Prefab porta cabin, 20 × 20 ft (400 sq ft): two 20 × 10 ft modules joined to form one cabin",
     specifications: [
-      { label: "Frame", value: "MS structural sections (ISMC/ISMB), 4mm thickness with epoxy/anti-rust coating" },
-      { label: "Panels", value: "50–75mm PUF/EPS/Rockwool sandwich panels, fire-rated options available" },
-      { label: "Sizes", value: "8x10 ft to 20x40 ft (80–800 sq ft), custom sizes available" },
-      { label: "Flooring", value: "18mm cement board or marine plywood with vinyl/tile finish" },
-      { label: "Installation", value: "Optional — added at checkout" },
-      // "Wind Load", "Service Life" and "Relocations" were removed (owner, 2026-11-30, #361): no
-      // record supports them (initial import, 2026-06-16). Five rows remain, so no unsupported row
-      // can move up into the Shopping highlights.
+      // The owner's six rows, 2026-12-04. Panels, floor, doors, finishes and electrics are not stated
+      // as fixed: no record names the build that ₹3,30,400 includes. The old rows offered them only as
+      // options (50–75 mm PUF/EPS/Rockwool; cement board or marine plywood), so the written
+      // quotation confirms them. "Wind Load", "Service Life" and "Relocations" stay removed
+      // (#361, 2026-11-30): no record supports them.
+      // Row 6 follows the existing records, not a quotation: foundation and civil work are never part
+      // of the price or of the installation option and are quoted separately (INSTALLATION_NOT_COVERED,
+      // owner 2026-10-19), and installation is a separate checkout line (orderTotals.ts). Keep
+      // "Label: value" within 150 characters: the feed cuts a longer product_highlight.
+      { label: "Overall size", value: "20 × 20 ft (400 sq ft)" },
+      { label: "Module configuration", value: "Two joined 20 × 10 ft modules" },
+      { label: "Wall panels", value: "Panel material and thickness are confirmed in the written quotation." },
+      { label: "Flooring", value: "Floor base and finish are confirmed in the written quotation." },
+      { label: "Doors, interior finishes and electrics", value: "Layout, materials and fittings are confirmed in the written quotation." },
+      { label: "Foundation and installation", value: "Concrete pads are shown for illustration. Foundation and civil work are quoted separately. Installation costs extra." },
     ],
     features: [
-      "40–60% lower cost than conventional RCC construction with minimal waste",
+      // The illustration features are worded as what the illustration shows (owner, 2026-12-04).
+      // Removed the same day because the priced 20 × 20 ft cabin cannot support them: "40–60% lower
+      // cost than conventional RCC construction" and "90% recyclable materials" (no record supports
+      // either figure), "PUF insulation reduces AC loads by up to 30%" (the panel core is confirmed in
+      // the quotation, and no record supports the figure), and "Available as … G+1 colonies" (other
+      // made-to-order buildings, not this cabin).
+      "Two 20 × 10 ft modules joined to form one 20 × 20 ft cabin",
+      "Grey frame, as shown in the illustration",
+      "White wall panels, as shown in the illustration",
+      "Flat roof, as shown in the illustration",
+      "Four visible windows, as shown in the illustration",
       "Far less time on site than traditional buildings",
       "Relocatable with bolted joint assembly",
-      "PUF insulation reduces AC loads by up to 30% in extreme heat",
-      "90% recyclable materials with zero construction debris",
-      "Available as site offices, bunkhouses, security cabins, prefab homes, and G+1 colonies",
     ],
-    images: [],
+    /* The lead image of the page, og:image, the Product JSON-LD image and the Merchant feed
+     * <g:image_link>: the website's illustration of the two joined modules, published under its own
+     * public name. The file is a byte-for-byte copy of src/assets/products/prefab-porta-cabin-exterior.webp,
+     * which productImages.ts still uses for cards and the cart thumbnail. Until 2026-12-04 the
+     * feed sent /images/products/prefab-porta-cabin-exterior.webp, which is a different picture (one small room)
+     * under the same name. That public file is unchanged and the promotion pages still use it. */
+    images: ["/images/products/prefab-porta-cabin-20x20-illustration.webp"],
     price: 280000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,

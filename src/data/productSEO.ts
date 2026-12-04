@@ -207,7 +207,10 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Prefab Porta Cabin
   "23": {
     title: "Prefab Porta Cabin – Types, Pricing & Guide",
-    description: "Prefab porta cabin for India — MS frame, PUF sandwich panels, bolted assembly, relocatable. 40–60% cheaper than RCC. Price incl. GST, buy online.",
+    // The Product JSON-LD description. Since 2026-12-04 it describes the priced 20 × 20 ft configuration.
+    // "PUF sandwich panels" and "40–60% cheaper than RCC" were removed: the panel core is confirmed in
+    // the written quotation, and no record supports the comparison.
+    description: "Prefab porta cabin, 20 × 20 ft (400 sq ft): two 20 × 10 ft modules joined to form one cabin. MS frame, bolted assembly. Price incl. GST, buy online.",
     keywords: "prefab porta cabin, porta cabin price India, portable cabin types, prefab cabin manufacturer, modular porta cabin, site office porta cabin, porta cabin sizes India",
   },
   // Labor Hutments

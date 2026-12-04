@@ -80,14 +80,14 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     });
   });
 
-  it("the 11 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
+  it("the 10 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
     // Every id maps to the SKU named beside it.
     for (const [id, sku] of Object.entries(CONFIRM_CONFIGURATION)) {
       expect({ id, sku: products.find((p) => p.id === id)?.sku }).toEqual({ id, sku });
     }
     const flagged = models.filter((m) => m.confirmConfiguration).map((m) => m.sku).sort();
     expect(flagged).toEqual([
-      "POC-LH-STAFF", "POC-LH-WORKER", "POC-PC-CABPORT", "POC-PC-OFFICE", "POC-PC-PPCB", "POC-PC-PREFAB",
+      "POC-LH-STAFF", "POC-LH-WORKER", "POC-PC-CABPORT", "POC-PC-OFFICE", "POC-PC-PREFAB",
       "POC-SC-SECAB", "POC-SOC-CSPO", "POC-SOC-MFR", "POC-SOC-SPOC", "POC-WA-G1",
     ]);
     for (const m of models.filter((x) => x.confirmConfiguration)) {

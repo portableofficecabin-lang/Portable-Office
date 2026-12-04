@@ -37,7 +37,9 @@ export const PRODUCT_PAGE_TITLES: Readonly<Record<string, string>> = {
   "POC-CC-FS": "Cargo Container for Sale, Used 20ft Corten Steel",
   "POC-PC-OFFICE": "Office Portable Cabin, Mild Steel Frame, Insulated",
   "POC-LH-STAFF": "Prefab Labour Hutment for Worker & Staff Accommodation",
-  "POC-PC-PPCB": "Prefab Porta Cabin, MS Steel Frame, Insulated",
+  // 2026-12-04: the priced 20 × 20 ft configuration. "Insulated" was dropped because the panel core
+  // is confirmed in the written quotation.
+  "POC-PC-PPCB": "Prefab Porta Cabin 20 × 20 ft (400 sq ft), Two Modules",
   "POC-LH-WORKER": "Labour Hutment Galvanized Steel for Worker Accommodation",
   "POC-PC-CABPORT": "Sandwich Panel Portable Cabin for Site Offices",
   "POC-CO-CABIN": "Modular Office Cabin with Glass Partitions",

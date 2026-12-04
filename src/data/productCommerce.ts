@@ -296,9 +296,13 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // id 23 previously duplicated POC-PC-PREFAB (id 13). A duplicate <g:id> is an automatic
     // feed rejection, so it has its own SKU. Keep in step with src/data/products.ts.
     id: "23", sku: "POC-PC-PPCB", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
-    h1Title: "Prefab Porta Cabin",
-    feedTitle: "Prefab Porta Cabin ISMC Steel Frame Insulated for Site Offices | Portable Office Cabin",
-    size: "Custom sizes", material: "MS ISMC / ISMB Sections, 4mm, Epoxy Coated", bestFor: "Site Offices",
+    // Priced configuration (owner, 2026-12-04): one 20 × 20 ft (400 sq ft) cabin of two joined
+    // 20 × 10 ft modules at basePrice 280000 (₹3,30,400 incl. GST). Heading and Shopping title are
+    // the owner's text. The SKU, the price and the submitted item ID are unchanged. Keep "–", " to "
+    // and "custom sizes" out of `size`: portableCabinRange.ts reads those as an open size.
+    h1Title: "Prefab Porta Cabin – 20 × 20 ft (400 sq ft)",
+    feedTitle: "Prefab Porta Cabin – 20 × 20 ft (400 sq ft)",
+    size: "20 × 20 ft (400 sq ft)", material: "MS ISMC / ISMB Sections, 4mm, Epoxy Coated", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {

@@ -92,13 +92,14 @@ export const UNCONFIRMED_SIZE: Readonly<Record<string, string>> = {
 /**
  * Fixed-price models whose price sits beside a size range or "Custom sizes": the size stays visible and
  * "Confirm configuration for this price" is shown beside the price, on the card and in the comparison
- * (id → SKU). Owner display rule, 2026-12-04: the 11 such models on that day. A test fails if a
- * fixed-price model with a size range or "Custom sizes" is added without a decision here.
+ * (id → SKU). Owner display rule, 2026-12-04: the 11 such models on that day. There are 10 since
+ * the owner gave the Prefab Porta Cabin's priced size the same day (id 23: 20 × 20 ft, two joined
+ * 20 × 10 ft modules), so its card shows that size. A test fails if a fixed-price model with a size range or
+ * "Custom sizes" is added without a decision here.
  */
 export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
   "28": "POC-SOC-SPOC", // 10ft to 40ft
   "13": "POC-PC-PREFAB", // Custom sizes
-  "23": "POC-PC-PPCB", // Custom sizes
   "25": "POC-PC-CABPORT", // Custom sizes
   "19": "POC-SOC-MFR", // Custom sizes
   "21": "POC-PC-OFFICE", // Custom sizes

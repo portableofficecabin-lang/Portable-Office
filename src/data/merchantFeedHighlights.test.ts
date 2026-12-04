@@ -41,8 +41,8 @@ describe("Shopping spec rows carry no unsupported claims (#361)", () => {
     const names = detailNames(item!);
     expect(names.includes("Service Life")).toBe(false);
     expect(names.includes("Relocations")).toBe(false);
-    // Five rows remain, so the removed highlight slot stays empty: five highlights, one per row.
-    expect(highlights(item!).length).toBe(5);
+    // Since 2026-12-04 the owner's six rows for the 20 × 20 ft configuration: six highlights, one per row.
+    expect(highlights(item!).length).toBe(6);
     expect(highlights(item!).length).toBe(labels.length);
   });
 
