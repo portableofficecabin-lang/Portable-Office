@@ -1,5 +1,3 @@
-import officePortableCabinMain from "@/assets/products/office-portable-cabin-main.webp";
-import labourHutmentsMain from "@/assets/products/labour-hutments-staff-accommodation-1.webp";
 // Labour Colony gallery (product id 40): only the image of the block sold (owner, 1 Dec 2026).
 // The whole-camp images (labour-colony-aerial.png, -new-2, -new-3) and the roofless cutaway
 // (-new-4) stay in src/assets/products/ but are not in this product's gallery.
@@ -1198,7 +1196,9 @@ export const products: Product[] = [
       "Supports office + toilet, meeting room, and multi-cabin expansion layouts",
       "Built for Indian summers, monsoons, and high-mobility project environments",
     ],
-    images: [officePortableCabinMain],
+    // 2026-12-04: the public file the Merchant feed already submits, so page and feed show one picture.
+    // The bundled scene (fully glazed front, not in the Windows row) stays in OfficePortableCabinContent.
+    images: ["/images/products/office-portable-cabin-main.webp"],
     price: 285000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
@@ -1229,7 +1229,7 @@ export const products: Product[] = [
       "Complete colony packages: dormitories, canteens, toilets, first-aid centres, security cabins",
       "Compliant with BOCW Act, NBC 2016, and IS structural standards",
     ],
-    images: [labourHutmentsMain],
+    images: ["/images/products/labour-hutments-staff-accommodation-1.webp"], // = feed image (see productImages.ts)
     price: 250000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
