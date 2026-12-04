@@ -24,7 +24,8 @@ export interface DeliveryPlace {
 /**
  * The places each location container page names in its opening copy, keyed by product id. The
  * PIN code is the place's own (head post office or the estate's), and is never printed: only its
- * first three digits appear, and only for a free-delivery place.
+ * first three digits appear, and only for a free-delivery place. A place with its own
+ * shipping-container city page is never listed (one product × place intent per page; tested).
  */
 export const LOCATION_CONTAINER_PLACES: Readonly<Record<string, readonly DeliveryPlace[]>> = {
   // Refurbished 20 ft (Premium), /products/refurbished-20ft-shipping-container-premium. Dharmapuri
@@ -57,9 +58,9 @@ export const LOCATION_CONTAINER_PLACES: Readonly<Record<string, readonly Deliver
     { name: "Kolar", pincode: "563101" },
   ],
   // Used 20 ft cargo-worthy, /products/used-20ft-shipping-container-cargo-worthy (Peenya).
+  // Jalahalli West has its own shipping-container page, so Jalahalli is not named here.
   "34": [
     { name: "Peenya", pincode: "560058" },
-    { name: "Jalahalli", pincode: "560013" },
     { name: "Dasarahalli", pincode: "560057" },
     { name: "Nagasandra", pincode: "560073" },
   ],

@@ -8,7 +8,7 @@ import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
-import { locationContainerDeliveryLine, locationDeliveryLine } from "@/data/locationContainerDelivery";
+import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 import krishnagiriStorage from "@/assets/products/shipping-container-krishnagiri-storage.webp";
 import krishnagiriOffice from "@/assets/products/shipping-container-krishnagiri-office.webp";
 import krishnagiriSite from "@/assets/products/shipping-container-krishnagiri-site.webp";
@@ -21,10 +21,6 @@ const onlinePrice = formatINR(sellPrice(getCommerce("30")!.basePrice));
 
 // Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
 const deliveryLine = locationContainerDeliveryLine("30");
-const widerDeliveryLine = locationDeliveryLine([
-  { name: "Vellore", pincode: "632001" },
-  { name: "Salem", pincode: "636001" },
-]);
 
 const highlights = [
   { icon: Shield, title: "Corten Steel Durability", description: "Corrosion-resistant steel withstands hot summers and monsoon rains in Krishnagiri" },
@@ -218,11 +214,20 @@ export function ShippingContainerKrishnagiriContent() {
             </div>
           ))}
         </div>
-        {/* Dharmapuri has its own shipping-container page (one product × place intent per page). */}
+        {/* Dharmapuri, Vellore and Mettur (Salem) have their own shipping-container pages (one
+            product × place intent per page), so this page links to them instead of targeting them. */}
         <p className="text-muted-foreground mt-4">
-          {widerDeliveryLine} Buying for a site in Dharmapuri? See{" "}
+          Buying for a site further out? See our shipping container pages for{" "}
           <Link href="/cities-we-serve/shipping-container-dharmapuri" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
-            shipping containers in Dharmapuri
+            Dharmapuri
+          </Link>
+          ,{" "}
+          <Link href="/cities-we-serve/shipping-container-vellore" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            Vellore
+          </Link>{" "}
+          and{" "}
+          <Link href="/cities-we-serve/shipping-container-in-mettur-salem" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            Mettur, Salem
           </Link>
           .
         </p>

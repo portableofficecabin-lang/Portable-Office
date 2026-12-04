@@ -8,6 +8,7 @@ import {
 } from "./locationContainerDelivery";
 import { resolveShippingZone } from "./shippingZones";
 import { getCommerce, isPurchasable } from "./productCommerce";
+import { CITY_PAGES } from "./cityPages";
 
 /**
  * The location container pages say, per place, whether delivery is free. That claim must be what
@@ -67,6 +68,25 @@ describe("location container delivery line", () => {
     ).toBe(
       "Delivery is free to Peenya and Kolar (PIN codes beginning 560 or 563). Transport to Chennai is charged by delivery zone and shown at checkout before you pay.",
     );
+  });
+
+  it("names no place that has its own shipping-container city page (one product × place intent per page)", () => {
+    // "Mettur, Salem" → "Mettur"; "Hubballi–Dharwad" → both. A part-match counts too: "Jalahalli"
+    // would compete with the "Jalahalli West" page.
+    const owned = CITY_PAGES.filter((p) => /^shipping-containers?-/.test(p.slug)).flatMap((p) =>
+      p.city.split(",")[0].split("–").map((s) => s.trim().toLowerCase()),
+    );
+    expect(owned.length).toBeGreaterThan(0);
+    const clashes = (name: string) => {
+      const n = name.toLowerCase();
+      return owned.some((o) => o === n || o.startsWith(`${n} `) || n.startsWith(`${o} `));
+    };
+    expect(clashes("Jalahalli")).toBe(true);
+    for (const [id, places] of entries) {
+      for (const p of places) {
+        expect({ id, place: p.name, ownPage: clashes(p.name) }).toEqual({ id, place: p.name, ownPage: false });
+      }
+    }
   });
 
   it("rejects a malformed PIN code instead of guessing a zone", () => {
