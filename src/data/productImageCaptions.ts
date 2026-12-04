@@ -172,6 +172,8 @@ export const productGalleryNotes: Record<string, string> = {
     "All images on this page are illustrative renders of container cafe concepts, not photographs of a completed project.",
   "ms-container-office-cabin":
     "Reference photos. The cabin shown may differ in size and layout from the 15 × 10 ft unit listed on this page.",
+  "container-office":
+    "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Location shipping containers (ids 30–34), 2026-12-04: every image on these pages is a render.
   "refurbished-20ft-shipping-container-premium":
     "All images on this page are illustrative examples of shipping containers, not photographs of the unit you receive.",
@@ -183,8 +185,6 @@ export const productGalleryNotes: Record<string, string> = {
     "All images on this page are illustrative examples of shipping containers, not photographs of the unit you receive.",
   "used-20ft-shipping-container-cargo-worthy":
     "All images on this page are illustrative examples of shipping containers, not photographs of the unit you receive.",
-  "container-office":
-    "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Product SEO pass 2026-11-25 (brief: identify generated product illustrations accurately).
   // products.ts records both galleries as renders ("Owner-supplied render set", id 8; "six renders
   // supplied 2026-09-04", id 46), and every frame was checked by eye: all are 3D renders.
