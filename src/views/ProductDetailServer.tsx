@@ -85,6 +85,8 @@ import { ConstructionIndividualBuildingContent } from "@/components/products/Con
 import { ContainerCafeRestaurantContent } from "@/components/products/ContainerCafeRestaurantContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
+import { PricedBuildIncludes } from "@/components/products/PricedBuildIncludes";
+import { pricedBuildFor } from "@/data/pricedBuilds";
 
 const SITE = "https://portableofficecabin.com";
 
@@ -159,6 +161,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const commerce = getCommerce(product.id);
   const purchasable = isPurchasable(product.id);
   const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
+  // What the fixed price buys, shown inside the price box — only where src/data/pricedBuilds.ts
+  // records it for this SKU (today: MS Portable Cabin). Display only; the price is unchanged.
+  const pricedBuild = purchasable ? pricedBuildFor(commerce?.sku) : undefined;
 
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
@@ -596,6 +601,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   </div>
                   {/* The price above is the final, all-in figure for the item. */}
                   <div className="text-sm text-muted-foreground mt-1">Inclusive of all taxes</div>
+                  {pricedBuild && <PricedBuildIncludes build={pricedBuild} className="mt-4" />}
                   {/* Required disclosure and genuinely true: freight is distance-based per
                       src/data/shippingZones.ts and installation is a separate optional line. */}
                   <p className="text-sm text-muted-foreground mt-3">
