@@ -1037,7 +1037,8 @@ export const products: Product[] = [
     specifications: [
       { label: "Popular Sizes", value: "20 ft / 40 ft / custom 55 ft office containers" },
       { label: "Primary Use", value: "Project office, manager cabin, meeting room, office + storage" },
-      { label: "Structure", value: "IS-grade MS frame / insulated panel build / container-based options" },
+      // "IS-grade" removed 2026-12-04: no record names the grade (docs/claims, IS/ISO-grade rows).
+      { label: "Structure", value: "MS frame / insulated panel build / container-based options" },
       { label: "Insulation", value: "PUF panels or rockwool for thermal and acoustic comfort" },
       { label: "Electrical", value: "LED lights, MCB board, sockets, AC provision, LAN conduit" },
       { label: "Flooring", value: "Marine ply or cement board with vinyl / tile finish" },
@@ -1649,7 +1650,8 @@ export const products: Product[] = [
     shortDescription: "Shipping containers for Peenya Industrial Area — storage, offices & modular solutions along Tumkur Road",
     specifications: [
       { label: "Sizes Available", value: "20 ft, 40 ft GP & 40 ft HC" },
-      { label: "Material", value: "Corten steel — ISO-grade with marine plywood flooring" },
+      // "ISO-grade" removed 2026-12-04: ISO is not a steel grade and no record shows one (docs/claims).
+      { label: "Material", value: "Corten steel with marine plywood flooring" },
       { label: "Insulation", value: "PUF 50–100mm or Rockwool for office conversions" },
       { label: "Anti-Corrosion", value: "Epoxy paint with anti-rust primer" },
       { label: "Service Area", value: "Peenya 1st–4th Phase, Rajajinagar, Yeshwanthpur, Tumkur Road corridor" },
