@@ -35,6 +35,10 @@ export const productImageCaptions: Record<string, string> = {
 // ProductDetailServer, in place of the "<product name> — <caption>" form built from the
 // captions above. Only the images listed here are affected.
 export const productImageAltText: Record<string, string> = {
+  // Prefab Porta Cabin (id 23), lead image since 2026-12-04. Owner's caption, then only what the
+  // illustration shows.
+  "prefab-porta-cabin-20x20-illustration.webp":
+    "Illustration of the 20 × 20 ft Prefab Porta Cabin: two joined modules with a grey frame, white wall panels, a flat roof and four visible windows, on concrete pads at a building site",
   // Luxury Prefab Villa G+1 (id 8). Owner-supplied 3D renders; each alt says so, then names only
   // what is visible in the frame (product SEO pass 2026-11-25).
   "luxury-prefab-villa-g1-front-elevation.webp":
@@ -151,6 +155,8 @@ export const productImageLabels: Record<string, string> = {
  * gallery needs a disclosure the alt text alone cannot carry — e.g. that every image is a render.
  */
 export const productGalleryNotes: Record<string, string> = {
+  // Prefab Porta Cabin (id 23): the owner's caption for its one gallery image, 2026-12-04.
+  "prefab-porta-cabin": "Illustration of the 20 × 20 ft Prefab Porta Cabin.",
   "portable-shop-cabin":
     "All images on this page are illustrative renders of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
   "container-cafe-restaurant":

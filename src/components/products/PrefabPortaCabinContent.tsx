@@ -291,7 +291,13 @@ export function PrefabPortaCabinContent() {
         </div>
       </section>
 
-      <TechnicalSpecsPreset />
+      {/* The shared preset (corrugated 1.2 mm MS sheet walls, sloped roof, glass-wool insulation,
+          cement-board floor, fully furnished) is NOT the cabin sold here at the fixed price. Its
+          illustration shows flat white wall panels and a flat roof, and its panels, floor and
+          fittings are confirmed in the written quotation (owner, 2026-12-04). So the intro marks
+          the table as a reference build. The table is kept. Whether it stays on this page is the
+          owner's decision. */}
+      <TechnicalSpecsPreset description="For reference: our premium fitted-out build preset. It is not the specification of the 20 × 20 ft cabin sold at the price on this page. That cabin's wall panels, flooring, doors, interior finishes and electrics are confirmed in your written quotation." />
 
 
       {/* Sizes & Layout Ideas */}
@@ -300,7 +306,7 @@ export function PrefabPortaCabinContent() {
           Prefab Porta Cabin Sizes & Layout Ideas
         </h2>
         <p className="text-muted-foreground mb-6">
-          Standard footprints and practical layouts for common applications:
+          The cabin sold on this page at the fixed price is 20 × 20 ft (400 sq ft): two 20 × 10 ft modules joined to form one cabin. The footprints below are made to order and quoted separately:
         </p>
         <div className="overflow-x-auto mb-4">
           <table className="w-full border-collapse">
@@ -333,7 +339,7 @@ export function PrefabPortaCabinContent() {
           Price of This Prefab Porta Cabin
         </h2>
         <p className="text-muted-foreground mb-6">
-          This cabin is sold at the single price shown at the top of this page, inclusive of 18% GST. Transport is calculated at checkout from your delivery pincode, and optional installation is a separate fixed line — both are shown before you pay.
+          This 20 × 20 ft (400 sq ft) cabin, two 20 × 10 ft modules joined to form one cabin, is sold at the single price shown at the top of this page, inclusive of 18% GST. Transport is calculated at checkout from your delivery pincode, and optional installation is a separate fixed line — both are shown before you pay.
         </p>
 
         <h3 className="font-semibold text-foreground mb-3">Options that change the specification (and are quoted separately):</h3>
