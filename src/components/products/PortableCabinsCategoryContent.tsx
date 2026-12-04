@@ -174,7 +174,8 @@ export function PortableCabinsCategoryContent({ products }: { products: Product[
         <h2 className="font-display text-2xl font-bold mb-3">Portable Cabin Models &amp; Prices</h2>
         <p className="text-sm text-muted-foreground mb-4">
           All prices are fixed, GST-inclusive prices — the same price you will see on the product
-          page and pay at checkout. Transport and installation are quoted separately for your site.
+          page and pay at checkout. Transport is charged by delivery zone from your PIN code and
+          shown at checkout before you pay; on-site installation is optional and added at checkout.
           Every model can be customised in size, layout and finish.
         </p>
         <div className="overflow-x-auto rounded-xl border border-border">
