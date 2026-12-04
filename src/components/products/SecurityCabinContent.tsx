@@ -31,7 +31,7 @@ const applicationAreas = [
 const faqs = [
   {
     q: "What sizes are available for portable security cabins?",
-    a: "Standard sizes range from 3'×3' compact kiosks to 10'×8' multi-person cabins. Popular mid-sizes include 4'×4', 4'×6', 6'×4', and 8'×5'. Custom dimensions are available on request to match specific site requirements."
+    a: "The cabin sold online on this page has one fixed price. Its size is not stated on this listing, so call or WhatsApp us to confirm it before you order. Other sizes, from compact single-guard kiosks to multi-person cabins, are made to order and quoted separately to match your site."
   },
   {
     q: "Which material is best for security cabins — MS, GI, or FRP?",
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "Can security cabins be air-conditioned?",
-    a: "Yes. All cabin types come with pre-provisioned AC cut-outs, drainage provisions, and adequate electrical capacity for split AC units. PUF-insulated cabins offer the best energy efficiency for air-conditioned applications."
+    a: "Yes. Split-AC cut-outs, drainage and the electrical capacity for a split AC can be built into a security cabin; confirm with us before you order whether the cabin you are buying includes them. Air-conditioning units are quoted separately. PUF-insulated cabins offer the best energy efficiency for air-conditioned applications."
   },
   {
     q: "What is the delivery timeline for security cabins?",
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Can security cabins be relocated?",
-    a: "Yes. MS portable security cabins feature forklift pockets and lifting hooks for easy relocation. Transport and crane setup for a later move are arranged and quoted separately at the time. Cabins can be safely relocated 4–6 times with structural integrity checks."
+    a: "Yes. MS portable security cabins feature forklift pockets and lifting hooks for easy relocation. Transport and crane setup for a later move are arranged and quoted separately at the time. Relocation depends on the cabin’s condition, lifting points, and site access. Contact us to confirm whether your cabin can be moved."
   },
   {
     q: "Do I need permissions to install a security cabin?",
@@ -111,7 +111,7 @@ export function SecurityCabinContent() {
             <p>
               A portable security guard cabin serves as a compact shelter for guards stationed at residential gates, industrial entrances, and commercial complexes. These cabins are designed for single or two-person operations with quick deployment capabilities.
             </p>
-            <h4 className="font-semibold text-foreground">Standard sizes available:</h4>
+            <h4 className="font-semibold text-foreground">Other guard-cabin sizes (made to order, quoted separately):</h4>
             <ul className="list-disc list-inside space-y-1 text-sm">
               <li>4' × 4' × 8' (compact single-guard)</li>
               <li>4' × 6' × 8.5' (two-person use)</li>
@@ -119,7 +119,7 @@ export function SecurityCabinContent() {
               <li>Custom sizes on request</li>
             </ul>
             <p className="text-sm bg-primary/5 rounded-lg p-3 border border-primary/20">
-              <strong className="text-foreground">Pricing:</strong> The cabin sold on this page is priced at the amount shown above, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode.
+              <strong className="text-foreground">Pricing:</strong> The price shown above is for the cabin listed on this page, inclusive of 18% GST. Its size and included fittings are not stated on this listing, so confirm them with us before you order. The sizes listed here are made to order and quoted separately. Transport and optional installation are calculated at checkout from your delivery pincode.
             </p>
           </div>
           <div className="space-y-4">
@@ -168,7 +168,7 @@ export function SecurityCabinContent() {
             </p>
           </div>
           <div>
-            <h4 className="font-semibold text-foreground mb-3">Optional add-ons:</h4>
+            <h4 className="font-semibold text-foreground mb-3">Optional add-ons (quoted separately):</h4>
             <ul className="space-y-2">
               {[
                 "Split AC cut-outs with drainage provision",
@@ -454,7 +454,7 @@ export function SecurityCabinContent() {
           </table>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
-          The security cabin listed on this page is sold at the single price shown above, inclusive of 18% GST. Transport and optional installation are added at checkout from your delivery pincode. Other materials, sizes and custom layouts are quoted separately.
+          The security cabin listed on this page is sold at the single price shown above, inclusive of 18% GST; confirm its size and included fittings with us before you order. Transport and optional installation are added at checkout from your delivery pincode. Other materials, sizes and custom layouts are quoted separately.
         </p>
         <div className="grid md:grid-cols-2 gap-6">
           <div>
@@ -472,7 +472,7 @@ export function SecurityCabinContent() {
               <li>Dispatch and installation guidance</li>
             </ol>
             <p className="mt-2 text-sm text-muted-foreground">
-              The standard cabin listed on this page skips all of that — add it to the cart and pay the full price shown online.
+              The cabin listed on this page skips the drawing and quotation steps: confirm its size and included fittings with us by call or WhatsApp, then add it to the cart and pay the full price shown online.
             </p>
           </div>
         </div>

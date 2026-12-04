@@ -151,6 +151,10 @@ export const productImageLabels: Record<string, string> = {
  * gallery needs a disclosure the alt text alone cannot carry — e.g. that every image is a render.
  */
 export const productGalleryNotes: Record<string, string> = {
+  // Security Cabin (id 26), owner brief 2026-12-04: no photograph of the cabin sold at the listed
+  // price is on file, so the page says its images are renders and the buyer confirms the cabin.
+  "security-cabin":
+    "All images on this page are illustrative renders of security cabins, not photographs of the cabin sold here. The cabin you order may differ in size, windows and finish, so confirm them with us before you order.",
   "portable-shop-cabin":
     "All images on this page are illustrative renders of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
   "container-cafe-restaurant":
