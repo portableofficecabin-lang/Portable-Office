@@ -5,6 +5,7 @@ import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products, getProductDetailPath } from "./products";
 import { getCommerce, getKeySpecs, isPurchasable } from "./productCommerce";
 import { sellPrice } from "../lib/pricing/gst";
+import { INSTALLATION, INSTALLATION_NOT_COVERED } from "./shippingZones";
 import { productPageTitleFor } from "./productPageTitles";
 import { getProductSEO } from "./productSEO";
 import { getImageAltText, getProductGalleryNote } from "./productImageCaptions";
@@ -71,9 +72,21 @@ describe("Prefab Porta Cabin 20 × 20 ft listing (POC-PC-PPCB)", () => {
       { label: "Doors, interior finishes and electrics", value: "Layout, materials and fittings are confirmed in the written quotation." },
       {
         label: "Foundation and installation",
-        value: "Concrete pads are shown for illustration. The written quotation confirms whether pads and installation are included.",
+        value: "Concrete pads are shown for illustration. Foundation and civil work are quoted separately. Installation costs extra.",
       },
     ]);
+    // Every row reaches Google whole as a product_highlight (the feed cuts at 150 characters).
+    for (const s of product.specifications) expect(`${s.label}: ${s.value}`.length).toBeLessThanOrEqual(150);
+  });
+
+  it("says the same as checkout about foundation and installation", () => {
+    // Foundation and civil work are never in the price or in the installation option
+    // (INSTALLATION_NOT_COVERED); installation is its own opt-in checkout line, not in the unit price.
+    const row = product.specifications.find((s) => s.label === "Foundation and installation")!.value;
+    expect(INSTALLATION_NOT_COVERED[0]).toMatch(/^Foundation and civil work are not part of the installation option; they are quoted separately\./);
+    expect(row).toContain("Foundation and civil work are quoted separately.");
+    expect(row).toContain("Installation costs extra.");
+    expect(INSTALLATION.rate).toBeGreaterThan(0);
   });
 
   it("no longer describes the priced cabin as custom-sized or as a size range, nor repeats the removed claims", () => {

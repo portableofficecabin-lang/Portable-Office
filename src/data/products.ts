@@ -1259,12 +1259,16 @@ export const products: Product[] = [
       // options (50–75 mm PUF/EPS/Rockwool; cement board or marine plywood), so the written
       // quotation confirms them. "Wind Load", "Service Life" and "Relocations" stay removed
       // (#361, 2026-11-30): no record supports them.
+      // Row 6 follows the existing records, not a quotation: foundation and civil work are never part
+      // of the price or of the installation option and are quoted separately (INSTALLATION_NOT_COVERED,
+      // owner 2026-10-19), and installation is a separate checkout line (orderTotals.ts). Keep
+      // "Label: value" within 150 characters: the feed cuts a longer product_highlight.
       { label: "Overall size", value: "20 × 20 ft (400 sq ft)" },
       { label: "Module configuration", value: "Two joined 20 × 10 ft modules" },
       { label: "Wall panels", value: "Panel material and thickness are confirmed in the written quotation." },
       { label: "Flooring", value: "Floor base and finish are confirmed in the written quotation." },
       { label: "Doors, interior finishes and electrics", value: "Layout, materials and fittings are confirmed in the written quotation." },
-      { label: "Foundation and installation", value: "Concrete pads are shown for illustration. The written quotation confirms whether pads and installation are included." },
+      { label: "Foundation and installation", value: "Concrete pads are shown for illustration. Foundation and civil work are quoted separately. Installation costs extra." },
     ],
     features: [
       // The illustration features are worded as what the illustration shows (owner, 2026-12-04).
