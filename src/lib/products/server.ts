@@ -12,6 +12,7 @@ import { fetchProductReviewData, type ProductReviewData } from "@/lib/reviews/da
 import { EMPTY_RATING_SUMMARY } from "@/lib/reviews/summary";
 import { convertDBCategory, mergeCategories } from "@/lib/products/merge";
 import { loadAllProductsMerged } from "@/lib/products/catalogue";
+import { withoutRedirectedProducts } from "@/data/redirectedProducts";
 
 // Server-side product/category/review data, fetched at build / ISR-revalidate time
 // via the anon (cookie-less) Supabase client. Every query falls back to the static
@@ -24,8 +25,17 @@ const normalizeSlug = (slug: string) => slug.replace(/\.html$/i, "");
  *  (page body + getProductBySlugMerged + getMergedCategories) share ONE Supabase
  *  query instead of issuing 2-3 identical `select * from products` round-trips.
  *  The loader itself lives in catalogue.ts (unchanged), so code that runs outside the
- *  Next.js runtime — the sitemap under the variants test — can use it without cache(). */
-export const getAllProductsMerged = cache(loadAllProductsMerged);
+ *  Next.js runtime — the sitemap under the variants test — can use it without cache().
+ *
+ *  A product whose URL 301s to another product page (src/data/redirectedProducts.ts) is left out
+ *  here, because everything built from this list is a LISTING that links to product pages: the
+ *  /products and category grids and their counts, the portable-cabin range, featured and related
+ *  products. Single-product lookups fall back to the static record (getProductBySlugMerged), and
+ *  cart, checkout, Razorpay and the Merchant feed read the static catalogue directly, so the
+ *  redirected product's record still resolves wherever an existing order or cart line needs it. */
+export const getAllProductsMerged = cache(
+  async (): Promise<Product[]> => withoutRedirectedProducts(await loadAllProductsMerged()),
+);
 
 /** Merged categories with product counts derived from the merged catalog.
  *  cache()-wrapped so list/category pages don't re-fetch the catalog/categories. */

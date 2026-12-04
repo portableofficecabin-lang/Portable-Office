@@ -809,6 +809,13 @@ export const products: Product[] = [
      * identical in price and specification, this SKU is held OUT of the automated Merchant
      * feed (see merchantFeedPolicy.ts) until the owner confirms how the two should be
      * distinguished for Shopping. It stays fully purchasable on-site.
+     *
+     * URL FOLDED INTO MS PORTABLE CABIN (owner brief 2026-12-04): the owner confirmed the two are
+     * the same product, and /products/steel-portable-cabin now 301s to /products/ms-portable-cabin
+     * (src/data/redirectedProducts.ts), which keeps the one Shopping offer (POC-PC-MSPC). THIS
+     * RECORD IS KEPT ON PURPOSE — do not delete it as "unused": cart lines, checkout, the Razorpay
+     * order route and order history resolve products by this static id, so a cart or order that
+     * already holds the Steel cabin keeps its name and price. Listings and the sitemap leave it out.
      */
     id: "46",
     sku: "POC-PC-STEEL",
