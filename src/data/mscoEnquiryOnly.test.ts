@@ -7,6 +7,7 @@ import { getProductGalleryNote } from "./productImageCaptions";
 import { PROMOTION_BUYER_FACTS } from "./promotionBuyerFacts";
 import { getProductSEO } from "./productSEO";
 import { containerOfficeModels } from "@/components/products/containerOfficesCategoryData";
+import { computeTotals } from "@/lib/pricing/orderTotals";
 
 /**
  * MS Container Office Cabin (id "20", POC-CO-MSCO) is ENQUIRY-ONLY (owner, 2026-12-04) until the
@@ -40,6 +41,18 @@ describe("MSCO is enquiry-only until its size and fittings are verified", () => 
     expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(false);
     // The second layer stays as well: the explicit feed exclusion (#413's held title reads it).
     expect(feedExclusionFor(SKU)).toBeTruthy();
+  });
+
+  it("a stale cart line is never charged: the cart, checkout and Razorpay order route all refuse it", () => {
+    // The order route (app/api/razorpay/order) and Cart/Checkout all price through computeTotals.
+    const alone = computeTotals({ items: [{ productId: ID, quantity: 1 }], pincode: "560001" });
+    expect(alone.lines).toEqual([]);
+    expect(alone.skipped.map((s) => s.productId)).toEqual([ID]);
+    expect(alone.payable).toBe(false);
+    // Beside a purchasable product the whole order is still refused, not silently charged without it.
+    const mixed = computeTotals({ items: [{ productId: "48", quantity: 1 }, { productId: ID, quantity: 1 }], pincode: "560001" });
+    expect(mixed.lines.map((l) => l.productId)).toEqual(["48"]);
+    expect(mixed.payable).toBe(false);
   });
 
   it("states no unverified size in its commerce size, feed title, page title or JSON-LD name", () => {
