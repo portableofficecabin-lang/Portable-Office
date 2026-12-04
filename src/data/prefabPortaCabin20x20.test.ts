@@ -82,6 +82,11 @@ describe("Prefab Porta Cabin 20 × 20 ft listing (POC-PC-PPCB)", () => {
     expect(/8x10 ft to 20x40 ft|80–800 sq ft/.test(copy)).toBe(false);
     expect(/%/.test(copy)).toBe(false);
     expect(/\bPUF\b/.test(copy)).toBe(false);
+    // The long-form section shows the same illustration. Its alt text no longer describes a glass
+    // facade the picture does not have.
+    const content = readFileSync("src/components/products/PrefabPortaCabinContent.tsx", "utf8");
+    expect(/glass facade/i.test(content)).toBe(false);
+    expect(content.includes('alt="Illustration of the 20 × 20 ft Prefab Porta Cabin: two joined modules')).toBe(true);
   });
 
   it("uses the two-module illustration as the one lead image on the page, og:image and JSON-LD, captioned as an illustration", () => {

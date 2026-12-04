@@ -77,7 +77,7 @@ export function PrefabPortaCabinContent() {
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
           src={prefabPortaCabinExterior}
-          alt="Modern prefab porta cabin exterior with glass facade and insulated panel cladding by Portable Office Cabin"
+          alt="Illustration of the 20 × 20 ft Prefab Porta Cabin: two joined modules with a grey frame, white wall panels, a flat roof and four visible windows"
           className="rounded-xl w-full h-auto"
         />
         <OptimizedImage
