@@ -26,7 +26,8 @@
  *   • every fact comes from the SKU's own catalogue record (productCommerce size / material /
  *     bestFor / h1Title / feedTitle and products.ts specifications or description). Left out on
  *     purpose: size ranges, worker ranges, certifications (ISO, BIS, IS 800, NBC), "warranty", and
- *     any size for a SKU whose record says "Custom sizes";
+ *     any size for a SKU whose record says "Custom sizes", and any size or fitting that no quotation
+ *     on file confirms (MS Container Office Cabin, VIP Container Office: owner review 2026-12-04);
  *   • a place is named only where the page's own record names it, and never a place that has its
  *     own page for the same product (no keyword cannibalisation, owner rule 2026-11-05): Hosur,
  *     Hoskote, Rajajinagar and Yeshwanthpur are deliberately absent, and a container entry never
@@ -60,16 +61,18 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
     descriptionLead: "Portable site office for construction projects, with an MS frame and insulated panels.",
   },
   "POC-CO-MSCO": {
-    title: "MS Container Office Cabin 15 ft x 10 ft, Insulated",
-    descriptionLead: "15 ft x 10 ft MS container office cabin with an ISMB / ISMC frame and insulated walls.",
+    // No size: no quotation on file confirms the record's 15 ft x 10 ft (owner review 2026-12-04).
+    title: "MS Container Office Cabin, ISMB Frame, Insulated",
+    descriptionLead: "MS container office cabin with an ISMB / ISMC frame and insulated walls, for site offices.",
   },
   "POC-SC-SECAB": {
     title: "Security Guard Cabin in MS Steel with PUF Insulation",
     descriptionLead: "Portable security guard cabin in MS steel with PUF insulation, for gates and watchman posts.",
   },
   "POC-VIP-40": {
-    title: "VIP Container Office 40 ft x 14 ft, Executive Site Office",
-    descriptionLead: "40 ft x 14 ft VIP container office for executive site offices, split AC fitted as standard.",
+    // No size, AC or furniture: no quotation on file confirms them (owner review 2026-12-04).
+    title: "VIP Container Office for Executive Site Offices",
+    descriptionLead: "VIP container office for executive site offices, on a heavy-gauge steel frame with insulated panels.",
   },
   "POC-WA-G1": {
     title: "G+1 Workmen Accommodation, Prefab Blocks for Labour Camps",

@@ -76,6 +76,17 @@ describe("held-out product pages: website title and meta description", () => {
     }
   });
 
+  it("states no size or fitting for the SKUs whose size and inclusions no quotation confirms (owner review 2026-12-04)", () => {
+    const sizeOrFitting = /\d+\s*(ft|feet|')|\bAC\b|air[- ]condition|furnish|furniture/i;
+    for (const sku of ["POC-CO-MSCO", "POC-VIP-40"]) {
+      const entry = HELD_PRODUCT_PAGE_META[sku];
+      expect(entry).toBeDefined();
+      for (const text of [entry.title ?? "", entry.descriptionLead]) {
+        expect({ sku, text, sizeOrFitting: sizeOrFitting.test(text) }).toEqual({ sku, text, sizeOrFitting: false });
+      }
+    }
+  });
+
   it("no lead names a place that has its own page for the same product (no keyword cannibalisation)", () => {
     const ownedElsewhere = /\bHosur\b|\bHoskote\b|\bRajajinagar\b|\bYeshwanthpur\b|\bKoramangala\b/i;
     for (const [sku, entry] of entries) {
