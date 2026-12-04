@@ -33,7 +33,8 @@ import { isOwnManufacture } from "@/data/productIdentifiers";
  *   • sellPrice()               — the GST-INCLUSIVE price, rounded once, identical to the price
  *                                 on the landing page, in the JSON-LD offers and at checkout.
  *   • SHIPPING_ZONES            — the REAL zone freight table + per-zone transit times.
- *   • DISPATCH_WORKING_DAYS     — the REAL manufacturing handling time (7–15 working days).
+ *   • DISPATCH_WORKING_DAYS     — the REAL manufacturing handling time, in working days (the
+ *                                 number lives only in shippingZones.ts).
  *
  * Rentals, category guides, SEO location pages, service pages, made-to-order project builds and
  * every SKU whose price the owner has not confirmed are excluded automatically by feedEligible().
@@ -358,8 +359,8 @@ function galleryImagesFor(product: Product): string[] {
  *     could carry four different windows. It is therefore emitted here, from the zone's own
  *     transitDaysMin/Max — the identical numbers deliveryEstimate() shows at checkout.
  *
- *   • HANDLING TIME IS UNIFORM — every SKU is manufactured in DISPATCH_WORKING_DAYS (7–15 working
- *     days) regardless of destination — so its canonical home is the top-level attribute, and
+ *   • HANDLING TIME IS UNIFORM — every SKU is manufactured in DISPATCH_WORKING_DAYS (shippingZones.ts)
+ *     regardless of destination — so its canonical home is the top-level attribute, and
  *     buildItem() emits it there. We ALSO repeat it inside every <g:shipping> entry: when Google
  *     matches a feed-level shipping service it reads that service's handling sub-attributes, and
  *     omitting them there would let it fall back to the account-level shipping settings (default

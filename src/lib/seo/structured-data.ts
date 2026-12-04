@@ -215,8 +215,9 @@ const ZONE_POSTAL_RANGES: Map<string, PostalRange[]> = (() => {
 
 /**
  * One OfferShippingDetails per zone. handlingTime is the manufacturing/dispatch lead time
- * (DISPATCH_WORKING_DAYS, the 7–15 working days published across the site); transitTime is
- * the zone's own road leg. Together they reconstruct the "7–21 Working Days" the page shows.
+ * (DISPATCH_WORKING_DAYS, the working days published across the site; the number lives only in
+ * shippingZones.ts); transitTime is the zone's own road leg. Together they reconstruct the
+ * total working days the page shows.
  *
  * Installation is NOT folded in — it is a separate optional line item at checkout, not freight.
  */
