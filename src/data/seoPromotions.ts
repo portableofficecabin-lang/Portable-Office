@@ -55,7 +55,7 @@ const productImages: Record<string, string> = {
   "Portable Cabin": "/images/products/executive-portable-cabin-20ft-front.webp",
   "Container Office": "/images/products/container-office-front.webp",
   "Porta Cabin": "/images/products/porta-cabin-front-v2.webp",
-  "Site Office Container": "/images/products/standard-site-office-container-hero.webp",
+  "Site Office Container": "/images/products/standard-site-office-container-hero-1280.webp",
   "Cargo Storage Container": "/images/products/ms-container-office-cabin-main.webp",
   "Shipping Container": "/images/products/shipping-container-stacked.webp",
   "Labour Colony": "/images/products/labour-hutments-staff-accommodation-1.webp",
@@ -102,7 +102,7 @@ const keywordImagePools: Record<string, string[]> = {
     "/images/products/office-portable-cabin-main.webp",
   ],
   "Site Office Container": [
-    "/images/products/standard-site-office-container-hero.webp",
+    "/images/products/standard-site-office-container-hero-1280.webp",
     "/images/products/standard-site-office-container-left.webp",
     "/images/products/standard-site-office-container-right.webp",
     "/images/products/standard-site-office-container-rear.webp",
