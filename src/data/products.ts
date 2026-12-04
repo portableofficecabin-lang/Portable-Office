@@ -1807,9 +1807,10 @@ export const products: Product[] = [
       { label: "Stacking", value: "Up to 9 high with twistlocks" },
     ],
     features: [
-      "ISO 668 compliant — compatible with every port, rail terminal, and truck chassis worldwide",
+      // "ISO 668 compliant" and "CSC-certified with safety plate" removed 2026-12-04, as the Standards row:
+      // no CSC plate or certificate is on record for the unit sold (docs/claims). The page text explaining
+      // the standards stays.
       "Corten weathering steel construction with self-passivating rust patina",
-      "CSC-certified with safety plate showing max gross weight, stacking limits, and racking strength",
       "Available as dry storage, high cube, reefer, open top, flat rack, and tank configurations",
       "Converts into offices, homes, labour colonies, cafés, security cabins, and rooftop sheds",
       "50–70% faster deployment and 40–60% cost savings versus traditional masonry construction",
