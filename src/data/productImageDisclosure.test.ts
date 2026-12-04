@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 
-import { getCardImageDisclosure, hasExactProductPhoto, EXAMPLE_LABEL } from "./productImageDisclosure";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, EXAMPLE_LABEL } from "./productImageDisclosure";
 import { getProductBySlug } from "./products";
+import { getImageAltText, getProductGalleryNote } from "./productImageCaptions";
 import { getFamilyBySlug, publishedVariants, variantAsProduct } from "./productFamilies";
 import { buildProductPageMetadata } from "../lib/seo/productPageMeta";
 import { buildVariantPageMetadata } from "../lib/seo/variantPageMeta";
@@ -55,5 +59,53 @@ describe("products with no photograph of the unit sold", () => {
     const disclosure = getCardImageDisclosure("/images/products/container-office-3.webp");
     expect(disclosure?.label).toBe(EXAMPLE_LABEL);
     expect(disclosure?.alt).toMatch(/^Illustrative example/);
+  });
+});
+
+/**
+ * VIP Container Office (id 41, POC-VIP-40): built in-house (owner, 2026-12-04), no photograph yet.
+ * The five "MODU-L" renders showed another company's branding, so the page shows a text-only
+ * notice and no image stands for the product anywhere.
+ */
+describe("VIP Container Office: no MODU-L render, no image published as its photo", () => {
+  const vip = getProductBySlug("vip-container-office")!;
+  const notice = "/images/products/vip-container-office-photos-to-follow.webp";
+
+  it("is listed as having no photograph of the unit sold", () => {
+    expect(vip.id).toBe("41");
+    expect(vip.sku).toBe("POC-VIP-40");
+    expect(hasExactProductPhoto(vip)).toBe(false);
+    expect(hasExactProductPhoto({ id: "x", sku: "POC-VIP-40" })).toBe(false);
+  });
+
+  it("its gallery holds only the text notice, and no MODU-L render", () => {
+    const images = (vip.images ?? []).map((i) => (typeof i === "string" ? i : i.src));
+    expect(images).toEqual([notice]);
+    expect(existsSync(join(process.cwd(), "public", notice))).toBe(true);
+    for (const old of ["vip-container-office.webp", "vip-container-office-exterior.webp", "vip-container-office-entrance.webp", "vip-container-office-side.webp", "vip-container-office-interior.webp"]) {
+      expect({ old, used: images.some((i) => i.endsWith(`/${old}`)) }).toEqual({ old, used: false });
+    }
+  });
+
+  it("the notice is recognised as a notice, carries no example label, and has accurate alt text", () => {
+    expect(isPhotoNoticeImage(notice)).toBe(true);
+    expect(isPhotoNoticeImage("/images/products/container-office-3.webp")).toBe(false);
+    const disclosure = getCardImageDisclosure(notice);
+    expect(disclosure?.label).toBeUndefined();
+    expect(disclosure?.alt).toMatch(/photographs of the finished unit to follow/i);
+  });
+
+  it("its product page publishes no og:image / twitter:image", () => {
+    const meta = buildProductPageMetadata(vip, "/products/vip-container-office");
+    expect(meta.openGraph && "images" in meta.openGraph).toBe(false);
+    expect(meta.twitter && "images" in meta.twitter).toBe(false);
+  });
+
+  it("no gallery note or alt text describes a render the page no longer shows", () => {
+    // The gallery shows only the notice, so a note or alt about renders or lettering would be false.
+    // Draft PR #415 adds both; this fails whichever of the two PRs merges second.
+    const note = getProductGalleryNote("vip-container-office");
+    expect({ note, describesRenders: !!note && /render|lettering/i.test(note) }).toEqual({ note, describesRenders: false });
+    expect(getImageAltText(notice)).toBe(getCardImageDisclosure(notice)?.alt);
   });
 });
