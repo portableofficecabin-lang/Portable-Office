@@ -106,7 +106,9 @@ export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
   "26": "POC-SC-SECAB", // Custom sizes
   "24": "POC-LH-WORKER", // Custom sizes
   "22": "POC-LH-STAFF", // Custom sizes
-  "39": "POC-WA-G1", // G+1, 50–500 workers
+  // Size text is "G+1 (two-storey)" since 2026-12-04 (no worker range beside the price), but no record
+  // states the rooms and beds that price buys, so the card still asks the buyer to confirm it.
+  "39": "POC-WA-G1",
 };
 
 /**
