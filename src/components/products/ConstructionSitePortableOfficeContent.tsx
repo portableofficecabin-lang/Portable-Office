@@ -77,7 +77,7 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           {offer && (
             <>
               <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-                The construction site portable office listed here has an IS-grade MS frame with insulated panels, at a fixed {formatINR(offer.sellPriceInr)} including GST. Its size, layout and fittings are not stated on this listing, so call or WhatsApp us to confirm what this price covers before you order.
+                The construction site portable office listed here has an MS frame with insulated panels, at a fixed {formatINR(offer.sellPriceInr)} including GST. Its size, layout and fittings are not stated on this listing, so call or WhatsApp us to confirm what this price covers before you order.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Once that is agreed, add it to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online; it is dispatched in {DISPATCH_WINDOW_TEXT}. {DELIVERY_SENTENCES} More sizes and builds are in our{" "}
