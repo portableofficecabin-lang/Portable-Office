@@ -160,7 +160,7 @@ describe("layoutTermsBox", () => {
 // The unit-test runner defines a minimal `window` (see scripts/vitest-compat-register.mjs), which
 // jsPDF's Node build adopts as its global object; lend it Node's own atob/btoa before loading jsPDF.
 const loadJsPdf = async () => {
-  const w = (globalThis as { window?: Record<string, unknown> }).window;
+  const w = (globalThis as unknown as { window?: Record<string, unknown> }).window;
   if (w) {
     w.atob ??= globalThis.atob;
     w.btoa ??= globalThis.btoa;
