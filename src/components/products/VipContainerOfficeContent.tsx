@@ -50,7 +50,7 @@ export const VIP_FAQS: { question: string; answer: string }[] = [
   {
     question: "How quickly can it be set up?",
     answer:
-      "Standard products bought online are dispatched within 7–15 working days of order confirmation; delivery and installation then depend on customisation, location and site readiness, and custom builds follow your written quotation.",
+      "Standard products bought online are dispatched within 7 working days of order confirmation; delivery and installation then depend on customisation, location and site readiness, and custom builds follow your written quotation.",
   },
 ];
 

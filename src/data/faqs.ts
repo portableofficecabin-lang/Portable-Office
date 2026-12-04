@@ -75,7 +75,7 @@ export const faqCategories: FaqCategory[] = [
     faqs: [
       {
         q: "How long does it take to manufacture a cabin?",
-        a: "Standard products bought online are dispatched within 7 to 15 working days of order confirmation. Custom or larger projects — like multi-room offices or prefab homes — follow the timeline in your written quotation, which you receive before you confirm your order.",
+        a: "Standard products bought online are dispatched within 7 working days of order confirmation. Custom or larger projects — like multi-room offices or prefab homes — follow the timeline in your written quotation, which you receive before you confirm your order.",
       },
       // "Can I visit your factory before placing an order?" was removed on the owner's instruction
       // (2026-10-19): factory visits are not a confirmed service. Do not add a visit offer back

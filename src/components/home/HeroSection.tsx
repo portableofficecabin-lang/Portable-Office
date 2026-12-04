@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import heroCabin from "@/assets/hero-cabin-900.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { startingFromEstimate, formatINR } from "@/components/home/cabin-calculator/pricing";
-import { DISPATCH_WORKING_DAYS, SHIPPING_ZONES } from "@/data/shippingZones";
+import { SHIPPING_ZONES, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
 
 // "60% Cheaper Than Traditional" removed 2026-11-26: no cost comparison is on record.
 const highlights = [
@@ -18,7 +18,7 @@ const highlights = [
 // and "98% Happy Clients" — none has a record behind it, and the only factory is the one near Hosur.
 const FREE_ZONE_PINS = SHIPPING_ZONES.find((zone) => zone.rate === 0)?.pincodePrefixes ?? [];
 const heroFacts = [
-  { value: `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max}`, label: "Working days to dispatch" },
+  { value: `${DISPATCH_WORKING_DAYS_TEXT}`, label: "Working days to dispatch" },
   { value: "Free", label: `Delivery to PIN ${FREE_ZONE_PINS.join(" · ")}` },
   // The structural warranty tiers of the warranty policy (MS 5 · GI 15 · ACP 20 · PUF panel 25 years).
   // Values stay at four characters or fewer: on desktop the four stats share the hero's text column,

@@ -38,7 +38,7 @@ import { getCommerce, isPurchasable, isRentalPrice } from "../src/data/productCo
 import { allChildParams, allGuidePages } from "../src/data/productChildPages";
 import { CITY_PAGES, cityPageBySlug, type CityPage } from "../src/data/cityPages";
 import { seoPromotions } from "../src/data/seoPromotions";
-import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES } from "../src/data/shippingZones";
+import { DISPATCH_WORKING_DAYS_TEXT, INSTALLATION, SHIPPING_ZONES } from "../src/data/shippingZones";
 import { formatINR, sellPrice } from "../src/lib/pricing/gst";
 import { isCategoryIndexable } from "../src/lib/seo/categoryIndexing";
 
@@ -224,7 +224,7 @@ section("9. Delivery wording comes from SHIPPING_ZONES and describes zones by PI
     }
     const delivery = landing.faqs.find((f) => /how long does delivery/i.test(f.question));
     if (delivery) {
-      check(delivery.answer.includes(`${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`), `${slug}: delivery FAQ quotes the configured dispatch time`);
+      check(delivery.answer.includes(`${DISPATCH_WORKING_DAYS_TEXT} working days`), `${slug}: delivery FAQ quotes the configured dispatch time`);
       check(delivery.answer.includes(`${local.transitDaysMin}–${local.transitDaysMax} working days in the local zone`), `${slug}: delivery FAQ quotes the local transit time`);
       check(local.pincodePrefixes.every((p) => delivery.answer.includes(p)), `${slug}: delivery FAQ lists the local PIN prefixes`);
       check(delivery.answer.includes(`${farthest.transitDaysMin}–${farthest.transitDaysMax} working days for the rest of India`), `${slug}: delivery FAQ names the farthest zone naturally`);

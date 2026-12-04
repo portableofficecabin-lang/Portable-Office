@@ -10,7 +10,7 @@
  *
  * Facts policy: every claim is verifiable elsewhere on this site — the Tamil Nadu factory at
  * Kamandoddi, Hosur (Footer,
- * company.ts), and 7–15 working days dispatch + 1–5 days transit (productCommerce DELIVERY, shown
+ * company.ts), and 7 working days dispatch + 1–5 days transit (productCommerce DELIVERY, shown
  * on the product pages themselves). Nothing about a Bangalore or Karnataka factory: manufacturing
  * is Tamil Nadu only, and Bangalore is an office.
  *
@@ -68,7 +68,7 @@ export const prefabBuildingFaqs: { question: string; answer: string }[] = [
   {
     question: "How long does a prefab building take to put up?",
     answer:
-      `Fabrication runs in our Tamil Nadu factory while your site is being prepared. Dispatch is 7–15 working days from order confirmation, with ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit depending on your delivery zone, and assembly takes far less time on site than conventional construction. The exact programme depends on the size and finish, and your written quotation states it.`,
+      `Fabrication runs in our Tamil Nadu factory while your site is being prepared. Dispatch is 7 working days from order confirmation, with ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days in transit depending on your delivery zone, and assembly takes far less time on site than conventional construction. The exact programme depends on the size and finish, and your written quotation states it.`,
   },
   {
     question: "Can a prefab building be dismantled and moved later?",
@@ -217,7 +217,7 @@ export function PrefabBuildingCategoryContent({ products }: { products: Product[
         <h2 className="font-display text-2xl font-bold mb-3">Delivery &amp; Installation</h2>
         <p className="text-muted-foreground leading-relaxed">
           Fabrication happens at our Tamil Nadu factory while your site is prepared, so the two run
-          in parallel rather than end to end. Dispatch is 7–15 working days from order confirmation
+          in parallel rather than end to end. Dispatch is 7 working days from order confirmation
           with {`${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days`} in transit depending on your delivery zone, and assembly takes far less time on site than conventional construction. You need a level, firm
           surface and clear vehicle access; our team confirms site readiness before anything leaves
           the factory, and handles placement and handover on arrival.

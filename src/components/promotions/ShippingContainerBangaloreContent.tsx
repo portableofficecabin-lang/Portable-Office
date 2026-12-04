@@ -7,7 +7,7 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { bangaloreContainerRows } from "@/data/bangaloreContainerPrices";
-import { DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
 import { deliveryInstallationFacts } from "@/data/promotionBuyerFacts";
 import { DeliveryInstallationFacts, pinPrefixList } from "@/components/promotions/PromotionBuyerFacts";
 
@@ -36,7 +36,7 @@ export const SHIPPING_BLR_FAQS: { question: string; answer: string }[] = [
     // Built from the checkout constants (2026-11-27). It said "transit typically taking 1–5 working days",
     // which contradicted the page's own delivery block: the free zone that covers Bengaluru PIN codes
     // takes 1–2 working days. This answer is also the FAQ JSON-LD, so the two stay in step.
-    answer: `Standard units bought online are dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days of order confirmation. Delivery is free for ${FREE_PIN_PREFIXES} and takes ${FREE_ZONE_TRANSIT} in transit; other PIN codes are charged by delivery zone at checkout, as listed under "Delivery and installation" on this page. Larger or custom projects follow the timeline in your written quotation. Our Tamil Nadu factory at Kamandoddi, near Hosur, is roughly 40 km from Bangalore, which keeps Bangalore transport times short, and your written quotation confirms the exact timeline.`,
+    answer: `Standard units bought online are dispatched within ${DISPATCH_WORKING_DAYS_TEXT} working days of order confirmation. Delivery is free for ${FREE_PIN_PREFIXES} and takes ${FREE_ZONE_TRANSIT} in transit; other PIN codes are charged by delivery zone at checkout, as listed under "Delivery and installation" on this page. Larger or custom projects follow the timeline in your written quotation. Our Tamil Nadu factory at Kamandoddi, near Hosur, is roughly 40 km from Bangalore, which keeps Bangalore transport times short, and your written quotation confirms the exact timeline.`,
   },
   {
     question: "Do you sell both new and used shipping containers?",
@@ -114,7 +114,7 @@ const PRICE_ROWS = bangaloreContainerRows();
 const DELIVERY_FACTS = deliveryInstallationFacts();
 
 const COMPARISON = [
-  ["Time to ready", "7–15 working days + transit", "2–3 months"],
+  ["Time to ready", "7 working days + transit", "2–3 months"],
   ["Relocatable", "Yes — moves with your project", "No"],
   ["Cost", "Fixed price or written quote", "Higher, prone to overruns"],
   ["Site disruption", "Minimal — built off-site", "High — months of on-site work"],
@@ -148,7 +148,7 @@ const WHY_US = [
 const STEPS = [
   "Share your requirement — call " + CONTACT.telDisplay + " or send an enquiry with size, use case, and site location.",
   "Get a free written quotation and drawing — we confirm specifications, layout, and pricing, with GST and transport listed separately.",
-  "Production — your container is fabricated and fitted at our factory; standard units bought online are dispatched within 7–15 working days of order confirmation; custom units follow your written quotation.",
+  "Production — your container is fabricated and fitted at our factory; standard units bought online are dispatched within 7 working days of order confirmation; custom units follow your written quotation.",
   "Delivery and installation — we transport, place, and hand over the unit ready for use.",
 ];
 
@@ -324,7 +324,7 @@ export function ShippingContainerBangaloreContent() {
           <OptimizedImage src={`${IMG}/shipping-container-kormangala-crane.webp`} alt="Shipping container being installed by crane at a Bangalore construction site" aspectRatio="3/2" geoTag={false} className="rounded-2xl shadow-lg" />
           <div>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              Our factory is at Kamandoddi (Survey No. 222, Road 1C, Post Addakurukki), near Hosur in Tamil Nadu — roughly 40 km from Bangalore on the Hosur road corridor — and our Bangalore office is in Electronic City, so Bangalore deliveries are quick and transport costs stay low. Delivery is by trailer; unloading and positioning by crane or hydra come with the optional installation set out below. You need a reasonably level surface and clear vehicle access; our team confirms site readiness before dispatch. Standard units bought online are dispatched within 7–15 working days of order confirmation; delivery charges and transit times by PIN code are listed below.
+              Our factory is at Kamandoddi (Survey No. 222, Road 1C, Post Addakurukki), near Hosur in Tamil Nadu — roughly 40 km from Bangalore on the Hosur road corridor — and our Bangalore office is in Electronic City, so Bangalore deliveries are quick and transport costs stay low. Delivery is by trailer; unloading and positioning by crane or hydra come with the optional installation set out below. You need a reasonably level surface and clear vehicle access; our team confirms site readiness before dispatch. Standard units bought online are dispatched within 7 working days of order confirmation; delivery charges and transit times by PIN code are listed below.
             </p>
             <div className="flex flex-wrap gap-2">
               {DELIVERY_AREAS.map((a) => (

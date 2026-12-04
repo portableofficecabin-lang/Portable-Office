@@ -878,7 +878,7 @@ function generateUniqueContent(keyword: string, location: string, variation: num
     // record generated for every product × place (Kerala, West Bengal, Maharashtra …) with nothing
     // behind it. Removed 2026-11-26; this states what we supply, not where we have supplied it.
     `We supply ${keyword.toLowerCase()} units to contractors, infrastructure firms and factories. Whether you need a single unit or a multi-block setup, we scale to your requirements.`,
-    `Compared with conventional construction, ${mainKeyword} is faster, more cost-effective, and fully relocatable. Standard units bought online are dispatched within 7-15 working days of order confirmation, with transit to ${location} taking ${TRANSIT_RANGE} depending on the delivery zone; larger or custom projects follow the timeline in your written quotation.`,
+    `Compared with conventional construction, ${mainKeyword} is faster, more cost-effective, and fully relocatable. Standard units bought online are dispatched within 7 working days of order confirmation, with transit to ${location} taking ${TRANSIT_RANGE} depending on the delivery zone; larger or custom projects follow the timeline in your written quotation.`,
     `If you are planning a project in ${location}, contact us for a free written quotation on ${mainKeyword}. Every order starts with a quotation — we offer customization in size, interiors, branding, and utilities so your unit is ready for immediate use on site.`,
   ];
 }
@@ -894,7 +894,7 @@ function generateUniqueFAQs(keyword: string, location: string, variation: number
     },
     {
       question: `How long does delivery and installation take in ${location}?`,
-      answer: `Standard ${keyword.toLowerCase()} units bought online are dispatched within 7-15 working days of order confirmation, with transit to ${location} taking ${TRANSIT_RANGE} depending on the delivery zone. Larger or custom projects follow the timeline in your written quotation.`,
+      answer: `Standard ${keyword.toLowerCase()} units bought online are dispatched within 7 working days of order confirmation, with transit to ${location} taking ${TRANSIT_RANGE} depending on the delivery zone. Larger or custom projects follow the timeline in your written quotation.`,
     },
     {
       question: `Can you customize ${keyword.toLowerCase()} to meet my specific needs in ${location}?`,
@@ -933,7 +933,7 @@ const titleSuffixes = [
   " | Free Quote",
   " | Fast Delivery",
   " | Pan-India",
-  " | 7-15 Day Dispatch",
+  " | 7-Day Dispatch",
   " | Custom Sizes",
   " | Custom Built",
   " | Factory Direct",
@@ -984,7 +984,7 @@ function generateMetaDescription(keyword: string, location: string, variation: n
     `${mainKeyword} manufacturer with its own factory. Custom cabins, container offices & storage units delivered ready-to-use in ${location}. Call us today.`,
     `Reliable ${mainKeyword} for industrial & construction sites. Durable steel frame, thermal comfort & delivery throughout ${location}. Call today.`,
     `Get ${mainKeyword} at factory-direct prices. Modular design, material-based structural warranty & installation support serving ${location}. Contact us.`,
-    `Quality ${mainKeyword} with fast turnaround. Dispatch in 7-15 working days, MCB-protected wiring & finishes for ${location} projects. Talk to our team.`,
+    `Quality ${mainKeyword} with fast turnaround. Dispatch in 7 working days, MCB-protected wiring & finishes for ${location} projects. Talk to our team.`,
     `${mainKeyword} solutions for every budget. Rental or ownership options, scalable layouts & after-sales support in ${location}. Learn more.`,
     `${mainKeyword} manufacturer & supplier. PUF sandwich panels, anti-corrosion coating & complete electrical fit-outs delivered across ${location}. Call now.`,
   ];
@@ -1016,7 +1016,7 @@ function generateContent(
     `Factory-built at our own facility in Tamil Nadu`,
     `50mm PUF insulated panels for thermal comfort`,
     `Galvanized steel frame for corrosion resistance`,
-    `Dispatch in 7-15 working days; transit to ${location} ${TRANSIT_RANGE} by delivery zone`,
+    `Dispatch in 7 working days; transit to ${location} ${TRANSIT_RANGE} by delivery zone`,
     `Fully customizable layouts and finishes`,
     `Material-based structural warranty, as set out on our Warranty page`,
     `Pan-India delivery and installation support`,

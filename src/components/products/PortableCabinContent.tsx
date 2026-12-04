@@ -140,7 +140,7 @@ export function PortableCabinContent({ offer }: { offer?: { productId?: string; 
           </div>
           <div className="space-y-4">
             {[
-              { label: "Speed of Deployment", value: "A standard 20 ft office cabin bought online is dispatched within 7–15 working days of order confirmation, then delivered and placed on a level surface." },
+              { label: "Speed of Deployment", value: "A standard 20 ft office cabin bought online is dispatched within 7 working days of order confirmation, then delivered and placed on a level surface." },
               { label: "Portability", value: "Cabins can be lifted by crane or hydra and transported on trucks—suitable for construction sites, mining areas, highway projects, and temporary events." },
               { label: "Reusability & Long Life", value: "Repainting every 3–5 years keeps them in excellent condition." },
               { label: "Minimal Site Preparation", value: "Most sites only require simple PCC blocks or ISMB support beams instead of full foundations." },

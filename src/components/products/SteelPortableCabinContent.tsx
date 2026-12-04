@@ -465,8 +465,8 @@ export function SteelPortableCabinContent() {
           or pantry.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          We deliver across India. Dispatch from the factory is 7 to 15 working days depending on
-          size and customisation; door to door, allow 8 to 25 working days once transit to your
+          We deliver across India. A cabin bought online is dispatched from the factory within 7
+          working days; door to door, allow 8 to 17 working days once transit to your
           pincode is added. Freight is calculated from that pincode at checkout.
         </p>
       </div>

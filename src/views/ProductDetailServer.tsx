@@ -31,7 +31,7 @@ import { getCommerce, hasGenuineSalePrice, isPurchasable } from "@/data/productC
 import { getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
 import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
 import { generateProductGroupSchema, productGroupNodeId } from "@/lib/seo/productGroupSchema";
-import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
 import { GST_PERCENT_LABEL, formatINR, gstAmount, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateProductStructuredData, generateBreadcrumbSchema } from "@/lib/seo/structured-data";
@@ -494,7 +494,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   <div className="flex items-center gap-1.5 text-muted-foreground">
                     <Truck className="h-4 w-4 text-accent" />
                     <span className="font-medium text-foreground">Pan-India Delivery</span>
-                    <span>{`· Dispatch ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days + ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days transit`}</span>
+                    <span>{`· Dispatch ${DISPATCH_WORKING_DAYS_TEXT} working days + ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days transit`}</span>
                   </div>
                 )}
               </div>
@@ -671,7 +671,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
 
                   A PURCHASABLE product is a standard, fixed-price item you can buy and pay for
                   online right now, so it must NOT read as "not in stock". It shows "Available to
-                  Order" and the real dispatch lead time (DISPATCH_WORKING_DAYS, 7–15 working days),
+                  Order" and the real dispatch lead time (DISPATCH_WORKING_DAYS, 7 working days),
                   which is byte-identical to the <g:min/max_handling_time> in the Merchant feed and
                   to the handlingTime in the JSON-LD — so the page, the feed and the schema agree.
                   Showing "Made to Order" beside a working Add-to-Cart button is precisely the kind
@@ -691,7 +691,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       {purchasable ? "Dispatch:" : "Delivery:"}
                     </span>{" "}
                     {purchasable
-                      ? `Within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`
+                      ? `Within ${DISPATCH_WORKING_DAYS_TEXT} working days`
                       : commerce.deliveryDays}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground">

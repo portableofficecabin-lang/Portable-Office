@@ -32,7 +32,7 @@
 import { getProductDetailPath, type Category, type Product } from "@/data/products";
 import { getCommerce, isOutrightSale, isPurchasable, priceUnitSuffix, isRentalPrice } from "@/data/productCommerce";
 import { cityPageBySlug } from "@/data/cityPages";
-import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES, type ShippingZone } from "@/data/shippingZones";
+import { INSTALLATION, SHIPPING_ZONES, type ShippingZone, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
 import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
 
 /* ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -1211,7 +1211,7 @@ function facts(slug: string, categoryName: string, products: Product[]): Categor
     modelCount: models.length,
     outrightCount: models.filter((m) => isOutrightSale(m.id)).length,
     rental: models.find((m) => m.rental && m.priceLabel),
-    dispatch: `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`,
+    dispatch: `${DISPATCH_WORKING_DAYS_TEXT} working days`,
     installation: formatINR(INSTALLATION.rate),
     gst: GST_PERCENT_LABEL,
     localTransit: `${local.transitDaysMin}–${local.transitDaysMax} working days`,

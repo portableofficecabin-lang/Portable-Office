@@ -27,7 +27,7 @@ export const MARKETING_OFFICE_FAQS: { question: string; answer: string }[] = [
   {
     question: "How fast can a marketing office be at my site?",
     answer:
-      "A stock unit bought online is dispatched within 7–15 working days. A branded sales gallery built to your layout follows the timeline in your written quotation. Either way, weeks — not the months a built office takes.",
+      "A stock unit bought online is dispatched within 7 working days. A branded sales gallery built to your layout follows the timeline in your written quotation. Either way, weeks — not the months a built office takes.",
   },
   {
     question: "Will customers know it's a container?",
@@ -135,7 +135,7 @@ export function MarketingOfficeContent() {
             That&apos;s the argument for containers over civil construction, in one line: a built
             marketing office takes three to four months of masonry, plastering, wiring and finishing
             on your most visible corner. Ours is fabricated off-site while your team works on the
-            launch, and lands finished. Stock units bought online are dispatched within 7–15 working days;
+            launch, and lands finished. Stock units bought online are dispatched within 7 working days;
             fully custom builds follow the timeline in your written quotation.
           </p>
           <p className="rounded-xl border border-accent/30 bg-accent/5 p-4 text-foreground">

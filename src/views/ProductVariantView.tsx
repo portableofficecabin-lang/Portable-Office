@@ -31,7 +31,7 @@ import {
   type VariantHit,
 } from "@/data/productFamilies";
 import type { Product } from "@/data/products";
-import { DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
 import { GST_PERCENT_LABEL, formatINR, gstAmount, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
@@ -232,7 +232,7 @@ export function ProductVariantView({
                 <span className="flex items-center gap-1.5 text-muted-foreground">
                   <Truck className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span className="font-medium text-foreground">Pan-India Delivery</span>
-                  <span>{`· Dispatch ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days + transit`}</span>
+                  <span>{`· Dispatch ${DISPATCH_WORKING_DAYS_TEXT} working days + transit`}</span>
                 </span>
               </div>
 
@@ -307,7 +307,7 @@ export function ProductVariantView({
                     {purchasable ? "Dispatch:" : "Delivery:"}
                   </span>{" "}
                   {purchasable
-                    ? `Within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`
+                    ? `Within ${DISPATCH_WORKING_DAYS_TEXT} working days`
                     : variant.leadTime}
                 </span>
                 <span

@@ -7,7 +7,7 @@
 import { getProductDetailPath, type Product } from "@/data/products";
 import { getCommerce, isOutrightSale } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
-import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES } from "@/data/shippingZones";
+import { INSTALLATION, SHIPPING_ZONES, DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
 import { COMPANY, formatAddress } from "@/lib/company";
 import { CITY_PAGES } from "@/data/cityPages";
 
@@ -92,7 +92,7 @@ export function priceBand(models: ContainerOfficeModel[]): string | null {
 export const zone1 = SHIPPING_ZONES.find((z) => z.rate === 0);
 const paidZones = SHIPPING_ZONES.filter((z) => z.rate > 0);
 export const maxFreight = paidZones.length ? Math.max(...paidZones.map((z) => z.rate)) : 0;
-export const dispatch = `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`;
+export const dispatch = `${DISPATCH_WORKING_DAYS_TEXT} working days`;
 export const factory = COMPANY.addresses.tamilNaduFactory;
 export const office = COMPANY.addresses.bangaloreOffice;
 

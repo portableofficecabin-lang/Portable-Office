@@ -217,7 +217,7 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           <h3 className="font-display text-2xl font-bold text-foreground mb-5">Advantages over conventional site sheds</h3>
           <div className="space-y-3">
             {[
-              "Standard cabins bought online are dispatched within 7–15 working days",
+              "Standard cabins bought online are dispatched within 7 working days",
               "Reusable across multiple projects and workfront shifts",
               "Better insulation, aesthetics, and day-long work comfort",
               "Easier compliance for safety, fire, and audit requirements",
@@ -310,7 +310,7 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           {[
             {
               question: "How quickly can a construction site portable office be installed?",
-              answer: "Standard units bought online are dispatched within 7–15 working days of order confirmation; placement on site follows once transport and crane access are arranged.",
+              answer: "Standard units bought online are dispatched within 7 working days of order confirmation; placement on site follows once transport and crane access are arranged.",
             },
             {
               question: "Is buying a site office cabin a good investment?",

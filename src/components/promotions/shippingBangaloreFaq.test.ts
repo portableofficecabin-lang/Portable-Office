@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { SHIPPING_BLR_FAQS } from "./ShippingContainerBangaloreContent";
 import { pinPrefixList } from "./PromotionBuyerFacts";
-import { DISPATCH_WORKING_DAYS, SHIPPING_ZONES, deliveryEstimate, resolveShippingZone } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, DISPATCH_WORKING_DAYS_TEXT, SHIPPING_ZONES, deliveryEstimate, resolveShippingZone } from "@/data/shippingZones";
 import { generateFAQSchema } from "@/lib/seo/structured-data";
 
 /**
@@ -16,7 +16,7 @@ describe("Bangalore shipping container FAQ — delivery answer matches checkout"
   const free = SHIPPING_ZONES.find((z) => z.rate === 0 && z.pincodePrefixes.length > 0)!;
 
   it("states the dispatch window checkout adds to transit", () => {
-    expect(faq.answer).toContain(`dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`);
+    expect(faq.answer).toContain(`dispatched within ${DISPATCH_WORKING_DAYS_TEXT} working days`);
     // Checkout's "Estimated delivery" for the free zone is dispatch + transit.
     expect(deliveryEstimate(free)).toEqual({
       min: DISPATCH_WORKING_DAYS.min + free.transitDaysMin,

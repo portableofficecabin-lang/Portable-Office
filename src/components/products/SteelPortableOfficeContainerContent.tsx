@@ -23,7 +23,7 @@ const applications = [
 ];
 
 const advantages = [
-  { icon: Truck, title: "Speed", desc: "Dispatched within 7–15 working days; on-site placement depends on site readiness" },
+  { icon: Truck, title: "Speed", desc: "Dispatched within 7 working days; on-site placement depends on site readiness" },
   { icon: IndianRupee, title: "Cost Control", desc: "One fixed, GST-inclusive price for the listed unit — no mid-project overruns" },
   { icon: Recycle, title: "Reusability", desc: "The same units serve multiple projects, reducing embodied carbon" },
   { icon: ThermometerSun, title: "Durability", desc: "Anti-corrosive coatings handle harsh coastal humidity and industrial environments" },
@@ -31,7 +31,7 @@ const advantages = [
 
 const faqs = [
   { q: "What sizes are available for steel portable office containers?", a: "We manufacture standard sizes from 10 ft to 40 ft lengths with heights ranging from 8.5 ft to 9.5 ft. The most popular configurations are 10'x20' (160 sq ft) for compact offices and 10'x40' (320 sq ft) for open-plan workspaces. Custom sizes are available on request." },
-  { q: "How long does delivery and installation take?", a: "Standard cabins ship within 7–15 working days after order confirmation. Onsite placement uses a crane and basic electrical hookup; its time depends on site readiness. Larger customized multi-container complexes follow the timeline in your written quotation." },
+  { q: "How long does delivery and installation take?", a: "Standard cabins ship within 7 working days after order confirmation. Onsite placement uses a crane and basic electrical hookup; its time depends on site readiness. Larger customized multi-container complexes follow the timeline in your written quotation." },
   { q: "What insulation options are available for Indian climate conditions?", a: "We offer PUF panels (best thermal performance), EPS panels (cost-effective), glass wool, and rock wool in 40–60 mm thickness. PUF panels cost more but deliver superior insulation for extreme heat in North and Central India and humidity in coastal zones." },
   { q: "Can steel containers be stacked for multi-storey offices?", a: "Yes, we design G+1 and G+2 configurations with proper staircase, railing, and structural reinforcement. Stacked containers suit large infrastructure projects and urban sites with limited ground-level space." },
   { q: "What is the expected lifespan of a steel portable office container?", a: "Service life depends on upkeep, including triennial repainting and annual sealant inspection. Well-maintained units can be relocated across multiple projects." },

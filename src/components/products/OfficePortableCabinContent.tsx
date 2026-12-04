@@ -141,7 +141,7 @@ const faqs = [
   {
     question: "How long does it take to deliver and install an office portable cabin?",
     answer:
-      "Standard designs bought online are dispatched within 7–15 working days of order confirmation; on-site installation time depends on site readiness.",
+      "Standard designs bought online are dispatched within 7 working days of order confirmation; on-site installation time depends on site readiness.",
   },
   {
     question: "What kind of foundation is needed?",
@@ -209,7 +209,7 @@ export function OfficePortableCabinContent() {
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            "Standard configurations bought online are dispatched within 7–15 working days of order confirmation",
+            "Standard configurations bought online are dispatched within 7 working days of order confirmation",
             "Optional on-site installation for units such as 20x10 ft office cabins, added at checkout",
             "Little to no complex foundation work for temporary deployment",
             "Built for Indian conditions across heat, rain, industrial dust, and site movement",

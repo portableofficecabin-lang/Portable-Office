@@ -32,8 +32,20 @@ export interface ShippingZone {
 /**
  * Dispatch (manufacturing) lead time, in WORKING days, before transit begins.
  * This is the figure published across the site — keep them in step.
+ * Owner instruction 2026-12-04: standard products bought online are dispatched within 7 working
+ * days (Monday to Saturday), replacing 7–15. The Merchant feed's handling time, the JSON-LD
+ * handlingTime, the checkout estimate and every page sentence read from here.
  */
-export const DISPATCH_WORKING_DAYS = { min: 7, max: 15 } as const;
+export const DISPATCH_WORKING_DAYS = { min: 7, max: 7 } as const;
+
+/**
+ * The dispatch window as display text: "7" while min = max, "7–15" style otherwise. Pages print
+ * this instead of `${min}–${max}`, so a single-day window never reads "7–7".
+ */
+export const DISPATCH_WORKING_DAYS_TEXT: string =
+  DISPATCH_WORKING_DAYS.min === DISPATCH_WORKING_DAYS.max
+    ? `${DISPATCH_WORKING_DAYS.max}`
+    : `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max}`;
 
 /**
  * Optional on-site installation. Charged only if the customer opts in at checkout.

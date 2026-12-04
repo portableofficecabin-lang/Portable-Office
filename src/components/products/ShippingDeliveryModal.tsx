@@ -34,6 +34,7 @@ import {
   INSTALLATION_NOT_COVERED,
   INSTALLATION_SCOPE,
   TRANSIT_WORKING_DAYS,
+  DISPATCH_WORKING_DAYS_TEXT,
 } from "@/data/shippingZones";
 import {
   FREE_DELIVERY_LINE,
@@ -58,7 +59,7 @@ function InfoItem({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
  * described by PIN-code prefix (FREE_DELIVERY_PIN_PREFIXES_TEXT, how checkout assigns them),
  * never by distance.
  */
-const DISPATCH = `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`;
+const DISPATCH = `${DISPATCH_WORKING_DAYS_TEXT} working days`;
 
 /**
  * Lines shown in EVERY mode. The modal used to promise "GPS shipment tracking provided for all

@@ -1,5 +1,5 @@
 import { MapPin, PenTool, Truck, PartyPopper } from "lucide-react";
-import { DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS_TEXT } from "@/data/shippingZones";
 
 const steps = [
   {
@@ -12,7 +12,7 @@ const steps = [
     icon: PenTool,
     step: "02",
     title: "Design & Manufacture",
-    description: `Leveraging our advanced manufacturing process and expertise, we work with you to design and produce high-quality portable office cabins and specialized structures. Standard products bought online are dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days; custom designs follow the timeline in your written quotation.`,
+    description: `Leveraging our advanced manufacturing process and expertise, we work with you to design and produce high-quality portable office cabins and specialized structures. Standard products bought online are dispatched within ${DISPATCH_WORKING_DAYS_TEXT} working days; custom designs follow the timeline in your written quotation.`,
   },
   {
     icon: Truck,
