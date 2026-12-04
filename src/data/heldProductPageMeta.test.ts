@@ -67,7 +67,7 @@ describe("held-out product pages: website title and meta description", () => {
 
   it("no title or lead repeats an unverified claim, a size range, a worker range or a ₹ figure", () => {
     const unverified =
-      /\bISO\b|\bBIS\b|certified|\bIS[ -]?800\b|\bNBC\b|warrant|stackable|360|\d+\s*[-–]\s*\d+\+?\s*(workers|ft)|\b50\s*[-–]\s*500\b|G\+1 and G\+2|10\s*ft to 40\s*ft|20\s*ft\s*\/\s*40\s*ft|custom sizes|₹|\bRs\b|starting/i;
+      /\bISO\b|\bBIS\b|certified|\bIS[ -]?800\b|\bIS[ -]grade\b|\bNBC\b|warrant|stackable|360|\d+\s*[-–]\s*\d+\+?\s*(workers|ft)|\b50\s*[-–]\s*500\b|G\+1 and G\+2|10\s*ft to 40\s*ft|20\s*ft\s*\/\s*40\s*ft|custom sizes|₹|\bRs\b|starting/i;
     for (const [sku, entry] of entries) {
       for (const text of [entry.title ?? "", entry.descriptionLead]) {
         expect({ sku, text, unverified: unverified.test(text) }).toEqual({ sku, text, unverified: false });

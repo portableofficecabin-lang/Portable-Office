@@ -57,7 +57,7 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
   },
   "POC-SOC-CSPO": {
     title: "Construction Site Portable Office, MS Frame, Insulated",
-    descriptionLead: "Portable site office for construction projects, with an IS-grade MS frame and insulated panels.",
+    descriptionLead: "Portable site office for construction projects, with an MS frame and insulated panels.",
   },
   "POC-CO-MSCO": {
     title: "MS Container Office Cabin 15 ft x 10 ft, Insulated",
