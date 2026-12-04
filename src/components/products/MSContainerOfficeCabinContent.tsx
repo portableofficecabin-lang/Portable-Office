@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 
 const quickHighlights = [
-  "Ready-to-use office delivery with flooring and basic electricals included",
+  "Factory-built in mild steel and delivered to your site ready to place",
   "Weather-resistant construction for monsoons, heat, and industrial conditions",
   "Custom layouts for site offices, petrol bunks, schools, and admin blocks",
   "Pan-India transport with hydra crane unloading and fast installation",
@@ -114,7 +114,9 @@ const faqs = [
   {
     question: "What is included in the price shown on this page?",
     answer:
-      "The price shown above is inclusive of 18% GST and covers flooring, standard electrical wiring, LED lights, ceiling fans, and standard windows and doors. Transport and optional installation are added at checkout based on your delivery pincode. Premium interiors, attached toilets, and ACs are optional extras quoted separately.",
+      /* Owner review 2026-12-04: no quotation on file confirms the size or the fittings this price buys,
+         so the answer no longer lists them; the buyer confirms first. */
+      "The price shown above is inclusive of 18% GST. Transport and optional installation are added at checkout based on your delivery pincode. Call or WhatsApp us to confirm the size and fittings this price covers before you order. Premium interiors, attached toilets, and ACs are optional extras quoted separately.",
   },
   {
     question: "Are these cabins suitable for hot and rainy Indian climates?",

@@ -26,17 +26,19 @@ export const VIP_FAQS: { question: string; answer: string }[] = [
   {
     question: "What is a VIP container office?",
     answer:
-      "A VIP container office is a premium, fully finished portable office cabin with high-grade insulation, modern interiors, air conditioning, large glass windows, and optional executive furniture — built for client meetings, sales lounges, and leadership offices.",
+      "A VIP container office is a premium, fully finished portable office cabin with high-grade insulation, modern interiors, large glass windows, and optional air conditioning and executive furniture — built for client meetings, sales lounges, and leadership offices.",
   },
+  /* Owner review 2026-12-04: no quotation on file confirms the size, the air conditioning or the furniture
+     that the listed price buys, so these two answers no longer state them; the buyer confirms first. */
   {
     question: "How much does the VIP container office on this page cost?",
     answer:
-      "The standard 40×14×9 ft VIP container office is sold at the single price shown at the top of this page, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode. Different sizes, finishes, and furnishing packages are quoted separately.",
+      "The VIP container office on this page is sold at the single price shown at the top of this page, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode. Call or WhatsApp us to confirm the size, air conditioning and furnishing that price covers before you order; other sizes, finishes, and furnishing packages are quoted separately.",
   },
   {
     question: "Is the VIP container office air-conditioned?",
     answer:
-      "Yes. Split air conditioning is fitted as standard, along with insulation for year-round comfort.",
+      "Split air conditioning can be fitted, along with insulation for year-round comfort. Call or WhatsApp us to confirm whether the unit at the listed price includes it before you order.",
   },
   {
     question: "Can the VIP container office be customised?",
@@ -92,9 +94,9 @@ const COMPARISON = [
   { aspect: "Purpose", standard: "Basic site admin & shelter", vip: "Client-facing & executive use" },
   { aspect: "Insulation", standard: "Basic", vip: "High-grade PUF / rockwool" },
   { aspect: "Interiors", standard: "Functional", vip: "Premium finish & false ceiling" },
-  { aspect: "Climate control", standard: "AC-ready", vip: "Split AC fitted" },
+  { aspect: "Climate control", standard: "AC-ready", vip: "Split AC available" },
   { aspect: "Windows", standard: "Standard", vip: "Large glass / glass façade" },
-  { aspect: "Furniture", standard: "Optional / basic", vip: "Executive options included" },
+  { aspect: "Furniture", standard: "Optional / basic", vip: "Executive furniture available" },
   { aspect: "Look & feel", standard: "Utilitarian", vip: "Modern & professional" },
 ];
 
@@ -108,7 +110,7 @@ const PROCESS = [
 ];
 
 const WHY_US = [
-  "Premium build quality — executive finish, insulation, and AC as standard",
+  "Premium build quality — executive finish and insulation, with air conditioning available",
   "Full ownership — a premium, relocatable asset that serves project after project",
   "Pan-India delivery — units transported and installed across the country",
   "Full customisation — sizes, layouts, furniture, washrooms, and branding",
@@ -273,7 +275,7 @@ export function VipContainerOfficeContent() {
       <section className="bg-gradient-to-br from-primary via-primary/95 to-secondary text-primary-foreground rounded-3xl p-8 lg:p-12 text-center">
         <h2 className="font-display text-2xl sm:text-3xl font-bold mb-4">Ready for Your VIP Container Office?</h2>
         <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-7">
-          Get a fully furnished, air-conditioned, premium workspace delivered to your site — without the cost and delay of construction. Portable Office Cabin builds VIP container offices that make the right impression.
+          Get a premium, insulated workspace delivered to your site — without the cost and delay of construction. Portable Office Cabin builds VIP container offices that make the right impression.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a href={`tel:${CONTACT.tel}`} className="inline-flex items-center gap-2 bg-white text-primary font-bold px-6 py-3 rounded-full hover:bg-white/90 transition-colors">
