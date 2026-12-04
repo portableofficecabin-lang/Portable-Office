@@ -15,7 +15,8 @@
  * WHAT A CARD SAYS: the commerce record's H1 (the destination page's <h1>), size and build, and
  * sellPrice(basePrice): the same GST-inclusive figure as the product page, cart, checkout and feed.
  * Nothing here types a price. A product that cannot be bought online shows "Request a quote".
- * A build the records do not establish (UNCONFIRMED_CONSTRUCTION) shows "Confirm construction".
+ * A build the records do not establish (UNCONFIRMED_CONSTRUCTION) shows "Confirm construction", and a
+ * size the records do not tie to the card's price (UNCONFIRMED_SIZE) shows "Confirm size for this price".
  *
  * ONE CARD PER CABIN: a product listed under a second name (SAME_CABIN_AS) has no card of its own; its
  * link sits on the main model's card instead, so both product pages stay linked from the range.
@@ -80,10 +81,13 @@ export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, st
  * at the same base price (isSameCabin), so a later price change brings the second card back.
  */
 export const SAME_CABIN_AS: Readonly<Record<string, string>> = {
-  // Steel Portable Cabin (id 46, POC-PC-STEEL) → MS Portable Cabin (id 11, POC-PC-MSPC). Both records
-  // say so: basePrice 440000 each (₹5,19,200 incl. GST), the same frame, wall, roof, floor, window,
-  // electrical and paint specification, and productCommerce.ts / products.ts / merchantFeedPolicy.ts
-  // all call it "the same cabin sold under its material name" (restored 2026-09-05).
+  // Steel Portable Cabin (id 46, POC-PC-STEEL) → MS Portable Cabin (id 11, POC-PC-MSPC): basePrice
+  // 440000 each (₹5,19,200 incl. GST) and the same frame, wall, roof, floor, window, electrical and
+  // paint rows. productCommerce.ts / products.ts / merchantFeedPolicy.ts call it "the same cabin sold
+  // under its material name"; the MS page (MSPortableCabinContent.tsx, 2026-10-10) calls them two
+  // listings of the same construction — Steel the standard 20 ft × 10 ft build sold as listed, MS
+  // built to the buyer's size. So the card says "same construction and price", and the MS size is
+  // in UNCONFIRMED_SIZE until the owner confirms what ₹5,19,200 buys on the MS page.
   "46": "11",
 };
 
@@ -95,6 +99,18 @@ export const UNCONFIRMED_CONSTRUCTION: Readonly<Record<string, string>> = {
   // Staff Hutment (POC-LH-STAFF): the "IS 800" frame claim is unverified, and the records give only
   // ranges (3–5 mm sections; 40–60 mm PUF or EPS panels; G, G+1 or G+2), not one priced build.
   "22": "IS 800 claim unverified; frame, panel and storey configuration given only as ranges",
+};
+
+/**
+ * Sizes the records do not tie to the card's price: the card and the comparison say "Confirm size for
+ * this price" instead of the commerce `size` text (id → why). The product page itself is unchanged.
+ */
+export const UNCONFIRMED_SIZE: Readonly<Record<string, string>> = {
+  // MS Portable Cabin (POC-PC-MSPC, ₹5,19,200 incl. GST; owner brief 2026-12-04): its commerce size is
+  // "Custom sizes", its spec rows and feed item list four "popular sizes" (8x20, 10x20, 10x30, 40x10 ft),
+  // and its page calls it "the same construction built to your own size" while selling one fixed price.
+  // Only the Steel record (id 46) names a size for ₹5,19,200: 20 ft × 10 ft × 8.5 ft.
+  "11": "MS record gives Custom sizes and four popular sizes, not the size ₹5,19,200 buys",
 };
 
 /** True while two catalogue ids are both sold online at the same commerce base price. */
@@ -109,7 +125,8 @@ export interface RangeModel {
   sku: string;
   group: RangeGroupId;
   name: string;
-  size: string;
+  /** The size from the commerce record, or null where the records do not tie it to the price. */
+  size: string | null;
   /** The build from the commerce record, or null where the records do not establish it. */
   construction: string | null;
   bestFor: string;
@@ -155,7 +172,7 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       sku: p.sku,
       group,
       name,
-      size: c.size,
+      size: p.id in UNCONFIRMED_SIZE ? null : c.size,
       construction: p.id in UNCONFIRMED_CONSTRUCTION ? null : c.material,
       bestFor: c.bestFor,
       price: isOutrightSale(p.id) ? sellPrice(c.basePrice) : null,

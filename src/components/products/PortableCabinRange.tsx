@@ -44,6 +44,18 @@ function Construction({ model }: { model: RangeModel }) {
   return <>{model.construction}</>;
 }
 
+/** The commerce size, or a "Confirm size for this price" link where the records do not tie it to the price. */
+function Size({ model }: { model: RangeModel }) {
+  if (model.size === null) {
+    return (
+      <Link href="/contact" className="font-semibold text-accent hover:underline" data-size="confirm">
+        Confirm size for this price
+      </Link>
+    );
+  }
+  return <>{model.size}</>;
+}
+
 export function PortableCabinRange({ models }: { models: RangeModel[] }) {
   const [filter, setFilter] = useState<RangeGroupId | "all">("all");
   const [selected, setSelected] = useState<string[]>([]);
@@ -131,7 +143,7 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
                   [
                     ["Price", (m: RangeModel) => <Price model={m} />],
                     ["Type", (m: RangeModel) => groupLabel(m.group)],
-                    ["Size", (m: RangeModel) => m.size],
+                    ["Size", (m: RangeModel) => <Size model={m} />],
                     ["Construction", (m: RangeModel) => <Construction model={m} />],
                     ["Best for", (m: RangeModel) => m.bestFor],
                   ] as const
@@ -196,15 +208,14 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
                 </h3>
                 {m.alsoListedAs?.map((a) => (
                   <p key={a.href} className="mt-1 text-xs text-muted-foreground" data-also-listed={a.href}>
-                    Also listed as{" "}
-                    <Link href={a.href} className="font-medium text-accent hover:underline">{a.name}</Link>, the same
-                    cabin at the same price.
+                    Same construction and price as the{" "}
+                    <Link href={a.href} className="font-medium text-accent hover:underline">{a.name}</Link>.
                   </p>
                 ))}
                 <dl className="mt-3 space-y-1 text-sm">
                   <div className="flex gap-2">
                     <dt className="shrink-0 text-muted-foreground">Size:</dt>
-                    <dd className="text-foreground">{m.size}</dd>
+                    <dd className="text-foreground"><Size model={m} /></dd>
                   </div>
                   <div className="flex gap-2">
                     <dt className="shrink-0 text-muted-foreground">Construction:</dt>

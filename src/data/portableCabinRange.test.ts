@@ -7,6 +7,7 @@ import {
   RANGE_GROUPS,
   SAME_CABIN_AS,
   UNCONFIRMED_CONSTRUCTION,
+  UNCONFIRMED_SIZE,
   VERIFIED_MODEL_PHOTOS,
   isSameCabin,
   portableCabinRangeModels,
@@ -63,7 +64,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     expect(groupOf("POC-PT-4UT")).toBe("toilets");
   });
 
-  it("shows the MS and Steel Portable Cabin (the same cabin at ₹5,19,200) as one MS card linking both pages", () => {
+  it("shows the MS and Steel Portable Cabin (same construction, ₹5,19,200) as one MS card linking both pages", () => {
     const ms = products.find((p) => p.sku === "POC-PC-MSPC")!;
     const steel = products.find((p) => p.sku === "POC-PC-STEEL")!;
     expect(SAME_CABIN_AS).toEqual({ [steel.id]: ms.id });
@@ -72,10 +73,11 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     expect(isSameCabin(steel.id, ms.id)).toBe(true);
     expect(models.some((m) => m.sku === "POC-PC-STEEL")).toBe(false);
     const card = models.find((m) => m.sku === "POC-PC-MSPC")!;
-    expect({ name: card.name, href: card.href, price: card.price }).toEqual({
+    expect({ name: card.name, href: card.href, price: card.price, size: card.size }).toEqual({
       name: "MS Portable Cabin",
       href: "/products/ms-portable-cabin",
       price: 519200,
+      size: null, // "Confirm size for this price"
     });
     expect(card.alsoListedAs).toEqual([{ name: "Steel Portable Cabin", href: "/products/steel-portable-cabin" }]);
     expect(models.filter((m) => m.alsoListedAs).map((m) => m.sku)).toEqual(["POC-PC-MSPC"]);
@@ -99,12 +101,12 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       expect({ sku: m.sku, name: m.name, size: m.size, construction: m.construction }).toEqual({
         sku: m.sku,
         name: c.h1Title || p.name,
-        size: c.size,
+        size: m.id in UNCONFIRMED_SIZE ? null : c.size,
         construction: m.id in UNCONFIRMED_CONSTRUCTION ? null : c.material,
       });
       expect(m.href).toBe(getProductDetailPath(p));
       expect(m.href).toMatch(/^\/products\/[a-z0-9-]+$/);
-      expect(`${m.name} ${m.size} ${m.construction}`).not.toMatch(/₹/);
+      expect(`${m.name} ${m.size ?? ""} ${m.construction ?? ""}`).not.toMatch(/₹/);
     }
   });
 
@@ -112,9 +114,21 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     expect(models.filter((m) => m.construction === null).map((m) => m.sku)).toEqual(["POC-LH-STAFF"]);
     expect(Object.keys(UNCONFIRMED_CONSTRUCTION)).toEqual([products.find((p) => p.sku === "POC-LH-STAFF")!.id]);
     for (const m of models) {
-      const shown = [m.name, m.size, m.construction ?? "", m.bestFor, m.imageAlt, ...(m.alsoListedAs ?? []).map((a) => a.name)].join(" | ");
+      const shown = [m.name, m.size ?? "", m.construction ?? "", m.bestFor, m.imageAlt, ...(m.alsoListedAs ?? []).map((a) => a.name)].join(" | ");
       expect({ sku: m.sku, is800: /IS[\s-]?800/i.test(shown) }).toEqual({ sku: m.sku, is800: false });
     }
+  });
+
+  it("MS card says Confirm size for this price: its records do not name the size ₹5,19,200 buys", () => {
+    const ms = products.find((p) => p.sku === "POC-PC-MSPC")!;
+    const steel = products.find((p) => p.sku === "POC-PC-STEEL")!;
+    expect(Object.keys(UNCONFIRMED_SIZE)).toEqual([ms.id]);
+    expect(models.filter((m) => m.size === null).map((m) => m.sku)).toEqual(["POC-PC-MSPC"]);
+    // The evidence: the MS record names no size; only the Steel record names one for the same price.
+    expect(getCommerce(ms.id)!.size).toBe("Custom sizes");
+    expect(getCommerce(steel.id)!.size).toBe("20 ft × 10 ft × 8.5 ft (200 sq ft)");
+    expect(steel.specifications.find((s) => s.label === "Priced Configuration")?.value).toBe("20 ft × 10 ft × 8.5 ft — 200 sq ft");
+    expect(ms.specifications.some((s) => s.label === "Priced Configuration")).toBe(false);
   });
 
   it("reuses an existing catalogue image for every card", () => {
