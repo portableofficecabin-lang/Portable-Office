@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 
 const quickHighlights = [
-  "Factory-built in mild steel and delivered to your site ready to place",
+  "Flooring and electrical options can be specified in your quotation.",
   "Weather-resistant construction for monsoons, heat, and industrial conditions",
   "Custom layouts for site offices, petrol bunks, schools, and admin blocks",
   "Pan-India transport with hydra crane unloading and fast installation",
