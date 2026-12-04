@@ -7,7 +7,6 @@ import peenyaYard from "@/assets/products/shipping-container-peenya-yard.webp";
 import peenyaStorage from "@/assets/products/shipping-container-peenya-storage.webp";
 import peenyaPort from "@/assets/products/shipping-container-peenya-port.webp";
 import peenyaOffice from "@/assets/products/shipping-container-peenya-office.webp";
-import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
@@ -106,13 +105,13 @@ export function ShippingContainerPeenyaContent() {
       {/* Hero Images */}
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
-          src={resolveImageUrl(peenyaIndustrial)}
+          src={peenyaIndustrial}
           alt="Illustrative example of a weathered grey shipping container standing in front of a warehouse loading dock"
           title="Illustrative example: grey shipping container at a warehouse loading dock"
           className="w-full rounded-xl shadow-lg"
         />
         <OptimizedImage
-          src={resolveImageUrl(peenyaYard)}
+          src={peenyaYard}
           alt="Illustrative example of a dark blue shipping container with its cargo doors closed, in a port yard under red cranes"
           title="Illustrative example: dark blue shipping container in a port yard"
           className="w-full rounded-xl shadow-lg"
@@ -182,7 +181,7 @@ export function ShippingContainerPeenyaContent() {
             </p>
           </div>
           <OptimizedImage
-            src={resolveImageUrl(peenyaStorage)}
+            src={peenyaStorage}
             alt="Illustrative example of a blue shipping container with its cargo doors closed, in front of stacked containers"
             title="Illustrative example: blue shipping container in front of stacked containers"
             className="w-full rounded-xl shadow-lg"
@@ -261,7 +260,7 @@ export function ShippingContainerPeenyaContent() {
             </ul>
           </div>
           <OptimizedImage
-            src={resolveImageUrl(peenyaPort)}
+            src={peenyaPort}
             alt="Illustrative example of an orange shipping container with blank side panels, at a port quay"
             title="Illustrative example: orange shipping container at a port quay"
             className="w-full rounded-xl shadow-lg"
@@ -289,7 +288,7 @@ export function ShippingContainerPeenyaContent() {
         <h2 className="text-2xl font-bold text-foreground mb-4">Support Facilities: Security Cabins, Toilets, and Canteens</h2>
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <OptimizedImage
-            src={resolveImageUrl(peenyaOffice)}
+            src={peenyaOffice}
             alt="Illustrative example of a light blue shipping container with its cargo doors closed, in a port yard"
             title="Illustrative example: light blue shipping container in a port yard"
             className="w-full rounded-xl shadow-lg"
