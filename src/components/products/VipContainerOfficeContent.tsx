@@ -26,19 +26,20 @@ export const VIP_FAQS: { question: string; answer: string }[] = [
   {
     question: "What is a VIP container office?",
     answer:
-      "A VIP container office is a premium, fully finished portable office cabin with high-grade insulation, modern interiors, large glass windows, and optional air conditioning and executive furniture — built for client meetings, sales lounges, and leadership offices.",
+      "A VIP container office is a premium, fully finished portable office cabin with high-grade insulation, modern interiors, air conditioning, large glass windows, and optional executive furniture — built for client meetings, sales lounges, and leadership offices.",
   },
-  /* Owner review 2026-12-04: no quotation on file confirms the size, the air conditioning or the furniture
-     that the listed price buys, so these two answers no longer state them; the buyer confirms first. */
+  /* Owner answers 2026-12-04: split AC is included in the listed price; executive furniture is an optional
+     add-on. No quotation on file confirms the size the price buys, so the answer does not state it and the
+     buyer confirms it first. */
   {
     question: "How much does the VIP container office on this page cost?",
     answer:
-      "The VIP container office on this page is sold at the single price shown at the top of this page, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode. Call or WhatsApp us to confirm the size, air conditioning and furnishing that price covers before you order; other sizes, finishes, and furnishing packages are quoted separately.",
+      "The VIP container office on this page is sold at the single price shown at the top of this page, inclusive of 18% GST, with split air conditioning included. Transport and optional installation are calculated at checkout from your delivery pincode. Call or WhatsApp us to confirm the size that price covers before you order; executive furniture is an optional add-on, and other sizes and finishes are quoted separately.",
   },
   {
     question: "Is the VIP container office air-conditioned?",
     answer:
-      "Split air conditioning can be fitted, along with insulation for year-round comfort. Call or WhatsApp us to confirm whether the unit at the listed price includes it before you order.",
+      "Yes. Split air conditioning is fitted as standard, along with insulation for year-round comfort.",
   },
   {
     question: "Can the VIP container office be customised?",
@@ -94,7 +95,7 @@ const COMPARISON = [
   { aspect: "Purpose", standard: "Basic site admin & shelter", vip: "Client-facing & executive use" },
   { aspect: "Insulation", standard: "Basic", vip: "High-grade PUF / rockwool" },
   { aspect: "Interiors", standard: "Functional", vip: "Premium finish & false ceiling" },
-  { aspect: "Climate control", standard: "AC-ready", vip: "Split AC available" },
+  { aspect: "Climate control", standard: "AC-ready", vip: "Split AC fitted" },
   { aspect: "Windows", standard: "Standard", vip: "Large glass / glass façade" },
   { aspect: "Furniture", standard: "Optional / basic", vip: "Executive furniture available" },
   { aspect: "Look & feel", standard: "Utilitarian", vip: "Modern & professional" },
@@ -110,7 +111,7 @@ const PROCESS = [
 ];
 
 const WHY_US = [
-  "Premium build quality — executive finish and insulation, with air conditioning available",
+  "Premium build quality — executive finish, insulation, and AC as standard",
   "Full ownership — a premium, relocatable asset that serves project after project",
   "Pan-India delivery — units transported and installed across the country",
   "Full customisation — sizes, layouts, furniture, washrooms, and branding",
@@ -130,15 +131,15 @@ export function VipContainerOfficeContent() {
       <section>
         <SectionHeading id="what-is" icon={Sparkles}>What Is a VIP Container Office?</SectionHeading>
         <div className="space-y-4 text-muted-foreground leading-relaxed max-w-3xl">
-          {/* What this page sells (its record's frame and panels), then how to buy it. Its size, air conditioning
-              and furnishing are not confirmed by any quotation on file (and its record lists furniture both as
-              included and as an add-on), so the buyer confirms them first; nothing here states them. */}
+          {/* What this page sells (its record's frame and panels), then how to buy it. Owner answers 2026-12-04:
+              split AC is included in the listed price and executive furniture is an optional add-on. The size is
+              not confirmed by any quotation on file, so the buyer confirms it first; nothing here states it. */}
           <p>
-            The VIP container office on this page is an executive site office on a heavy-gauge, corrosion-resistant steel frame with insulated PUF or rockwool sandwich panels{listedPrice ? `, at a fixed ${listedPrice} including GST. Call or WhatsApp us to confirm the size, air conditioning and furnishing this price covers before you order` : ""}. The specifications below describe the finish we build these offices to.
+            The VIP container office on this page is an executive site office on a heavy-gauge, corrosion-resistant steel frame with insulated PUF or rockwool sandwich panels{listedPrice ? `, at a fixed ${listedPrice} including GST, with split air conditioning included; executive furniture is an optional add-on. Call or WhatsApp us to confirm the size this price covers before you order` : ""}. The specifications below describe the finish we build these offices to.
           </p>
           {listedPrice && (
             <p>
-              {DELIVERY_SENTENCES} Once those are agreed, add it to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Compare it with our 25 ft × 14 ft{" "}
+              {DELIVERY_SENTENCES} Once the size is agreed, add it to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Compare it with our 25 ft × 14 ft{" "}
               <Link href="/products/container-office" className="font-medium text-accent hover:underline">container office</Link>
               .
             </p>
