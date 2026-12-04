@@ -2,6 +2,8 @@ import { Building2, CheckCircle2, Wrench, ShieldCheck, Truck, Users, Factory, Gr
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
+import { FREE_DELIVERY_LINE, INSTALLATION_OPTIONAL_LINE, OTHER_ZONES_LINE } from "@/data/deliveryCopy";
+import { INSTALLATION_SCOPE } from "@/data/shippingZones";
 import Link from "next/link";
 
 /** The warranty FAQ answer links to /warranty (MetalPortableCabinContent pattern). */
@@ -418,8 +420,9 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
           <p className="text-muted-foreground leading-relaxed mb-6">
             This configuration is sold at one fixed, GST-inclusive price — shown below — so there is
             no per-square-foot estimate to interpret. As a manufacturer engaged in this field for
-            years, we emphasize transparent pricing, with site-specific items such as transport and
-            installation quoted separately.
+            years, we emphasize transparent pricing: transport is charged by delivery zone and shown
+            at checkout before you pay, on-site installation is an optional line you can add at
+            checkout, and only site work such as foundations is quoted separately.
           </p>
         ) : (
           <p className="text-muted-foreground leading-relaxed mb-6">
@@ -493,14 +496,30 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
             </div>
           </div>
           <div>
-            <h3 className="font-semibold text-foreground text-lg mb-4">Additional Costs (Quoted Separately)</h3>
+            {/* Purchasable SKU: transport and crane/hydra unloading are NOT quoted — checkout charges
+                transport by PIN-code zone and sells crane/hydra placement inside the optional
+                installation line (shippingZones.ts). The lines come from deliveryCopy.ts, so this list
+                cannot drift from checkout; only site work stays "quoted separately". */}
+            <h3 className="font-semibold text-foreground text-lg mb-4">
+              {offer ? "Delivery, Installation and Site Work" : "Additional Costs (Quoted Separately)"}
+            </h3>
             <div className="space-y-2">
-              {[
-                "Transport from manufacturing yard to project site",
-                "Crane charges for unloading and placement",
-                "Foundation preparation if site requires leveling",
-                "Electrical connection from site supply to container",
-              ].map((item, idx) => (
+              {(offer
+                ? [
+                    FREE_DELIVERY_LINE,
+                    OTHER_ZONES_LINE,
+                    INSTALLATION_OPTIONAL_LINE,
+                    ...INSTALLATION_SCOPE.filter((s) => s.title.startsWith("Crane")).map((s) => `${s.title}: ${s.text}`),
+                    "Quoted separately: foundation preparation if the site requires levelling",
+                    "Quoted separately: electrical connection from the site supply to the container",
+                  ]
+                : [
+                    "Transport from manufacturing yard to project site",
+                    "Crane charges for unloading and placement",
+                    "Foundation preparation if site requires leveling",
+                    "Electrical connection from site supply to container",
+                  ]
+              ).map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2">
                   <IndianRupee className="h-4 w-4 text-accent shrink-0 mt-0.5" />
                   <span className="text-muted-foreground text-sm">{item}</span>

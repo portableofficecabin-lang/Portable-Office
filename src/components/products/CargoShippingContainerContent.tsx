@@ -5,7 +5,6 @@ import cargoShippingMain from "@/assets/products/cargo-shipping-container-main.w
 import cargoShippingPort from "@/assets/products/cargo-shipping-container-port.webp";
 import cargoShippingYard from "@/assets/products/cargo-shipping-container-yard.webp";
 import cargoShippingWorkers from "@/assets/products/cargo-shipping-container-workers.webp";
-import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 
 const containerSizes = [
@@ -62,7 +61,7 @@ export function CargoShippingContainerContent() {
           </div>
           <div className="rounded-xl overflow-hidden shadow-md">
             <OptimizedImage
-              src={resolveImageUrl(cargoShippingMain)}
+              src={cargoShippingMain}
               alt="Cargo shipping container at Indian port yard — 20ft ISO container with Corten steel construction by Portable Office Cabin"
               className="w-full h-auto object-cover"
             />
@@ -134,7 +133,7 @@ export function CargoShippingContainerContent() {
           </div>
           <div className="rounded-xl overflow-hidden shadow-md">
             <OptimizedImage
-              src={resolveImageUrl(cargoShippingWorkers)}
+              src={cargoShippingWorkers}
               alt="Cargo shipping containers stacked at Indian port with workers inspecting — intermodal freight operations by Portable Office Cabin"
               className="w-full h-auto object-cover"
             />
@@ -217,14 +216,14 @@ export function CargoShippingContainerContent() {
         <div className="grid md:grid-cols-2 gap-6">
           <div className="rounded-xl overflow-hidden shadow-md">
             <OptimizedImage
-              src={resolveImageUrl(cargoShippingPort)}
+              src={cargoShippingPort}
               alt="40ft cargo shipping container at Indian port terminal — ISO standard Corten steel unit for freight and modular conversion by Portable Office Cabin"
               className="w-full h-auto object-cover"
             />
           </div>
           <div className="rounded-xl overflow-hidden shadow-md">
             <OptimizedImage
-              src={resolveImageUrl(cargoShippingYard)}
+              src={cargoShippingYard}
               alt="Cargo shipping containers stacked at container yard with reefer units and gantry cranes — industrial logistics infrastructure in India"
               className="w-full h-auto object-cover"
             />

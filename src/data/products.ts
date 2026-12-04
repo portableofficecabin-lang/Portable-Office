@@ -411,7 +411,7 @@ export const products: Product[] = [
       "Can stack two high if needed",
     ],
     images: [
-      "/images/products/standard-site-office-container-hero.webp",
+      "/images/products/standard-site-office-container-hero-1280.webp",
       "/images/products/standard-site-office-container-left.webp",
       "/images/products/standard-site-office-container-right.webp",
       "/images/products/standard-site-office-container-rear.webp",
