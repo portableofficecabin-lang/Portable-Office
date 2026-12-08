@@ -4,7 +4,7 @@
 -- 'QTN-' || (highest QTN number + 1) on EVERY insert. Quotation Pro saves with an upsert
 -- (INSERT ... ON CONFLICT (id) DO UPDATE), and Postgres runs BEFORE INSERT triggers for an upsert
 -- even when it ends up updating the existing row. So every re-save gave an existing quotation the
--- next free number in the database, and proforma / invoice / delivery-challan numbers (PRO- / INV- /
+-- next free number in the database, and proforma / invoice / delivery-challan numbers (PI- / INV- /
 -- DC-) were stored as QTN numbers, while the PDF sent to the customer kept the original number.
 --
 -- After: a number that is sent is kept exactly as sent, on the first save and on every re-save.
