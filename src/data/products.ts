@@ -1378,7 +1378,16 @@ export const products: Product[] = [
       "Transport and optional on-site installation quoted for your delivery location",
       "Pan-India delivery; dispatched within 7–15 working days",
     ],
-    images: [],
+    /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
+     * The front, side and roof views were supplied by the owner on 2026-12-08; their source files
+     * carry OpenAI (ChatGPT) content credentials, so each is labelled "Illustrative render" and its
+     * alt text says so (productImageCaptions.ts). */
+    images: [
+      "/images/products/security-cabin-residential-gate.webp",
+      "/images/products/security-cabin-front-elevation.webp",
+      "/images/products/security-cabin-side-elevation.webp",
+      "/images/products/security-cabin-roof-top-view.webp",
+    ],
     price: 280000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
