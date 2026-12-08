@@ -86,7 +86,7 @@ export const WorkmenAccommodationContent = () => {
     { q: "What materials are used for insulation in hot Indian climates?", a: "We use 40–60 mm PUF (Polyurethane Foam) or EPS sandwich panels for thermal insulation, suitable for both hot dry climates like Rajasthan and humid coastal conditions in Mumbai, Chennai, and Mangaluru." },
     { q: "Do you provide complete turnkey solutions including furniture?", a: "For a custom camp, yes: the quotation can include bunk beds, mattresses, dining tables, kitchen equipment, sanitary fittings and utility connections, with as-built documentation and maintenance guidelines. For the G+1 accommodation on this page, the fittings and installation scope, including crane and stacking, are confirmed in your written quotation." },
     { q: "What is the typical cost saving compared to traditional construction?", a: "Savings come from lower upfront cost per bed, reduced rework, minimal on-site labour requirements, and the ability to relocate structures to the next project instead of abandoning sunk civil works." },
-    { q: "Which regions across India do you serve?", a: "Portable Office Cabin delivers workmen accommodation across 20+ Indian states, including Delhi NCR, Mumbai-Pune, Chennai, Bengaluru, Hyderabad, Ahmedabad, Kolkata, Jaipur, and remote project locations in Odisha, Jharkhand, Rajasthan, and Gujarat." },
+    { q: "Which regions across India do you serve?", a: "Portable Office Cabin delivers workmen accommodation across India, including Delhi NCR, Mumbai-Pune, Chennai, Bengaluru, Hyderabad, Ahmedabad, Kolkata, Jaipur, and remote project locations in Odisha, Jharkhand, Rajasthan, and Gujarat." },
   ];
 
   return (

@@ -28,6 +28,8 @@ import { getProductSEO } from "./productSEO";
 const ID = "39";
 const SKU = "POC-WA-G1";
 const UNSUPPORTED_CLAIM = /\bBIS\b|\bNBC\b|\bBOCW\b|\bEHS\b|\bESG\b|\d\s*m\/s\b|\bgsm\b|[Ss]eismic/;
+/** Cost-saving and coverage figures no record supports (owner, 2026-12-08): "20–40% lower than RCC", "20+ states". */
+const UNSUPPORTED_FIGURE = /\d+\s*(?:[-–]\s*\d+\s*)?%\s*(?:cost|saving|lower|cheaper)|(?:cheaper|lower) than (?:conventional )?RCC|\d+\s*\+\s*(?:Indian\s+)?states/i;
 const WORKER_RANGE = /50\s*(?:[-–]|to)\s*500/;
 /** Wording that offers an online purchase or a price the buyer could pay. */
 const SALE_WORDING = /buy (?:it |the [^.]* )?online|order online|add to cart|buy now|secure payment|fixed (?:online |GST-inclusive )?price|before you order/i;
@@ -117,7 +119,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(pageSource).not.toMatch(/BuyNowCTA|addToCart|useCart/);
   });
 
-  it("makes no unsupported compliance or engineering claim in its record, page or metadata", () => {
+  it("makes no unsupported compliance, engineering, cost-saving or coverage claim in its record, page or metadata", () => {
     const m = meta();
     const texts: Record<string, string> = {
       description: product.description,
@@ -133,6 +135,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     };
     for (const [where, text] of Object.entries(texts)) {
       expect({ where, claim: text.match(UNSUPPORTED_CLAIM)?.[0] ?? null }).toEqual({ where, claim: null });
+      expect({ where, figure: text.match(UNSUPPORTED_FIGURE)?.[0] ?? null }).toEqual({ where, figure: null });
     }
   });
 
