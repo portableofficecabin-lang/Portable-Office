@@ -2381,6 +2381,9 @@ export type Database = {
           notes: string | null
           party_id: string | null
           quotation_number: string
+          quotation_type: string
+          rental_terms: Json | null
+          sale_terms: Json | null
           status: string
           subject: string | null
           subtotal: number | null
@@ -2403,6 +2406,9 @@ export type Database = {
           notes?: string | null
           party_id?: string | null
           quotation_number?: string
+          quotation_type?: string
+          rental_terms?: Json | null
+          sale_terms?: Json | null
           status?: string
           subject?: string | null
           subtotal?: number | null
@@ -2425,6 +2431,9 @@ export type Database = {
           notes?: string | null
           party_id?: string | null
           quotation_number?: string
+          quotation_type?: string
+          rental_terms?: Json | null
+          sale_terms?: Json | null
           status?: string
           subject?: string | null
           subtotal?: number | null
