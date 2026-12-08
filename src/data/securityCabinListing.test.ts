@@ -117,10 +117,12 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     expect(content).not.toMatch(/Standard sizes range from 3'×3'/);
   });
 
-  it("its gallery image is an illustrative render, described as one, with a gallery note", () => {
+  it("its gallery image is a real photograph (owner, 2026-12-08): no Illustrative label, described as a photograph", () => {
     const image = "/images/products/security-cabin-residential-gate.webp";
-    expect(getImageLabel(image)).toBe("Illustrative render");
-    expect(getImageAltText(image)).toMatch(/^Illustrative render of a security cabin with /);
-    expect(getProductGalleryNote("security-cabin")).toMatch(/^All images on this page are illustrative renders/);
+    expect(getImageLabel(image)).toBeUndefined();
+    expect(getImageAltText(image)).toMatch(/^Photograph of a security cabin with /);
+    expect(getProductGalleryNote("security-cabin")).not.toMatch(/illustrative|render/i);
+    // The two generated pictures in the page content keep their own "Illustrative render" captions.
+    expect(content.split("<figcaption className=\"mt-2 text-xs text-muted-foreground\">Illustrative render</figcaption>").length - 1).toBe(2);
   });
 });
