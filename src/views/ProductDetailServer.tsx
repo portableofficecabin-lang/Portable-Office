@@ -158,17 +158,20 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   // sold. `purchasable` is the SINGLE predicate that gates the fixed price shown below, the
   // Add to Cart CTA and the JSON-LD `offers` block, so the three can never disagree.
   const commerce = getCommerce(product.id);
-  // The offer this page sells. It is the product itself, except on a location page that sells
+  const purchasable = isPurchasable(product.id);
+  const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
+
+  // The offer this page SELLS. It is the product itself, except on a location page that sells
   // another product's offer (offerProductIdFor: the Peenya page sells Cargo Container for Sale).
   // There the price, the buy buttons, the SKU label and the dispatch line are that product's, so
   // the cart, checkout and Razorpay charge exactly what its own page shows. The H1, copy, spec
-  // chips and JSON-LD stay this page's own (the JSON-LD of a location page carries no offer).
+  // chips and JSON-LD stay this page's own (a location page's JSON-LD carries no offer). For every
+  // other product `buyable` and `buyPrice` are exactly `purchasable` and `sellingPrice`.
   const offerProductId = offerProductIdFor(product.id);
-  const offerCommerce = getCommerce(offerProductId);
   const offerProduct = offerProductId !== product.id ? getProductById(offerProductId) : undefined;
-  const purchasable = isPurchasable(offerProductId);
-  const sellingPrice = offerCommerce ? sellPrice(offerCommerce.basePrice) : undefined;
-
+  const offerCommerce = offerProduct ? getCommerce(offerProductId) : commerce;
+  const buyable = offerProduct ? isPurchasable(offerProductId) : purchasable;
+  const buyPrice = offerProduct && offerCommerce ? sellPrice(offerCommerce.basePrice) : sellingPrice;
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -205,8 +208,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * `undefined` and keep their indicative ranges, where no chargeable price exists to contradict.
    */
   const contentOffer =
-    purchasable && commerce && sellingPrice !== undefined
-      ? { productId: offerProductId, sellPriceInr: sellingPrice, name: commerce.h1Title }
+    buyable && commerce && buyPrice !== undefined
+      ? { productId: offerProductId, sellPriceInr: buyPrice, name: commerce.h1Title }
       : undefined;
 
   // The <h1> is the commerce catalog's short, clean product name. getProductH1() still drives
@@ -226,8 +229,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
       ? sellPrice(offerCommerce.compareAtBasePrice)
       : undefined;
   const savePercent =
-    compareAtPrice !== undefined && sellingPrice !== undefined && compareAtPrice > sellingPrice
-      ? Math.round(((compareAtPrice - sellingPrice) / compareAtPrice) * 100)
+    compareAtPrice !== undefined && buyPrice !== undefined && compareAtPrice > buyPrice
+      ? Math.round(((compareAtPrice - buyPrice) / compareAtPrice) * 100)
       : undefined;
 
   /**
@@ -455,7 +458,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               imageMeta={labelledImageMeta}
               featured={product.featured}
               inStock={product.inStock}
-              purchasable={purchasable}
+              purchasable={buyable}
               note={getProductGalleryNote(slug)}
               fit={getProductGalleryFit(slug)}
             />
@@ -584,7 +587,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   contradicts it is exactly the landing-page mismatch GMC disapproves for.
                   Quote-only → no number at all. Showing an unconfirmed figure as if it were
                   payable is the misrepresentation we are here to remove. */}
-              {purchasable && sellingPrice !== undefined ? (
+              {buyable && buyPrice !== undefined ? (
                 <div className="bg-muted rounded-xl p-6 mb-6">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     {/* Renders for NO SKU today — compareAtBasePrice is deliberately unset
@@ -595,7 +598,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       </span>
                     )}
                     <span className="font-display text-4xl font-bold text-foreground">
-                      {formatINR(sellingPrice)}
+                      {formatINR(buyPrice)}
                     </span>
                     {savePercent !== undefined && savePercent > 0 && (
                       <span className="text-sm font-semibold text-accent bg-accent/10 px-2.5 py-1 rounded-full">
@@ -711,9 +714,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     <Truck className="h-4 w-4 text-accent" />
                     <span className="font-medium text-foreground">
-                      {purchasable ? "Dispatch:" : "Delivery:"}
+                      {buyable ? "Dispatch:" : "Delivery:"}
                     </span>{" "}
-                    {purchasable
+                    {buyable
                       ? `Within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`
                       : commerce.deliveryDays}
                   </span>
@@ -722,7 +725,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       className={`h-2 w-2 rounded-full ${commerce.inStock ? "bg-green-500" : "bg-amber-500"}`}
                       aria-hidden="true"
                     />
-                    {purchasable ? "Available to Order" : "Made to Order"}
+                    {buyable ? "Available to Order" : "Made to Order"}
                   </span>
                 </div>
               )}
