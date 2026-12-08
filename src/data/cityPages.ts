@@ -508,12 +508,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Jigani — ready-to-use portable container office with lockable door and sliding windows by Portable Office Cabin",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-jigani-interior.webp",
       alt: "Inside a customized container office — laminated wall panels, wooden-finish false ceiling, vinyl flooring and ceiling fans",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -521,18 +523,21 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office for Jigani with lockable entrance door, digital lock and sliding windows — corner view",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-jigani-side-view.webp",
         alt: "Side elevation of a portable container office for Jigani — door and two sliding windows with safety mesh",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-jigani-angle-view.webp",
         alt: "Weatherproof steel container office cabin for Jigani industrial sites — angled exterior view",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -715,6 +720,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container in Jigani — navy-blue dry shipping container seen from one corner: vertical corrugated steel side wall, corner posts and castings, and double cargo doors with four locking bars, standing on timber blocks on a paved yard",
       width: 800,
       height: 800,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/shipping-container-in-jigani/shipping-container-in-jigani-40ft-trailer.webp",
@@ -722,13 +728,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 800,
       height: 457,
       caption:
-        "A 40 ft container needs a long trailer — check gate and turning space.",
+        "Reference image. A 40 ft container needs a long trailer — check gate and turning space.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-in-jigani/shipping-container-in-jigani-floor-inspection.webp",
       alt: "Shipping container in Jigani — two inspectors in hard hats and high-visibility vests inside an empty dry container, one checking the timber floor with a torch and the other the corrugated side wall",
       width: 800,
       height: 457,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -736,12 +743,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Shipping container in Jigani — blue 20 ft dry shipping container from one corner: vertical corrugated walls, corner castings and double cargo doors with four locking bars, in a yard with stacked containers behind",
         width: 800,
         height: 800,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/shipping-container-in-jigani/shipping-container-in-jigani-long-container.webp",
         alt: "Shipping container in Jigani — longer blue dry shipping container from the door end: corrugated steel side wall, corner castings and cargo doors with locking bars and cam handles, on a paved yard",
         width: 800,
         height: 800,
+        caption: "Reference image",
       },
     ],
 
@@ -1049,7 +1058,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures portable cabins at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a container depot or yard in Jigani. Shipping containers are supplied subject to availability, and the specific container, its grade, condition, dimensions and any certification are identified in the quotation; delivery is arranged for each site and delivery dates are not guaranteed. The images on this page are illustrative renders of representative 20 ft and 40 ft dry shipping containers and are not photographs of stock held in Jigani. KIADB (Karnataka Industrial Areas Development Board), industrial areas and roads are named only to describe delivery locations; Portable Office Cabin is not affiliated with KIADB or with any industrial estate named here. Container dimensions, floor areas and grade descriptions are indicative trade figures, and notes on export suitability, certification, floor loading, foundations and permissions are general guidance, not engineering or legal advice — confirm export requirements with the carrier, structural loads with a qualified engineer and permissions with the competent local or industrial authority.",
+      "Portable Office Cabin manufactures portable cabins at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a container depot or yard in Jigani. Shipping containers are supplied subject to availability, and the specific container, its grade, condition, dimensions and any certification are identified in the quotation; delivery is arranged for each site and delivery dates are not guaranteed. The images on this page are reference images of representative 20 ft and 40 ft dry shipping containers and are not photographs of stock held in Jigani. KIADB (Karnataka Industrial Areas Development Board), industrial areas and roads are named only to describe delivery locations; Portable Office Cabin is not affiliated with KIADB or with any industrial estate named here. Container dimensions, floor areas and grade descriptions are indicative trade figures, and notes on export suitability, certification, floor loading, foundations and permissions are general guidance, not engineering or legal advice — confirm export requirements with the carrier, structural loads with a qualified engineer and permissions with the competent local or industrial authority.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -1169,7 +1178,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Grey steel shipping container with terracotta-coloured cargo doors, seen at an angle on block paving, suitable for industrial inventory storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative render, not a photograph taken in Chandapura and not a container delivered to a trader or depot.",
+      caption: "Concept view, not a photograph taken in Chandapura and not a container delivered to a trader or depot.",
     },
 
     h1: "Shipping & Storage Containers in Chandapura",
@@ -1207,7 +1216,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Empty steel container seen through its open doors: pale ribbed walls and roof over a brown plywood floor, with no pallets or racks fitted",
           width: 1672,
           height: 941,
-          caption: "Illustrative render of a bare interior. Pallet bays, racks and labelled sections are added only when the quotation for your unit lists them.",
+          caption: "Concept view of a bare interior. Pallet bays, racks and labelled sections are added only when the quotation for your unit lists them.",
         },
         paragraphs: [
           "Polymer traders and distributors handle materials used in injection moulding, extrusion and other manufacturing processes.",
@@ -1393,7 +1402,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Grey steel container shown side-on against trees and a shed: corrugated panels between corner posts, with a pair of forklift pockets along its base",
           width: 1817,
           height: 866,
-          caption: "Illustrative render. A standard container opens only at its cargo-door end, so measure that opening against your widest stacker.",
+          caption: "Concept view. A standard container opens only at its cargo-door end, so measure that opening against your widest stacker.",
         },
         paragraphs: [
           "Factories and warehouses use material handling equipment to move pallets, stock and industrial goods.",
@@ -1608,7 +1617,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Overhead view of a grey container's ribbed roof panels and four corner castings, standing on block paving",
           width: 1774,
           height: 887,
-          caption: "Illustrative overhead render. Plan room beside the unit for the unloading vehicle, and in front of the door end so a pallet truck can turn in.",
+          caption: "Overhead concept view. Plan room beside the unit for the unloading vehicle, and in front of the door end so a pallet truck can turn in.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including industrial yards, factory compounds and approved commercial storage plots.",
@@ -1813,7 +1822,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Portable Office Cabin builds and supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its Bangalore office is in Electronic City Phase 1, Anekal taluk (full address on the contact page). The written quotation for each unit is what fixes its internal and door-opening measurements, grade and condition, any pallets, shelving, racks, restraints, ramp, lighting, ventilation, insulation or locks, the hire terms if it is rented, and how it is delivered, unloaded and collected. No floor-load or payload rating is stated on this page; it is confirmed for the actual unit before goods or equipment are quoted. Stock varies, and no delivery date or hour is promised. Unless an approved specification says otherwise, a container is not supplied as fire-rated, climate-controlled or approved for hazardous chemicals, and it is not offered for battery charging, fuel or LPG storage or equipment repair. The four pictures are illustrative renders of one container, not photographs from Chandapura, and they show no delivered or fitted unit, polymer bags, pallets, shelving or material handling equipment. Volumes are approximate. Polymer traders and material handling rental and service companies are examples of how a container can be used, not customers or completed jobs, and the localities and roads named show where we accept enquiries rather than confirmed delivery addresses. The guidance on resins, masterbatch, batteries, fuels, oils, ramps, placement and permissions is general information, not fire-safety, electrical, legal or engineering advice; follow safety data sheets, manufacturers' instructions and the applicable regulations.`,
+    disclaimer: `Portable Office Cabin builds and supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its Bangalore office is in Electronic City Phase 1, Anekal taluk (full address on the contact page). The written quotation for each unit is what fixes its internal and door-opening measurements, grade and condition, any pallets, shelving, racks, restraints, ramp, lighting, ventilation, insulation or locks, the hire terms if it is rented, and how it is delivered, unloaded and collected. No floor-load or payload rating is stated on this page; it is confirmed for the actual unit before goods or equipment are quoted. Stock varies, and no delivery date or hour is promised. Unless an approved specification says otherwise, a container is not supplied as fire-rated, climate-controlled or approved for hazardous chemicals, and it is not offered for battery charging, fuel or LPG storage or equipment repair. The four pictures are concept views of one container, not photographs from Chandapura, and they show no delivered or fitted unit, polymer bags, pallets, shelving or material handling equipment. Volumes are approximate. Polymer traders and material handling rental and service companies are examples of how a container can be used, not customers or completed jobs, and the localities and roads named show where we accept enquiries rather than confirmed delivery addresses. The guidance on resins, masterbatch, batteries, fuels, oils, ramps, placement and permissions is general information, not fire-safety, electrical, legal or engineering advice; follow safety data sheets, manufacturers' instructions and the applicable regulations.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -1880,24 +1889,26 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-in-jigani/portable-cabin-in-jigani-front-elevation.webp",
-      alt: "Portable cabin in Jigani — illustrative render of a container-style portable cabin with two-tone grey corrugated walls, two steel doors, two framed windows and solar panels on the roof, behind a landscaped paved yard",
+      alt: "Portable cabin in Jigani — reference image of a container-style portable cabin with two-tone grey corrugated walls, two steel doors, two framed windows and solar panels on the roof, behind a landscaped paved yard",
       width: 1184,
       height: 864,
+      caption: "Reference image",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-in-jigani/portable-cabin-in-jigani-interior.webp",
-      alt: "Portable cabin in Jigani — illustrative render of an optionally furnished office interior with desks, monitors and mesh chairs, a low storage unit, light grey wall panels, flush LED ceiling lights, framed windows, internal doors and wood-look flooring",
+      alt: "Portable cabin in Jigani — reference image of an optionally furnished office interior with desks, monitors and mesh chairs, a low storage unit, light grey wall panels, flush LED ceiling lights, framed windows, internal doors and wood-look flooring",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-in-jigani/portable-cabin-in-jigani-three-quarter-view.webp",
-        alt: "Portable cabin in Jigani — illustrative three-quarter view of the container-style cabin showing two steel doors, three framed windows, the end wall and roof-mounted solar panels, on a landscaped paved yard",
+        alt: "Portable cabin in Jigani — three-quarter concept view of the container-style cabin showing two steel doors, three framed windows, the end wall and roof-mounted solar panels, on a landscaped paved yard",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
     ],
 
@@ -2163,7 +2174,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a factory or yard in Jigani. Delivery, unloading and crane placement are arranged for each project, placement time and the base depend on the site, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability. The sizes, layouts, insulation, fittings, finishes and other specification items described on this page, including the typical build listed for each part, are options; the items supplied are confirmed in the approved specification and quotation for each order, and stacked or joined units are subject to structural design and approvals. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; the solar panels, furniture and landscaping shown are not included unless listed in the quotation, other build types look different, and the images are not photographs of installations in Jigani. KIADB and its industrial areas, the Bommasandra industrial area and Namma Metro are named only to describe the region; Portable Office Cabin is not affiliated with KIADB, BMRCL or any industrial estate, and the businesses, uses and places described here are not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions. Notes on permissions, cranes, foundations, weather, insulation and rust protection are general guidance, not engineering or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a factory or yard in Jigani. Delivery, unloading and crane placement are arranged for each project, placement time and the base depend on the site, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability. The sizes, layouts, insulation, fittings, finishes and other specification items described on this page, including the typical build listed for each part, are options; the items supplied are confirmed in the approved specification and quotation for each order, and stacked or joined units are subject to structural design and approvals. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; the solar panels, furniture and landscaping shown are not included unless listed in the quotation, other build types look different, and the images are not photographs of installations in Jigani. KIADB and its industrial areas, the Bommasandra industrial area and Namma Metro are named only to describe the region; Portable Office Cabin is not affiliated with KIADB, BMRCL or any industrial estate, and the businesses, uses and places described here are not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions. Notes on permissions, cranes, foundations, weather, insulation and rust protection are general guidance, not engineering or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -2229,29 +2240,32 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-attibele/portable-cabin-attibele-exterior.webp",
-      alt: "Portable cabin in Attibele — illustrative render of a portable cabin with white and navy corrugated steel walls in a black frame, two black-framed windows and a wall light, raised on concrete block supports in a paved industrial yard",
+      alt: "Portable cabin in Attibele — concept view of a portable cabin with white and navy corrugated steel walls in a black frame, two black-framed windows and a wall light, raised on concrete block supports in a paved industrial yard",
       width: 1600,
       height: 1200,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-attibele/portable-cabin-attibele-roof-view.webp",
-      alt: "Portable cabin in Attibele — illustrative top-down view of the cabin's flat dark roof inside its black frame, with the concrete entrance steps and the landscaped paving around it",
+      alt: "Portable cabin in Attibele — top-down reference image of the cabin's flat dark roof inside its black frame, with the concrete entrance steps and the landscaped paving around it",
       width: 1536,
       height: 1024,
-      caption: "A flat roof, seen from above. Keep its drainage outlets clear.",
+      caption: "Reference image. A flat roof, seen from above. Keep its drainage outlets clear.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-attibele/portable-cabin-attibele-interior.webp",
-      alt: "Portable cabin in Attibele — illustrative render of an optionally furnished executive office interior with wood-finish wall panels, a wooden desk and black leather chair, two tan armchairs and a coffee table, a lit bookshelf, recessed ceiling lights, black-framed windows and a dark entrance door with a glass strip",
+      alt: "Portable cabin in Attibele — reference image of an optionally furnished executive office interior with wood-finish wall panels, a wooden desk and black leather chair, two tan armchairs and a coffee table, a lit bookshelf, recessed ceiling lights, black-framed windows and a dark entrance door with a glass strip",
       width: 1168,
       height: 880,
+      caption: "Reference image",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-attibele/portable-cabin-attibele-front-view.webp",
-        alt: "Portable cabin in Attibele — illustrative front view of the white and navy cabin with a dark entrance door with a glass strip and pull handle, two black-framed sliding windows, a wall light and concrete steps, on concrete supports",
+        alt: "Portable cabin in Attibele — front concept view of the white and navy cabin with a dark entrance door with a glass strip and pull handle, two black-framed sliding windows, a wall light and concrete steps, on concrete supports",
         width: 1600,
         height: 1200,
+        caption: "Concept view",
       },
     ],
 
@@ -2440,7 +2454,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a factory, branch, yard or service partner in Attibele. Delivery, unloading, lifting and placement are arranged for each project; placement time and the supports depend on the site, foundation and civil work are quoted separately, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability and the rental quotation. The cabin types, sizes, layouts, materials, insulation, finishes, fittings and other specification items described on this page are options; the items supplied are confirmed in the approved layout, specification and quotation for each order, and combined or connected cabins are subject to structural design and approvals. Repairs and maintenance support follow the applicable service terms. The images on this page are illustrative renders of one Portable Office Cabin design, shown with landscaping and an optionally furnished executive interior that are not included unless listed in the quotation; other build types look different, and the images are not photographs of installations in Attibele. Attibele Industrial Area and the towns, roads and places named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on materials, electrical work, connections, supports and maintenance are general guidance, not engineering or electrical advice; electrical connections should be completed by a qualified electrician.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a factory, branch, yard or service partner in Attibele. Delivery, unloading, lifting and placement are arranged for each project; placement time and the supports depend on the site, foundation and civil work are quoted separately, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability and the rental quotation. The cabin types, sizes, layouts, materials, insulation, finishes, fittings and other specification items described on this page are options; the items supplied are confirmed in the approved layout, specification and quotation for each order, and combined or connected cabins are subject to structural design and approvals. Repairs and maintenance support follow the applicable service terms. The images on this page are concept views and reference images of one Portable Office Cabin design, shown with landscaping and an optionally furnished executive interior that are not included unless listed in the quotation; other build types look different, and the images are not photographs of installations in Attibele. Attibele Industrial Area and the towns, roads and places named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on materials, electrical work, connections, supports and maintenance are general guidance, not engineering or electrical advice; electrical connections should be completed by a qualified electrician.",
   },
 
   {
@@ -2458,12 +2472,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Bommasandra — ready-to-use portable container office with lockable entrance door and grilled sliding windows by Portable Office Cabin",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-bommasandra-interior.webp",
       alt: "Inside a container office for Bommasandra — laminated wood-finish wall panels, false ceiling, vinyl flooring, grilled windows and office furniture",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -2471,18 +2487,21 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Corner view of a container office for Bommasandra industrial sites — grilled windows, external lights and weatherproof steel cladding",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-bommasandra-roof-side-view.webp",
         alt: "Leak-proof sheet roof with turbo ventilators and long side elevation of a container office for Bommasandra",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-bommasandra-end-view.webp",
         alt: "End elevation of a Bommasandra container office with louvre ventilation and external electrical points",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -2666,38 +2685,40 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-nanjangud/portable-shop-cabin-three-quarter-view.webp",
-      alt: "Prefabricated portable shop cabin — illustrative render of a blue corrugated steel container-style shop with a four-pane glazed display window above a timber-finish counter panel, wooden shelves visible inside and a lockable ribbed steel door with a long pull handle, on a paved forecourt",
+      alt: "Prefabricated portable shop cabin — concept view of a blue corrugated steel container-style shop with a four-pane glazed display window above a timber-finish counter panel, wooden shelves visible inside and a lockable ribbed steel door with a long pull handle, on a paved forecourt",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable shop cabin configuration; final fittings depend on approved specifications.",
+      caption: "Concept view: portable shop cabin configuration; final fittings depend on approved specifications.",
     },
     featureImage: {
       src: "/images/cities/portable-shop-nanjangud/portable-shop-cabin-front-view.webp",
-      alt: "Front view of a portable shop cabin — illustrative render of the glazed display window with wooden shelving behind it, a timber-finish counter panel with a narrow ledge and a full-height lockable steel door set in blue corrugated walls",
+      alt: "Front view of a portable shop cabin — concept view of the glazed display window with wooden shelving behind it, a timber-finish counter panel with a narrow ledge and a full-height lockable steel door set in blue corrugated walls",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render: a glazed display front beside a lockable door. Your shop's front, counter and fittings are set in its approved specification.",
+      caption: "Concept view: a glazed display front beside a lockable door. Your shop's front, counter and fittings are set in its approved specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-shop-nanjangud/portable-general-store-cabin-interior.webp",
-      alt: "Interior of a portable general store cabin — illustrative render with wood-finish wall panels, open shelving and cabinets stocked with packaged snacks, bottled drinks and jars, a long counter under black-framed sliding windows, a navy lockable door and a grey floor",
+      alt: "Interior of a portable general store cabin — concept view with wood-finish wall panels, open shelving and cabinets stocked with packaged snacks, bottled drinks and jars, a long counter under black-framed sliding windows, a navy lockable door and a grey floor",
       width: 1452,
       height: 1083,
       caption:
-        "Illustrative portable shop cabin configuration; final fittings depend on approved specifications. The shelving, counter and stock are shown for illustration.",
+        "Concept view: portable shop cabin configuration; final fittings depend on approved specifications. The shelving, counter and stock are shown for illustration.",
     },
     gallery: [
       {
         src: "/images/cities/portable-shop-nanjangud/portable-shop-cabin-rear-view.webp",
-        alt: "Rear view of the portable shop cabin — illustrative render of the closed blue corrugated steel walls between grey corner posts with corner castings, with no openings on this side",
+        alt: "Rear view of the portable shop cabin — concept view of the closed blue corrugated steel walls between grey corner posts with corner castings, with no openings on this side",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-shop-nanjangud/portable-shop-cabin-roof-view.webp",
-        alt: "Roof view of the portable shop cabin — illustrative elevated render of the corrugated steel roof between grey top rails, the glazed display window, the timber-finish counter panel and the lockable side door",
+        alt: "Roof view of the portable shop cabin — elevated concept view of the corrugated steel roof between grey top rails, the glazed display window, the timber-finish counter panel and the lockable side door",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
     ],
 
@@ -3017,7 +3038,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Nanjangud or Mysuru district. Delivery, unloading and placement are arranged for each order, the base depends on the site, and manufacturing and delivery dates are not guaranteed. The shop types, shop-row layouts, sizes, materials, fronts, fittings and finishes on this page are options, and the sizes are planning examples; the items supplied are confirmed in the approved drawing, specification and quotation for each order. The five images on this page are illustrative renders of one container-style shop cabin design with a glazed display front, outside and inside; the shelving and stock are shown for illustration, other shop designs look different, and the images are not photographs of manufactured units or of installations in Nanjangud. KIADB (the Karnataka Industrial Areas Development Board), its Thandya, Immavu and Adakanahalli industrial areas and the Mysuru–Thandya Special Investment Region are named only to describe locations; Portable Office Cabin is not affiliated with KIADB, any temple administration, the highway authority or any estate or company in the area. The places, festivals and highways named here describe typical uses and places we accept enquiries from, not clients, completed projects or confirmed delivery areas, and no location guarantees footfall, sales or rental income. Permissions, licences, food safety registration, highway setbacks, utility connections and fire, sanitation and accessibility requirements depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or food-safety advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Nanjangud or Mysuru district. Delivery, unloading and placement are arranged for each order, the base depends on the site, and manufacturing and delivery dates are not guaranteed. The shop types, shop-row layouts, sizes, materials, fronts, fittings and finishes on this page are options, and the sizes are planning examples; the items supplied are confirmed in the approved drawing, specification and quotation for each order. The five images on this page are concept views of one container-style shop cabin design with a glazed display front, outside and inside; the shelving and stock are shown for illustration, other shop designs look different, and the images are not photographs of manufactured units or of installations in Nanjangud. KIADB (the Karnataka Industrial Areas Development Board), its Thandya, Immavu and Adakanahalli industrial areas and the Mysuru–Thandya Special Investment Region are named only to describe locations; Portable Office Cabin is not affiliated with KIADB, any temple administration, the highway authority or any estate or company in the area. The places, festivals and highways named here describe typical uses and places we accept enquiries from, not clients, completed projects or confirmed delivery areas, and no location guarantees footfall, sales or rental income. Permissions, licences, food safety registration, highway setbacks, utility connections and fire, sanitation and accessibility requirements depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or food-safety advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -3056,6 +3077,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office for Mysore — three-quarter view of a teal-green corrugated-steel portable office with a navy lower band, a cream entrance door, two hooded sliding windows with black grilles and corner lifting lugs, standing on a concrete yard outside an industrial shed",
       width: 1152,
       height: 864,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-mysore/container-office-in-mysore-front-view.webp",
@@ -3063,13 +3085,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1152,
       height: 864,
       caption:
-        "Delivered as one finished unit: the door, windows, window hoods, cladding and lifting points are fitted in the factory, so the site needs only a level base, placement and connections.",
+        "Reference image. Delivered as one finished unit: the door, windows, window hoods, cladding and lifting points are fitted in the factory, so the site needs only a level base, placement and connections.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-mysore/container-office-in-mysore-interior.webp",
       alt: "Inside a container office for Mysore — cream profiled-panel wall lining with a navy skirting, light oak-finish flooring, an L-shaped workstation with two laptops and mesh office chairs, a manager's desk with visitor chairs, a storage cupboard, two sliding windows with black grilles, a steel door, a ceiling fan and LED tube lights",
       width: 1448,
       height: 1086,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -3077,6 +3100,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office for Mysore — blank end and side of the teal-green corrugated-steel portable office with its navy lower band, pitched roof line and corner lifting lugs, a continuous wall with no openings",
         width: 1152,
         height: 864,
+        caption: "Reference image",
       },
     ],
 
@@ -3441,12 +3465,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container in Mysore — green 20 ft dry shipping container seen from the door end: corrugated steel walls, corner castings, forklift pockets and double cargo doors with four locking bars",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     interiorImage: {
       src: "/images/products/cargo-shipping-container-interior.webp",
       alt: "Shipping container in Mysore — inside an empty used dry container with the doors open: corrugated steel walls and roof with surface rust spots, and a worn plywood floor",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -3454,12 +3480,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Shipping container in Mysore — the green 20 ft dry container from the opposite corner: corrugated side and end walls between the corner posts, with forklift pockets in the base rail",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/products/cargo-shipping-container-gallery-3.webp",
         alt: "Shipping container in Mysore — door end of the green dry container: two cargo doors with four vertical locking bars, cam handles and door gaskets",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -3806,40 +3834,42 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-cabin-hebbal-mysuru/portable-shop-kiosk-rolling-shutter-three-quarter-view.webp",
-      alt: "Illustrative render of a prefabricated portable shop kiosk: navy corrugated steel walls with a dark lower band, a wood-look rolling shutter under a timber-look fascia, a serving ledge on steel brackets and a timber-framed window on the end wall, on a paved yard",
+      alt: "Concept view of a prefabricated portable shop kiosk: navy corrugated steel walls with a dark lower band, a wood-look rolling shutter under a timber-look fascia, a serving ledge on steel brackets and a timber-framed window on the end wall, on a paved yard",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of a kiosk concept with a rolling shutter and a serving ledge, not a confirmed standard design. Your shop's size, front and fittings follow its approved layout and quotation.",
+        "Concept view of a kiosk concept with a rolling shutter and a serving ledge, not a confirmed standard design. Your shop's size, front and fittings follow its approved layout and quotation.",
     },
     featureImage: {
       src: "/images/cities/portable-shop-cabin-hebbal-mysuru/portable-shop-kiosk-front-elevation.webp",
-      alt: "Front elevation of a portable shop kiosk, illustrative render: the closed wood-look rolling shutter over a full-width serving ledge on three steel brackets, set in navy corrugated steel walls under a flat roof edge",
+      alt: "Front elevation of a portable shop kiosk, concept view: the closed wood-look rolling shutter over a full-width serving ledge on three steel brackets, set in navy corrugated steel walls under a flat roof edge",
       width: 1451,
       height: 1084,
       caption:
-        "A serving ledge under a lockable rolling shutter, shown in an illustrative render. The front, counter and finish of your shop are agreed in its layout.",
+        "A serving ledge under a lockable rolling shutter, shown in a concept view. The front, counter and finish of your shop are agreed in its layout.",
     },
     interiorImage: {
       src: "/images/cities/portable-shop-cabin-hebbal-mysuru/portable-cafe-kiosk-interior-service-counter.webp",
-      alt: "Illustrative render of a café kiosk interior: a wood-look service counter at the open rolling shutter, grey cabinets, a steel sink with a tap, a coffee machine, paper cups and a snack rack, wood-look wall panels, two ceiling lights, a wall vent and a grey floor",
+      alt: "Concept view of a café kiosk interior: a wood-look service counter at the open rolling shutter, grey cabinets, a steel sink with a tap, a coffee machine, paper cups and a snack rack, wood-look wall panels, two ceiling lights, a wall vent and a grey floor",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render of a café kiosk interior. The equipment, sink, counter and storage of your shop are priced from its approved specification.",
+        "Concept view of a café kiosk interior. The equipment, sink, counter and storage of your shop are priced from its approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-shop-cabin-hebbal-mysuru/portable-shop-kiosk-roof-view.webp",
-        alt: "Elevated view of the portable shop kiosk, illustrative render: the sloping corrugated steel roof overhanging the serving side, the wood-look rolling shutter, the serving ledge and the end-wall window",
+        alt: "Elevated view of the portable shop kiosk, concept view: the sloping corrugated steel roof overhanging the serving side, the wood-look rolling shutter, the serving ledge and the end-wall window",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-shop-cabin-hebbal-mysuru/portable-shop-kiosk-rear-view.webp",
-        alt: "Rear view of the portable shop kiosk, illustrative render: the closed navy corrugated steel back wall with a dark lower band, a timber-framed window and a wall light on the end wall",
+        alt: "Rear view of the portable shop kiosk, concept view: the closed navy corrugated steel back wall with a dark lower band, a timber-framed window and a wall light on the end wall",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
     ],
 
@@ -4169,7 +4199,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Mysuru or Hebbal. Delivery to Mysuru, unloading and placement are arranged for each order, subject to feasibility, and manufacturing and delivery dates are not guaranteed. The shop designs, styles, sizes, materials, fronts, fittings and finishes on this page are options, and the sizes are planning examples, not standard models; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are illustrative renders of one container-style kiosk concept with a rolling shutter and a serving ledge, not a confirmed standard design; the coffee equipment and products are shown for illustration, and the images are not photographs of installations in Hebbal or Mysuru. KIADB (the Karnataka Industrial Areas Development Board) and the Mysuru–Hebbal Special Investment Region are named only to describe the location; Portable Office Cabin is not affiliated with KIADB or with any estate, campus or company in Hebbal. The trading pattern, businesses and localities named here describe typical uses and enquiry locations, not clients, completed projects, footfall data or confirmed delivery areas, and no location guarantees sales. A service or booking counter is supplied to the business that runs it; Portable Office Cabin does not operate vehicle rental services. Permissions, licences, food safety registration, setbacks and electrical, fire and wastewater requirements depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or food-safety advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Mysuru or Hebbal. Delivery to Mysuru, unloading and placement are arranged for each order, subject to feasibility, and manufacturing and delivery dates are not guaranteed. The shop designs, styles, sizes, materials, fronts, fittings and finishes on this page are options, and the sizes are planning examples, not standard models; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are concept views of one container-style kiosk concept with a rolling shutter and a serving ledge, not a confirmed standard design; the coffee equipment and products are shown for illustration, and the images are not photographs of installations in Hebbal or Mysuru. KIADB (the Karnataka Industrial Areas Development Board) and the Mysuru–Hebbal Special Investment Region are named only to describe the location; Portable Office Cabin is not affiliated with KIADB or with any estate, campus or company in Hebbal. The trading pattern, businesses and localities named here describe typical uses and enquiry locations, not clients, completed projects, footfall data or confirmed delivery areas, and no location guarantees sales. A service or booking counter is supplied to the business that runs it; Portable Office Cabin does not operate vehicle rental services. Permissions, licences, food safety registration, setbacks and electrical, fire and wastewater requirements depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or food-safety advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -4205,7 +4235,7 @@ export const CITY_PAGES: CityPage[] = [
    * to clean slug names; alt text and the caption describe the actual renders, and the disclaimer
    * says they are illustrative renders, not Bagalkot installations. The interior render shows
    * exposed corrugated walls / ceiling and a concrete-look floor, unlike the finished panels and
-   * vinyl / laminate floor in the specification list, so it carries a VISIBLE "illustrative render"
+   * vinyl / laminate floor in the specification list, so it carries a VISIBLE "concept view"
    * caption (owner review, 2026-10-14), not only the footer disclaimer.
    *
    * Almatti: the dam and reservoir sit on the Bagalkot–Vijayapura district border, so the copy
@@ -4232,21 +4262,22 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Bagalkot — grey corrugated-steel container office with a lockable side door, a large picture window and glazed double doors with curtains along its side and a tall window in the end wall, standing on a gravel yard among trees",
       width: 1344,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-bagalkot/container-office-in-bagalkot-aerial-view.webp",
       alt: "Container office in Bagalkot — top-down aerial view of the grey corrugated roof of the container office, with corner fittings at each end, on a gravel yard edged by trees",
       width: 1344,
       height: 768,
-      caption: "Weather-resistant roof, with insulation options for Bagalkot's summer heat.",
+      caption: "Reference image. Weather-resistant roof, with insulation options for Bagalkot's summer heat.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-bagalkot/container-office-in-bagalkot-interior.webp",
-      alt: "Container office in Bagalkot — illustrative render of an optionally furnished interior with grey-painted corrugated walls and ceiling, LED batten lights, floor-to-ceiling windows, a wooden desk with a monitor and task chair, two lounge chairs, wall shelves and a sideboard on a pale grey floor",
+      alt: "Container office in Bagalkot — reference image of an optionally furnished interior with grey-painted corrugated walls and ceiling, LED batten lights, floor-to-ceiling windows, a wooden desk with a monitor and task chair, two lounge chairs, wall shelves and a sideboard on a pale grey floor",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
@@ -4254,12 +4285,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Bagalkot — straight-on side elevation of the grey container office: a lockable steel door, a large fixed window and glazed double doors with curtains, on a gravel base",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-bagalkot/container-office-in-bagalkot-end-view.webp",
         alt: "Container office in Bagalkot — plain end wall of the charcoal-grey corrugated container office, framed by corner posts with corner castings, on a gravel yard",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -4454,7 +4487,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office or service partner in Bagalkot district; transport, unloading and installation are arranged for each project, and rental is subject to availability and the agreed rental terms. The images on this page are illustrative renders of Portable Office Cabin's standard container office design, including an optionally furnished interior, and are not photographs of installations in Bagalkot; the doors, windows, wall, ceiling and floor finishes supplied follow the approved specification and quotation. Towns, industries, roads and the Almatti reservoir area are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any sugar mill, cement plant, project authority or facility operator in the district, and entry to any such site is subject to its own permissions. Notes on foundations and ground conditions are general guidance, not engineering advice; the base for a specific site is confirmed in the approved quotation and drawing.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office or service partner in Bagalkot district; transport, unloading and installation are arranged for each project, and rental is subject to availability and the agreed rental terms. The images on this page are reference images of Portable Office Cabin's standard container office design, including an optionally furnished interior, and are not photographs of installations in Bagalkot; the doors, windows, wall, ceiling and floor finishes supplied follow the approved specification and quotation. Towns, industries, roads and the Almatti reservoir area are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any sugar mill, cement plant, project authority or facility operator in the district, and entry to any such site is subject to its own permissions. Notes on foundations and ground conditions are general guidance, not engineering advice; the base for a specific site is confirmed in the approved quotation and drawing.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -4513,10 +4546,10 @@ export const CITY_PAGES: CityPage[] = [
    * steel container office with a wood-finish door under a transom, a glazed entrance door and two tall
    * windows, and a light-coloured roof (aerial view). The page recommends a light-coloured exterior for
    * heat. The hero has no visible caption: the owner removed it on 2026-10-17. Its alt text still says
-   * "illustrative render", and the disclaimer still says actual colours, doors, windows and finishes
+   * "reference image", and the disclaimer still says actual colours, doors, windows and finishes
    * follow the approved specification. The feature caption points at the light roof the aerial render
    * actually shows. The interior render
-   * shows optional furniture and a speckled floor, so it carries a visible "illustrative render" caption as
+   * shows optional furniture and a speckled floor, so it carries a visible "reference image" caption as
    * on Kalaburagi. At 600×448 it is narrower than the template's image frame, so the template shows it at
    * no more than its natural width and without the hover zoom.
    *
@@ -4538,24 +4571,25 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/container-office-in-kudligi/container-office-in-kudligi-exterior.webp",
-      alt: "Container office in Kudligi — illustrative render of a dark bronze corrugated-steel container office with a wood-finish door under a transom window, a glazed entrance door between two tall windows and a flat roof edge, on a paved forecourt with planting",
+      alt: "Container office in Kudligi — reference image of a dark bronze corrugated-steel container office with a wood-finish door under a transom window, a glazed entrance door between two tall windows and a flat roof edge, on a paved forecourt with planting",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-kudligi/container-office-in-kudligi-aerial-view.webp",
       alt: "Container office in Kudligi — aerial view of the container office showing its light-coloured flat roof panels, the wood-finish door, the glazed entrance door and two windows along one side, on a paved forecourt beside trees",
       width: 1200,
       height: 896,
-      caption: "Shown with a light-coloured roof, which helps reduce heat absorption.",
+      caption: "Reference image. Shown with a light-coloured roof, which helps reduce heat absorption.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-kudligi/container-office-in-kudligi-interior.webp",
-      alt: "Container office in Kudligi — illustrative render of an optionally furnished office interior with light finished wall panels, a wood-slat feature wall, linear ceiling lights, desks with computers, mesh office chairs, shelving, and a glazed door beside tall windows",
+      alt: "Container office in Kudligi — reference image of an optionally furnished office interior with light finished wall panels, a wood-slat feature wall, linear ceiling lights, desks with computers, mesh office chairs, shelving, and a glazed door beside tall windows",
       width: 600,
       height: 448,
       caption:
-        "Illustrative render, shown with optional furniture. Wall, ceiling and floor finishes follow the agreed specification.",
+        "Reference image, shown with optional furniture. Wall, ceiling and floor finishes follow the agreed specification.",
     },
     gallery: [
       {
@@ -4563,12 +4597,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Kudligi — straight-on elevation of the dark bronze container office: a wood-finish door with a transom window, a glazed entrance door and two tall framed windows",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-kudligi/container-office-in-kudligi-side-view.webp",
         alt: "Container office in Kudligi — a plain corrugated-steel wall of the dark bronze container office without openings, with corner castings and a flat roof edge, beside a planter",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
     ],
 
@@ -4767,7 +4803,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, branch, office, yard or service partner in Kudligi or the surrounding area. Transport, crane hire, unloading, placement, connections, inspection and handover follow the scope agreed in each quotation, delivery dates are not guaranteed, and rental is subject to availability and the agreed rental terms. The exterior and interior images on this page are illustrative renders of Portable Office Cabin's container office design, shown in one exterior colour and with an optionally furnished interior; they are not photographs of installations in Kudligi. Actual colours, doors, windows, materials and finishes depend on the approved specification for each order. Project types are named only to describe typical uses; Portable Office Cabin is not affiliated with any highway authority, contractor, industrial, mining, solar or wind project operator, school, hostel or government department in the area, and entry to any such site is subject to its own permissions. Notes on heat, dust, ground conditions, foundations and security are general guidance, not engineering advice; the base, specification and services for a specific site are confirmed in the approved quotation and drawing.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, branch, office, yard or service partner in Kudligi or the surrounding area. Transport, crane hire, unloading, placement, connections, inspection and handover follow the scope agreed in each quotation, delivery dates are not guaranteed, and rental is subject to availability and the agreed rental terms. The exterior and interior images on this page are reference images of Portable Office Cabin's container office design, shown in one exterior colour and with an optionally furnished interior; they are not photographs of installations in Kudligi. Actual colours, doors, windows, materials and finishes depend on the approved specification for each order. Project types are named only to describe typical uses; Portable Office Cabin is not affiliated with any highway authority, contractor, industrial, mining, solar or wind project operator, school, hostel or government department in the area, and entry to any such site is subject to its own permissions. Notes on heat, dust, ground conditions, foundations and security are general guidance, not engineering advice; the base, specification and services for a specific site are confirmed in the approved quotation and drawing.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -4845,24 +4881,25 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/container-office-in-sandur-ballari/container-office-in-sandur-ballari-exterior.webp",
-      alt: "Container office in Sandur, Ballari — illustrative render of a light grey-green corrugated-steel container office with a flat overhanging roof, two black-framed sliding glass panels along the long side and a tall end window, on a paved forecourt with planting",
+      alt: "Container office in Sandur, Ballari — reference image of a light grey-green corrugated-steel container office with a flat overhanging roof, two black-framed sliding glass panels along the long side and a tall end window, on a paved forecourt with planting",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-sandur-ballari/container-office-in-sandur-ballari-roof-view.webp",
       alt: "Container office in Sandur, Ballari — top-down view of the light grey-green container office showing its flat roof and corner castings, on a paved forecourt bordered by planting",
       width: 1200,
       height: 896,
-      caption: "A light grey finish, as shown, makes red dust less noticeable than white between washes.",
+      caption: "Reference image. A light grey finish, as shown, makes red dust less noticeable than white between washes.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-sandur-ballari/container-office-in-sandur-ballari-interior.webp",
-      alt: "Container office in Sandur, Ballari — illustrative render of an optionally furnished office interior with two desks, mesh office chairs, wood-finish wall panels and storage, linear ceiling lights and full-height sliding glass panels",
+      alt: "Container office in Sandur, Ballari — reference image of an optionally furnished office interior with two desks, mesh office chairs, wood-finish wall panels and storage, linear ceiling lights and full-height sliding glass panels",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative renders showing design options, including full-height glazing and optional furniture. Final specifications follow the agreed quotation.",
+        "Reference images showing design options, including full-height glazing and optional furniture. Final specifications follow the agreed quotation.",
     },
     gallery: [
       {
@@ -4870,6 +4907,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Sandur, Ballari — straight-on side elevation of the light grey-green corrugated-steel container office with a small framed window and a small lockable steel access panel",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
     ],
 
@@ -5058,7 +5096,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, branch, office, yard or service partner in Sandur, Ballari district or the surrounding area. Transport, crane hire, unloading, foundations, placement, connections, inspection and handover follow the scope agreed in each quotation, delivery dates are not guaranteed, and rental is subject to availability and the agreed rental terms. The exterior and interior images on this page are illustrative renders of Portable Office Cabin's container office design, shown in one exterior colour, with full-height glazing and with an optionally furnished interior; they are not photographs of installations in Sandur. Actual colours, doors, windows, materials and finishes depend on the approved specification for each order. Towns, hills, mines, plants and site types are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any mining lease holder, mine or quarry operator, steel plant, contractor, transporter, township, school, government department or public-sector undertaking in the area, and entry to any such site is subject to its own permissions and safety procedures. Notes on dust, safety provisions, heat, rain, slopes and foundations are general guidance, not engineering or safety advice; acceptance by a site's safety team depends on the final installation and that site's approval, and the base, specification and services for a specific site are confirmed in the approved quotation and drawing.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, branch, office, yard or service partner in Sandur, Ballari district or the surrounding area. Transport, crane hire, unloading, foundations, placement, connections, inspection and handover follow the scope agreed in each quotation, delivery dates are not guaranteed, and rental is subject to availability and the agreed rental terms. The exterior and interior images on this page are reference images of Portable Office Cabin's container office design, shown in one exterior colour, with full-height glazing and with an optionally furnished interior; they are not photographs of installations in Sandur. Actual colours, doors, windows, materials and finishes depend on the approved specification for each order. Towns, hills, mines, plants and site types are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any mining lease holder, mine or quarry operator, steel plant, contractor, transporter, township, school, government department or public-sector undertaking in the area, and entry to any such site is subject to its own permissions and safety procedures. Notes on dust, safety provisions, heat, rain, slopes and foundations are general guidance, not engineering or safety advice; acceptance by a site's safety team depends on the final installation and that site's approval, and the base, specification and services for a specific site are confirmed in the approved quotation and drawing.",
   },
   {
     slug: "container-office-in-doddaballapura",
@@ -5075,6 +5113,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Doddaballapura — double-storey stacked portable container office with steel access staircase and upper-floor windows by Portable Office Cabin",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -5082,12 +5121,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Front elevation of a double-storey container office for Doddaballapura — balcony walkway with railing, full-height windows and lockable entrance doors",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-doddaballapura-end-view.webp",
         alt: "End elevation of a stacked two-floor container office for Doddaballapura with ventilation louvre and blue steel walkway framing",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -5282,22 +5323,24 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/container-office-devanahalli-airport/container-office-devanahalli-airport-exterior.webp",
-      alt: "Container office for Devanahalli Airport sites — illustrative render of a container-style office with white ribbed walls, a green lower band under a yellow stripe, a gabled roof, grilled windows and a steel door, beside a timber deck with planters and a bistro set",
+      alt: "Container office for Devanahalli Airport sites — reference image of a container-style office with white ribbed walls, a green lower band under a yellow stripe, a gabled roof, grilled windows and a steel door, beside a timber deck with planters and a bistro set",
       width: 1600,
       height: 1200,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-devanahalli-airport/container-office-devanahalli-airport-deck-view.webp",
-      alt: "Container office for Devanahalli Airport sites — illustrative view along the long side of the white and green container office, showing three grilled windows and the steel door, with a timber deck, potted plants and a small table and chairs in front",
+      alt: "Container office for Devanahalli Airport sites — reference image along the long side of the white and green container office, showing three grilled windows and the steel door, with a timber deck, potted plants and a small table and chairs in front",
       width: 1536,
       height: 1024,
-      caption: "Sandblasted, primed and painted in your colour.",
+      caption: "Reference image. Sandblasted, primed and painted in your colour.",
     },
     interiorImage: {
       src: "/images/cities/container-office-devanahalli-airport/container-office-devanahalli-airport-interior.webp",
-      alt: "Container office for Devanahalli Airport sites — illustrative render of an optionally furnished interior with wood-finish walls and ceiling, a pantry counter with a sink, hob and under-counter fridge, open shelving, a desk with a black office chair, grilled windows and a grey floor",
+      alt: "Container office for Devanahalli Airport sites — reference image of an optionally furnished interior with wood-finish walls and ceiling, a pantry counter with a sink, hob and under-counter fridge, open shelving, a desk with a black office chair, grilled windows and a grey floor",
       width: 600,
       height: 448,
+      caption: "Reference image",
     },
 
     h1: "Container Offices in Devanahalli, Near Kempegowda International Airport",
@@ -5513,7 +5556,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, branch, office, yard or service partner in Devanahalli or at Kempegowda International Airport. Transport, crane hire, unloading, the base, placement and connections follow the scope agreed in each quotation, placement time depends on the site, delivery dates are not guaranteed, and rental and refurbished containers are subject to availability. The sizes, seats, layouts, insulation, finishes, fittings, toilets, pantries and add-ons described on this page are options; the items supplied are confirmed in the approved specification, drawing and quotation for each order, and joined or stacked units are subject to structural design and approvals. The images on this page are illustrative renders of one Portable Office Cabin container-style design, styled with landscaping, a timber deck, planters and outdoor furniture, and shown with an optionally furnished interior with pantry fittings; the styling is not part of the supply unless listed in the quotation, converted shipping containers and other builds look different, and the images are not photographs of installations in Devanahalli or at the airport. Kempegowda International Airport and its operator, the Airports Authority of India, BIAAPA, KIADB and its Aerospace Park, the Hardware Park and IT Investment Region, and the businesses, layouts, farms and places named here are independent of Portable Office Cabin; they are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any such premises is subject to its own permissions. Notes on approvals, building heights, foundations, insulation, heat and rain are general guidance, not legal or engineering advice; check the approvals for your land and use with the authorities concerned.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, branch, office, yard or service partner in Devanahalli or at Kempegowda International Airport. Transport, crane hire, unloading, the base, placement and connections follow the scope agreed in each quotation, placement time depends on the site, delivery dates are not guaranteed, and rental and refurbished containers are subject to availability. The sizes, seats, layouts, insulation, finishes, fittings, toilets, pantries and add-ons described on this page are options; the items supplied are confirmed in the approved specification, drawing and quotation for each order, and joined or stacked units are subject to structural design and approvals. The images on this page are reference images of one Portable Office Cabin container-style design, styled with landscaping, a timber deck, planters and outdoor furniture, and shown with an optionally furnished interior with pantry fittings; the styling is not part of the supply unless listed in the quotation, converted shipping containers and other builds look different, and the images are not photographs of installations in Devanahalli or at the airport. Kempegowda International Airport and its operator, the Airports Authority of India, BIAAPA, KIADB and its Aerospace Park, the Hardware Park and IT Investment Region, and the businesses, layouts, farms and places named here are independent of Portable Office Cabin; they are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any such premises is subject to its own permissions. Notes on approvals, building heights, foundations, insulation, heat and rain are general guidance, not legal or engineering advice; check the approvals for your land and use with the authorities concerned.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -5558,6 +5601,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Tirunelveli: an olive-green corrugated steel container office with a timber-finish entry door, a full-height fixed glass panel, a side window and a slatted canopy, on a paved forecourt; product image, not a Tirunelveli site",
       width: 1264,
       height: 848,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-tirunelveli/container-office-in-tirunelveli-roof-aerial-view.webp",
@@ -5565,13 +5609,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1024,
       height: 1024,
       caption:
-        "Seen from above: roof, insulated walls, glazing and door are fitted at the factory, so the cabin reaches site as one unit and site work is limited to a prepared base, placement, anchoring where specified and service connections.",
+        "Reference image. Seen from above: roof, insulated walls, glazing and door are fitted at the factory, so the cabin reaches site as one unit and site work is limited to a prepared base, placement, anchoring where specified and service connections.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-tirunelveli/container-office-in-tirunelveli-office-interior.webp",
       alt: "Inside the container office: light corrugated wall and ceiling lining with LED panel lights, a desk with two monitors and an office chair, a pantry counter with a sink and stools, a full-height glass panel and a timber-finish door",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -5579,6 +5624,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Front elevation of the olive-green container office: a two-pane window, a large fixed glass panel and a timber-finish door with a vision strip under a slatted canopy",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
     ],
 
@@ -6002,7 +6048,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Render of a charcoal corrugated container office for Kudankulam: glazed double doors, a timber-look canopy and a large end window",
       width: 1200,
       height: 896,
-      caption: "Illustrative render. Doors, glazing, the canopy and finishes follow the approved specification.",
+      caption: "Reference image. Doors, glazing, the canopy and finishes follow the approved specification.",
     },
     featureImage: {
       src: "/images/cities/container-office-in-kudankulam-tirunelveli/container-office-in-kudankulam-tirunelveli-aerial-view.webp",
@@ -6010,7 +6056,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of a single unit. Foundation requirements, and any anchoring the site needs, are confirmed in the quotation for the site's exposure and the approved design.",
+        "Reference image of a single unit. Foundation requirements, and any anchoring the site needs, are confirmed in the quotation for the site's exposure and the approved design.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-kudankulam-tirunelveli/container-office-in-kudankulam-tirunelveli-interior.webp",
@@ -6018,7 +6064,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied doors, windows, wall and floor finishes follow the approved specification.",
     },
     gallery: [
       {
@@ -6026,12 +6072,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Front elevation render: glazed double doors under a timber-look canopy on the long side, with a concrete step and planted beds",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-kudankulam-tirunelveli/container-office-in-kudankulam-tirunelveli-side-elevation.webp",
         alt: "Side elevation render: a plain corrugated-steel wall with corner castings and no openings, on a paved pad",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
     ],
 
@@ -6226,7 +6274,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office, yard or service partner in Kudankulam or Tirunelveli district. Delivery and crane placement are arranged for each project. Anchoring, where required, is subject to site conditions and confirmation in the quotation. Delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability. The coating system, fittings, insulation, vapour control, ventilation and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The exterior and interior images on this page are illustrative renders of a Portable Office Cabin container office design, shown in one colour option and with an optionally furnished interior; they are not photographs of installations in Kudankulam. Actual doors, windows, glazing, canopies, colours and finishes depend on the approved specification for each order, and joined or two-storey units are subject to structural design and approvals. The nuclear power project at Kudankulam, its operator, contractors and subcontractors, and the wind farms and their operators in the area are independent organisations with which Portable Office Cabin is not affiliated; they and the towns named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any restricted or high-security premises is subject to that site's own permissions, security clearance and procedures. The comparison with a brick site office and the notes on coastal corrosion protection, wind, humidity, foundations, anchoring and maintenance are general guidance, not engineering advice; the coating system, base, anchoring and any structural certification for a specific site are confirmed in the approved quotation and drawing. Permission notes on this page are general guidance, not legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office, yard or service partner in Kudankulam or Tirunelveli district. Delivery and crane placement are arranged for each project. Anchoring, where required, is subject to site conditions and confirmation in the quotation. Delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability. The coating system, fittings, insulation, vapour control, ventilation and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The exterior and interior images on this page are reference images of a Portable Office Cabin container office design, shown in one colour option and with an optionally furnished interior; they are not photographs of installations in Kudankulam. Actual doors, windows, glazing, canopies, colours and finishes depend on the approved specification for each order, and joined or two-storey units are subject to structural design and approvals. The nuclear power project at Kudankulam, its operator, contractors and subcontractors, and the wind farms and their operators in the area are independent organisations with which Portable Office Cabin is not affiliated; they and the towns named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any restricted or high-security premises is subject to that site's own permissions, security clearance and procedures. The comparison with a brick site office and the notes on coastal corrosion protection, wind, humidity, foundations, anchoring and maintenance are general guidance, not engineering advice; the coating system, base, anchoring and any structural certification for a specific site are confirmed in the approved quotation and drawing. Permission notes on this page are general guidance, not legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -6264,6 +6312,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Portable container office for Thoothukudi — front elevation of a charcoal-grey corrugated-steel portable office with a steel entrance door under a small canopy and bulkhead light, two sliding windows with security grills, a steel step and corner posts on foot plates, standing on a concrete yard in front of a grey industrial shed",
       width: 1152,
       height: 864,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/portable-container-office-in-thoothukudi/portable-container-office-in-thoothukudi-aerial-view.webp",
@@ -6271,13 +6320,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1152,
       height: 864,
       caption:
-        "Seen from above: the profiled-sheet roof, corner posts and base frame arrive fitted from the factory, so a yard in Thoothukudi needs only a prepared base, placement, anchoring where specified and connections.",
+        "Reference image. Seen from above: the profiled-sheet roof, corner posts and base frame arrive fitted from the factory, so a yard in Thoothukudi needs only a prepared base, placement, anchoring where specified and connections.",
     },
     interiorImage: {
       src: "/images/cities/portable-container-office-in-thoothukudi/portable-container-office-in-thoothukudi-interior.webp",
       alt: "Inside a portable container office for Thoothukudi, shown with an optional executive fit-out — dark panel walls with timber trims and a slatted timber feature wall, two sliding windows with security grills and roller blinds, a steel door, a timber-topped desk with a laptop, three leather chairs, low cabinets, planters, recessed ceiling lights and a timber-effect floor",
       width: 1448,
       height: 1086,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -6285,12 +6335,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Portable container office for Thoothukudi — three-quarter view of the charcoal-grey corrugated-steel portable office showing its blank long side and end wall, corner posts on foot plates and the profiled roof, on a concrete yard beside an industrial shed",
         width: 1152,
         height: 864,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/portable-container-office-in-thoothukudi/portable-container-office-in-thoothukudi-end-view.webp",
         alt: "Portable container office for Thoothukudi — blank end elevation of the charcoal-grey corrugated-steel portable office with its corner posts, foot plates and slightly raised roof profile, in front of a grey industrial shed",
         width: 1152,
         height: 864,
+        caption: "Reference image",
       },
     ],
 
@@ -6574,19 +6626,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in SIPCOT Hosur — black corrugated shipping-container office with a full-height sliding glass wall and warm timber-lined interior, by Portable Office Cabin",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-sipcot-hosur-entrance-view.webp",
       alt: "Entrance elevation of a container office cabin — solid steel door with steps, corrugated side wall and a glazed end bay",
       width: 1024,
       height: 1024,
-      caption: "Entrance side — steel door, steps and a glazed end bay. Delivered as one sealed unit, so it is level and locked up the day it lands.",
+      caption: "Reference image. Entrance side — steel door, steps and a glazed end bay. Delivered as one sealed unit, so it is level and locked up the day it lands.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-sipcot-hosur-interior.webp",
       alt: "Inside a fitted container office — timber slat wall panelling, recessed LED lighting, seating area and a compact kitchenette along the rear wall",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -6594,6 +6648,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office workspace — desk with a laptop beside the full-height glazing, timber ceiling and slat wall finish",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -6741,19 +6796,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in SIPCOT Shoolagiri — white insulated portable office with grey skirting, barred sliding windows and a brown gable canopy roof on open ground",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-sipcot-shoolagiri-side-view.webp",
       alt: "Container office in SIPCOT Shoolagiri — side elevation of twin white insulated units joined under a projecting brown canopy roof, with a grilled ventilator window",
       width: 1376,
       height: 768,
-      caption: "Two units joined under one canopy roof — delivered finished, levelled and handed over the day they land on your Shoolagiri plot.",
+      caption: "Reference image. Two units joined under one canopy roof — delivered finished, levelled and handed over the day they land on your Shoolagiri plot.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-sipcot-shoolagiri-interior.webp",
       alt: "Container office in SIPCOT Shoolagiri — inside the hall: insulated white panel walls, steel truss ceiling, barred windows, LED lights and a tiled floor ready for desks",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -6761,6 +6818,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in SIPCOT Shoolagiri — aerial view of the brown sheet canopy roof with mounted flood lights covering the surrounding yard",
         width: 1376,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -6960,19 +7018,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in SIPCOT Krishnagiri — twin grey corrugated units with a glazed double entry door, barred sliding window, white skirting and a rooftop solar array",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-sipcot-krishnagiri-aerial-view.webp",
       alt: "Container office in SIPCOT Krishnagiri — drone view of two joined grey units with rooftop solar panels, paved apron and a hedged compound wall",
       width: 1376,
       height: 768,
-      caption: "The joined units from above — two modules, one office, with the rooftop carrying a solar array. Delivered, levelled and handed over as one job.",
+      caption: "Reference image. The joined units from above — two modules, one office, with the rooftop carrying a solar array. Delivered, levelled and handed over as one job.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-sipcot-krishnagiri-interior.webp",
       alt: "Container office in SIPCOT Krishnagiri — open double doors showing the fitted interior: wood-finish flooring, desk by the barred window, seating and cove lighting",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -6980,6 +7040,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in SIPCOT Krishnagiri — solar-powered working interior with the inverter and monitoring unit on the desk, equipment rack with batteries, chequered steel floor, tall barred windows and skylight strips under the panel canopy",
         width: 1376,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -7175,19 +7236,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office near Tata Electronics, Hosur — light-grey glass-front portable office for vendor units, with four full-height window bays and a glazed entry door",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-near-tata-electronics-hosur-aerial-view.webp",
       alt: "Container office near Tata Electronics, Hosur — drone view of the flat-roof glass-front unit standing between shipping containers in the vendor yard",
       width: 1376,
       height: 768,
-      caption: "Delivered into a working container yard — set down, levelled and handed over between the boxes already on site.",
+      caption: "Reference image. Delivered into a working container yard — set down, levelled and handed over between the boxes already on site.",
     },
     interiorImage: {
       src: "/images/cities/container-office-near-tata-electronics-hosur-interior.webp",
       alt: "Container office near Tata Electronics, Hosur — inside the glass-front unit: desk with a monitor, wood-finish flooring, panelled ceiling with linear LED lights and full-height glazing to the yard",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -7195,6 +7258,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office near Tata Electronics, Hosur — three-quarter view of the light-grey glass-front unit in a container yard, up on steel base plates",
         width: 1376,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -7400,19 +7464,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in SIPCOT Coimbatore — blue 20 ft portable site office with a personnel door and shaded sliding window, set down on pedestals inside a walled compound",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-sipcot-coimbatore-aerial-view.webp",
       alt: "Container office in SIPCOT Coimbatore — elevated view of the blue site office placed in the corner of a brick-walled compound, with the AC outdoor unit landed beside it",
       width: 1376,
       height: 768,
-      caption: "Craned into the corner of a working compound — set down on pedestals, levelled and connected without touching the shed floor.",
+      caption: "Reference image. Craned into the corner of a working compound — set down on pedestals, levelled and connected without touching the shed floor.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-sipcot-coimbatore-interior.webp",
       alt: "Container office in SIPCOT Coimbatore — inside the site office: insulated white panel walls, desk with computer, storage cupboard, water dispenser, louvre vent and wood-finish flooring",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -7420,6 +7486,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in SIPCOT Coimbatore — three-quarter view of the blue Site Office 01 cabin on concrete pedestals, with vent, floodlight and shaded window",
         width: 1376,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -7691,14 +7758,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Illustrative shipping container exterior for industrial storage. A side opening such as the glazed door shown is subject to quotation and a structural review.",
+        "Concept view: shipping container exterior for industrial storage. A side opening such as the glazed door shown is subject to quotation and a structural review.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-coimbatore/coimbatore-shipping-container-elevated-view.webp",
       alt: "Elevated view of a steel shipping container on paving, showing its corrugated roof, closed cargo doors and a glazed side door",
       width: 1451,
       height: 1084,
-      caption: "Illustrative elevated view. Plan door clearance and handling space around the unit.",
+      caption: "Elevated concept view. Plan door clearance and handling space around the unit.",
     },
     gallery: [
       {
@@ -7706,21 +7773,21 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Closed double cargo doors of a steel shipping container with vertical locking bars and handles",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of the cargo doors. Check the doors, seals and locking hardware of the unit offered.",
+        caption: "Concept view of the cargo doors. Check the doors, seals and locking hardware of the unit offered.",
       },
       {
         src: "/images/cities/shipping-container-coimbatore/coimbatore-shipping-container-side-door.webp",
         alt: "Side view of a corrugated steel container with a glazed sliding door set into its side wall",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render. Any side opening needs a structural review before fabrication and is subject to quotation.",
+        caption: "Concept view. Any side opening needs a structural review before fabrication and is subject to quotation.",
       },
       {
         src: "/images/cities/shipping-container-coimbatore/coimbatore-shipping-container-lined-interior.webp",
         alt: "Wood-lined container interior with wall shelves, a low cabinet and a glazed side door, seen through open cargo doors",
         width: 1451,
         height: 1084,
-        caption: "Illustrative lined interior. Lining, lighting and any fit-out are subject to quotation.",
+        caption: "Concept view: lined interior. Lining, lighting and any fit-out are subject to quotation.",
       },
     ],
 
@@ -7872,7 +7939,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin builds its cabins at a factory near Hosur, Tamil Nadu, with a Bengaluru office at Electronic City Phase 1; it does not operate a container yard, depot or office in Coimbatore, Pollachi or Mettupalayam. Each container is offered subject to stock, and its size, condition, grade, dispatch location, any fit-out or modification, any rental terms and the delivery, unloading and collection arrangements are set out in its quotation; no delivery date is guaranteed. Every image here is an illustrative render, not a photograph of a container delivered to or installed in Coimbatore or Pollachi. The industries, stock and localities named describe typical enquiries and the area served; they are not clients, past projects or confirmed delivery areas, and no approval as a supplier to any customer or organisation is implied. Guidance on floor and rack loads, electrical work, ventilation, fire safety, moisture and site access is general information, not engineering, fire-safety or insurance advice.",
+      "Portable Office Cabin builds its cabins at a factory near Hosur, Tamil Nadu, with a Bengaluru office at Electronic City Phase 1; it does not operate a container yard, depot or office in Coimbatore, Pollachi or Mettupalayam. Each container is offered subject to stock, and its size, condition, grade, dispatch location, any fit-out or modification, any rental terms and the delivery, unloading and collection arrangements are set out in its quotation; no delivery date is guaranteed. Every image here is a concept view, not a photograph of a container delivered to or installed in Coimbatore or Pollachi. The industries, stock and localities named describe typical enquiries and the area served; they are not clients, past projects or confirmed delivery areas, and no approval as a supplier to any customer or organisation is implied. Guidance on floor and rack loads, electrical work, ventilation, fire safety, moisture and site access is general information, not engineering, fire-safety or insurance advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -7928,12 +7995,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Mettur, Salem — charcoal-grey corrugated-steel portable office with a navy-blue lower band, a full-height glass entrance door, black-framed casement windows and a flat overhanging roof with LED downlights, on a paved pad beside an industrial building",
       width: 1264,
       height: 848,
+      caption: "Reference image",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-mettur-salem/container-office-in-mettur-salem-interior.webp",
       alt: "Container office in Mettur, Salem — optionally furnished interior: charcoal corrugated walls with a navy-blue lower band, black-framed windows and a glass door, an executive desk with a monitor and task chair, a wooden storage unit, and a lounge corner with two armchairs and a round coffee table",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -7941,12 +8010,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Mettur, Salem — long front elevation of the charcoal-grey portable office: three black-framed casement windows and a glass entrance door above a navy-blue lower band, under a flat roof canopy with LED downlights",
         width: 2496,
         height: 1664,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-mettur-salem/container-office-in-mettur-salem-end-view.webp",
         alt: "Container office in Mettur, Salem — end elevation of the charcoal-grey portable office with two large black-framed casement windows, a navy-blue lower band and the flat roof overhang with two LED downlights",
         width: 2496,
         height: 1664,
+        caption: "Reference image",
       },
     ],
 
@@ -8285,6 +8356,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container in Mettur, Salem — teal dry shipping container seen from one corner: corrugated steel side wall fitted with a sliding window, wall light and lockable hatch, and double cargo doors with four locking bars, in a container yard",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/shipping-container-in-mettur-salem/shipping-container-in-mettur-salem-side-view.webp",
@@ -8292,13 +8364,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "A dry container with a window, wall light and lockable hatch added. Each modification should be checked for structural suitability.",
+        "Reference image. A dry container with a window, wall light and lockable hatch added. Each modification should be checked for structural suitability.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-in-mettur-salem/shipping-container-in-mettur-salem-interior.webp",
       alt: "Shipping container in Mettur, Salem — teal container with both cargo doors open: corrugated steel walls and roof, a plywood floor with lashing points, and the added side window and light inside",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -8306,12 +8379,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Shipping container in Mettur, Salem — door end of the teal container: two cargo doors with four vertical locking bars, cam handles and a central lock box",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/shipping-container-in-mettur-salem/shipping-container-in-mettur-salem-end-view.webp",
         alt: "Shipping container in Mettur, Salem — blank end wall of the teal container: a corrugated steel panel between the corner posts, with a corner casting at each corner",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
     ],
 
@@ -8659,6 +8734,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office for Kalpakkam — front elevation of a navy-blue corrugated-steel portable office with a cream-trimmed steel entrance door under a small canopy and bulkhead light, two sliding windows with security grills, a steel step and corner posts on foot plates, standing on a concrete yard in front of a grey industrial shed",
       width: 1152,
       height: 864,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-kalpakkam/container-office-in-kalpakkam-aerial-view.webp",
@@ -8666,13 +8742,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1152,
       height: 864,
       caption:
-        "Seen from above: the shallow-pitched profiled-sheet roof, door canopy, corner posts and base frame arrive fitted from the factory, so a site along the ECR needs only a prepared base, placement, anchoring where specified and connections.",
+        "Reference image. Seen from above: the shallow-pitched profiled-sheet roof, door canopy, corner posts and base frame arrive fitted from the factory, so a site along the ECR needs only a prepared base, placement, anchoring where specified and connections.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-kalpakkam/container-office-in-kalpakkam-interior.webp",
       alt: "Inside a container office for Kalpakkam, shown with an optional furnished layout — cream panel walls, two sliding windows with security grills and cream trims, a navy-blue steel door, two timber-finish desks with mesh office chairs, two visitor chairs with a side table, low cabinets with files, planters, a ceiling fan, LED panel lights and a timber-effect floor",
       width: 1448,
       height: 1086,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -8680,12 +8757,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office for Kalpakkam — three-quarter view of the navy-blue corrugated-steel portable office showing its blank long side and end wall, corner posts on foot plates and the shallow-pitched roof, on a concrete yard beside a grey industrial shed",
         width: 1152,
         height: 864,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-kalpakkam/container-office-in-kalpakkam-end-view.webp",
         alt: "Container office for Kalpakkam — blank end elevation of the navy-blue corrugated-steel portable office with its corner posts, foot plates and shallow-pitched roof line, in front of a grey industrial shed",
         width: 1152,
         height: 864,
+        caption: "Reference image",
       },
     ],
 
@@ -8971,6 +9050,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Hoskote — charcoal-grey corrugated steel portable site office with a white lower band, pitched roof, central lockable door and hooded sliding windows, standing in a concrete yard outside an industrial shed",
       width: 1216,
       height: 832,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-hoskote/container-office-in-hoskote-aerial-view.webp",
@@ -8978,13 +9058,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1216,
       height: 832,
       caption:
-        "Factory-built and delivered as one unit: roof, insulated walls, door and windows arrive fitted, leaving only placement, levelling and connections on site.",
+        "Reference image. Factory-built and delivered as one unit: roof, insulated walls, door and windows arrive fitted, leaving only placement, levelling and connections on site.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-hoskote/container-office-in-hoskote-interior.webp",
       alt: "Container office in Hoskote — inside the site office: dark corrugated steel wall lining with a white lower band, a desk and office chair, an open shelving unit, two sliding windows and an LED tube light over a smooth grey floor",
       width: 1216,
       height: 832,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -8992,12 +9073,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Hoskote — front elevation of the charcoal-grey portable office: central door with a light above it, a hooded sliding window on each side and a white skirt band along the base",
         width: 1216,
         height: 832,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-hoskote/container-office-in-hoskote-end-view.webp",
         alt: "Container office in Hoskote — gable end of the portable office showing the pitched roof profile, corrugated steel cladding and white lower band",
         width: 1216,
         height: 832,
+        caption: "Reference image",
       },
     ],
 
@@ -9301,26 +9384,26 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/products/portable-shop-cabin/portable-shop-cabin-front-three-quarter.webp",
-      alt: "Illustrative render of a 10 ft × 10 ft portable shop cabin: cream corrugated steel walls, a wood-finish lockable door beside a large glazed display window with shelves of packaged goods, a second glazed window on the side wall and a light above the door, standing on concrete blocks under trees",
+      alt: "Reference image of a 10 ft × 10 ft portable shop cabin: cream corrugated steel walls, a wood-finish lockable door beside a large glazed display window with shelves of packaged goods, a second glazed window on the side wall and a light above the door, standing on concrete blocks under trees",
       width: 1600,
       height: 1067,
       caption:
-        "Illustrative render of our 10 ft × 10 ft portable shop cabin with a glazed display front and a lockable door. Your shop's size, front and fittings are agreed in your quotation.",
+        "Reference image of our 10 ft × 10 ft portable shop cabin with a glazed display front and a lockable door. Your shop's size, front and fittings are agreed in your quotation.",
     },
     featureImage: {
       src: "/images/products/portable-shop-cabin/portable-shop-cabin-glazed-side.webp",
-      alt: "Illustrative render of the glazed side of a 10 ft × 10 ft portable shop cabin: a wide display window in cream corrugated steel walls, with stocked shelves visible inside",
+      alt: "Reference image of the glazed side of a 10 ft × 10 ft portable shop cabin: a wide display window in cream corrugated steel walls, with stocked shelves visible inside",
       width: 1600,
       height: 1067,
-      caption: "A glazed display front keeps your stock on view from the road. Illustrative render of our 10 ft × 10 ft shop cabin.",
+      caption: "A glazed display front keeps your stock on view from the road. Reference image of our 10 ft × 10 ft shop cabin.",
     },
     interiorImage: {
       src: "/images/products/portable-shop-cabin/portable-shop-cabin-overhead.webp",
-      alt: "Illustrative elevated render of a 10 ft × 10 ft portable shop cabin showing its cream corrugated steel roof, glazed display windows on two sides and a wood-finish door, raised on concrete blocks",
+      alt: "Elevated reference image of a 10 ft × 10 ft portable shop cabin showing its cream corrugated steel roof, glazed display windows on two sides and a wood-finish door, raised on concrete blocks",
       width: 1536,
       height: 1024,
       caption:
-        "Illustrative render of the shop cabin from above: the corrugated roof and the raised supports. Roof sealing, drainage and the base are agreed for each site.",
+        "Reference image of the shop cabin from above: the corrugated roof and the raised supports. Roof sealing, drainage and the base are agreed for each site.",
     },
 
     h1: "Portable Shop Cabin Manufacturers Serving Hoskote",
@@ -9401,39 +9484,39 @@ export const CITY_PAGES: CityPage[] = [
         images: [
           {
             src: "/images/cities/portable-shop-hoskote/20ft-container-shell-side-door.webp",
-            alt: "Illustrative render of an olive-green 20 ft steel container with double cargo doors at one end and an added personnel door in the side wall, standing in a paved industrial yard",
+            alt: "Concept view of an olive-green 20 ft steel container with double cargo doors at one end and an added personnel door in the side wall, standing in a paved industrial yard",
             width: 1200,
             height: 896,
             caption:
-              "A plain 20 ft container shell with its double cargo doors and an added side door. A container shop starts from a shell like this; the shopfront openings are cut and fitted out to the approved design. Illustrative render.",
+              "A plain 20 ft container shell with its double cargo doors and an added side door. A container shop starts from a shell like this; the shopfront openings are cut and fitted out to the approved design. Concept view.",
           },
           {
             src: "/images/cities/portable-shop-hoskote/20ft-container-shell-cargo-doors.webp",
-            alt: "Illustrative render of the double cargo doors of an olive-green 20 ft container, with vertical locking bars, handles and hinges",
+            alt: "Concept view of the double cargo doors of an olive-green 20 ft container, with vertical locking bars, handles and hinges",
             width: 1451,
             height: 1084,
-            caption: "The original double cargo doors and locking bars. Where the design allows, they can stay as an outer closure. Illustrative render.",
+            caption: "The original double cargo doors and locking bars. Where the design allows, they can stay as an outer closure. Concept view.",
           },
           {
             src: "/images/cities/portable-shop-hoskote/20ft-container-shell-interior.webp",
-            alt: "Illustrative render of the empty interior of a 20 ft steel container: a plywood floor, light-grey corrugated walls and ceiling, and a personnel door in the side wall",
+            alt: "Concept view of the empty interior of a 20 ft steel container: a plywood floor, light-grey corrugated walls and ceiling, and a personnel door in the side wall",
             width: 1451,
             height: 1084,
-            caption: "Inside the empty shell, before lining, shelving, counters and lighting are added. Illustrative render.",
+            caption: "Inside the empty shell, before lining, shelving, counters and lighting are added. Concept view.",
           },
           {
             src: "/images/cities/portable-shop-hoskote/20ft-container-shell-roof-view.webp",
-            alt: "Illustrative elevated render of an olive-green 20 ft container showing its corrugated steel roof, cargo doors and side personnel door",
+            alt: "Elevated concept view of an olive-green 20 ft container showing its corrugated steel roof, cargo doors and side personnel door",
             width: 1451,
             height: 1084,
-            caption: "From above: the corrugated steel roof and side walls, around which display or shutter openings are planned. Illustrative render.",
+            caption: "From above: the corrugated steel roof and side walls, around which display or shutter openings are planned. Concept view.",
           },
           {
             src: "/images/cities/portable-shop-hoskote/20ft-container-shell-end-wall.webp",
-            alt: "Illustrative render of the closed end wall and corrugated side wall of an olive-green 20 ft container",
+            alt: "Concept view of the closed end wall and corrugated side wall of an olive-green 20 ft container",
             width: 1451,
             height: 1084,
-            caption: "The closed end wall, which can carry painted branding or a name board. Illustrative render.",
+            caption: "The closed end wall, which can carry painted branding or a name board. Concept view.",
           },
         ],
       },
@@ -9656,7 +9739,7 @@ export const CITY_PAGES: CityPage[] = [
     },
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory at Kamandoddi, near Hosur, in Krishnagiri district, Tamil Nadu, and has an office in Electronic City, Bengaluru. Delivery, unloading and placement are arranged for each order, the base or supports depend on the site, and manufacturing and delivery dates are not guaranteed. The shop types, sizes, fronts, materials, insulation, fittings, utilities, signage and finishes on this page are options; apart from the 10 ft × 10 ft catalogue cabin, the sizes shown are planning examples subject to an approved drawing and quotation, and the items supplied are confirmed in the approved specification and quotation for each order. The portable shop images are illustrative renders of one Portable Office Cabin 10 ft × 10 ft shop cabin design, and the container images are illustrative renders of a plain 20 ft container shell before conversion; none of them is a photograph of an installation in Hoskote. The industrial areas, roads, places and businesses named here describe the region, typical uses and delivery enquiry locations, not clients, completed projects or approved shop locations, and Portable Office Cabin is not affiliated with any industrial area, layout or institution named. Notes on permissions, licensing, food safety, electrical and fire safety, weather protection and relocation are general guidance, not legal, engineering or safety advice.",
+      "Portable Office Cabin manufactures at its factory at Kamandoddi, near Hosur, in Krishnagiri district, Tamil Nadu, and has an office in Electronic City, Bengaluru. Delivery, unloading and placement are arranged for each order, the base or supports depend on the site, and manufacturing and delivery dates are not guaranteed. The shop types, sizes, fronts, materials, insulation, fittings, utilities, signage and finishes on this page are options; apart from the 10 ft × 10 ft catalogue cabin, the sizes shown are planning examples subject to an approved drawing and quotation, and the items supplied are confirmed in the approved specification and quotation for each order. The portable shop images are concept views and reference images of one Portable Office Cabin 10 ft × 10 ft shop cabin design, and the container images are concept views and reference images of a plain 20 ft container shell before conversion; none of them is a photograph of an installation in Hoskote. The industrial areas, roads, places and businesses named here describe the region, typical uses and delivery enquiry locations, not clients, completed projects or approved shop locations, and Portable Office Cabin is not affiliated with any industrial area, layout or institution named. Notes on permissions, licensing, food safety, electrical and fire safety, weather protection and relocation are general guidance, not legal, engineering or safety advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -9792,7 +9875,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for agricultural and industrial equipment storage: a sand-beige steel unit with closed double cargo doors, in a paved yard beside warehouse sheds",
       width: 1408,
       height: 1056,
-      caption: "Illustrative render of a plain sand-beige storage container. It was not photographed in Hoskote and is not a delivered unit.",
+      caption: "Concept view of a plain sand-beige storage container. It was not photographed in Hoskote and is not a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Hoskote",
@@ -9849,7 +9932,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. Even with sound door gaskets, a shut steel box warms in the sun and can collect condensation, so crates and cartons should go in clean and fully dry.",
+            "Concept view. Even with sound door gaskets, a shut steel box warms in the sun and can collect condensation, so crates and cartons should go in clean and fully dry.",
         },
         paragraphs: [
           "Grape growers handle equipment and materials used throughout vineyard maintenance, harvesting and packing, and many items are needed only during particular stages of the growing season.",
@@ -10045,7 +10128,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative end view. The usable internal length and the floor rating are confirmed on the unit offered before any upright or beam bundle is loaded.",
+            "End concept view. The usable internal length and the floor rating are confirmed on the unit offered before any upright or beam bundle is loaded.",
         },
         paragraphs: [
           "Warehouse racking contractors handle large quantities of steel components used to install storage systems in factories, distribution centres and logistics parks. Components may arrive before the installation area is ready.",
@@ -10238,7 +10321,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render, unfitted. Crate bays, pole and upright supports, fastener drawers and lighting are added only when the written quotation lists them.",
+            "Concept view, unfitted. Crate bays, pole and upright supports, fastener drawers and lighting are added only when the written quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -10281,7 +10364,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative overhead render. Leave room around the drop spot for both doors to swing fully open and for the truck or crane that unloads the container.",
+            "Overhead concept view. Leave room around the drop spot for both doors to swing fully open and for the truck or crane that unloads the container.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including farms, industrial yards, warehouse sites, approved commercial storage plots and project sites with the developer's permission.",
@@ -10478,7 +10561,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container GP (20 ft)", href: "/products/shipping-container-for-sale" },
     ],
 
-    disclaimer: `Containers are supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, with a Bengaluru office in Electronic City. We have no yard, depot, showroom or branch in Hoskote or the other places this page names. What you receive is set by the written quotation: the container's internal size and door opening, its grade and condition, the floor-loading limit, any racks, shelves, supports, bins, drawers, staging or holding areas, lights, vents, insulation and locks, the hire terms if it is rented, and how it is delivered, unloaded and collected. Container stock changes, so a delivery date or time becomes firm only when that quotation confirms it. Unless an approved specification says so, no container here is sold or hired as food-grade, climate-controlled or a cold store, no temperature or humidity level is promised, and none is supplied to hold fresh grapes, pesticides, fungicides, fuel or gas cylinders, or to serve as a welding, cutting or grinding workshop. All five images are illustrative renders of a single container rather than photographs from Hoskote, and none of them shows a delivered or fitted unit, vineyard equipment, harvest crates or racking parts. The listed volumes are rounded figures, not payload ratings. Grape growers and racking installers are described as possible users, not as clients or completed projects, and the place names mark where enquiries are taken, not confirmed delivery sites. Bangalore Blue is named only to describe grape growing in the region; Portable Office Cabin has no connection with its geographical-indication registration or with any growers' association. Guidance here on grapes, farm chemicals, fuel, food-contact hygiene, racking, steel loads, hot work, gas cylinders, siting and permissions is general information, not agronomic, food-safety, legal or engineering advice; rely on the instructions of the manufacturers, suppliers and authorities concerned.`,
+    disclaimer: `Containers are supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, with a Bengaluru office in Electronic City. We have no yard, depot, showroom or branch in Hoskote or the other places this page names. What you receive is set by the written quotation: the container's internal size and door opening, its grade and condition, the floor-loading limit, any racks, shelves, supports, bins, drawers, staging or holding areas, lights, vents, insulation and locks, the hire terms if it is rented, and how it is delivered, unloaded and collected. Container stock changes, so a delivery date or time becomes firm only when that quotation confirms it. Unless an approved specification says so, no container here is sold or hired as food-grade, climate-controlled or a cold store, no temperature or humidity level is promised, and none is supplied to hold fresh grapes, pesticides, fungicides, fuel or gas cylinders, or to serve as a welding, cutting or grinding workshop. All five images are concept views of a single container rather than photographs from Hoskote, and none of them shows a delivered or fitted unit, vineyard equipment, harvest crates or racking parts. The listed volumes are rounded figures, not payload ratings. Grape growers and racking installers are described as possible users, not as clients or completed projects, and the place names mark where enquiries are taken, not confirmed delivery sites. Bangalore Blue is named only to describe grape growing in the region; Portable Office Cabin has no connection with its geographical-indication registration or with any growers' association. Guidance here on grapes, farm chemicals, fuel, food-contact hygiene, racking, steel loads, hot work, gas cylinders, siting and permissions is general information, not agronomic, food-safety, legal or engineering advice; rely on the instructions of the manufacturers, suppliers and authorities concerned.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -10526,6 +10609,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Tumkur — cream corrugated-steel portable site office with a navy-blue lower band and corner posts, a navy lockable entrance door under a small canopy and two hooded sliding windows, standing in a concrete yard beside an industrial shed",
       width: 1536,
       height: 1024,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-tumkur/container-office-in-tumkur-front-view.webp",
@@ -10533,13 +10617,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1248,
       height: 832,
       caption:
-        "Delivered as one factory-built unit: frame, insulated walls, roof, door, windows and wiring arrive fitted, so work on site is limited to a level base, placement and connections.",
+        "Reference image. Delivered as one factory-built unit: frame, insulated walls, roof, door, windows and wiring arrive fitted, so work on site is limited to a level base, placement and connections.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-tumkur/container-office-in-tumkur-interior.webp",
       alt: "Container office in Tumkur — optionally furnished interior of the portable office: cream panelled walls, a row of workstations with monitors and mesh chairs, a manager's desk, a navy sideboard and armchair, sliding windows, ceiling fans and LED lights over wood-finish vinyl flooring",
       width: 1536,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -10547,6 +10632,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Tumkur — blank gable end of the cream-and-navy portable office showing the pitched roof profile, navy corner posts with lifting lugs and the hooded sliding windows along the side wall",
         width: 1248,
         height: 832,
+        caption: "Reference image",
       },
     ],
 
@@ -10857,7 +10943,7 @@ export const CITY_PAGES: CityPage[] = [
    * double-storey stacked unit (grey ground floor, yellow upper floor, balcony, spiral stair) =
    * hero / og:image; its aerial view = feature band, captioned with the draft's double-storey
    * size row; the smaller interior = beside the heat-and-dust options, with the visible
-   * "illustrative render" caption Bagalkot and Kalaburagi use; the brighter workspace = gallery
+   * "reference image" caption Bagalkot and Kalaburagi use; the brighter workspace = gallery
    * after the sizes and layouts. The interiors show exposed corrugated side walls, so the
    * caption and disclaimer say finishes follow the approved specification.
    *
@@ -10882,28 +10968,30 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Pavagada — front elevation of a double-storey container office: a grey ground-floor unit and a yellow upper unit, each with a window and a glazed door, a railed upper balcony and a yellow external spiral staircase, on a paved forecourt",
       width: 1152,
       height: 864,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/container-office-in-pavagada/container-office-in-pavagada-aerial-view.webp",
       alt: "Container office in Pavagada — aerial view of the double-storey container office showing the yellow corrugated roof of the upper unit, its balcony and the spiral staircase, on a paved slab beside open scrubland",
       width: 1152,
       height: 864,
-      caption: "Double-storey units add office space, subject to structural design and approvals.",
+      caption: "Reference image. Double-storey units add office space, subject to structural design and approvals.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-pavagada/container-office-in-pavagada-interior.webp",
-      alt: "Container office in Pavagada — illustrative render of an optionally furnished office interior with a wooden desk and mesh chair, wall shelves, recessed ceiling lights, a sliding window, a glazed door, two lounge chairs and wood-look flooring",
+      alt: "Container office in Pavagada — reference image of an optionally furnished office interior with a wooden desk and mesh chair, wall shelves, recessed ceiling lights, a sliding window, a glazed door, two lounge chairs and wood-look flooring",
       width: 1152,
       height: 864,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/container-office-in-pavagada/container-office-in-pavagada-workspace.webp",
-        alt: "Container office in Pavagada — illustrative render of an optionally furnished workspace with a wooden desk and mesh chair beside three tall glazed windows, open shelving, pendant lights, a cove-lit false ceiling and wood-look flooring",
+        alt: "Container office in Pavagada — reference image of an optionally furnished workspace with a wooden desk and mesh chair beside three tall glazed windows, open shelving, pendant lights, a cove-lit false ceiling and wood-look flooring",
         width: 1152,
         height: 864,
+        caption: "Reference image",
       },
     ],
 
@@ -11094,7 +11182,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office, yard or service partner in Pavagada or the surrounding area; delivery, unloading and placement are arranged for each project, and delivery timelines are not guaranteed. Purchase and rental options are subject to unit availability. The exterior and interior images on this page are illustrative renders of Portable Office Cabin container office designs, shown in one colour option, as a double-storey arrangement and with optionally furnished interiors in an exposed corrugated finish; they are not photographs of installations in Pavagada. Actual cabin colours, materials and finishes depend on the approved specifications for each order, and double-storey units are subject to structural design and approvals. Towns, villages and project types are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any solar park, solar developer, EPC or O&M contractor, utility, landowner, institution or government department in the area, and entry to any project premises is subject to that site's own permissions. Notes on heat, dust, ventilation, cooling and foundations are general guidance, not engineering advice; the supports, insulation and cooling for a specific site are confirmed in the approved quotation and drawing.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office, yard or service partner in Pavagada or the surrounding area; delivery, unloading and placement are arranged for each project, and delivery timelines are not guaranteed. Purchase and rental options are subject to unit availability. The exterior and interior images on this page are concept views and reference images of Portable Office Cabin container office designs, shown in one colour option, as a double-storey arrangement and with optionally furnished interiors in an exposed corrugated finish; they are not photographs of installations in Pavagada. Actual cabin colours, materials and finishes depend on the approved specifications for each order, and double-storey units are subject to structural design and approvals. Towns, villages and project types are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any solar park, solar developer, EPC or O&M contractor, utility, landowner, institution or government department in the area, and entry to any project premises is subject to that site's own permissions. Notes on heat, dust, ventilation, cooling and foundations are general guidance, not engineering advice; the supports, insulation and cooling for a specific site are confirmed in the approved quotation and drawing.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -11162,33 +11250,34 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-cabin-sira/portable-shop-kiosk-twin-awning-hatches.webp",
-      alt: "Prefabricated portable shop cabin with a front service counter — illustrative concept render of a charcoal corrugated steel kiosk with white trims, two lift-up awning hatches on stay arms over the service openings, spotlights inside, a lockable side door and a pitched roof, set on concrete pads",
+      alt: "Prefabricated portable shop cabin with a front service counter — concept view of a charcoal corrugated steel kiosk with white trims, two lift-up awning hatches on stay arms over the service openings, spotlights inside, a lockable side door and a pitched roof, set on concrete pads",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable shop cabin concept render, not a confirmed standard design; final fittings depend on approved specifications.",
+      caption: "Concept view: portable shop cabin concept render, not a confirmed standard design; final fittings depend on approved specifications.",
     },
     featureImage: {
       src: "/images/cities/portable-shop-cabin-sira/portable-shop-kiosk-front-elevation.webp",
-      alt: "Portable shop kiosk concept seen straight on — illustrative render of a raised awning hatch over a service opening with a counter ledge and spotlights, a sliding window in the wall behind it, and a lockable door in charcoal corrugated steel walls with white trims",
+      alt: "Portable shop kiosk concept seen straight on — concept view of a raised awning hatch over a service opening with a counter ledge and spotlights, a sliding window in the wall behind it, and a lockable door in charcoal corrugated steel walls with white trims",
       width: 1451,
       height: 1084,
       caption:
-        "A raised hatch shades the counter, so customers are served from outside while goods stay under cover. Illustrative concept render: your cabin's dimensions, openings and fittings are fixed in the drawing you approve.",
+        "A raised hatch shades the counter, so customers are served from outside while goods stay under cover. Concept view: your cabin's dimensions, openings and fittings are fixed in the drawing you approve.",
     },
     interiorImage: {
       src: "/images/cities/portable-shop-cabin-sira/portable-shop-kiosk-roof-view.webp",
-      alt: "Portable shop kiosk concept from above — illustrative render of its pitched corrugated roof with white trims, two raised awning hatches over the service openings, a counter inside and a lockable door, on a paved base",
+      alt: "Portable shop kiosk concept from above — concept view of its pitched corrugated roof with white trims, two raised awning hatches over the service openings, a counter inside and a lockable door, on a paved base",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative concept render, not a confirmed standard design. The roof, hatches, counters and fittings of your shop are priced as part of its specification.",
+        "Concept view, not a confirmed standard design. The roof, hatches, counters and fittings of your shop are priced as part of its specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-shop-cabin-sira/portable-shop-kiosk-rear-window-view.webp",
-        alt: "Back wall of the portable shop kiosk concept — illustrative render of a sliding window in the charcoal corrugated steel rear wall, white corner trims and a pitched roof, standing on concrete pads",
+        alt: "Back wall of the portable shop kiosk concept — concept view of a sliding window in the charcoal corrugated steel rear wall, white corner trims and a pitched roof, standing on concrete pads",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
     ],
 
@@ -11489,7 +11578,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Sira or Tumakuru district. Delivery, unloading and placement are arranged for each order, the base depends on the site, and manufacturing and delivery dates are not guaranteed; crane, transport, disconnection and reconnection services for moving a cabin after delivery are not part of a standard order. Everything described here (shop types, dimensions, materials, fronts, fittings and finishes) is an option, every size is a planning example, and what is actually supplied is set out in the drawing, specification and quotation approved for that order. All four pictures are illustrative concept renders of a single kiosk design with lift-up awning hatches: that design is not a confirmed standard product, other shop types differ in appearance, and none of the pictures shows a cabin installed in Sira. KIADB (the Karnataka Industrial Areas Development Board) and its industrial area at Mudigere Kaval are named only to describe locations; Portable Office Cabin is not affiliated with KIADB or with any industrial area, factory, transport operator or company in the area. The development stages on this page are illustrative, not confirmed milestones for Mudigere Kaval, and the businesses, locations and towns named here describe typical uses and places we accept enquiries from, not clients, completed projects or guaranteed delivery areas; no location guarantees demand, footfall or sales. Permissions, licences, food safety registration, drug licences, highway access and setbacks, the storage of lubricants and other combustible materials, and electrical and fire safety depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or regulatory advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Sira or Tumakuru district. Delivery, unloading and placement are arranged for each order, the base depends on the site, and manufacturing and delivery dates are not guaranteed; crane, transport, disconnection and reconnection services for moving a cabin after delivery are not part of a standard order. Everything described here (shop types, dimensions, materials, fronts, fittings and finishes) is an option, every size is a planning example, and what is actually supplied is set out in the drawing, specification and quotation approved for that order. All four pictures are concept views of a single kiosk design with lift-up awning hatches: that design is not a confirmed standard product, other shop types differ in appearance, and none of the pictures shows a cabin installed in Sira. KIADB (the Karnataka Industrial Areas Development Board) and its industrial area at Mudigere Kaval are named only to describe locations; Portable Office Cabin is not affiliated with KIADB or with any industrial area, factory, transport operator or company in the area. The development stages on this page are illustrative, not confirmed milestones for Mudigere Kaval, and the businesses, locations and towns named here describe typical uses and places we accept enquiries from, not clients, completed projects or guaranteed delivery areas; no location guarantees demand, footfall or sales. Permissions, licences, food safety registration, drug licences, highway access and setbacks, the storage of lubricants and other combustible materials, and electrical and fire safety depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or regulatory advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -11540,19 +11629,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container in Tumkur — green dry shipping container seen from one corner: corrugated steel side wall with a fitted window, corner castings and double cargo doors with four locking bars, in a container yard with stacked containers behind",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/shipping-container-in-tumkur/shipping-container-in-tumkur-side-view.webp",
       alt: "Long side of the green dry shipping container: corrugated steel wall with a square window fitted into it, and forklift pockets in the base rail",
       width: 1200,
       height: 896,
-      caption: "Windows, vents, extra doors and shelving can be added to suit the use.",
+      caption: "Reference image. Windows, vents, extra doors and shelving can be added to suit the use.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-in-tumkur/shipping-container-in-tumkur-interior.webp",
       alt: "Green dry shipping container with both cargo doors open: corrugated steel walls and roof, a fitted side window, a ventilation grille on the end wall and a plywood floor",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -11560,6 +11651,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Door end of the green dry shipping container: two cargo doors with four vertical locking bars, cam handles and a central lock box",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
     ],
 
@@ -11958,30 +12050,33 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-in-tumkur/portable-cabin-in-tumkur-exterior.webp",
-      alt: "Portable cabin in Tumkur — illustrative render of a container-style portable cabin with light grey corrugated walls, a charcoal lower band, bronze-brown corner posts and two framed sliding windows on the long side, on a paved yard",
+      alt: "Portable cabin in Tumkur — reference image of a container-style portable cabin with light grey corrugated walls, a charcoal lower band, bronze-brown corner posts and two framed sliding windows on the long side, on a paved yard",
       width: 1184,
       height: 864,
+      caption: "Reference image",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-in-tumkur/portable-cabin-in-tumkur-interior.webp",
-      alt: "Portable cabin in Tumkur — illustrative render of an optionally furnished site office interior with two desks and monitors, mesh office chairs, low storage units and filing cabinets, light grey wall panels, linear LED ceiling lights, sliding windows, a glazed door and wood-look flooring",
+      alt: "Portable cabin in Tumkur — reference image of an optionally furnished site office interior with two desks and monitors, mesh office chairs, low storage units and filing cabinets, light grey wall panels, linear LED ceiling lights, sliding windows, a glazed door and wood-look flooring",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-in-tumkur/portable-cabin-in-tumkur-three-quarter-view.webp",
-        alt: "Portable cabin in Tumkur — illustrative three-quarter view of the container-style cabin showing two framed windows on the long side, the plain end wall, bronze-brown corner posts and the charcoal lower band, on a paved yard with potted plants",
+        alt: "Portable cabin in Tumkur — three-quarter reference image of the container-style cabin showing two framed windows on the long side, the plain end wall, bronze-brown corner posts and the charcoal lower band, on a paved yard with potted plants",
         width: 600,
         height: 448,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/portable-cabin-in-tumkur/portable-cabin-in-tumkur-end-elevation.webp",
-        alt: "Portable cabin in Tumkur — illustrative end elevation of a container-style cabin with one framed sliding window under a small hood, light grey corrugated walls and a charcoal lower band, with a similar cabin alongside",
+        alt: "Portable cabin in Tumkur — end-elevation reference image of a container-style cabin with one framed sliding window under a small hood, light grey corrugated walls and a charcoal lower band, with a similar cabin alongside",
         width: 1184,
         height: 864,
+        caption: "Reference image",
       },
     ],
 
@@ -12229,7 +12324,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, office, yard or service partner in Tumkur district. Delivery, unloading and placement are arranged for each project, placement time and the base depend on the site, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability. The sizes, layouts, build types, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and stacked or double-storey units are subject to structural design and approvals. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other build types (MS, PUF panel, FRP, ACP) look different, and the images are not photographs of installations in Tumkur. Hindustan Aeronautics Limited (HAL) and its Gubbi helicopter factory, the Pavagada solar park and its developers, KIADB and its industrial areas, and the Tumakuru Smart City programme are independent organisations and projects with which Portable Office Cabin is not affiliated; they, the businesses and institutions described and the towns named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any such premises is subject to its own permissions. Notes on build types, heat, rain, insulation and ventilation are general guidance, not engineering advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, office, yard or service partner in Tumkur district. Delivery, unloading and placement are arranged for each project, placement time and the base depend on the site, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability. The sizes, layouts, build types, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and stacked or double-storey units are subject to structural design and approvals. The images on this page are reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other build types (MS, PUF panel, FRP, ACP) look different, and the images are not photographs of installations in Tumkur. Hindustan Aeronautics Limited (HAL) and its Gubbi helicopter factory, the Pavagada solar park and its developers, KIADB and its industrial areas, and the Tumakuru Smart City programme are independent organisations and projects with which Portable Office Cabin is not affiliated; they, the businesses and institutions described and the towns named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any such premises is subject to its own permissions. Notes on build types, heat, rain, insulation and ventilation are general guidance, not engineering advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -12298,45 +12393,48 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-cabin-hassan/portable-shop-cabin-rolling-shutter-three-quarter-view.webp",
-      alt: "Prefabricated portable shop cabin with a rolling shutter over a fold-down serving counter — illustrative render of a grey corrugated steel kiosk with a black lower band, a pitched corrugated roof and an end-wall window under a prop-up awning, in a paved courtyard",
+      alt: "Prefabricated portable shop cabin with a rolling shutter over a fold-down serving counter — concept view of a grey corrugated steel kiosk with a black lower band, a pitched corrugated roof and an end-wall window under a prop-up awning, in a paved courtyard",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable shop cabin design; final fittings depend on approved specifications.",
+      caption: "Concept view: portable shop cabin design; final fittings depend on approved specifications.",
     },
     featureImage: {
       src: "/images/cities/portable-shop-cabin-hassan/portable-shop-cabin-front-elevation-serving-counter.webp",
-      alt: "Front elevation of a portable shop cabin — illustrative render of a closed rolling shutter under a pelmet, a fold-down serving counter on steel brackets, grey corrugated walls with a black lower band and a pitched roof",
+      alt: "Front elevation of a portable shop cabin — concept view of a closed rolling shutter under a pelmet, a fold-down serving counter on steel brackets, grey corrugated walls with a black lower band and a pitched roof",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render of a rolling-shutter front with a fold-down counter; the pictured design is not a confirmed standard product. Your shop's front, size and fittings follow its approved specification.",
+        "Concept view of a rolling-shutter front with a fold-down counter; the pictured design is not a confirmed standard product. Your shop's front, size and fittings follow its approved specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-shop-cabin-hassan/portable-shop-cabin-interior-shelving-counter.webp",
-      alt: "Interior of a portable shop cabin with shelving and a serving counter — illustrative render with wood-finish wall and ceiling panels, wall shelves and a low rack holding packaged goods, an LED strip light, a sliding window and the open rolling shutter above the counter",
+      alt: "Interior of a portable shop cabin with shelving and a serving counter — concept view with wood-finish wall and ceiling panels, wall shelves and a low rack holding packaged goods, an LED strip light, a sliding window and the open rolling shutter above the counter",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative interior render; the stock is shown for illustration. The shelving, counter and lighting of your shop are set in its approved specification.",
+        "Interior concept view; the stock is shown for illustration. The shelving, counter and lighting of your shop are set in its approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-shop-cabin-hassan/portable-shop-cabin-elevated-roof-view.webp",
-        alt: "Elevated view of a portable shop cabin — illustrative render of the pitched corrugated roof, the rolling shutter and fold-down counter on the long side and the awning over the end-wall window",
+        alt: "Elevated view of a portable shop cabin — concept view of the pitched corrugated roof, the rolling shutter and fold-down counter on the long side and the awning over the end-wall window",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-shop-cabin-hassan/portable-shop-cabin-rear-and-window-side.webp",
-        alt: "Rear of a portable shop cabin — illustrative render of the plain corrugated long side with a black lower band and the end-wall sliding window under its prop-up awning",
+        alt: "Rear of a portable shop cabin — concept view of the plain corrugated long side with a black lower band and the end-wall sliding window under its prop-up awning",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-shop-cabin-hassan/portable-shop-cabin-closed-variant-entry-door.webp",
-        alt: "Closed configuration of a portable shop cabin — illustrative render in charcoal corrugated steel with a hinged entry door in the end wall, a low-pitched roof with an overhang and no serving hatch on this side",
+        alt: "Closed configuration of a portable shop cabin — concept view in charcoal corrugated steel with a hinged entry door in the end wall, a low-pitched roof with an overhang and no serving hatch on this side",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
     ],
 
@@ -12636,7 +12734,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no office, yard or service partner in Hassan district. Delivery, unloading and placement are arranged for each order, the base depends on the site, and no manufacturing or delivery date is guaranteed. The shop fronts, finishes, fittings, materials and sizes on this page are options, and the sizes are planning examples; only the 10 ft × 10 ft Portable Shop Cabin is a catalogue item, and what is supplied for each order is confirmed in its approved drawing, specification and quotation. The six images are illustrative renders of one grey corrugated-steel kiosk design with a rolling-shutter serving hatch, outside and inside, and of a closed charcoal variant with an entry door; the pictured design is not a confirmed standard product, the stock is shown for illustration, and the images are not photographs of installations in Hassan. KIADB (the Karnataka Industrial Areas Development Board), its Hassan Growth Centre and the textile and pharmaceutical SEZs are named only to describe locations; Portable Office Cabin is not affiliated with KIADB or with any SEZ, estate, heritage site or company in the district, and the places, highways and businesses named here describe typical uses and enquiry locations, not clients, completed projects or guaranteed delivery areas. No location or season guarantees footfall, demand or sales. Permissions, licences, food registration, heritage-area and highway rules, and electrical and fire requirements depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or regulatory advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no office, yard or service partner in Hassan district. Delivery, unloading and placement are arranged for each order, the base depends on the site, and no manufacturing or delivery date is guaranteed. The shop fronts, finishes, fittings, materials and sizes on this page are options, and the sizes are planning examples; only the 10 ft × 10 ft Portable Shop Cabin is a catalogue item, and what is supplied for each order is confirmed in its approved drawing, specification and quotation. The six images are concept views of one grey corrugated-steel kiosk design with a rolling-shutter serving hatch, outside and inside, and of a closed charcoal variant with an entry door; the pictured design is not a confirmed standard product, the stock is shown for illustration, and the images are not photographs of installations in Hassan. KIADB (the Karnataka Industrial Areas Development Board), its Hassan Growth Centre and the textile and pharmaceutical SEZs are named only to describe locations; Portable Office Cabin is not affiliated with KIADB or with any SEZ, estate, heritage site or company in the district, and the places, highways and businesses named here describe typical uses and enquiry locations, not clients, completed projects or guaranteed delivery areas. No location or season guarantees footfall, demand or sales. Permissions, licences, food registration, heritage-area and highway rules, and electrical and fire requirements depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or regulatory advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -12700,30 +12798,33 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-in-kanakapura/portable-cabin-in-kanakapura-front-elevation.webp",
-      alt: "Portable cabin in Kanakapura — illustrative render of a container-style portable cabin with light grey corrugated walls, a charcoal lower band, a steel entrance door with a round light above it and two grilled windows under small hoods, on a paved yard",
+      alt: "Portable cabin in Kanakapura — concept view of a container-style portable cabin with light grey corrugated walls, a charcoal lower band, a steel entrance door with a round light above it and two grilled windows under small hoods, on a paved yard",
       width: 2336,
       height: 1760,
+      caption: "Concept view",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-in-kanakapura/portable-cabin-in-kanakapura-interior.webp",
-      alt: "Portable cabin in Kanakapura — illustrative render of an optionally furnished office interior with a wooden desk, a leather chair and two visitor chairs on a rug, white wall panels, a steel entrance door, two curtained windows, framed pictures and wood-look flooring",
+      alt: "Portable cabin in Kanakapura — reference image of an optionally furnished office interior with a wooden desk, a leather chair and two visitor chairs on a rug, white wall panels, a steel entrance door, two curtained windows, framed pictures and wood-look flooring",
       width: 1168,
       height: 880,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-in-kanakapura/portable-cabin-in-kanakapura-three-quarter-view.webp",
-        alt: "Portable cabin in Kanakapura — illustrative three-quarter view of the container-style cabin showing the steel entrance door, two grilled windows under hoods, the plain end wall and the gently pitched roof, on a paved yard",
+        alt: "Portable cabin in Kanakapura — three-quarter concept view of the container-style cabin showing the steel entrance door, two grilled windows under hoods, the plain end wall and the gently pitched roof, on a paved yard",
         width: 2336,
         height: 1760,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-in-kanakapura/portable-cabin-in-kanakapura-rear-view.webp",
-        alt: "Portable cabin in Kanakapura — illustrative rear view of the container-style cabin showing the plain corrugated long wall and end wall, the charcoal lower band and the pitched roof, on a paved yard",
+        alt: "Portable cabin in Kanakapura — rear concept view of the container-style cabin showing the plain corrugated long wall and end wall, the charcoal lower band and the pitched roof, on a paved yard",
         width: 2336,
         height: 1760,
+        caption: "Concept view",
       },
     ],
 
@@ -12904,7 +13005,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a factory, office, yard or service partner in Kanakapura or Ramanagara district. Delivery, unloading and crane placement are arranged for each project, placement time and the ground supports depend on the site, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability and confirmation. The sizes, layouts, materials, insulation, fittings, finishes and other specification items described on this page, including the cabin types listed, are options; the items supplied are confirmed in the approved drawing, specification and quotation for each order. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; the furniture, decor and surroundings shown are not included unless listed in the quotation, other build types look different, and the images are not photographs of installations in Kanakapura. The quarries, stone processing units, industrial units, resorts, farms, layouts and projects described here are typical uses, not clients or completed projects, and the places named are enquiry locations, not confirmed delivery areas; entry to any premises is subject to its own permissions. Notes on dust, vibration, ventilation, fertiliser or chemical storage, guest accommodation, permissions, cranes, road access and ground supports are general guidance, not engineering or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a factory, office, yard or service partner in Kanakapura or Ramanagara district. Delivery, unloading and crane placement are arranged for each project, placement time and the ground supports depend on the site, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental is subject to availability and confirmation. The sizes, layouts, materials, insulation, fittings, finishes and other specification items described on this page, including the cabin types listed, are options; the items supplied are confirmed in the approved drawing, specification and quotation for each order. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; the furniture, decor and surroundings shown are not included unless listed in the quotation, other build types look different, and the images are not photographs of installations in Kanakapura. The quarries, stone processing units, industrial units, resorts, farms, layouts and projects described here are typical uses, not clients or completed projects, and the places named are enquiry locations, not confirmed delivery areas; entry to any premises is subject to its own permissions. Notes on dust, vibration, ventilation, fertiliser or chemical storage, guest accommodation, permissions, cranes, road access and ground supports are general guidance, not engineering or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -12976,37 +13077,40 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-manufacturer-devanahalli-airport/portable-cabin-manufacturer-devanahalli-airport-exterior.webp",
-      alt: "Portable cabin for Devanahalli Airport sites — illustrative render of a white portable cabin with ribbed steel walls, a sloped roof, a steel door and grilled windows on the long side and end wall, standing on steel legs on a cleared plot",
+      alt: "Portable cabin for Devanahalli Airport sites — reference image of a white portable cabin with ribbed steel walls, a sloped roof, a steel door and grilled windows on the long side and end wall, standing on steel legs on a cleared plot",
       width: 1600,
       height: 1200,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-manufacturer-devanahalli-airport/portable-cabin-manufacturer-devanahalli-airport-roof-view.webp",
-      alt: "Portable cabin for Devanahalli Airport sites — illustrative raised view of the white cabin showing its sloped roof, the steel door and grilled windows, with cement bags and pallets beside it on a cleared site",
+      alt: "Portable cabin for Devanahalli Airport sites — raised reference image of the white cabin showing its sloped roof, the steel door and grilled windows, with cement bags and pallets beside it on a cleared site",
       width: 1536,
       height: 1024,
-      caption: "A sloped roof lets monsoon rain run off.",
+      caption: "Reference image. A sloped roof lets monsoon rain run off.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-manufacturer-devanahalli-airport/portable-cabin-manufacturer-devanahalli-airport-interior.webp",
-      alt: "Portable cabin for Devanahalli Airport sites — illustrative render of an optionally furnished office interior with wood-look wall panels, a white desk, three white office chairs, a low storage unit, recessed and pendant LED lights, grilled windows and wood-look flooring",
+      alt: "Portable cabin for Devanahalli Airport sites — reference image of an optionally furnished office interior with wood-look wall panels, a white desk, three white office chairs, a low storage unit, recessed and pendant LED lights, grilled windows and wood-look flooring",
       width: 1600,
       height: 1600,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-manufacturer-devanahalli-airport/portable-cabin-manufacturer-devanahalli-airport-front-view.webp",
-        alt: "Portable cabin for Devanahalli Airport sites — illustrative front view of the white cabin showing the steel door between a small and a large grilled window, with a third window on the end wall",
+        alt: "Portable cabin for Devanahalli Airport sites — front reference image of the white cabin showing the steel door between a small and a large grilled window, with a third window on the end wall",
         width: 1600,
         height: 1200,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/portable-cabin-manufacturer-devanahalli-airport/portable-cabin-manufacturer-devanahalli-airport-end-view.webp",
-        alt: "Portable cabin for Devanahalli Airport sites — illustrative three-quarter view from the gable end, showing a grilled window under a small hood, a large grilled window, the steel door and a third window on the long side",
+        alt: "Portable cabin for Devanahalli Airport sites — three-quarter reference image from the gable end, showing a grilled window under a small hood, a large grilled window, the steel door and a third window on the long side",
         width: 1600,
         height: 1200,
+        caption: "Reference image",
       },
     ],
 
@@ -13208,7 +13312,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Devanahalli or at Kempegowda International Airport. Delivery, unloading and placement are arranged for each project, placement time and the base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability. The sizes, layouts, panel types, fittings, extras and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and any fire-resistance performance depends on the certified panel specified. The images on this page are illustrative renders of one Portable Office Cabin design, shown with an optionally furnished office interior; they are not photographs of installations in Devanahalli or at the airport. Kempegowda International Airport and its operator, KIADB and its Aerospace Park, and the businesses, institutions and places named here are independent of Portable Office Cabin; they are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any such premises is subject to its own permissions. Notes on foundations, insulation, climate and upkeep are general guidance, not engineering advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Devanahalli or at Kempegowda International Airport. Delivery, unloading and placement are arranged for each project, placement time and the base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability. The sizes, layouts, panel types, fittings, extras and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and any fire-resistance performance depends on the certified panel specified. The images on this page are reference images of one Portable Office Cabin design, shown with an optionally furnished office interior; they are not photographs of installations in Devanahalli or at the airport. Kempegowda International Airport and its operator, KIADB and its Aerospace Park, and the businesses, institutions and places named here are independent of Portable Office Cabin; they are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any such premises is subject to its own permissions. Notes on foundations, insulation, climate and upkeep are general guidance, not engineering advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -13270,24 +13374,25 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/porta-cabin-devanahalli-airport/porta-cabin-devanahalli-airport-exterior.webp",
-      alt: "Porta cabin for Devanahalli and Bengaluru Airport-area sites — illustrative render of a white ribbed-steel cabin with a terracotta base band, two grilled windows under small hoods and a white door, on a levelled sand plot behind a stone kerb",
+      alt: "Porta cabin for Devanahalli and Bengaluru Airport-area sites — reference image of a white ribbed-steel cabin with a terracotta base band, two grilled windows under small hoods and a white door, on a levelled sand plot behind a stone kerb",
       width: 1600,
       height: 1200,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/porta-cabin-devanahalli-airport/porta-cabin-devanahalli-airport-aerial-view.webp",
-      alt: "Porta cabin for Devanahalli and Bengaluru Airport-area sites — illustrative raised view of the white and terracotta cabin showing its brown ribbed roof, two hooded grilled windows and the white door on a cleared sand plot",
+      alt: "Porta cabin for Devanahalli and Bengaluru Airport-area sites — raised reference image of the white and terracotta cabin showing its brown ribbed roof, two hooded grilled windows and the white door on a cleared sand plot",
       width: 1536,
       height: 1024,
-      caption: "Relocatable cabin space for project sites across the airport belt.",
+      caption: "Reference image. Relocatable cabin space for project sites across the airport belt.",
     },
     interiorImage: {
       src: "/images/cities/porta-cabin-devanahalli-airport/porta-cabin-devanahalli-airport-interior.webp",
-      alt: "Porta cabin for Devanahalli and Bengaluru Airport-area sites — illustrative render of a fitted interior with a pantry counter, sink and two-plate electric hob, two tables with chairs, a single bed, a WC door, sliding grilled windows with blinds and wood-look flooring",
+      alt: "Porta cabin for Devanahalli and Bengaluru Airport-area sites — reference image of a fitted interior with a pantry counter, sink and two-plate electric hob, two tables with chairs, a single bed, a WC door, sliding grilled windows with blinds and wood-look flooring",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render, shown with optional fittings and furniture. Supplied layouts, fittings and finishes follow the approved layout and quotation.",
+        "Reference image, shown with optional fittings and furniture. Supplied layouts, fittings and finishes follow the approved layout and quotation.",
     },
 
     h1: "Porta Cabins in Devanahalli and the Bengaluru Airport Area",
@@ -13479,7 +13584,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Devanahalli or at Kempegowda International Airport (Bengaluru Airport). Delivery, unloading and placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability. The sizes, layouts, materials, fittings, optional additions and other specification items described on this page are options; the items supplied are confirmed in the approved layout and quotation for each order, and joined or stacked units are subject to structural design, site conditions and applicable approvals. The images on this page are illustrative renders of one Portable Office Cabin design, shown with optional fittings and furniture; they are not photographs of installations in Devanahalli or at the airport. Kempegowda International Airport and its operator, KIADB and its Aerospace Park and Hardware Park, and the places named here are independent of Portable Office Cabin; they are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any such premises is subject to its own permissions. Notes on site access, supports, height restrictions and approvals are general guidance, not engineering, legal or regulatory advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Devanahalli or at Kempegowda International Airport (Bengaluru Airport). Delivery, unloading and placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability. The sizes, layouts, materials, fittings, optional additions and other specification items described on this page are options; the items supplied are confirmed in the approved layout and quotation for each order, and joined or stacked units are subject to structural design, site conditions and applicable approvals. The images on this page are reference images of one Portable Office Cabin design, shown with optional fittings and furniture; they are not photographs of installations in Devanahalli or at the airport. Kempegowda International Airport and its operator, KIADB and its Aerospace Park and Hardware Park, and the places named here are independent of Portable Office Cabin; they are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any such premises is subject to its own permissions. Notes on site access, supports, height restrictions and approvals are general guidance, not engineering, legal or regulatory advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -13548,24 +13653,25 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-toilet-cabin-devanahalli-aerospace-park/portable-toilet-cabin-front.webp",
-      alt: "Front of a two-cubicle portable toilet cabin with both doors open — illustrative render of an orange cabin with corrugated panels and rounded corners, a Western WC in each cubicle, a wall-mounted dispenser and a small panel between the doors",
+      alt: "Front of a two-cubicle portable toilet cabin with both doors open — concept view of an orange cabin with corrugated panels and rounded corners, a Western WC in each cubicle, a wall-mounted dispenser and a small panel between the doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable toilet cabin design; final specification varies.",
+      caption: "Concept view: portable toilet cabin design; final specification varies.",
     },
     interiorImage: {
       src: "/images/cities/portable-toilet-cabin-devanahalli-aerospace-park/portable-toilet-cabin-three-quarter.webp",
-      alt: "Three-quarter view of the two-cubicle portable toilet cabin — illustrative render with one door open to a Western WC, the second door closed and the rounded orange corrugated side wall",
+      alt: "Three-quarter view of the two-cubicle portable toilet cabin — reference image with one door open to a Western WC, the second door closed and the rounded orange corrugated side wall",
       width: 600,
       height: 448,
-      caption: "Illustrative render. The cabin size, layout, fittings and finish are confirmed in the approved drawing and quotation.",
+      caption: "Reference image. The cabin size, layout, fittings and finish are confirmed in the approved drawing and quotation.",
     },
     gallery: [
       {
         src: "/images/cities/portable-toilet-cabin-devanahalli-aerospace-park/portable-toilet-cabin-rear.webp",
-        alt: "Rear of the portable toilet cabin — illustrative render of a closed orange corrugated wall with rounded edges and small wall-mounted fixtures near the base",
+        alt: "Rear of the portable toilet cabin — concept view of a closed orange corrugated wall with rounded edges and small wall-mounted fixtures near the base",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
     ],
 
@@ -13782,7 +13888,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru. Devanahalli is a service area: the company has no branch, office, yard or service partner in Devanahalli or Bengaluru Rural district. Delivery, unloading and placement are arranged for each order, and delivery dates are confirmed for the individual order, not guaranteed in advance. The layouts, fixtures, fittings, finishes, sizes and services on this page are options to discuss; the items supplied are confirmed in the approved drawing, specification and quotation. Cleaning, consumables, tank emptying, waste servicing and maintenance are not included unless the agreed scope states them, and no cabin is described as accessible or compliant with an accessibility standard without a complete design review. The three images are illustrative renders of one two-cubicle toilet cabin design; they are not photographs of our factory, a customer installation or a Devanahalli project, and the final specification varies. KIADB (the Karnataka Industrial Areas Development Board), the KIADB Aerospace Park and Kempegowda International Airport are named only to describe locations; Portable Office Cabin is not affiliated with them or with any company or campus in the area, and the projects and places named here are not clients or completed projects. Site permissions, lifting restrictions, campus access rules and water and wastewater arrangements remain the responsibility of the customer's site team; the notes on this page are general guidance, not legal, engineering or regulatory advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru. Devanahalli is a service area: the company has no branch, office, yard or service partner in Devanahalli or Bengaluru Rural district. Delivery, unloading and placement are arranged for each order, and delivery dates are confirmed for the individual order, not guaranteed in advance. The layouts, fixtures, fittings, finishes, sizes and services on this page are options to discuss; the items supplied are confirmed in the approved drawing, specification and quotation. Cleaning, consumables, tank emptying, waste servicing and maintenance are not included unless the agreed scope states them, and no cabin is described as accessible or compliant with an accessibility standard without a complete design review. The three images are concept views and reference images of one two-cubicle toilet cabin design; they are not photographs of our factory, a customer installation or a Devanahalli project, and the final specification varies. KIADB (the Karnataka Industrial Areas Development Board), the KIADB Aerospace Park and Kempegowda International Airport are named only to describe locations; Portable Office Cabin is not affiliated with them or with any company or campus in the area, and the projects and places named here are not clients or completed projects. Site permissions, lifting restrictions, campus access rules and water and wastewater arrangements remain the responsibility of the customer's site team; the notes on this page are general guidance, not legal, engineering or regulatory advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -13846,16 +13952,17 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-vemgal-industrial-area/portable-cabin-vemgal-industrial-area-front.webp",
-      alt: "Portable cabin for Vemgal Industrial Area sites — illustrative front view of a white container-style cabin with ribbed steel walls, a charcoal base band, a black-framed window and a glazed door, standing on concrete blocks on a paved plot",
+      alt: "Portable cabin for Vemgal Industrial Area sites — front concept view of a white container-style cabin with ribbed steel walls, a charcoal base band, a black-framed window and a glazed door, standing on concrete blocks on a paved plot",
       width: 1600,
       height: 1200,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-vemgal-industrial-area/portable-cabin-vemgal-industrial-area-roof-view.webp",
-      alt: "Portable cabin for Vemgal Industrial Area sites — illustrative top-down view of the white ribbed-steel cabin roof on a paved plot edged with grass",
+      alt: "Portable cabin for Vemgal Industrial Area sites — top-down reference image of the white ribbed-steel cabin roof on a paved plot edged with grass",
       width: 1536,
       height: 1024,
-      caption: "Relocatable cabins can be retained or moved to another suitable site.",
+      caption: "Reference image. Relocatable cabins can be retained or moved to another suitable site.",
     },
 
     h1: "Portable Cabins in Vemgal Industrial Area, Kolar",
@@ -14033,7 +14140,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Vemgal or elsewhere in Kolar district. Delivery, unloading and placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to stock, location and minimum rental terms. The sizes, layouts, panel types, fittings and other specification items described on this page are options; the items supplied are confirmed in the approved drawing, specification and quotation for each order. The images on this page are illustrative renders of one Portable Office Cabin container-style design; other build types look different, and the images are not photographs of installations in Vemgal. Vemgal Industrial Area, Narasapura Industrial Area, Kolar Gold Fields and the other places named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any industrial area or premises is subject to its own permissions. Notes on insulation, ventilation and ground preparation are general guidance, not engineering advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Vemgal or elsewhere in Kolar district. Delivery, unloading and placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to stock, location and minimum rental terms. The sizes, layouts, panel types, fittings and other specification items described on this page are options; the items supplied are confirmed in the approved drawing, specification and quotation for each order. The images on this page are concept views and reference images of one Portable Office Cabin container-style design; other build types look different, and the images are not photographs of installations in Vemgal. Vemgal Industrial Area, Narasapura Industrial Area, Kolar Gold Fields and the other places named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any industrial area or premises is subject to its own permissions. Notes on insulation, ventilation and ground preparation are general guidance, not engineering advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -14113,35 +14220,39 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-tindivanam/portable-office-cabin-tindivanam.webp",
-      alt: "Illustrative render of a prefabricated portable office cabin with a ribbed steel exterior in tan and charcoal, a steel entrance door and two grilled sliding windows, standing on a paved yard",
+      alt: "Concept view of a prefabricated portable office cabin with a ribbed steel exterior in tan and charcoal, a steel entrance door and two grilled sliding windows, standing on a paved yard",
       width: 1452,
       height: 1083,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-tindivanam/portable-office-cabin-tindivanam-aerial-view.webp",
-      alt: "Illustrative raised view of the tan-and-charcoal portable office cabin showing its flat ribbed roof, the entrance door and grilled windows, on a paved yard beside a planted border",
+      alt: "Raised reference image of the tan-and-charcoal portable office cabin showing its flat ribbed roof, the entrance door and grilled windows, on a paved yard beside a planted border",
       width: 1452,
       height: 968,
-      caption: "Roof slope, drainage details and sealed joints belong in the agreed specification.",
+      caption: "Reference image. Roof slope, drainage details and sealed joints belong in the agreed specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-tindivanam/portable-office-cabin-tindivanam-interior.webp",
-      alt: "Illustrative render of an optionally furnished portable office cabin interior with light wall panels, grilled sliding windows, a steel door, two desks with computers, office chairs, drawer units and a grey vinyl floor",
+      alt: "Concept view of an optionally furnished portable office cabin interior with light wall panels, grilled sliding windows, a steel door, two desks with computers, office chairs, drawer units and a grey vinyl floor",
       width: 1452,
       height: 1083,
+      caption: "Concept view",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-tindivanam/portable-office-cabin-tindivanam-side-view.webp",
-        alt: "Illustrative side elevation of the tan-and-charcoal portable office cabin with two grilled sliding windows on the long wall, on a paved yard",
+        alt: "Side-elevation concept view of the tan-and-charcoal portable office cabin with two grilled sliding windows on the long wall, on a paved yard",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-tindivanam/portable-office-cabin-tindivanam-three-quarter-view.webp",
-        alt: "Illustrative three-quarter view of the tan-and-charcoal portable office cabin showing the steel door, grilled windows on two sides and the corner castings",
+        alt: "Three-quarter reference image of the tan-and-charcoal portable office cabin showing the steel door, grilled windows on two sides and the corner castings",
         width: 600,
         height: 448,
+        caption: "Reference image",
       },
     ],
 
@@ -14498,7 +14609,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Tindivanam, at SIPCOT Industrial Park Tindivanam or elsewhere in Viluppuram district, and \"manufacturers in Tindivanam\" describes the market this page serves, not a manufacturing location. Delivery, unloading and placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability. The cabin types, sizes, build types, panel types, fittings and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and any wind-resistance or structural performance must be assessed for the particular cabin. No cabin is described as cyclone-proof or flood-proof. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished office interior; other build types look different, and the images are not photographs of cabins manufactured for, delivered to or installed in Tindivanam. SIPCOT and its Tindivanam industrial park, and the towns and places named here, including Puducherry, are independent of Portable Office Cabin; they are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any industrial estate or premises is subject to its own permissions. Notes on insulation, drainage, coatings, anchoring and site preparation are general guidance, not engineering advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Tindivanam, at SIPCOT Industrial Park Tindivanam or elsewhere in Viluppuram district, and \"manufacturers in Tindivanam\" describes the market this page serves, not a manufacturing location. Delivery, unloading and placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability. The cabin types, sizes, build types, panel types, fittings and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and any wind-resistance or structural performance must be assessed for the particular cabin. No cabin is described as cyclone-proof or flood-proof. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished office interior; other build types look different, and the images are not photographs of cabins manufactured for, delivered to or installed in Tindivanam. SIPCOT and its Tindivanam industrial park, and the towns and places named here, including Puducherry, are independent of Portable Office Cabin; they are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any industrial estate or premises is subject to its own permissions. Notes on insulation, drainage, coatings, anchoring and site preparation are general guidance, not engineering advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -14569,37 +14680,40 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-magadi/portable-cabin-magadi-three-quarter-view.webp",
-      alt: "Portable cabin in Magadi — illustrative three-quarter view of an olive-green container-style portable cabin with a charcoal lower band, a steel door under a small hood, a porthole and two grilled sliding windows, on a paved yard beside a lawn",
+      alt: "Portable cabin in Magadi — three-quarter concept view of an olive-green container-style portable cabin with a charcoal lower band, a steel door under a small hood, a porthole and two grilled sliding windows, on a paved yard beside a lawn",
       width: 1600,
       height: 1205,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-magadi/portable-cabin-magadi-roof-view.webp",
-      alt: "Portable cabin in Magadi — illustrative aerial view of the olive-green cabin's corrugated roof and door hood, placed on a concrete pad surrounded by lawn",
+      alt: "Portable cabin in Magadi — aerial reference image of the olive-green cabin's corrugated roof and door hood, placed on a concrete pad surrounded by lawn",
       width: 1600,
       height: 1066,
-      caption: "Roofing is detailed with suitable drainage, sealed joints and protective finishes to help manage rainwater.",
+      caption: "Reference image. Roofing is detailed with suitable drainage, sealed joints and protective finishes to help manage rainwater.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-magadi/portable-cabin-magadi-interior.webp",
-      alt: "Portable cabin in Magadi — illustrative render of an optionally furnished office interior with a desk, two monitors and chairs, white wall panels, flush LED ceiling lights, two curtained windows, a steel door and wood-look flooring",
+      alt: "Portable cabin in Magadi — reference image of an optionally furnished office interior with a desk, two monitors and chairs, white wall panels, flush LED ceiling lights, two curtained windows, a steel door and wood-look flooring",
       width: 1168,
       height: 880,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-magadi/portable-cabin-magadi-front-elevation.webp",
-        alt: "Portable cabin in Magadi — illustrative front elevation of the olive-green container-style cabin showing the steel door with its hood and porthole, two grilled sliding windows and the charcoal lower band",
+        alt: "Portable cabin in Magadi — front-elevation concept view of the olive-green container-style cabin showing the steel door with its hood and porthole, two grilled sliding windows and the charcoal lower band",
         width: 1600,
         height: 1205,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-magadi/portable-cabin-magadi-rear-view.webp",
-        alt: "Portable cabin in Magadi — illustrative rear three-quarter view of the olive-green container-style cabin showing its plain corrugated long wall, the gable end and the charcoal lower band on steel feet",
+        alt: "Portable cabin in Magadi — rear three-quarter concept view of the olive-green container-style cabin showing its plain corrugated long wall, the gable end and the charcoal lower band on steel feet",
         width: 1600,
         height: 1205,
+        caption: "Concept view",
       },
     ],
 
@@ -14770,7 +14884,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a factory, yard or office in Magadi. Delivery, unloading and lifting are arranged for each project, placement requirements and the base depend on the site, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental availability and minimum duration are subject to confirmation. The sizes, layouts, build details, insulation, optional features, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; the furniture, lawn and paving shown are not included unless listed in the quotation, other models look different, and the images are not photographs of installations in Magadi. The towns, roads, reservoirs and hills named here describe the region and delivery enquiry locations only, and the farms, layouts, warehouses, campsites, schools and other uses described are not clients, completed projects or confirmed delivery areas. Notes on permissions, land use, ground conditions, supports, slopes, access roads, insulation and service life are general guidance, not engineering or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Bangalore office at Electronic City Phase 1; it does not operate a factory, yard or office in Magadi. Delivery, unloading and lifting are arranged for each project, placement requirements and the base depend on the site, and delivery timelines are not guaranteed. Purchase options are subject to unit availability, and rental availability and minimum duration are subject to confirmation. The sizes, layouts, build details, insulation, optional features, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; the furniture, lawn and paving shown are not included unless listed in the quotation, other models look different, and the images are not photographs of installations in Magadi. The towns, roads, reservoirs and hills named here describe the region and delivery enquiry locations only, and the farms, layouts, warehouses, campsites, schools and other uses described are not clients, completed projects or confirmed delivery areas. Notes on permissions, land use, ground conditions, supports, slopes, access roads, insulation and service life are general guidance, not engineering or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -14843,33 +14957,34 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-cabin-mandya/portable-two-window-shop-kiosk.webp",
-      alt: "Portable retail kiosk with two service windows — illustrative concept render of a charcoal corrugated steel shop cabin with a gold-finish frame, lift-up hatches on steel stays over two steel counters, a glazed window inside and a lockable side door",
+      alt: "Portable retail kiosk with two service windows — concept view of a charcoal corrugated steel shop cabin with a gold-finish frame, lift-up hatches on steel stays over two steel counters, a glazed window inside and a lockable side door",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable shop cabin configuration, not a confirmed standard design; final fittings depend on approved specifications.",
+      caption: "Concept view: portable shop cabin configuration, not a confirmed standard design; final fittings depend on approved specifications.",
     },
     featureImage: {
       src: "/images/cities/portable-shop-cabin-mandya/portable-shop-kiosk-front-elevation.webp",
-      alt: "Portable shop kiosk concept seen straight on — illustrative render with its lift-up serving hatch raised over a steel counter, a glazed window behind, and a full-height lockable door set in charcoal corrugated steel walls under a pitched roof",
+      alt: "Portable shop kiosk concept seen straight on — concept view with its lift-up serving hatch raised over a steel counter, a glazed window behind, and a full-height lockable door set in charcoal corrugated steel walls under a pitched roof",
       width: 1451,
       height: 1084,
       caption:
-        "A raised serving hatch shelters the counter while stock and equipment stay inside. Concept render for illustration only: your shop's size, windows and fittings are settled when you approve its drawing and quotation.",
+        "Concept view. A raised serving hatch shelters the counter while stock and equipment stay inside. Concept render for illustration only: your shop's size, windows and fittings are settled when you approve its drawing and quotation.",
     },
     interiorImage: {
       src: "/images/cities/portable-shop-cabin-mandya/portable-shop-cabin-roof-view.webp",
-      alt: "Kiosk concept seen from above — illustrative render of the corrugated roof sheets and two lift-up serving hatches on adjoining walls over steel counters, next to a lockable door, raised on concrete blocks",
+      alt: "Kiosk concept seen from above — concept view of the corrugated roof sheets and two lift-up serving hatches on adjoining walls over steel counters, next to a lockable door, raised on concrete blocks",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative concept render of a kiosk with service windows on two walls. The number of windows, counters and fittings is part of your specification and is priced in your quotation.",
+        "Concept view of a kiosk with service windows on two walls. The number of windows, counters and fittings is part of your specification and is priced in your quotation.",
     },
     gallery: [
       {
         src: "/images/cities/portable-shop-cabin-mandya/portable-shop-kiosk-rear-view.webp",
-        alt: "The same kiosk concept from behind — illustrative render showing a sliding glazed window in the charcoal corrugated steel wall and the serving hatches raised on both sides, on a paved yard",
+        alt: "The same kiosk concept from behind — concept view showing a sliding glazed window in the charcoal corrugated steel wall and the serving hatches raised on both sides, on a paved yard",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
     ],
 
@@ -15299,31 +15414,33 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-shivamogga-machenahalli-industrial-area/portable-cabin-shivamogga-machenahalli-industrial-area-front-elevation.webp",
-      alt: "Portable cabin in Machenahalli Industrial Area, Shivamogga — illustrative render of a container-style portable cabin with light grey ribbed steel walls over a charcoal lower band in a black frame, a dark steel door with a slim glazed panel, two black-framed sliding windows and a wall louvre, raised on short legs over a concrete pad with lawn in front",
+      alt: "Portable cabin in Machenahalli Industrial Area, Shivamogga — reference image of a container-style portable cabin with light grey ribbed steel walls over a charcoal lower band in a black frame, a dark steel door with a slim glazed panel, two black-framed sliding windows and a wall louvre, raised on short legs over a concrete pad with lawn in front",
       width: 1168,
       height: 880,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-shivamogga-machenahalli-industrial-area/portable-cabin-shivamogga-machenahalli-industrial-area-roof-view.webp",
-      alt: "Portable cabin in Machenahalli Industrial Area, Shivamogga — illustrative top-down render of the cabin's dark panelled roof inside its black edge frame, standing on a concrete strip between two lawns",
+      alt: "Portable cabin in Machenahalli Industrial Area, Shivamogga — top-down concept view of the cabin's dark panelled roof inside its black edge frame, standing on a concrete strip between two lawns",
       width: 2336,
       height: 1760,
-      caption: "Roof slope, sealed joints and drainage outlets are planned around the site before fabrication.",
+      caption: "Concept view. Roof slope, sealed joints and drainage outlets are planned around the site before fabrication.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-shivamogga-machenahalli-industrial-area/portable-cabin-shivamogga-machenahalli-industrial-area-interior.webp",
-      alt: "Portable cabin in Machenahalli Industrial Area, Shivamogga — illustrative render of an optionally furnished office interior with wood-finish wall and ceiling panels, recessed ceiling lights, an executive desk with two leather chairs, a low sideboard, two black-framed windows, a door with a slim glazed panel and grey carpet-tile flooring",
+      alt: "Portable cabin in Machenahalli Industrial Area, Shivamogga — reference image of an optionally furnished office interior with wood-finish wall and ceiling panels, recessed ceiling lights, an executive desk with two leather chairs, a low sideboard, two black-framed windows, a door with a slim glazed panel and grey carpet-tile flooring",
       width: 1168,
       height: 880,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-shivamogga-machenahalli-industrial-area/portable-cabin-shivamogga-machenahalli-industrial-area-side-elevation.webp",
-        alt: "Portable cabin in Machenahalli Industrial Area, Shivamogga — illustrative side elevation of the container-style cabin showing its plain long wall of light grey ribbed steel over a charcoal lower band, the black frame and the short legs on a concrete pad",
+        alt: "Portable cabin in Machenahalli Industrial Area, Shivamogga — side-elevation concept view of the container-style cabin showing its plain long wall of light grey ribbed steel over a charcoal lower band, the black frame and the short legs on a concrete pad",
         width: 2336,
         height: 1760,
+        caption: "Concept view",
       },
     ],
 
@@ -15546,7 +15663,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Karnataka office at Electronic City Phase 1, Bengaluru; it does not operate a factory, workshop, yard or service partner in Machenahalli, Shivamogga or Bhadravathi. Delivery, unloading and crane placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to stock, location and rental terms. The cabin types, finishes, specifications, inclusions and other items described on this page are options; the items supplied are confirmed in the approved drawing and quotation for each order, and multi-room, joined or specialist cabins are subject to structural design, site conditions and the agreed process requirements. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; the furniture and landscaping shown are not included unless listed in the quotation, other cabin types look different, and the images are not photographs of installations in Machenahalli or Shivamogga. KIADB and the Nidige–Machenahalli industrial area are named only to describe the location; Portable Office Cabin is not affiliated with KIADB or any industrial estate, and the businesses, uses and places described here are not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions. Notes on rain, drainage, corrosion protection, supports, access and service connections are general guidance, not engineering or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Karnataka office at Electronic City Phase 1, Bengaluru; it does not operate a factory, workshop, yard or service partner in Machenahalli, Shivamogga or Bhadravathi. Delivery, unloading and crane placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to stock, location and rental terms. The cabin types, finishes, specifications, inclusions and other items described on this page are options; the items supplied are confirmed in the approved drawing and quotation for each order, and multi-room, joined or specialist cabins are subject to structural design, site conditions and the agreed process requirements. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; the furniture and landscaping shown are not included unless listed in the quotation, other cabin types look different, and the images are not photographs of installations in Machenahalli or Shivamogga. KIADB and the Nidige–Machenahalli industrial area are named only to describe the location; Portable Office Cabin is not affiliated with KIADB or any industrial estate, and the businesses, uses and places described here are not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions. Notes on rain, drainage, corrosion protection, supports, access and service connections are general guidance, not engineering or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -15603,14 +15720,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of one kiosk design with serving windows. Openings, fittings and finishes follow the approved specification.",
+        "Concept view of one kiosk design with serving windows. Openings, fittings and finishes follow the approved specification.",
     },
     featureImage: {
       src: "/images/cities/portable-shop-shivamogga-machenahalli/portable-shop-kiosk-roof-and-awnings.webp",
       alt: "Overhead view of the portable shop kiosk showing its pitched standing-seam steel roof, corner lifting lugs and two hinged awning flaps propped open over the serving hatches",
       width: 1451,
       height: 1084,
-      caption: "From above: a pitched roof and awnings over both serving hatches. Roof, overhang and drainage details are agreed before fabrication.",
+      caption: "Concept view. From above: a pitched roof and awnings over both serving hatches. Roof, overhang and drainage details are agreed before fabrication.",
     },
     gallery: [
       {
@@ -15618,12 +15735,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Front elevation of the portable shop kiosk: one wide serving hatch with a prop-up awning over a counter, beside a full-height lockable steel door with a lever handle",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-shop-shivamogga-machenahalli/portable-shop-kiosk-rear-walls.webp",
         alt: "Rear view of the portable shop kiosk with closed corrugated steel back and side walls, navy corner posts with lifting lugs and the pitched roof edge",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
     ],
 
@@ -15893,7 +16012,7 @@ export const CITY_PAGES: CityPage[] = [
     },
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Karnataka office at Electronic City Phase 1, Bengaluru; it does not operate a factory, showroom, yard or service partner in Shivamogga, Machenahalli, Nidige or Bhadravathi. Transport, unloading and positioning are planned order by order, the base has to suit each site, and fabrication and delivery dates are not guaranteed. Everything described here, including the shop types, sizes, shopfronts, fittings, weather-protection items, finishes and signage, is optional and every size is indicative: what is supplied is fixed by the approved drawing and quotation for each order. All four images are illustrative renders of a single Portable Office Cabin kiosk design with serving windows; the cookware, plants and landscaping in them are not included, other shop designs differ, and none of them is a photograph of a shop in Shivamogga or Machenahalli. KIADB and the Nidige–Machenahalli industrial area appear only to identify the area; Portable Office Cabin has no affiliation with KIADB, any industrial estate or Shivamogga Airport, and the businesses, uses and places mentioned are possible applications and places we accept enquiries from, not clients, finished projects or guarantees of footfall. Permissions, licences and registrations for the site and the business are the buyer's responsibility. Notes on rain, drainage, ventilation, food-service fittings and electrical and fire safety are general guidance, not engineering, safety or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Karnataka office at Electronic City Phase 1, Bengaluru; it does not operate a factory, showroom, yard or service partner in Shivamogga, Machenahalli, Nidige or Bhadravathi. Transport, unloading and positioning are planned order by order, the base has to suit each site, and fabrication and delivery dates are not guaranteed. Everything described here, including the shop types, sizes, shopfronts, fittings, weather-protection items, finishes and signage, is optional and every size is indicative: what is supplied is fixed by the approved drawing and quotation for each order. All four images are concept views of a single Portable Office Cabin kiosk design with serving windows; the cookware, plants and landscaping in them are not included, other shop designs differ, and none of them is a photograph of a shop in Shivamogga or Machenahalli. KIADB and the Nidige–Machenahalli industrial area appear only to identify the area; Portable Office Cabin has no affiliation with KIADB, any industrial estate or Shivamogga Airport, and the businesses, uses and places mentioned are possible applications and places we accept enquiries from, not clients, finished projects or guarantees of footfall. Permissions, licences and registrations for the site and the business are the buyer's responsibility. Notes on rain, drainage, ventilation, food-service fittings and electrical and fire safety are general guidance, not engineering, safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -15951,19 +16070,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Belagavi — orange corrugated-steel container office with a lockable steel entrance door, four orange-framed glazed windows and corner castings, standing on grass at an open site",
       width: 1344,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-belagavi/container-office-in-belagavi-aerial-view.webp",
       alt: "Container office in Belagavi — aerial view of the orange container office showing its corrugated steel roof, the entrance door and three windows along one side wall, on a grassy plot edged with boulders",
       width: 1344,
       height: 768,
-      caption: "Weather-resistant roof, finished at the factory.",
+      caption: "Reference image. Weather-resistant roof, finished at the factory.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-belagavi/container-office-in-belagavi-interior.webp",
       alt: "Container office in Belagavi — optionally furnished interior with timber-lined walls and ceiling, linear LED lights, orange-framed windows, a long desk with task lamps and office chairs, a lounge chair, a sideboard with books and a polished concrete floor",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -15971,12 +16092,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Belagavi — straight-on side elevation of the orange container office: a steel entrance door with a lever handle, three glazed windows of different sizes and a full-length base rail",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-belagavi/container-office-in-belagavi-end-view.webp",
         alt: "Container office in Belagavi — blank end wall of the orange container office, a corrugated steel panel between the corner posts and corner castings",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -16288,14 +16411,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Illustrative shipping container exterior for industrial storage. The side window shown is an optional modification.",
+        "Concept view: shipping container exterior for industrial storage. The side window shown is an optional modification.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-hubballi-dharwad/hubballi-dharwad-shipping-container-roof-view.webp",
       alt: "Steel shipping container seen from above, showing its corrugated roof, double cargo doors and a small side window",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render of a storage container seen from above. Placement depends on site conditions.",
+      caption: "Concept view of a storage container seen from above. Placement depends on site conditions.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-hubballi-dharwad/hubballi-dharwad-shipping-container-interior.webp",
@@ -16303,7 +16426,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render of an empty container interior. Racking, lighting, insulation and ventilation are optional and quoted separately.",
+        "Concept view of an empty container interior. Racking, lighting, insulation and ventilation are optional and quoted separately.",
     },
     gallery: [
       {
@@ -16311,14 +16434,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Closed double cargo doors of a steel shipping container with four locking bars and cam handles",
         width: 1451,
         height: 1084,
-        caption: "Double cargo doors with four locking bars. Illustrative render.",
+        caption: "Double cargo doors with four locking bars. Concept view.",
       },
       {
         src: "/images/cities/shipping-container-hubballi-dharwad/hubballi-dharwad-shipping-container-closed-end.webp",
         alt: "Corrugated steel shipping container seen from its closed end, with a small window in the side wall",
         width: 1451,
         height: 1084,
-        caption: "Closed end and side wall. The side window is an optional modification. Illustrative render.",
+        caption: "Closed end and side wall. The side window is an optional modification. Concept view.",
       },
     ],
 
@@ -16492,7 +16615,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Our factory is near Hosur in Tamil Nadu and our Karnataka office is in Electronic City Phase 1, Bengaluru; Portable Office Cabin has no container yard, depot, workshop or office in Hubballi or Dharwad. Containers are sold or hired subject to availability. Each unit's size, grade, condition and fit-out, any base work or relocation, and the delivery, unloading and collection arrangements are set out in its quotation; no delivery date is guaranteed. Every image here is an illustrative render of one representative storage container, drawn with an optional side window, and none was photographed at a site in Hubballi or Dharwad. Localities, industrial areas and the NH 48 bypass are listed only to show where we accept enquiries: naming them does not mean we have customers, past projects or confirmed delivery there. We have no affiliation with a railway authority, railway project, industrial area or estate, and the uses described are examples, not projects we have supplied. A standard container does not provide temperature control, cold-chain performance or rodent exclusion. Notes on stock rotation, pest control, heat, ground conditions and site preparation are general guidance, not engineering, food-safety, pharmaceutical or legal advice.",
+      "Our factory is near Hosur in Tamil Nadu and our Karnataka office is in Electronic City Phase 1, Bengaluru; Portable Office Cabin has no container yard, depot, workshop or office in Hubballi or Dharwad. Containers are sold or hired subject to availability. Each unit's size, grade, condition and fit-out, any base work or relocation, and the delivery, unloading and collection arrangements are set out in its quotation; no delivery date is guaranteed. Every image here is a concept view of one representative storage container, drawn with an optional side window, and none was photographed at a site in Hubballi or Dharwad. Localities, industrial areas and the NH 48 bypass are listed only to show where we accept enquiries: naming them does not mean we have customers, past projects or confirmed delivery there. We have no affiliation with a railway authority, railway project, industrial area or estate, and the uses described are examples, not projects we have supplied. A standard container does not provide temperature control, cold-chain performance or rodent exclusion. Notes on stock rotation, pest control, heat, ground conditions and site preparation are general guidance, not engineering, food-safety, pharmaceutical or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -16567,14 +16690,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Prefabricated porta cabin with a barred window between two entrance doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative porta cabin exterior.",
+      caption: "Concept view: porta cabin exterior.",
     },
     featureImage: {
       src: "/images/cities/porta-cabin-hubballi-dharwad/hubballi-dharwad-porta-cabin-roof-view.webp",
       alt: "Porta cabin seen from above, showing its ribbed steel roof, two window hoods and a paved area in front",
       width: 1451,
       height: 1084,
-      caption: "Illustrative overhead view. Placement depends on site access and the approved base.",
+      caption: "Overhead concept view. Placement depends on site access and the approved base.",
     },
     interiorImage: {
       src: "/images/cities/porta-cabin-hubballi-dharwad/hubballi-dharwad-porta-cabin-office-interior.webp",
@@ -16582,7 +16705,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative office layout. Furniture, lighting and electrical fittings are optional and confirmed in the quotation.",
+        "Concept view: office layout. Furniture, lighting and electrical fittings are optional and confirmed in the quotation.",
     },
     gallery: [
       {
@@ -16590,7 +16713,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Side wall of a grey porta cabin with two barred windows under small hoods",
         width: 1451,
         height: 1084,
-        caption: "Side wall with two barred windows. Illustrative render.",
+        caption: "Side wall with two barred windows. Concept view.",
       },
     ],
 
@@ -16720,7 +16843,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Our factory is near Hosur in Tamil Nadu and our Karnataka office is in Electronic City Phase 1, Bengaluru; Portable Office Cabin has no factory, workshop, yard or office in Hubballi or Dharwad. Each cabin's size, construction, fittings, any joined modules, acoustic treatment, cooling, hire, base work or relocation, and the delivery, unloading and collection arrangements are set out in its quotation; hire is subject to availability and no delivery date is guaranteed. Every image here is an illustrative render of one representative cabin design, shown with optional office furniture inside, and none was photographed at a site in Hubballi or Dharwad. Localities are listed only to show where we accept enquiries: naming them does not mean we have customers, past projects or confirmed delivery there. We have no affiliation with any university, college, school, coaching institute or campus, and the uses described are examples, not projects we have supplied. Acoustic treatment is not soundproofing, and no sound isolation performance is offered unless a measurable target and its verification are agreed in writing. Occupancy, exits, accessibility and electrical requirements are for the responsible site team to confirm; notes on layouts, ground conditions and site preparation are general guidance, not engineering, fire-safety or legal advice.",
+      "Our factory is near Hosur in Tamil Nadu and our Karnataka office is in Electronic City Phase 1, Bengaluru; Portable Office Cabin has no factory, workshop, yard or office in Hubballi or Dharwad. Each cabin's size, construction, fittings, any joined modules, acoustic treatment, cooling, hire, base work or relocation, and the delivery, unloading and collection arrangements are set out in its quotation; hire is subject to availability and no delivery date is guaranteed. Every image here is a concept view of one representative cabin design, shown with optional office furniture inside, and none was photographed at a site in Hubballi or Dharwad. Localities are listed only to show where we accept enquiries: naming them does not mean we have customers, past projects or confirmed delivery there. We have no affiliation with any university, college, school, coaching institute or campus, and the uses described are examples, not projects we have supplied. Acoustic treatment is not soundproofing, and no sound isolation performance is offered unless a measurable target and its verification are agreed in writing. Occupancy, exits, accessibility and electrical requirements are for the responsible site team to confirm; notes on layouts, ground conditions and site preparation are general guidance, not engineering, fire-safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -16796,21 +16919,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Prefabricated porta cabin with side windows and two entrance doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative artisan workshop cabin exterior.",
+      caption: "Reference image: artisan workshop cabin exterior.",
     },
     featureImage: {
       src: "/images/cities/porta-cabin-koppal/koppal-porta-cabin-rear-view.webp",
       alt: "Rear of a navy ribbed-steel porta cabin with a small high window and a larger window on its long side, beside a paved area",
       width: 1184,
       height: 864,
-      caption: "Illustrative rear view. Window positions follow the approved layout.",
+      caption: "Rear reference image. Window positions follow the approved layout.",
     },
     interiorImage: {
       src: "/images/cities/porta-cabin-koppal/koppal-porta-cabin-office-interior.webp",
       alt: "Office layout inside a portable cabin with computer desks, office chairs, tall storage cabinets and a small meeting table by the end window",
       width: 1200,
       height: 896,
-      caption: "Illustrative office or design studio layout. Desks, storage and electrical fittings are confirmed in the quotation.",
+      caption: "Reference image: office or design studio layout. Desks, storage and electrical fittings are confirmed in the quotation.",
     },
     gallery: [
       {
@@ -16818,7 +16941,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Prefabricated site office with two windows between two entrance doors",
         width: 1184,
         height: 864,
-        caption: "Illustrative industrial site office.",
+        caption: "Reference image: industrial site office.",
       },
     ],
 
@@ -16944,7 +17067,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin builds its cabins at its factory near Hosur, Tamil Nadu, and runs its Karnataka office from Electronic City Phase 1, Bengaluru. It does not operate a factory, workshop, yard or office anywhere in Koppal district. What each cabin includes is recorded in its quotation: size, construction, worktops, counters, fittings and ventilation, any extraction or child-use fit-out, hire, base work or relocation, and who handles delivery, unloading and collection. Hire depends on availability at the time of enquiry, and no date for delivery is guaranteed. The pictures on this page are illustrative renders of a single sample cabin design, some with optional office furniture, and none shows a site in Koppal district. Place names indicate where enquiries are welcome; they do not imply existing customers, completed work or confirmed delivery in those places. Portable Office Cabin is independent of every artisan, craft or toy-making body, machinery hire centre, anganwadi, government department, industrial unit and heritage authority, and the uses described are illustrations, not supplied projects. Process safety, extraction, suitability for children, supervision, sanitation, occupancy and placement approvals, including any heritage-area conditions near Hampi, remain with the operator, landowner and relevant authorities. Layout and site notes on this page are general information, not engineering, fire-safety, child-safety or legal advice.",
+      "Portable Office Cabin builds its cabins at its factory near Hosur, Tamil Nadu, and runs its Karnataka office from Electronic City Phase 1, Bengaluru. It does not operate a factory, workshop, yard or office anywhere in Koppal district. What each cabin includes is recorded in its quotation: size, construction, worktops, counters, fittings and ventilation, any extraction or child-use fit-out, hire, base work or relocation, and who handles delivery, unloading and collection. Hire depends on availability at the time of enquiry, and no date for delivery is guaranteed. The pictures on this page are reference images of a single sample cabin design, some with optional office furniture, and none shows a site in Koppal district. Place names indicate where enquiries are welcome; they do not imply existing customers, completed work or confirmed delivery in those places. Portable Office Cabin is independent of every artisan, craft or toy-making body, machinery hire centre, anganwadi, government department, industrial unit and heritage authority, and the uses described are illustrations, not supplied projects. Process safety, extraction, suitability for children, supervision, sanitation, occupancy and placement approvals, including any heritage-area conditions near Hampi, remain with the operator, landowner and relevant authorities. Layout and site notes on this page are general information, not engineering, fire-safety, child-safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -16998,6 +17121,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Sarjapur — charcoal-grey corrugated-steel portable office cabin with a low-pitched roof, a lockable steel door, grilled sliding windows and a wall-mounted light, standing on a concrete plinth in a gravel yard",
       width: 1536,
       height: 672,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-sarjapur/container-office-in-sarjapur-end-view.webp",
@@ -17005,13 +17129,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1536,
       height: 672,
       caption:
-        "The end face is what has to pass the gate: cabin width, roof height and the plinth it will stand on are checked against your entrance and approach road before dispatch.",
+        "Reference image. The end face is what has to pass the gate: cabin width, roof height and the plinth it will stand on are checked against your entrance and approach road before dispatch.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-sarjapur/container-office-in-sarjapur-interior.webp",
       alt: "Container office in Sarjapur — optionally furnished interior: cream wall panels, wood-grain laminate flooring, two desks with mesh chairs and a laptop, a storage unit, a ceiling fan, LED tube lights and grilled windows",
       width: 1897,
       height: 829,
+      caption: "Reference image",
     },
 
     h1: "Container Office in Sarjapur",
@@ -17338,32 +17463,32 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-office-cabin-devarabisanahalli/portable-tech-park-office-cabin-front.webp",
-      alt: "Front exterior of a portable office cabin with windows and an entrance door — illustrative render of a sage-green steel cabin with a rust-red lower band, barred windows and an open steel door",
+      alt: "Front exterior of a portable office cabin with windows and an entrance door — concept view of a sage-green steel cabin with a rust-red lower band, barred windows and an open steel door",
       width: 1279,
       height: 816,
-      caption: "Illustrative portable office cabin design. Final fittings depend on the approved specification.",
+      caption: "Concept view: portable office cabin design. Final fittings depend on the approved specification.",
     },
     featureImage: {
       src: "/images/cities/portable-office-cabin-devarabisanahalli/portable-office-cabin-roof-aerial-view.webp",
-      alt: "Aerial view of a portable office cabin — illustrative render of the green ribbed steel roof seen from above",
+      alt: "Aerial view of a portable office cabin — concept view of the green ribbed steel roof seen from above",
       width: 1200,
       height: 896,
-      caption: "Illustrative aerial view of a single cabin roof. The footprint, and the space needed around it, follow the approved drawing.",
+      caption: "Aerial concept view of a single cabin roof. The footprint, and the space needed around it, follow the approved drawing.",
     },
     interiorImage: {
       src: "/images/cities/portable-office-cabin-devarabisanahalli/portable-office-cabin-end-view.webp",
-      alt: "End view of a portable office cabin — illustrative render of the end wall with one barred window, sage-green upper panels and a rust-red lower band",
+      alt: "End view of a portable office cabin — concept view of the end wall with one barred window, sage-green upper panels and a rust-red lower band",
       width: 1200,
       height: 896,
-      caption: "Illustrative end view of the same cabin. Colours, cladding and openings follow the approved specification.",
+      caption: "End concept view of the same cabin. Colours, cladding and openings follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-office-cabin-devarabisanahalli/contractor-office-cabin-interior.webp",
-        alt: "Portable office cabin interior — illustrative render of an L-shaped desk with a computer, an office chair and a drawer unit, wood-finish wall panels, ceiling lights and two barred windows",
+        alt: "Portable office cabin interior — concept view of an L-shaped desk with a computer, an office chair and a drawer unit, wood-finish wall panels, ceiling lights and two barred windows",
         width: 1200,
         height: 896,
-        caption: "Illustrative contractor office layout. Final fittings depend on the approved specification.",
+        caption: "Concept view: contractor office layout. Final fittings depend on the approved specification.",
       },
     ],
 
@@ -17528,7 +17653,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Devarabisanahalli. Delivery, unloading, lifting and placement are arranged for each order, and delivery dates are not guaranteed. The workspaces, layouts, fit-out, finishes and electrical provisions described on this page are options; the items supplied are confirmed in the approved drawing, specification and quotation for each order, and metering, shared facilities, utility connections and later removal are included only where that quotation lists them. The images on this page are illustrative renders of one portable office cabin design, shown with optional furniture; other layouts look different, and the images are not photographs of installations in Devarabisanahalli or in any tech park. No tech park, campus operator or company is named on this page: Portable Office Cabin is not affiliated with any campus in Devarabisanahalli, and the uses described here are not clients or completed projects. Campus approvals, structural assessments, lift plans, method statements and crew documentation are project-specific and may come from different parties; the notes on approvals, placement, loads, lifting and power are general guidance, not engineering, safety or legal advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Devarabisanahalli. Delivery, unloading, lifting and placement are arranged for each order, and delivery dates are not guaranteed. The workspaces, layouts, fit-out, finishes and electrical provisions described on this page are options; the items supplied are confirmed in the approved drawing, specification and quotation for each order, and metering, shared facilities, utility connections and later removal are included only where that quotation lists them. The images on this page are concept views of one portable office cabin design, shown with optional furniture; other layouts look different, and the images are not photographs of installations in Devarabisanahalli or in any tech park. No tech park, campus operator or company is named on this page: Portable Office Cabin is not affiliated with any campus in Devarabisanahalli, and the uses described here are not clients or completed projects. Campus approvals, structural assessments, lift plans, method statements and crew documentation are project-specific and may come from different parties; the notes on approvals, placement, loads, lifting and power are general guidance, not engineering, safety or legal advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -17592,20 +17717,21 @@ export const CITY_PAGES: CityPage[] = [
       width: 1344,
       height: 768,
       caption:
-        "Design render. The full-height glazing and glazed doors shown are a design option; the standard specification is aluminium sliding windows and a lockable steel door.",
+        "Reference image. The full-height glazing and glazed doors shown are a design option; the standard specification is aluminium sliding windows and a lockable steel door.",
     },
     featureImage: {
       src: "/images/cities/container-office-in-davanagere/container-office-in-davanagere-aerial-view.webp",
       alt: "Design render from above: the orange container office's ribbed steel roof and optional glazed front on a paved forecourt",
       width: 1344,
       height: 768,
-      caption: "Finished before dispatch — less work left for your site.",
+      caption: "Reference image. Finished before dispatch — less work left for your site.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-davanagere/container-office-in-davanagere-interior.webp",
       alt: "Design render of an optionally furnished interior: wood-panelled walls, an executive desk, a storage wall and wood-finish flooring",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -17613,12 +17739,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Design render, front elevation: optional full-height glazing and a glazed side door beside the steel entrance door",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-davanagere/container-office-in-davanagere-end-view.webp",
         alt: "Design render of the blank end wall and corrugated rear side, with corner castings and the base rail",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -17948,20 +18076,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Haveri — Portable Office Cabin's 40 ft × 10 ft container site office: white corrugated-steel walls above a navy-blue base band, two steel doors with canopies and four aluminium-framed windows, on a levelled site",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/products/container-site-office-side-angle.webp",
       alt: "Container office in Haveri — three-quarter view of the white and navy container site office showing its corrugated end wall, side windows with canopies and the steel base frame resting on supports",
       width: 1024,
       height: 1024,
-      caption: "West of the district, specify for rain. East, specify for heat.",
+      caption: "Reference image. West of the district, specify for rain. East, specify for heat.",
     },
     interiorImage: {
       src: "/images/products/container-site-office-interior.webp",
       alt: "Container office in Haveri — inside the 40 ft container site office: workstation tables with overhead file cabinets along both walls, revolving chairs, a half-height partition, sliding windows with roller blinds and ceiling fans",
       width: 1024,
       height: 1024,
-      caption: "The 15-workstation fit-out of our 40 ft × 10 ft container site office.",
+      caption: "Reference image. The 15-workstation fit-out of our 40 ft × 10 ft container site office.",
     },
     gallery: [
       {
@@ -17969,12 +18098,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Haveri — side elevation of the white and navy container site office with a steel door between aluminium-framed windows, beside a gravel and plant bed",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/products/container-site-office-rear.webp",
         alt: "Container office in Haveri — rear view of the container site office: a plain corrugated-steel wall above the navy-blue base band, standing on supports clear of the ground",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -18239,6 +18370,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office for Athipattu — front elevation of a white corrugated-steel portable office with a blue lower band, a central steel entrance door and two sliding windows with grills, standing on a paved yard",
       width: 1152,
       height: 864,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-athipattu/container-office-in-athipattu-aerial-view.webp",
@@ -18246,13 +18378,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1152,
       height: 864,
       caption:
-        "Seen from above: the profiled-sheet roof, corner fittings and lifting points arrive fitted from the factory, so on site the unit needs only a level plinth, placement and connections.",
+        "Reference image. Seen from above: the profiled-sheet roof, corner fittings and lifting points arrive fitted from the factory, so on site the unit needs only a level plinth, placement and connections.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-athipattu/container-office-in-athipattu-interior.webp",
       alt: "Inside a container office for Athipattu — two desks with office chairs, a desktop computer and a laptop, a storage cabinet, two sliding windows with grills, a steel door, LED panel lights, white panel walls with a blue lower band and a grey vinyl floor",
       width: 1448,
       height: 1086,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -18260,6 +18393,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office for Athipattu — blank side elevation of the white corrugated-steel portable office with its blue lower band and corner fittings, a continuous wall panel with no openings",
         width: 1152,
         height: 864,
+        caption: "Reference image",
       },
     ],
 
@@ -18558,6 +18692,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container in Athipattu, Tiruvallur — grey dry shipping container seen from one corner: corrugated steel side wall, corner castings and double cargo doors with four locking bars, in a container yard with stacked containers behind",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/shipping-container-in-athipattu/shipping-container-in-athipattu-side-view.webp",
@@ -18565,13 +18700,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Measure the gate, approach road and unloading space against the container's length and width before delivery is planned.",
+        "Reference image. Measure the gate, approach road and unloading space against the container's length and width before delivery is planned.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-in-athipattu/shipping-container-in-athipattu-interior.webp",
       alt: "Grey dry shipping container with both cargo doors open: corrugated steel walls and roof inside and a marine plywood floor on the steel base frame",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -18579,12 +18715,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Door end of the grey dry shipping container: two cargo doors with four vertical locking bars, cam handles and a central lock box",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/shipping-container-in-athipattu/shipping-container-in-athipattu-end-view.webp",
         alt: "Blank end wall of the grey dry shipping container: a corrugated steel panel between the corner posts, with a corner casting at each corner",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
     ],
 
@@ -18969,7 +19107,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of a shipping container for residential storage. The size, condition and finish of a supplied unit are confirmed in its quotation.",
+        "Concept view of a shipping container for residential storage. The size, condition and finish of a supplied unit are confirmed in its quotation.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-bellandur/bellandur-storage-container-overhead-footprint.webp",
@@ -18977,14 +19115,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative overhead view. Allow room beyond the footprint to open the cargo doors, walk around the unit and unload it safely.",
+        "Overhead concept view. Allow room beyond the footprint to open the cargo doors, walk around the unit and unload it safely.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-bellandur/bellandur-storage-container-side-wall-vents.webp",
       alt: "Painted corrugated steel side wall of a storage container with a small vent near each top corner",
       width: 2051,
       height: 767,
-      caption: "Illustrative side view with a small vent near each top corner. Confirm vent availability in the quotation.",
+      caption: "Side concept view with a small vent near each top corner. Confirm vent availability in the quotation.",
     },
     gallery: [
       {
@@ -18993,14 +19131,14 @@ export const CITY_PAGES: CityPage[] = [
         width: 1451,
         height: 1084,
         caption:
-          "Illustrative storage layout with items raised off the floor. Shelving, lining and lighting are fitted only where agreed for the specific unit.",
+          "Concept view: storage layout with items raised off the floor. Shelving, lining and lighting are fitted only where agreed for the specific unit.",
       },
       {
         src: "/images/cities/shipping-container-bellandur/bellandur-society-storage-container-painted.webp",
         alt: "Painted steel storage container with closed cargo doors, locking bars and handles",
         width: 1451,
         height: 1084,
-        caption: "Illustrative painted finish for an apartment society storage unit.",
+        caption: "Concept view: painted finish for an apartment society storage unit.",
       },
     ],
 
@@ -19172,7 +19310,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin builds its cabins at a factory near Hosur, Tamil Nadu, with a Bengaluru office at Electronic City Phase 1; there is no container yard, depot or office in Bellandur. Each container is offered subject to stock, and its size, condition, grade, fittings, any certification, any rental terms and the delivery, unloading and collection arrangements are set out in its quotation; no delivery date is guaranteed. Every image here is an illustrative render, not a photograph of a container delivered to or placed in Bellandur. The 20 ft footprint quoted is approximate; the dimensions and ratings that apply are those of the specific unit. Bellandur Post (560103) and the localities and roads listed are named only to describe the area served, and the storage uses described are examples rather than clients, past projects or confirmed delivery areas. Guidance on packing, condensation, site access, placement and permissions is general information, not engineering or legal advice.",
+      "Portable Office Cabin builds its cabins at a factory near Hosur, Tamil Nadu, with a Bengaluru office at Electronic City Phase 1; there is no container yard, depot or office in Bellandur. Each container is offered subject to stock, and its size, condition, grade, fittings, any certification, any rental terms and the delivery, unloading and collection arrangements are set out in its quotation; no delivery date is guaranteed. Every image here is a concept view, not a photograph of a container delivered to or placed in Bellandur. The 20 ft footprint quoted is approximate; the dimensions and ratings that apply are those of the specific unit. Bellandur Post (560103) and the localities and roads listed are named only to describe the area served, and the storage uses described are examples rather than clients, past projects or confirmed delivery areas. Guidance on packing, condensation, site access, placement and permissions is general information, not engineering or legal advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN KASAVANAHALLI — stock stores for flooring and wallpaper installers
@@ -19284,7 +19422,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Charcoal-grey steel shipping container with closed double cargo doors, seen at an angle on a paved yard with planters, suitable for commercial inventory and equipment storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative image: not photographed in Kasavanahalli, and not a unit delivered to a customer.",
+      caption: "Concept view: not photographed in Kasavanahalli, and not a unit delivered to a customer.",
     },
 
     h1: "Shipping & Storage Containers in Kasavanahalli",
@@ -19322,7 +19460,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Full length of a charcoal-grey shipping container's corrugated side wall, with corner castings and two forklift pockets, on a paved yard",
           width: 2131,
           height: 738,
-          caption: "Illustrative side view. Before choosing a size, check that your longest skirting boards and profiles fit inside the actual unit.",
+          caption: "Side concept view. Before choosing a size, check that your longest skirting boards and profiles fit inside the actual unit.",
         },
         paragraphs: [
           "Flooring and wallpaper installers handle products that may be sensitive to moisture, temperature changes, packaging damage and incorrect handling.",
@@ -19498,7 +19636,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Charcoal-grey container doors seen head-on: two leaves with four locking bars, handles, hinges and a central lockbox",
           width: 1312,
           height: 1199,
-          caption: "Illustrative view of the door end. Measure the actual unit's door opening against your packed arches and barricade stacks.",
+          caption: "Concept view of the door end. Measure the actual unit's door opening against your packed arches and barricade stacks.",
         },
         paragraphs: [
           "Running and cycling event organisers handle equipment that must be transported, installed, dismantled and stored between events.",
@@ -19642,7 +19780,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Empty shipping container interior with pale grey corrugated walls, a ribbed ceiling and a dark plywood floor, looking towards the closed far end",
           width: 1672,
           height: 941,
-          caption: "Illustrative image of an empty unit. Pallet bays, racks, shelving and lighting are added only when your quotation lists them.",
+          caption: "Concept view of an empty unit. Pallet bays, racks, shelving and lighting are added only when your quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -19668,7 +19806,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a charcoal-grey shipping container's corrugated roof and four corner castings, resting on a concrete surface",
           width: 2132,
           height: 738,
-          caption: "Illustrative overhead view. Plan clear space around the unit for unloading and for both cargo doors to open fully.",
+          caption: "Overhead concept view. Plan clear space around the unit for unloading and for both cargo doors to open fully.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, such as commercial yards, approved storage plots or project sites with permission.",
@@ -19878,7 +20016,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has its Bengaluru office in Electronic City; it has no yard, depot, store or branch in Kasavanahalli, KPC Layout or Junnasandra. Each container is supplied on the terms of its own written quotation, which sets out the internal and door measurements, grade, condition and rated payload, any racks, shelving, bays, pallets, supports, restraints, lighting, ventilation, insulation or environmental controls, the hire terms where it is rented, and how it will be delivered, unloaded and collected. Availability changes, and no delivery date or hour is guaranteed. Unless an approved specification says so, a container is not supplied as moisture-proof or climate-controlled and no temperature or humidity level is promised; it is not offered for storing adhesives, solvents or fuel, for charging batteries, or for medicines, drinking water or perishable food. The five pictures are illustrative images of one charcoal-grey container: none was taken in Kasavanahalli, and none shows a delivered or fitted unit, flooring, wallpaper or event equipment. Volumes are approximate. Flooring and wallpaper installers and running and cycling event organisers are described as possible uses, not as customers or completed projects, and the localities named show where enquiries are accepted, not confirmed delivery addresses. Guidance on flooring, wallpaper, event equipment, electronics, first-aid supplies, placement and permissions is general information rather than safety, legal or engineering advice; always follow the manufacturer's and supplier's instructions.`,
+    disclaimer: `Portable Office Cabin manufactures at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has its Bengaluru office in Electronic City; it has no yard, depot, store or branch in Kasavanahalli, KPC Layout or Junnasandra. Each container is supplied on the terms of its own written quotation, which sets out the internal and door measurements, grade, condition and rated payload, any racks, shelving, bays, pallets, supports, restraints, lighting, ventilation, insulation or environmental controls, the hire terms where it is rented, and how it will be delivered, unloaded and collected. Availability changes, and no delivery date or hour is guaranteed. Unless an approved specification says so, a container is not supplied as moisture-proof or climate-controlled and no temperature or humidity level is promised; it is not offered for storing adhesives, solvents or fuel, for charging batteries, or for medicines, drinking water or perishable food. The five pictures are concept views of one charcoal-grey container: none was taken in Kasavanahalli, and none shows a delivered or fitted unit, flooring, wallpaper or event equipment. Volumes are approximate. Flooring and wallpaper installers and running and cycling event organisers are described as possible uses, not as customers or completed projects, and the localities named show where enquiries are accepted, not confirmed delivery addresses. Guidance on flooring, wallpaper, event equipment, electronics, first-aid supplies, placement and permissions is general information rather than safety, legal or engineering advice; always follow the manufacturer's and supplier's instructions.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN VARTHUR — site stores for uPVC, aluminium and glass window
@@ -19973,7 +20111,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Cream steel shipping container seen from one corner, its grey cargo doors closed with the locking rods lowered, standing on courtyard paving beside agave planters",
       width: 1200,
       height: 896,
-      caption: "Illustrative image of the container exterior; it is not a unit delivered in Varthur.",
+      caption: "Concept view of the container exterior; it is not a unit delivered in Varthur.",
     },
 
     h1: "Shipping & Storage Containers in Varthur",
@@ -20003,7 +20141,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1815,
           height: 866,
           caption:
-            "Illustrative image of the side wall. Whether full-length profiles fit depends on the usable inside length of the actual unit, which your quotation states.",
+            "Concept view of the side wall. Whether full-length profiles fit depends on the usable inside length of the actual unit, which your quotation states.",
         },
         paragraphs: [
           "Window installers and fabricators often work across several construction sites at once and handle fragile or valuable materials.",
@@ -20180,7 +20318,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1857,
           height: 847,
           caption:
-            "Illustrative image from above. Beyond the footprint, leave room for the crane's lift and for the cargo doors to swing fully open.",
+            "Concept view from above. Beyond the footprint, leave room for the crane's lift and for the cargo doors to swing fully open.",
         },
         paragraphs: [
           "Shipping containers can stand on suitable private land, on authorised construction sites or on farm premises.",
@@ -20381,7 +20519,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers are supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu. The company's Bengaluru office is in Electronic City; it has no depot, yard or branch in Varthur. Each unit's quotation fixes its size, grade, condition and inside measurements; any racks, A-frames, shelving, bins, pallets, vents or locks; rental terms if it is hired; and how it is delivered, unloaded and later collected. Site preparation, such as a raised plinth or other civil work, is not part of a container supply unless the quotation lists it. Stock changes, and no delivery date is guaranteed. The three pictures are illustrative images of a container, not photographs of a unit delivered, placed or fitted out in Varthur. Capacity figures are approximate. Window installers, fabricators and dairy farmers appear here as examples of typical uses, not as customers or completed jobs, and the localities are named only to show where enquiries are accepted. The notes on glass handling, feed storage, dairy hygiene, hazardous materials, permissions and site preparation are general information, not professional engineering, veterinary, food-safety or legal advice.`,
+    disclaimer: `Containers are supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu. The company's Bengaluru office is in Electronic City; it has no depot, yard or branch in Varthur. Each unit's quotation fixes its size, grade, condition and inside measurements; any racks, A-frames, shelving, bins, pallets, vents or locks; rental terms if it is hired; and how it is delivered, unloaded and later collected. Site preparation, such as a raised plinth or other civil work, is not part of a container supply unless the quotation lists it. Stock changes, and no delivery date is guaranteed. The three pictures are concept views of a container, not photographs of a unit delivered, placed or fitted out in Varthur. Capacity figures are approximate. Window installers, fabricators and dairy farmers appear here as examples of typical uses, not as customers or completed jobs, and the localities are named only to show where enquiries are accepted. The notes on glass handling, feed storage, dairy hygiene, hazardous materials, permissions and site preparation are general information, not professional engineering, veterinary, food-safety or legal advice.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN JP NAGAR — long-term storage for home rebuilds, family
@@ -20472,7 +20610,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container with double cargo doors",
       width: 2336,
       height: 1760,
-      caption: "Illustrative storage container exterior.",
+      caption: "Concept view: storage container exterior.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-jp-nagar/jp-nagar-storage-container-placement-overhead.webp",
@@ -20480,7 +20618,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1445,
       height: 1088,
       caption:
-        "Illustrative overhead view. Agree on a placement area with room beyond the footprint to open the cargo doors and unload.",
+        "Overhead concept view. Agree on a placement area with room beyond the footprint to open the cargo doors and unload.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-jp-nagar/jp-nagar-storage-container-shelving-interior.webp",
@@ -20488,7 +20626,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1445,
       height: 1088,
       caption:
-        "Illustrative layout for boxed stock. Shelving and lighting are fitted only where agreed and quoted for the specific unit.",
+        "Concept view: layout for boxed stock. Shelving and lighting are fitted only where agreed and quoted for the specific unit.",
     },
     gallery: [
       {
@@ -20496,14 +20634,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Closed double cargo doors of a cream steel storage container with vertical locking bars and handles",
         width: 1445,
         height: 1088,
-        caption: "Illustrative cargo-door view. Inspect the doors, seals and locking hardware of the actual unit.",
+        caption: "Concept view: cargo-door view. Inspect the doors, seals and locking hardware of the actual unit.",
       },
       {
         src: "/images/cities/shipping-container-jp-nagar/jp-nagar-storage-container-side-wall.webp",
         alt: "Corrugated side wall of a cream steel storage container with a charcoal frame on a paved yard",
         width: 1445,
         height: 1088,
-        caption: "Illustrative side view. Ask for the actual unit's wall, roof and floor condition.",
+        caption: "Side concept view. Ask for the actual unit's wall, roof and floor condition.",
       },
     ],
 
@@ -20693,7 +20831,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin builds its cabins at a factory near Hosur, Tamil Nadu, with a Bengaluru office at Electronic City Phase 1; there is no container yard, depot or office in JP Nagar. Each container is offered subject to stock, and its size, condition, grade, fittings, any rental terms and the delivery, unloading, collection and relocation arrangements are set out in its quotation; no delivery date is guaranteed. Every image here is an illustrative render, not a photograph of a container delivered to or placed in JP Nagar. The sizes named are examples; the dimensions that apply are those of the specific unit. JP Nagar and the localities and roads listed are named only to describe the area served, and the home, family and school uses described are examples rather than clients, past projects or confirmed delivery areas. Guidance on packing, storage conditions, site access, placement and permissions is general information, not engineering or legal advice.",
+      "Portable Office Cabin builds its cabins at a factory near Hosur, Tamil Nadu, with a Bengaluru office at Electronic City Phase 1; there is no container yard, depot or office in JP Nagar. Each container is offered subject to stock, and its size, condition, grade, fittings, any rental terms and the delivery, unloading, collection and relocation arrangements are set out in its quotation; no delivery date is guaranteed. Every image here is a concept view, not a photograph of a container delivered to or placed in JP Nagar. The sizes named are examples; the dimensions that apply are those of the specific unit. JP Nagar and the localities and roads listed are named only to describe the area served, and the home, family and school uses described are examples rather than clients, past projects or confirmed delivery areas. Guidance on packing, storage conditions, site access, placement and permissions is general information, not engineering or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -20793,7 +20931,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior with cream corrugated walls, a black steel frame and closed double cargo doors, suitable for temporary household and equipment storage",
       width: 2336,
       height: 1760,
-      caption: "Illustrative render of a storage container exterior, not a photograph of a unit delivered in RR Nagar.",
+      caption: "Concept view of a storage container exterior, not a photograph of a unit delivered in RR Nagar.",
     },
 
     h1: "Shipping & Storage Containers in Rajarajeshwari Nagar (RR Nagar)",
@@ -20863,7 +21001,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of an empty interior before loading. Lining, lighting and power points are fitted only where they are part of the quoted specification.",
+            "Concept view of an empty interior before loading. Lining, lighting and power points are fitted only where they are part of the quoted specification.",
         },
         paragraphs: [
           "Homeowners who rent their properties to film and television productions may need to move personal furniture and household belongings out for the duration of the shoot.",
@@ -20973,7 +21111,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of a cream shipping container with a black frame, four vertical locking bars, cam handles and a central lockbox",
           width: 1445,
           height: 1088,
-          caption: "Illustrative render. Measure the actual unit's door opening against the vehicle before you order.",
+          caption: "Concept view. Measure the actual unit's door opening against the vehicle before you order.",
         },
         paragraphs: [
           "College motorsport teams often build and maintain student competition vehicles, including go-karts, all-terrain vehicles and formula-style student racing cars.",
@@ -21106,7 +21244,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a cream shipping container roof with a black frame and four corner castings, on a paved yard between planted borders",
           width: 1445,
           height: 1088,
-          caption: "Illustrative overhead view. Allow for the footprint plus clear space to lift the container down and open its doors.",
+          caption: "Overhead concept view. Allow for the footprint plus clear space to lift the container down and open its doors.",
         },
         paragraphs: [
           "Shipping containers may be placed on suitable, authorised private premises or on college property.",
@@ -21143,7 +21281,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated cream side wall of a shipping container with a black frame, corner castings and two forklift pockets, on a paved yard",
           width: 1445,
           height: 1088,
-          caption: "Illustrative render. Your quotation gives the actual unit's size, inside measurements and door opening.",
+          caption: "Concept view. Your quotation gives the actual unit's size, inside measurements and door opening.",
         },
         table: {
           caption:
@@ -21392,7 +21530,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a steel shipping container with closed blue-grey cargo doors and a corrugated side wall",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a storage container exterior.",
+      caption: "Concept view of a storage container exterior.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-bannerghatta-road/storage-container-empty-interior-bannerghatta-road.webp",
@@ -21400,7 +21538,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1774,
       height: 887,
       caption:
-        "Illustrative empty interior. Racks, sealed bins and vents are fitted only where agreed and quoted for the selected unit.",
+        "Concept view: empty interior. Racks, sealed bins and vents are fitted only where agreed and quoted for the selected unit.",
     },
 
     h1: "Shipping & Storage Containers Along Bannerghatta Road",
@@ -21499,7 +21637,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of a blue-grey shipping container with four vertical locking bars, handles and a lockbox at the centre",
           width: 1448,
           height: 1086,
-          caption: "Illustrative render of the locking bars and lockbox. The locks supplied are confirmed in the quotation for the selected unit.",
+          caption: "Concept view of the locking bars and lockbox. The locks supplied are confirmed in the quotation for the selected unit.",
         },
         paragraphs: [
           "Towards Bannerghatta and beyond, many families keep farmhouses or weekend homes that stay empty for days or weeks at a time. Empty homes on the city's edge attract thieves, and garden furniture, tools, pumps and equipment are easy to carry off.",
@@ -21533,7 +21671,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a blue-grey shipping container roof on a concrete yard between yellow painted lines",
           width: 1774,
           height: 887,
-          caption: "Illustrative overhead view. Plan a firm, level area with clearance around the footprint for the cargo doors and unloading.",
+          caption: "Overhead concept view. Plan a firm, level area with clearance around the footprint for the cargo doors and unloading.",
         },
         paragraphs: [
           "The city end of Bannerghatta Road carries heavy traffic, so the delivery window is planned around the traffic and any road or metro works on the route. Further out, plots are larger and access is usually easier, which sometimes leaves room for a 40 ft container. The container must always sit on private land, with the landowner's permission, never on the road or footpath.",
@@ -21570,7 +21708,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated steel end wall of a grey shipping container with corner castings on a paved yard",
           width: 1448,
           height: 1086,
-          caption: "Illustrative end-wall view. Ask for recent photographs of the actual unit's walls, roof, floor and doors.",
+          caption: "End-wall concept view. Ask for recent photographs of the actual unit's walls, roof, floor and doors.",
         },
         paragraphs: [
           "One-trip containers have made a single voyage and are usually in the best condition. Cargo-worthy containers are used units that remain structurally sound enough to carry cargo. Wind-and-watertight (WWT) units have retired from shipping but are graded to keep out wind and rain, and suit general storage where appearance matters less.",
@@ -21705,7 +21843,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers are supplied by Portable Office Cabin from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or branch on Bannerghatta Road. Units are offered subject to availability, and the quotation for each sets out its size, grade, condition and internal dimensions, any racks, bins, vents, locks or lockbox, any rental terms, and the delivery, unloading and collection arrangements; no delivery date or vehicle access is guaranteed. The five images are illustrative renders of one container, not photographs taken on Bannerghatta Road or of a delivered or fitted unit. The kennels, shelters, nurseries, landscapers and farmhouses described are examples of uses, not clients or past projects, and the places named describe where enquiries are welcome, not confirmed delivery points; Bannerghatta National Park is named only to describe the area. Guidance on feed, medicines, fertilisers and pesticides, pest control, wildlife, site access and placement is general information, not veterinary, agronomic, legal, safety or engineering advice.`,
+    disclaimer: `Containers are supplied by Portable Office Cabin from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or branch on Bannerghatta Road. Units are offered subject to availability, and the quotation for each sets out its size, grade, condition and internal dimensions, any racks, bins, vents, locks or lockbox, any rental terms, and the delivery, unloading and collection arrangements; no delivery date or vehicle access is guaranteed. The five images are concept views of one container, not photographs taken on Bannerghatta Road or of a delivered or fitted unit. The kennels, shelters, nurseries, landscapers and farmhouses described are examples of uses, not clients or past projects, and the places named describe where enquiries are welcome, not confirmed delivery points; Bannerghatta National Park is named only to describe the area. Guidance on feed, medicines, fertilisers and pesticides, pest control, wildlife, site access and placement is general information, not veterinary, agronomic, legal, safety or engineering advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -21822,7 +21960,7 @@ export const CITY_PAGES: CityPage[] = [
    * (Varthur), interior contractors (Mahadevapura).
    * B IMAGES: five owner-dropped lossy VP8 WebP renders ("public/images/Begur Road Shipping Container city
    * page/Begur Road Shipping Container/cabin (1–5).webp", 60–100 KB, no metadata) of a grey container with a
-   * taupe frame, copied the same way (VP8 byte-for-byte + XMP "illustrative render"): (3) long side =
+   * taupe frame, copied the same way (VP8 byte-for-byte + XMP "concept view"): (3) long side =
    * playground section; (2) door end, head-on = wooden-door section; (4) empty interior = layout options;
    * (1) three-quarter view = price section; (5) roof from above = rent section. None shows play or gym
    * equipment, surfacing, turf, doors for sale or hardware, so the brief's use-case filenames and alts
@@ -21859,7 +21997,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Three-quarter view of a dark grey steel container whose navy-blue double cargo doors are held shut by vertical locking bars, on a gravel strip in a paved courtyard beside a planter of grasses",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a closed unit. It was not photographed on Begur Road and is not a customer's container.",
+      caption: "Concept view of a closed unit. It was not photographed on Begur Road and is not a customer's container.",
     },
 
     h1: "Shipping & Storage Containers on Begur Road",
@@ -21923,7 +22061,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render: the empty floor as supplied, with nothing raised off it yet. Platforms for bagged stock are fitted only where your quotation lists them.",
+            "Concept view: the empty floor as supplied, with nothing raised off it yet. Platforms for bagged stock are fitted only where your quotation lists them.",
         },
         paragraphs: [
           "Cement and other bagged construction materials need careful protection against moisture, contamination and physical damage.",
@@ -22034,7 +22172,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1536,
           height: 1024,
           caption:
-            "Illustrative render. A plain unit opens only at this end, which is why the goods a shop needs every day belong just inside these doors.",
+            "Concept view. A plain unit opens only at this end, which is why the goods a shop needs every day belong just inside these doors.",
         },
         paragraphs: [
           "Rebuilding or relocating a shop, or road-related works in front of it, can create a sudden, temporary need to move stock and fixtures out.",
@@ -22140,7 +22278,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render. Slide sections, posts and turf rolls are long, so it is the inside length of the unit you are quoted, not its outside, that decides what lies flat.",
+            "Concept view. Slide sections, posts and turf rolls are long, so it is the inside length of the unit you are quoted, not its outside, that decides what lies flat.",
         },
         paragraphs: [
           "Playground installation companies may handle slides, swings, climbing structures, platforms, safety surfacing and other components for apartment complexes, schools and parks.",
@@ -22276,7 +22414,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. Every door and frame goes in and comes out through this end, so check the quoted unit's door opening against your tallest packed door.",
+            "Concept view. Every door and frame goes in and comes out through this end, so check the quoted unit's door opening against your tallest packed door.",
         },
         paragraphs: [
           "Door dealers and installers may need additional storage for flush doors, panel doors, teak main doors, frames and hardware.",
@@ -22428,7 +22566,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of an empty interior as supplied. Racks, bins, bearers, supports and lighting go in only where your quotation lists them.",
+            "Concept view of an empty interior as supplied. Racks, bins, bearers, supports and lighting go in only where your quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -22456,7 +22594,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative render. From above, the box plus a clear swing for both door leaves is the space your plot must give, before the lorry and lifting gear are counted.",
+            "Concept view. From above, the box plus a clear swing for both door leaves is the space your plot must give, before the lorry and lifting gear are counted.",
         },
         paragraphs: [
           "Containers can go on suitable private premises you are authorised to use, such as commercial yards, warehouse compounds, approved storage plots and project sites where the landowner or developer has given permission.",
@@ -22494,7 +22632,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative render. The side wall shows the length; the quotation gives the inside measurements, rated payload and condition of the actual unit.",
+            "Concept view. The side wall shows the length; the quotation gives the inside measurements, rated payload and condition of the actual unit.",
         },
         table: {
           caption:
@@ -22528,7 +22666,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1200,
           height: 896,
           caption:
-            "Illustrative render. Two units that look alike from outside can differ in grade, floor condition and fittings, which is why the quotation is itemised.",
+            "Concept view. Two units that look alike from outside can differ in grade, floor condition and fittings, which is why the quotation is itemised.",
         },
         paragraphs: ["Pricing depends on:"],
         bullets: [
@@ -22558,7 +22696,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render from above. A hired unit needs the same clear ground and approach when it is delivered, when it is moved and when it is collected.",
+            "Concept view from above. A hired unit needs the same clear ground and approach when it is delivered, when it is moved and when it is collected.",
         },
         paragraphs: [
           "Hiring may suit a shop that will be back in its premises within months, a dealer carrying extra stock through a busy building season, or an installer holding equipment for a run of projects. Units on hire come in 10, 20 and 40 ft lengths and as a 40 ft High Cube, on terms running from one month up to five years. The hire quote spells out the term, the exact unit, transport to your site, any move during the hire and the collection at the end, and the rental agreement records any deposit.",
@@ -22729,7 +22867,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Every container is supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the company's Bengaluru office is in Electronic City, and there is no depot, yard, shop or branch on Begur Road. The written quotation or rental agreement for your unit is what counts: it records the size, grade, condition, inside dimensions, door opening, rated payload and floor rating; any pallets, platforms, shelving, ventilation, insulation or locks; the hire terms if you rent; and the delivery, unloading, any relocation and the collection. Availability changes, and no delivery date or time is promised ahead of the quotation. The ten pictures on this page are illustrative renders of two containers: none was taken on Begur Road, and none shows a delivered or fitted unit, cement, bagged material, shop stock or fittings, play or gym equipment, safety surfacing, doors for sale or door hardware. Capacities are rounded, and volume is not payload. Cement and building-material dealers, shopkeepers, playground and outdoor gym installers and wooden door dealers are described to show typical uses, not named customers or completed jobs, and the localities listed are simply where enquiries come from. Nothing here says that any property on Begur Road is affected by road widening. An ordinary container is not moisture-proof or climate-controlled, its floor has a load limit, and it is not an approved retail shop or hazardous-chemical store; storing equipment in it does not make that equipment safe to install. What this page says about cement and other bagged materials, stacking, shelf life, floor loading, refrigerators, play and gym equipment, safety surfacing, adhesives, binders, polishes and thinners, wooden doors, batteries, moisture, permissions, road widening and site access is general guidance, not professional structural, electrical, chemical-safety, legal or engineering advice; each manufacturer's and supplier's instructions take precedence.`,
+    disclaimer: `Every container is supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the company's Bengaluru office is in Electronic City, and there is no depot, yard, shop or branch on Begur Road. The written quotation or rental agreement for your unit is what counts: it records the size, grade, condition, inside dimensions, door opening, rated payload and floor rating; any pallets, platforms, shelving, ventilation, insulation or locks; the hire terms if you rent; and the delivery, unloading, any relocation and the collection. Availability changes, and no delivery date or time is promised ahead of the quotation. The ten pictures on this page are concept views of two containers: none was taken on Begur Road, and none shows a delivered or fitted unit, cement, bagged material, shop stock or fittings, play or gym equipment, safety surfacing, doors for sale or door hardware. Capacities are rounded, and volume is not payload. Cement and building-material dealers, shopkeepers, playground and outdoor gym installers and wooden door dealers are described to show typical uses, not named customers or completed jobs, and the localities listed are simply where enquiries come from. Nothing here says that any property on Begur Road is affected by road widening. An ordinary container is not moisture-proof or climate-controlled, its floor has a load limit, and it is not an approved retail shop or hazardous-chemical store; storing equipment in it does not make that equipment safe to install. What this page says about cement and other bagged materials, stacking, shelf life, floor loading, refrigerators, play and gym equipment, safety surfacing, adhesives, binders, polishes and thinners, wooden doors, batteries, moisture, permissions, road widening and site access is general guidance, not professional structural, electrical, chemical-safety, legal or engineering advice; each manufacturer's and supplier's instructions take precedence.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -22878,7 +23016,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for construction equipment storage: a sand-beige steel unit with closed double cargo doors and vertical locking bars, on a concrete yard beside warehouse sheds and stacked pallets",
       width: 1408,
       height: 1056,
-      caption: "Illustrative render, shared with our Hoskote page. It was not photographed in Singasandra and does not show a customer's unit.",
+      caption: "Concept view, shared with our Hoskote page. It was not photographed in Singasandra and does not show a customer's unit.",
     },
 
     h1: "Shipping & Storage Containers in Singasandra",
@@ -22922,7 +23060,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. The door frame is narrower and lower than the box itself, so the widest duct section and the longest spiral run are measured against the opening of the unit you are offered.",
+            "Concept view. The door frame is narrower and lower than the box itself, so the widest duct section and the longest spiral run are measured against the opening of the unit you are offered.",
         },
         paragraphs: [
           "HVAC ducting contractors fabricate and install ductwork for offices, commercial buildings, residential developments and other suitable projects.",
@@ -23097,7 +23235,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of the closed end. Bare steel left in strong sun can run much hotter inside than the air outside, which is why boxed sprinkler heads go in only where the maker's storage limits can be held.",
+            "Concept view of the closed end. Bare steel left in strong sun can run much hotter inside than the air outside, which is why boxed sprinkler heads go in only where the maker's storage limits can be held.",
         },
         paragraphs: [
           "Fire-protection contractors install sprinkler systems, hydrants, hose reels and related components in suitable residential, commercial and industrial buildings.",
@@ -23283,7 +23421,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of a bare box. Duct supports, pipe racks, valve shelves or padded shelving for sprinkler heads are fitted only when your quotation lists them.",
+            "Concept view of a bare box. Duct supports, pipe racks, valve shelves or padded shelving for sprinkler heads are fitted only when your quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -23320,7 +23458,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative top-down render. Mark out more than the footprint: both doors need room to swing fully open, and the truck or crane needs its own space to lower the box.",
+            "Top-down concept view. Mark out more than the footprint: both doors need room to swing fully open, and the truck or crane needs its own space to lower the box.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including approved construction project sites, contractor yards, suitable commercial storage plots and other permitted private sites.",
@@ -23615,7 +23753,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Green corrugated-steel portable cabin with a four-panel sliding glass front and a bright interior with white wall panels and a wood-look floor",
       width: 1672,
       height: 941,
-      caption: "Illustrative render. The AC unit and exhaust fan shown are optional fittings, included only where quoted.",
+      caption: "Concept view. The AC unit and exhaust fan shown are optional fittings, included only where quoted.",
     },
 
     h1: "Portable Cabins Along Bannerghatta Road",
@@ -23726,7 +23864,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of a solid side wall with two exterior lights. Windows, mesh, grilles and lighting for caretaker quarters are set out in the approved layout.",
+            "Concept view of a solid side wall with two exterior lights. Windows, mesh, grilles and lighting for caretaker quarters are set out in the approved layout.",
         },
         paragraphs: [
           "Many farmhouses and weekend homes towards Bannerghatta are looked after by a caretaker or watchman who lives on site, often in a rough shed or a spare corner. A caretaker cabin gives them a decent, safe room of their own, and gives you someone on the property through the week. These are single-household staff rooms, planned for one caretaker or a small family.",
@@ -23846,7 +23984,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative view from above. Leave clear space around the cabin's footprint for unloading, the doors and the service connections.",
+            "Concept view from above. Leave clear space around the cabin's footprint for unloading, the doors and the service connections.",
         },
         paragraphs: [
           "The cabin goes on private land and only with the owner's agreement, never on the road or the footpath, and within the local building rules for the plot. Further out along Bannerghatta Road, plots are usually larger and easier to reach; closer to the city, the road is busy and approaches are tight.",
@@ -23986,7 +24124,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Areas We Serve", href: "/cities-we-serve" },
     ],
 
-    disclaimer: `Portable cabins are built by Portable Office Cabin at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and it has an office in Electronic City, Bengaluru; it has no factory, yard, depot or branch on Bannerghatta Road. The layouts, sizes, fittings and uses described are examples for discussion: what is supplied is fixed by the approved layout and the quotation for each order, with optional items included only where quoted. The three images are illustrative renders of one cabin design, not photographs taken on Bannerghatta Road or near Bannerghatta National Park, and not of a completed shelter, veterinary, caretaker or classroom installation. The shelters, kennels, farmhouses and nature camps mentioned illustrate possible uses; they are not clients or completed projects, and the localities are named to describe the area we serve, not as confirmed delivery points; Bannerghatta National Park is named only to describe the area. A cabin is not in itself an infection-control facility, a licensed veterinary facility or a wildlife-proof structure. Guidance on animal care, hygiene, gas safety, wildlife, permissions, site access and placement is general information, not veterinary, safety, legal or engineering advice, and delivery dates and vehicle access are confirmed for each site rather than guaranteed.`,
+    disclaimer: `Portable cabins are built by Portable Office Cabin at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and it has an office in Electronic City, Bengaluru; it has no factory, yard, depot or branch on Bannerghatta Road. The layouts, sizes, fittings and uses described are examples for discussion: what is supplied is fixed by the approved layout and the quotation for each order, with optional items included only where quoted. The three images are concept views of one cabin design, not photographs taken on Bannerghatta Road or near Bannerghatta National Park, and not of a completed shelter, veterinary, caretaker or classroom installation. The shelters, kennels, farmhouses and nature camps mentioned illustrate possible uses; they are not clients or completed projects, and the localities are named to describe the area we serve, not as confirmed delivery points; Bannerghatta National Park is named only to describe the area. A cabin is not in itself an infection-control facility, a licensed veterinary facility or a wildlife-proof structure. Guidance on animal care, hygiene, gas safety, wildlife, permissions, site access and placement is general information, not veterinary, safety, legal or engineering advice, and delivery dates and vehicle access are confirmed for each site rather than guaranteed.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -24075,7 +24213,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a navy-blue steel shipping container for storage, with closed cargo doors and locking bars, on a paved yard",
       width: 1200,
       height: 896,
-      caption: "Illustrative render, not a photograph taken in BTM Layout.",
+      caption: "Concept view, not a photograph taken in BTM Layout.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-btm-layout/storage-container-empty-interior-btm-layout.webp",
@@ -24083,7 +24221,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1673,
       height: 940,
       caption:
-        "Illustrative empty interior: the clear floor where cages, trolleys or racks would go. Lighting, power points and racks are fitted only where agreed and quoted.",
+        "Concept view: empty interior: the clear floor where cages, trolleys or racks would go. Lighting, power points and racks are fitted only where agreed and quoted.",
     },
 
     h1: "Shipping & Storage Containers in BTM Layout",
@@ -24160,7 +24298,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of a navy-blue shipping container with four brass-coloured locking bars and a lockbox where the doors meet",
           width: 1677,
           height: 938,
-          caption: "Illustrative render: cargo doors with locking bars and a central lockbox. Which locks suit the selected unit is set out in its quotation.",
+          caption: "Concept view: cargo doors with locking bars and a central lockbox. Which locks suit the selected unit is set out in its quotation.",
         },
         paragraphs: [
           "BTM Layout is full of two-wheeler rental counters serving new arrivals, students and weekend riders. Behind every counter are helmets, riding gear and spares that need a clean, organised place to live.",
@@ -24186,7 +24324,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a navy-blue shipping container roof on a paved yard, with a strip of gravel and plants along one side",
           width: 1674,
           height: 940,
-          caption: "Illustrative overhead view. Allow space beyond the footprint for the doors to swing open and for unloading.",
+          caption: "Overhead concept view. Allow space beyond the footprint for the doors to swing open and for unloading.",
         },
         paragraphs: [
           "Containers must sit on authorised private land, such as a hub's yard, a vacant plot, or community land with permission, never on the road or footpath. BTM's inner lanes are narrow and crowded, so a compact 20 ft container is usually the practical choice, delivered at a quiet hour once a route survey has checked the approach.",
@@ -24223,7 +24361,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated steel end wall of a navy-blue shipping container with corner castings and forklift pockets, on a paved yard",
           width: 1677,
           height: 938,
-          caption: "Illustrative render of the container's end wall. Recent photos of the actual unit are worth asking for before you accept it.",
+          caption: "Concept view of the container's end wall. Recent photos of the actual unit are worth asking for before you accept it.",
         },
         paragraphs: [
           "Three grades are common. A one-trip container has made just one voyage and is usually close to new. A cargo-worthy container is a used unit that is still sound enough to carry cargo by sea. A wind-and-watertight (WWT) unit has left shipping service but is graded to keep the weather out, which suits general storage where looks matter less.",
@@ -24441,7 +24579,7 @@ export const CITY_PAGES: CityPage[] = [
    * lounge or office inside, which matches no storage slot, and the brief rules out presenting glass doors
    * on a storage unit. No image shows CCTV equipment, door phones, cable reels, inverters, UPS units or
    * batteries, so the brief's eight use-case image slots are not used, and no alt text, caption or filename
-   * claims those items, a size or a place. Captions say "illustrative image" rather than "render": the
+   * claims those items, a size or a place. Captions say "concept view" rather than "render": the
    * source of the two pictures is not known.
    * Image update (owner, 2026-11-22: "Use the navy set for Bilekahalli"): the page now uses the owner's five
    * navy-blue WebP images (dropped as "public/images/Storage Containers in Basaveshwara Nagar city
@@ -24486,7 +24624,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Navy-blue steel shipping container seen from a front corner, with closed cargo doors, locking bars and a corrugated side wall, standing on a concrete yard: the kind of unit used for commercial equipment storage",
       width: 1408,
       height: 1056,
-      caption: "Illustrative image: not taken in Bilekahalli, and not a unit fitted out for CCTV, inverter or UPS stock.",
+      caption: "Concept view: not taken in Bilekahalli, and not a unit fitted out for CCTV, inverter or UPS stock.",
     },
 
     h1: "Shipping & Storage Containers in Bilekahalli",
@@ -24536,7 +24674,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of a navy-blue shipping container, with four vertical locking bars, lever handles and a lockbox between the doors",
           width: 1448,
           height: 1086,
-          caption: "Illustrative image of lockable cargo doors. No CCTV or door-phone stock is shown; any extra lock is listed in the quotation.",
+          caption: "Concept view of lockable cargo doors. No CCTV or door-phone stock is shown; any extra lock is listed in the quotation.",
         },
         paragraphs: [
           "CCTV installers handle valuable electronic equipment and accessories that require organised storage, careful handling and suitable environmental conditions.",
@@ -24864,7 +25002,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Empty interior of a blue shipping container seen from its open doors, with corrugated steel walls and roof and a bare plywood floor",
           width: 1672,
           height: 941,
-          caption: "Illustrative image of a bare interior. Shelves, racks, drawers and lighting are fitted only where the quotation includes them.",
+          caption: "Concept view of a bare interior. Shelves, racks, drawers and lighting are fitted only where the quotation includes them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -24889,10 +25027,10 @@ export const CITY_PAGES: CityPage[] = [
         placement: "afterSolutions",
         image: {
           src: "/images/cities/shipping-container-bilekahalli/shipping-container-roof-view-bilekahalli.webp",
-          alt: "Navy-blue shipping container photographed straight down from above, showing its corrugated roof, a corner casting at each corner and a yellow painted line on the concrete beside it",
+          alt: "Concept view of a navy-blue shipping container seen straight down from above, showing its corrugated roof, a corner casting at each corner and a yellow painted line on the concrete beside it",
           width: 1672,
           height: 940,
-          caption: "Illustrative image from above. The ground under the unit and the clearance around it are checked before delivery.",
+          caption: "Concept view from above. The ground under the unit and the clearance around it are checked before delivery.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including commercial yards, approved storage plots and project sites with the necessary permission.",
@@ -24931,7 +25069,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Plain corrugated end wall of a navy-blue shipping container, with a corner casting at each corner and two forklift pockets along the base",
           width: 1448,
           height: 1086,
-          caption: "Illustrative image of a container's end wall. Each unit's exact dimensions and door opening are stated when you are quoted.",
+          caption: "Concept view of a container's end wall. Each unit's exact dimensions and door opening are stated when you are quoted.",
         },
         table: {
           caption:
@@ -25110,7 +25248,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin's containers are dispatched from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu (Bengaluru office: Electronic City); the company keeps no depot, yard or branch in Bilekahalli or the localities around it. The quotation for each unit fixes what you receive: its size, grade and condition, its inside and door-opening measurements, any shelving, racks, drawers, reel supports, lighting, ventilation, insulation or locks, the hire terms where it is rented, and the way it reaches your site, is lifted off and, after a hire, taken back. Stock varies, and no delivery date or time is promised. Unless an approved specification says otherwise, a container is not offered as moisture-proof, climate-controlled or anti-static, carries no temperature or humidity promise, and is not offered for storing or charging batteries, for battery acid or electrolyte, or for scrap batteries. All five pictures are illustrative images; none was taken in Bilekahalli, and none shows a delivered or fitted unit, CCTV equipment, door phones, inverters, UPS units or batteries. Volumes are approximate. CCTV and video door phone installers and inverter and UPS dealers are named as examples of possible uses, not as customers or completed projects, and the localities named mark the area we accept enquiries from; they are not confirmed delivery addresses. The notes on electronics, batteries, electrolyte, charging, fire safety, placement and permissions are general information, not electrical, fire-safety, hazardous-material, legal or engineering advice; follow the manufacturers' instructions, the safety data sheets and the applicable regulations.`,
+    disclaimer: `Portable Office Cabin's containers are dispatched from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu (Bengaluru office: Electronic City); the company keeps no depot, yard or branch in Bilekahalli or the localities around it. The quotation for each unit fixes what you receive: its size, grade and condition, its inside and door-opening measurements, any shelving, racks, drawers, reel supports, lighting, ventilation, insulation or locks, the hire terms where it is rented, and the way it reaches your site, is lifted off and, after a hire, taken back. Stock varies, and no delivery date or time is promised. Unless an approved specification says otherwise, a container is not offered as moisture-proof, climate-controlled or anti-static, carries no temperature or humidity promise, and is not offered for storing or charging batteries, for battery acid or electrolyte, or for scrap batteries. All five pictures are concept views; none was taken in Bilekahalli, and none shows a delivered or fitted unit, CCTV equipment, door phones, inverters, UPS units or batteries. Volumes are approximate. CCTV and video door phone installers and inverter and UPS dealers are named as examples of possible uses, not as customers or completed projects, and the localities named mark the area we accept enquiries from; they are not confirmed delivery addresses. The notes on electronics, batteries, electrolyte, charging, fire safety, placement and permissions are general information, not electrical, fire-safety, hazardous-material, legal or engineering advice; follow the manufacturers' instructions, the safety data sheets and the applicable regulations.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -25211,7 +25349,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a green steel shipping container with closed cargo doors and a corrugated side wall beside a glass-fronted building",
       width: 1200,
       height: 896,
-      caption: "Illustrative render, not a photograph of a unit in KR Puram.",
+      caption: "Concept view, not a photograph of a unit in KR Puram.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-kr-puram/storage-container-empty-interior-kr-puram.webp",
@@ -25219,7 +25357,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1672,
       height: 941,
       caption:
-        "Illustrative empty interior. Zones, shelves, drum chocks and lights are added only when your quotation includes them.",
+        "Concept view: empty interior. Zones, shelves, drum chocks and lights are added only when your quotation includes them.",
     },
 
     h1: "Shipping & Storage Containers in KR Puram",
@@ -25332,7 +25470,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a green shipping container roof on a concrete yard, showing its footprint and the cargo-door end",
           width: 1774,
           height: 887,
-          caption: "Illustrative view from above. Allow space beyond the footprint so the cargo doors can swing fully open.",
+          caption: "Concept view from above. Allow space beyond the footprint so the cargo doors can swing fully open.",
         },
         paragraphs: [
           "A container can stand on private land, in an authorised leased yard or in a building's service area, with the owner's permission. Railway land cannot be used without the necessary lease and permissions, and a container never stands on the road or footpath.",
@@ -25355,7 +25493,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated steel end wall of a green shipping container with corner castings and forklift pockets on a paved yard",
           width: 1452,
           height: 1083,
-          caption: "Illustrative end-wall view. Your quotation lists the inside measurements of the unit offered.",
+          caption: "End-wall concept view. Your quotation lists the inside measurements of the unit offered.",
         },
         table: {
           caption:
@@ -25376,7 +25514,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of a green shipping container with four vertical locking bars, handles and a central lockbox",
           width: 1452,
           height: 1083,
-          caption: "Illustrative close-up of four locking bars and a central lockbox. Which padlock or lock is included is stated in your quotation.",
+          caption: "Concept view: close-up of four locking bars and a central lockbox. Which padlock or lock is included is stated in your quotation.",
         },
         paragraphs: [
           "A one-trip container has carried goods across the sea once and is close to new. A cargo-worthy container has seen more voyages but is still strong enough to be shipped with cargo inside. A wind-and-watertight container no longer travels by sea; it is graded only on keeping weather out, which is all a static store needs.",
@@ -25506,7 +25644,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin operates from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and an office in Electronic City, Bengaluru. It does not run a yard, depot or branch in KR Puram. Every container depends on stock at the time of order; its dimensions, grade, condition, fittings (zones, shelves, drum supports, lights, power points, locks), any hire terms and the transport, unloading and collection are fixed only by its written quotation, and neither a delivery date nor vehicle access is promised. All five pictures are illustrative renders of a single container; none was photographed in KR Puram or shows a delivered or fitted unit. Portable Office Cabin has no connection with Indian Railways or with any telecom operator or internet provider, and KR Puram railway station is mentioned only to locate the area. Parcel consolidators, transporters and network contractors are described as typical users, not as customers or past jobs, and the localities listed show where enquiries are welcome rather than confirmed delivery points. Notes on consignments, restricted cargo, cable drums, equipment, batteries, site access and placement are general guidance, not legal, regulatory, safety or engineering advice.`,
+    disclaimer: `Portable Office Cabin operates from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and an office in Electronic City, Bengaluru. It does not run a yard, depot or branch in KR Puram. Every container depends on stock at the time of order; its dimensions, grade, condition, fittings (zones, shelves, drum supports, lights, power points, locks), any hire terms and the transport, unloading and collection are fixed only by its written quotation, and neither a delivery date nor vehicle access is promised. All five pictures are concept views of a single container; none was photographed in KR Puram or shows a delivered or fitted unit. Portable Office Cabin has no connection with Indian Railways or with any telecom operator or internet provider, and KR Puram railway station is mentioned only to locate the area. Parcel consolidators, transporters and network contractors are described as typical users, not as customers or past jobs, and the localities listed show where enquiries are welcome rather than confirmed delivery points. Notes on consignments, restricted cargo, cable drums, equipment, batteries, site access and placement are general guidance, not legal, regulatory, safety or engineering advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -25649,7 +25787,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial equipment and furniture storage: a green steel container with closed double cargo doors and four locking bars, on a paved yard",
       width: 1024,
       height: 1024,
-      caption: "Illustrative catalogue image of a closed container; not a photograph taken on TC Palya Road or of a unit supplied there.",
+      caption: "Catalogue reference image of a closed container; not a photograph taken on TC Palya Road or of a unit supplied there.",
     },
 
     h1: "Shipping & Storage Containers on TC Palya Road",
@@ -25702,7 +25840,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative catalogue image. The clear height and width of the door opening, not the length of the box, decide whether a tall almirah can be carried in upright; both are measured on the unit you are offered.",
+            "Catalogue reference image. The clear height and width of the door opening, not the length of the box, decide whether a tall almirah can be carried in upright; both are measured on the unit you are offered.",
         },
         paragraphs: [
           "Steel furniture manufacturers produce almirahs, wardrobes, storage racks, cots, office cupboards and other metal furniture.",
@@ -25888,7 +26026,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative catalogue image. Platform scales and boxes of test weights put a lot of weight on a small patch of floor, so the floor rating of the unit offered is checked against your heaviest items.",
+            "Catalogue reference image. Platform scales and boxes of test weights put a lot of weight on a small patch of floor, so the floor rating of the unit offered is checked against your heaviest items.",
         },
         paragraphs: [
           "Weighing scale dealers and service centres supply, maintain and repair equipment used by shops, traders, warehouses and other commercial businesses.",
@@ -26072,7 +26210,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative catalogue image of a container on a level concrete base. Whatever the ground, it has to be firm and even under all four corners, with room in front for the doors to swing fully open.",
+            "Catalogue reference image of a container on a level concrete base. Whatever the ground, it has to be firm and even under all four corners, with room in front for the doors to swing fully open.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including approved workshop yards, suitable commercial storage plots, authorised business premises and other permitted private sites.",
@@ -26111,7 +26249,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative catalogue image of a used unit. Rust on the frame, the state of the door seals and the floor are worth checking before a used container is accepted for heavy furniture or scales.",
+            "Catalogue reference image of a used unit. Rust on the frame, the state of the door seals and the floor are worth checking before a used container is accepted for heavy furniture or scales.",
         },
         table: {
           caption:
@@ -26273,7 +26411,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin builds and dispatches its containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has its Bengaluru office in Electronic City; it has no yard, depot, showroom or branch on TC Palya Road or in Anandapura, NRI Layout or Chikkabasavanapura. What a container includes is set by its written quotation alone: inside and door-opening measurements, grade and condition, floor rating, every pad, support, rack, pallet, drawer, case, bay, light, vent, lining, control or lock, any hire period, and the delivery, unloading and collection arrangements. Stock changes, so a date is firm only once that quotation confirms it. Unless an approved specification says so, no container is sold or hired as a workshop for welding, cutting, grinding or painting, as a store for paints, thinners, solvents, gas cylinders or other hazardous products, as a place to charge batteries or to repair, test, verify or calibrate scales, as climate-controlled, humidity-controlled or static-safe, or as rated for any load without limit. Keeping scales or test weights in a container does not establish their accuracy, calibration or legal metrology compliance. The five pictures are illustrative images from Portable Office Cabin's existing catalogue; none was taken on TC Palya Road or shows a delivered or fitted unit or anyone's furniture or equipment. Capacities in cubic metres are rough guides, not payload ratings. Steel furniture manufacturers, weighing scale dealers and service centres are named as possible users, not as customers or completed jobs, and a locality listed here is one we take enquiries from, not a confirmed delivery point. Notes on heavy furniture, paints, cylinders, batteries, electronics, test weights, placement and permits are general guidance, not legal, metrology, electrical, fire-safety or engineering advice; manufacturers' instructions and the requirements of the relevant authorities come first.`,
+    disclaimer: `Portable Office Cabin builds and dispatches its containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has its Bengaluru office in Electronic City; it has no yard, depot, showroom or branch on TC Palya Road or in Anandapura, NRI Layout or Chikkabasavanapura. What a container includes is set by its written quotation alone: inside and door-opening measurements, grade and condition, floor rating, every pad, support, rack, pallet, drawer, case, bay, light, vent, lining, control or lock, any hire period, and the delivery, unloading and collection arrangements. Stock changes, so a date is firm only once that quotation confirms it. Unless an approved specification says so, no container is sold or hired as a workshop for welding, cutting, grinding or painting, as a store for paints, thinners, solvents, gas cylinders or other hazardous products, as a place to charge batteries or to repair, test, verify or calibrate scales, as climate-controlled, humidity-controlled or static-safe, or as rated for any load without limit. Keeping scales or test weights in a container does not establish their accuracy, calibration or legal metrology compliance. The five pictures are reference images from Portable Office Cabin's existing catalogue; none was taken on TC Palya Road or shows a delivered or fitted unit or anyone's furniture or equipment. Capacities in cubic metres are rough guides, not payload ratings. Steel furniture manufacturers, weighing scale dealers and service centres are named as possible users, not as customers or completed jobs, and a locality listed here is one we take enquiries from, not a confirmed delivery point. Notes on heavy furniture, paints, cylinders, batteries, electronics, test weights, placement and permits are general guidance, not legal, metrology, electrical, fire-safety or engineering advice; manufacturers' instructions and the requirements of the relevant authorities come first.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -26395,7 +26533,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for wholesale inventory storage: a green steel container with its double cargo doors closed by four locking bars, standing on a concrete slab",
       width: 800,
       height: 800,
-      caption: "Illustrative image of a shipping container from our catalogue. It was not photographed in Shigehalli and is not a delivered unit.",
+      caption: "Reference image of a shipping container from our catalogue. It was not photographed in Shigehalli and is not a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Shigehalli",
@@ -26451,7 +26589,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image. Fast-selling lines are best kept near the doors, with slow movers, bulky play sets and the returns section towards the far end.",
+            "Reference image. Fast-selling lines are best kept near the doors, with slow movers, bulky play sets and the returns section towards the far end.",
         },
         paragraphs: [
           "Toy wholesalers supply products to retailers, gift shops, online sellers and other commercial customers.",
@@ -26581,7 +26719,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image. Every carton passes through the door opening, so leave a clear aisle behind it and lift heavy dinner-set boxes onto the lowest shelves.",
+            "Reference image. Every carton passes through the door opening, so leave a clear aisle behind it and lift heavy dinner-set boxes onto the lowest shelves.",
         },
         paragraphs: [
           "Crockery and tableware wholesalers handle dinner sets, plates, bowls, mugs, serveware, cutlery and other products supplied to shops, hotels, restaurants and commercial customers.",
@@ -26736,7 +26874,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image. Firm, level ground matters as much as the road in: a full load of crockery cartons is heavy, so the base is agreed before anything is set down.",
+            "Reference image. Firm, level ground matters as much as the road in: a full load of crockery cartons is heavy, so the base is agreed before anything is set down.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, such as commercial storage yards, suitable wholesale premises, authorised godown compounds and other permitted private plots.",
@@ -26774,7 +26912,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image. A longer unit only helps if it can reach the site and be unloaded, and its floor rating, not its volume, decides how much heavy stock it can take.",
+            "Reference image. A longer unit only helps if it can reach the site and be unloaded, and its floor rating, not its volume, decides how much heavy stock it can take.",
         },
         table: {
           caption:
@@ -26803,7 +26941,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Plain grey steel container with closed double cargo doors and corrugated side walls, standing on a weathered concrete yard",
           width: 800,
           height: 800,
-          caption: "Illustrative image. Whether a unit is new or used, and its grade, are priced alongside the size, the fittings and the delivery.",
+          caption: "Reference image. Whether a unit is new or used, and its grade, are priced alongside the size, the fittings and the delivery.",
         },
         paragraphs: ["Container pricing depends on:"],
         bullets: [
@@ -26925,7 +27063,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers are supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; it has no yard, depot, showroom or branch in Shigehalli or Seegehalli. Each unit's internal and door-opening sizes, grade and condition, floor-loading limit, fittings (shelves, racks, pallets, bins, lights, vents, insulation or locks), hire terms where it is rented, and its delivery, unloading and collection are set by the written quotation. Stock changes, so a delivery date holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as climate-controlled, humidity-controlled, fire-rated or theft-proof, none is supplied as a place to charge batteries, and no promise is made that fragile stock will arrive or stay unbroken. The six pictures are illustrative images from our existing catalogue imagery, not photographs taken in Shigehalli; none shows a delivered or fitted unit, toys or tableware. Volumes are approximate and are not payload ratings. Toy and crockery wholesalers are named as possible uses, not as customers or completed projects, and the locality named shows where enquiries are accepted, not a confirmed delivery address. Notes on batteries, fragile goods, stacking, fire safety, placement and permissions are general information, not safety, legal or engineering advice; follow the manufacturers' instructions and the requirements of the authorities concerned.`,
+    disclaimer: `Containers are supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; it has no yard, depot, showroom or branch in Shigehalli or Seegehalli. Each unit's internal and door-opening sizes, grade and condition, floor-loading limit, fittings (shelves, racks, pallets, bins, lights, vents, insulation or locks), hire terms where it is rented, and its delivery, unloading and collection are set by the written quotation. Stock changes, so a delivery date holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as climate-controlled, humidity-controlled, fire-rated or theft-proof, none is supplied as a place to charge batteries, and no promise is made that fragile stock will arrive or stay unbroken. The six pictures are reference images from our existing catalogue imagery, not photographs taken in Shigehalli; none shows a delivered or fitted unit, toys or tableware. Volumes are approximate and are not payload ratings. Toy and crockery wholesalers are named as possible uses, not as customers or completed projects, and the locality named shows where enquiries are accepted, not a confirmed delivery address. Notes on batteries, fragile goods, stacking, fire safety, placement and permissions are general information, not safety, legal or engineering advice; follow the manufacturers' instructions and the requirements of the authorities concerned.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -27065,7 +27203,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 2336,
       height: 1760,
       caption:
-        "Illustrative render supplied for this page, not a photograph of a container delivered in Channasandra.",
+        "Concept view supplied for this page, not a photograph of a container delivered in Channasandra.",
     },
 
     h1: "Shipping & Storage Containers in Channasandra",
@@ -27110,7 +27248,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of a container's closed end wall. Paper packaging and garments need dry conditions, and a standard container is not automatically humidity-controlled.",
+            "Concept view of a container's closed end wall. Paper packaging and garments need dry conditions, and a standard container is not automatically humidity-controlled.",
         },
         paragraphs: [
           "Corporate gifting companies supply branded merchandise, employee welcome kits, festive gift packages and promotional products for businesses.",
@@ -27296,7 +27434,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render. Measure your longest pipe and largest fabric roll against the clear door opening and the internal length before choosing a size.",
+            "Concept view. Measure your longest pipe and largest fabric roll against the clear door opening and the internal length before choosing a size.",
         },
         paragraphs: [
           "Tensile structure contractors install fabric-based shade systems for apartment parking areas, walkways, terraces, play areas and other outdoor spaces.",
@@ -27465,7 +27603,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative overhead view of the roof. Plan the spot so that long pipes can be carried straight in once both cargo doors are swung fully open.",
+            "Overhead concept view of the roof. Plan the spot so that long pipes can be carried straight in once both cargo doors are swung fully open.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including contractor yards, permitted commercial plots, authorised office service areas, suitable storage compounds and approved project sites.",
@@ -27663,7 +27801,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers leave from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the Bengaluru office is in Electronic City, and the company has no branch, yard or depot in Channasandra. What you receive is what the written quotation describes: the internal and door-opening dimensions, the grade and condition, the floor, point-load and payload limits, every fitting (shelves, roll holders, side racks, packing tables, bins, lights, vents, insulation, climate control or locks), the hire terms for a rented unit, and the delivery, unloading and collection arrangements. Availability varies, and no delivery date is fixed until the quotation confirms it. A container is not described as moisture-free, humidity- or climate-controlled, fire-rated, food-grade, approved for hazardous materials or fit to work in unless an approved specification says so, and none is supplied for hot work such as welding, cutting or grinding, or for charging batteries. All four images are illustrative renders of one navy-blue container; they were not taken in Channasandra and show no delivered or fitted unit, merchandise, gift kits, fabric or steel. Volumes and the 5.9-metre internal length are approximate and are not payload ratings. Corporate gifting firms and tensile structure installers illustrate the kinds of business that might use a container; they are not customers or finished projects, and the places named show where enquiries come from, not addresses already delivered to. The notes on food, batteries, candles, perfumes, aerosols, sealants, fabric, steel, floor loads, placement and permissions are general guidance only, not safety, legal, insurance or engineering advice: the product makers' instructions and the rules of the relevant authorities take precedence.`,
+    disclaimer: `Containers leave from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the Bengaluru office is in Electronic City, and the company has no branch, yard or depot in Channasandra. What you receive is what the written quotation describes: the internal and door-opening dimensions, the grade and condition, the floor, point-load and payload limits, every fitting (shelves, roll holders, side racks, packing tables, bins, lights, vents, insulation, climate control or locks), the hire terms for a rented unit, and the delivery, unloading and collection arrangements. Availability varies, and no delivery date is fixed until the quotation confirms it. A container is not described as moisture-free, humidity- or climate-controlled, fire-rated, food-grade, approved for hazardous materials or fit to work in unless an approved specification says so, and none is supplied for hot work such as welding, cutting or grinding, or for charging batteries. All four images are concept views of one navy-blue container; they were not taken in Channasandra and show no delivered or fitted unit, merchandise, gift kits, fabric or steel. Volumes and the 5.9-metre internal length are approximate and are not payload ratings. Corporate gifting firms and tensile structure installers illustrate the kinds of business that might use a container; they are not customers or finished projects, and the places named show where enquiries come from, not addresses already delivered to. The notes on food, batteries, candles, perfumes, aerosols, sealants, fabric, steel, floor loads, placement and permissions are general guidance only, not safety, legal, insurance or engineering advice: the product makers' instructions and the rules of the relevant authorities take precedence.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -27753,7 +27891,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a cream steel shipping container with closed cargo doors and locking bars on a paved forecourt",
       width: 1200,
       height: 896,
-      caption: "Exterior render for illustration; the unit you're offered is described in its quotation.",
+      caption: "Concept view. Exterior render for illustration; the unit you're offered is described in its quotation.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-kanakapura-road/storage-container-empty-interior-kanakapura-road.webp",
@@ -27761,7 +27899,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1672,
       height: 941,
       caption:
-        "Empty interior, shown for illustration. Any shelving, racks, cable stands or vents are added only when they appear in your quotation.",
+        "Concept view. Empty interior, shown for illustration. Any shelving, racks, cable stands or vents are added only when they appear in your quotation.",
     },
 
     h1: "Shipping & Storage Containers Along Kanakapura Road",
@@ -27816,7 +27954,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of a cream shipping container with four vertical locking bars, handles and a lockbox at the centre",
           width: 1448,
           height: 1086,
-          caption: "Cargo doors with locking bars and a central lockbox (render). Which locks come with your unit is stated in its quotation.",
+          caption: "Cargo doors with locking bars and a central lockbox (concept view). Which locks come with your unit is stated in its quotation.",
         },
         paragraphs: [
           "New homes along Kanakapura Road usually start with a borewell. Drilling contractors, pump installers and water-system teams work from site to site with heavy, valuable equipment that needs a secure base nearby.",
@@ -27842,7 +27980,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a cream shipping container roof on a paved yard",
           width: 1774,
           height: 887,
-          caption: "Roof seen from above (render). Leave clear space around the container so the doors open fully and it can be unloaded safely.",
+          caption: "Roof seen from above (concept view). Leave clear space around the container so the doors open fully and it can be unloaded safely.",
         },
         paragraphs: [
           "Containers must sit on private land with the owner's permission, such as your own yard, a project yard or a leased plot, never on the road or the service lane. Plots further out along Kanakapura Road are usually larger and easier to reach, so a 40 ft container is sometimes possible there. On compact plots closer to the city, a 20 ft unit is usually more practical.",
@@ -27865,7 +28003,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated end wall of a cream shipping container with corner castings and forklift pockets on a paved yard",
           width: 1448,
           height: 1086,
-          caption: "End wall with forklift pockets (render). Request current photos of the specific unit, including its floor, roof and door seals.",
+          caption: "End wall with forklift pockets (concept view). Request current photos of the specific unit, including its floor, roof and door seals.",
         },
         table: {
           caption:
@@ -28074,7 +28212,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Three-quarter view of a charcoal-grey steel shipping container with locking bars on its double cargo doors and a glazed side door, on a paved yard with low planters",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of the exterior; it is not a container delivered in Banashankari.",
+      caption: "Concept view of the exterior; it is not a container delivered in Banashankari.",
     },
 
     h1: "Shipping & Storage Containers in Banashankari",
@@ -28104,7 +28242,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1816,
           height: 866,
           caption:
-            "Illustrative render of a plain side wall. Small vents like these let air move but do not control heat or humidity; shelving, padded sections or insulation are added only where your quotation lists them.",
+            "Concept view of a plain side wall. Small vents like these let air move but do not control heat or humidity; shelving, padded sections or insulation are added only where your quotation lists them.",
         },
         paragraphs: [
           "Gombe Habba, also called Bombe Habba (and Golu in Tamil households), is an important festive tradition in Karnataka, where families arrange dolls and decorative displays during Navaratri.",
@@ -28210,7 +28348,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1802,
           height: 872,
           caption:
-            "Illustrative render, shown empty. A personnel door, windows, lighting and shelving are fit-out options priced in the quotation; a plain storage container has cargo doors only.",
+            "Concept view, shown empty. A personnel door, windows, lighting and shelving are fit-out options priced in the quotation; a plain storage container has cargo doors only.",
         },
         paragraphs: [
           "Kirana stores and provision shops in Banashankari often operate from compact commercial premises.",
@@ -28287,7 +28425,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1799,
           height: 874,
           caption:
-            "Illustrative render from above. Allow space beyond the footprint for the crane's lift and for the cargo doors to swing fully open.",
+            "Concept view from above. Allow space beyond the footprint for the crane's lift and for the cargo doors to swing fully open.",
         },
         paragraphs: [
           "Shipping containers may be placed on suitable private commercial premises, yards or other authorised sites.",
@@ -28529,7 +28667,7 @@ export const CITY_PAGES: CityPage[] = [
    * page/Shivamogga, Machenahalli, Nidige, Karnataka/cabin (1–5).webp", 1200×896 and 1451×1084 ×4, no
    * EXIF / XMP / ICC metadata), copied byte-for-byte to descriptive names. They show one
    * charcoal-grey 20 ft dry container. Alt text describes each render without a place name, every
-   * image carries an "illustrative render" caption, and the disclaimer says none is a photograph of
+   * image carries an "concept view" caption, and the disclaimer says none is a photograph of
    * a container in Shivamogga.
    *
    * Opts into the CSS-only motion pass (`motion: true`) and the Service JSON-LD.
@@ -28554,42 +28692,42 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/shipping-container-shivamogga-machenahalli/20ft-shipping-container.webp",
-      alt: "20 ft steel shipping container with cargo doors, illustrative render: charcoal-grey corrugated side wall, corner castings and two cargo doors with four locking bars, cam handles and a central lockbox, on a paved yard",
+      alt: "20 ft steel shipping container with cargo doors, concept view: charcoal-grey corrugated side wall, corner castings and two cargo doors with four locking bars, cam handles and a central lockbox, on a paved yard",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of a 20 ft dry shipping container. The grade, condition and finish of a supplied container are confirmed in its quotation.",
+        "Concept view of a 20 ft dry shipping container. The grade, condition and finish of a supplied container are confirmed in its quotation.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-shivamogga-machenahalli/shipping-container-roof-view.webp",
-      alt: "Roof of a 20 ft shipping container seen from above, illustrative render: corrugated steel roof panel, top corner castings and the cargo-door end, on a paved yard",
+      alt: "Roof of a 20 ft shipping container seen from above, concept view: corrugated steel roof panel, top corner castings and the cargo-door end, on a paved yard",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render. In the monsoon, check the roof, door seals and drainage regularly: a container that keeps rain out can still collect condensation inside.",
+        "Concept view. In the monsoon, check the roof, door seals and drainage regularly: a container that keeps rain out can still collect condensation inside.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-shivamogga-machenahalli/shipping-container-interior.webp",
-      alt: "Interior of an empty steel shipping container with both cargo doors open, illustrative render: corrugated steel walls and roof and a plywood floor",
+      alt: "Interior of an empty steel shipping container with both cargo doors open, concept view: corrugated steel walls and roof and a plywood floor",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render of an empty, unmodified container interior. Shelving, lining, ventilation and lighting are added only as agreed in the specification.",
+        "Concept view of an empty, unmodified container interior. Shelving, lining, ventilation and lighting are added only as agreed in the specification.",
     },
     gallery: [
       {
         src: "/images/cities/shipping-container-shivamogga-machenahalli/shipping-container-rear-doors.webp",
-        alt: "Shipping container rear doors, illustrative render: two charcoal-grey cargo doors with four vertical locking bars, cam handles, hinges and a central lockbox between the corner castings",
+        alt: "Shipping container rear doors, concept view: two charcoal-grey cargo doors with four vertical locking bars, cam handles, hinges and a central lockbox between the corner castings",
         width: 1451,
         height: 1084,
-        caption: "Rear cargo doors with four locking bars and a central lockbox. Illustrative render.",
+        caption: "Rear cargo doors with four locking bars and a central lockbox. Concept view.",
       },
       {
         src: "/images/cities/shipping-container-shivamogga-machenahalli/20ft-shipping-container-blind-end.webp",
-        alt: "Blind end and side wall of a 20 ft shipping container, illustrative render: corrugated steel end panel between the corner posts, corner castings and the long corrugated side wall",
+        alt: "Blind end and side wall of a 20 ft shipping container, concept view: corrugated steel end panel between the corner posts, corner castings and the long corrugated side wall",
         width: 1451,
         height: 1084,
-        caption: "Blind end and side wall of a 20 ft container. Illustrative render.",
+        caption: "Blind end and side wall of a 20 ft container. Concept view.",
       },
     ],
 
@@ -28892,7 +29030,7 @@ export const CITY_PAGES: CityPage[] = [
     },
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Karnataka office at Electronic City Phase 1, Bengaluru; it does not operate a container yard, depot, workshop or office in Shivamogga, Machenahalli, Nidige or Bhadravathi. Containers are supplied subject to availability: the size, grade, condition, certification and modifications of each unit, and its delivery and unloading arrangements, are confirmed in its quotation, and delivery timelines are not guaranteed. The images on this page are illustrative renders of a representative 20 ft dry shipping container; they are not photographs of a container supplied to, or placed in, Shivamogga or Machenahalli. Dimensions and capacities on this page are approximate; the ratings that apply are those on the specific container's identification plate and documentation. KIADB, the Nidige–Machenahalli Industrial Area and Shivamogga Airport are named only to describe the location; Portable Office Cabin is not affiliated with KIADB, any industrial estate or any airport operator, and the uses and places described here are not clients, completed projects or confirmed delivery areas. Notes on storage, moisture, condensation, food safety, site preparation and permissions are general guidance, not engineering, food-safety or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has its Karnataka office at Electronic City Phase 1, Bengaluru; it does not operate a container yard, depot, workshop or office in Shivamogga, Machenahalli, Nidige or Bhadravathi. Containers are supplied subject to availability: the size, grade, condition, certification and modifications of each unit, and its delivery and unloading arrangements, are confirmed in its quotation, and delivery timelines are not guaranteed. The images on this page are concept views of a representative 20 ft dry shipping container; they are not photographs of a container supplied to, or placed in, Shivamogga or Machenahalli. Dimensions and capacities on this page are approximate; the ratings that apply are those on the specific container's identification plate and documentation. KIADB, the Nidige–Machenahalli Industrial Area and Shivamogga Airport are named only to describe the location; Portable Office Cabin is not affiliated with KIADB, any industrial estate or any airport operator, and the uses and places described here are not clients, completed projects or confirmed delivery areas. Notes on storage, moisture, condensation, food safety, site preparation and permissions are general guidance, not engineering, food-safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -28987,7 +29125,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a terracotta steel shipping container with closed cargo doors, suitable for industrial storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a container for controlled industrial storage.",
+      caption: "Concept view of a container for controlled industrial storage.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-doddanekundi/shipping-container-interior-doddanekundi.webp",
@@ -28995,7 +29133,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1774,
       height: 887,
       caption:
-        "Illustrative empty interior. Zones, racks, cages and labels are fitted only where agreed and quoted for the selected unit.",
+        "Concept view: empty interior. Zones, racks, cages and labels are fitted only where agreed and quoted for the selected unit.",
     },
 
     h1: "Shipping & Storage Containers in Doddanekundi",
@@ -29076,7 +29214,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of the cargo doors and lockbox. Locks, seals and any internal cages are confirmed in the quotation for the selected unit.",
+            "Concept view of the cargo doors and lockbox. Locks, seals and any internal cages are confirmed in the quotation for the selected unit.",
         },
         paragraphs: [
           "Offices along the Outer Ring Road refresh their laptops, desktops, monitors and servers regularly. Old equipment doesn't disappear on its own: it waits to be collected by an authorised disposal or recycling partner. In the meantime, every device that holds data is a security risk if it goes missing.",
@@ -29115,7 +29253,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a terracotta shipping container roof on a paved concrete yard",
           width: 1774,
           height: 887,
-          caption: "Illustrative overhead view. Plan a firm, level footprint with clearance for the cargo doors and for unloading.",
+          caption: "Overhead concept view. Plan a firm, level footprint with clearance for the cargo doors and for unloading.",
         },
         paragraphs: [
           "Containers must sit on private land with the owner's permission: your unit's yard in the industrial area, an approved service area on a campus, or a leased plot, never the road or the footpath. Doddanekundi's roads are busy, so the delivery timing is planned after a route check.",
@@ -29153,7 +29291,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated steel end wall of a terracotta shipping container with corner castings, on a paved courtyard",
           width: 1448,
           height: 1086,
-          caption: "Illustrative render of the end wall. Before accepting a unit, check recent photos of its walls, roof, floor and door seals.",
+          caption: "Concept view of the end wall. Before accepting a unit, check recent photos of its walls, roof, floor and door seals.",
         },
         paragraphs: [
           "A one-trip container has carried a single load since it was built, so it is usually the cleanest and best-kept option. A cargo-worthy container is a used unit still sound enough to carry cargo by sea. A wind-and-watertight unit has left shipping service but is graded to keep out wind and rain, which suits general storage more than sensitive stock.",
@@ -29302,7 +29440,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers are supplied by Portable Office Cabin from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or branch in Doddanekundi. Units are offered subject to availability, and the quotation for each sets out its size, grade, condition and internal dimensions, any racks, cages, labels, seals, locks, vents or environmental controls, any rental terms, and the delivery, lifting and collection arrangements; no delivery date or crane access is guaranteed. No container or fit-out described here is certified for aerospace, quality-system, environmental-control or data-security purposes, and supplying a container does not include data destruction, e-waste collection or recycling. The five images are illustrative renders of one container, not photographs taken in Doddanekundi or of a fitted or delivered unit. The suppliers and offices described are examples of uses, not clients or past projects, and the places named describe where enquiries are welcome, not confirmed delivery points; the HAL airport is named only to describe the location, and Portable Office Cabin is not affiliated with Hindustan Aeronautics Limited or any airport operator. Guidance on quality systems, storage conditions, data security, batteries, e-waste, lifting and placement is general information, not legal, safety, quality-assurance or engineering advice.`,
+    disclaimer: `Containers are supplied by Portable Office Cabin from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or branch in Doddanekundi. Units are offered subject to availability, and the quotation for each sets out its size, grade, condition and internal dimensions, any racks, cages, labels, seals, locks, vents or environmental controls, any rental terms, and the delivery, lifting and collection arrangements; no delivery date or crane access is guaranteed. No container or fit-out described here is certified for aerospace, quality-system, environmental-control or data-security purposes, and supplying a container does not include data destruction, e-waste collection or recycling. The five images are concept views of one container, not photographs taken in Doddanekundi or of a fitted or delivered unit. The suppliers and offices described are examples of uses, not clients or past projects, and the places named describe where enquiries are welcome, not confirmed delivery points; the HAL airport is named only to describe the location, and Portable Office Cabin is not affiliated with Hindustan Aeronautics Limited or any airport operator. Guidance on quality systems, storage conditions, data security, batteries, e-waste, lifting and placement is general information, not legal, safety, quality-assurance or engineering advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -29349,12 +29487,12 @@ export const CITY_PAGES: CityPage[] = [
    * Images: four owner-dropped webp renders ("public/images/Marathahalli shipping container city
    * page/Marathahalli ORR shipping and storage container/cabin (1–4).webp": 600×448 and 1452×1083 ×3,
    * no EXIF/XMP/ICC), copied with descriptive names and a truthful XMP dc:title/dc:description
-   * ("Illustrative render of…") added losslessly: the VP8 bitstream is untouched and the decoded
+   * ("Concept view of…") added losslessly: the VP8 bitstream is untouched and the decoded
    * pixels are identical. Only the exterior matches a slot in the owner's image table, and it is the
    * hero (the owner's alt text and render caption) and the social preview. The side wall, cargo doors
    * and lined interior match none of the other slots (work-zone barriers, boxed stock, archive racks,
    * sports racks), so those slot filenames and alts are not used. They carry their own descriptive
-   * alt text and an "illustrative render" caption, and no alt text names a place.
+   * alt text and an "concept view" caption, and no alt text names a place.
    * The hero is 600 px wide, narrower than the 672 px frame, so the template caps it at its own width
    * (the interior image's narrow rule).
    *
@@ -29415,14 +29553,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container with double cargo doors",
       width: 600,
       height: 448,
-      caption: "Illustrative shipping container exterior for commercial storage.",
+      caption: "Reference image: shipping container exterior for commercial storage.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-marathahalli-orr/marathahalli-orr-shipping-container-side-wall.webp",
       alt: "Corrugated steel side wall of a 20 ft shipping container with two forklift pockets, on a paved yard",
       width: 1452,
       height: 1083,
-      caption: "Illustrative render of the corrugated side wall of a 20 ft shipping container.",
+      caption: "Concept view of the corrugated side wall of a 20 ft shipping container.",
     },
     gallery: [
       {
@@ -29430,7 +29568,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Double cargo doors of a steel shipping container with four locking bars, cam handles and a central lockbox",
         width: 1452,
         height: 1083,
-        caption: "Illustrative render of the cargo doors, with a lockbox between the locking bars. Fittings vary by unit and are listed in the quotation.",
+        caption: "Concept view of the cargo doors, with a lockbox between the locking bars. Fittings vary by unit and are listed in the quotation.",
       },
       {
         src: "/images/cities/shipping-container-marathahalli-orr/marathahalli-orr-shipping-container-lined-interior.webp",
@@ -29438,7 +29576,7 @@ export const CITY_PAGES: CityPage[] = [
         width: 1452,
         height: 1083,
         caption:
-          "Illustrative render of a lined interior with lighting and power points. These are specification options confirmed in the quotation, not standard fittings.",
+          "Concept view of a lined interior with lighting and power points. These are specification options confirmed in the quotation, not standard fittings.",
       },
     ],
 
@@ -29787,7 +29925,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for contractor equipment storage: a blue steel unit with closed double cargo doors and silver locking bars, on a paved port quay",
       width: 1408,
       height: 1056,
-      caption: "Illustrative render of a closed container on a port quay; not a photograph taken in Kadubeesanahalli or of a unit supplied there.",
+      caption: "Concept view of a closed container on a port quay; not a photograph taken in Kadubeesanahalli or of a unit supplied there.",
     },
 
     h1: "Shipping & Storage Containers in Kadubeesanahalli",
@@ -29843,7 +29981,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. A shut steel container can get hot inside in strong sun, so the rope and harness makers' storage limits are compared with the actual unit before any life-safety kit goes in.",
+            "Concept view. A shut steel container can get hot inside in strong sun, so the rope and harness makers' storage limits are compared with the actual unit before any life-safety kit goes in.",
         },
         paragraphs: [
           "High-rise cleaning teams use specialised equipment to maintain glass façades and elevated building surfaces.",
@@ -30027,7 +30165,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative end view. Forklift pockets are for moving the empty container; how much bagged gravel and sand the floor can carry is confirmed for the actual unit.",
+            "End concept view. Forklift pockets are for moving the empty container; how much bagged gravel and sand the floor can carry is confirmed for the actual unit.",
         },
         paragraphs: [
           "Rainwater harvesting contractors install systems that collect, filter, divert and recharge rainwater at residential and commercial properties.",
@@ -30194,7 +30332,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of a bare interior. Rope bays, pole racks, hose reels, filter shelves and pipe racks are fitted only where your written quotation lists them.",
+            "Concept view of a bare interior. Rope bays, pole racks, hose reels, filter shelves and pipe racks are fitted only where your written quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -30229,7 +30367,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative view from above. The footprint, the swing of the doors and the standing room for the lifting vehicle all have to fit on the plot.",
+            "Concept view from above. The footprint, the swing of the doors and the standing room for the lifting vehicle all have to fit on the plot.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, such as contractor yards, approved commercial storage plots, building service areas with permission and project sites with the developer's authorisation.",
@@ -30439,7 +30577,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin builds and supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its Bengaluru office is in Electronic City; it has no yard, depot, showroom or branch in Kadubeesanahalli, on Kadubeesanahalli Main Road or on the Outer Ring Road. What you receive is what the written quotation describes: internal and door-opening dimensions, grade and condition, floor-loading limits, any rope bays, harness supports, pole or pipe racks, hose reels, shelves, low-level pallet supports, staging bays, lighting, ventilation, insulation or locks, hire terms for a rented unit, and how the unit is delivered, unloaded and collected. Stock changes, so a delivery date is firm only once that quotation confirms it. Unless an approved specification says otherwise, no container is offered as certified or approved storage for rope access or other fall-protection equipment, as a store for cleaning chemicals, fuel, solvent cements or other flammable or hazardous products, as a place to run pressure washers or petrol-powered machines, or as able to carry unlimited weight, and no temperature or humidity figure is promised. Keeping equipment in a container does not replace competent inspection, certification where required, work-at-height procedures, rescue planning or crew training, and it does not show that a rainwater harvesting system meets the rules for a property. The five pictures are illustrative renders of one container, not photographs from Kadubeesanahalli; none shows a delivered or fitted unit or any contractor's equipment. Volumes are approximate and are not a payload rating. Façade cleaning and rainwater harvesting contractors are named as possible uses, not as customers or finished projects, and the localities named show where enquiries are accepted, not confirmed delivery sites. The notes on rope access equipment, cleaning chemicals, filter media, precast components, placement and permissions are general information, not safety, legal or engineering advice; follow the manufacturers', suppliers' and authorities' own instructions.`,
+    disclaimer: `Portable Office Cabin builds and supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its Bengaluru office is in Electronic City; it has no yard, depot, showroom or branch in Kadubeesanahalli, on Kadubeesanahalli Main Road or on the Outer Ring Road. What you receive is what the written quotation describes: internal and door-opening dimensions, grade and condition, floor-loading limits, any rope bays, harness supports, pole or pipe racks, hose reels, shelves, low-level pallet supports, staging bays, lighting, ventilation, insulation or locks, hire terms for a rented unit, and how the unit is delivered, unloaded and collected. Stock changes, so a delivery date is firm only once that quotation confirms it. Unless an approved specification says otherwise, no container is offered as certified or approved storage for rope access or other fall-protection equipment, as a store for cleaning chemicals, fuel, solvent cements or other flammable or hazardous products, as a place to run pressure washers or petrol-powered machines, or as able to carry unlimited weight, and no temperature or humidity figure is promised. Keeping equipment in a container does not replace competent inspection, certification where required, work-at-height procedures, rescue planning or crew training, and it does not show that a rainwater harvesting system meets the rules for a property. The five pictures are concept views of one container, not photographs from Kadubeesanahalli; none shows a delivered or fitted unit or any contractor's equipment. Volumes are approximate and are not a payload rating. Façade cleaning and rainwater harvesting contractors are named as possible uses, not as customers or finished projects, and the localities named show where enquiries are accepted, not confirmed delivery sites. The notes on rope access equipment, cleaning chemicals, filter media, precast components, placement and permissions are general information, not safety, legal or engineering advice; follow the manufacturers', suppliers' and authorities' own instructions.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -30578,7 +30716,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial equipment storage: an olive-green steel unit with closed double cargo doors and locking bars, on a gravel yard beside warehouse sheds",
       width: 1408,
       height: 1056,
-      caption: "Illustrative render of a closed container in a storage yard; not a photograph taken in Munnekollal or of a unit supplied there.",
+      caption: "Concept view of a closed container in a storage yard; not a photograph taken in Munnekollal or of a unit supplied there.",
     },
 
     h1: "Shipping & Storage Containers in Munnekollal",
@@ -30628,7 +30766,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. Once the doors are shut, a steel box holds in whatever moisture goes in with the stock, so bags and carriers are stored only when clean and completely dry.",
+            "Concept view. Once the doors are shut, a steel box holds in whatever moisture goes in with the stock, so bags and carriers are stored only when clean and completely dry.",
         },
         paragraphs: [
           "Tiffin and home-meal delivery services need organised equipment for daily meal distribution.",
@@ -30787,7 +30925,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of the blind end. The two slots at the base take forklift tines when the container is empty; the floor rating that decides how many frames and racks it can hold comes from the unit you are offered.",
+            "Concept view of the blind end. The two slots at the base take forklift tines when the container is empty; the floor rating that decides how many frames and racks it can hold comes from the unit you are offered.",
         },
         paragraphs: [
           "Exhibition and trade-show booth builders manage reusable structures and accessories for conferences, expos and commercial displays.",
@@ -30967,7 +31105,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative render: steel walls and a plywood floor, nothing else. Carrier shelves, bag rails, frame racks or padded panel bays appear in a unit only when the quotation names them.",
+            "Concept view: steel walls and a plywood floor, nothing else. Carrier shelves, bag rails, frame racks or padded panel bays appear in a unit only when the quotation names them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -31003,7 +31141,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative top-down render. On a compact plot, measure the box, the clearance its doors need to open fully and the space a crane truck or tilt-bed needs to set it down.",
+            "Top-down concept view. On a compact plot, measure the box, the clearance its doors need to open fully and the space a crane truck or tilt-bed needs to set it down.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, such as approved commercial storage plots, contractor yards, suitable business properties and permitted project sites.",
@@ -31343,7 +31481,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a red-brown steel shipping container with closed cargo doors, suitable for commercial storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative storage container arrangement for commercial applications.",
+      caption: "Concept view: storage container arrangement for commercial applications.",
     },
 
     h1: "Shipping & Storage Containers in Mahadevapura and on Whitefield Road",
@@ -31404,7 +31542,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative empty interior. Any padded racks, panel racks or hardware bins are specified in the quotation for the unit you choose.",
+            "Concept view: empty interior. Any padded racks, panel racks or hardware bins are specified in the quotation for the unit you choose.",
         },
         paragraphs: [
           "As new apartment complexes around Mahadevapura hand over flats, interior firms move in to fit modular kitchens, wardrobes, TV units and appliances, often in dozens of flats at once. Panels and appliances usually arrive before each flat is ready, and leaving them in parking areas or corridors leads to scratches, damp, damage and missing parts.",
@@ -31444,7 +31582,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of the blind end, which has no doors: gondola runs, counters and glass go in through the cargo doors at the other end, and the floor rating of the unit you are offered decides how much fixture weight it takes.",
+            "Concept view of the blind end, which has no doors: gondola runs, counters and glass go in through the cargo doors at the other end, and the floor rating of the unit you are offered decides how much fixture weight it takes.",
         },
         paragraphs: [
           "Shopfitting contractors install the fixtures used by retail stores, showrooms and commercial outlets, including the shops in and around the malls on Whitefield Road. Their inventory may include gondola shelving, display racks, glass counters, mannequins, cash counters, signage frames and the hardware that holds them together.",
@@ -31623,7 +31761,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative cargo-door view with a central lockbox. A lock slows down casual access to boxed chargers and copper cable; it is not a promise that nothing will be taken, and locks are quoted for the selected unit.",
+            "Concept view: cargo-door view with a central lockbox. A lock slows down casual access to boxed chargers and copper cable; it is not a promise that nothing will be taken, and locks are quoted for the selected unit.",
         },
         paragraphs: [
           "EV charger installation contractors put in charging points at offices, hotels, shopping centres, apartment complexes and commercial car parks. Their equipment may include wall-mounted chargers, charging pedestals, cable drums, electrical protection devices, mounting hardware and bay accessories.",
@@ -31826,7 +31964,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of an orange-red shipping container roof on a concrete yard between yellow painted lines",
           width: 1774,
           height: 887,
-          caption: "Illustrative top view. The container's position, door clearance and unloading space are agreed for each site.",
+          caption: "Top concept view. The container's position, door clearance and unloading space are agreed for each site.",
         },
         paragraphs: [
           "Containers must sit on private land, such as a hotel's service yard, a mall's back-of-house area, a contractor's agreed spot inside an apartment project or a vacant plot, always with the permission of the property owner, builder or association.",
@@ -32115,7 +32253,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or branch in Mahadevapura or on Whitefield Road. Every unit is subject to availability. Its quotation states the size, grade, condition and internal dimensions, the floor-loading limit, any racks, fixture bays, glass supports, cable drum supports, shelves, bins, vents, lighting, insulation, locks or lockbox, any rental term, and how delivery, unloading and collection are arranged; no delivery date, time window or vehicle access is guaranteed. All five images are illustrative renders, not photographs taken in Mahadevapura or on Whitefield Road or of a delivered or fitted unit, and none shows hotel, banquet, maintenance, interior, shop-fixture or EV charging stock. The hotels, malls, banquet halls, apartment projects, contractors, shopfitters and EV charger installers described are examples of uses, not clients or completed projects, and the localities and roads named show where enquiries are welcome, not confirmed delivery points. No container on this page is offered as an EV charging station, as a store for EV batteries or for hazardous or flammable products, as a place to cut, weld, paint or fabricate, or as rated for unlimited load; storing equipment in one is not an electrical installation certification, and a lock is not a guarantee against theft. Guidance on storing furniture, fixtures, glass, appliances, electrical equipment, paints and chemicals, on placement and on permissions is general information, not safety, legal, electrical or engineering advice; manufacturers' instructions and the relevant authorities' requirements come first.`,
+    disclaimer: `Portable Office Cabin supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or branch in Mahadevapura or on Whitefield Road. Every unit is subject to availability. Its quotation states the size, grade, condition and internal dimensions, the floor-loading limit, any racks, fixture bays, glass supports, cable drum supports, shelves, bins, vents, lighting, insulation, locks or lockbox, any rental term, and how delivery, unloading and collection are arranged; no delivery date, time window or vehicle access is guaranteed. All five images are concept views, not photographs taken in Mahadevapura or on Whitefield Road or of a delivered or fitted unit, and none shows hotel, banquet, maintenance, interior, shop-fixture or EV charging stock. The hotels, malls, banquet halls, apartment projects, contractors, shopfitters and EV charger installers described are examples of uses, not clients or completed projects, and the localities and roads named show where enquiries are welcome, not confirmed delivery points. No container on this page is offered as an EV charging station, as a store for EV batteries or for hazardous or flammable products, as a place to cut, weld, paint or fabricate, or as rated for unlimited load; storing equipment in one is not an electrical installation certification, and a lock is not a guarantee against theft. Guidance on storing furniture, fixtures, glass, appliances, electrical equipment, paints and chemicals, on placement and on permissions is general information, not safety, legal, electrical or engineering advice; manufacturers' instructions and the relevant authorities' requirements come first.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -32170,6 +32308,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Chennai — teal corrugated-steel portable office cabin with a navy-blue steel frame and corner fittings, a cream steel door under a wall lamp and two grilled windows with drip hoods, standing in a concrete factory yard",
       width: 1376,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-chennai/container-office-in-chennai-aerial-view.webp",
@@ -32177,13 +32316,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1024,
       height: 1024,
       caption:
-        "Roof and perimeter frame from above. On coastal and monsoon sites, joints, drainage and coatings should be specified before fabrication.",
+        "Reference image. Roof and perimeter frame from above. On coastal and monsoon sites, joints, drainage and coatings should be specified before fabrication.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-chennai/container-office-in-chennai-interior.webp",
       alt: "Container office in Chennai — optionally furnished interior: wood-finish wall panels, LED ceiling panels, a desk with a laptop and desk lamp, office chairs, a drawer unit, sliding windows and an open door to the yard",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -32191,12 +32331,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Chennai — front elevation of the teal portable office cabin: a central cream steel door with a latch and wall lamp between two grilled windows under steel drip hoods, on a navy-blue base frame",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-chennai/container-office-in-chennai-end-view.webp",
         alt: "Container office in Chennai — blank end wall of the teal cabin: vertical corrugated cladding inside the navy-blue steel frame, with corner fittings at the top and bottom corners",
         width: 1136,
         height: 848,
+        caption: "Reference image",
       },
     ],
 
@@ -32538,19 +32680,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container offices in Bidar — charcoal-grey corrugated-steel container office with corner castings, two lockable steel doors with door closers and black-framed two-pane windows along the side and in the end wall, standing on a paved forecourt beside planters and trees",
       width: 1344,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-bidar/container-office-in-bidar-aerial-view.webp",
       alt: "Container offices in Bidar — aerial view of the charcoal-grey container office showing its ribbed steel roof, two doors and side windows, placed on a paved courtyard among trees and planters",
       width: 1344,
       height: 768,
-      caption: "Roofing and drainage are specified for Bidar's monsoon rains.",
+      caption: "Reference image. Roofing and drainage are specified for Bidar's monsoon rains.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-bidar/container-office-in-bidar-interior.webp",
       alt: "Container offices in Bidar — optionally furnished container office interior: dark-grey corrugated walls, a ribbed ceiling with LED track spotlights, windows with blinds, a long wood-top desk with a laptop and monitor, grey task chairs, a second desk at the far end, wood-and-black storage shelving with files and wood-look flooring",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -32558,12 +32702,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container offices in Bidar — straight-on side elevation of the charcoal-grey container office: a lockable steel door at each end and two black-framed windows between them",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-bidar/container-office-in-bidar-side-view.webp",
         alt: "Container offices in Bidar — three-quarter view of the charcoal-grey container office from the other corner, showing a large window in the end wall, a central door and the side windows",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -32887,24 +33033,25 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/container-office-in-yadgir/container-office-in-yadgir-exterior.webp",
-      alt: "Container office in Yadgir — illustrative render of a charcoal-grey corrugated-steel container office with a glazed double door on the end wall, a long ribbon window and a glazed side door, on a paved forecourt with solar path lights",
+      alt: "Container office in Yadgir — reference image of a charcoal-grey corrugated-steel container office with a glazed double door on the end wall, a long ribbon window and a glazed side door, on a paved forecourt with solar path lights",
       width: 1200,
       height: 896,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-yadgir/container-office-in-yadgir-aerial-view.webp",
       alt: "Container office in Yadgir — aerial view of the charcoal-grey container office showing its flat roof inside a raised edge, with the ribbon window and glazed door along one side, on a paved pad surrounded by lawn and planting",
       width: 1200,
       height: 896,
-      caption: "The dark finish shown is one colour option; a light-coloured exterior finish helps reduce heat absorption.",
+      caption: "Reference image. The dark finish shown is one colour option; a light-coloured exterior finish helps reduce heat absorption.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-yadgir/container-office-in-yadgir-interior.webp",
-      alt: "Container office in Yadgir — illustrative render of an optionally furnished interior with one dark corrugated feature wall, light grey finished walls, LED ceiling panels, a four-desk workstation cluster with monitors and office chairs, a storage unit, wood-look flooring and glazed doors",
+      alt: "Container office in Yadgir — reference image of an optionally furnished interior with one dark corrugated feature wall, light grey finished walls, LED ceiling panels, a four-desk workstation cluster with monitors and office chairs, a storage unit, wood-look flooring and glazed doors",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
@@ -32912,6 +33059,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Yadgir — rear of the charcoal-grey container office: a solid steel door in the end wall, and a louvred vent and a small wall-mounted box on the long side",
         width: 1200,
         height: 896,
+        caption: "Reference image",
       },
     ],
 
@@ -33099,7 +33247,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office, yard or service partner in Yadgir district; delivery, unloading and placement are arranged for each project, and delivery timelines are not guaranteed. Purchase and rental options are subject to unit availability. The exterior and interior images on this page are illustrative renders of Portable Office Cabin's container office design, shown in one colour option and with an optionally furnished interior; they are not photographs of installations in Yadgir. Actual cabin colours, materials and finishes depend on the approved specifications for each order. Towns, project types and sectors are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any industrial area, canal or irrigation project, railway, government department, school or hostel in the district, and entry to any such premises is subject to that facility's own permissions. Notes on heat, soils, foundations, dust, ventilation and drainage are general guidance, not engineering advice; the base, insulation and cooling for a specific site are confirmed in the approved quotation and drawing.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office, yard or service partner in Yadgir district; delivery, unloading and placement are arranged for each project, and delivery timelines are not guaranteed. Purchase and rental options are subject to unit availability. The exterior and interior images on this page are reference images of Portable Office Cabin's container office design, shown in one colour option and with an optionally furnished interior; they are not photographs of installations in Yadgir. Actual cabin colours, materials and finishes depend on the approved specifications for each order. Towns, project types and sectors are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any industrial area, canal or irrigation project, railway, government department, school or hostel in the district, and entry to any such premises is subject to that facility's own permissions. Notes on heat, soils, foundations, dust, ventilation and drainage are general guidance, not engineering advice; the base, insulation and cooling for a specific site are confirmed in the approved quotation and drawing.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -33141,7 +33289,7 @@ export const CITY_PAGES: CityPage[] = [
    * steel doors and a five-pane ribbon window. Because the page is about Kalaburagi's summer heat, the
    * feature caption points at the optional heat-reflective roof coating. The interior render shows exposed
    * corrugated walls and ceiling, so the customOutro says standard units have finished panels and an insulated
-   * ceiling; its alt text says "illustrative render" and it carries the visible caption Bagalkot uses for the
+   * ceiling; its alt text says "reference image" and it carries the visible caption Bagalkot uses for the
    * same case. Owner review (2026-10-16): the disclaimer says every image, exterior and interior, is an
    * illustrative render, and that actual colours, materials and finishes depend on the approved specifications.
    *
@@ -33166,21 +33314,22 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Kalaburagi — charcoal-black corrugated-steel container office with two lockable steel doors, a five-pane ribbon window and an end-wall window, standing on a paved forecourt",
       width: 1344,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/container-office-in-kalaburagi/container-office-in-kalaburagi-aerial-view.webp",
       alt: "Container office in Kalaburagi — aerial view of the charcoal-black container office showing its corrugated steel roof, the two doors and the ribbon window along one side, on a paved forecourt beside a hedge",
       width: 1344,
       height: 768,
-      caption: "Heat-reflective roof coating is an option.",
+      caption: "Reference image. Heat-reflective roof coating is an option.",
     },
     interiorImage: {
       src: "/images/cities/container-office-in-kalaburagi/container-office-in-kalaburagi-interior.webp",
-      alt: "Container office in Kalaburagi — illustrative render of an optionally furnished interior with dark exposed corrugated walls and ceiling, a wall-mounted desk with laptops and office chairs along a large window, two lounge chairs, shelving, a pendant light and wood-look flooring",
+      alt: "Container office in Kalaburagi — reference image of an optionally furnished interior with dark exposed corrugated walls and ceiling, a wall-mounted desk with laptops and office chairs along a large window, two lounge chairs, shelving, a pendant light and wood-look flooring",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied wall, ceiling and floor finishes follow the approved specification.",
+        "Reference image, shown with optional furniture. Supplied wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
@@ -33188,12 +33337,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Kalaburagi — straight-on side elevation of the charcoal-black container office: a flush side panel, a five-pane ribbon window and a steel entrance door with a door closer",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/container-office-in-kalaburagi/container-office-in-kalaburagi-end-view.webp",
         alt: "Container office in Kalaburagi — blank end wall of the charcoal-black container office, a corrugated steel panel between the corner posts and corner castings",
         width: 1344,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -33437,7 +33588,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office, yard or service partner in Kalaburagi district; delivery, unloading and placement are arranged for each project, and delivery timelines are not guaranteed. Purchase and rental options are subject to unit availability. The exterior and interior images on this page are illustrative renders of Portable Office Cabin's standard container office design, shown in one colour option and with an optionally furnished interior in an exposed corrugated finish; they are not photographs of installations in Kalaburagi. Actual cabin colours, materials and finishes depend on the approved specifications for each order. Industrial areas, roads, towns, industries and project types are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any cement plant, mine, quarry, dal mill, industrial estate, developer, utility, university, hospital, government department or public-sector undertaking in the district, and entry to any such premises is subject to that facility's own permissions. Notes on temperatures, soils, foundations, dust and drainage are general guidance, not engineering advice; the base, anchoring, insulation and cooling for a specific site are confirmed in the approved quotation and drawing.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and does not operate a factory, office, yard or service partner in Kalaburagi district; delivery, unloading and placement are arranged for each project, and delivery timelines are not guaranteed. Purchase and rental options are subject to unit availability. The exterior and interior images on this page are reference images of Portable Office Cabin's standard container office design, shown in one colour option and with an optionally furnished interior in an exposed corrugated finish; they are not photographs of installations in Kalaburagi. Actual cabin colours, materials and finishes depend on the approved specifications for each order. Industrial areas, roads, towns, industries and project types are named only to describe delivery locations and typical uses; Portable Office Cabin is not affiliated with any cement plant, mine, quarry, dal mill, industrial estate, developer, utility, university, hospital, government department or public-sector undertaking in the district, and entry to any such premises is subject to that facility's own permissions. Notes on temperatures, soils, foundations, dust and drainage are general guidance, not engineering advice; the base, anchoring, insulation and cooling for a specific site are confirmed in the approved quotation and drawing.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -33495,20 +33646,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Container office in Chitradurga — design render of a white corrugated-steel container office above a blue base band, with a steel door with a keypad lock and small canopy between two aluminium sliding windows, louvred vents and corner lifting lugs",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/products/container-office-1.webp",
       alt: "Container office in Chitradurga — design render from above of the white and blue container office, showing its corrugated steel roof, the lifting lugs at each corner, the door and two sliding windows",
       width: 1024,
       height: 1024,
-      caption: "On open, exposed sites, ask for engineered anchoring.",
+      caption: "Reference image. On open, exposed sites, ask for engineered anchoring.",
     },
     interiorImage: {
       src: "/images/products/container-office-4.webp",
       alt: "Container office in Chitradurga — finished cabin interior with light wood-grain wall panels, a wood-finish feature wall and ceiling section, wood-look flooring, ceiling fans and roller blinds over two windows",
       width: 1024,
       height: 1024,
-      caption: "Finished wall and ceiling panels, wood-look flooring and fans. Finishes are chosen for each order.",
+      caption: "Reference image. Finished wall and ceiling panels, wood-look flooring and fans. Finishes are chosen for each order.",
     },
     gallery: [
       {
@@ -33516,12 +33668,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Container office in Chitradurga — design render, three-quarter view of the white and blue container office with its end wall, steel door and two aluminium sliding windows",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/products/container-office-2.webp",
         alt: "Container office in Chitradurga — design render of the windowed side and corrugated end wall of the white and blue container office, with louvred vents below the roof line",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -33845,6 +33999,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Villa construction in Bangalore — front elevation of a G+1 villa with car porch, stone-clad plinth and timber louvre screen",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/villa-construction-company-bangalore/villa-construction-company-bangalore-aerial-terrace.webp",
@@ -33852,13 +34007,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1024,
       height: 1024,
       caption:
-        "The roof is not left over at the end — terrace garden, solar panels, tank positions and the fall for drainage are all set while the slab is still being designed.",
+        "Reference image. The roof is not left over at the end — terrace garden, solar panels, tank positions and the fall for drainage are all set while the slab is still being designed.",
     },
     interiorImage: {
       src: "/images/cities/villa-construction-company-bangalore/villa-construction-company-bangalore-living-room.webp",
       alt: "Double-height villa living room with stone feature wall, cove lighting and sliding glazing onto the garden",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -33866,12 +34022,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Three-quarter street view of a G+1 villa in Bangalore showing the porch, entrance steps and first-floor glazing",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/villa-construction-company-bangalore/villa-construction-company-bangalore-study-room.webp",
         alt: "Ground-floor study in a Bangalore villa with full-height glazing to the side garden and built-in timber storage",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -34182,6 +34340,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Labour camp setup in Bangalore — overview of a complete workers' camp: G+2 dormitory block with external stairs, catering and mess hall, covered recreation area, administration and welfare office, workshop and maintenance store, bus parking and a fenced gate",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/labour-camp-setup-bangalore/labour-camp-setup-bangalore-site-view.webp",
@@ -34189,13 +34348,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1024,
       height: 1024,
       caption:
-        "Dormitory blocks, site office and stores laid out on one plan: block spacing, stair positions and the service runs are fixed on the drawing before the first unit is fabricated.",
+        "Reference image. Dormitory blocks, site office and stores laid out on one plan: block spacing, stair positions and the service runs are fixed on the drawing before the first unit is fabricated.",
     },
     interiorImage: {
       src: "/images/cities/labour-camp-setup-bangalore/labour-camp-setup-bangalore-dormitory-interior.webp",
       alt: "Labour camp setup in Bangalore — inside a dormitory block: double-tier bunk beds, steel lockers, a wall-mounted desk, mesh-screened windows and an attached shower and toilet, with lighting and cable tray already fitted",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -34203,36 +34363,42 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Labour camp setup in Bangalore — G+2 dormitory block with external steel stairs and covered walkways on each floor, workers on the balconies and site vehicles in the yard",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/labour-camp-setup-bangalore/labour-camp-setup-bangalore-roof-structure.webp",
         alt: "Labour camp setup in Bangalore — G+2 dormitory block exterior above a labelled view of the roof structure: lightweight steel rafters, steel purlins and insulated roof panels",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/labour-camp-setup-bangalore/labour-camp-setup-bangalore-g1-dormitory-block.webp",
         alt: "Labour camp setup in Bangalore — G+1 workers' dormitory block with a blue steel frame, external staircase, first-floor walkway, mesh-screened windows and brick entrance steps, signed Block-1",
         width: 1080,
         height: 1080,
+        caption: "Reference image",
       },
       {
         src: "/images/products/labor-hutments-aerial.webp",
         alt: "Labour camp setup in Bangalore — single-storey row of white insulated-panel dormitory units on a raised concrete plinth, each with its own door and window",
         width: 800,
         height: 800,
+        caption: "Reference image",
       },
       {
         src: "/images/products/workmen-accommodation-g1-main.webp",
         alt: "Labour camp setup in Bangalore — G+1 stacked accommodation units with first-floor walkways, external steps and yard lighting masts",
         width: 800,
         height: 800,
+        caption: "Reference image",
       },
       {
         src: "/images/products/portable-toilet-block-4unit-front.webp",
         alt: "Labour camp setup in Bangalore — four-seater portable toilet block with individually numbered rest-room doors",
         width: 800,
         height: 800,
+        caption: "Reference image",
       },
     ],
 
@@ -34587,6 +34753,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Design visualisation of a G+1 house seen straight on: white rendered walls with dark stone-clad panels between full-height windows, a first-floor balcony behind a glass balustrade, a recessed dark entrance door and a paved driveway between clipped hedges",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/house-construction-contractor-services-in-electronic-city-bangalore/house-construction-electronic-city-aerial-plot-view.webp",
@@ -34594,13 +34761,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1024,
       height: 1024,
       caption:
-        "What the plot leaves you once the setbacks are taken off — the driveway, the boundary wall, where the house can actually sit — is settled on the plan long before the first column is cast. It is also why the site visit comes before any number.",
+        "Reference image. What the plot leaves you once the setbacks are taken off — the driveway, the boundary wall, where the house can actually sit — is settled on the plan long before the first column is cast. It is also why the site visit comes before any number.",
     },
     interiorImage: {
       src: "/images/cities/house-construction-contractor-services-in-electronic-city-bangalore/house-construction-electronic-city-bedroom-terrace.webp",
       alt: "Interior visualisation of a first-floor bedroom looking through a full-height sliding glass door onto a covered terrace with two armchairs, with recessed ceiling downlights, a built-in desk at a side window and a fitted wardrobe",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -34608,12 +34776,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Garden elevation of the same house with the upper floor cantilevered over an outdoor kitchen and seating area, full-height sliding glazing to the living room, and a swimming pool with sun loungers alongside",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/house-construction-contractor-services-in-electronic-city-bangalore/house-construction-electronic-city-corner-elevation.webp",
         alt: "Three-quarter corner view of the same G+1 house showing the front and side elevations together, the cantilevered upper floor over a recessed entrance porch and the curved paved driveway",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -34908,6 +35078,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Building contractor in Neeladri Road, Neeladri Nagar — design visualisation of a two-storey house with a rendered white facade, terracotta eaves course, first-floor balconies and a paved driveway",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/building-contractor-neeladri-road-neeladri-nagar/building-contractor-neeladri-road-aerial-plot.webp",
@@ -34915,13 +35086,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1024,
       height: 1024,
       caption:
-        "How much of a plot you can actually build on is decided by setbacks and the width of the approach, not by the site area on the sale deed. That is the first thing we measure.",
+        "Reference image. How much of a plot you can actually build on is decided by setbacks and the width of the approach, not by the site area on the sale deed. That is the first thing we measure.",
     },
     interiorImage: {
       src: "/images/cities/building-contractor-neeladri-road-neeladri-nagar/building-contractor-neeladri-road-living-dining.webp",
       alt: "Building contractor in Neeladri Road, Neeladri Nagar — interior design visualisation of an open living and dining space with full-height sliding glazing, a straight-flight staircase and a polished floor",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
@@ -34929,12 +35101,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Building contractor in Neeladri Road, Neeladri Nagar — corner design visualisation of a two-storey house showing the covered car porch and the boundary landscaping",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
       {
         src: "/images/cities/building-contractor-neeladri-road-neeladri-nagar/building-contractor-neeladri-road-upper-corridor.webp",
         alt: "Building contractor in Neeladri Road, Neeladri Nagar — interior design visualisation of a first-floor corridor lit by a glazed wall, with the stair void behind a slim metal balustrade",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -35249,20 +35423,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Portable cabin manufacturers in Hosur — front view of an MS portable cabin with a corrugated steel shell, glazed double doors under a small canopy, two dark-framed windows and a sign frame on the roof, raised on a steel stand",
       width: 800,
       height: 800,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/products/ms-portable-cabin-angle.webp",
       alt: "Portable cabin manufacturers in Hosur — three-quarter view of the MS portable cabin on its steel stand, showing a large side window, the door canopy and the base frame",
       width: 800,
       height: 800,
-      caption: "Fabricated, wired and finished before it leaves the factory.",
+      caption: "Reference image. Fabricated, wired and finished before it leaves the factory.",
     },
     interiorImage: {
       src: "/images/products/ms-portable-cabin-interior.webp",
       alt: "Portable cabin manufacturers in Hosur — inside an MS portable cabin: wood-finish wall panels, a white panelled ceiling with LED lights, wood-look flooring, glazed double doors and a desk with a chair and drawer unit",
       width: 800,
       height: 800,
-      caption: "Interior finishes and furniture are set in each order's specification.",
+      caption: "Reference image. Interior finishes and furniture are set in each order's specification.",
     },
     gallery: [
       {
@@ -35270,12 +35445,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Portable cabin manufacturers in Hosur — design render of a guard security cabin with large windows on both sides of a glazed door and a desk inside",
         width: 800,
         height: 800,
+        caption: "Reference image",
       },
       {
         src: "/images/products/portable-toilet-block-4unit-right-angle.webp",
         alt: "Portable cabin manufacturers in Hosur — design render of a four-unit portable toilet block with four numbered doors along one side",
         width: 800,
         height: 800,
+        caption: "Reference image",
       },
     ],
 
@@ -35579,30 +35756,33 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-vasanthapura-industrial-area/portable-cabin-vasanthapura-industrial-area-front.webp",
-      alt: "Portable cabin in Vasanthapura Industrial Area — illustrative render of a container-style portable cabin with white corrugated walls, a charcoal lower band, a steel door with an outdoor light and two windows with security grilles, on a gravel site",
+      alt: "Portable cabin in Vasanthapura Industrial Area — reference image of a container-style portable cabin with white corrugated walls, a charcoal lower band, a steel door with an outdoor light and two windows with security grilles, on a gravel site",
       width: 1168,
       height: 880,
+      caption: "Reference image",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-vasanthapura-industrial-area/portable-cabin-vasanthapura-industrial-area-office-interior.webp",
-      alt: "Portable cabin in Vasanthapura — illustrative render of an optionally furnished office interior with wood-look wall and ceiling panels, a desk with a laptop, a mesh office chair, built-in cabinets and shelves, black-framed windows, a linear ceiling light and a grey floor",
+      alt: "Portable cabin in Vasanthapura — concept view of an optionally furnished office interior with wood-look wall and ceiling panels, a desk with a laptop, a mesh office chair, built-in cabinets and shelves, black-framed windows, a linear ceiling light and a grey floor",
       width: 1600,
       height: 1205,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Concept view, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-vasanthapura-industrial-area/portable-cabin-vasanthapura-industrial-area-long-side.webp",
-        alt: "Portable cabin in Vasanthapura — illustrative render of the cabin's plain long side, white corrugated walls above a charcoal lower band, standing on supports on a gravel site",
+        alt: "Portable cabin in Vasanthapura — concept view of the cabin's plain long side, white corrugated walls above a charcoal lower band, standing on supports on a gravel site",
         width: 1600,
         height: 1205,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-vasanthapura-industrial-area/portable-cabin-vasanthapura-industrial-area-aerial-view.webp",
-        alt: "Portable cabin in Vasanthapura — illustrative aerial view of the cabin's white corrugated roof, with window hoods along one long side, on open ground",
+        alt: "Portable cabin in Vasanthapura — aerial concept view of the cabin's white corrugated roof, with window hoods along one long side, on open ground",
         width: 1200,
         height: 904,
+        caption: "Concept view",
       },
     ],
 
@@ -35805,7 +35985,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Vasanthapura. Delivery, unloading and placement are arranged for each project, placement time and the base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability. The sizes, layouts, materials, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Vasanthapura. The localities named are mentioned only as delivery enquiry locations, not as clients, completed projects or confirmed delivery areas. Notes on insulation, heat and site preparation are general guidance, not engineering advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Vasanthapura. Delivery, unloading and placement are arranged for each project, placement time and the base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability. The sizes, layouts, materials, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Vasanthapura. The localities named are mentioned only as delivery enquiry locations, not as clients, completed projects or confirmed delivery areas. Notes on insulation, heat and site preparation are general guidance, not engineering advice.",
   },
 
 
@@ -35877,29 +36057,32 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-kolar/portable-cabin-kolar-front-elevation.webp",
-      alt: "Portable cabin in Kolar — illustrative render of a cream container-style portable cabin with ribbed steel walls, a charcoal lower band, two black-framed sliding windows and a panelled entrance door, standing on concrete blocks with a three-step stair on a paved yard",
+      alt: "Portable cabin in Kolar — concept view of a cream container-style portable cabin with ribbed steel walls, a charcoal lower band, two black-framed sliding windows and a panelled entrance door, standing on concrete blocks with a three-step stair on a paved yard",
       width: 1600,
       height: 1200,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-kolar/portable-cabin-kolar-roof-view.webp",
-      alt: "Portable cabin in Kolar — illustrative top-down view of the cream ribbed-steel cabin roof, its door-side windows and the stair, on a paved yard",
+      alt: "Portable cabin in Kolar — top-down reference image of the cream ribbed-steel cabin roof, its door-side windows and the stair, on a paved yard",
       width: 1536,
       height: 1024,
-      caption: "Built off-site, transported to your location and placed on prepared supports.",
+      caption: "Reference image. Built off-site, transported to your location and placed on prepared supports.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-kolar/portable-cabin-kolar-interior.webp",
-      alt: "Portable cabin in Kolar — illustrative render of an optionally furnished office interior with plywood-finish wall panels, a panelled door, two black-framed sliding windows, recessed ceiling lights, a desk with a monitor, a second desk with shelving, office chairs and wood-look flooring",
+      alt: "Portable cabin in Kolar — reference image of an optionally furnished office interior with plywood-finish wall panels, a panelled door, two black-framed sliding windows, recessed ceiling lights, a desk with a monitor, a second desk with shelving, office chairs and wood-look flooring",
       width: 1168,
       height: 880,
+      caption: "Reference image",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-kolar/portable-cabin-kolar-side-elevation.webp",
-        alt: "Portable cabin in Kolar — illustrative side elevation of the cream container-style cabin showing the plain ribbed long wall, the charcoal lower band and the concrete block supports on a paved yard",
+        alt: "Portable cabin in Kolar — side-elevation concept view of the cream container-style cabin showing the plain ribbed long wall, the charcoal lower band and the concrete block supports on a paved yard",
         width: 1600,
         height: 1200,
+        caption: "Concept view",
       },
     ],
 
@@ -36075,7 +36258,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Kolar or elsewhere in Kolar district. Delivery, unloading and placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability and minimum rental terms. The sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved drawing, specification and quotation for each order, and connected or multi-cabin layouts are subject to structural design. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other build types look different, and the images are not photographs of installations in Kolar. Kolar Gold Fields, the industrial areas, market yards, hospitals, schools, road projects and layouts, and the other places named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on land use, farm storage, occupancy, accessibility, insulation and ventilation are general guidance, not engineering, legal or regulatory advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Bengaluru; it does not operate a factory, workshop, yard or service partner in Kolar or elsewhere in Kolar district. Delivery, unloading and placement are arranged for each project, placement time and the supporting base depend on the site, and delivery timelines are not guaranteed. Rental is subject to availability and minimum rental terms. The sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved drawing, specification and quotation for each order, and connected or multi-cabin layouts are subject to structural design. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other build types look different, and the images are not photographs of installations in Kolar. Kolar Gold Fields, the industrial areas, market yards, hospitals, schools, road projects and layouts, and the other places named here are mentioned only to describe the region, delivery enquiry locations and typical uses, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on land use, farm storage, occupancy, accessibility, insulation and ventilation are general guidance, not engineering, legal or regulatory advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -36156,36 +36339,39 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-krishnagiri-industrial-area/portable-cabin-krishnagiri-industrial-area-three-quarter-view.webp",
-      alt: "Portable cabins in Krishnagiri Industrial Area — illustrative three-quarter render of a container-style portable cabin with beige corrugated walls over a charcoal lower band, a lockable steel door under a small canopy with a wall lamp, and two grilled windows with sun hoods, standing on steel feet on a paved yard",
+      alt: "Portable cabins in Krishnagiri Industrial Area — three-quarter concept view of a container-style portable cabin with beige corrugated walls over a charcoal lower band, a lockable steel door under a small canopy with a wall lamp, and two grilled windows with sun hoods, standing on steel feet on a paved yard",
       width: 1600,
       height: 1205,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-krishnagiri-industrial-area/portable-cabin-krishnagiri-industrial-area-interior.webp",
-      alt: "Portable cabins in Krishnagiri Industrial Area — illustrative render of an optionally furnished site office interior with three desks and monitors, mesh office chairs, a white shelving unit, light grey wall panels, recessed ceiling lights, two windows and wood-look flooring",
+      alt: "Portable cabins in Krishnagiri Industrial Area — reference image of an optionally furnished site office interior with three desks and monitors, mesh office chairs, a white shelving unit, light grey wall panels, recessed ceiling lights, two windows and wood-look flooring",
       width: 1168,
       height: 880,
-      caption: "Illustrative render, shown with optional furniture. Supplied finishes and fittings follow the approved specification.",
+      caption: "Reference image, shown with optional furniture. Supplied finishes and fittings follow the approved specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-krishnagiri-industrial-area/portable-cabin-krishnagiri-industrial-area-top-view.webp",
-      alt: "Portable cabins in Krishnagiri Industrial Area — illustrative plan-view render of the container-style cabin from above, showing the beige corrugated roof, the door canopy and the window hoods, on a paved apron beside a lawn and a road",
+      alt: "Portable cabins in Krishnagiri Industrial Area — plan-view concept view of the container-style cabin from above, showing the beige corrugated roof, the door canopy and the window hoods, on a paved apron beside a lawn and a road",
       width: 1600,
       height: 1205,
-      caption: "Illustrative render seen from above. A camp layout is planned around each plot and confirmed in the proposed drawing.",
+      caption: "Concept view seen from above. A camp layout is planned around each plot and confirmed in the proposed drawing.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-krishnagiri-industrial-area/portable-cabin-krishnagiri-industrial-area-front-elevation.webp",
-        alt: "Portable cabins in Krishnagiri Industrial Area — illustrative door-side elevation of the container-style cabin: a steel door under a canopy with a wall lamp, two grilled windows with sun hoods, beige corrugated walls over a charcoal lower band, on steel feet",
+        alt: "Portable cabins in Krishnagiri Industrial Area — door-side-elevation concept view of the container-style cabin: a steel door under a canopy with a wall lamp, two grilled windows with sun hoods, beige corrugated walls over a charcoal lower band, on steel feet",
         width: 1600,
         height: 1205,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-krishnagiri-industrial-area/portable-cabin-krishnagiri-industrial-area-side-elevation.webp",
-        alt: "Portable cabins in Krishnagiri Industrial Area — illustrative elevation of the cabin's opposite long side with two grilled windows under sun hoods, beige corrugated walls over a charcoal lower band and corner castings, on steel feet",
+        alt: "Portable cabins in Krishnagiri Industrial Area — elevation concept view of the cabin's opposite long side with two grilled windows under sun hoods, beige corrugated walls over a charcoal lower band and corner castings, on steel feet",
         width: 1600,
         height: 1205,
+        caption: "Concept view",
       },
     ],
 
@@ -36384,7 +36570,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Areas We Serve", href: "/cities-we-serve" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a separate office, yard or service partner in Krishnagiri town or its industrial areas. Delivery, lifting and placement are arranged for each order, and delivery dates are not guaranteed. Rental is subject to availability. The cabin types, sizes, panels, insulation, electrical fittings, finishes and other items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and cabins for food-related, laboratory or multi-cabin camp use are subject to the agreed specification, design and approvals. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other build types look different, and the images are not photographs of installations in Krishnagiri. The industries, premises and towns named here describe the region, typical uses and delivery enquiry locations, not clients, completed projects or confirmed delivery areas. Notes on ventilation, electrical installation, drainage, camp planning and maintenance are general guidance, not engineering, food-safety or legal advice; final site connections should be made by a qualified electrician.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a separate office, yard or service partner in Krishnagiri town or its industrial areas. Delivery, lifting and placement are arranged for each order, and delivery dates are not guaranteed. Rental is subject to availability. The cabin types, sizes, panels, insulation, electrical fittings, finishes and other items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and cabins for food-related, laboratory or multi-cabin camp use are subject to the agreed specification, design and approvals. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other build types look different, and the images are not photographs of installations in Krishnagiri. The industries, premises and towns named here describe the region, typical uses and delivery enquiry locations, not clients, completed projects or confirmed delivery areas. Notes on ventilation, electrical installation, drainage, camp planning and maintenance are general guidance, not engineering, food-safety or legal advice; final site connections should be made by a qualified electrician.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -36448,30 +36634,33 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-perundurai/portable-cabin-perundurai-exterior.webp",
-      alt: "Portable cabin in Perundurai — illustrative render of a container-style portable cabin with white corrugated walls, a navy frame, a door with an outdoor light and two grilled windows under navy hoods, on a concrete yard",
+      alt: "Portable cabin in Perundurai — concept view of a container-style portable cabin with white corrugated walls, a navy frame, a door with an outdoor light and two grilled windows under navy hoods, on a concrete yard",
       width: 1024,
       height: 1024,
+      caption: "Concept view",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-perundurai/portable-cabin-perundurai-office-interior.webp",
-      alt: "Portable cabin in Perundurai — illustrative render of an optionally furnished office interior with light wood-look wall and ceiling panels, a desk with a laptop and lamp, a black office chair, a ladder bookshelf, grilled windows with navy frames and a grey plank floor",
+      alt: "Portable cabin in Perundurai — concept view of an optionally furnished office interior with light wood-look wall and ceiling panels, a desk with a laptop and lamp, a black office chair, a ladder bookshelf, grilled windows with navy frames and a grey plank floor",
       width: 1024,
       height: 1024,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Concept view, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-perundurai/portable-cabin-perundurai-front-view.webp",
-        alt: "Portable cabin in Perundurai — illustrative front elevation of the cabin, a door with an outdoor light and two grilled windows on the long side, white corrugated walls in a navy frame, on supports",
+        alt: "Portable cabin in Perundurai — front-elevation concept view of the cabin, a door with an outdoor light and two grilled windows on the long side, white corrugated walls in a navy frame, on supports",
         width: 1024,
         height: 1024,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-perundurai/portable-cabin-perundurai-roof-view.webp",
-        alt: "Portable cabin in Perundurai — illustrative raised view showing the cabin's navy corrugated roof, the door and grilled windows, on a concrete yard beside a lawn",
+        alt: "Portable cabin in Perundurai — raised concept view showing the cabin's navy corrugated roof, the door and grilled windows, on a concrete yard beside a lawn",
         width: 1024,
         height: 1024,
+        caption: "Concept view",
       },
     ],
 
@@ -36651,7 +36840,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Perundurai or Erode district. Delivery, unloading and placement are arranged for each project, the base depends on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Perundurai. SIPCOT and the SIPCOT Perundurai industrial park are independent organisations with which Portable Office Cabin is not affiliated; they, the businesses described and the towns named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any estate is subject to its own permissions. Notes on insulation, heat and site preparation are general guidance, not engineering advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Perundurai or Erode district. Delivery, unloading and placement are arranged for each project, the base depends on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are concept views of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Perundurai. SIPCOT and the SIPCOT Perundurai industrial park are independent organisations with which Portable Office Cabin is not affiliated; they, the businesses described and the towns named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any estate is subject to its own permissions. Notes on insulation, heat and site preparation are general guidance, not engineering advice.",
   },
 
   /* ───────────────────────────────────────────────────────────────────────────
@@ -36721,29 +36910,32 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-tiruvallur/portable-cabin-tiruvallur-exterior.webp",
-      alt: "Portable cabin in Tiruvallur — illustrative render of a grey corrugated container-style portable cabin with a black frame, a steel entrance door under a hood and grilled windows, raised on concrete blocks on a cleared industrial plot",
+      alt: "Portable cabin in Tiruvallur — concept view of a grey corrugated container-style portable cabin with a black frame, a steel entrance door under a hood and grilled windows, raised on concrete blocks on a cleared industrial plot",
       width: 1408,
       height: 1056,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-tiruvallur/portable-cabin-tiruvallur-roof-view.webp",
-      alt: "Portable cabin in Tiruvallur — illustrative top-down view of the cabin's grey corrugated roof and corner castings, on a cleared plot surrounded by vegetation",
+      alt: "Portable cabin in Tiruvallur — top-down reference image of the cabin's grey corrugated roof and corner castings, on a cleared plot surrounded by vegetation",
       width: 1536,
       height: 1024,
-      caption: "Roof drainage and sealed joints are important parts of the cabin specification.",
+      caption: "Reference image. Roof drainage and sealed joints are important parts of the cabin specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-tiruvallur/portable-cabin-tiruvallur-interior.webp",
-      alt: "Portable cabin in Tiruvallur — illustrative render of an optionally furnished office interior with light panelled walls and ceiling, two dark desks with black mesh chairs, a computer, a laptop, a printer and storage cabinets, a notice board, a linear ceiling light, white grilled windows and wood-look flooring",
+      alt: "Portable cabin in Tiruvallur — concept view of an optionally furnished office interior with light panelled walls and ceiling, two dark desks with black mesh chairs, a computer, a laptop, a printer and storage cabinets, a notice board, a linear ceiling light, white grilled windows and wood-look flooring",
       width: 1408,
       height: 1056,
+      caption: "Concept view",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-tiruvallur/portable-cabin-tiruvallur-side-view.webp",
-        alt: "Portable cabin in Tiruvallur — illustrative view of the long side of the grey cabin with two grilled windows under small hoods, on concrete blocks on a gravel plot",
+        alt: "Portable cabin in Tiruvallur — concept view of the long side of the grey cabin with two grilled windows under small hoods, on concrete blocks on a gravel plot",
         width: 1408,
         height: 1056,
+        caption: "Concept view",
       },
     ],
 
@@ -36912,7 +37104,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Tiruvallur or Tiruvallur district. Delivery, unloading, lifting and placement are arranged for each project; the base and supports depend on the site, foundation and civil work are quoted separately, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, connected or combined cabins are subject to structural design, and any fire classification depends on the certified products specified and does not by itself establish the fire performance of a complete cabin. First-aid, welfare and other regulated uses are subject to the requirements confirmed by the customer's responsible safety or compliance team. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished office interior; other designs look different, and the images are not photographs of installations in Tiruvallur. The towns, industrial areas and places named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on insulation, drainage, waterlogging, supports, electrical work and site preparation are general guidance, not engineering, electrical or safety advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Tiruvallur or Tiruvallur district. Delivery, unloading, lifting and placement are arranged for each project; the base and supports depend on the site, foundation and civil work are quoted separately, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, connected or combined cabins are subject to structural design, and any fire classification depends on the certified products specified and does not by itself establish the fire performance of a complete cabin. First-aid, welfare and other regulated uses are subject to the requirements confirmed by the customer's responsible safety or compliance team. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished office interior; other designs look different, and the images are not photographs of installations in Tiruvallur. The towns, industrial areas and places named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on insulation, drainage, waterlogging, supports, electrical work and site preparation are general guidance, not engineering, electrical or safety advice.",
   },
 
   /* ─────────────────────────────────────────────────────────────────
@@ -36966,7 +37158,7 @@ export const CITY_PAGES: CityPage[] = [
    * Images: four owner-dropped webp renders ("public/images/Kancheepuram district and Kundrathur city
    * page/Kancheepuram district and Kundrathur/cabin (1–4).webp": 1200×896 and 1451×1084 ×3; no EXIF /
    * XMP / ICC), copied under descriptive names with a truthful XMP dc:title / dc:description
-   * ("Illustrative render of…") added losslessly; the decoded pixels are identical and no camera, GPS,
+   * ("Concept view or reference image of…") added losslessly; the decoded pixels are identical and no camera, GPS,
    * date, project or customer data is added. They show one dark grey prefabricated cabin (three-quarter
    * view, front, window side) and one office interior. Two of the brief's slots match and use its file
    * names and captions: the exterior hero (alt text corrected: no entrance steps are shown) and the
@@ -37008,21 +37200,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Dark grey prefabricated office cabin with sliding windows and an entrance door",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable cabin design for industrial sites.",
+      caption: "Concept view: portable cabin design for industrial sites.",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-kancheepuram-district/kundrathur-portable-cabin-window-side-view.webp",
       alt: "The same prefabricated cabin from its window side, with ribbed wall panels and lifting points at the roof corners",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render of the same cabin from its window side. Window positions are agreed during layout review.",
+      caption: "Concept view of the same cabin from its window side. Window positions are agreed during layout review.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-kancheepuram-district/kundrathur-portable-cabin-office-interior.webp",
       alt: "Cabin office interior with a desk, computer monitor, office chair, two visitor chairs and low storage cabinets",
       width: 1451,
       height: 1084,
-      caption: "Illustrative office layout render. Furniture, storage and electrical points are fitted only as itemised in the quotation.",
+      caption: "Concept view: office layout render. Furniture, storage and electrical points are fitted only as itemised in the quotation.",
     },
     gallery: [
       {
@@ -37030,7 +37222,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Portable office cabin with windows and a front door",
         width: 1451,
         height: 1084,
-        caption: "Illustrative construction site office design.",
+        caption: "Concept view: construction site office design.",
       },
     ],
 
@@ -37184,7 +37376,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Kundrathur or elsewhere in Kancheepuram district. Narrow widths, AC provision, UPS space, specialist supports, environmental controls, rental units and relocation are quoted for each requirement, and the itemised quotation sets out the cabin’s size, construction and fittings and who is responsible for transport, unloading, placement, the base and utility connections. No cabin is represented as a metrology laboratory or as meeting any measurement, calibration, environmental or other standard; whether a cabin suits inspection or measurement work is assessed by the customer with its equipment supplier. Delivery dates are estimates, not guarantees. The four images are illustrative renders of one prefabricated cabin design and an office interior; they are not photographs from Kundrathur, Mangadu or Kovur and do not show a supplied unit. Portable Office Cabin is not affiliated with any industrial estate, engineering supplier, contractor, apartment developer, school or clinic in the area, and the localities named show where enquiries are welcome, not customers, completed installations or confirmed delivery locations. Guidance on placement, access, bases, utilities, inspection rooms and environmental requirements is general information, not engineering, legal or regulatory advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Kundrathur or elsewhere in Kancheepuram district. Narrow widths, AC provision, UPS space, specialist supports, environmental controls, rental units and relocation are quoted for each requirement, and the itemised quotation sets out the cabin’s size, construction and fittings and who is responsible for transport, unloading, placement, the base and utility connections. No cabin is represented as a metrology laboratory or as meeting any measurement, calibration, environmental or other standard; whether a cabin suits inspection or measurement work is assessed by the customer with its equipment supplier. Delivery dates are estimates, not guarantees. The four images are concept views of one prefabricated cabin design and an office interior; they are not photographs from Kundrathur, Mangadu or Kovur and do not show a supplied unit. Portable Office Cabin is not affiliated with any industrial estate, engineering supplier, contractor, apartment developer, school or clinic in the area, and the localities named show where enquiries are welcome, not customers, completed installations or confirmed delivery locations. Guidance on placement, access, bases, utilities, inspection rooms and environmental requirements is general information, not engineering, legal or regulatory advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -37265,29 +37457,32 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-gummidipoondi/portable-cabin-gummidipoondi-front-elevation.webp",
-      alt: "Portable cabin in Gummidipoondi — illustrative render of a beige container-style portable cabin with ribbed steel walls, a brown frame and lower band, a steel door with an outdoor light under a small hood, and two grilled windows under brown hoods, on a gravel yard",
+      alt: "Portable cabin in Gummidipoondi — concept view of a beige container-style portable cabin with ribbed steel walls, a brown frame and lower band, a steel door with an outdoor light under a small hood, and two grilled windows under brown hoods, on a gravel yard",
       width: 1408,
       height: 1056,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-gummidipoondi/portable-cabin-gummidipoondi-roof-view.webp",
-      alt: "Portable cabin in Gummidipoondi — illustrative top-down view of the beige ribbed-steel cabin roof with brown corner fittings, the door and the two grilled windows, on a gravel yard",
+      alt: "Portable cabin in Gummidipoondi — top-down reference image of the beige ribbed-steel cabin roof with brown corner fittings, the door and the two grilled windows, on a gravel yard",
       width: 1408,
       height: 939,
-      caption: "Transport, unloading, placement and utility connections are arranged within the confirmed scope.",
+      caption: "Reference image. Transport, unloading, placement and utility connections are arranged within the confirmed scope.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-gummidipoondi/portable-cabin-gummidipoondi-office-interior.webp",
-      alt: "Portable cabin in Gummidipoondi — illustrative render of an optionally furnished office interior with wood-finish wall and ceiling panels, two grilled windows, two desks with a laptop and a monitor, mesh office chairs, a tall storage cabinet, drawer units and dark plank flooring",
+      alt: "Portable cabin in Gummidipoondi — concept view of an optionally furnished office interior with wood-finish wall and ceiling panels, two grilled windows, two desks with a laptop and a monitor, mesh office chairs, a tall storage cabinet, drawer units and dark plank flooring",
       width: 1408,
       height: 1056,
+      caption: "Concept view",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-gummidipoondi/portable-cabin-gummidipoondi-side-elevation.webp",
-        alt: "Portable cabin in Gummidipoondi — illustrative side elevation of the beige container-style cabin showing two grilled windows under brown hoods, the brown frame and lower band, on a gravel yard",
+        alt: "Portable cabin in Gummidipoondi — side-elevation concept view of the beige container-style cabin showing two grilled windows under brown hoods, the brown frame and lower band, on a gravel yard",
         width: 1408,
         height: 1056,
+        caption: "Concept view",
       },
     ],
 
@@ -37497,7 +37692,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Pappankuppam, Gummidipoondi or elsewhere in Tiruvallur district. Delivery, unloading and placement are arranged for each project, the base, supports and anchoring depend on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, coatings, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected or multi-cabin layouts are subject to structural design. No cabin is described as cyclone-proof or flood-proof; wind ratings, flood risk, occupancy, fire safety and sanitation requirements are assessed for each project and confirmed by the customer's responsible project team. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Gummidipoondi. SIPCOT and the SIPCOT Gummidipoondi industrial estate are independent organisations with which Portable Office Cabin is not affiliated; they, the industrial, logistics and port premises described and the towns named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any estate, yard or port premises is subject to its own permissions and procedures. Notes on corrosion, wind, drainage, insulation and site preparation are general guidance, not engineering, legal or regulatory advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Pappankuppam, Gummidipoondi or elsewhere in Tiruvallur district. Delivery, unloading and placement are arranged for each project, the base, supports and anchoring depend on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, coatings, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected or multi-cabin layouts are subject to structural design. No cabin is described as cyclone-proof or flood-proof; wind ratings, flood risk, occupancy, fire safety and sanitation requirements are assessed for each project and confirmed by the customer's responsible project team. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Gummidipoondi. SIPCOT and the SIPCOT Gummidipoondi industrial estate are independent organisations with which Portable Office Cabin is not affiliated; they, the industrial, logistics and port premises described and the towns named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any estate, yard or port premises is subject to its own permissions and procedures. Notes on corrosion, wind, drainage, insulation and site preparation are general guidance, not engineering, legal or regulatory advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -37571,38 +37766,41 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-cheyyar/portable-cabin-cheyyar-exterior.webp",
-      alt: "Portable cabin in Cheyyar — illustrative render of a container-style portable cabin with white corrugated walls, a charcoal lower band and frame, two grilled windows under hoods and an open steel door, on concrete supports in a gravel yard",
+      alt: "Portable cabin in Cheyyar — concept view of a container-style portable cabin with white corrugated walls, a charcoal lower band and frame, two grilled windows under hoods and an open steel door, on concrete supports in a gravel yard",
       width: 1536,
       height: 1024,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-cheyyar/portable-cabin-cheyyar-roof-view.webp",
-      alt: "Portable cabin in Cheyyar — illustrative view from above of the container-style cabin showing its white corrugated roof, corner castings and two grilled windows on the long side, on a gravel yard beside a lawn",
+      alt: "Portable cabin in Cheyyar — concept view from above of the container-style cabin showing its white corrugated roof, corner castings and two grilled windows on the long side, on a gravel yard beside a lawn",
       width: 1536,
       height: 1024,
       caption:
-        "Illustrative render of one container-style design, seen from above. Roof drainage details, insulation, supports and finishes are confirmed in the approved specification and quotation.",
+        "Concept view of one container-style design, seen from above. Roof drainage details, insulation, supports and finishes are confirmed in the approved specification and quotation.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-cheyyar/portable-cabin-cheyyar-office-interior.webp",
-      alt: "Portable cabin in Cheyyar — illustrative render of an optionally furnished office interior with light wood-look wall and ceiling panels, a flush LED ceiling light, a desk with a monitor and document trays, a mesh office chair, a low black cabinet with files, a grilled window with a roller blind, a white steel door and grey plank flooring",
+      alt: "Portable cabin in Cheyyar — concept view of an optionally furnished office interior with light wood-look wall and ceiling panels, a flush LED ceiling light, a desk with a monitor and document trays, a mesh office chair, a low black cabinet with files, a grilled window with a roller blind, a white steel door and grey plank flooring",
       width: 1536,
       height: 1024,
       caption:
-        "Illustrative render, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Concept view, shown with optional furniture. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-cheyyar/portable-cabin-cheyyar-side-elevation.webp",
-        alt: "Portable cabin in Cheyyar — illustrative side elevation of the container-style cabin with two grilled windows under hoods, an outdoor light, white corrugated walls and a charcoal lower band, on concrete supports",
+        alt: "Portable cabin in Cheyyar — side-elevation concept view of the container-style cabin with two grilled windows under hoods, an outdoor light, white corrugated walls and a charcoal lower band, on concrete supports",
         width: 1536,
         height: 1024,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-cheyyar/portable-cabin-cheyyar-front-view.webp",
-        alt: "Portable cabin in Cheyyar — illustrative front view of the container-style cabin with a steel door, one grilled window under a hood, an outdoor light, white corrugated walls and a charcoal lower band, on concrete supports in a gravel yard",
+        alt: "Portable cabin in Cheyyar — front concept view of the container-style cabin with a steel door, one grilled window under a hood, an outdoor light, white corrugated walls and a charcoal lower band, on concrete supports in a gravel yard",
         width: 1536,
         height: 1024,
+        caption: "Concept view",
       },
     ],
 
@@ -37816,7 +38014,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Cheyyar or Tiruvannamalai district. Delivery, unloading and placement are arranged for each order, the supports and site preparation depend on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected layouts are subject to design, transport feasibility and site access. Cabins for dining, food preparation, first-aid or medical, crèche, guest accommodation or laboratory use are subject to the agreed specification, the customer's responsible teams and the applicable approvals and permissions. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Cheyyar. SIPCOT and the SIPCOT Cheyyar industrial area are independent organisations with which Portable Office Cabin is not affiliated; they, the facilities described and the towns named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on insulation, ventilation, drainage, ground conditions, coatings and site preparation are general guidance, not engineering, food-safety, medical or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Cheyyar or Tiruvannamalai district. Delivery, unloading and placement are arranged for each order, the supports and site preparation depend on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected layouts are subject to design, transport feasibility and site access. Cabins for dining, food preparation, first-aid or medical, crèche, guest accommodation or laboratory use are subject to the agreed specification, the customer's responsible teams and the applicable approvals and permissions. The images on this page are concept views of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Cheyyar. SIPCOT and the SIPCOT Cheyyar industrial area are independent organisations with which Portable Office Cabin is not affiliated; they, the facilities described and the towns named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on insulation, ventilation, drainage, ground conditions, coatings and site preparation are general guidance, not engineering, food-safety, medical or legal advice.",
   },
   /* ───────────────────────────────────────────────────────────────────────────
    * PORTABLE CABINS IN PADALUR AND IRUR, PERAMBALUR — the portable-cabin intent for Padalur, Irur
@@ -37889,29 +38087,32 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-padalur-irur/portable-cabin-padalur-irur-front-view.webp",
-      alt: "Portable cabin in Padalur, Perambalur — illustrative render of a long cream-panelled portable office cabin with a charcoal base band, a flat roof, a white steel entrance door and three white grilled windows, on steel supports in a paved yard beside trees",
+      alt: "Portable cabin in Padalur, Perambalur — reference image of a long cream-panelled portable office cabin with a charcoal base band, a flat roof, a white steel entrance door and three white grilled windows, on steel supports in a paved yard beside trees",
       width: 1024,
       height: 768,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-padalur-irur/portable-cabin-padalur-irur-roof-view.webp",
-      alt: "Portable cabin in Padalur, Perambalur — illustrative top-down view of the cabin's charcoal corrugated roof and the four grilled windows on its long side, on a paved yard",
+      alt: "Portable cabin in Padalur, Perambalur — top-down reference image of the cabin's charcoal corrugated roof and the four grilled windows on its long side, on a paved yard",
       width: 1024,
       height: 683,
-      caption: "Roof drainage and sealed joints help manage rainwater when maintained appropriately.",
+      caption: "Reference image. Roof drainage and sealed joints help manage rainwater when maintained appropriately.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-padalur-irur/portable-cabin-padalur-irur-interior.webp",
-      alt: "Portable cabin in Padalur, Perambalur — illustrative render of an optionally furnished office interior with timber-panelled walls, a white panelled ceiling with flush lights, white grilled windows with blinds, a row of desks with monitors and mesh chairs, and a meeting table with grey chairs",
+      alt: "Portable cabin in Padalur, Perambalur — reference image of an optionally furnished office interior with timber-panelled walls, a white panelled ceiling with flush lights, white grilled windows with blinds, a row of desks with monitors and mesh chairs, and a meeting table with grey chairs",
       width: 1024,
       height: 1024,
+      caption: "Reference image",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-padalur-irur/portable-cabin-padalur-irur-side-view.webp",
-        alt: "Portable cabin in Padalur, Perambalur — illustrative view of the long side of the cream-panelled cabin with four white grilled windows, a charcoal base band and a flat roof, on steel supports in a paved yard",
+        alt: "Portable cabin in Padalur, Perambalur — reference image of the long side of the cream-panelled cabin with four white grilled windows, a charcoal base band and a flat roof, on steel supports in a paved yard",
         width: 1024,
         height: 768,
+        caption: "Reference image",
       },
     ],
 
@@ -38149,7 +38350,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Padalur, Irur or Perambalur district. Delivery, unloading, lifting and placement are arranged for each project; the base and supports depend on the site, foundation and civil work are quoted separately, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, sealing, lighting, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected or custom-sized cabins are subject to structural design, transport feasibility and site access. A cabin does not by itself establish compliance with any buyer audit, certification scheme, inspection-lighting standard or dust-control requirement, and first-aid, crèche, welfare and other regulated uses are subject to the requirements confirmed by the customer's responsible team. The images on this page are illustrative renders of one Portable Office Cabin design, shown with an optionally furnished office interior; other designs look different, and the images are not photographs of installations in Padalur or Irur. The towns, roads and places named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on insulation, dust, drainage, supports, temporary electricity and site preparation are general guidance, not engineering, electrical or safety advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Padalur, Irur or Perambalur district. Delivery, unloading, lifting and placement are arranged for each project; the base and supports depend on the site, foundation and civil work are quoted separately, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, sealing, lighting, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected or custom-sized cabins are subject to structural design, transport feasibility and site access. A cabin does not by itself establish compliance with any buyer audit, certification scheme, inspection-lighting standard or dust-control requirement, and first-aid, crèche, welfare and other regulated uses are subject to the requirements confirmed by the customer's responsible team. The images on this page are reference images of one Portable Office Cabin design, shown with an optionally furnished office interior; other designs look different, and the images are not photographs of installations in Padalur or Irur. The towns, roads and places named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on insulation, dust, drainage, supports, temporary electricity and site preparation are general guidance, not engineering, electrical or safety advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE CABINS FOR SIPCOT MAMBAKKAM, SRIPERUMBUDUR PHASE IV — the portable-cabin intent for the
@@ -38236,29 +38437,32 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-mambakkam/portable-cabin-mambakkam-front-elevation.webp",
-      alt: "Portable cabin for SIPCOT Mambakkam, Sriperumbudur — illustrative render of a wood-finish container-style portable cabin with vertical cladding, a dark steel frame and base, a steel door, three grilled windows and outdoor wall lights, on a gravel yard with trees behind",
+      alt: "Portable cabin for SIPCOT Mambakkam, Sriperumbudur — concept view of a wood-finish container-style portable cabin with vertical cladding, a dark steel frame and base, a steel door, three grilled windows and outdoor wall lights, on a gravel yard with trees behind",
       width: 1024,
       height: 1024,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-mambakkam/portable-cabin-mambakkam-roof-view.webp",
-      alt: "Portable cabin for SIPCOT Mambakkam, Sriperumbudur — illustrative top-down view of the cabin's dark ribbed roof, the wood-finish side wall and three grilled windows, on a gravel yard enclosed by trees",
+      alt: "Portable cabin for SIPCOT Mambakkam, Sriperumbudur — top-down concept view of the cabin's dark ribbed roof, the wood-finish side wall and three grilled windows, on a gravel yard enclosed by trees",
       width: 1024,
       height: 1024,
-      caption: "Roof design, sealed joints and maintained drainage help manage rainwater.",
+      caption: "Concept view. Roof design, sealed joints and maintained drainage help manage rainwater.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-mambakkam/portable-cabin-mambakkam-side-elevation.webp",
-      alt: "Portable cabin for SIPCOT Mambakkam, Sriperumbudur — illustrative side elevation of the wood-finish container-style cabin with three grilled windows, a dark frame and raised base, on a gravel yard",
+      alt: "Portable cabin for SIPCOT Mambakkam, Sriperumbudur — side-elevation concept view of the wood-finish container-style cabin with three grilled windows, a dark frame and raised base, on a gravel yard",
       width: 1024,
       height: 1024,
+      caption: "Concept view",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-mambakkam/portable-cabin-mambakkam-office-interior.webp",
-        alt: "Portable cabin for SIPCOT Mambakkam, Sriperumbudur — illustrative render of an optionally furnished office interior with wood-finish wall and ceiling panels, three grilled windows, a steel door, desks with monitors, mesh office chairs, a shelving unit and a lounge corner with sofas and a side table",
+        alt: "Portable cabin for SIPCOT Mambakkam, Sriperumbudur — reference image of an optionally furnished office interior with wood-finish wall and ceiling panels, three grilled windows, a steel door, desks with monitors, mesh office chairs, a shelving unit and a lounge corner with sofas and a side table",
         width: 1024,
         height: 1024,
+        caption: "Reference image",
       },
     ],
 
@@ -38478,7 +38682,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Mambakkam, Sriperumbudur or elsewhere in Kanchipuram district. Delivery, unloading and placement are arranged for each project, the base, supports and anchoring depend on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, fittings, finishes, documents and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected or multi-cabin layouts are subject to structural design. No cabin is described as fire-rated or flood-proof; fire performance, wind and flood exposure, occupancy, sanitation and corporate approval requirements are assessed for each project and confirmed by the customer's responsible team. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Mambakkam or Sriperumbudur. SIPCOT and the SIPCOT Industrial Park at Mambakkam (Sriperumbudur Phase IV) are independent organisations with which Portable Office Cabin is not affiliated; they, the facilities described and the towns named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any estate or premises is subject to its own permissions and procedures. Notes on electrical, fire, insulation, drainage and site preparation are general guidance, not engineering, legal or regulatory advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Mambakkam, Sriperumbudur or elsewhere in Kanchipuram district. Delivery, unloading and placement are arranged for each project, the base, supports and anchoring depend on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, fittings, finishes, documents and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected or multi-cabin layouts are subject to structural design. No cabin is described as fire-rated or flood-proof; fire performance, wind and flood exposure, occupancy, sanitation and corporate approval requirements are assessed for each project and confirmed by the customer's responsible team. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Mambakkam or Sriperumbudur. SIPCOT and the SIPCOT Industrial Park at Mambakkam (Sriperumbudur Phase IV) are independent organisations with which Portable Office Cabin is not affiliated; they, the facilities described and the towns named here are mentioned only to describe the region, typical uses and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any estate or premises is subject to its own permissions and procedures. Notes on electrical, fire, insulation, drainage and site preparation are general guidance, not engineering, legal or regulatory advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE CABINS (PORTA CABINS) IN KANCHIPURAM TOWN — the general portable / porta cabin intent for
@@ -38576,14 +38780,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Prefabricated work-shed with windows and an entrance door",
       width: 1200,
       height: 896,
-      caption: "Illustrative weaving work-shed exterior.",
+      caption: "Concept view: weaving work-shed exterior.",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-kanchipuram/kanchipuram-town-portable-cabin-aerial-view.webp",
       alt: "Prefabricated cabin seen from above, with a ribbed roof, a barred window, a glazed window and an entrance door",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render of the same cabin seen from above. The base and placement method are agreed for each site.",
+      caption: "Concept view of the same cabin seen from above. The base and placement method are agreed for each site.",
     },
     gallery: [
       {
@@ -38591,14 +38795,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Desks and monitor screens inside a portable control room",
         width: 1451,
         height: 1084,
-        caption: "Illustrative festival control room layout.",
+        caption: "Concept view: festival control room layout.",
       },
       {
         src: "/images/cities/portable-cabin-kanchipuram/kanchipuram-town-construction-site-office.webp",
         alt: "Prefabricated office cabin with windows and an entrance door",
         width: 1451,
         height: 1084,
-        caption: "Illustrative construction site office.",
+        caption: "Concept view: construction site office.",
       },
     ],
 
@@ -38775,7 +38979,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Kanchipuram. The itemised quotation for each order sets out the cabin’s footprint, usable internal dimensions, roof height, construction, fittings and finish, any custom height, specialist fit-out, accessibility fitting, hire, removal or relocation scope, and who is responsible for the base, transport, unloading, placement and utility connections; nothing described on this page is included unless the quotation lists it. Pit-loom openings, foundations, supports, accessible approaches and any structural modification are for the customer’s responsible designer or site team to assess and approve. Delivery and placement dates are estimates, not guarantees, and nothing on this page guarantees the condition of any historic or protected surface. The four images are illustrative renders of one prefabricated cabin design and an office interior; they are not photographs from Kanchipuram and do not show a loom, a service or deposit counter, a supplied unit or an approved placement at a temple or heritage site. Portable Office Cabin is not affiliated with, or appointed by, any temple administration, government department, citizen service centre, festival organiser, weavers’ cooperative, silk business or contractor in the region, and the localities named show where enquiries are welcome, not customers, completed installations or confirmed delivery locations. Guidance on placement, permissions, historic surfaces, looms, accessibility, lighting, storage and power is general information, not engineering, conservation, legal or regulatory advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Kanchipuram. The itemised quotation for each order sets out the cabin’s footprint, usable internal dimensions, roof height, construction, fittings and finish, any custom height, specialist fit-out, accessibility fitting, hire, removal or relocation scope, and who is responsible for the base, transport, unloading, placement and utility connections; nothing described on this page is included unless the quotation lists it. Pit-loom openings, foundations, supports, accessible approaches and any structural modification are for the customer’s responsible designer or site team to assess and approve. Delivery and placement dates are estimates, not guarantees, and nothing on this page guarantees the condition of any historic or protected surface. The four images are concept views of one prefabricated cabin design and an office interior; they are not photographs from Kanchipuram and do not show a loom, a service or deposit counter, a supplied unit or an approved placement at a temple or heritage site. Portable Office Cabin is not affiliated with, or appointed by, any temple administration, government department, citizen service centre, festival organiser, weavers’ cooperative, silk business or contractor in the region, and the localities named show where enquiries are welcome, not customers, completed installations or confirmed delivery locations. Guidance on placement, permissions, historic surfaces, looms, accessibility, lighting, storage and power is general information, not engineering, conservation, legal or regulatory advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE SHOP CABINS IN SRIPERUMBUDUR — the portable-shop intent for Sriperumbudur and its
@@ -38843,33 +39047,34 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-cabin-sriperumbudur/portable-shop-kiosk-with-serving-hatch.webp",
-      alt: "Prefabricated portable shop cabin with a front service counter — illustrative concept render of a charcoal corrugated steel kiosk with a lift-up serving hatch on gas struts over a timber-look counter shelf, an exhaust fan, and an open lockable side door",
+      alt: "Prefabricated portable shop cabin with a front service counter — concept view of a charcoal corrugated steel kiosk with a lift-up serving hatch on gas struts over a timber-look counter shelf, an exhaust fan, and an open lockable side door",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable shop cabin concept render, not a confirmed standard design; final fittings depend on approved specifications.",
+      caption: "Concept view: portable shop cabin concept render, not a confirmed standard design; final fittings depend on approved specifications.",
     },
     featureImage: {
       src: "/images/cities/portable-shop-cabin-sriperumbudur/portable-shop-kiosk-front-elevation.webp",
-      alt: "Front elevation of a portable shop kiosk concept — illustrative render of the serving hatch raised over a counter shelf, timber-look shelves and panels inside, and a full-height lockable door in charcoal corrugated steel walls",
+      alt: "Front elevation of a portable shop kiosk concept — concept view of the serving hatch raised over a counter shelf, timber-look shelves and panels inside, and a full-height lockable door in charcoal corrugated steel walls",
       width: 1451,
       height: 1084,
       caption:
-        "A lift-up service window lets you serve customers outside while stock stays inside. Illustrative concept render; the size, front and fittings of your shop are confirmed in its approved layout and quotation.",
+        "A lift-up service window lets you serve customers outside while stock stays inside. Concept view; the size, front and fittings of your shop are confirmed in its approved layout and quotation.",
     },
     interiorImage: {
       src: "/images/cities/portable-shop-cabin-sriperumbudur/portable-shop-cabin-interior.webp",
-      alt: "Interior of a portable shop cabin concept — illustrative render of the lift-up serving hatch seen from inside, with shelves and an exhaust fan above the counter shelf, a side worktop, light wall panels, a wood-finish floor and an open lockable door",
+      alt: "Interior of a portable shop cabin concept — concept view of the lift-up serving hatch seen from inside, with shelves and an exhaust fan above the counter shelf, a side worktop, light wall panels, a wood-finish floor and an open lockable door",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative concept render of a kiosk interior; final fittings depend on approved specifications. Counters, shelving and electrical points are priced as part of your specification.",
+        "Concept view of a kiosk interior; final fittings depend on approved specifications. Counters, shelving and electrical points are priced as part of your specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-shop-cabin-sriperumbudur/portable-shop-kiosk-rear-view.webp",
-        alt: "Rear view of the portable shop kiosk concept — illustrative render of its closed charcoal corrugated steel walls and flat roof edge, standing on a paved yard",
+        alt: "Rear view of the portable shop kiosk concept — concept view of its closed charcoal corrugated steel walls and flat roof edge, standing on a paved yard",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
     ],
 
@@ -39192,7 +39397,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Sriperumbudur or Kanchipuram district. Transport, unloading and placement are planned for each order around the site's access and base, and no manufacturing or delivery date is guaranteed. The shop types, sizes, materials, fronts, fittings and finishes on this page are options, and the sizes are planning examples; the items supplied are confirmed in the approved drawing, specification and quotation for each order. The four images are illustrative concept renders of one container-style kiosk with a lift-up serving hatch; they are not a confirmed standard design, other shop types look different, and they are not photographs of an installation in Sriperumbudur. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its industrial parks are named only to describe locations; Portable Office Cabin is not affiliated with SIPCOT or with any estate, factory, campus, franchise brand or company in the area. The shop types, sites and towns mentioned are examples of possible uses and of places we take enquiries from; they are not clients, completed projects or guaranteed delivery areas, and footfall and sales depend on the business and its location. Operating permissions, trade and food safety licences, telecom and pharmacy rules, and electrical, fire and EHS compliance are for the business owner to settle with the authorities concerned; this page gives general guidance only and is not legal, engineering or food-safety advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Sriperumbudur or Kanchipuram district. Transport, unloading and placement are planned for each order around the site's access and base, and no manufacturing or delivery date is guaranteed. The shop types, sizes, materials, fronts, fittings and finishes on this page are options, and the sizes are planning examples; the items supplied are confirmed in the approved drawing, specification and quotation for each order. The four images are concept views of one container-style kiosk with a lift-up serving hatch; they are not a confirmed standard design, other shop types look different, and they are not photographs of an installation in Sriperumbudur. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its industrial parks are named only to describe locations; Portable Office Cabin is not affiliated with SIPCOT or with any estate, factory, campus, franchise brand or company in the area. The shop types, sites and towns mentioned are examples of possible uses and of places we take enquiries from; they are not clients, completed projects or guaranteed delivery areas, and footfall and sales depend on the business and its location. Operating permissions, trade and food safety licences, telecom and pharmacy rules, and electrical, fire and EHS compliance are for the business owner to settle with the authorities concerned; this page gives general guidance only and is not legal, engineering or food-safety advice.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE CABINS IN SAKKARAKOTTAI AND PATTINAMKATHAN, RAMANATHAPURAM — the portable-cabin intent
@@ -39275,36 +39480,40 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-sakkarakottai-pattinamkathan/portable-cabin-sakkarakottai-pattinamkathan-front-elevation.webp",
-      alt: "Portable cabin in Sakkarakottai and Pattinamkathan — illustrative render of a charcoal container-style portable cabin with vertical cladding, a glazed steel door under a hood and two grilled windows, on a concrete step in a gravel yard",
+      alt: "Portable cabin in Sakkarakottai and Pattinamkathan — concept view of a charcoal container-style portable cabin with vertical cladding, a glazed steel door under a hood and two grilled windows, on a concrete step in a gravel yard",
       width: 1536,
       height: 864,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-sakkarakottai-pattinamkathan/portable-cabin-sakkarakottai-pattinamkathan-roof-view.webp",
-      alt: "Portable cabin in Sakkarakottai and Pattinamkathan — illustrative view from above of the charcoal container-style cabin showing its corrugated roof and corner castings, set between planting beds and a gravel yard",
+      alt: "Portable cabin in Sakkarakottai and Pattinamkathan — reference image from above of the charcoal container-style cabin showing its corrugated roof and corner castings, set between planting beds and a gravel yard",
       width: 1296,
       height: 864,
       caption:
-        "Illustrative render of one container-style design, seen from above. Roof drainage, supports and any water-storage arrangement are confirmed in the approved specification and quotation.",
+        "Reference image of one container-style design, seen from above. Roof drainage, supports and any water-storage arrangement are confirmed in the approved specification and quotation.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-sakkarakottai-pattinamkathan/portable-cabin-sakkarakottai-pattinamkathan-office-interior.webp",
-      alt: "Portable cabin in Sakkarakottai and Pattinamkathan — illustrative render of an optionally furnished office interior with light wood-look wall and ceiling panels, a desk with a monitor and lamp, an office chair, a glazed door, two grilled windows, low shelving with books and boxes, and light plank flooring",
+      alt: "Portable cabin in Sakkarakottai and Pattinamkathan — reference image of an optionally furnished office interior with light wood-look wall and ceiling panels, a desk with a monitor and lamp, an office chair, a glazed door, two grilled windows, low shelving with books and boxes, and light plank flooring",
       width: 1360,
       height: 768,
+      caption: "Reference image",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-sakkarakottai-pattinamkathan/portable-cabin-sakkarakottai-pattinamkathan-three-quarter-view.webp",
-        alt: "Portable cabin in Sakkarakottai and Pattinamkathan — illustrative three-quarter view of the charcoal container-style cabin with a glazed door, three grilled windows under hoods and vertical cladding, beside a gravel path",
+        alt: "Portable cabin in Sakkarakottai and Pattinamkathan — three-quarter concept view of the charcoal container-style cabin with a glazed door, three grilled windows under hoods and vertical cladding, beside a gravel path",
         width: 1536,
         height: 864,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-sakkarakottai-pattinamkathan/portable-cabin-sakkarakottai-pattinamkathan-side-elevation.webp",
-        alt: "Portable cabin in Sakkarakottai and Pattinamkathan — illustrative side elevation of the charcoal container-style cabin showing its plain vertical cladding, top rail and corner castings, beside planting beds and a gravel yard",
+        alt: "Portable cabin in Sakkarakottai and Pattinamkathan — side-elevation concept view of the charcoal container-style cabin showing its plain vertical cladding, top rail and corner castings, beside planting beds and a gravel yard",
         width: 1536,
         height: 864,
+        caption: "Concept view",
       },
     ],
 
@@ -39533,7 +39742,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Sakkarakottai, Pattinamkathan or Ramanathapuram district. Delivery, unloading and placement are arranged for each order after a route check, the supports and site preparation depend on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, coatings, seals, water-storage and sanitation arrangements, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected layouts are subject to design, transport feasibility and site access. No cabin is described as flood-proof or suitable for hazardous processes; wind requirements, flood risk, water supply, waste disposal, occupancy, fire safety and electrical connections are assessed for each project and confirmed by the customer's responsible teams and qualified electricians. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Sakkarakottai, Pattinamkathan or Ramanathapuram. SIPCOT and the SIPCOT Sakkarakottai & Pattinamkathan Industrial Park are independent organisations with which Portable Office Cabin is not affiliated; they, the industrial, solar, harbour, event, farm and institutional settings described and the towns named here, including Rameswaram, are mentioned only to describe the region, possible applications and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on insulation, corrosion, dust, wind, drainage, water storage, electricity and site preparation are general guidance, not engineering, electrical, sanitation or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Sakkarakottai, Pattinamkathan or Ramanathapuram district. Delivery, unloading and placement are arranged for each order after a route check, the supports and site preparation depend on the site, and delivery timelines are not guaranteed. The cabin types, sizes, layouts, insulation, coatings, seals, water-storage and sanitation arrangements, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and connected layouts are subject to design, transport feasibility and site access. No cabin is described as flood-proof or suitable for hazardous processes; wind requirements, flood risk, water supply, waste disposal, occupancy, fire safety and electrical connections are assessed for each project and confirmed by the customer's responsible teams and qualified electricians. The images on this page are concept views and reference images of one Portable Office Cabin container-style design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Sakkarakottai, Pattinamkathan or Ramanathapuram. SIPCOT and the SIPCOT Sakkarakottai & Pattinamkathan Industrial Park are independent organisations with which Portable Office Cabin is not affiliated; they, the industrial, solar, harbour, event, farm and institutional settings described and the towns named here, including Rameswaram, are mentioned only to describe the region, possible applications and delivery enquiry locations, not as clients, completed projects or confirmed delivery areas, and entry to any premises is subject to its own permissions. Notes on insulation, corrosion, dust, wind, drainage, water storage, electricity and site preparation are general guidance, not engineering, electrical, sanitation or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -39612,29 +39821,32 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/puf-panel-cabin-padalur-irur/puf-panel-cabin-padalur-irur-front-elevation.webp",
-      alt: "PUF panel cabins in Padalur and Irur, Perambalur — illustrative render of a two-module grey flat-panel cabin with a dark steel frame, two steel doors under small hoods and two white grilled windows, standing on a gravel base with trees behind",
+      alt: "PUF panel cabins in Padalur and Irur, Perambalur — concept view of a two-module grey flat-panel cabin with a dark steel frame, two steel doors under small hoods and two white grilled windows, standing on a gravel base with trees behind",
       width: 1536,
       height: 1024,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/puf-panel-cabin-padalur-irur/puf-panel-cabin-padalur-irur-roof-view.webp",
-      alt: "PUF panel cabins in Padalur and Irur, Perambalur — illustrative top-down render of the two-module cabin showing its ribbed grey roof panels, dark steel frame with corner castings and the grilled windows of the long side, on gravel beside a lawn",
+      alt: "PUF panel cabins in Padalur and Irur, Perambalur — top-down concept view of the two-module cabin showing its ribbed grey roof panels, dark steel frame with corner castings and the grilled windows of the long side, on gravel beside a lawn",
       width: 1536,
       height: 1024,
-      caption: "Illustrative render seen from above. Roof panels, joints and sealing details are confirmed in the specification.",
+      caption: "Concept view seen from above. Roof panels, joints and sealing details are confirmed in the specification.",
     },
     interiorImage: {
       src: "/images/cities/puf-panel-cabin-padalur-irur/puf-panel-cabin-padalur-irur-interior.webp",
-      alt: "PUF panel cabins in Padalur and Irur, Perambalur — illustrative render of an optionally furnished office interior with wood-finish wall and ceiling panels on a dark steel frame, two grilled windows, two steel doors, strip lights, desks with monitors, a round meeting table and a shelving unit",
+      alt: "PUF panel cabins in Padalur and Irur, Perambalur — reference image of an optionally furnished office interior with wood-finish wall and ceiling panels on a dark steel frame, two grilled windows, two steel doors, strip lights, desks with monitors, a round meeting table and a shelving unit",
       width: 1248,
       height: 832,
+      caption: "Reference image",
     },
     gallery: [
       {
         src: "/images/cities/puf-panel-cabin-padalur-irur/puf-panel-cabin-padalur-irur-rear-elevation.webp",
-        alt: "PUF panel cabins in Padalur and Irur, Perambalur — illustrative render of the cabin's opposite long side: two grey flat panels in a dark steel frame, each with one white grilled window, on a gravel base",
+        alt: "PUF panel cabins in Padalur and Irur, Perambalur — concept view of the cabin's opposite long side: two grey flat panels in a dark steel frame, each with one white grilled window, on a gravel base",
         width: 1536,
         height: 1024,
+        caption: "Concept view",
       },
     ],
 
@@ -39874,7 +40086,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Padalur, Irur or Perambalur district. Delivery, unloading, placement or on-site assembly are arranged for each order under the confirmed scope, the supports and foundation depend on the site, and delivery timelines are not guaranteed. The panel types, thicknesses, facings, coatings, fittings, finishes and other specification items described on this page are options; the items supplied, and the panel product's declared thermal performance and fire-test documentation, are confirmed in the approved specification and quotation for each order. No fixed indoor temperature, temperature reduction or energy saving is promised. The images on this page are illustrative renders of one Portable Office Cabin panel-cabin design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Padalur, Irur or Perambalur district. The towns, highway corridor and uses named here describe the region, typical applications and delivery enquiry locations, not clients, completed projects or confirmed delivery areas. Notes on insulation, heat transfer, air conditioning, humidity, fire classification, sound, electrical provisions, foundations and permissions are general guidance, not engineering, fire-safety or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Padalur, Irur or Perambalur district. Delivery, unloading, placement or on-site assembly are arranged for each order under the confirmed scope, the supports and foundation depend on the site, and delivery timelines are not guaranteed. The panel types, thicknesses, facings, coatings, fittings, finishes and other specification items described on this page are options; the items supplied, and the panel product's declared thermal performance and fire-test documentation, are confirmed in the approved specification and quotation for each order. No fixed indoor temperature, temperature reduction or energy saving is promised. The images on this page are concept views and reference images of one Portable Office Cabin panel-cabin design, shown with an optionally furnished interior; other designs look different, and the images are not photographs of installations in Padalur, Irur or Perambalur district. The towns, highway corridor and uses named here describe the region, typical applications and delivery enquiry locations, not clients, completed projects or confirmed delivery areas. Notes on insulation, heat transfer, air conditioning, humidity, fire classification, sound, electrical provisions, foundations and permissions are general guidance, not engineering, fire-safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -39953,30 +40165,33 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-cabin-ranipet/portable-cabin-ranipet-exterior.webp",
-      alt: "Portable cabin for SIPCOT Ranipet — illustrative three-quarter render of a container-style portable cabin with white corrugated walls over a navy lower band, a white door under a small hood and two grilled windows, standing on concrete blocks over a paved pad beside a lawn and trees",
+      alt: "Portable cabin for SIPCOT Ranipet — three-quarter concept view of a container-style portable cabin with white corrugated walls over a navy lower band, a white door under a small hood and two grilled windows, standing on concrete blocks over a paved pad beside a lawn and trees",
       width: 1024,
       height: 1024,
+      caption: "Concept view",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-ranipet/portable-cabin-ranipet-office-interior.webp",
-      alt: "Portable cabin for SIPCOT Ranipet — illustrative render of an optionally furnished office interior with white ribbed wall and ceiling panels, a wall-mounted split AC, two desks with monitors and black office chairs, a printer on a low cabinet, two grilled windows, a white door and wood-look flooring",
+      alt: "Portable cabin for SIPCOT Ranipet — concept view of an optionally furnished office interior with white ribbed wall and ceiling panels, a wall-mounted split AC, two desks with monitors and black office chairs, a printer on a low cabinet, two grilled windows, a white door and wood-look flooring",
       width: 1024,
       height: 1024,
       caption:
-        "Illustrative render, shown with optional furniture and AC. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
+        "Concept view, shown with optional furniture and AC. Supplied doors, windows, wall, ceiling and floor finishes follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-cabin-ranipet/portable-cabin-ranipet-front-view.webp",
-        alt: "Portable cabin for SIPCOT Ranipet — illustrative front elevation of the white and navy container-style cabin: a central door under a hood between two grilled windows, on concrete blocks over a paved pad with trees behind",
+        alt: "Portable cabin for SIPCOT Ranipet — front-elevation concept view of the white and navy container-style cabin: a central door under a hood between two grilled windows, on concrete blocks over a paved pad with trees behind",
         width: 2048,
         height: 2048,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-cabin-ranipet/portable-cabin-ranipet-roof-view.webp",
-        alt: "Portable cabin for SIPCOT Ranipet — illustrative raised view of the cabin's white corrugated roof with corner castings, the door and two grilled windows on the long side, on a concrete pad set in a lawn",
+        alt: "Portable cabin for SIPCOT Ranipet — raised concept view of the cabin's white corrugated roof with corner castings, the door and two grilled windows on the long side, on a concrete pad set in a lawn",
         width: 1024,
         height: 1024,
+        caption: "Concept view",
       },
     ],
 
@@ -40207,7 +40422,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Ranipet, SIPCOT Ranipet or Ranipet district. Delivery, unloading and placement are arranged for each project, the supports depend on the site, and delivery and placement schedules are not guaranteed. Rental is subject to availability and the rental quotation. The cabin types, sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and specialist coatings, chemical resistance, fire performance, hazardous-area electrical equipment, laboratory fit-outs and temperature control are supplied only where expressly specified and confirmed. The images on this page are illustrative renders of one Portable Office Cabin container-style design, shown with an optionally furnished interior; they are not photographs of installations in Ranipet. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Ranipet industrial complex are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate or company there, and the plant positions, uses and places described here are not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions and safety procedures. Notes on placement, hazardous environments, insulation, ventilation, shutdown planning and relocation are general guidance, not engineering, safety or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Ranipet, SIPCOT Ranipet or Ranipet district. Delivery, unloading and placement are arranged for each project, the supports depend on the site, and delivery and placement schedules are not guaranteed. Rental is subject to availability and the rental quotation. The cabin types, sizes, layouts, insulation, fittings, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order, and specialist coatings, chemical resistance, fire performance, hazardous-area electrical equipment, laboratory fit-outs and temperature control are supplied only where expressly specified and confirmed. The images on this page are concept views of one Portable Office Cabin container-style design, shown with an optionally furnished interior; they are not photographs of installations in Ranipet. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Ranipet industrial complex are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate or company there, and the plant positions, uses and places described here are not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions and safety procedures. Notes on placement, hazardous environments, insulation, ventilation, shutdown planning and relocation are general guidance, not engineering, safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -40254,7 +40469,7 @@ export const CITY_PAGES: CityPage[] = [
    *
    * Images: four owner-dropped webp renders ("public/images/Ranipet district portable cabin city page/
    * Ranipet district portable cabin/cabin (1–4).webp", all 1451×1084, no EXIF / XMP / ICC), copied under
-   * descriptive names with a truthful XMP dc:title / dc:description ("Illustrative render of…") added
+   * descriptive names with a truthful XMP dc:title / dc:description ("Concept view of…") added
    * losslessly; the decoded pixels are identical and no camera, GPS or date data is added. They show one
    * dark grey cabin with a glazed door and a sliding window, and one furnished interior. Only the
    * exterior hero slot of the brief's image table matches (its file name, XMP title and caption); its
@@ -40296,21 +40511,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Prefabricated office cabin with a glazed door and a sliding window",
       width: 1451,
       height: 1084,
-      caption: "Illustrative portable office cabin for industrial sites.",
+      caption: "Concept view: portable office cabin for industrial sites.",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-ranipet-district/ranipet-district-portable-cabin-side-view.webp",
       alt: "Plain side and end walls of a dark grey prefabricated cabin with a steel frame, on a paved yard",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render. Photos of the approach and placement area help the team assess unloading access.",
+      caption: "Concept view. Photos of the approach and placement area help the team assess unloading access.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-ranipet-district/ranipet-district-portable-cabin-office-interior.webp",
       alt: "Prefabricated cabin interior with a desk, a computer, office chairs, two lounge chairs and a lockable storage cabinet",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render with optional furniture. Furnishings, AC and network fittings are included only where listed in the quotation.",
+      caption: "Concept view with optional furniture. Furnishings, AC and network fittings are included only where listed in the quotation.",
     },
     gallery: [
       {
@@ -40318,7 +40533,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Prefabricated cabin seen from above: a ribbed roof, with a glazed door and a sliding window on the long side",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render from above. Door, window and roof details are confirmed in the approved layout.",
+        caption: "Concept view from above. Door, window and roof details are confirmed in the approved layout.",
       },
     ],
 
@@ -40457,7 +40672,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Ranipet district. Delivery, unloading and placement are assessed and arranged for each site, and delivery schedules are not guaranteed. Rental is subject to availability and the rental quotation. The configurations, sizes, joined modules, layouts, fittings and specifications described on this page are examples for discussion; the items supplied, including any furnishings, AC equipment, network fittings and utility connections, are confirmed in the approved specification and quotation for each order. The images on this page are illustrative renders of one Portable Office Cabin design, shown with an optionally furnished interior; they are not photographs of installations in Ranipet district or Panapakkam. The Panapakkam footwear park area and the towns, highway and industries mentioned are named only to describe locations and typical uses; Portable Office Cabin is not affiliated with any industrial park, its developer, SIPCOT or any business there, this page makes no claim about any park's status, and the supplier, training, vehicle yard, footwear, trading, school and healthcare uses described are not clients or completed projects. Entry to any premises is subject to its own permissions and safety procedures. Notes on layouts, utilities, insulation and site access are general guidance, not engineering, safety or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Ranipet district. Delivery, unloading and placement are assessed and arranged for each site, and delivery schedules are not guaranteed. Rental is subject to availability and the rental quotation. The configurations, sizes, joined modules, layouts, fittings and specifications described on this page are examples for discussion; the items supplied, including any furnishings, AC equipment, network fittings and utility connections, are confirmed in the approved specification and quotation for each order. The images on this page are concept views of one Portable Office Cabin design, shown with an optionally furnished interior; they are not photographs of installations in Ranipet district or Panapakkam. The Panapakkam footwear park area and the towns, highway and industries mentioned are named only to describe locations and typical uses; Portable Office Cabin is not affiliated with any industrial park, its developer, SIPCOT or any business there, this page makes no claim about any park's status, and the supplier, training, vehicle yard, footwear, trading, school and healthcare uses described are not clients or completed projects. Entry to any premises is subject to its own permissions and safety procedures. Notes on layouts, utilities, insulation and site access are general guidance, not engineering, safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -40526,23 +40741,24 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-toilet-krishnagiri/two-seater-portable-toilet-cabin-front.webp",
-      alt: "Two-seater portable toilet cabin with both doors open — illustrative render of a teal cabin with corrugated wall panels and rounded corner trims, showing a Western commode, a wall-mounted dispenser and a ventilation grille in each cubicle",
+      alt: "Two-seater portable toilet cabin with both doors open — concept view of a teal cabin with corrugated wall panels and rounded corner trims, showing a Western commode, a wall-mounted dispenser and a ventilation grille in each cubicle",
       width: 1200,
       height: 896,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-toilet-krishnagiri/two-seater-portable-toilet-cabin-three-quarter-view.webp",
-      alt: "Two-seater portable toilet cabin — illustrative three-quarter render of the teal cabin with two separate entrance doors, one open to show a Western commode, corrugated side panels and rounded corner trims, on a gravel yard at dusk",
+      alt: "Two-seater portable toilet cabin — three-quarter concept view of the teal cabin with two separate entrance doors, one open to show a Western commode, corrugated side panels and rounded corner trims, on a gravel yard at dusk",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a two-seater cabin with separate doors. Seat type, fittings and water and drainage provisions follow the approved specification.",
+      caption: "Concept view of a two-seater cabin with separate doors. Seat type, fittings and water and drainage provisions follow the approved specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-toilet-krishnagiri/portable-toilet-cabin-rear-elevation.webp",
-      alt: "Rear elevation of the two-seater portable toilet cabin — illustrative render of the closed teal corrugated rear wall with a curved roof edge and rounded corner trims, on a gravel yard",
+      alt: "Rear elevation of the two-seater portable toilet cabin — concept view of the closed teal corrugated rear wall with a curved roof edge and rounded corner trims, on a gravel yard",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of the same cabin from the rear. Dimensions, panel finish and service-connection positions are confirmed in the approved drawing.",
+      caption: "Concept view of the same cabin from the rear. Dimensions, panel finish and service-connection positions are confirmed in the approved drawing.",
     },
 
     h1: "Portable Toilet Manufacturers & Suppliers in Krishnagiri Industrial Area",
@@ -40877,7 +41093,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a separate office, yard or service partner in Krishnagiri town or its industrial areas. Delivery, unloading and placement are arranged for each order, and delivery dates are not guaranteed. The toilet types, seat counts, sizes, panels, fittings, water storage, plumbing and waste provisions and finishes described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. Rental is subject to availability and the rental quotation. The images on this page are illustrative renders of one two-seater toilet cabin design with Western seats; other configurations look different, and the images are not photographs of installations in Krishnagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Kurubarapalli industrial park are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate or company there. The industries, premises and towns named here describe the region, typical uses and delivery enquiry locations, not clients, completed projects or confirmed delivery areas. The planning estimate and the notes on sanitation, water supply, wastewater, cleaning and maintenance are general guidance, not engineering, public-health or legal advice; wastewater handling and disposal must comply with applicable local requirements.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a separate office, yard or service partner in Krishnagiri town or its industrial areas. Delivery, unloading and placement are arranged for each order, and delivery dates are not guaranteed. The toilet types, seat counts, sizes, panels, fittings, water storage, plumbing and waste provisions and finishes described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. Rental is subject to availability and the rental quotation. The images on this page are concept views of one two-seater toilet cabin design with Western seats; other configurations look different, and the images are not photographs of installations in Krishnagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Kurubarapalli industrial park are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate or company there. The industries, premises and towns named here describe the region, typical uses and delivery enquiry locations, not clients, completed projects or confirmed delivery areas. The planning estimate and the notes on sanitation, water supply, wastewater, cleaning and maintenance are general guidance, not engineering, public-health or legal advice; wastewater handling and disposal must comply with applicable local requirements.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -40942,24 +41158,26 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-security-cabin-krishnagiri/portable-security-cabin-krishnagiri.webp",
-      alt: "Portable security cabin for Krishnagiri — illustrative front render of a single-guard cabin with beige flat wall panels, a geometric-pattern panel under a flat overhanging roof, a black-framed glazed entrance door with a lever handle and a black-framed window beside it, on a raised base beside a factory gate",
+      alt: "Portable security cabin for Krishnagiri — front concept view of a single-guard cabin with beige flat wall panels, a geometric-pattern panel under a flat overhanging roof, a black-framed glazed entrance door with a lever handle and a black-framed window beside it, on a raised base beside a factory gate",
       width: 1024,
       height: 1024,
+      caption: "Concept view",
     },
     interiorImage: {
       src: "/images/cities/portable-security-cabin-krishnagiri/portable-security-cabin-krishnagiri-interior.webp",
-      alt: "Portable security cabin for Krishnagiri — illustrative interior render of the single-guard cabin: wood-tone wall panels with a geometric frieze, a black-framed glazed door and window facing the gate, a corner window on the side wall, a small wooden desk and a ceiling tube light",
+      alt: "Portable security cabin for Krishnagiri — interior reference image of the single-guard cabin: wood-tone wall panels with a geometric frieze, a black-framed glazed door and window facing the gate, a corner window on the side wall, a small wooden desk and a ceiling tube light",
       width: 600,
       height: 448,
       caption:
-        "Illustrative interior render, shown with an optional desk. The panels, windows and fittings supplied follow the approved specification.",
+        "Interior reference image, shown with an optional desk. The panels, windows and fittings supplied follow the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-security-cabin-krishnagiri/portable-security-cabin-krishnagiri-gate-side-elevation.webp",
-        alt: "Portable security cabin for Krishnagiri — illustrative render of the cabin's gate-facing side: beige panels with a geometric-pattern band under the roof, a black-framed window, a wall-mounted intercom panel, a floodlight and a CCTV camera at the roof edge, and a cable entry at the base, between a steel gate and a brick wall",
+        alt: "Portable security cabin for Krishnagiri — concept view of the cabin's gate-facing side: beige panels with a geometric-pattern band under the roof, a black-framed window, a wall-mounted intercom panel, a floodlight and a CCTV camera at the roof edge, and a cable entry at the base, between a steel gate and a brick wall",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
     ],
 
@@ -41254,7 +41472,7 @@ export const CITY_PAGES: CityPage[] = [
     },
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory at Kamandoddi, near Hosur, in Krishnagiri district, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a separate office, yard or service partner in Krishnagiri town or its industrial areas. Delivery, unloading and placement are arranged for each order, the base or supports depend on the site, and production and delivery dates are not guaranteed. Rental is subject to availability and the rental quotation. The cabin types, sizes, materials, insulation, fittings, finishes and other specification items on this page are options, and the sizes shown are indicative; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are illustrative renders of one Portable Office Cabin single-guard cabin design; the desk, CCTV camera, floodlight and intercom panel are shown for illustration, other cabin types look different, and the images are not photographs of installations in Krishnagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Kurubarapalli industrial complex are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate, quarry or company there, and the industries, gates, places and highways described here are typical uses and delivery enquiry locations, not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions and safety procedures. Notes on foundations, insulation, ventilation, dust, toilets, relocation and supports are general guidance, not engineering, safety or legal advice.",
+      "Portable Office Cabin manufactures at its factory at Kamandoddi, near Hosur, in Krishnagiri district, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a separate office, yard or service partner in Krishnagiri town or its industrial areas. Delivery, unloading and placement are arranged for each order, the base or supports depend on the site, and production and delivery dates are not guaranteed. Rental is subject to availability and the rental quotation. The cabin types, sizes, materials, insulation, fittings, finishes and other specification items on this page are options, and the sizes shown are indicative; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are concept views and reference images of one Portable Office Cabin single-guard cabin design; the desk, CCTV camera, floodlight and intercom panel are shown for illustration, other cabin types look different, and the images are not photographs of installations in Krishnagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Kurubarapalli industrial complex are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate, quarry or company there, and the industries, gates, places and highways described here are typical uses and delivery enquiry locations, not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions and safety procedures. Notes on foundations, insulation, ventilation, dust, toilets, relocation and supports are general guidance, not engineering, safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -41322,30 +41540,33 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-krishnagiri/portable-shop-kiosk-with-serving-hatches.webp",
-      alt: "Portable shop kiosk concept with two lift-up serving hatches — illustrative render of a charcoal container-style cabin with corrugated steel walls, timber-look hatch awnings on steel stays, a serving counter with a coffee machine and snack jars, and a lockable side door under an LED light strip",
+      alt: "Portable shop kiosk concept with two lift-up serving hatches — concept view of a charcoal container-style cabin with corrugated steel walls, timber-look hatch awnings on steel stays, a serving counter with a coffee machine and snack jars, and a lockable side door under an LED light strip",
       width: 1200,
       height: 896,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-shop-krishnagiri/prefabricated-tea-stall-kiosk-front-elevation.webp",
-      alt: "Front elevation of a tea stall kiosk concept — illustrative render with the serving hatch raised over a lit, timber-panelled counter holding a coffee machine and snack jars, a full-height lockable door and charcoal corrugated steel walls",
+      alt: "Front elevation of a tea stall kiosk concept — concept view with the serving hatch raised over a lit, timber-panelled counter holding a coffee machine and snack jars, a full-height lockable door and charcoal corrugated steel walls",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative concept render, not a confirmed standard design. The design, size, front and fittings of your shop are confirmed in its approved layout and quotation.",
+        "Concept view, not a confirmed standard design. The design, size, front and fittings of your shop are confirmed in its approved layout and quotation.",
     },
     gallery: [
       {
         src: "/images/cities/portable-shop-krishnagiri/portable-shop-kiosk-elevated-view.webp",
-        alt: "Elevated view of the portable shop kiosk concept — illustrative render of the corrugated steel roof, two open serving hatches with counters and the lockable side door, on a paved courtyard",
+        alt: "Elevated view of the portable shop kiosk concept — concept view of the corrugated steel roof, two open serving hatches with counters and the lockable side door, on a paved courtyard",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-shop-krishnagiri/portable-shop-kiosk-rear-elevation.webp",
-        alt: "Rear elevation of the portable shop kiosk concept — illustrative render of the closed charcoal corrugated steel walls with corner castings under a pitched roof",
+        alt: "Rear elevation of the portable shop kiosk concept — concept view of the closed charcoal corrugated steel walls with corner castings under a pitched roof",
         width: 1451,
         height: 1084,
+        caption: "Concept view",
       },
     ],
 
@@ -41637,7 +41858,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a separate office, yard or service partner in Krishnagiri town or its industrial areas. Delivery, unloading and placement are arranged for each order, the base depends on the site, and manufacturing and delivery dates are not guaranteed. The shop designs, sizes, materials, fronts, fittings and finishes on this page are options, and the sizes are indicative; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are illustrative concept renders of a container-style kiosk with lift-up serving hatches. The pictured design is not a confirmed standard product: the coffee machine and jars are shown for illustration, the design, size and fittings supplied are confirmed only in the approved drawing and quotation for each order, and the images are not photographs of installations in Krishnagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Kurubarapalli industrial park are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate, campus or company there. The locations, businesses and towns named here describe typical uses and delivery enquiry locations, not clients, completed projects or confirmed delivery areas, and no location guarantees footfall or sales. Permissions, licences, food safety registration, highway setbacks and electrical, fire and ventilation requirements depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or food-safety advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a separate office, yard or service partner in Krishnagiri town or its industrial areas. Delivery, unloading and placement are arranged for each order, the base depends on the site, and manufacturing and delivery dates are not guaranteed. The shop designs, sizes, materials, fronts, fittings and finishes on this page are options, and the sizes are indicative; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are concept views of a container-style kiosk with lift-up serving hatches. The pictured design is not a confirmed standard product: the coffee machine and jars are shown for illustration, the design, size and fittings supplied are confirmed only in the approved drawing and quotation for each order, and the images are not photographs of installations in Krishnagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Kurubarapalli industrial park are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate, campus or company there. The locations, businesses and towns named here describe typical uses and delivery enquiry locations, not clients, completed projects or confirmed delivery areas, and no location guarantees footfall or sales. Permissions, licences, food safety registration, highway setbacks and electrical, fire and ventilation requirements depend on the site and the business and remain the owner's responsibility; the notes on this page are general guidance, not legal, engineering or food-safety advice.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE SECURITY CABINS IN SALEM — the security-cabin intent for Salem and the Salem Industrial
@@ -41702,25 +41923,26 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-security-cabin-salem/portable-security-cabin-three-quarter-view.webp",
-      alt: "Prefabricated portable security cabin — photograph of a green corrugated MS guard cabin with a dark grey lower band, a pitched roof with a lifting eye, a bulkhead light over the steel door and a glazed sliding window under a sunshade, on a steel base frame in a yard",
+      alt: "Prefabricated portable security cabin — concept view of a green corrugated MS guard cabin with a dark grey lower band, a pitched roof with a lifting eye, a bulkhead light over the steel door and a glazed sliding window under a sunshade, on a steel base frame in a yard",
       width: 1024,
       height: 1024,
-      caption: "A Portable Office Cabin MS security cabin; final fittings depend on approved specifications.",
+      caption: "Concept view of an MS security cabin; final fittings depend on approved specifications.",
     },
     interiorImage: {
       src: "/images/cities/portable-security-cabin-salem/portable-security-cabin-interior.webp",
-      alt: "Interior of a portable security cabin — photograph showing wood-finish laminate wall and ceiling panels, a glazed sliding window above a built-in desk with a telephone, a task chair, a bulkhead light over the door and a wall-mounted fire extinguisher",
+      alt: "Interior of a portable security cabin — concept view showing wood-finish laminate wall and ceiling panels, a glazed sliding window above a built-in desk with a telephone, a task chair, a bulkhead light over the door and a wall-mounted fire extinguisher",
       width: 1200,
       height: 896,
       caption:
-        "Inside a Portable Office Cabin MS security cabin; final fittings depend on approved specifications. The furniture and equipment shown vary by order.",
+        "Concept view of the inside of an MS security cabin; final fittings depend on approved specifications. The furniture and equipment shown vary by order.",
     },
     gallery: [
       {
         src: "/images/cities/portable-security-cabin-salem/portable-security-cabin-front-view.webp",
-        alt: "Prefabricated portable security cabin — front-view photograph of the green MS cabin: a corrugated steel door with a hasp and barrel bolt, a bulkhead light under a drip ledge, a pitched roof with a lifting eye and the side window's sunshade, on a steel base frame",
+        alt: "Prefabricated portable security cabin — front concept view of the green MS cabin: a corrugated steel door with a hasp and barrel bolt, a bulkhead light under a drip ledge, a pitched roof with a lifting eye and the side window's sunshade, on a steel base frame",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
     ],
 
@@ -42059,47 +42281,53 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-security-cabin-shoolagiri/prefabricated-security-guard-cabin.webp",
-      alt: "Prefabricated security guard cabin with observation windows — illustrative render of a compact cabin with off-white wall panels in a grey steel frame, a pitched corrugated-sheet roof, two grilled sliding windows under small sunshades, a counter shelf below the side window and an open steel door, raised on steel legs",
+      alt: "Prefabricated security guard cabin with observation windows — concept view of a compact cabin with off-white wall panels in a grey steel frame, a pitched corrugated-sheet roof, two grilled sliding windows under small sunshades, a counter shelf below the side window and an open steel door, raised on steel legs",
       width: 896,
       height: 1191,
-      caption: "Illustrative security cabin configuration; fittings depend on specifications.",
+      caption: "Concept view: security cabin configuration; fittings depend on specifications.",
     },
     gallery: [
       {
         src: "/images/cities/portable-security-cabin-shoolagiri/security-cabin-interior.webp",
-        alt: "Interior of portable security cabin with desk and lighting — illustrative render of the grey-frame cabin: wood-finish wall and ceiling panels, windows on three sides with counter shelves under two of them, a desk with a CCTV monitor, desk lamp and files, a chair, ceiling lights and a split AC unit above the open door",
+        alt: "Interior of portable security cabin with desk and lighting — concept view of the grey-frame cabin: wood-finish wall and ceiling panels, windows on three sides with counter shelves under two of them, a desk with a CCTV monitor, desk lamp and files, a chair, ceiling lights and a split AC unit above the open door",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-security-cabin-shoolagiri/security-cabin-roof-view.webp",
-        alt: "Security cabin roof view — illustrative overhead render of the grey-frame cabin: two corrugated-sheet roof slopes in a steel edge frame, a grilled window with a sunshade and counter shelf, and the open door",
+        alt: "Security cabin roof view — overhead concept view of the grey-frame cabin: two corrugated-sheet roof slopes in a steel edge frame, a grilled window with a sunshade and counter shelf, and the open door",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-security-cabin-shoolagiri/portable-security-cabin-shoolagiri.webp",
-        alt: "MS security cabin with entrance door and side window — illustrative three-quarter render of a second compact design: white flat wall panels in a bronze-coloured steel frame, a flat roof with a slight overhang, a sliding window and a door under a small canopy, beside a factory gate",
+        alt: "MS security cabin with entrance door and side window — three-quarter concept view of a second compact design: white flat wall panels in a bronze-coloured steel frame, a flat roof with a slight overhang, a sliding window and a door under a small canopy, beside a factory gate",
         width: 1024,
         height: 1024,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-security-cabin-shoolagiri/portable-security-cabin-shoolagiri-front-elevation.webp",
-        alt: "Security cabin front view — illustrative front elevation of the bronze-frame design: one white door with a lever handle under a small canopy, on a paved path, with a factory gate and boom barrier behind",
+        alt: "Security cabin front view — front-elevation concept view of the bronze-frame design: one white door with a lever handle under a small canopy, on a paved path, with a factory gate and boom barrier behind",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-security-cabin-shoolagiri/portable-security-cabin-shoolagiri-rear-ventilation.webp",
-        alt: "Security cabin rear view — illustrative rear elevation of the bronze-frame design: a plain white panel wall with four louvred ventilation grilles, two below the roof and two near the floor",
+        alt: "Security cabin rear view — rear-elevation concept view of the bronze-frame design: a plain white panel wall with four louvred ventilation grilles, two below the roof and two near the floor",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
       {
         src: "/images/cities/portable-security-cabin-shoolagiri/portable-security-cabin-shoolagiri-interior.webp",
-        alt: "Security cabin interior — illustrative render of the bronze-frame design: wood-tone wall panels, a wide sliding window facing a factory gate, a small desk and chair with a CCTV monitor, a distribution board, switch and socket points, a tube light and a wall-mounted fire extinguisher",
+        alt: "Security cabin interior — concept view of the bronze-frame design: wood-tone wall panels, a wide sliding window facing a factory gate, a small desk and chair with a CCTV monitor, a distribution board, switch and socket points, a tube light and a wall-mounted fire extinguisher",
         width: 1200,
         height: 896,
+        caption: "Concept view",
       },
     ],
 
@@ -42384,7 +42612,7 @@ export const CITY_PAGES: CityPage[] = [
     },
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory at Kamandoddi, near Hosur, in Krishnagiri district, Tamil Nadu, and has an office in Electronic City, Bengaluru. Delivery, unloading and placement are arranged for each order, the supports depend on the site, and production and delivery dates are not guaranteed. The cabin types, sizes, materials, insulation, fittings, provisions, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. CCTV cameras, boom barriers, access-control readers, networking equipment and software are not part of a cabin unless the quotation lists them. The images on this page are illustrative renders of two Portable Office Cabin compact security cabin designs, shown with optional furniture and fittings; other cabin types look different, and the images are not photographs of installations in Shoolagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Shoolagiri estate and planned expansion are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate or company there, and the gate positions, uses and places described here are not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions and safety procedures. A portable cabin is not a wildlife-proof shelter, and the notes on insulation, ventilation, toilets, relocation, wildlife and supports are general guidance, not engineering, safety or legal advice.",
+      "Portable Office Cabin manufactures at its factory at Kamandoddi, near Hosur, in Krishnagiri district, Tamil Nadu, and has an office in Electronic City, Bengaluru. Delivery, unloading and placement are arranged for each order, the supports depend on the site, and production and delivery dates are not guaranteed. The cabin types, sizes, materials, insulation, fittings, provisions, finishes and other specification items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. CCTV cameras, boom barriers, access-control readers, networking equipment and software are not part of a cabin unless the quotation lists them. The images on this page are concept views of two Portable Office Cabin compact security cabin designs, shown with optional furniture and fittings; other cabin types look different, and the images are not photographs of installations in Shoolagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its Shoolagiri estate and planned expansion are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate or company there, and the gate positions, uses and places described here are not clients, completed projects or confirmed delivery areas. Entry to any premises is subject to its own permissions and safety procedures. A portable cabin is not a wildlife-proof shelter, and the notes on insulation, ventilation, toilets, relocation, wildlife and supports are general guidance, not engineering, safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -42481,7 +42709,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Portable security guard cabin with windows and a lockable entrance door: grey corrugated walls with a dark lower band, a wide glazed window with a counter ledge, a door under a small canopy and a grilled window",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a portable security cabin, not a photograph of a cabin installed in RR Nagar.",
+      caption: "Concept view of a portable security cabin, not a photograph of a cabin installed in RR Nagar.",
     },
 
     h1: "Portable Security Cabins in Rajarajeshwari Nagar (RR Nagar)",
@@ -42512,7 +42740,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1451,
           height: 1084,
           caption:
-            "Illustrative render. Monitors, phones and radios are not part of the cabin; desks, shelves and electrical points are fitted as quoted.",
+            "Concept view. Monitors, phones and radios are not part of the cabin; desks, shelves and electrical points are fitted as quoted.",
         },
         paragraphs: [
           "Apartment and gated-community entrances often require a dedicated space for security personnel to manage visitors and monitor access.",
@@ -42621,7 +42849,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Front view of a compact portable security cabin with a lockable door under a small canopy and a grilled window, in grey corrugated walls with a dark lower band",
           width: 1451,
           height: 1084,
-          caption: "Illustrative render of a compact guard cabin, not a cabin at a shoot location.",
+          caption: "Concept view of a compact guard cabin, not a cabin at a shoot location.",
         },
         paragraphs: [
           "Residential properties in RR Nagar may be used as filming locations for television and film productions.",
@@ -42982,23 +43210,24 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-toilet-cabin-dharmapuri/double-portable-toilet-cabin-front-doors-open.webp",
-      alt: "Double portable toilet cabin with both doors open — illustrative image of a green corrugated steel cabin with rounded top corners, a Western commode with a health faucet in one cubicle and an Indian squat pan in the other, each with a wall-mounted cistern",
+      alt: "Double portable toilet cabin with both doors open — concept view of a green corrugated steel cabin with rounded top corners, a Western commode with a health faucet in one cubicle and an Indian squat pan in the other, each with a wall-mounted cistern",
       width: 1200,
       height: 896,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-toilet-cabin-dharmapuri/double-portable-toilet-cabin-three-quarter-view.webp",
-      alt: "Double portable toilet cabin — illustrative three-quarter image of the green corrugated steel cabin with two separate light-grey doors, a curved roof edge and a louvred ventilation panel high on the side wall",
+      alt: "Double portable toilet cabin — three-quarter concept view of the green corrugated steel cabin with two separate light-grey doors, a curved roof edge and a louvred ventilation panel high on the side wall",
       width: 1200,
       height: 896,
-      caption: "Illustrative image of a double cabin with separate doors and a side ventilation louvre. Panels, fittings and ventilation follow the approved specification.",
+      caption: "Concept view of a double cabin with separate doors and a side ventilation louvre. Panels, fittings and ventilation follow the approved specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-toilet-cabin-dharmapuri/double-portable-toilet-cabin-rear-view.webp",
-      alt: "Rear view of the double portable toilet cabin — illustrative image of the closed green corrugated steel rear wall with rounded top corners and a small square fitting near the roof line",
+      alt: "Rear view of the double portable toilet cabin — concept view of the closed green corrugated steel rear wall with rounded top corners and a small square fitting near the roof line",
       width: 1200,
       height: 896,
-      caption: "Illustrative image of the same cabin from the rear. Panel finish, vents and service-connection positions are fixed in the approved drawing.",
+      caption: "Concept view of the same cabin from the rear. Panel finish, vents and service-connection positions are fixed in the approved drawing.",
     },
 
     h1: "Portable Toilet Cabin Manufacturers in Dharmapuri Industrial Area",
@@ -43301,7 +43530,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Dharmapuri district. Delivery, unloading and placement are arranged for each order, and delivery dates are not guaranteed. The toilet types, cubicle counts, sizes, materials, insulation, fittings, water storage, plumbing and waste provisions described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are illustrative images of one double toilet cabin design with one Western and one Indian seat; other configurations look different, and the images are not photographs of installations in Dharmapuri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its industrial park at Adhagapadi are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate, contractor or company there, and the project phases, uses and places described here are not clients, completed projects or confirmed delivery areas. The notes on sanitation planning, shared facilities, heat, water use and wastewater are general guidance, not engineering, public-health or legal advice; fixture quantities and wastewater handling must meet the requirements that apply to each site.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office, yard or service partner in Dharmapuri district. Delivery, unloading and placement are arranged for each order, and delivery dates are not guaranteed. The toilet types, cubicle counts, sizes, materials, insulation, fittings, water storage, plumbing and waste provisions described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are concept views of one double toilet cabin design with one Western and one Indian seat; other configurations look different, and the images are not photographs of installations in Dharmapuri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and its industrial park at Adhagapadi are named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any estate, contractor or company there, and the project phases, uses and places described here are not clients, completed projects or confirmed delivery areas. The notes on sanitation planning, shared facilities, heat, water use and wastewater are general guidance, not engineering, public-health or legal advice; fixture quantities and wastewater handling must meet the requirements that apply to each site.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -43379,14 +43608,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container with double cargo doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative shipping container exterior for industrial storage.",
+      caption: "Concept view: shipping container exterior for industrial storage.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-dharmapuri/dharmapuri-shipping-container-roof-view.webp",
       alt: "Steel shipping container seen from above on a paved yard, showing its corrugated roof and closed double cargo doors",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render from above. Include photos of the drop area, gate and any overhead obstructions with your enquiry.",
+      caption: "Concept view from above. Include photos of the drop area, gate and any overhead obstructions with your enquiry.",
     },
     gallery: [
       {
@@ -43394,21 +43623,21 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Closed double cargo doors of a steel shipping container, with four vertical locking bars and handles",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of the cargo doors. Ask about a lockbox, and check the seals of the unit quoted.",
+        caption: "Concept view of the cargo doors. Ask about a lockbox, and check the seals of the unit quoted.",
       },
       {
         src: "/images/cities/shipping-container-dharmapuri/dharmapuri-shipping-container-empty-interior.webp",
         alt: "Empty steel container interior with corrugated walls and a plywood floor, seen through open cargo doors",
         width: 1451,
         height: 1084,
-        caption: "Illustrative empty interior. Shelving, bins, lighting and any other fit-out are quoted separately.",
+        caption: "Concept view: empty interior. Shelving, bins, lighting and any other fit-out are quoted separately.",
       },
       {
         src: "/images/cities/shipping-container-dharmapuri/dharmapuri-shipping-container-side-view.webp",
         alt: "Corrugated side wall and closed end wall of a steel shipping container on a paved yard",
         width: 1451,
         height: 1084,
-        caption: "Illustrative side view. The approach and unloading space are checked for each site.",
+        caption: "Side concept view. The approach and unloading space are checked for each site.",
       },
     ],
 
@@ -43556,7 +43785,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Tamil Nadu", href: "/promotions/shipping-container-in-tamil-nadu" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not run a container yard, depot, office or service partner in Dharmapuri district. Each container is offered subject to stock, and its size, condition, grade, dispatch point, any fittings, any rental terms and the transport, lifting, unloading and collection scope are set out in its quotation; no delivery date is guaranteed. All five images are illustrative renders of one steel shipping container; the interior is shown empty, and none is a photograph of a container delivered to or placed in Dharmapuri or Palacode. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) is named only to describe the area served; Portable Office Cabin is not affiliated with SIPCOT or with any supplier, manufacturer, contractor, trader or company there. The suppliers, contractors, sericulture farmers, tomato traders and localities named describe typical enquiries and the area served, not clients, completed projects or confirmed delivery areas. The containers described are for general-purpose storage of suitable non-hazardous goods, not for lithium-ion cells or battery packs. Notes on shelf and floor loads, cable drums, lighting, fire safety, sericulture cleaning and treatment, and produce storage are general guidance, not engineering, fire-safety, agricultural or food-safety advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not run a container yard, depot, office or service partner in Dharmapuri district. Each container is offered subject to stock, and its size, condition, grade, dispatch point, any fittings, any rental terms and the transport, lifting, unloading and collection scope are set out in its quotation; no delivery date is guaranteed. All five images are concept views of one steel shipping container; the interior is shown empty, and none is a photograph of a container delivered to or placed in Dharmapuri or Palacode. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) is named only to describe the area served; Portable Office Cabin is not affiliated with SIPCOT or with any supplier, manufacturer, contractor, trader or company there. The suppliers, contractors, sericulture farmers, tomato traders and localities named describe typical enquiries and the area served, not clients, completed projects or confirmed delivery areas. The containers described are for general-purpose storage of suitable non-hazardous goods, not for lithium-ion cells or battery packs. Notes on shelf and floor loads, cable drums, lighting, fire safety, sericulture cleaning and treatment, and produce storage are general guidance, not engineering, fire-safety, agricultural or food-safety advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -43634,14 +43863,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Prefabricated cabin with windows and an entrance door",
       width: 1673,
       height: 940,
-      caption: "Illustrative portable cabin exterior.",
+      caption: "Concept view: portable cabin exterior.",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-dharmapuri/dharmapuri-portable-cabin-three-quarter-view.webp",
       alt: "Prefabricated cabin with two barred sliding windows on its long side, seen from one corner on a paved yard",
       width: 1673,
       height: 940,
-      caption: "Illustrative render. Share photos of the approach route, the placement area and any overhead obstructions with your enquiry.",
+      caption: "Concept view. Share photos of the approach route, the placement area and any overhead obstructions with your enquiry.",
     },
     gallery: [
       {
@@ -43649,7 +43878,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Office interior of a prefabricated cabin with a desk, chair, storage cabinet and barred sliding windows",
         width: 1672,
         height: 941,
-        caption: "Illustrative site office interior. Furniture, fittings and partitions are confirmed in the quotation.",
+        caption: "Concept view: site office interior. Furniture, fittings and partitions are confirmed in the quotation.",
       },
     ],
 
@@ -43808,7 +44037,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not run an office, yard or service partner in Dharmapuri district. Delivery, unloading and placement are assessed and arranged for each site, and no delivery date is guaranteed. The cabin sizes, layouts, construction, partitions, counters, finishes, electrical, water and drainage provisions and other items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. Specialist floors, equipment supports, testing, cooling or clinical equipment, and laboratory, food-handling or clinical fit-outs are included only where the quotation lists them, and rental, collection and relocation are subject to availability and the quotation. The three images are illustrative renders of one prefabricated cabin design, shown with an optionally furnished office interior; none is a photograph of a cabin delivered to or placed in Dharmapuri, at SIPCOT or near Hogenakkal. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and Hogenakkal are named only to describe locations; Portable Office Cabin is not affiliated with SIPCOT or with any dairy cooperative, tourism or site authority, health service, contractor or company there, and the uses and places named describe typical enquiries and the area served, not clients, completed projects or confirmed delivery areas. Placement near Hogenakkal or at any other site depends on the responsible authority's approval and the site team's assessment, and no cabin is offered as flood-proof or as certified for a particular use. Notes on testing, hygiene, wastewater, flood exposure, ventilation and clinical arrangements are general guidance, not engineering, food-safety, medical or legal advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not run an office, yard or service partner in Dharmapuri district. Delivery, unloading and placement are assessed and arranged for each site, and no delivery date is guaranteed. The cabin sizes, layouts, construction, partitions, counters, finishes, electrical, water and drainage provisions and other items described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. Specialist floors, equipment supports, testing, cooling or clinical equipment, and laboratory, food-handling or clinical fit-outs are included only where the quotation lists them, and rental, collection and relocation are subject to availability and the quotation. The three images are concept views of one prefabricated cabin design, shown with an optionally furnished office interior; none is a photograph of a cabin delivered to or placed in Dharmapuri, at SIPCOT or near Hogenakkal. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) and Hogenakkal are named only to describe locations; Portable Office Cabin is not affiliated with SIPCOT or with any dairy cooperative, tourism or site authority, health service, contractor or company there, and the uses and places named describe typical enquiries and the area served, not clients, completed projects or confirmed delivery areas. Placement near Hogenakkal or at any other site depends on the responsible authority's approval and the site team's assessment, and no cabin is offered as flood-proof or as certified for a particular use. Notes on testing, hygiene, wastewater, flood exposure, ventilation and clinical arrangements are general guidance, not engineering, food-safety, medical or legal advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -43891,20 +44120,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Front of a teal two-cubicle portable toilet cabin with both doors open, showing a Western toilet in one cubicle and an Indian squat pan in the other, each with a wall-mounted cistern",
       width: 600,
       height: 448,
+      caption: "Reference image",
     },
     featureImage: {
       src: "/images/cities/portable-toilet-cabin-doddaballapur/portable-toilet-cabin-side.webp",
       alt: "Side view of a teal portable toilet cabin with a curved roof edge, ribbed wall panels, a grey base band and a roof ventilator",
       width: 1200,
       height: 896,
-      caption: "Illustrative side elevation of a portable toilet cabin. The final size, panels and ventilation follow the approved specification.",
+      caption: "Side-elevation concept view of a portable toilet cabin. The final size, panels and ventilation follow the approved specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-toilet-cabin-doddaballapur/portable-toilet-cabin-rear.webp",
       alt: "Rear of a teal portable toilet cabin with an outdoor tap, an electrical socket, two ventilation louvres and two drain outlets at the base",
       width: 1200,
       height: 896,
-      caption: "Illustrative rear view of the same cabin. Water, drainage and electrical connection points are confirmed for each site.",
+      caption: "Rear concept view of the same cabin. Water, drainage and electrical connection points are confirmed for each site.",
     },
 
     h1: "Portable Toilet Cabins for Doddaballapur Industrial Units",
@@ -44137,7 +44367,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no office, yard or service partner in Doddaballapur. Delivery, unloading, placement and any connections are planned for each order, and delivery dates are not guaranteed. The layouts, fixtures, fittings, materials and service provisions mentioned on this page are points to discuss; only the items expressly confirmed in the approved specification and quotation form part of a supply. The three images are illustrative images of one two-cubicle toilet cabin design with one Western toilet and one Indian squat pan; other configurations look different, and the images do not show an installation in Doddaballapur or a customer project. The Doddaballapur industrial area, Apparel Park and Textile Park are named only to describe locations; Portable Office Cabin is not affiliated with their developers or operators or with any unit there, and the towns, roads and parks named here are places we accept delivery enquiries from, not clients, completed projects or confirmed delivery areas. The walking-time figures are a hypothetical example. The planning notes are general guidance, not engineering, public-health, legal or compliance advice: a cabin supply does not guarantee the result of any buyer or social-compliance audit, and wastewater handling and disposal must comply with applicable local requirements.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no office, yard or service partner in Doddaballapur. Delivery, unloading, placement and any connections are planned for each order, and delivery dates are not guaranteed. The layouts, fixtures, fittings, materials and service provisions mentioned on this page are points to discuss; only the items expressly confirmed in the approved specification and quotation form part of a supply. The three images are concept views and reference images of one two-cubicle toilet cabin design with one Western toilet and one Indian squat pan; other configurations look different, and the images do not show an installation in Doddaballapur or a customer project. The Doddaballapur industrial area, Apparel Park and Textile Park are named only to describe locations; Portable Office Cabin is not affiliated with their developers or operators or with any unit there, and the towns, roads and parks named here are places we accept delivery enquiries from, not clients, completed projects or confirmed delivery areas. The walking-time figures are a hypothetical example. The planning notes are general guidance, not engineering, public-health, legal or compliance advice: a cabin supply does not guarantee the result of any buyer or social-compliance audit, and wastewater handling and disposal must comply with applicable local requirements.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -44229,7 +44459,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a shipping container suitable for equipment storage, with rust-red corrugated sides and closed grey cargo doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a steel container for equipment and stock storage.",
+      caption: "Concept view of a steel container for equipment and stock storage.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-horamavu/shipping-container-interior-horamavu.webp",
@@ -44237,7 +44467,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1774,
       height: 887,
       caption:
-        "Illustrative empty interior. Racks, shelves, cages, bins and tool boards are fitted only where agreed and listed in the quotation.",
+        "Concept view: empty interior. Racks, shelves, cages, bins and tool boards are fitted only where agreed and listed in the quotation.",
     },
 
     h1: "Shipping & Storage Containers in Horamavu",
@@ -44288,7 +44518,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative render of the cargo doors. Padlocks, a lockbox and an internal copper cage are optional extras, priced line by line if you want them.",
+            "Concept view of the cargo doors. Padlocks, a lockbox and an internal copper cage are optional extras, priced line by line if you want them.",
         },
         paragraphs: [
           "An AC or appliance installation business carries bulky, costly stock: boxed indoor and outdoor units, coils of copper pipe, wall brackets and stands, and the kits and tools each job needs. Copper is the item most often stolen from yards, and a dropped or badly stacked outdoor unit can be a write-off.",
@@ -44439,7 +44669,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a rust-red shipping container roof on a paved yard beside a planted border",
           width: 1774,
           height: 887,
-          caption: "Illustrative render seen from above. Leave space in front of the doors so they open fully and stock can be carried in and out.",
+          caption: "Concept view seen from above. Leave space in front of the doors so they open fully and stock can be carried in and out.",
         },
         paragraphs: [
           "The container has to go on private ground that you own or have the owner's go-ahead to use: a business yard, a leased plot or a family property. It can't be placed on the road or the footpath. Many Horamavu streets are narrow residential lanes with parked vehicles and school and office traffic, so the route and the delivery time are planned together.",
@@ -44477,7 +44707,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated side wall of a rust-red shipping container with a grey steel frame and forklift pockets",
           width: 1774,
           height: 887,
-          caption: "Illustrative render of the side wall. Ask for current photos of the actual unit, inside and out, before you confirm it.",
+          caption: "Concept view of the side wall. Ask for current photos of the actual unit, inside and out, before you confirm it.",
         },
         paragraphs: [
           "One-trip containers have carried a single load since manufacture and are usually the cleanest choice. Cargo-worthy containers are used units still fit to carry cargo at sea. Wind-and-watertight units are retired from sea service but still shut out rain and wind; they're often fine for tools and hardware, and a less safe bet for fabric.",
@@ -44612,7 +44842,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers are supplied by Portable Office Cabin from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or branch in Horamavu. Units are offered subject to availability, and the quotation for each sets out its size, grade, condition and internal dimensions, any racks, cages, shelves, tool boards, lighting, vents or locks, any rental terms, and the delivery, unloading and collection arrangements; no delivery date, site fit or vehicle access is guaranteed. No container described here is approved or certified for refrigerant cylinders, fuel, LPG or other hazardous or pressurised materials, and no layout prevents theft, moisture, mould or pests entirely. The five images are illustrative renders of one container, not photographs taken in Horamavu or of a fitted or delivered unit. The trades described are examples of uses, not clients or past projects, and the places named describe where enquiries are welcome, not confirmed delivery points. Guidance on stacking, refrigerants, recycling, storage, hygiene, placement and lifting is general information, not legal, safety or engineering advice.`,
+    disclaimer: `Containers are supplied by Portable Office Cabin from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or branch in Horamavu. Units are offered subject to availability, and the quotation for each sets out its size, grade, condition and internal dimensions, any racks, cages, shelves, tool boards, lighting, vents or locks, any rental terms, and the delivery, unloading and collection arrangements; no delivery date, site fit or vehicle access is guaranteed. No container described here is approved or certified for refrigerant cylinders, fuel, LPG or other hazardous or pressurised materials, and no layout prevents theft, moisture, mould or pests entirely. The five images are concept views of one container, not photographs taken in Horamavu or of a fitted or delivered unit. The trades described are examples of uses, not clients or past projects, and the places named describe where enquiries are welcome, not confirmed delivery points. Guidance on stacking, refrigerants, recycling, storage, hygiene, placement and lifting is general information, not legal, safety or engineering advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -44714,7 +44944,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Grey shipping container exterior with corrugated steel walls and closed double cargo doors with khaki trim and locking bars, suitable for commercial inventory storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative image only: this exterior view was not taken at a Kasturi Nagar shop or yard.",
+      caption: "Concept view only: this exterior view was not taken at a Kasturi Nagar shop or yard.",
     },
 
     h1: "Shipping & Storage Containers in Kasturi Nagar",
@@ -44759,7 +44989,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1450,
           height: 1085,
           caption:
-            "Illustrative image of an empty interior before loading. Shelves, padding, bins and lights are added only when your quotation lists them.",
+            "Concept view of an empty interior before loading. Shelves, padding, bins and lights are added only when your quotation lists them.",
         },
         paragraphs: [
           "Aquarium businesses handle a range of fragile, bulky and specialised products.",
@@ -44978,7 +45208,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a grey shipping container roof with four corner castings, on a paved yard beside green plants",
           width: 1774,
           height: 887,
-          caption: "Illustrative overhead view. The plot has to take the footprint plus room to unload the container and swing its doors open.",
+          caption: "Overhead concept view. The plot has to take the footprint plus room to unload the container and swing its doors open.",
         },
         paragraphs: [
           "Shipping containers may be placed on suitable, authorised private premises, such as commercial yards or approved storage areas.",
@@ -45015,7 +45245,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Long side of a grey shipping container showing vertical corrugations, four corner castings and two forklift pockets along the base",
           width: 1672,
           height: 941,
-          caption: "Illustrative image. The real unit's length, inside dimensions and door opening are given in its quotation.",
+          caption: "Concept view. The real unit's length, inside dimensions and door opening are given in its quotation.",
         },
         table: {
           caption:
@@ -45178,7 +45408,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Containers are built and supplied by Portable Office Cabin from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu. Its Bengaluru office is in Electronic City, and there is no depot, yard, shop or branch in Kasturi Nagar. The quotation for each unit fixes its size, grade, condition, inside dimensions and door opening, any shelving, padding, bins, crate bays, lighting, ventilation or locks, the hire terms for a rented unit, and how delivery, unloading and collection work. Stock changes, and delivery dates and times are not guaranteed. The four pictures are illustrative images of one container: none was taken in Kasturi Nagar, and none shows a delivered or fitted unit, aquarium stock or trophies. Capacities are approximate. Aquarium shops, aquarium maintenance services and trophy sellers are mentioned as examples of typical uses, not as clients or completed projects; the localities are named to show where we take enquiries. The notes on tanks, equipment, fish food and medicines, live animals, trophies, engraving, fire risk, permissions and site access are general guidance, not safety, electrical, legal or engineering advice; always follow the manufacturer's and supplier's instructions.`,
+    disclaimer: `Containers are built and supplied by Portable Office Cabin from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu. Its Bengaluru office is in Electronic City, and there is no depot, yard, shop or branch in Kasturi Nagar. The quotation for each unit fixes its size, grade, condition, inside dimensions and door opening, any shelving, padding, bins, crate bays, lighting, ventilation or locks, the hire terms for a rented unit, and how delivery, unloading and collection work. Stock changes, and delivery dates and times are not guaranteed. The four pictures are concept views of one container: none was taken in Kasturi Nagar, and none shows a delivered or fitted unit, aquarium stock or trophies. Capacities are approximate. Aquarium shops, aquarium maintenance services and trophy sellers are mentioned as examples of typical uses, not as clients or completed projects; the localities are named to show where we take enquiries. The notes on tanks, equipment, fish food and medicines, live animals, trophies, engraving, fire risk, permissions and site access are general guidance, not safety, electrical, legal or engineering advice; always follow the manufacturer's and supplier's instructions.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -45222,12 +45452,12 @@ export const CITY_PAGES: CityPage[] = [
    *
    * Images: five owner-dropped webp renders ("public/images/Uttara kannada city page/Uttara Kannada
    * shipping container page/cabin (1–5).webp": 1200×896 and 1451×1084 ×4, no EXIF/XMP/ICC), copied
-   * under descriptive names with a truthful XMP dc:title/dc:description ("Illustrative render of…")
+   * under descriptive names with a truthful XMP dc:title/dc:description ("Concept view of…")
    * added losslessly; the VP8 bitstream is untouched and the decoded pixels are identical. Only the
    * exterior matches a slot in the owner's image table: it is the hero and social preview, with the
    * owner's alt text and render caption. No image shows furniture, fishing gear, a delivery truck,
    * sloping ground or paddles, so those slots are omitted; the roof view, cargo doors, side wall and
-   * empty interior carry their own descriptive alt text and an "illustrative render" caption, and no
+   * empty interior carry their own descriptive alt text and an "concept view" caption, and no
    * alt text names a place.
    *
    * Opts into the CSS-only motion pass (`motion: true`), the Service JSON-LD (no offers) and the
@@ -45257,7 +45487,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container with double cargo doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative shipping container exterior for seasonal or project storage.",
+      caption: "Concept view: shipping container exterior for seasonal or project storage.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-uttara-kannada/uttara-kannada-shipping-container-roof-view.webp",
@@ -45265,7 +45495,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render. Photos of the final approach, gate and placement area help the transport team choose the vehicle and unloading method.",
+        "Concept view. Photos of the final approach, gate and placement area help the transport team choose the vehicle and unloading method.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-uttara-kannada/uttara-kannada-shipping-container-interior.webp",
@@ -45273,7 +45503,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render of an empty, unfitted interior. Racks, hooks, lighting and a lockbox are added only as agreed in the quotation.",
+        "Concept view of an empty, unfitted interior. Racks, hooks, lighting and a lockbox are added only as agreed in the quotation.",
     },
     gallery: [
       {
@@ -45281,14 +45511,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Double cargo doors of a steel shipping container with four locking bars, cam handles and a central lockbox",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of the cargo doors. Check the gaskets, hinges and locking bars before each season.",
+        caption: "Concept view of the cargo doors. Check the gaskets, hinges and locking bars before each season.",
       },
       {
         src: "/images/cities/shipping-container-uttara-kannada/uttara-kannada-shipping-container-side-wall.webp",
         alt: "Blind end and corrugated steel side wall of a grey shipping container with an orange band, on a paved yard",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of the blind end and side wall.",
+        caption: "Concept view of the blind end and side wall.",
       },
     ],
 
@@ -45472,7 +45702,7 @@ export const CITY_PAGES: CityPage[] = [
     },
 
     disclaimer:
-      "Portable Office Cabin manufactures near Hosur, Tamil Nadu, and its Karnataka office is at Electronic City Phase 1, Bengaluru; it has no yard, depot or office anywhere in Uttara Kannada. Each container is supplied subject to availability, and its size, grade, condition, fittings, any hire term and its delivery, unloading, placement and collection are set out in its quotation; no delivery date is guaranteed. The images are illustrative renders of one steel shipping container, not photographs taken in Uttara Kannada or of a supplied unit. Karwar, Sirsi, Gokarna, Dandeli, NH 66 and the other towns, roads and harbours are named only to show where enquiries are welcome: Portable Office Cabin is not affiliated with any port, harbour, forest, tourism or road authority or with any business there, and none of the uses or places mentioned is a client, a completed project or a confirmed delivery location. Notes on routes, slopes, placement, drainage, flood exposure, food storage, monsoon upkeep and permissions are general guidance, not engineering, food-safety or legal advice.",
+      "Portable Office Cabin manufactures near Hosur, Tamil Nadu, and its Karnataka office is at Electronic City Phase 1, Bengaluru; it has no yard, depot or office anywhere in Uttara Kannada. Each container is supplied subject to availability, and its size, grade, condition, fittings, any hire term and its delivery, unloading, placement and collection are set out in its quotation; no delivery date is guaranteed. The images are concept views of one steel shipping container, not photographs taken in Uttara Kannada or of a supplied unit. Karwar, Sirsi, Gokarna, Dandeli, NH 66 and the other towns, roads and harbours are named only to show where enquiries are welcome: Portable Office Cabin is not affiliated with any port, harbour, forest, tourism or road authority or with any business there, and none of the uses or places mentioned is a client, a completed project or a confirmed delivery location. Notes on routes, slopes, placement, drainage, flood exposure, food storage, monsoon upkeep and permissions are general guidance, not engineering, food-safety or legal advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -45626,7 +45856,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Three-quarter view of a dark green shipping container with closed cargo doors, vertical locking bars and a wood-framed glazed panel in its side wall",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a container exterior, not a photograph of a delivered unit.",
+      caption: "Concept view of a container exterior, not a photograph of a delivered unit.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-thanisandra-main-road/shipping-container-interior-thanisandra.webp",
@@ -45634,7 +45864,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1672,
       height: 941,
       caption:
-        "Illustrative render of a lined, glazed interior, not a component or vehicle store. Racks, bins, ramps, vents and lighting are fitted only as agreed and quoted.",
+        "Concept view of a lined, glazed interior, not a component or vehicle store. Racks, bins, ramps, vents and lighting are fitted only as agreed and quoted.",
     },
 
     h1: "Shipping & Storage Containers in Thanisandra",
@@ -45703,7 +45933,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of a closed end wall. One unit can be set up for one of these uses; the size, fittings and load limits follow from what it will hold.",
+            "Concept view of a closed end wall. One unit can be set up for one of these uses; the size, fittings and load limits follow from what it will hold.",
         },
         paragraphs: ["A suitable shipping container may provide additional space for:"],
         bullets: [
@@ -45865,7 +46095,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1200,
           height: 896,
           caption:
-            "Illustrative render. The roof, walls and door seals of the actual unit are checked before boards go in, but a closed steel box is not assumed to keep gypsum dry by itself.",
+            "Concept view. The roof, walls and door seals of the actual unit are checked before boards go in, but a closed steel box is not assumed to keep gypsum dry by itself.",
         },
         paragraphs: [
           "False ceiling contractors working on apartments, offices and commercial interiors handle gypsum boards, ceiling channels, grid sections, tiles and installation accessories.",
@@ -46008,7 +46238,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of the cargo doors. Their opening is smaller than the space inside, so long pipes, sheets and finished gates are measured against it first.",
+            "Concept view of the cargo doors. Their opening is smaller than the space inside, so long pipes, sheets and finished gates are measured against it first.",
         },
         paragraphs: [
           "Stainless steel railing and gate fabricators handle long metal sections, sheets, hardware and finished assemblies.",
@@ -46165,7 +46395,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of a bare interior. Board bearers, pipe racks, padded supports, drawers and lighting are fitted only where the written quotation lists them.",
+            "Concept view of a bare interior. Board bearers, pipe racks, padded supports, drawers and lighting are fitted only where the written quotation lists them.",
         },
         paragraphs: ["Depending on the actual application, a suitable container may include:"],
         bullets: [
@@ -46197,7 +46427,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Green container roof seen from directly above, with a corner casting at each corner, on a paved yard beside a planted bed",
           width: 1774,
           height: 887,
-          caption: "Illustrative view from above. The placement area needs a firm, level base and clear space for unloading and for opening the cargo doors.",
+          caption: "Concept view from above. The placement area needs a firm, level base and clear space for unloading and for opening the cargo doors.",
         },
         paragraphs: [
           "A container belongs on private land that you own or lease, or where the landowner has given permission, such as a hire yard, a fabrication workshop's yard, a project site, a leased plot or a family property; never on a public road or footpath. Plan a firm, level base that a delivery truck can get close to, with enough clear space around it to lift the container off and set it down safely.",
@@ -46234,7 +46464,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Side elevation of a green shipping container with a plain corrugated steel wall and forklift pockets along its base",
           width: 1672,
           height: 941,
-          caption: "Illustrative side elevation. The image states no size; the dimensions that apply are those quoted for the actual unit.",
+          caption: "Side-elevation concept view. The image states no size; the dimensions that apply are those quoted for the actual unit.",
         },
         paragraphs: [
           "Every size is subject to stock. For a vehicle, the deciding figures are the door opening and the internal width and height, not the volume; for full-length pipes, it is the internal length.",
@@ -46268,7 +46498,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render with a glazed panel fitted. The grade describes the steel box's condition; a panel, vent or lock is a separate, quoted modification.",
+            "Concept view with a glazed panel fitted. The grade describes the steel box's condition; a panel, vent or lock is a separate, quoted modification.",
         },
         paragraphs: [
           "You'll usually be offered one of three grades. One-trip units have made a single voyage, so they are nearly new. Cargo-worthy units are used shipping containers with years of service behind them that remain fit to carry freight. Wind-and-watertight units have left shipping service but are graded to keep out rain and wind, which is the minimum for any store.",
@@ -46337,7 +46567,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative top-down render. The site check covers the footprint plus room for the lift and for both doors to swing open.",
+            "Top-down concept view. The site check covers the footprint plus room for the lift and for both doors to swing open.",
         },
         ordered: true,
         bullets: [
@@ -46624,7 +46854,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container exterior suitable for seasonal merchandise storage: a sage-green container seen from one corner, its long side and closed cargo doors with vertical locking bars, on a paved yard",
       width: 2336,
       height: 1760,
-      caption: "Illustrative render, not a photograph of a delivered unit or of a site in Nagavara.",
+      caption: "Concept view, not a photograph of a delivered unit or of a site in Nagavara.",
     },
 
     h1: "Shipping & Storage Containers in Nagavara",
@@ -46679,7 +46909,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of an empty interior. Shelving, pallets, bins and lighting are fitted only where the written quotation lists them.",
+            "Concept view of an empty interior. Shelving, pallets, bins and lighting are fitted only where the written quotation lists them.",
         },
         paragraphs: [
           "Air cooler dealers supply desert, personal and tower coolers to homes, shops and commercial establishments.",
@@ -46846,7 +47076,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render. Cartons go in and out through the full-width cargo doors, so the layout can follow the order in which stock is dispatched.",
+            "Concept view. Cartons go in and out through the full-width cargo doors, so the layout can follow the order in which stock is dispatched.",
         },
         paragraphs: [
           "Umbrella and rainwear wholesalers supply retailers, commercial establishments and other businesses with seasonal rain protection products.",
@@ -47033,7 +47263,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render. Clear ground on all four sides keeps the doors usable and lets surface water drain away from the container.",
+            "Concept view. Clear ground on all four sides keeps the doors usable and lets surface water drain away from the container.",
         },
         paragraphs: ["Low-lying plots near lakes and drainage channels may collect water during heavy rain. Before placement:"],
         bullets: [
@@ -47057,7 +47287,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render. Boxed coolers fill a container long before they reach its weight limit, so carton sizes decide the length you need.",
+            "Concept view. Boxed coolers fill a container long before they reach its weight limit, so carton sizes decide the length you need.",
         },
         table: {
           caption:
@@ -47244,7 +47474,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin dispatches every container from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and runs its Bengaluru office from Electronic City; it has no yard, depot, showroom or branch in Nagavara or in the neighbouring localities named on this page. The written quotation alone fixes a unit's internal and door-opening dimensions, grade, condition, payload and floor-loading limit, any shelving, racks, pallets, bins, lighting, ventilation, insulation, air conditioning, raised supports or locks, the hire terms for a rented unit, and the delivery, unloading and collection. Because stock changes, a delivery date or time is firm only once the quotation confirms it. Without an approved specification, no unit is sold as climate-controlled, humidity-controlled, waterproof, floodproof, fire-rated or theft-proof; no temperature or humidity level is promised; no unit is promised to keep stock free of condensation, mould or heat damage; and a container is not supplied as a repair workshop, testing bay, charging point or store for flammable or hazardous goods. All five pictures are illustrative renders, not photographs taken in Nagavara, and none shows a delivered or fitted unit, air coolers, rainwear or a raised support. Container volumes are approximate and are not payload ratings. Air cooler dealers and rainwear wholesalers are described as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. The notes on drainage, moisture, heat, batteries, sprays, placement and permissions are general guidance, not product-care, safety, legal or engineering advice; follow the manufacturers' instructions and the rules of the relevant authorities.`,
+    disclaimer: `Portable Office Cabin dispatches every container from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and runs its Bengaluru office from Electronic City; it has no yard, depot, showroom or branch in Nagavara or in the neighbouring localities named on this page. The written quotation alone fixes a unit's internal and door-opening dimensions, grade, condition, payload and floor-loading limit, any shelving, racks, pallets, bins, lighting, ventilation, insulation, air conditioning, raised supports or locks, the hire terms for a rented unit, and the delivery, unloading and collection. Because stock changes, a delivery date or time is firm only once the quotation confirms it. Without an approved specification, no unit is sold as climate-controlled, humidity-controlled, waterproof, floodproof, fire-rated or theft-proof; no temperature or humidity level is promised; no unit is promised to keep stock free of condensation, mould or heat damage; and a container is not supplied as a repair workshop, testing bay, charging point or store for flammable or hazardous goods. All five pictures are concept views, not photographs taken in Nagavara, and none shows a delivered or fitted unit, air coolers, rainwear or a raised support. Container volumes are approximate and are not payload ratings. Air cooler dealers and rainwear wholesalers are described as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. The notes on drainage, moisture, heat, batteries, sprays, placement and permissions are general guidance, not product-care, safety, legal or engineering advice; follow the manufacturers' instructions and the rules of the relevant authorities.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -47295,7 +47525,7 @@ export const CITY_PAGES: CityPage[] = [
    * page/Upper Sileru and Visakhapatnam/cabin (1–6).webp"; (4) and (5) are byte-identical; 1200×896
    * and 1451×1084 ×4; no metadata). None shows a stores yard, a truck, racking or preservation
    * equipment, so none of the brief's four image slots is used: each render keeps its own descriptive
-   * alt text and an "illustrative render" caption. Copied with a lossless XMP dc:title / dc:description
+   * alt text and an "concept view" caption. Copied with a lossless XMP dc:title / dc:description
    * (pixels identical; no camera, GPS or date data). They show one grey container with green cargo
    * doors and a glazed side panel, so no alt text names a size, a place or a project.
    *
@@ -47323,42 +47553,42 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/shipping-containers-hydel-project-visakhapatnam/storage-container-exterior.webp",
-      alt: "Grey steel storage container with green cargo doors and a glazed side panel, illustrative render: four locking bars with cam handles, corrugated side wall and corner castings, on a paved yard",
+      alt: "Grey steel storage container with green cargo doors and a glazed side panel, concept view: four locking bars with cam handles, corrugated side wall and corner castings, on a paved yard",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of a steel storage container. The size, condition, fit-out and dispatch origin of each unit are confirmed in its quotation.",
+        "Concept view of a steel storage container. The size, condition, fit-out and dispatch origin of each unit are confirmed in its quotation.",
     },
     featureImage: {
       src: "/images/cities/shipping-containers-hydel-project-visakhapatnam/storage-container-roof-view.webp",
-      alt: "Steel storage container seen from above, illustrative render: corrugated grey roof, green cargo-door end and a glazed panel in the side wall, on a paved yard",
+      alt: "Steel storage container seen from above, concept view: corrugated grey roof, green cargo-door end and a glazed panel in the side wall, on a paved yard",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render. Plan each unit's footprint, door clearance and handling space on the yard plan before placement.",
+        "Concept view. Plan each unit's footprint, door clearance and handling space on the yard plan before placement.",
     },
     interiorImage: {
       src: "/images/cities/shipping-containers-hydel-project-visakhapatnam/storage-container-empty-interior.webp",
-      alt: "Empty interior of a steel storage container with both cargo doors open, illustrative render: corrugated grey walls and roof, a plywood floor and a glazed side panel",
+      alt: "Empty interior of a steel storage container with both cargo doors open, concept view: corrugated grey walls and roof, a plywood floor and a glazed side panel",
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render of an empty container interior. Racking, lighting and any preservation controls are added only as specified against the BOQ.",
+        "Concept view of an empty container interior. Racking, lighting and any preservation controls are added only as specified against the BOQ.",
     },
     gallery: [
       {
         src: "/images/cities/shipping-containers-hydel-project-visakhapatnam/storage-container-side-wall-glazed-panel.webp",
-        alt: "Side wall of a grey steel storage container, illustrative render: corrugated steel panels, corner castings and a glazed panel set into the wall",
+        alt: "Side wall of a grey steel storage container, concept view: corrugated steel panels, corner castings and a glazed panel set into the wall",
         width: 1451,
         height: 1084,
-        caption: "Side wall with a glazed panel, an optional modification. Illustrative render.",
+        caption: "Side wall with a glazed panel, an optional modification. Concept view.",
       },
       {
         src: "/images/cities/shipping-containers-hydel-project-visakhapatnam/storage-container-cargo-doors.webp",
-        alt: "Cargo doors of a steel storage container, illustrative render: two green doors with four vertical locking bars, cam handles, hinges and a central lockbox inside a grey frame",
+        alt: "Cargo doors of a steel storage container, concept view: two green doors with four vertical locking bars, cam handles, hinges and a central lockbox inside a grey frame",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of the green cargo-door end, closed and locked.",
+        caption: "Concept view of the green cargo-door end, closed and locked.",
       },
     ],
 
@@ -47513,7 +47743,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin builds at its factory near Hosur, Tamil Nadu, and runs its Karnataka office from Electronic City Phase 1, Bengaluru. It has no container yard, depot, workshop or office in Visakhapatnam, Sileru or anywhere else in Andhra Pradesh. Every unit depends on availability: its size, grade, condition, documentation and fit-out, its dispatch origin, transport, lifting and unloading, any climate control, and any rental term or collection are set out in its quotation, and no delivery timeline is guaranteed. This page shows illustrative renders of one representative steel storage container, not photographs of a stores yard, a delivery or an installation at Upper Sileru or any other project site. Upper Sileru, Lower Sileru, Guntawada, Donkarayi, Chintapalli, Paderu, Narsipatnam and Visakhapatnam are named only to describe where enquiries are welcome: Portable Office Cabin is not affiliated with, approved by or registered as a vendor of any power utility, project owner or EPC contractor, and no hydel or pumped storage project is described here as a client, a completed project or a confirmed delivery. Notes on delivery, yard layout, lifting, storage safety and equipment preservation are general guidance, not engineering, safety or legal advice; follow the project's approved plans and the equipment suppliers' instructions.",
+      "Portable Office Cabin builds at its factory near Hosur, Tamil Nadu, and runs its Karnataka office from Electronic City Phase 1, Bengaluru. It has no container yard, depot, workshop or office in Visakhapatnam, Sileru or anywhere else in Andhra Pradesh. Every unit depends on availability: its size, grade, condition, documentation and fit-out, its dispatch origin, transport, lifting and unloading, any climate control, and any rental term or collection are set out in its quotation, and no delivery timeline is guaranteed. This page shows concept views of one representative steel storage container, not photographs of a stores yard, a delivery or an installation at Upper Sileru or any other project site. Upper Sileru, Lower Sileru, Guntawada, Donkarayi, Chintapalli, Paderu, Narsipatnam and Visakhapatnam are named only to describe where enquiries are welcome: Portable Office Cabin is not affiliated with, approved by or registered as a vendor of any power utility, project owner or EPC contractor, and no hydel or pumped storage project is described here as a client, a completed project or a confirmed delivery. Notes on delivery, yard layout, lifting, storage safety and equipment preservation are general guidance, not engineering, safety or legal advice; follow the project's approved plans and the equipment suppliers' instructions.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -47588,14 +47818,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container with double cargo doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative shipping container exterior for storage.",
+      caption: "Concept view: shipping container exterior for storage.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-vellore/vellore-shipping-container-overhead-view.webp",
       alt: "Steel shipping container seen from above, showing the corrugated roof, corner castings and the cargo-door end on a paved area",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render. Leave space for the doors to open fully and for items to be moved in and out safely.",
+      caption: "Concept view. Leave space for the doors to open fully and for items to be moved in and out safely.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-vellore/vellore-storage-container-interior.webp",
@@ -47603,7 +47833,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render of a bare container with no fit-out. Any racking, lining, lights or AC equipment is supplied only as listed in the quotation.",
+        "Concept view of a bare container with no fit-out. Any racking, lining, lights or AC equipment is supplied only as listed in the quotation.",
     },
     gallery: [
       {
@@ -47611,14 +47841,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Closed container cargo doors with four locking bars, cam handles and a central lockbox",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render: closed cargo doors secured by four locking bars, with a lockbox at the centre.",
+        caption: "Concept view: closed cargo doors secured by four locking bars, with a lockbox at the centre.",
       },
       {
         src: "/images/cities/shipping-container-vellore/vellore-shipping-container-end-wall.webp",
         alt: "Corrugated steel end wall and side wall of a storage container on a paved area",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render: the corrugated end wall and side wall, with no doors at this end.",
+        caption: "Concept view: the corrugated end wall and side wall, with no doors at this end.",
       },
     ],
 
@@ -47787,7 +48017,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Tamil Nadu", href: "/promotions/shipping-container-in-tamil-nadu" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no yard, depot or office in Vellore, Katpadi, Gudiyatham or Pernambut. Each unit's availability, size, condition, fit-out, dispatch point, delivery, unloading and any collection are set out in its quotation, and delivery dates are not guaranteed. Insulation, air conditioning, humidity control and monitoring are discussed against the stated requirement; no temperature, humidity or cooling performance is guaranteed unless the approved specification states it, and no container is offered as refrigerated storage or as storage for medicines, biomedical waste or other regulated materials. Every image here is an illustrative render of a typical dry container; none shows a unit delivered to, or standing at, a site in the Vellore area. Healthcare campuses, colleges, hostels, lodges and footwear businesses are described generically: the uses and localities mentioned are examples of enquiries, not customers, finished projects or confirmed delivery areas, and Portable Office Cabin is not affiliated with any hospital, college, university or business in the Vellore area. The storage notes on this page are general guidance, not engineering, clinical, regulatory or legal advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no yard, depot or office in Vellore, Katpadi, Gudiyatham or Pernambut. Each unit's availability, size, condition, fit-out, dispatch point, delivery, unloading and any collection are set out in its quotation, and delivery dates are not guaranteed. Insulation, air conditioning, humidity control and monitoring are discussed against the stated requirement; no temperature, humidity or cooling performance is guaranteed unless the approved specification states it, and no container is offered as refrigerated storage or as storage for medicines, biomedical waste or other regulated materials. Every image here is a concept view of a typical dry container; none shows a unit delivered to, or standing at, a site in the Vellore area. Healthcare campuses, colleges, hostels, lodges and footwear businesses are described generically: the uses and localities mentioned are examples of enquiries, not customers, finished projects or confirmed delivery areas, and Portable Office Cabin is not affiliated with any hospital, college, university or business in the Vellore area. The storage notes on this page are general guidance, not engineering, clinical, regulatory or legal advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -47885,7 +48115,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a charcoal-grey steel shipping container with a glazed sliding side panel and closed cargo doors with locking bars",
       width: 1200,
       height: 896,
-      caption: "Illustrative render, not a photograph taken in Ramamurthy Nagar or of a delivered unit.",
+      caption: "Concept view, not a photograph taken in Ramamurthy Nagar or of a delivered unit.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-ramamurthy-nagar/shipping-container-interior-ramamurthy-nagar.webp",
@@ -47893,7 +48123,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1672,
       height: 941,
       caption:
-        "Illustrative render of a converted unit. A plain storage container has steel walls; glazing, lining, lights, racks and air conditioning are fitted only when your quotation includes them.",
+        "Concept view of a converted unit. A plain storage container has steel walls; glazing, lining, lights, racks and air conditioning are fitted only when your quotation includes them.",
     },
 
     h1: "Shipping & Storage Containers in Ramamurthy Nagar",
@@ -48019,7 +48249,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a charcoal-grey shipping container roof on a paved yard, with the cargo-door hinges at one end and a glazed panel along one long side",
           width: 1774,
           height: 887,
-          caption: "Illustrative view from above. Leave clear space beyond the footprint for the doors to open and for loading.",
+          caption: "Concept view from above. Leave clear space beyond the footprint for the doors to open and for loading.",
         },
         paragraphs: [
           "The container has to stand on private land you are authorised to use, such as a workshop yard, a leased plot or a family property, with the owner's permission. It can't be placed on the road or the footpath.",
@@ -48042,7 +48272,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated long side wall of a charcoal-grey shipping container with corner castings and forklift pockets, standing on a concrete yard",
           width: 1672,
           height: 941,
-          caption: "Illustrative side view. The inside measurements of the unit offered are listed in your quotation.",
+          caption: "Side concept view. The inside measurements of the unit offered are listed in your quotation.",
         },
         table: {
           caption:
@@ -48210,7 +48440,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Ramamurthy Nagar. Each container is offered subject to availability, and its size, grade, condition, inside dimensions, fittings (racks, slots, partitions, shelves, lights, vents, locks), any hire terms and its delivery, unloading and collection are set out only in its written quotation; no delivery date or vehicle access is promised. The four images are illustrative renders of one converted container, not photographs taken in Ramamurthy Nagar or of a delivered or fitted unit, and the glazing, lining, lights and air conditioner they show are not part of a plain storage container. Sign printers and healthcare equipment rental businesses are described as typical users, not as clients or past projects, and the neighbourhoods named indicate where we welcome enquiries, not confirmed delivery points. A standard container is not climate-controlled, is not approved storage for flammable liquids or oxygen cylinders, and is not certified for medical use. Notes on media, inks and solvents, cleaning and disinfection, infection control, batteries, oxygen, site access and placement are general information only; they are not legal, regulatory, medical, safety or engineering advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Ramamurthy Nagar. Each container is offered subject to availability, and its size, grade, condition, inside dimensions, fittings (racks, slots, partitions, shelves, lights, vents, locks), any hire terms and its delivery, unloading and collection are set out only in its written quotation; no delivery date or vehicle access is promised. The four images are concept views of one converted container, not photographs taken in Ramamurthy Nagar or of a delivered or fitted unit, and the glazing, lining, lights and air conditioner they show are not part of a plain storage container. Sign printers and healthcare equipment rental businesses are described as typical users, not as clients or past projects, and the neighbourhoods named indicate where we welcome enquiries, not confirmed delivery points. A standard container is not climate-controlled, is not approved storage for flammable liquids or oxygen cylinders, and is not certified for medical use. Notes on media, inks and solvents, cleaning and disinfection, infection control, batteries, oxygen, site access and placement are general information only; they are not legal, regulatory, medical, safety or engineering advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -48316,7 +48546,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Pale grey steel shipping container seen from a front corner, its double cargo doors closed with vertical locking bars, on a paved courtyard with small planters along the base",
       width: 1200,
       height: 896,
-      caption: "Illustrative render only: a closed container, not a unit photographed or delivered in Vijayanagar.",
+      caption: "Concept view only: a closed container, not a unit photographed or delivered in Vijayanagar.",
     },
 
     h1: "Shipping & Storage Containers in Vijayanagar, Bengaluru",
@@ -48383,7 +48613,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of a bare interior, before any fit-out. Fabric racks, storage bays, pallets and lighting come only with a quotation that names them.",
+            "Concept view of a bare interior, before any fit-out. Fabric racks, storage bays, pallets and lighting come only with a quotation that names them.",
         },
         paragraphs: [
           "Upholstery workshops handle a variety of bulky and delicate materials.",
@@ -48577,7 +48807,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. On a standard unit the cargo doors are the only way in and out, so keep that end clear of stock.",
+            "Concept view. On a standard unit the cargo doors are the only way in and out, so keep that end clear of stock.",
         },
         paragraphs: [
           "Foam, fabric, cotton, bamboo, cardboard and some incense materials are combustible. Fire-safety measures should be designed for the actual materials, quantities, site and operating conditions.",
@@ -48628,7 +48858,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render from above. The site has to take the footprint, the lorry and the lift, with room for both doors to swing open.",
+            "Concept view from above. The site has to take the footprint, the lorry and the lift, with room for both doors to swing open.",
         },
         paragraphs: [
           "A container can go on suitable private premises that you are authorised to use, such as workshop yards, commercial compounds and approved storage areas.",
@@ -48665,7 +48895,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed end wall of a beige shipping container: a ribbed steel panel framed by corner castings, with a pair of forklift pockets in the bottom rail",
           width: 1448,
           height: 1086,
-          caption: "Illustrative render. Length, inside measurements and condition are written into the quotation for your unit.",
+          caption: "Concept view. Length, inside measurements and condition are written into the quotation for your unit.",
         },
         table: {
           caption:
@@ -48839,7 +49069,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Portable Office Cabin supplies every container through its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and runs a Bengaluru office in Electronic City; it has no depot, yard, shop or branch in Vijayanagar. What you get is set by the written quotation or rental agreement for your unit: its size, grade, condition, inside dimensions and door opening; any racks, shelving, bins, bays, lighting, ventilation, insulation, electrical work, locks or fire-safety equipment; the hire terms, if you rent; and the delivery, unloading and collection. Stock levels change, and delivery dates and times are never promised in advance. All five pictures are illustrative renders. They were not taken in Vijayanagar and show no delivered or fitted unit, furniture, foam, fabric or agarbatti stock. Capacities are rounded. Upholstery workshops, mattress makers and agarbatti units appear as examples of how containers are used, not as customers or finished jobs, and the listed localities only show where enquiries come from. An ordinary container is not fire-rated, moisture-proof or climate-controlled, and it is not an approved store for combustible powders, flammable chemicals, fragrance oils or solvents. Everything said here about furniture, fabric, foam, mattresses, agarbatti materials, fire and dust hazards, chemicals, moisture, permissions and site access is general information rather than professional fire-safety, electrical, legal or engineering advice, and the instructions of each manufacturer and supplier come first.`,
+    disclaimer: `Portable Office Cabin supplies every container through its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and runs a Bengaluru office in Electronic City; it has no depot, yard, shop or branch in Vijayanagar. What you get is set by the written quotation or rental agreement for your unit: its size, grade, condition, inside dimensions and door opening; any racks, shelving, bins, bays, lighting, ventilation, insulation, electrical work, locks or fire-safety equipment; the hire terms, if you rent; and the delivery, unloading and collection. Stock levels change, and delivery dates and times are never promised in advance. All five pictures are concept views. They were not taken in Vijayanagar and show no delivered or fitted unit, furniture, foam, fabric or agarbatti stock. Capacities are rounded. Upholstery workshops, mattress makers and agarbatti units appear as examples of how containers are used, not as customers or finished jobs, and the listed localities only show where enquiries come from. An ordinary container is not fire-rated, moisture-proof or climate-controlled, and it is not an approved store for combustible powders, flammable chemicals, fragrance oils or solvents. Everything said here about furniture, fabric, foam, mattresses, agarbatti materials, fire and dust hazards, chemicals, moisture, permissions and site access is general information rather than professional fire-safety, electrical, legal or engineering advice, and the instructions of each manufacturer and supplier come first.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -48964,7 +49194,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for roadside assistance equipment and automotive parts storage: an olive-green steel unit with closed double cargo doors, standing in a port container yard",
       width: 1408,
       height: 1056,
-      caption: "Illustrative render only: this container was not photographed on Mysore Road, and it is not a unit we have delivered.",
+      caption: "Concept view only: this container was not photographed on Mysore Road, and it is not a unit we have delivered.",
     },
 
     h1: "Shipping & Storage Containers on Mysore Road",
@@ -49181,7 +49411,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. The clear door opening and the floor's rated load are measured on the actual unit before an engine cradle or a gearbox pallet is planned.",
+            "Concept view. The clear door opening and the floor's rated load are measured on the actual unit before an engine cradle or a gearbox pallet is planned.",
         },
         paragraphs: [
           "Used auto parts dealers handle a wide variety of components recovered from vehicles: heavy engines and gearboxes, fragile lights and mirrors, large body panels and numerous small replacement parts.",
@@ -49343,7 +49573,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative render of a bare interior. Strap racks, dolly bays, engine cradles, padded panel racks and parts drawers are added only when your quotation itemises them.",
+            "Concept view of a bare interior. Strap racks, dolly bays, engine cradles, padded panel racks and parts drawers are added only when your quotation itemises them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -49378,7 +49608,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative top-down render. The footprint, the door swing and the space for the delivery truck or crane are marked out on site before a unit is offered.",
+            "Top-down concept view. The footprint, the door swing and the space for the delivery truck or crane are marked out on site before a unit is offered.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, such as contractor yards, workshop compounds, approved commercial storage plots and other permitted business properties.",
@@ -49410,7 +49640,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative end view. Rack depths and engine supports are planned only after the offered unit's internal width, height and door opening have been measured.",
+            "End concept view. Rack depths and engine supports are planned only after the offered unit's internal width, height and door opening have been measured.",
         },
         table: {
           caption:
@@ -49573,7 +49803,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Every container is supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and our Bengaluru office is in Electronic City. We have no yard, depot or branch on Mysore Road, in Nayandahalli, Deepanjali Nagar or Bapuji Nagar. What you buy or hire is exactly what the written quotation describes: the grade and condition of the unit, its internal and door-opening measurements, its floor rating, every agreed rack, support, bay, drawer, bin, drip tray, light, vent or lock, the hire period if it is rented, and how it is delivered, unloaded and later collected. Because stock changes, a delivery date is fixed only when that quotation confirms it. No unit carries a heavy-duty or concentrated-load rating unless an approved specification gives one, and we do not supply containers for keeping fuel, used oil, batteries, airbag modules, seatbelt pretensioners or refrigerant, for charging batteries, or for lifting and repairing vehicles. All five images on this page are illustrative renders of a single container: none was taken on Mysore Road, and none shows a delivered or fitted unit, recovery gear or used parts. Capacities in the table are rough volumes, never payload ratings. Towing operators and used-parts dealers are described as possible users, not as clients or completed jobs, and the localities named are places we accept enquiries from, not confirmed delivery sites. What this page says about recovery gear, batteries, vehicle fluids, hazardous components, placement and permissions is general guidance rather than safety, legal or engineering advice; the manufacturers' and authorities' own instructions take precedence.`,
+    disclaimer: `Every container is supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and our Bengaluru office is in Electronic City. We have no yard, depot or branch on Mysore Road, in Nayandahalli, Deepanjali Nagar or Bapuji Nagar. What you buy or hire is exactly what the written quotation describes: the grade and condition of the unit, its internal and door-opening measurements, its floor rating, every agreed rack, support, bay, drawer, bin, drip tray, light, vent or lock, the hire period if it is rented, and how it is delivered, unloaded and later collected. Because stock changes, a delivery date is fixed only when that quotation confirms it. No unit carries a heavy-duty or concentrated-load rating unless an approved specification gives one, and we do not supply containers for keeping fuel, used oil, batteries, airbag modules, seatbelt pretensioners or refrigerant, for charging batteries, or for lifting and repairing vehicles. All five images on this page are concept views of a single container: none was taken on Mysore Road, and none shows a delivered or fitted unit, recovery gear or used parts. Capacities in the table are rough volumes, never payload ratings. Towing operators and used-parts dealers are described as possible users, not as clients or completed jobs, and the localities named are places we accept enquiries from, not confirmed delivery sites. What this page says about recovery gear, batteries, vehicle fluids, hazardous components, placement and permissions is general guidance rather than safety, legal or engineering advice; the manufacturers' and authorities' own instructions take precedence.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -49706,7 +49936,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial and personal belongings storage: a grey 20 ft steel container with closed double cargo doors, standing in a paved container yard",
       width: 1200,
       height: 896,
-      caption: "Illustrative image of a 20 ft storage container from our catalogue. It was not photographed in Nagarbhavi and is not a delivered unit.",
+      caption: "Reference image of a 20 ft storage container from our catalogue. It was not photographed in Nagarbhavi and is not a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Nagarbhavi",
@@ -49770,7 +50000,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1200,
           height: 896,
           caption:
-            "Illustrative image. Pipe racks are planned around the door opening as well as the internal length, so long GI and copper lengths can go in and come out without bending or forcing.",
+            "Reference image. Pipe racks are planned around the door opening as well as the internal length, so long GI and copper lengths can go in and come out without bending or forcing.",
         },
         paragraphs: [
           "Piped natural gas installation contractors handle pipes, fittings, meters, regulators and testing equipment for residential and commercial gas distribution systems.",
@@ -49928,7 +50158,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1200,
           height: 896,
           caption:
-            "Illustrative image. Solid steel walls keep belongings out of sight, but an ordinary container is not fire-rated or theft-proof: access rules and storage terms come from whoever organises the arrangement.",
+            "Reference image. Solid steel walls keep belongings out of sight, but an ordinary container is not fire-rated or theft-proof: access rules and storage terms come from whoever organises the arrangement.",
         },
         paragraphs: [
           "Students living in hostels and PG accommodation may need temporary storage for personal belongings during academic breaks, internships or accommodation changes.",
@@ -50092,7 +50322,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative image of an unfitted used container. Pipe racks, meter shelves, drawers, lockable bays and lighting are added only where the written quotation names them.",
+            "Reference image of an unfitted used container. Pipe racks, meter shelves, drawers, lockable bays and lighting are added only where the written quotation names them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -50156,7 +50386,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1152,
           height: 864,
           caption:
-            "Illustrative image of a 40 ft container. Whether a unit this long can reach a site depends on the road, the gate and the space to unload it.",
+            "Reference image of a 40 ft container. Whether a unit this long can reach a site depends on the road, the gate and the space to unload it.",
         },
         table: {
           caption:
@@ -50317,7 +50547,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `All containers are dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Nagarbhavi or the localities this page names. The written quotation defines each unit: its internal and door-opening sizes, grade and condition, floor-loading limit, any racks, shelves, drawers, bins, cases, bays, cages, compartments, lights, vents, insulation, environmental controls or locks, the hire terms where it is rented, and how it is delivered, unloaded and collected. Container stock changes, so a delivery date or time holds only after the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as gas-industry certified, fire-rated, theft-proof or climate-controlled, no temperature or humidity level is promised, and a container is not supplied to hold gas cylinders, fuel, flammable primers, paints, solvents or food, or as a workshop for cutting, welding, brazing or pressure testing. Portable Office Cabin supplies containers and agreed fittings only; it does not run student storage, hold anyone's belongings, insure them or manage access. The five pictures are illustrative images from our existing catalogue imagery, not photographs taken in Nagarbhavi; none shows a delivered or fitted unit, gas installation stock or students' belongings. Volumes are approximate and are not payload ratings. PNG contractors, hostels, PG operators and student groups are named as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. Notes on gas installation, cylinders, fuel, students' belongings, batteries, valuables, fire safety, placement and permissions are general information, not safety, legal, insurance or engineering advice; follow the instructions of the gas distribution company, the manufacturers and the authorities concerned.`,
+    disclaimer: `All containers are dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Nagarbhavi or the localities this page names. The written quotation defines each unit: its internal and door-opening sizes, grade and condition, floor-loading limit, any racks, shelves, drawers, bins, cases, bays, cages, compartments, lights, vents, insulation, environmental controls or locks, the hire terms where it is rented, and how it is delivered, unloaded and collected. Container stock changes, so a delivery date or time holds only after the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as gas-industry certified, fire-rated, theft-proof or climate-controlled, no temperature or humidity level is promised, and a container is not supplied to hold gas cylinders, fuel, flammable primers, paints, solvents or food, or as a workshop for cutting, welding, brazing or pressure testing. Portable Office Cabin supplies containers and agreed fittings only; it does not run student storage, hold anyone's belongings, insure them or manage access. The five pictures are reference images from our existing catalogue imagery, not photographs taken in Nagarbhavi; none shows a delivered or fitted unit, gas installation stock or students' belongings. Volumes are approximate and are not payload ratings. PNG contractors, hostels, PG operators and student groups are named as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. Notes on gas installation, cylinders, fuel, students' belongings, batteries, valuables, fire safety, placement and permissions are general information, not safety, legal, insurance or engineering advice; follow the instructions of the gas distribution company, the manufacturers and the authorities concerned.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -50453,7 +50683,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 2336,
       height: 1760,
       caption:
-        "Illustrative render, not a photograph from Kengeri or of a container we have delivered.",
+        "Concept view, not a photograph from Kengeri or of a container we have delivered.",
     },
 
     h1: "Shipping & Storage Containers in Kengeri",
@@ -50512,7 +50742,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of an empty interior. Pipe racks, pallets, shelves and bins are fitted only where your quotation lists them; none are shown here.",
+            "Concept view of an empty interior. Pipe racks, pallets, shelves and bins are fitted only where your quotation lists them; none are shown here.",
         },
         paragraphs: [
           "Drip irrigation dealers supply pipes, drippers, filters, sprinklers and installation accessories used in farms, orchards and plantations. Agricultural irrigation projects often need large quantities of pipe, coils and small fittings to be available before installation begins.",
@@ -50696,7 +50926,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render. Footwear cartons and loaded pallets must pass through this door opening, so measure them against it, not only against the floor.",
+            "Concept view. Footwear cartons and loaded pallets must pass through this door opening, so measure them against it, not only against the floor.",
         },
         paragraphs: [
           "Industrial safety equipment distributors supply personal protective equipment to factories, workshops, warehouses and construction sites. They may need additional storage for safety footwear, helmets, gloves, protective clothing and fall-protection equipment.",
@@ -50864,7 +51094,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative overhead view. A farm plot or dealer's yard needs a firm, level patch this long, plus clear space at the door end for unloading pipe and cartons.",
+            "Overhead concept view. A farm plot or dealer's yard needs a firm, level patch this long, plus clear space at the door end for unloading pipe and cartons.",
         },
         paragraphs: ["Shipping containers may be placed on suitable authorised premises, including:"],
         bullets: [
@@ -50920,7 +51150,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of the closed end. A typical 20 ft container is about 5.9 m long inside, so standard 6 metre pipes need a longer unit.",
+            "Concept view of the closed end. A typical 20 ft container is about 5.9 m long inside, so standard 6 metre pipes need a longer unit.",
         },
         table: {
           caption:
@@ -51094,7 +51324,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Kengeri or the villages this page names. Each unit is defined by its written quotation: internal and door-opening sizes, grade and condition, floor-loading and payload limits, any racks, shelving, bins, hooks, lights, vents, insulation or locks, the hire terms where it is rented, and how it is delivered, unloaded and collected. Stock changes, so a delivery date or an early-morning slot holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as rodent-proof, temperature- or humidity-controlled, fire-rated or certified for hazardous materials, and a container is not supplied as a store for gas cylinders, pressurised equipment, bulk fire extinguishers, solvent cement, primers or other flammable solvents, fertilisers or agricultural chemicals, or for charging battery-powered devices. The five pictures are illustrative renders, not photographs taken in Kengeri; none shows a delivered or fitted unit, irrigation equipment or PPE stock. Volumes are approximate and are not payload ratings. Irrigation dealers and PPE distributors are named as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. Notes on pipe lengths, solvents, chemicals, rodents, pressurised and battery-powered equipment, expiry dates, fall-protection inspection, floor loading, placement and permissions are general information, not safety, legal, insurance or engineering advice; follow the manufacturers' instructions and the requirements of the authorities concerned.`,
+    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Kengeri or the villages this page names. Each unit is defined by its written quotation: internal and door-opening sizes, grade and condition, floor-loading and payload limits, any racks, shelving, bins, hooks, lights, vents, insulation or locks, the hire terms where it is rented, and how it is delivered, unloaded and collected. Stock changes, so a delivery date or an early-morning slot holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as rodent-proof, temperature- or humidity-controlled, fire-rated or certified for hazardous materials, and a container is not supplied as a store for gas cylinders, pressurised equipment, bulk fire extinguishers, solvent cement, primers or other flammable solvents, fertilisers or agricultural chemicals, or for charging battery-powered devices. The five pictures are concept views, not photographs taken in Kengeri; none shows a delivered or fitted unit, irrigation equipment or PPE stock. Volumes are approximate and are not payload ratings. Irrigation dealers and PPE distributors are named as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. Notes on pipe lengths, solvents, chemicals, rodents, pressurised and battery-powered equipment, expiry dates, fall-protection inspection, floor loading, placement and permissions are general information, not safety, legal, insurance or engineering advice; follow the manufacturers' instructions and the requirements of the authorities concerned.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -51232,7 +51462,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 2336,
       height: 1760,
       caption:
-        "Illustrative render, not a photograph from SMV Layout or of a container we have delivered. The side window is a fitted modification.",
+        "Concept view, not a photograph from SMV Layout or of a container we have delivered. The side window is a fitted modification.",
     },
 
     h1: "Shipping Container in Vishweshwaraiah Layout – Residential Site Storage",
@@ -51289,7 +51519,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1536,
           height: 1024,
           caption:
-            "Illustrative render of an empty interior. Pallets, shelves and racks are fitted only where your quotation lists them, and the window is a modification, not standard on a cargo container.",
+            "Concept view of an empty interior. Pallets, shelves and racks are fitted only where your quotation lists them, and the window is a modification, not standard on a cargo container.",
         },
         paragraphs: [
           "Building an independent house means materials arrive at different stages of construction, often before there is a lockable room on site to keep them in.",
@@ -51455,7 +51685,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative render of the long side. A 20 ft container is about 6 m long and 2.4 m wide outside, before door clearance and working space are added.",
+            "Concept view of the long side. A 20 ft container is about 6 m long and 2.4 m wide outside, before door clearance and working space are added.",
         },
         paragraphs: [
           "Residential plots may have limited free space during construction, so assess the actual plot layout and the construction plan before selecting a container.",
@@ -51593,7 +51823,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative render of a modified unit. A window is a fitted modification, listed and priced in the quotation; a standard cargo container has plain steel walls.",
+            "Concept view of a modified unit. A window is a fitted modification, listed and priced in the quotation; a standard cargo container has plain steel walls.",
         },
         paragraphs: ["Some homeowners prefer to buy a container for phased construction or longer-term storage."],
         subsections: [
@@ -51824,7 +52054,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Sir M. Vishweshwaraiah Layout. Each unit is defined by its written quotation: internal and door-opening sizes, grade and condition, floor-loading and payload limits, any pallets, shelving, racks, windows, lights, vents or locks, the hire terms where it is rented, and how it is delivered, unloaded and collected. Stock changes, so a delivery date or an early-morning slot holds only once the quotation confirms it, and a 10 ft unit is offered only where one is available. Unless an approved specification says otherwise, no unit is offered as theft-proof, temperature- or humidity-controlled, floodproof or fire-rated, and a container is not supplied for operating machinery, charging batteries or hot work. Buy-back and resale values are not guaranteed. The four pictures are illustrative renders, not photographs taken in SMV Layout; the side window they show is a modification, and none shows a delivered unit, a plot, building materials or household goods. Footprints, floor areas and plot areas are approximate and are not payload ratings or placement approvals. Homeowners, contractors and shops are named as possible uses, not as customers or completed projects. Notes on cement, pipe lengths, stacking, floor loading, plot placement, setbacks, neighbouring plots, delivery, lifting and security are general information, not legal, engineering, insurance or safety advice; follow the manufacturers' instructions, your approved building plan and the requirements of the authorities concerned.`,
+    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Sir M. Vishweshwaraiah Layout. Each unit is defined by its written quotation: internal and door-opening sizes, grade and condition, floor-loading and payload limits, any pallets, shelving, racks, windows, lights, vents or locks, the hire terms where it is rented, and how it is delivered, unloaded and collected. Stock changes, so a delivery date or an early-morning slot holds only once the quotation confirms it, and a 10 ft unit is offered only where one is available. Unless an approved specification says otherwise, no unit is offered as theft-proof, temperature- or humidity-controlled, floodproof or fire-rated, and a container is not supplied for operating machinery, charging batteries or hot work. Buy-back and resale values are not guaranteed. The four pictures are concept views, not photographs taken in SMV Layout; the side window they show is a modification, and none shows a delivered unit, a plot, building materials or household goods. Footprints, floor areas and plot areas are approximate and are not payload ratings or placement approvals. Homeowners, contractors and shops are named as possible uses, not as customers or completed projects. Notes on cement, pipe lengths, stacking, floor loading, plot placement, setbacks, neighbouring plots, delivery, lifting and security are general information, not legal, engineering, insurance or safety advice; follow the manufacturers' instructions, your approved building plan and the requirements of the authorities concerned.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -51930,7 +52160,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Beige steel shipping container seen from a front corner, cargo doors closed and latched, standing on paving between industrial sheds",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a closed container, not a photograph of a unit delivered in Rajajinagar.",
+      caption: "Concept view of a closed container, not a photograph of a unit delivered in Rajajinagar.",
     },
 
     h1: "Shipping & Storage Containers in Rajajinagar",
@@ -52201,7 +52431,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render from above. Plan for more than the footprint: the lift needs clear space, and both doors must be able to swing fully open.",
+            "Concept view from above. Plan for more than the footprint: the lift needs clear space, and both doors must be able to swing fully open.",
         },
         paragraphs: [
           "A container can stand on commercial or industrial premises that you own or are authorised to use.",
@@ -52238,7 +52468,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Long ribbed side of a beige shipping container, showing its corner castings and the forklift pockets at the base, beside a warehouse with roller shutters",
           width: 1671,
           height: 941,
-          caption: "Illustrative render of the side wall. The quotation for the actual unit gives its size, inside measurements and condition.",
+          caption: "Concept view of the side wall. The quotation for the actual unit gives its size, inside measurements and condition.",
         },
         paragraphs: [
           "Choose the size from your pallet footprint, reel diameters or tooling dimensions, leaving an aisle so stock can be reached without moving everything else.",
@@ -52546,7 +52776,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial inventory storage, painted navy blue, cargo doors shut, standing on dry concrete next to a warehouse",
       width: 1408,
       height: 1056,
-      caption: "Illustrative render of a closed storage container, not a photograph from Basaveshwara Nagar or of a unit we have delivered.",
+      caption: "Concept view of a closed storage container, not a photograph from Basaveshwara Nagar or of a unit we have delivered.",
     },
 
     h1: "Shipping & Storage Containers in Basaveshwara Nagar",
@@ -52593,7 +52823,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. Measure the door opening on the unit offered before planning upright mat racks, stacked yoga chairs or padded mirror supports.",
+            "Concept view. Measure the door opening on the unit offered before planning upright mat racks, stacked yoga chairs or padded mirror supports.",
         },
         paragraphs: [
           "Yoga and wellness studios use a variety of equipment for daily classes, workshops, retreats and special events. Their inventory may increase when a studio expands, renovates or prepares for an off-site programme.",
@@ -52821,7 +53051,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render, plain steel shell. Direct sun heats an unlined box and cool nights can leave condensation inside, so jute, cotton and finished bags need moisture control agreed in the quotation.",
+            "Concept view, plain steel shell. Direct sun heats an unlined box and cool nights can leave condensation inside, so jute, cotton and finished bags need moisture control agreed in the quotation.",
         },
         subsections: [
           {
@@ -52860,7 +53090,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render, nothing fitted. Mat racks, prop bins, roll supports, bag shelving and dispatch bays go in only if the quotation names them.",
+            "Concept view, nothing fitted. Mat racks, prop bins, roll supports, bag shelving and dispatch bays go in only if the quotation names them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -52896,7 +53126,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative top-down render. Leave room for the container's footprint and the swing of its doors, and confirm that a lorry or crane can get to the spot without crossing public land.",
+            "Top-down concept view. Leave room for the container's footprint and the swing of its doors, and confirm that a lorry or crane can get to the spot without crossing public land.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including approved commercial storage plots, suitable business properties, contractor yards and other permitted private sites.",
@@ -53205,7 +53435,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Dark grey steel shipping container with closed double cargo doors and four locking bars, on a paved yard, suitable for wholesale inventory or transport equipment storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a closed container; it was not photographed in Yeshwanthpur or at the APMC yard.",
+      caption: "Concept view of a closed container; it was not photographed in Yeshwanthpur or at the APMC yard.",
     },
 
     h1: "Shipping & Storage Containers in Yeshwanthpur",
@@ -53264,7 +53494,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative render of an empty interior before fit-out. Pallets, racks, hooks and vents are added only where your quotation lists them.",
+            "Concept view of an empty interior before fit-out. Pallets, racks, hooks and vents are added only where your quotation lists them.",
         },
         paragraphs: [
           "Wholesale traders handle stock arriving and leaving in bags, crates and bulk consignments.",
@@ -53493,7 +53723,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a dark grey shipping container roof with corrugated panels and four corner castings, standing on gravel",
           width: 1672,
           height: 940,
-          caption: "Illustrative render from above. Allow room beyond the footprint for the lift and for both cargo doors to swing fully open.",
+          caption: "Concept view from above. Allow room beyond the footprint for the lift and for both cargo doors to swing fully open.",
         },
         paragraphs: [
           "Shipping containers may be placed on suitable, authorised private premises, such as commercial compounds, transport yards and approved storage areas.",
@@ -53531,7 +53761,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Long corrugated side of a dark grey shipping container with corner castings and two forklift pockets, on a gravel yard in front of a steel shed",
           width: 1671,
           height: 941,
-          caption: "Illustrative render of the side wall. The quotation for the actual unit states its length, inside measurements and condition.",
+          caption: "Concept view of the side wall. The quotation for the actual unit states its length, inside measurements and condition.",
         },
         table: {
           caption:
@@ -53705,7 +53935,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin builds and supplies its containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu. Its Bengaluru office is in Electronic City; it has no yard, depot, godown or branch in Yeshwanthpur or at the APMC yard. The written quotation or rental agreement for each unit sets out its size, grade, condition, inside dimensions and payload, any pallets, racks, hooks, bins, lighting, ventilation, insulation or locks, the hire terms for a rented unit, and how delivery, unloading and collection are handled. Stock changes, and no delivery date or time is promised in advance. The four pictures are illustrative renders of one container: none was taken in Yeshwanthpur, and none shows a delivered or fitted unit, grain, spices, packing materials, tarpaulins or transport equipment. Capacities are approximate. Wholesale traders, lorry transporters and booking agents are named as examples of typical uses, not as clients or completed projects, and the localities show where we take enquiries. An ordinary container is not food-grade storage, is not climate-controlled, and is not rated for fuel, chemicals or battery charging. The notes on commodities, moisture, pests, fumigation, load-securing equipment, hazardous materials, permissions and site access are general guidance, not food-safety, pest-control, legal, electrical or engineering advice; always follow the applicable regulations and the supplier's or manufacturer's instructions.`,
+    disclaimer: `Portable Office Cabin builds and supplies its containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu. Its Bengaluru office is in Electronic City; it has no yard, depot, godown or branch in Yeshwanthpur or at the APMC yard. The written quotation or rental agreement for each unit sets out its size, grade, condition, inside dimensions and payload, any pallets, racks, hooks, bins, lighting, ventilation, insulation or locks, the hire terms for a rented unit, and how delivery, unloading and collection are handled. Stock changes, and no delivery date or time is promised in advance. The four pictures are concept views of one container: none was taken in Yeshwanthpur, and none shows a delivered or fitted unit, grain, spices, packing materials, tarpaulins or transport equipment. Capacities are approximate. Wholesale traders, lorry transporters and booking agents are named as examples of typical uses, not as clients or completed projects, and the localities show where we take enquiries. An ordinary container is not food-grade storage, is not climate-controlled, and is not rated for fuel, chemicals or battery charging. The notes on commodities, moisture, pests, fumigation, load-securing equipment, hazardous materials, permissions and site access are general guidance, not food-safety, pest-control, legal, electrical or engineering advice; always follow the applicable regulations and the supplier's or manufacturer's instructions.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -53828,7 +54058,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Navy-blue steel shipping container seen at an angle, its dark double cargo doors closed with four locking bars, on a paved forecourt, suitable for commercial storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a closed container; it was not photographed in Malleshwaram and does not show a delivered unit.",
+      caption: "Concept view of a closed container; it was not photographed in Malleshwaram and does not show a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Malleshwaram",
@@ -53880,7 +54110,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1624,
           height: 969,
           caption:
-            "Illustrative side view. Internal length, door opening and floor load limits are confirmed for the actual unit before long beams or heavy stone are planned in.",
+            "Side concept view. Internal length, door opening and floor load limits are confirmed for the actual unit before long beams or heavy stone are planned in.",
         },
         paragraphs: [
           "Architectural salvage businesses and restoration contractors may recover reusable materials from older buildings.",
@@ -54215,7 +54445,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of a bare interior. Tile-crate bays, timber bearers, glass racks, mountboard shelves and lighting are added only if your written quotation lists them.",
+            "Concept view of a bare interior. Tile-crate bays, timber bearers, glass racks, mountboard shelves and lighting are added only if your written quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -54245,7 +54475,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Navy-blue container seen from directly above: ribbed roof panels, four corner castings and the door hinges along one end, on a concrete slab",
           width: 1672,
           height: 941,
-          caption: "Illustrative overhead view. Plan for more than the footprint: the lift needs clear space, and both doors must be able to swing fully open.",
+          caption: "Overhead concept view. Plan for more than the footprint: the lift needs clear space, and both doors must be able to swing fully open.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including commercial yards, approved storage plots and project sites with the necessary permission.",
@@ -54451,7 +54681,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Every container is supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu. Our Bengaluru office is in Electronic City; we have no yard, depot, sales office or branch in Malleshwaram or the localities listed above. The written quotation for your unit is what defines it: inside and door-opening measurements, grade, condition and floor load limits; any bays, bearers, racks, shelving, drawers, lighting, ventilation, insulation, environmental controls or locks; the hire terms where it is rented; and how it will be delivered, unloaded and collected. Stock changes, so no delivery date or time is promised before it is confirmed with your quotation. Unless an approved specification says so, no unit is offered as moisture-proof, climate-controlled or conservation-grade, no temperature or humidity level is promised, and a container is not supplied for fumigation, for keeping solvents, thinners, adhesives or other hazardous products, or for use as a workshop. The four images are illustrative renders of one container, not photographs taken in Malleshwaram; none of them shows a delivered or fitted unit, reclaimed materials or framing stock. Volumes are approximate and are not a payload rating. Salvage dealers, restoration contractors and picture framing shops are named to show possible uses, not as customers or completed projects, and the localities listed mark where enquiries are accepted, not confirmed delivery addresses. Guidance on reclaimed materials, pests, timber, glass, framing stock, chemicals, placement and permissions is general information, not conservation, safety, legal or engineering advice; follow the instructions of the manufacturers, suppliers and specialists concerned.`,
+    disclaimer: `Every container is supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu. Our Bengaluru office is in Electronic City; we have no yard, depot, sales office or branch in Malleshwaram or the localities listed above. The written quotation for your unit is what defines it: inside and door-opening measurements, grade, condition and floor load limits; any bays, bearers, racks, shelving, drawers, lighting, ventilation, insulation, environmental controls or locks; the hire terms where it is rented; and how it will be delivered, unloaded and collected. Stock changes, so no delivery date or time is promised before it is confirmed with your quotation. Unless an approved specification says so, no unit is offered as moisture-proof, climate-controlled or conservation-grade, no temperature or humidity level is promised, and a container is not supplied for fumigation, for keeping solvents, thinners, adhesives or other hazardous products, or for use as a workshop. The four images are concept views of one container, not photographs taken in Malleshwaram; none of them shows a delivered or fitted unit, reclaimed materials or framing stock. Volumes are approximate and are not a payload rating. Salvage dealers, restoration contractors and picture framing shops are named to show possible uses, not as customers or completed projects, and the localities listed mark where enquiries are accepted, not confirmed delivery addresses. Guidance on reclaimed materials, pests, timber, glass, framing stock, chemicals, placement and permissions is general information, not conservation, safety, legal or engineering advice; follow the instructions of the manufacturers, suppliers and specialists concerned.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -54583,7 +54813,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial rental equipment storage: a cream corrugated-steel container with a charcoal frame and closed double cargo doors, standing on grey paving beside a grass verge",
       width: 2336,
       height: 1760,
-      caption: "Illustrative render, also used on our JP Nagar page. It was not photographed in Mathikere and does not show a delivered unit.",
+      caption: "Concept view, also used on our JP Nagar page. It was not photographed in Mathikere and does not show a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Mathikere",
@@ -54637,7 +54867,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render. Closed steel walls can trap humidity, so gowns and hoods go in only once they are fully dry, and insulation or humidity monitoring is added where your quotation includes it.",
+            "Concept view. Closed steel walls can trap humidity, so gowns and hoods go in only once they are fully dry, and insulation or humidity monitoring is added where your quotation includes it.",
         },
         paragraphs: [
           "Convocation rental businesses supply gowns, hoods, stoles, caps and accessories to colleges and universities for graduation ceremonies. Their inventory may include hundreds of garments in different sizes, colours and academic categories.",
@@ -54792,7 +55022,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render. Truss lengths and flight-case footprints are checked against the offered unit's measured inside length, width and door opening before any rack layout is drawn up.",
+            "Concept view. Truss lengths and flight-case footprints are checked against the offered unit's measured inside length, width and door opening before any rack layout is drawn up.",
         },
         paragraphs: [
           "College festivals, cultural events, conferences and other productions may require temporary stages, truss structures, LED screens and associated equipment. Rental businesses manage reusable equipment that must be protected, inspected and organised between events.",
@@ -54987,7 +55217,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of general-purpose shelving. Gown rails, flight-case racks, truss bays and rigging sections are built only to the layout your quotation sets out.",
+            "Concept view of general-purpose shelving. Gown rails, flight-case racks, truss bays and rigging sections are built only to the layout your quotation sets out.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -55022,7 +55252,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative overhead render. Its footprint is the starting point for checking whether a plot, yard or campus corner leaves room for the vehicle to reach and set the unit down.",
+            "Overhead concept view. Its footprint is the starting point for checking whether a plot, yard or campus corner leaves room for the vehicle to reach and set the unit down.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including approved commercial storage plots, rental equipment yards, suitable business properties, campus premises with written authorisation and other permitted private sites.",
@@ -55218,7 +55448,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `All containers come from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and enquiries are handled by our Bengaluru office in Electronic City; there is no depot, yard or showroom in Mathikere or the neighbouring localities named on this page. What you receive is defined by the written quotation for your unit: its grade and condition, inside and door-opening measurements and floor-loading limit; any rails, shelves, racks, bays, bins, lights, vents, insulation, environmental controls or locks agreed for it; the hire period where it is rented; and how it is delivered, unloaded and collected. Availability changes, so a delivery date is fixed only when that quotation confirms it. Unless an approved specification says otherwise, no unit is supplied as climate-controlled, humidity-controlled or fire-rated, none is described as certified for storing rigging or lifting equipment, none is loaded past its verified limit, and none is provided for storing fuel or generators containing fuel, for charging batteries or for operating equipment. The five pictures are illustrative renders of a single container that also appear on our JP Nagar page: none was taken in Mathikere, and none shows a delivered or fitted unit, academic regalia or stage and LED equipment. Volumes in the sizes table are estimates, not payload ratings. Convocation rental businesses and stage and screen hire companies are named as examples of who might use a container, not as customers or finished projects, and the localities listed show where we take enquiries, not confirmed delivery addresses. Guidance on fabrics, pests, LED electronics, truss, rigging, power equipment, batteries, fuel, placement and permissions is general information, not safety, electrical, rigging, legal or engineering advice; follow the manufacturers', suppliers' and competent persons' instructions.`,
+    disclaimer: `All containers come from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and enquiries are handled by our Bengaluru office in Electronic City; there is no depot, yard or showroom in Mathikere or the neighbouring localities named on this page. What you receive is defined by the written quotation for your unit: its grade and condition, inside and door-opening measurements and floor-loading limit; any rails, shelves, racks, bays, bins, lights, vents, insulation, environmental controls or locks agreed for it; the hire period where it is rented; and how it is delivered, unloaded and collected. Availability changes, so a delivery date is fixed only when that quotation confirms it. Unless an approved specification says otherwise, no unit is supplied as climate-controlled, humidity-controlled or fire-rated, none is described as certified for storing rigging or lifting equipment, none is loaded past its verified limit, and none is provided for storing fuel or generators containing fuel, for charging batteries or for operating equipment. The five pictures are concept views of a single container that also appear on our JP Nagar page: none was taken in Mathikere, and none shows a delivered or fitted unit, academic regalia or stage and LED equipment. Volumes in the sizes table are estimates, not payload ratings. Convocation rental businesses and stage and screen hire companies are named as examples of who might use a container, not as customers or finished projects, and the localities listed show where we take enquiries, not confirmed delivery addresses. Guidance on fabrics, pests, LED electronics, truss, rigging, power equipment, batteries, fuel, placement and permissions is general information, not safety, electrical, rigging, legal or engineering advice; follow the manufacturers', suppliers' and competent persons' instructions.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -55322,7 +55552,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Three-quarter view of an olive-green steel shipping container with closed cargo doors and vertical locking bars, standing on a paved yard",
       width: 1200,
       height: 896,
-      caption: "Illustrative render, not a photograph taken in Hebbal or of a delivered unit.",
+      caption: "Concept view, not a photograph taken in Hebbal or of a delivered unit.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-hebbal-bengaluru/shipping-container-interior-hebbal-bengaluru.webp",
@@ -55330,7 +55560,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1672,
       height: 940,
       caption:
-        "Illustrative render of an empty unit. Shelves, racks, bins, lighting and vents are added only if your quotation lists them.",
+        "Concept view of an empty unit. Shelves, racks, bins, lighting and vents are added only if your quotation lists them.",
     },
 
     h1: "Shipping & Storage Containers in Hebbal, Bengaluru",
@@ -55468,7 +55698,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of an olive-green shipping container roof on a paved yard, with the cargo-door hinges at one end",
           width: 1774,
           height: 887,
-          caption: "Illustrative view from above. Allow clear space at the door end for the doors to swing open and for loading.",
+          caption: "Concept view from above. Allow clear space at the door end for the doors to swing open and for loading.",
         },
         paragraphs: [
           "A container can be placed on suitable private premises with the necessary permissions: a commercial property, a dealership yard, an industrial plot or a research campus. It cannot stand on the road or the footpath.",
@@ -55502,7 +55732,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated side wall of an olive-green shipping container with corner castings and forklift pockets, on a paved yard",
           width: 1451,
           height: 1084,
-          caption: "Illustrative side view. Your quotation states the internal dimensions of the unit offered.",
+          caption: "Side concept view. Your quotation states the internal dimensions of the unit offered.",
         },
         table: {
           caption:
@@ -55523,7 +55753,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed cargo doors of an olive-green shipping container, with four vertical locking bars, lever handles and door hinges",
           width: 1451,
           height: 1084,
-          caption: "Illustrative render. On a used unit, check the door seals, hinges and locking bars of the actual container before you agree to it.",
+          caption: "Concept view. On a used unit, check the door seals, hinges and locking bars of the actual container before you agree to it.",
         },
         paragraphs: ["The price of a shipping container depends on its size, condition, specification and delivery. A quotation for Hebbal weighs these factors:"],
         bullets: [
@@ -55658,7 +55888,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Hebbal. Each container is offered subject to availability, and its size, condition, inside dimensions, fittings (shelves, racks, bins, vents, lights, locks), any rental terms and its delivery, unloading and collection are set out only in its written quotation; no delivery date or vehicle access is promised. The five images are illustrative renders of one container, not photographs taken in Hebbal or of a delivered or fitted unit. Car dealerships, research organisations and agri-tech teams are described as typical users, not as clients or past projects; Portable Office Cabin is not affiliated with any dealership, vehicle manufacturer, university or research institution, and the neighbourhoods named indicate where we welcome enquiries, not confirmed delivery points. A standard container is not climate-controlled and is not approved storage for fuel, gas cylinders, damaged batteries, agricultural chemicals or biological samples. Notes on batteries, drones, chemicals, samples, site access and placement are general information only; they are not legal, regulatory, safety or engineering advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Hebbal. Each container is offered subject to availability, and its size, condition, inside dimensions, fittings (shelves, racks, bins, vents, lights, locks), any rental terms and its delivery, unloading and collection are set out only in its written quotation; no delivery date or vehicle access is promised. The five images are concept views of one container, not photographs taken in Hebbal or of a delivered or fitted unit. Car dealerships, research organisations and agri-tech teams are described as typical users, not as clients or past projects; Portable Office Cabin is not affiliated with any dealership, vehicle manufacturer, university or research institution, and the neighbourhoods named indicate where we welcome enquiries, not confirmed delivery points. A standard container is not climate-controlled and is not approved storage for fuel, gas cylinders, damaged batteries, agricultural chemicals or biological samples. Notes on batteries, drones, chemicals, samples, site access and placement are general information only; they are not legal, regulatory, safety or engineering advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -55793,7 +56023,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for contractor equipment storage: a green 20 ft steel unit seen at an angle on a paved yard, its double cargo doors shut",
       width: 800,
       height: 800,
-      caption: "Illustrative catalogue image of a 20 ft container, not a picture of a delivered unit or of a site in Sanjaynagar.",
+      caption: "Catalogue reference image of a 20 ft container, not a picture of a delivered unit or of a site in Sanjaynagar.",
     },
 
     h1: "Shipping & Storage Containers in Sanjaynagar",
@@ -55843,7 +56073,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image. The door opening, not only the floor area, decides whether a large fountain bowl or a statue on its pallet can be carried in and out safely.",
+            "Reference image. The door opening, not only the floor area, decides whether a large fountain bowl or a statue on its pallet can be carried in and out safely.",
         },
         paragraphs: [
           "Garden water feature installers work with fountains, ornamental ponds, water walls, birdbaths and related decorative installations.",
@@ -55989,7 +56219,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image of an empty container. Tool-kit shelves, spare-part drawers and ladder brackets are fitted only where the written quotation lists them.",
+            "Reference image of an empty container. Tool-kit shelves, spare-part drawers and ladder brackets are fitted only where the written quotation lists them.",
         },
         paragraphs: [
           "Handyman and home maintenance businesses carry out repairs and maintenance involving doors, taps, fittings, fixtures and other household components.",
@@ -56141,7 +56371,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 457,
           caption:
-            "Illustrative image. A container arrives on a long trailer, so the turning space and the unloading spot at the gate matter as much as the container's own size.",
+            "Reference image. A container arrives on a long trailer, so the turning space and the unloading spot at the gate matter as much as the container's own size.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including contractor yards, suitable commercial plots, approved storage compounds and other permitted private premises.",
@@ -56179,7 +56409,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image. For bowls, statues and bagged stone, the floor-loading limit of the actual unit matters more than its volume.",
+            "Reference image. For bowls, statues and bagged stone, the floor-loading limit of the actual unit matters more than its volume.",
         },
         table: {
           caption:
@@ -56453,7 +56683,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for craft business inventory storage: an olive-green container with both cargo doors closed, on a paved yard under a blue sky with port cranes in the distance",
       width: 1408,
       height: 1056,
-      caption: "Illustrative render, shared with our Mysore Road page: it was not photographed in Sahakara Nagar and is not a delivered unit.",
+      caption: "Concept view, shared with our Mysore Road page: it was not photographed in Sahakara Nagar and is not a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Sahakara Nagar",
@@ -56516,7 +56746,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. A closed steel box heats up in the sun, so wax, candles and oils go in only where the temperature they need has been confirmed and, if required, insulation or air-conditioning is quoted.",
+            "Concept view. A closed steel box heats up in the sun, so wax, candles and oils go in only where the temperature they need has been confirmed and, if required, insulation or air-conditioning is quoted.",
         },
         paragraphs: [
           "Handmade soap and candle businesses manage different types of materials throughout production, packaging and dispatch. Some products are temperature-sensitive, while others require clean and dry storage.",
@@ -56790,7 +57020,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative render of an empty interior. Soap and candle shelving, padded ceramics racks, clay supports and packaging bins are fitted only when your quotation lists them.",
+            "Concept view of an empty interior. Soap and candle shelving, padded ceramics racks, clay supports and packaging bins are fitted only when your quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -56824,7 +57054,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative top-down render. On a residential street the gate width, overhead wires and the room for the delivery vehicle are checked before a unit size is suggested.",
+            "Top-down concept view. On a residential street the gate width, overhead wires and the room for the delivery vehicle are checked before a unit size is suggested.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, such as approved commercial storage plots, suitable business premises, permitted private compounds and other authorised sites.",
@@ -56864,7 +57094,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative end view. Shelf depths and clay pallet positions are worked out only after the offered unit's inside width, height and door opening have been measured.",
+            "End concept view. Shelf depths and clay pallet positions are worked out only after the offered unit's inside width, height and door opening have been measured.",
         },
         table: {
           caption:
@@ -57028,7 +57258,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Containers are supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and handled from our Bengaluru office in Electronic City; nothing is stocked or displayed in Sahakara Nagar. Each container's details are set by its written quotation, covering condition and grade, inside and door-opening sizes, how much the floor can carry, any shelves, racks, supports, bins, bays, lights, vents, insulation, climate equipment or locks that have been agreed, the hire period for a rental, and the arrangements for delivery, unloading and collection. Since stock changes, a delivery date becomes firm only once that quotation confirms it. Without an approved specification saying so, no container is sold or hired as climate-controlled or held at a stated temperature, none is loaded beyond its verified limit, and none is provided for storing lye, fragrance oils or hazardous glaze materials, or for making soap, melting wax, pouring candles or firing a kiln. All five images are illustrative renders of one container, also shown on our Mysore Road page: none was taken in Sahakara Nagar, and none shows a delivered or fitted unit, craft stock or pottery. The volumes in the sizes table are estimates, not payload ratings. Soap and candle makers and pottery studios appear here as examples of possible users, not as customers or completed projects, and naming Sahakara Nagar shows where we take enquiries, not a confirmed delivery address. Guidance on soap, candles, chemicals, clay, glazes, kilns, placement and permissions is general in nature and is not safety, legal or engineering advice; always follow the manufacturers', suppliers' and authorities' instructions.`,
+    disclaimer: `Containers are supplied from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and handled from our Bengaluru office in Electronic City; nothing is stocked or displayed in Sahakara Nagar. Each container's details are set by its written quotation, covering condition and grade, inside and door-opening sizes, how much the floor can carry, any shelves, racks, supports, bins, bays, lights, vents, insulation, climate equipment or locks that have been agreed, the hire period for a rental, and the arrangements for delivery, unloading and collection. Since stock changes, a delivery date becomes firm only once that quotation confirms it. Without an approved specification saying so, no container is sold or hired as climate-controlled or held at a stated temperature, none is loaded beyond its verified limit, and none is provided for storing lye, fragrance oils or hazardous glaze materials, or for making soap, melting wax, pouring candles or firing a kiln. All five images are concept views of one container, also shown on our Mysore Road page: none was taken in Sahakara Nagar, and none shows a delivered or fitted unit, craft stock or pottery. The volumes in the sizes table are estimates, not payload ratings. Soap and candle makers and pottery studios appear here as examples of possible users, not as customers or completed projects, and naming Sahakara Nagar shows where we take enquiries, not a confirmed delivery address. Guidance on soap, candles, chemicals, clay, glazes, kilns, placement and permissions is general in nature and is not safety, legal or engineering advice; always follow the manufacturers', suppliers' and authorities' instructions.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -57158,7 +57388,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial inventory storage: a navy-blue steel unit with a grey frame and closed double cargo doors, on a paved forecourt",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a closed storage container; not a photograph from Vidyaranyapura or of a unit delivered there.",
+      caption: "Concept view of a closed storage container; not a photograph from Vidyaranyapura or of a unit delivered there.",
     },
 
     h1: "Shipping & Storage Containers in Vidyaranyapura",
@@ -57234,7 +57464,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. The door seals are checked on the actual unit, yet a closed steel box still heats up in the sun and can sweat inside, so seed conditions are confirmed for each variety.",
+            "Concept view. The door seals are checked on the actual unit, yet a closed steel box still heats up in the sun and can sweat inside, so seed conditions are confirmed for each variety.",
         },
         paragraphs: [
           "Seed dealers handle products that may be sensitive to temperature, humidity, pests and storage duration.",
@@ -57585,7 +57815,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of an unfitted interior. Seed shelving, pallet sections, padded glassware shelves, staging bays and lights go in only where the written quotation names them.",
+            "Concept view of an unfitted interior. Seed shelving, pallet sections, padded glassware shelves, staging bays and lights go in only where the written quotation names them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -57617,7 +57847,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative top-down render. Measure the standing spot with the doors open, and leave clear room for the crane or truck that sets the unit down.",
+            "Top-down concept view. Measure the standing spot with the doors open, and leave clear room for the crane or truck that sets the unit down.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including commercial yards, approved storage plots and business premises with permission.",
@@ -57656,7 +57886,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative end view. Internal width and height and the door opening are measured on the unit offered to you before any shelf depth is planned.",
+            "End concept view. Internal width and height and the door opening are measured on the unit offered to you before any shelf depth is planned.",
         },
         table: {
           caption:
@@ -57830,7 +58060,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Containers come from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and our Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Vidyaranyapura or in the localities named on this page. A unit is defined by its written quotation: internal and door-opening sizes, grade, condition, floor-loading limits, any shelving, pallet sections, racks, supports, staging bays, lighting, ventilation, insulation, environmental controls or locks, hire terms where it is rented, and the delivery, unloading and collection method. Stock moves, so a delivery date or time is only firm once it is confirmed with that quotation. Unless an approved specification states otherwise, no unit is offered as climate-controlled, pest-proof, laboratory-grade or suitable for seed preservation, no temperature or humidity figure is promised, and a container is not supplied as a store for pesticides, fertilisers, laboratory chemicals or reagents, or as a laboratory, calibration or testing room. The five pictures are illustrative renders of one container, not photographs taken in Vidyaranyapura; none shows a delivered or fitted unit, seed or farm supplies, or laboratory stock. Volumes are approximate and are not a payload rating. Seed dealers and laboratory suppliers are named as possible uses, not as customers or finished projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. Notes on seed, agricultural chemicals, licensing, laboratory goods, placement and permissions are general information, not agronomic, safety, legal or engineering advice; follow the manufacturers', suppliers' and authorities' own instructions.`,
+    disclaimer: `Containers come from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and our Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Vidyaranyapura or in the localities named on this page. A unit is defined by its written quotation: internal and door-opening sizes, grade, condition, floor-loading limits, any shelving, pallet sections, racks, supports, staging bays, lighting, ventilation, insulation, environmental controls or locks, hire terms where it is rented, and the delivery, unloading and collection method. Stock moves, so a delivery date or time is only firm once it is confirmed with that quotation. Unless an approved specification states otherwise, no unit is offered as climate-controlled, pest-proof, laboratory-grade or suitable for seed preservation, no temperature or humidity figure is promised, and a container is not supplied as a store for pesticides, fertilisers, laboratory chemicals or reagents, or as a laboratory, calibration or testing room. The five pictures are concept views of one container, not photographs taken in Vidyaranyapura; none shows a delivered or fitted unit, seed or farm supplies, or laboratory stock. Volumes are approximate and are not a payload rating. Seed dealers and laboratory suppliers are named as possible uses, not as customers or finished projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. Notes on seed, agricultural chemicals, licensing, laboratory goods, placement and permissions are general information, not agronomic, safety, legal or engineering advice; follow the manufacturers', suppliers' and authorities' own instructions.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -57954,7 +58184,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for contractor equipment storage: a teal steel container seen from its door-end corner, cargo doors closed with locking bars, standing on a concrete slab",
       width: 800,
       height: 800,
-      caption: "Illustrative image of a container from our catalogue. It was not photographed in Kodigehalli and is not a delivered unit.",
+      caption: "Reference image of a container from our catalogue. It was not photographed in Kodigehalli and is not a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Kodigehalli",
@@ -58009,7 +58239,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image. Rope hooks and saw racks are set out around the door opening, so a crew can check out its kit in the morning and hang it back in the same place at the end of the day.",
+            "Reference image. Rope hooks and saw racks are set out around the door opening, so a crew can check out its kit in the morning and hang it back in the same place at the end of the day.",
         },
         paragraphs: [
           "Tree care businesses handle pruning, trimming, tree maintenance and other specialised work.",
@@ -58145,7 +58375,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image of a weathered unit. Before a used container takes heavy steel sections or stacked sheets, its floor, door seals and frame are checked and the result written into the quotation.",
+            "Reference image of a weathered unit. Before a used container takes heavy steel sections or stacked sheets, its floor, door seals and frame are checked and the result written into the quotation.",
         },
         paragraphs: [
           "Roofing contractors handle roofing sheets, steel sections, purlins, fixings, flashings and installation equipment. Some materials are long, heavy or easily damaged during handling.",
@@ -58307,7 +58537,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image of a used unit. For long sheets and purlins, the internal length and the door opening matter more than the nominal size.",
+            "Reference image of a used unit. For long sheets and purlins, the internal length and the door opening matter more than the nominal size.",
         },
         table: {
           caption:
@@ -58457,7 +58687,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers are dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the Bengaluru office is in Electronic City, and there is no yard, depot, showroom or branch in Kodigehalli or the other localities named on this page. The written quotation is what defines each unit: internal length and door-opening sizes, grade and condition, the floor-loading limit, any racks, hooks, supports, shelves, bins, restraints, lights, vents or locks, the hire terms if it is rented, and how it is delivered, unloaded and collected. Stock changes, so neither vehicle access nor a delivery date is promised until the quotation confirms it. Unless an approved specification states otherwise, no container is offered as a certified store for fuel, flammable liquids, sealants, primers or other hazardous materials, as fire-rated or theft-proof, or with a floor rating beyond its stated limit, and none is supplied as a workshop for cutting, grinding, welding or battery charging. The four pictures are illustrative images from our existing catalogue, not photographs taken in Kodigehalli; none shows a delivered or fitted unit, tree care equipment or roofing materials. Volumes are approximate and are not payload ratings. Tree care services and roofing contractors are named as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. The notes on ropes, harnesses, saws, fuel, batteries, sheets, steel sections, placement and permissions are general information, not safety, legal or engineering advice; follow the equipment and material manufacturers' instructions, the safety data sheets and the rules of the authorities concerned.`,
+    disclaimer: `Containers are dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the Bengaluru office is in Electronic City, and there is no yard, depot, showroom or branch in Kodigehalli or the other localities named on this page. The written quotation is what defines each unit: internal length and door-opening sizes, grade and condition, the floor-loading limit, any racks, hooks, supports, shelves, bins, restraints, lights, vents or locks, the hire terms if it is rented, and how it is delivered, unloaded and collected. Stock changes, so neither vehicle access nor a delivery date is promised until the quotation confirms it. Unless an approved specification states otherwise, no container is offered as a certified store for fuel, flammable liquids, sealants, primers or other hazardous materials, as fire-rated or theft-proof, or with a floor rating beyond its stated limit, and none is supplied as a workshop for cutting, grinding, welding or battery charging. The four pictures are reference images from our existing catalogue, not photographs taken in Kodigehalli; none shows a delivered or fitted unit, tree care equipment or roofing materials. Volumes are approximate and are not payload ratings. Tree care services and roofing contractors are named as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. The notes on ropes, harnesses, saws, fuel, batteries, sheets, steel sections, placement and permissions are general information, not safety, legal or engineering advice; follow the equipment and material manufacturers' instructions, the safety data sheets and the rules of the authorities concerned.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -58599,7 +58829,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial equipment and stock storage: a navy-blue steel unit with its double cargo doors closed, standing on a wet paved yard",
       width: 1408,
       height: 1056,
-      caption: "Illustrative render of a shut storage container. It was not photographed in Jalahalli West and does not show a delivered unit.",
+      caption: "Concept view of a shut storage container. It was not photographed in Jalahalli West and does not show a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Jalahalli West",
@@ -58650,7 +58880,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. Measure the door opening and the internal length on the unit offered before planning racks for long posts or full-height gate panels.",
+            "Concept view. Measure the door opening and the internal length on the unit offered before planning racks for long posts or full-height gate panels.",
         },
         paragraphs: [
           "Fencing contractors handle heavy, awkward stock: rolls of chain-link and welded mesh, coils of barbed wire, steel posts, gates, and bins of small fittings. Left in an open yard, wire rusts, rolls get crushed and fittings go missing.",
@@ -58991,7 +59221,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of a plain steel container. Sun on bare corrugated steel warms the inside and cooler nights can leave condensation, so plated stock needs suitable packaging and, where required, insulation or climate control named in the quotation.",
+            "Concept view of a plain steel container. Sun on bare corrugated steel warms the inside and cooler nights can leave condensation, so plated stock needs suitable packaging and, where required, insulation or climate control named in the quotation.",
         },
         subsections: [
           {
@@ -59062,7 +59292,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative render of an unfitted interior. Racks, padded shelves, tube shelving, drawers and dispatch bays go in only where the written quotation lists them.",
+            "Concept view of an unfitted interior. Racks, padded shelves, tube shelving, drawers and dispatch bays go in only where the written quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -59097,7 +59327,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative top-down render. Plan the footprint with the door swing included, and check that the lorry or crane can reach the spot over private ground.",
+            "Top-down concept view. Plan the footprint with the door swing included, and check that the lorry or crane can reach the spot over private ground.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises: contractor yards, approved commercial storage plots, suitable warehouse premises and business properties with the required permission.",
@@ -59323,7 +59553,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Portable Office Cabin supplies these containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, with its Bengaluru office in Electronic City; nothing is stocked or displayed in Jalahalli West, Abbigere or Mallasandra, and the company has no branch there. Everything that matters about a unit is fixed in writing in its quotation: grade, condition, inside measurements, door opening and floor rating; whatever racks, pallets, padded shelves, tank or collector supports, drawers, trays, bins, dispatch bays, lights, vents, insulation, environmental controls or locks it carries; any hire terms; and how it will be delivered, unloaded and collected. Dates and times count only once that quotation confirms them. Without an approved specification that says so, a unit is not sold as climate-controlled, food-grade, pest-proof or fit for perishables, carries no temperature or humidity figure, and is not meant to hold fuel or flammable cosmetics and perfumes or to serve as a safe or vault for precious jewellery. All five images are illustrative renders of a single container rather than photographs from Jalahalli West, and none of them shows a delivered or fitted unit or any fencing, baking, solar water heater or jewellery stock. Listed volumes are rough guides, not payload ratings. The four trades on this page are examples of how a container can be used, not past clients or completed jobs, and the places listed are where enquiries are accepted, not confirmed delivery addresses. The guidance on fencing, food, solar water heaters, work at height, jewellery, placement and permissions is general information rather than safety, legal or engineering advice, so always follow the instructions of manufacturers, suppliers and the relevant authorities.`,
+    disclaimer: `Portable Office Cabin supplies these containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, with its Bengaluru office in Electronic City; nothing is stocked or displayed in Jalahalli West, Abbigere or Mallasandra, and the company has no branch there. Everything that matters about a unit is fixed in writing in its quotation: grade, condition, inside measurements, door opening and floor rating; whatever racks, pallets, padded shelves, tank or collector supports, drawers, trays, bins, dispatch bays, lights, vents, insulation, environmental controls or locks it carries; any hire terms; and how it will be delivered, unloaded and collected. Dates and times count only once that quotation confirms them. Without an approved specification that says so, a unit is not sold as climate-controlled, food-grade, pest-proof or fit for perishables, carries no temperature or humidity figure, and is not meant to hold fuel or flammable cosmetics and perfumes or to serve as a safe or vault for precious jewellery. All five images are concept views of a single container rather than photographs from Jalahalli West, and none of them shows a delivered or fitted unit or any fencing, baking, solar water heater or jewellery stock. Listed volumes are rough guides, not payload ratings. The four trades on this page are examples of how a container can be used, not past clients or completed jobs, and the places listed are where enquiries are accepted, not confirmed delivery addresses. The guidance on fencing, food, solar water heaters, work at height, jewellery, placement and permissions is general information rather than safety, legal or engineering advice, so always follow the instructions of manufacturers, suppliers and the relevant authorities.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -59423,7 +59653,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a shipping container suitable for storage: green corrugated steel, closed cargo doors and a timber-clad glazed section in one side",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a storage container's exterior, not a photograph of a unit delivered in Yelahanka.",
+      caption: "Concept view of a storage container's exterior, not a photograph of a unit delivered in Yelahanka.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-yelahanka/shipping-container-glazed-side-yelahanka.webp",
@@ -59431,7 +59661,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1774,
       height: 887,
       caption:
-        "Illustrative render of an office-style fit-out behind a glazed door, not a packing store or tack room. Any documents desk, shelving, racks or hooks are part of a quoted fit-out.",
+        "Concept view of an office-style fit-out behind a glazed door, not a packing store or tack room. Any documents desk, shelving, racks or hooks are part of a quoted fit-out.",
     },
 
     h1: "Shipping & Storage Containers in Yelahanka",
@@ -59584,7 +59814,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative view from above. The container stands on firm, level ground with space around it for unloading and for opening the doors.",
+            "Concept view from above. The container stands on firm, level ground with space around it for unloading and for opening the doors.",
         },
         paragraphs: [
           "A container is placed only on private land where you have the landowner's permission, such as a freight forwarder's yard, an exporter's premises or an equestrian centre's grounds. It never goes on a public road or footpath.",
@@ -59607,7 +59837,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Plain corrugated side wall of a green shipping container, with forklift pockets along its base",
           width: 1774,
           height: 887,
-          caption: "Illustrative side view. No size is implied; dimensions are confirmed in the quotation for the container you're offered.",
+          caption: "Side concept view. No size is implied; dimensions are confirmed in the quotation for the container you're offered.",
         },
         paragraphs: [
           "Availability varies by size and grade. For crate timber and tack, the usable wall length and the door opening often matter more than the headline volume.",
@@ -59911,7 +60141,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial equipment storage: blue-green corrugated steel, grey double cargo doors closed with four locking bars, on a paved yard",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a storage container, not a photograph from Yelahanka New Town or of a container already delivered.",
+      caption: "Concept view of a storage container, not a photograph from Yelahanka New Town or of a container already delivered.",
     },
 
     h1: "Shipping & Storage Containers in Yelahanka New Town",
@@ -60310,7 +60540,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Empty shipping container interior with pale corrugated steel walls and ceiling, a brown plywood floor and closed double doors at the far end",
           width: 1671,
           height: 941,
-          caption: "Illustrative render of a bare interior. Any racks, rails, drawers, bays or lighting are added only as itemised in your quotation.",
+          caption: "Concept view of a bare interior. Any racks, rails, drawers, bays or lighting are added only as itemised in your quotation.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -60340,7 +60570,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Teal shipping container seen from directly above: corrugated roof panels, four corner castings and door hinges at one end, on a concrete yard",
           width: 1672,
           height: 941,
-          caption: "Illustrative render from above. Leave clear ground around the container for the unloading vehicle and for swinging both cargo doors open.",
+          caption: "Concept view from above. Leave clear ground around the container for the unloading vehicle and for swinging both cargo doors open.",
         },
         paragraphs: [
           "Containers may be placed on suitable, authorised private premises, including commercial yards, approved storage plots and business premises, with permission.",
@@ -60378,7 +60608,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Long corrugated side wall of a teal shipping container with corner castings, two small vents and forklift pockets, in a paved yard beside a warehouse",
           width: 1670,
           height: 941,
-          caption: "Illustrative render of a side wall. It does not indicate a size; the quotation gives the measurements of the unit offered.",
+          caption: "Concept view of a side wall. It does not indicate a size; the quotation gives the measurements of the unit offered.",
         },
         table: {
           caption:
@@ -60556,7 +60786,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Portable Office Cabin builds and dispatches containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, with a Bengaluru office in Electronic City; there is no Portable Office Cabin yard, depot or branch in Yelahanka New Town. The container you are offered, with its grade, condition, internal and door measurements, any racks, rails, drawers, bays, supports, lighting, ventilation, insulation, environmental control or locks, any hire terms, and the delivery, unloading and collection arrangements, is described only in its written quotation. Availability changes, so no delivery date or hour is guaranteed. A container is not supplied as food-grade, pest-proof, moisture-proof or climate-controlled unless an approved specification says so, and it is not offered for keeping live bee colonies or honey, for refrigerant cylinders, pesticides or hive treatments, for charging batteries, or as a workshop for appliance testing, repair or refrigerant servicing. The four images are illustrative renders: none was taken in Yelahanka New Town, and none shows a delivered or fitted container, beekeeping equipment or appliances. Capacities are approximate. Beekeepers, honey sellers and appliance repair shops are named to illustrate possible uses, not as clients or completed projects, and the localities listed are where enquiries are welcome, not confirmed delivery sites. Notes on hive equipment, comb, beeswax, honey and food-contact items, appliances, refrigerants, batteries, electronic waste, placement and permissions are general information only, not food-safety, beekeeping, safety, legal or engineering advice; follow equipment makers' instructions and the rules that apply to your business.`,
+    disclaimer: `Portable Office Cabin builds and dispatches containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, with a Bengaluru office in Electronic City; there is no Portable Office Cabin yard, depot or branch in Yelahanka New Town. The container you are offered, with its grade, condition, internal and door measurements, any racks, rails, drawers, bays, supports, lighting, ventilation, insulation, environmental control or locks, any hire terms, and the delivery, unloading and collection arrangements, is described only in its written quotation. Availability changes, so no delivery date or hour is guaranteed. A container is not supplied as food-grade, pest-proof, moisture-proof or climate-controlled unless an approved specification says so, and it is not offered for keeping live bee colonies or honey, for refrigerant cylinders, pesticides or hive treatments, for charging batteries, or as a workshop for appliance testing, repair or refrigerant servicing. The four images are concept views: none was taken in Yelahanka New Town, and none shows a delivered or fitted container, beekeeping equipment or appliances. Capacities are approximate. Beekeepers, honey sellers and appliance repair shops are named to illustrate possible uses, not as clients or completed projects, and the localities listed are where enquiries are welcome, not confirmed delivery sites. Notes on hive equipment, comb, beeswax, honey and food-contact items, appliances, refrigerants, batteries, electronic waste, placement and permissions are general information only, not food-safety, beekeeping, safety, legal or engineering advice; follow equipment makers' instructions and the rules that apply to your business.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -60616,7 +60846,7 @@ export const CITY_PAGES: CityPage[] = [
    * preview, with the brief's alt text and render caption. No image shows granite spares, turmeric sacks,
    * packing crates or a delivery truck, so those slots are omitted; the roof view (feature band), the
    * empty interior (beside the price section), the cargo doors and the side wall (gallery) carry their
-   * own descriptive alt text and an "illustrative render" caption, and no alt text names a place or size.
+   * own descriptive alt text and an "concept view" caption, and no alt text names a place or size.
    *
    * No ₹ figure, stock, lead time, load rating, dispatch origin, acreage, road-restriction hours, client,
    * affiliation, food-suitability, shelf-life or hazardous-goods storage claim. Opts into the CSS-only
@@ -60647,14 +60877,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container with double cargo doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative shipping container exterior for industrial storage.",
+      caption: "Concept view: shipping container exterior for industrial storage.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-chamarajanagar/chamarajanagar-shipping-container-roof-view.webp",
       alt: "Steel shipping container seen from above: corrugated roof, corner castings and closed cargo doors, on a paved yard",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render. Choose a dry, level placement area with room to swing both doors open and move stock in and out.",
+      caption: "Concept view. Choose a dry, level placement area with room to swing both doors open and move stock in and out.",
     },
     interiorImage: {
       src: "/images/cities/shipping-container-chamarajanagar/chamarajanagar-shipping-container-interior.webp",
@@ -60662,7 +60892,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render of an empty, unfitted interior. Shelves, cabinets, racking and a lockbox are included only as agreed in the quotation.",
+        "Concept view of an empty, unfitted interior. Shelves, cabinets, racking and a lockbox are included only as agreed in the quotation.",
     },
     gallery: [
       {
@@ -60670,14 +60900,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Closed double cargo doors of a steel shipping container with vertical locking bars, handles and a central lockbox",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of the cargo doors and lockbox. A lockbox is fitted only when the quotation includes one.",
+        caption: "Concept view of the cargo doors and lockbox. A lockbox is fitted only when the quotation includes one.",
       },
       {
         src: "/images/cities/shipping-container-chamarajanagar/chamarajanagar-shipping-container-side-wall.webp",
         alt: "Blind end and corrugated side wall of a brown steel shipping container on a paved yard",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render: the blind end and corrugated side wall of an unfitted container.",
+        caption: "Concept view: the blind end and corrugated side wall of an unfitted container.",
       },
     ],
 
@@ -60827,7 +61057,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin's factory is near Hosur in Tamil Nadu and its Karnataka office is in Electronic City Phase 1, Bengaluru; the company does not run a yard, depot or office anywhere in Chamarajanagar district. Containers are offered subject to stock. The unit's size, grade, condition, fit-out, finish, any hire period and the transport, unloading, placement and collection arrangements are agreed in writing in the quotation, and delivery timing is never guaranteed. All five images are illustrative renders of one steel container, not photographs taken in Chamarajanagar district or of a unit that has been supplied. Badanaguppe–Kellamballi, Kollegal, Gundlupet, Bandipur, MM Hills, the Biligiri Rangana Hills and the other places named show the area enquiries may come from. Portable Office Cabin has no affiliation with any industrial area, forest or wildlife authority, temple, fair organiser, resort or business there, and none of the uses or places described should be read as a customer, a finished project or a confirmed delivery point. Containers are not offered as food-grade or hazardous-goods storage. Notes on food storage, hazardous materials, floor and rack loads, routes, access restrictions and placement are general guidance, not food-safety, engineering, legal or regulatory advice.",
+      "Portable Office Cabin's factory is near Hosur in Tamil Nadu and its Karnataka office is in Electronic City Phase 1, Bengaluru; the company does not run a yard, depot or office anywhere in Chamarajanagar district. Containers are offered subject to stock. The unit's size, grade, condition, fit-out, finish, any hire period and the transport, unloading, placement and collection arrangements are agreed in writing in the quotation, and delivery timing is never guaranteed. All five images are concept views of one steel container, not photographs taken in Chamarajanagar district or of a unit that has been supplied. Badanaguppe–Kellamballi, Kollegal, Gundlupet, Bandipur, MM Hills, the Biligiri Rangana Hills and the other places named show the area enquiries may come from. Portable Office Cabin has no affiliation with any industrial area, forest or wildlife authority, temple, fair organiser, resort or business there, and none of the uses or places described should be read as a customer, a finished project or a confirmed delivery point. Containers are not offered as food-grade or hazardous-goods storage. Notes on food storage, hazardous materials, floor and rack loads, routes, access restrictions and placement are general guidance, not food-safety, engineering, legal or regulatory advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS ON HENNUR ROAD — storage for churches, parishes and choirs, for music
@@ -60927,7 +61157,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a shipping container suitable for storage: a dark green steel unit seen at an angle, its doors shut and locking bars in place",
       width: 1200,
       height: 896,
-      caption: "Illustrative render, shown for storage enquiries; it is not a photograph of a container delivered on Hennur Road.",
+      caption: "Concept view, shown for storage enquiries; it is not a photograph of a container delivered on Hennur Road.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-hennur-road/shipping-container-interior-hennur-road.webp",
@@ -60935,7 +61165,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1672,
       height: 941,
       caption:
-        "Illustrative empty interior. Shelving, rails, bins, lighting and vents are fitted only as agreed and quoted, and a plain container like this one is not climate-controlled.",
+        "Concept view: empty interior. Shelving, rails, bins, lighting and vents are fitted only as agreed and quoted, and a plain container like this one is not climate-controlled.",
     },
 
     h1: "Shipping & Storage Containers on Hennur Road",
@@ -61159,7 +61389,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Overhead shot of a dark green container roof, its corrugations running across and a corner casting at each corner, on grey paving",
           width: 1774,
           height: 887,
-          caption: "Illustrative overhead view. Allow a firm, level spot with room around it to unload the container and swing its doors fully open.",
+          caption: "Overhead concept view. Allow a firm, level spot with room around it to unload the container and swing its doors fully open.",
         },
         paragraphs: [
           "A container must stand on private land with the owner's permission: church grounds, a school compound, a business yard or a leased plot. Public roads and footpaths are never an option. The ground has to be firm and level, and some sites need a simple base, such as a concrete pad or plinths, so the container sits evenly and its doors open freely.",
@@ -61182,7 +61412,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Long side of a dark green steel container: a corrugated wall between corner posts, with two forklift pockets in the bottom rail",
           width: 1672,
           height: 941,
-          caption: "Illustrative render of the side wall. No size is implied; the quotation gives the actual unit's internal dimensions.",
+          caption: "Concept view of the side wall. No size is implied; the quotation gives the actual unit's internal dimensions.",
         },
         paragraphs: [
           "All sizes depend on stock. Choose by what you'll store and how you'll reach it: shelving down both sides with an aisle in the middle uses less of the volume than the figures suggest.",
@@ -61206,7 +61436,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Shut cargo doors on the end of a green container, showing four vertical locking bars, black rubber seals and a lockbox at the centre",
           width: 1671,
           height: 941,
-          caption: "Illustrative render of the cargo doors. Locks, seals and vents are confirmed for the actual unit in its quotation.",
+          caption: "Concept view of the cargo doors. Locks, seals and vents are confirmed for the actual unit in its quotation.",
         },
         paragraphs: [
           "There are three common grades. One-trip units have been shipped once and are almost new. Cargo-worthy units are older, with years at sea behind them, yet still sound enough to carry freight. Wind-and-watertight units are retired from shipping and graded only to keep the weather out.",
@@ -61374,7 +61604,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or storage facility on Hennur Road. This page describes how a container placed, with permission, on the customer's own or leased land can be used; it is not an offer of a managed storage, instrument-care or moving service. Each unit is subject to availability, and its quotation states its size, grade, condition and internal dimensions, any shelving, rails, bins, lighting, vents, locks or insulated and air-conditioned fit-out, any hire terms, and how it is delivered, unloaded and collected; delivery dates, delivery times and site access are not guaranteed. No container is offered as climate-controlled storage unless its approved specification says so, no temperature or humidity level is guaranteed otherwise, and no container is offered for helium cylinders, fireworks, explosives or other hazardous goods. All five images are illustrative renders of one container; none is a photograph taken on Hennur Road or of a delivered or fitted unit. Churches, choirs, music schools and décor and party-supply sellers are mentioned to illustrate uses, not as clients or completed projects, and Portable Office Cabin is not affiliated with any church, parish, school or business in the area; the localities listed show where enquiries are welcome, not confirmed delivery points. The advice here on instruments, decorations, heat-sensitive stock, pests, hazardous goods, placement and permissions is general in nature and is not engineering, safety, legal or instrument-care advice; follow the instrument and product manufacturers' instructions.`,
+    disclaimer: `Portable Office Cabin supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office in Electronic City, Bengaluru; it has no yard, depot or storage facility on Hennur Road. This page describes how a container placed, with permission, on the customer's own or leased land can be used; it is not an offer of a managed storage, instrument-care or moving service. Each unit is subject to availability, and its quotation states its size, grade, condition and internal dimensions, any shelving, rails, bins, lighting, vents, locks or insulated and air-conditioned fit-out, any hire terms, and how it is delivered, unloaded and collected; delivery dates, delivery times and site access are not guaranteed. No container is offered as climate-controlled storage unless its approved specification says so, no temperature or humidity level is guaranteed otherwise, and no container is offered for helium cylinders, fireworks, explosives or other hazardous goods. All five images are concept views of one container; none is a photograph taken on Hennur Road or of a delivered or fitted unit. Churches, choirs, music schools and décor and party-supply sellers are mentioned to illustrate uses, not as clients or completed projects, and Portable Office Cabin is not affiliated with any church, parish, school or business in the area; the localities listed show where enquiries are welcome, not confirmed delivery points. The advice here on instruments, decorations, heat-sensitive stock, pests, hazardous goods, placement and permissions is general in nature and is not engineering, safety, legal or instrument-care advice; follow the instrument and product manufacturers' instructions.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN BABUSAPALYA (BABUSA PALYA) — stock storage for furniture and kitchen
@@ -61514,7 +61744,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container exterior suitable for commercial inventory storage: a sage-green unit seen from one corner, with forklift pockets along its side and four locking bars across its closed cargo doors, on a paved yard beside a stone wall",
       width: 2336,
       height: 1760,
-      caption: "Illustrative render of a standard steel container; it was not photographed in Babusapalya or at a customer's premises.",
+      caption: "Concept view of a standard steel container; it was not photographed in Babusapalya or at a customer's premises.",
     },
 
     h1: "Shipping & Storage Containers in Babusapalya (Babusa Palya)",
@@ -61574,7 +61804,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of a bare interior. Hardware shelving, drawer cabinets and profile racks are extras, added only when your quotation itemises them.",
+            "Concept view of a bare interior. Hardware shelving, drawer cabinets and profile racks are extras, added only when your quotation itemises them.",
         },
         paragraphs: [
           "Furniture hardware dealers supply carpenters, furniture manufacturers and interior installation teams working on residential and commercial projects.",
@@ -61761,7 +61991,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1089,
           caption:
-            "Illustrative render. Beyond the door locks, high-value accessories can sit in lockable internal cabinets if the quotation includes them.",
+            "Concept view. Beyond the door locks, high-value accessories can sit in lockable internal cabinets if the quotation includes them.",
         },
         paragraphs: [
           "Mobile and computer accessories distributors supply phone shops, computer retailers and online sellers with a wide range of accessories. New device models, product launches and seasonal sales can add to the stock they hold.",
@@ -61957,7 +62187,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1089,
           caption:
-            "Illustrative render. Clear ground around the container keeps the doors usable and leaves room for the delivery vehicle to set it down.",
+            "Concept view. Clear ground around the container keeps the doors usable and leaves room for the delivery vehicle to set it down.",
         },
         paragraphs: ["Shipping containers may be placed on suitable, authorised premises, including:"],
         bullets: [
@@ -62011,7 +62241,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1089,
           caption:
-            "Illustrative render. Long profiles load through the cargo doors at the other end, so the internal length decides what fits.",
+            "Concept view. Long profiles load through the cargo doors at the other end, so the internal length decides what fits.",
         },
         table: {
           caption:
@@ -62204,7 +62434,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Containers are built at Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and sold through its Bengaluru office in Electronic City. The company keeps no yard, showroom, depot or branch in Babusapalya, Ashirvad Colony, Doddaiah Layout or the neighbouring areas mentioned here. Everything specific to a unit (its grade and condition, inside and door-opening dimensions, payload and floor rating, any shelving, drawer cabinets, profile racks, locked cabinets, bins, lights, vents, insulation or air conditioning, any hire terms, and the delivery, unloading and collection) is set by the written quotation, and a delivery date or time becomes firm only when that quotation confirms it. Unless an approved specification says otherwise, a container is not sold as climate- or humidity-controlled, waterproof, fire-rated or theft-proof, no inside temperature or humidity is promised, and no protection from rust, condensation or heat damage is implied. A storage container is not supplied for use as a shop, workshop, repair or test bench, charging station, or store for flammable chemicals or lithium batteries that need specialised storage. The five pictures are illustrative renders, not photographs from Babusapalya, and they show neither a delivered or fitted unit nor any hardware or accessories. The volumes given are approximate and are not payload ratings. Hardware dealers and accessories distributors are examples of how a container can be used, not named customers or completed jobs, and the localities listed are where we take enquiries, not confirmed delivery points. The advice on moisture, heat, batteries, adhesives, solvents, profile lengths, placement and permissions is general information, not safety, legal, engineering or product-care advice: always follow the product manufacturers' instructions and the requirements of the relevant authorities.`,
+    disclaimer: `Containers are built at Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and sold through its Bengaluru office in Electronic City. The company keeps no yard, showroom, depot or branch in Babusapalya, Ashirvad Colony, Doddaiah Layout or the neighbouring areas mentioned here. Everything specific to a unit (its grade and condition, inside and door-opening dimensions, payload and floor rating, any shelving, drawer cabinets, profile racks, locked cabinets, bins, lights, vents, insulation or air conditioning, any hire terms, and the delivery, unloading and collection) is set by the written quotation, and a delivery date or time becomes firm only when that quotation confirms it. Unless an approved specification says otherwise, a container is not sold as climate- or humidity-controlled, waterproof, fire-rated or theft-proof, no inside temperature or humidity is promised, and no protection from rust, condensation or heat damage is implied. A storage container is not supplied for use as a shop, workshop, repair or test bench, charging station, or store for flammable chemicals or lithium batteries that need specialised storage. The five pictures are concept views, not photographs from Babusapalya, and they show neither a delivered or fitted unit nor any hardware or accessories. The volumes given are approximate and are not payload ratings. Hardware dealers and accessories distributors are examples of how a container can be used, not named customers or completed jobs, and the localities listed are where we take enquiries, not confirmed delivery points. The advice on moisture, heat, batteries, adhesives, solvents, profile lengths, placement and permissions is general information, not safety, legal, engineering or product-care advice: always follow the product manufacturers' instructions and the requirements of the relevant authorities.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN KALYAN NAGAR — extra space for salons and spas (salon chairs,
@@ -62319,7 +62549,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Charcoal-grey steel shipping container in three-quarter view, with closed cargo doors secured by four locking bars, suitable for commercial equipment storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative render only: this exterior view was not taken in Kalyan Nagar or at a customer's premises.",
+      caption: "Concept view only: this exterior view was not taken in Kalyan Nagar or at a customer's premises.",
     },
 
     h1: "Shipping & Storage Containers in Kalyan Nagar",
@@ -62388,7 +62618,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Empty shipping container interior with light grey corrugated walls, a ribbed ceiling and a dark plywood floor, seen from the open cargo doors",
           width: 1672,
           height: 941,
-          caption: "Illustrative render of an empty interior. Racks, padding, shelving and lights are fitted only where your quotation lists them.",
+          caption: "Concept view of an empty interior. Racks, padding, shelving and lights are fitted only where your quotation lists them.",
         },
         paragraphs: [
           "Salons and spas often handle bulky, valuable equipment that needs careful protection during renovations, relocation or periods of excess inventory.",
@@ -62588,7 +62818,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of a charcoal-grey shipping container with four vertical locking bars, cam handles and a central lockbox",
           width: 1448,
           height: 1086,
-          caption: "Illustrative render of the cargo doors. Locks and any lockbox are confirmed for the actual unit in its quotation.",
+          caption: "Concept view of the cargo doors. Locks and any lockbox are confirmed for the actual unit in its quotation.",
         },
         paragraphs: [
           "A standard metal shipping container can become hot and may experience condensation.",
@@ -62616,7 +62846,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a charcoal-grey shipping container roof with four corner castings, resting on a concrete yard",
           width: 1448,
           height: 1086,
-          caption: "Illustrative overhead view. The site has to take the container's footprint, plus room to unload it and open its doors.",
+          caption: "Overhead concept view. The site has to take the container's footprint, plus room to unload it and open its doors.",
         },
         paragraphs: [
           "Shipping containers may be placed on suitable authorised private premises, such as commercial yards, warehouse compounds and approved storage plots.",
@@ -62654,7 +62884,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Plain corrugated wall of a charcoal-grey shipping container between corner castings, with two forklift pockets in the bottom rail",
           width: 1448,
           height: 1086,
-          caption: "Illustrative render. No size is implied; the quotation gives the actual unit's length, internal dimensions and door opening.",
+          caption: "Concept view. No size is implied; the quotation gives the actual unit's length, internal dimensions and door opening.",
         },
         table: {
           caption:
@@ -62820,7 +63050,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin builds and supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has its Bengaluru office in Electronic City; it has no yard, depot, storage facility or branch in Kalyan Nagar or the neighbouring layouts. Each unit's size, grade, condition, internal dimensions and door opening, any racks, padding, shelving, bins, supports, lighting, ventilation, insulation, air conditioning or locks, any hire terms, and its delivery, unloading and collection are set out in its quotation; stock varies, and delivery dates and times are not guaranteed. No container is offered as conservation-grade or climate-controlled storage unless its approved specification says so, no temperature or humidity level is guaranteed otherwise, and no container is offered as an approved store for aerosols, salon chemicals, solvents or other hazardous materials. The five images are illustrative renders of one container: none was taken in Kalyan Nagar, and none shows a delivered or fitted unit, salon or spa equipment, or artwork. Capacities are approximate. Salons, spas, artists, studios and art classes are mentioned to illustrate typical uses, not as clients or completed projects, and the localities listed show where enquiries are welcome, not confirmed delivery points. The notes on equipment, mirrors, linen, retail products, chemicals, artwork, art supplies, placement and permissions are general guidance, not conservation, safety, electrical, legal or engineering advice; follow the manufacturers', suppliers' and conservators' instructions.`,
+    disclaimer: `Portable Office Cabin builds and supplies containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has its Bengaluru office in Electronic City; it has no yard, depot, storage facility or branch in Kalyan Nagar or the neighbouring layouts. Each unit's size, grade, condition, internal dimensions and door opening, any racks, padding, shelving, bins, supports, lighting, ventilation, insulation, air conditioning or locks, any hire terms, and its delivery, unloading and collection are set out in its quotation; stock varies, and delivery dates and times are not guaranteed. No container is offered as conservation-grade or climate-controlled storage unless its approved specification says so, no temperature or humidity level is guaranteed otherwise, and no container is offered as an approved store for aerosols, salon chemicals, solvents or other hazardous materials. The five images are concept views of one container: none was taken in Kalyan Nagar, and none shows a delivered or fitted unit, salon or spa equipment, or artwork. Capacities are approximate. Salons, spas, artists, studios and art classes are mentioned to illustrate typical uses, not as clients or completed projects, and the localities listed show where enquiries are welcome, not confirmed delivery points. The notes on equipment, mirrors, linen, retail products, chemicals, artwork, art supplies, placement and permissions are general guidance, not conservation, safety, electrical, legal or engineering advice; follow the manufacturers', suppliers' and conservators' instructions.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN RT NAGAR — backstock space for footwear shops (boxed shoes by
@@ -62928,7 +63158,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Grey steel shipping container with taupe end doors, seen at an angle in a landscaped yard, suitable for retail inventory storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative render: this view was not photographed in RT Nagar, and it does not show a unit delivered to a shop.",
+      caption: "Concept view: this view was not photographed in RT Nagar, and it does not show a unit delivered to a shop.",
     },
 
     h1: "Shipping & Storage Containers in RT Nagar",
@@ -62978,7 +63208,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Empty steel container seen from its open end: pale ribbed side walls and roof, a brown plywood floor and the far pair of doors closed",
           width: 1672,
           height: 941,
-          caption: "Illustrative render, shown empty. Shelving, labelled bays and lights are fitted only where the quotation for your unit includes them.",
+          caption: "Concept view, shown empty. Shelving, labelled bays and lights are fitted only where the quotation for your unit includes them.",
         },
         paragraphs: [
           "Footwear retailers handle products in different sizes, styles and colours, often with individual packaging.",
@@ -63186,7 +63416,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Taupe container doors seen head-on: two leaves, four upright lock rods with handles, a lockbox between them and black rubber seals",
           width: 1449,
           height: 1086,
-          caption: "Illustrative render of the door end. Seals, locks and any lockbox are checked on the actual unit and listed in its quotation.",
+          caption: "Concept view of the door end. Seals, locks and any lockbox are checked on the actual unit and listed in its quotation.",
         },
         paragraphs: [
           "Standard metal shipping containers can become hot and may experience condensation.",
@@ -63215,7 +63445,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Bird's-eye view of a grey container's ribbed roof and corner fittings, resting on block paving between raised planters",
           width: 1672,
           height: 941,
-          caption: "Illustrative overhead view. Keep space free around the unit for unloading and so both doors can open wide.",
+          caption: "Overhead concept view. Keep space free around the unit for unloading and so both doors can open wide.",
         },
         paragraphs: [
           "Shipping containers may be placed on suitable authorised private premises, such as commercial yards, approved storage plots and warehouse compounds.",
@@ -63405,7 +63635,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Containers come from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the company's Bengaluru office is in Electronic City, and it runs no yard, depot, store or branch in RT Nagar or the nearby localities. What you receive is fixed by the written quotation for that unit: its measurements inside and at the door, its grade and condition, any shelving, bays, pallets, supports, lighting, ventilation, insulation, moisture control or locks, the hire terms if it is rented, and the delivery, unloading and collection method. Stock varies, and no delivery date or time is promised. Unless an approved specification states otherwise, a container is not sold as moisture-proof or climate-controlled, carries no temperature or humidity promise, and is not offered for aerosols, solvent-based cleaners or other hazardous products. All four pictures are illustrative renders of a single container, not photographs from RT Nagar, and they show no delivered or fitted unit, footwear, luggage or bags. Volumes are approximate. Footwear shops and luggage and bag retailers appear as examples of how a container can be used, not as customers or finished jobs, and the areas and roads named indicate where we accept enquiries rather than confirmed delivery addresses. The advice on shoe and bag stock, leather, footwear-care products, placement and permissions is general information, not safety, legal or engineering advice; follow the manufacturers' and suppliers' instructions.`,
+    disclaimer: `Containers come from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the company's Bengaluru office is in Electronic City, and it runs no yard, depot, store or branch in RT Nagar or the nearby localities. What you receive is fixed by the written quotation for that unit: its measurements inside and at the door, its grade and condition, any shelving, bays, pallets, supports, lighting, ventilation, insulation, moisture control or locks, the hire terms if it is rented, and the delivery, unloading and collection method. Stock varies, and no delivery date or time is promised. Unless an approved specification states otherwise, a container is not sold as moisture-proof or climate-controlled, carries no temperature or humidity promise, and is not offered for aerosols, solvent-based cleaners or other hazardous products. All four pictures are concept views of a single container, not photographs from RT Nagar, and they show no delivered or fitted unit, footwear, luggage or bags. Volumes are approximate. Footwear shops and luggage and bag retailers appear as examples of how a container can be used, not as customers or finished jobs, and the areas and roads named indicate where we accept enquiries rather than confirmed delivery addresses. The advice on shoe and bag stock, leather, footwear-care products, placement and permissions is general information, not safety, legal or engineering advice; follow the manufacturers' and suppliers' instructions.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN BANASWADI — extra space for antique dealers and heritage furniture
@@ -63522,7 +63752,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Slate-blue corrugated steel container on a paved yard, its double cargo doors shut and held by vertical locking bars, of the kind used for commercial inventory storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative render, not a photograph: the container shown is not in Banaswadi and is not a delivered unit.",
+      caption: "Concept view, not a photograph: the container shown is not in Banaswadi and is not a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Banaswadi",
@@ -63591,7 +63821,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Inside an empty slate-blue steel container: ribbed side walls and roof, and a brown plywood floor running back to the closed far doors",
           width: 1672,
           height: 941,
-          caption: "Illustrative render of a bare interior. Nothing is fitted as standard; supports, padding, racks and lighting appear only if your quotation itemises them.",
+          caption: "Concept view of a bare interior. Nothing is fitted as standard; supports, padding, racks and lighting appear only if your quotation itemises them.",
         },
         paragraphs: [
           "Antique dealers and restorers handle valuable furniture and decorative items that may be sensitive to moisture, temperature changes, handling and physical damage.",
@@ -63729,7 +63959,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Front view of a slate-blue container's twin cargo doors, shut, with four upright locking bars and lever handles",
           width: 1536,
           height: 1024,
-          caption: "Illustrative render of the door end. The real unit's door opening is measured and written into its quotation.",
+          caption: "Concept view of the door end. The real unit's door opening is measured and written into its quotation.",
         },
         paragraphs: [
           "Beverage distributors may handle large quantities of returnable packaging, spare display equipment and promotional materials.",
@@ -63848,7 +64078,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Aerial view of a slate-blue container's corrugated roof and corner castings on light concrete, with tree shadows falling on one side",
           width: 1774,
           height: 887,
-          caption: "Illustrative aerial render. Plan for the container's footprint plus clear space for the lorry, the unloading and the door swing.",
+          caption: "Aerial concept view. Plan for the container's footprint plus clear space for the lorry, the unloading and the door swing.",
         },
         paragraphs: [
           "A container needs a suitable, authorised private site, such as a commercial yard, a warehouse compound or an approved storage plot.",
@@ -63886,7 +64116,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Long side of a slate-blue container seen square-on: vertical corrugations between corner posts, and two forklift slots in the base rail",
           width: 1536,
           height: 1024,
-          caption: "Illustrative render; it does not show any particular length. Your quotation states the real unit's length, inside measurements and door opening.",
+          caption: "Concept view; it does not show any particular length. Your quotation states the real unit's length, inside measurements and door opening.",
         },
         table: {
           caption:
@@ -64059,7 +64289,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers are built at the Portable Office Cabin factory, ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the company's Bengaluru office is in Electronic City. There is no yard, depot, storage facility or branch in Banaswadi or the localities around it. Everything specific to a unit (its size, grade, condition, inside dimensions, floor loading and door opening; any supports, pallets, padding, racks, shelving, crate bays, lighting, ventilation, insulation, environmental controls or locks; hire terms; and delivery, unloading and collection) is fixed in its quotation. Stock changes, and no delivery date or time is guaranteed. Unless a unit's approved specification says otherwise, none is sold or hired as conservation-grade or climate-controlled storage or with a guaranteed temperature or humidity, and none is offered as an approved store for solvents, polishes, compressed-gas cylinders or other hazardous goods, or as a licensed store for alcohol. All five images are illustrative renders of a single container; none was taken in Banaswadi, and none shows a delivered or fitted unit, furniture, collectibles, crates, bottles or coolers. Capacities are approximate. Antique dealers, restorers and beverage distributors appear as examples of typical uses, not as clients or completed projects, and the localities named are where we welcome enquiries, not confirmed delivery points. The guidance on furniture, metalware, pests, chemicals, antiquities law, crates, bottles, refrigeration equipment, gas cylinders, alcohol, placement and permissions is general information, not conservation, pest-control, safety, electrical, legal or engineering advice: follow the instructions of manufacturers, suppliers, conservators and the authorities.`,
+    disclaimer: `Containers are built at the Portable Office Cabin factory, ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the company's Bengaluru office is in Electronic City. There is no yard, depot, storage facility or branch in Banaswadi or the localities around it. Everything specific to a unit (its size, grade, condition, inside dimensions, floor loading and door opening; any supports, pallets, padding, racks, shelving, crate bays, lighting, ventilation, insulation, environmental controls or locks; hire terms; and delivery, unloading and collection) is fixed in its quotation. Stock changes, and no delivery date or time is guaranteed. Unless a unit's approved specification says otherwise, none is sold or hired as conservation-grade or climate-controlled storage or with a guaranteed temperature or humidity, and none is offered as an approved store for solvents, polishes, compressed-gas cylinders or other hazardous goods, or as a licensed store for alcohol. All five images are concept views of a single container; none was taken in Banaswadi, and none shows a delivered or fitted unit, furniture, collectibles, crates, bottles or coolers. Capacities are approximate. Antique dealers, restorers and beverage distributors appear as examples of typical uses, not as clients or completed projects, and the localities named are where we welcome enquiries, not confirmed delivery points. The guidance on furniture, metalware, pests, chemicals, antiquities law, crates, bottles, refrigeration equipment, gas cylinders, alcohol, placement and permissions is general information, not conservation, pest-control, safety, electrical, legal or engineering advice: follow the instructions of manufacturers, suppliers, conservators and the authorities.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & CARGO CONTAINERS IN FRAZER TOWN (PULIKESHI NAGAR, central-east Bengaluru) — storage for
@@ -64206,7 +64436,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 2336,
       height: 1760,
       caption:
-        "Illustrative render, not a photograph from Frazer Town or of a container we have delivered. The side window is a modification; a standard cargo container has none.",
+        "Concept view, not a photograph from Frazer Town or of a container we have delivered. The side window is a modification; a standard cargo container has none.",
     },
 
     h1: "Shipping Container in Frazer Town – Cargo & Storage Solutions",
@@ -64285,7 +64515,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of an empty interior. The window is a modification, and shelving or racks are fitted only where your quotation lists them; none are shown here.",
+            "Concept view of an empty interior. The window is a modification, and shelving or racks are fitted only where your quotation lists them; none are shown here.",
         },
         paragraphs: [
           "Older residential properties in Frazer Town are being redeveloped, structurally renovated or rebuilt. While the work goes on, homeowners may need temporary storage for compatible furniture, household belongings and property-related equipment.",
@@ -64697,7 +64927,7 @@ export const CITY_PAGES: CityPage[] = [
               { text: "Verified container dimensions." },
             ],
             closing: [
-              "The pictures on this page are illustrative renders, not photographs of a unit for sale, and do not show the condition of any particular container.",
+              "The pictures on this page are concept views, not photographs of a unit for sale, and do not show the condition of any particular container.",
             ],
           },
         ],
@@ -64734,7 +64964,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of the closed end. A container's width is about 2.44 m outside, so measure the gate and the space beside walls, not only the length.",
+            "Concept view of the closed end. A container's width is about 2.44 m outside, so measure the gate and the space beside walls, not only the length.",
         },
         paragraphs: [
           "In Frazer Town, the compound space available and how a delivery vehicle can reach it matter as much as storage volume when choosing a container.",
@@ -64805,7 +65035,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of a modified container. A window or extra door like this is cut in only on order, after a structural review; a standard cargo container has none.",
+            "Concept view of a modified container. A window or extra door like this is cut in only on order, after a structural review; a standard cargo container has none.",
         },
         paragraphs: [
           "Portable Office Cabin supplies or arranges the following types, subject to stock; the type and its specification are confirmed in your quotation.",
@@ -64852,7 +65082,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative overhead view. Besides the container's footprint, a compound needs clear space at the door end and room for the vehicle or crane that sets it down.",
+            "Overhead concept view. Besides the container's footprint, a compound needs clear space at the door end and room for the vehicle or crane that sets it down.",
         },
         paragraphs: [
           "Delivery planning matters where residential roads, compound walls and limited vehicle access decide where a container can stand.",
@@ -64976,7 +65206,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of the cargo doors. The hinges, locking bars, handles and door seals are the parts to check on a regular inspection.",
+            "Concept view of the cargo doors. The hinges, locking bars, handles and door seals are the parts to check on a regular inspection.",
         },
         paragraphs: ["Regular inspection and appropriate maintenance help protect the container and its contents."],
         subsections: [
@@ -65157,7 +65387,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Frazer Town. Each unit is defined by its written quotation: internal and door-opening sizes, grade and condition, payload limits, any lockbox, shelving, vents, insulation, lights, windows or extra doors, the hire terms where it is rented, and how it is delivered, lifted, unloaded and collected. Stock changes, so a size, a delivery date, a night or early-morning slot or a crane lift holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as condensation-free, mould-free, rust-free, floodproof, theft-proof or temperature- or humidity-controlled, and a storage container is not supplied as a store for food, LPG cylinders, fuel, flammable liquids, fireworks or other hazardous materials, as a kitchen or bakery, or for operating appliances. The six pictures are illustrative renders, not photographs taken in Frazer Town; none shows a delivered unit, a unit for sale, a customer's property or stored goods, and the window shown is a modification, not a feature of a standard cargo container. Volumes are approximate and are not payload ratings. Restaurants, bakeries, caterers, community halls, schools, religious institutions, traders and contractors are named as possible uses, not as customers or completed projects, and the roads listed show where enquiries are accepted, not confirmed delivery addresses. Notes on storage, food safety, placement, cranes, permissions and maintenance are general information, not safety, legal, insurance or engineering advice; follow the manufacturers' instructions and the requirements of the authorities concerned.`,
+    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in Frazer Town. Each unit is defined by its written quotation: internal and door-opening sizes, grade and condition, payload limits, any lockbox, shelving, vents, insulation, lights, windows or extra doors, the hire terms where it is rented, and how it is delivered, lifted, unloaded and collected. Stock changes, so a size, a delivery date, a night or early-morning slot or a crane lift holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as condensation-free, mould-free, rust-free, floodproof, theft-proof or temperature- or humidity-controlled, and a storage container is not supplied as a store for food, LPG cylinders, fuel, flammable liquids, fireworks or other hazardous materials, as a kitchen or bakery, or for operating appliances. The six pictures are concept views, not photographs taken in Frazer Town; none shows a delivered unit, a unit for sale, a customer's property or stored goods, and the window shown is a modification, not a feature of a standard cargo container. Volumes are approximate and are not payload ratings. Restaurants, bakeries, caterers, community halls, schools, religious institutions, traders and contractors are named as possible uses, not as customers or completed projects, and the roads listed show where enquiries are accepted, not confirmed delivery addresses. Notes on storage, food safety, placement, cranes, permissions and maintenance are general information, not safety, legal, insurance or engineering advice; follow the manufacturers' instructions and the requirements of the authorities concerned.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN HRBR LAYOUT — storage for wedding and party wear rental stores
@@ -65281,7 +65511,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for commercial inventory storage: a green steel container seen from one corner, its long corrugated side and plain end wall on a paved yard under a clear sky",
       width: 1024,
       height: 1024,
-      caption: "Illustrative image of a container from our catalogue. It was not photographed in HRBR Layout and is not a delivered unit.",
+      caption: "Reference image of a container from our catalogue. It was not photographed in HRBR Layout and is not a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in HRBR Layout",
@@ -65341,7 +65571,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative image. Garment rails are planned around the door opening and the internal height, so long bridal gowns can hang clear of the floor and come out without being folded.",
+            "Reference image. Garment rails are planned around the door opening and the internal height, so long bridal gowns can hang clear of the floor and come out without being folded.",
         },
         paragraphs: [
           "Wedding and party wear rental businesses handle gowns, lehengas, sherwanis, suits, dresses and accessories that must be kept organised between bookings.",
@@ -65437,7 +65667,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative image of an unfitted interior. Rails, garment-bag hooks, vents, insulation and lights are added only where the written quotation lists them.",
+            "Reference image of an unfitted interior. Rails, garment-bag hooks, vents, insulation and lights are added only where the written quotation lists them.",
         },
         subsections: [
           {
@@ -65491,7 +65721,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative image. A full-width door end lets coaches wheel out goal frames and kit trolleys at the start of a session and return them in the same order.",
+            "Reference image. A full-width door end lets coaches wheel out goal frames and kit trolleys at the start of a session and return them in the same order.",
         },
         paragraphs: [
           "Children's football, cricket, skating and other sports coaching academies often manage training equipment across different venues.",
@@ -65629,7 +65859,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image. Which length suits you depends as much on the street and the set-down spot as on how many rails or kit bins you need.",
+            "Reference image. Which length suits you depends as much on the street and the set-down spot as on how many rails or kit bins you need.",
         },
         table: {
           caption:
@@ -65775,7 +66005,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the company's Bengaluru office is in Electronic City, and it has no yard, depot, showroom or branch in HRBR Layout or the neighbouring areas named here. A unit's internal and door-opening dimensions, grade, condition and floor-loading limit, any hanging rails, garment-bag hooks, shelves, racks, bins, tie-downs, lights, vents, insulation, air conditioning or locks, the hire terms where it is rented, and its delivery, unloading and collection are fixed only by its written quotation. Stock moves, so a delivery date or time holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as climate-controlled, humidity-controlled, fire-rated or theft-proof, no temperature or humidity level is promised, nothing is promised to keep fabrics free of mould, odour or creasing, and a container is not supplied as a changing room, trial room, fitting room, laundry or charging point. The five pictures are illustrative images from our existing catalogue, not photographs taken in HRBR Layout; none shows a delivered or fitted unit, garments or sports equipment. Volumes are approximate and are not payload ratings. Rental stores and coaching academies are named as possible uses, not as customers or completed projects, and the blocks listed show where enquiries are accepted, not confirmed delivery addresses. The notes on fabrics, humidity, cleaning, batteries, equipment, placement and permissions are general information, not garment-care, safety, legal or engineering advice; follow the garment-care labels, the equipment manufacturers' instructions and the rules of the authorities concerned.`,
+    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu; the company's Bengaluru office is in Electronic City, and it has no yard, depot, showroom or branch in HRBR Layout or the neighbouring areas named here. A unit's internal and door-opening dimensions, grade, condition and floor-loading limit, any hanging rails, garment-bag hooks, shelves, racks, bins, tie-downs, lights, vents, insulation, air conditioning or locks, the hire terms where it is rented, and its delivery, unloading and collection are fixed only by its written quotation. Stock moves, so a delivery date or time holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as climate-controlled, humidity-controlled, fire-rated or theft-proof, no temperature or humidity level is promised, nothing is promised to keep fabrics free of mould, odour or creasing, and a container is not supplied as a changing room, trial room, fitting room, laundry or charging point. The five pictures are reference images from our existing catalogue, not photographs taken in HRBR Layout; none shows a delivered or fitted unit, garments or sports equipment. Volumes are approximate and are not payload ratings. Rental stores and coaching academies are named as possible uses, not as customers or completed projects, and the blocks listed show where enquiries are accepted, not confirmed delivery addresses. The notes on fabrics, humidity, cleaning, batteries, equipment, placement and permissions are general information, not garment-care, safety, legal or engineering advice; follow the garment-care labels, the equipment manufacturers' instructions and the rules of the authorities concerned.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN PANATHUR — yard stores for water tanker operators (hoses, pump
@@ -65874,7 +66104,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of an oxide-red steel shipping container with closed cargo doors and locking bars, standing on a paved yard",
       width: 1200,
       height: 896,
-      caption: "Illustrative render, not a photograph taken in Panathur or of a delivered unit.",
+      caption: "Concept view, not a photograph taken in Panathur or of a delivered unit.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-panathur/shipping-container-interior-panathur.webp",
@@ -65882,7 +66112,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1672,
       height: 941,
       caption:
-        "Illustrative render of an empty shell. Hose racks, shelving, bins, tool boards and lights are added only where they appear in your quotation.",
+        "Concept view of an empty shell. Hose racks, shelving, bins, tool boards and lights are added only where they appear in your quotation.",
     },
 
     h1: "Shipping & Storage Containers in Panathur",
@@ -66019,7 +66249,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of an oxide-red shipping container roof on a paved surface, with the cargo-door end and its hinges on the right",
           width: 1774,
           height: 887,
-          caption: "Illustrative overhead render. Plan working room around the unit: the cargo doors swing outwards and need clearance for loading.",
+          caption: "Overhead concept view. Plan working room around the unit: the cargo doors swing outwards and need clearance for loading.",
         },
         paragraphs: [
           "A container may only be set down on private land you have the right to use: your own yard, a leased plot, or an agreed corner of a client's apartment complex with written permission from the owner or the residents' association. Roads and footpaths are not an option.",
@@ -66056,7 +66286,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed cargo doors of an oxide-red shipping container with four vertical locking bars, door handles and a central lockbox",
           width: 1536,
           height: 1024,
-          caption: "Illustrative render of cargo doors with locking bars and a lockbox. Check the door seals and locks of the actual unit offered.",
+          caption: "Concept view of cargo doors with locking bars and a lockbox. Check the door seals and locks of the actual unit offered.",
         },
         paragraphs: [
           "You'll usually be offered one of three grades. A one-trip container has made a single export voyage and is close to new. A cargo-worthy container has more years at sea behind it but is still fit to carry cargo. A wind-and-watertight container has left the shipping trade and is sold simply as a weatherproof box.",
@@ -66198,7 +66428,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Panathur. Each container is offered subject to availability, and its size, grade, condition, inside dimensions, floor loading, fittings (racks, shelves, bins, tool boards, lights, vents, locks), any hire terms and its delivery, unloading and collection are set out only in its written quotation; no delivery date, route or vehicle access is promised. The four images are illustrative renders of one container, not photographs taken in Panathur or of a delivered or fitted unit. Water tanker operators and building services contractors are described as typical users, not as clients or past projects, and the places named indicate where we welcome enquiries, not confirmed delivery points. A standard container is not climate-controlled and is not approved storage for chlorine, treatment chemicals or fuel. Notes on hoses, pump spares, chemicals, RO membranes, electronics, lubricants, confined-space equipment, site access and placement are general information only; they are not legal, regulatory, safety or engineering advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it has no yard, depot or branch in Panathur. Each container is offered subject to availability, and its size, grade, condition, inside dimensions, floor loading, fittings (racks, shelves, bins, tool boards, lights, vents, locks), any hire terms and its delivery, unloading and collection are set out only in its written quotation; no delivery date, route or vehicle access is promised. The four images are concept views of one container, not photographs taken in Panathur or of a delivered or fitted unit. Water tanker operators and building services contractors are described as typical users, not as clients or past projects, and the places named indicate where we welcome enquiries, not confirmed delivery points. A standard container is not climate-controlled and is not approved storage for chlorine, treatment chemicals or fuel. Notes on hoses, pump spares, chemicals, RO membranes, electronics, lubricants, confined-space equipment, site access and placement are general information only; they are not legal, regulatory, safety or engineering advice.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN KAGGADASAPURA — lockable trade stores for electrical and plumbing
@@ -66291,7 +66521,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Three-quarter view of a dark green steel shipping container with its doors shut and locking bars down, on a paved courtyard with planters",
       width: 1200,
       height: 896,
-      caption: "Exterior shown as an illustrative render; it is not a unit delivered in Kaggadasapura.",
+      caption: "Exterior shown as a concept view; it is not a unit delivered in Kaggadasapura.",
     },
 
     h1: "Shipping & Storage Containers in Kaggadasapura",
@@ -66337,7 +66567,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render, shown bare before any fit-out. Racks, bins, lockable compartments, lights and vents go in only where your quotation lists them.",
+            "Concept view, shown bare before any fit-out. Racks, bins, lockable compartments, lights and vents go in only where your quotation lists them.",
         },
         paragraphs: [
           "Electrical and plumbing contractors often run several projects at once, so they need reliable storage for materials, equipment and tools.",
@@ -66461,7 +66691,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative render from above. Besides the footprint, keep room clear for the crane's lift and for both doors to open fully.",
+            "Concept view from above. Besides the footprint, keep room clear for the crane's lift and for both doors to open fully.",
         },
         paragraphs: [
           "Shipping containers can be placed on suitable private commercial land, in contractor yards or at authorised collection facilities.",
@@ -66496,7 +66726,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated dark green steel side wall of a shipping container with grey corner posts and two forklift pockets, on a concrete yard",
           width: 1672,
           height: 941,
-          caption: "Illustrative render of the side wall. Dimensions, inside measurements and condition are given on the quotation for the actual unit.",
+          caption: "Concept view of the side wall. Dimensions, inside measurements and condition are given on the quotation for the actual unit.",
         },
         paragraphs: [
           "Size the container for your stock at its peak, with an aisle left clear so materials can be issued, returned and counted easily.",
@@ -66777,21 +67007,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Prefabricated cabin with windows and an entrance door",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable cabin exterior.",
+      caption: "Concept view: portable cabin exterior.",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-madurai/madurai-portable-cabin-aerial-view.webp",
       alt: "Aerial view of a container-style cabin showing its corrugated roof, glazed front, entrance door and concrete supports on a paved base",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render of the same cabin from overhead. How it is supported and placed is decided for each site with the site team.",
+      caption: "Concept view of the same cabin from overhead. How it is supported and placed is decided for each site with the site team.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-madurai/madurai-portable-office-cabin-interior.webp",
       alt: "Office cabin interior with a desk, a computer, an office chair, a storage cabinet and visitor chairs beside a glazed wall",
       width: 1450,
       height: 1085,
-      caption: "Illustrative interior render. Desks, counters, storage and sockets follow the specification you approve.",
+      caption: "Interior concept view. Desks, counters, storage and sockets follow the specification you approve.",
     },
     gallery: [
       {
@@ -66799,7 +67029,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Front of a container-style cabin with a wide glazed panel, an entrance door and corrugated cladding, raised on concrete supports",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render: front view of the same cabin design.",
+        caption: "Concept view: front view of the same cabin design.",
       },
     ],
 
@@ -66954,7 +67184,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Cabins are made at the Portable Office Cabin factory near Hosur in Tamil Nadu, and the company’s office is in Electronic City, Bengaluru; the company has no premises in Madurai. Each written quotation records the agreed dimensions, construction, fittings, finishes and any hire, collection or relocation, and states who arranges transport, unloading, placement and utility connections. Any delivery date given is an estimate, not a guarantee. The hospital-campus layouts are for non-clinical support only: this page does not describe any cabin as suitable for clinical use or patient care, and a clinical proposal needs a separate review by the responsible healthcare team. A grading and packing room is not a cold store; no cabin here is offered for chilled holding or to keep flowers fresh, and any temperature, equipment or monitoring requirement is specified and quoted separately. All four images are illustrative renders, three of one container-style cabin and one of an office interior; none was photographed in Madurai or shows a supplied unit, a hospital campus, a flower trader’s premises or a warehouse. Mattuthavani, the Madurai Ring Road, Kappalur and the other places listed indicate where enquiries can come from; they do not identify customers, finished installations or confirmed delivery points. Portable Office Cabin has no affiliation with any hospital, healthcare provider, flower market, jasmine trader, warehouse operator, SIDCO industrial estate or government body in the region. Notes on placement, access, utilities, drainage, cleaning and patient-information handling are general guidance, not engineering, medical, food-safety, legal or regulatory advice.",
+      "Cabins are made at the Portable Office Cabin factory near Hosur in Tamil Nadu, and the company’s office is in Electronic City, Bengaluru; the company has no premises in Madurai. Each written quotation records the agreed dimensions, construction, fittings, finishes and any hire, collection or relocation, and states who arranges transport, unloading, placement and utility connections. Any delivery date given is an estimate, not a guarantee. The hospital-campus layouts are for non-clinical support only: this page does not describe any cabin as suitable for clinical use or patient care, and a clinical proposal needs a separate review by the responsible healthcare team. A grading and packing room is not a cold store; no cabin here is offered for chilled holding or to keep flowers fresh, and any temperature, equipment or monitoring requirement is specified and quoted separately. All four images are concept views, three of one container-style cabin and one of an office interior; none was photographed in Madurai or shows a supplied unit, a hospital campus, a flower trader’s premises or a warehouse. Mattuthavani, the Madurai Ring Road, Kappalur and the other places listed indicate where enquiries can come from; they do not identify customers, finished installations or confirmed delivery points. Portable Office Cabin has no affiliation with any hospital, healthcare provider, flower market, jasmine trader, warehouse operator, SIDCO industrial estate or government body in the region. Notes on placement, access, utilities, drainage, cleaning and patient-information handling are general guidance, not engineering, medical, food-safety, legal or regulatory advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE MARKETING OFFICES IN MADURAI — owner brief "Madurai portable marketing office page and
@@ -66996,12 +67226,12 @@ export const CITY_PAGES: CityPage[] = [
    *
    * Images: four owner-dropped webp renders ("public/images/marketing office city page madurai/Madurai
    * portable marketing office/cabin (1–4).webp": 600×448 and 1452×1083 ×3, no EXIF / XMP / ICC), copied
-   * under descriptive names with a truthful XMP dc:title / dc:description ("Illustrative render of…")
+   * under descriptive names with a truthful XMP dc:title / dc:description ("Concept view of…")
    * added losslessly; the decoded pixels are identical and no camera, GPS or date data is added. They
    * show one two-storey container office (front, corner and two interiors), not a glass front, display
    * wall, evening lighting, canopy or signage, so none matches a slot in the brief's image table: the
    * brief's slot alt texts and filenames are not used, each image has its own visible-detail alt text and
-   * an "illustrative render" caption, and no alt text names a place.
+   * an "concept view" caption, and no alt text names a place.
    *
    * No ₹ figure, stock, lead time, occupancy figure, client, project, institution or festival
    * affiliation. AC equipment, glazing, upper floors and joined cabins, rental and relocation stay
@@ -67036,14 +67266,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1452,
       height: 1083,
       caption:
-        "Illustrative render of a two-storey container office. Glazing, signage, layout and finishes for a marketing office are agreed in the quotation.",
+        "Concept view of a two-storey container office. Glazing, signage, layout and finishes for a marketing office are agreed in the quotation.",
     },
     featureImage: {
       src: "/images/cities/portable-marketing-office-madurai/madurai-marketing-office-interior-desk.webp",
       alt: "Cabin office interior with a desk, three chairs, a storage cabinet, two windows and a door",
       width: 1452,
       height: 1083,
-      caption: "Illustrative interior render. Counters, display walls and partitions follow the layout you approve.",
+      caption: "Interior concept view. Counters, display walls and partitions follow the layout you approve.",
     },
     gallery: [
       {
@@ -67051,7 +67281,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Two-storey container office seen from the corner, with an external staircase, an upper deck and a planted bed",
         width: 600,
         height: 448,
-        caption: "Illustrative render: corner view of the same two-storey design and its external staircase.",
+        caption: "Concept view: corner view of the same two-storey design and its external staircase.",
       },
       {
         src: "/images/cities/portable-marketing-office-madurai/madurai-marketing-office-upper-room-deck-door.webp",
@@ -67059,7 +67289,7 @@ export const CITY_PAGES: CityPage[] = [
         width: 1452,
         height: 1083,
         caption:
-          "Illustrative render of an upper-floor room opening onto a covered deck. An upper floor, deck or staircase is included only when the approved design and quotation provide for it.",
+          "Concept view of an upper-floor room opening onto a covered deck. An upper floor, deck or staircase is included only when the approved design and quotation provide for it.",
       },
     ],
 
@@ -67201,7 +67431,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin builds at its factory near Hosur, Tamil Nadu, and runs its Karnataka office from Electronic City Phase 1, Bengaluru; there is no company yard, depot or branch in Madurai. Every marketing office is quoted to the layout you approve, and the written quotation fixes its size, glazing, insulation, fittings, finishes, branding, any AC provision, any hire or relocation scope, and who handles delivery, unloading and installation. Delivery dates are estimates, not guarantees. The four images are illustrative renders of a single two-storey container office design; they are not photographs from Madurai and do not show a supplied unit. Thiruparankundram, Thirumangalam, Thoppur, the Ring Road and the other localities listed indicate where enquiries are welcome, and Chithirai appears only as an example of a date to plan around. The company is not affiliated with any developer, project, dealership, school, college, temple or festival organiser in the region, and nothing on this page describes a customer, a completed installation or a confirmed delivery location. Guidance on placement, glazing, lighting, electrical supply, permissions and relocation is general information, not engineering, legal or regulatory advice.",
+      "Portable Office Cabin builds at its factory near Hosur, Tamil Nadu, and runs its Karnataka office from Electronic City Phase 1, Bengaluru; there is no company yard, depot or branch in Madurai. Every marketing office is quoted to the layout you approve, and the written quotation fixes its size, glazing, insulation, fittings, finishes, branding, any AC provision, any hire or relocation scope, and who handles delivery, unloading and installation. Delivery dates are estimates, not guarantees. The four images are concept views of a single two-storey container office design; they are not photographs from Madurai and do not show a supplied unit. Thiruparankundram, Thirumangalam, Thoppur, the Ring Road and the other localities listed indicate where enquiries are welcome, and Chithirai appears only as an example of a date to plan around. The company is not affiliated with any developer, project, dealership, school, college, temple or festival organiser in the region, and nothing on this page describes a customer, a completed installation or a confirmed delivery location. Guidance on placement, glazing, lighting, electrical supply, permissions and relocation is general information, not engineering, legal or regulatory advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE MARKETING OFFICES IN VIRUDHUNAGAR — owner brief "Virudhunagar portable marketing office
@@ -67243,12 +67473,12 @@ export const CITY_PAGES: CityPage[] = [
    *
    * Images: five owner-dropped webp renders ("public/images/virudhunagar marketing office city page/
    * virudhunagar/cabin (1–5).webp": 1451×1084 ×4 and 1200×896, no EXIF / XMP / ICC), copied under
-   * descriptive names with a truthful XMP dc:title / dc:description ("Illustrative render of…") added
+   * descriptive names with a truthful XMP dc:title / dc:description ("Concept view of…") added
    * losslessly; the decoded pixels are identical and no camera, GPS or date data is added. They show one
    * two-storey container office design (front, two corners and two interiors), not a glazed entrance,
    * sign panel, registration area, conference table or print display, so only the exterior hero slot is
    * used (with its brief filename): each image has its own visible-detail alt text and an
-   * "illustrative render" caption, the unmatched slots are omitted, and no alt text names a place.
+   * "concept view" caption, the unmatched slots are omitted, and no alt text names a place.
    *
    * No ₹ figure, stock, lead time, occupancy figure, client, project, institution or trade affiliation.
    * Joined modules, AC equipment, restrooms, AV and display equipment, hire and relocation stay
@@ -67283,7 +67513,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Two-storey container office with a ground-floor door and windows, a covered upper deck and an external staircase",
       width: 1451,
       height: 1084,
-      caption: "Illustrative portable marketing office design. Entrance, glazing, signage and layout are agreed in the quotation.",
+      caption: "Concept view: portable marketing office design. Entrance, glazing, signage and layout are agreed in the quotation.",
     },
     featureImage: {
       src: "/images/cities/portable-marketing-office-virudhunagar/virudhunagar-marketing-office-rear-corner.webp",
@@ -67291,7 +67521,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       // Kept short: the band's caption sits on the image, and a long one covers half of it on a phone.
-      caption: "Illustrative render: rear-corner view of a two-storey container office design.",
+      caption: "Concept view: rear-corner view of a two-storey container office design.",
     },
     interiorImage: {
       src: "/images/cities/portable-marketing-office-virudhunagar/virudhunagar-marketing-office-interior-desk.webp",
@@ -67299,7 +67529,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative interior render. Desks, seating, display fittings, partitions and electrical points follow the layout you approve.",
+        "Interior concept view. Desks, seating, display fittings, partitions and electrical points follow the layout you approve.",
     },
     gallery: [
       {
@@ -67307,14 +67537,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Two-storey container office seen from the front corner, with an external staircase, a covered upper deck and a planted bed",
         width: 1200,
         height: 896,
-        caption: "Illustrative render: front-corner view of the same two-storey design.",
+        caption: "Concept view: front-corner view of the same two-storey design.",
       },
       {
         src: "/images/cities/portable-marketing-office-virudhunagar/virudhunagar-marketing-office-desk-deck-door.webp",
         alt: "Cabin room with a desk, two visitor chairs and a filing cabinet, and an open door onto a covered deck",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of a room with a desk and visitor chairs. Furniture and fittings are confirmed in the quotation.",
+        caption: "Concept view of a room with a desk and visitor chairs. Furniture and fittings are confirmed in the quotation.",
       },
     ],
 
@@ -67458,7 +67688,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin's factory is near Hosur in Tamil Nadu and its Karnataka office is in Electronic City Phase 1, Bengaluru; the company does not run a yard, depot or office in Virudhunagar district. Each marketing office is quoted for the layout you approve: its size, glazing, partitions, fittings, finishes, branding, any AC provision, any joined modules, any hire or relocation scope and the delivery, unloading and installation arrangements are agreed in writing in the quotation, and delivery timing is never guaranteed. All five images are illustrative renders of one two-storey container office design, not photographs taken in Virudhunagar district or of a unit that has been supplied, and not a textile park installation. E. Kumaralingapuram, the PM MITRA textile park area, Sivakasi, NH 44 and the other places named show the area enquiries may come from. Portable Office Cabin has no affiliation with the PM MITRA park, its developer or any government body, or with any textile unit, printer, fireworks or other trade business, developer or investor there, and none of the uses or places described should be read as a customer, a finished project or a confirmed delivery point. The cabins are offered for administrative, sales, meeting and display use only, not for storing fireworks or other hazardous goods. Notes on placement, signage, electrical supply, approvals, licensing and relocation are general guidance, not engineering, legal or regulatory advice.",
+      "Portable Office Cabin's factory is near Hosur in Tamil Nadu and its Karnataka office is in Electronic City Phase 1, Bengaluru; the company does not run a yard, depot or office in Virudhunagar district. Each marketing office is quoted for the layout you approve: its size, glazing, partitions, fittings, finishes, branding, any AC provision, any joined modules, any hire or relocation scope and the delivery, unloading and installation arrangements are agreed in writing in the quotation, and delivery timing is never guaranteed. All five images are concept views of one two-storey container office design, not photographs taken in Virudhunagar district or of a unit that has been supplied, and not a textile park installation. E. Kumaralingapuram, the PM MITRA textile park area, Sivakasi, NH 44 and the other places named show the area enquiries may come from. Portable Office Cabin has no affiliation with the PM MITRA park, its developer or any government body, or with any textile unit, printer, fireworks or other trade business, developer or investor there, and none of the uses or places described should be read as a customer, a finished project or a confirmed delivery point. The cabins are offered for administrative, sales, meeting and display use only, not for storing fireworks or other hazardous goods. Notes on placement, signage, electrical supply, approvals, licensing and relocation are general guidance, not engineering, legal or regulatory advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -67516,13 +67746,13 @@ export const CITY_PAGES: CityPage[] = [
    * Images: five owner-dropped webp renders ("public/images/Chamarajanagar porta cabin city
    * page/Chamarajanagar porta cabin/cabin (1–5).webp": 1451×1084 ×4 and 1200×896, already compressed,
    * no EXIF / XMP / ICC), copied under descriptive names with a truthful XMP dc:title / dc:description
-   * ("Illustrative render of…") added losslessly; the decoded pixels are identical, the originals are
+   * ("Concept view of…") added losslessly; the decoded pixels are identical, the originals are
    * kept, and no camera, GPS, date, customer or site data is added. All five show one beige and dark
    * grey corrugated cabin. None shows shaded seating, display panels, benches or a service window, so
    * the brief's slot file names and alt texts (reception with seating, interpretation room, pilgrim rest
    * point, homestay reception, gate office) are omitted; the front elevation is the hero and social
    * preview (1451 × 1084, declared with `ogImageDimensions`). Every image carries its own visible-detail
-   * alt text and an "illustrative render" caption, and no alt text names a place.
+   * alt text and an "concept view" caption, and no alt text names a place.
    *
    * No ₹ figure, lead time, stock, capacity rating, dispatch origin, client, affiliation, approved
    * placement or guaranteed access claim. Solar provisions, water points, signage, rental and removal
@@ -67554,14 +67784,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Porta cabin with a central entrance door under a small canopy and two barred windows, finished in beige with a dark grey lower band",
       width: 1451,
       height: 1084,
-      caption: "Illustrative porta cabin exterior. Openings, fittings and finish follow the agreed layout and quotation.",
+      caption: "Concept view: porta cabin exterior. Openings, fittings and finish follow the agreed layout and quotation.",
     },
     featureImage: {
       src: "/images/cities/porta-cabin-chamarajanagar/chamarajanagar-porta-cabin-overhead-view.webp",
       alt: "Porta cabin seen from above, showing its ribbed roof, corner lifting points, entrance door and two barred windows on a paved area",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render. Share approach photos and the placement area so access, unloading and clearances can be planned.",
+      caption: "Concept view. Share approach photos and the placement area so access, unloading and clearances can be planned.",
     },
     interiorImage: {
       src: "/images/cities/porta-cabin-chamarajanagar/chamarajanagar-porta-cabin-office-interior.webp",
@@ -67569,7 +67799,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative render shown with optional office furniture and equipment. Fittings are supplied only as listed in the quotation.",
+        "Concept view shown with optional office furniture and equipment. Fittings are supplied only as listed in the quotation.",
     },
     gallery: [
       {
@@ -67577,14 +67807,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Beige and dark grey porta cabin seen at an angle, with hooded barred windows and an entrance door",
         width: 1200,
         height: 896,
-        caption: "Illustrative render of the same cabin at an angle, with hoods over the door and windows.",
+        caption: "Concept view of the same cabin at an angle, with hoods over the door and windows.",
       },
       {
         src: "/images/cities/porta-cabin-chamarajanagar/chamarajanagar-porta-cabin-side-windows.webp",
         alt: "Side wall of a porta cabin with two hooded, barred sliding windows",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of a side wall. Window positions and sizes are set in the agreed layout.",
+        caption: "Concept view of a side wall. Window positions and sizes are set in the agreed layout.",
       },
     ],
 
@@ -67730,7 +67960,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Cabins are made at Portable Office Cabin's factory near Hosur (Krishnagiri district, Tamil Nadu), and the company's Karnataka office is at Electronic City Phase 1 in Bengaluru; there is no workshop, yard, depot, office or agent of the company in Chamarajanagar district. Each order's quotation records the size, layout, construction, fittings and signage, any solar provisions, water points or seating, the length of any hire, and who handles transport, unloading, placement and removal; hire is subject to availability and delivery dates are not guaranteed. Each image on this page is an illustrative render of one cabin design, with the interior shown as an optionally furnished office; none is a photograph taken in Chamarajanagar district, at Bandipur, the Biligiri Rangana Hills or MM Hills, or of a cabin already delivered to a customer. Bandipur, the Biligiri Rangana Hills, MM Hills, Badanaguppe–Kellamballi and the other places named describe where enquiries may come from. Portable Office Cabin is not affiliated with any forest, wildlife, temple, pilgrimage or industrial-area authority, safari operator, resort, homestay or business there, and no use or place described is a customer, a completed project, an approved placement or a confirmed delivery point. Placement permissions, sign translations and any first-aid staffing or equipment are to be confirmed with the landowner, the relevant authorities or the organiser before ordering. Notes on power, water, routes, access and placement are general guidance, not engineering, legal, regulatory or safety advice.",
+      "Cabins are made at Portable Office Cabin's factory near Hosur (Krishnagiri district, Tamil Nadu), and the company's Karnataka office is at Electronic City Phase 1 in Bengaluru; there is no workshop, yard, depot, office or agent of the company in Chamarajanagar district. Each order's quotation records the size, layout, construction, fittings and signage, any solar provisions, water points or seating, the length of any hire, and who handles transport, unloading, placement and removal; hire is subject to availability and delivery dates are not guaranteed. Each image on this page is a concept view of one cabin design, with the interior shown as an optionally furnished office; none is a photograph taken in Chamarajanagar district, at Bandipur, the Biligiri Rangana Hills or MM Hills, or of a cabin already delivered to a customer. Bandipur, the Biligiri Rangana Hills, MM Hills, Badanaguppe–Kellamballi and the other places named describe where enquiries may come from. Portable Office Cabin is not affiliated with any forest, wildlife, temple, pilgrimage or industrial-area authority, safari operator, resort, homestay or business there, and no use or place described is a customer, a completed project, an approved placement or a confirmed delivery point. Placement permissions, sign translations and any first-aid staffing or equipment are to be confirmed with the landowner, the relevant authorities or the organiser before ordering. Notes on power, water, routes, access and placement are general guidance, not engineering, legal, regulatory or safety advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PREFABRICATED LABOUR COLONIES IN MADURAI — owner brief "Madurai prefabricated labour colony page
@@ -67784,7 +68014,7 @@ export const CITY_PAGES: CityPage[] = [
    *
    * Images: four owner-dropped webp renders ("public/images/madurai labour colony city page/
    * labour-colony-madurai/cabin (1–4).webp", 1452×1083, no EXIF / XMP / ICC), copied under descriptive
-   * names with a truthful XMP dc:title / dc:description ("Illustrative render of…") added losslessly;
+   * names with a truthful XMP dc:title / dc:description ("Concept view of…") added losslessly;
    * the decoded pixels are identical and no camera, GPS or date data is added. The brief's image table:
    *   • Camp overview → cabin (1), the hero and social preview, under the brief's filename. It shows
    *     one two-storey block, not "rows of cabins facing a walkway", so its alt text describes what is
@@ -67793,7 +68023,7 @@ export const CITY_PAGES: CityPage[] = [
    *     ceiling fan is visible, so the alt text names the bunks and lockers instead.
    *   • Sanitation and dining → skipped: no image shows a toilet block or a dining hall.
    *   Not in the table: cabin (4), a wider dormitory module (feature band), and cabin (3), the front of
-   *   the same block (gallery); both carry their own alt text and an "illustrative render" caption.
+   *   the same block (gallery); both carry their own alt text and an "concept view" caption.
    *
    * No ₹ figure, occupancy ratio, installation timeline, stock, client, public-project or affiliation
    * claim. Rental, utilities, installation and relocation stay subject to quotation. Opts into the
@@ -67826,7 +68056,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Two-storey prefabricated accommodation block with an upper walkway, glass balustrade and external steel staircase",
       width: 1452,
       height: 1083,
-      caption: "Illustrative render of a two-storey labour accommodation block.",
+      caption: "Concept view of a two-storey labour accommodation block.",
     },
     featureImage: {
       src: "/images/cities/labour-colony-madurai/madurai-labour-colony-dormitory-hall.webp",
@@ -67834,14 +68064,14 @@ export const CITY_PAGES: CityPage[] = [
       width: 1452,
       height: 1083,
       caption:
-        "Illustrative render of a dormitory module. The number of bunks, lockers and fittings is set by the approved specification.",
+        "Concept view of a dormitory module. The number of bunks, lockers and fittings is set by the approved specification.",
     },
     interiorImage: {
       src: "/images/cities/labour-colony-madurai/madurai-labour-colony-bunk-dormitory.webp",
       alt: "Bunk beds and steel lockers inside a dormitory cabin with barred windows and ceiling lights",
       width: 1452,
       height: 1083,
-      caption: "Illustrative dormitory layout. Occupancy and fittings depend on the specification.",
+      caption: "Concept view: dormitory layout. Occupancy and fittings depend on the specification.",
     },
     gallery: [
       {
@@ -67849,7 +68079,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Front of a two-storey prefabricated accommodation block with barred windows, a steel door and a railed walkway along the upper floor",
         width: 1452,
         height: 1083,
-        caption: "Illustrative render of stacked accommodation modules with an upper walkway and an external stair.",
+        caption: "Concept view of stacked accommodation modules with an upper walkway and an external stair.",
       },
     ],
 
@@ -68008,7 +68238,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Labour Camp Setup in Bangalore", href: "/cities-we-serve/labour-camp-setup-bangalore" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no office, yard or site team in Madurai district. The modules, fixtures, finishes, installation work, utility connections, any hire period and any later relocation are agreed in writing in the quotation for each camp, and no installation or delivery date is guaranteed. All four images are illustrative renders, not photographs of a camp in Madurai or of a camp that has been supplied. Thoppur, Kappalur, the Madurai Ring Road and the other places named show where enquiries may come from: Portable Office Cabin is not affiliated with any public project, developer, contractor or authority there, and none of them should be read as a customer, a completed project or a confirmed site. The notes on occupancy, ventilation, sanitation, cooking, fire protection and site safety are general planning guidance, not engineering, public-health, legal or regulatory advice; the responsible project and compliance teams approve the camp layout and facility counts for each site.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no office, yard or site team in Madurai district. The modules, fixtures, finishes, installation work, utility connections, any hire period and any later relocation are agreed in writing in the quotation for each camp, and no installation or delivery date is guaranteed. All four images are concept views, not photographs of a camp in Madurai or of a camp that has been supplied. Thoppur, Kappalur, the Madurai Ring Road and the other places named show where enquiries may come from: Portable Office Cabin is not affiliated with any public project, developer, contractor or authority there, and none of them should be read as a customer, a completed project or a confirmed site. The notes on occupancy, ventilation, sanitation, cooking, fire protection and site safety are general planning guidance, not engineering, public-health, legal or regulatory advice; the responsible project and compliance teams approve the camp layout and facility counts for each site.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -68085,25 +68315,26 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-toilet-cabin-shoolagiri/two-seater-toilet-cabin-western-indian-front.webp",
-      alt: "Two-seater portable toilet cabin with both doors open — illustrative render of a navy cabin with corrugated wall panels and a round vent above each door; the left cubicle has a Western commode and the right an Indian squatting pan, each with a cistern and a hand-spray tap",
+      alt: "Two-seater portable toilet cabin with both doors open — concept view of a navy cabin with corrugated wall panels and a round vent above each door; the left cubicle has a Western commode and the right an Indian squatting pan, each with a cistern and a hand-spray tap",
       width: 1264,
       height: 843,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-toilet-cabin-shoolagiri/two-seater-toilet-cabin-three-quarter-view.webp",
-      alt: "Two-seater portable toilet cabin — illustrative three-quarter render of the navy cabin with two closed doors, a round vent above each and two taps with a hand-spray hose on the side wall",
+      alt: "Two-seater portable toilet cabin — three-quarter concept view of the navy cabin with two closed doors, a round vent above each and two taps with a hand-spray hose on the side wall",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of a two-seater cabin. Its fittings, taps and connections depend on the approved specification.",
+        "Concept view of a two-seater cabin. Its fittings, taps and connections depend on the approved specification.",
     },
     interiorImage: {
       src: "/images/cities/portable-toilet-cabin-shoolagiri/two-seater-toilet-cabin-rear-vent-pipes.webp",
-      alt: "Rear of the two-seater portable toilet cabin — illustrative render of the navy corrugated rear wall with two vent pipes rising above the roof and a small hinged hatch near the base",
+      alt: "Rear of the two-seater portable toilet cabin — concept view of the navy corrugated rear wall with two vent pipes rising above the roof and a small hinged hatch near the base",
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of the rear, with vent pipes and a small hatch. Their positions, and the water and waste connections, follow the approved drawing.",
+        "Concept view of the rear, with vent pipes and a small hatch. Their positions, and the water and waste connections, follow the approved drawing.",
     },
 
     h1: "Portable Toilet Cabin Manufacturers in Shoolagiri Industrial Area",
@@ -68408,7 +68639,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district, Tamil Nadu, and has an office in Electronic City, Bengaluru. Delivery, unloading and placement are arranged for each order, and manufacturing and delivery dates are not guaranteed. The toilet types, cubicle counts, sizes, panels, sanitary fittings, water storage, plumbing and waste provisions described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. Cleaning, tank emptying and wastewater collection are not included unless agreed in writing. The images on this page are illustrative renders of one two-seater toilet cabin design with a Western and an Indian toilet; other configurations look different, and the images are not photographs of installations in Shoolagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) is named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any company in its industrial parks. The towns, corridors and industrial areas named here are delivery enquiry locations, not clients, completed projects or confirmed delivery areas. The planning table, the checklist and the notes on sanitation, water supply, wastewater, cleaning and maintenance are general guidance, not engineering, public-health or legal advice; the facilities a site needs are set by the rules that apply to it and confirmed with its EHS and compliance teams.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district, Tamil Nadu, and has an office in Electronic City, Bengaluru. Delivery, unloading and placement are arranged for each order, and manufacturing and delivery dates are not guaranteed. The toilet types, cubicle counts, sizes, panels, sanitary fittings, water storage, plumbing and waste provisions described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. Cleaning, tank emptying and wastewater collection are not included unless agreed in writing. The images on this page are concept views of one two-seater toilet cabin design with a Western and an Indian toilet; other configurations look different, and the images are not photographs of installations in Shoolagiri. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu) is named only to describe the location; Portable Office Cabin is not affiliated with SIPCOT or any company in its industrial parks. The towns, corridors and industrial areas named here are delivery enquiry locations, not clients, completed projects or confirmed delivery areas. The planning table, the checklist and the notes on sanitation, water supply, wastewater, cleaning and maintenance are general guidance, not engineering, public-health or legal advice; the facilities a site needs are set by the rules that apply to it and confirmed with its EHS and compliance teams.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -68498,14 +68729,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel shipping container with double cargo doors",
       width: 600,
       height: 448,
-      caption: "Illustrative shipping container exterior.",
+      caption: "Reference image: shipping container exterior.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-shoolagiri/shoolagiri-shipping-container-roof-view.webp",
       alt: "Top-down view of a grey steel shipping container on stone paving, with its corrugated roof and closed cargo doors at one end",
       width: 1452,
       height: 1083,
-      caption: "Illustrative render from above. Share photos of the gate, final approach and placement area with your enquiry.",
+      caption: "Concept view from above. Share photos of the gate, final approach and placement area with your enquiry.",
     },
     gallery: [
       {
@@ -68513,14 +68744,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Open double cargo doors showing an empty container interior with corrugated grey walls and a plywood floor",
         width: 1452,
         height: 1083,
-        caption: "Illustrative empty interior. Labelled bays, racking and other fittings are quoted separately.",
+        caption: "Concept view: empty interior. Labelled bays, racking and other fittings are quoted separately.",
       },
       {
         src: "/images/cities/shipping-container-shoolagiri/shoolagiri-shipping-container-side-view.webp",
         alt: "Long corrugated side wall of a grey steel shipping container standing on stone paving",
         width: 1452,
         height: 1083,
-        caption: "Illustrative side view. Vehicle access and unloading space are assessed for each site.",
+        caption: "Side concept view. Vehicle access and unloading space are assessed for each site.",
       },
     ],
 
@@ -68663,7 +68894,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Tamil Nadu", href: "/promotions/shipping-container-in-tamil-nadu" },
     ],
 
-    disclaimer: `Containers are supplied by Portable Office Cabin, whose factory is at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur in Krishnagiri district, Tamil Nadu, with a Bengaluru office in Electronic City; the company has no container yard, depot, branch or agent in Shoolagiri. Every unit is subject to stock. Your quotation records its size, condition, grade and dispatch point, any fittings or modifications, any hire terms, the dispatch paperwork, and who handles transport, unloading, placement and collection; delivery dates are not guaranteed. The four images are illustrative renders of a single steel shipping container, shown with an empty interior; none was photographed in Shoolagiri, at SIPCOT or at the Future Mobility Park, and none shows a delivered unit. SIPCOT (State Industries Promotion Corporation of Tamil Nadu) and the Future Mobility Park are mentioned only as places enquiries may come from, and Portable Office Cabin has no affiliation with them or with any business located there. The returnable-packaging, scrap, consumables and spares uses are examples of typical enquiries rather than customers, finished projects or confirmed delivery points. These containers are for general-purpose storage of suitable non-hazardous goods; hazardous waste, contaminated scrap and e-waste are excluded. Guidance on stacking, loads, waste classification, dispatch documents and e-way bills is general information, not engineering, environmental, safety, legal or tax advice.`,
+    disclaimer: `Containers are supplied by Portable Office Cabin, whose factory is at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur in Krishnagiri district, Tamil Nadu, with a Bengaluru office in Electronic City; the company has no container yard, depot, branch or agent in Shoolagiri. Every unit is subject to stock. Your quotation records its size, condition, grade and dispatch point, any fittings or modifications, any hire terms, the dispatch paperwork, and who handles transport, unloading, placement and collection; delivery dates are not guaranteed. The four images are concept views and reference images of a single steel shipping container, shown with an empty interior; none was photographed in Shoolagiri, at SIPCOT or at the Future Mobility Park, and none shows a delivered unit. SIPCOT (State Industries Promotion Corporation of Tamil Nadu) and the Future Mobility Park are mentioned only as places enquiries may come from, and Portable Office Cabin has no affiliation with them or with any business located there. The returnable-packaging, scrap, consumables and spares uses are examples of typical enquiries rather than customers, finished projects or confirmed delivery points. These containers are for general-purpose storage of suitable non-hazardous goods; hazardous waste, contaminated scrap and e-waste are excluded. Guidance on stacking, loads, waste classification, dispatch documents and e-way bills is general information, not engineering, environmental, safety, legal or tax advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -68725,23 +68956,24 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-toilet-cabin-bargur/double-portable-toilet-cabin-front.webp",
-      alt: "Double portable toilet cabin with both doors open, showing a Western commode with a hand spray in one cubicle and an Indian squatting pan with a cistern in the other, under green corrugated panels and terracotta trims — illustrative image",
+      alt: "Double portable toilet cabin with both doors open, showing a Western commode with a hand spray in one cubicle and an Indian squatting pan with a cistern in the other, under green corrugated panels and terracotta trims — concept view",
       width: 1200,
       height: 896,
+      caption: "Concept view",
     },
     featureImage: {
       src: "/images/cities/portable-toilet-cabin-bargur/portable-toilet-cabin-rear-ventilator.webp",
-      alt: "Rear of the double portable toilet cabin: a plain green corrugated wall framed by terracotta trims, with a turbine ventilator on the roof — illustrative image",
+      alt: "Rear of the double portable toilet cabin: a plain green corrugated wall framed by terracotta trims, with a turbine ventilator on the roof — concept view",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable toilet cabin design; final fittings depend on specifications.",
+      caption: "Concept view: portable toilet cabin design; final fittings depend on specifications.",
     },
     interiorImage: {
       src: "/images/cities/portable-toilet-cabin-bargur/double-portable-toilet-cabin-three-quarter.webp",
-      alt: "Compact double portable toilet cabin with both doors closed, seen at a three-quarter angle, with green corrugated walls, terracotta corner trims and a curved roof edge — illustrative image",
+      alt: "Compact double portable toilet cabin with both doors closed, seen at a three-quarter angle, with green corrugated walls, terracotta corner trims and a curved roof edge — reference image",
       width: 600,
       height: 448,
-      caption: "Illustrative image of a compact two-cubicle footprint. Plot fit, setbacks and service positions are confirmed in the approved drawing.",
+      caption: "Reference image of a compact two-cubicle footprint. Plot fit, setbacks and service positions are confirmed in the approved drawing.",
     },
 
     h1: "Portable Toilet Cabin Manufacturers in Bargur Industrial Area",
@@ -69031,7 +69263,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no office, yard or service partner in Bargur. This page concerns Bargur in Krishnagiri district, Tamil Nadu, not Bargur in Erode district. The toilet cabin types, sizes, materials, fittings, water storage, plumbing, waste provisions and finishes described here are options confirmed in the approved specification and quotation for each order, and delivery, unloading and placement are arranged for each site without guaranteed dates. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu), its Industrial Growth Centre and SEZ, and the SIDCO Industrial Estate at Bargur (Tamil Nadu Small Industries Development Corporation) are named only to describe locations; Portable Office Cabin is not affiliated with them or with any company there, and the industries and places named are not clients, completed projects or confirmed delivery areas. The images are illustrative images of one double portable toilet cabin design; final fittings depend on specifications, and they are not photographs of installations in Bargur. Notes on sanitation, food safety, EHS planning, hazardous operations and structural loads are general guidance, not engineering, food-safety, safety or legal advice, and chemical decontamination facilities are outside the scope of a standard toilet cabin.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it has no office, yard or service partner in Bargur. This page concerns Bargur in Krishnagiri district, Tamil Nadu, not Bargur in Erode district. The toilet cabin types, sizes, materials, fittings, water storage, plumbing, waste provisions and finishes described here are options confirmed in the approved specification and quotation for each order, and delivery, unloading and placement are arranged for each site without guaranteed dates. SIPCOT (the State Industries Promotion Corporation of Tamil Nadu), its Industrial Growth Centre and SEZ, and the SIDCO Industrial Estate at Bargur (Tamil Nadu Small Industries Development Corporation) are named only to describe locations; Portable Office Cabin is not affiliated with them or with any company there, and the industries and places named are not clients, completed projects or confirmed delivery areas. The images are concept views and reference images of one double portable toilet cabin design; final fittings depend on specifications, and they are not photographs of installations in Bargur. Notes on sanitation, food safety, EHS planning, hazardous operations and structural loads are general guidance, not engineering, food-safety, safety or legal advice, and chemical decontamination facilities are outside the scope of a standard toilet cabin.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE OFFICE CABIN IN BELLANDUR — the office-cabin intent for homes, apartment societies and
@@ -69097,7 +69329,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Portable office cabin exterior with an entrance and windows",
       width: 1983,
       height: 793,
-      caption: "Illustrative design render of a cabin for an apartment association office.",
+      caption: "Concept view of a cabin for an apartment association office.",
     },
     ogImageDimensions: true,
     gallery: [
@@ -69106,14 +69338,14 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Plain long side of a two-tone office cabin without doors or windows",
         width: 1983,
         height: 793,
-        caption: "Illustrative design render of the cabin's plain long side.",
+        caption: "Concept view of the cabin's plain long side.",
       },
       {
         src: "/images/cities/portable-office-cabin-bellandur/bellandur-office-cabin-aerial-view.webp",
         alt: "Aerial view of an office cabin roof with the entrance and windows along one side",
         width: 1983,
         height: 793,
-        caption: "Illustrative aerial view of the same office cabin design.",
+        caption: "Aerial concept view of the same office cabin design.",
       },
     ],
 
@@ -69169,7 +69401,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Office cabin interior with two workstations, storage cabinets, three windows and a door",
           width: 1983,
           height: 793,
-          caption: "Illustrative office cabin interior. Furniture and fittings are optional.",
+          caption: "Concept view: office cabin interior. Furniture and fittings are optional.",
         },
         table: {
           caption: "These dimensions are starting points for layout discussions. Confirm dimensions, fittings and availability in the quotation.",
@@ -69265,7 +69497,7 @@ export const CITY_PAGES: CityPage[] = [
       links: [{ label: "Site and Sales Office Cabins in Marathahalli", href: "/cities-we-serve/portable-office-cabin-marathahalli" }],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office or yard in Bellandur. Delivery, unloading and placement are arranged for each order, and the schedule is confirmed in the quotation. The layouts, footprints, finishes, insulation, electrical provisions and furniture described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are illustrative design renders of one office cabin, not photographs of installations in Bellandur. Bellandur, the Bellandur Post (560103) area and the localities listed are named only to describe where enquiries are welcome; they are not clients, completed projects or confirmed delivery sites. The notes on association approvals, placement, lake and drain works and power billing are general guidance, not legal, engineering or electrical advice; the association, project authority or site team confirms the requirements that apply to each site.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office or yard in Bellandur. Delivery, unloading and placement are arranged for each order, and the schedule is confirmed in the quotation. The layouts, footprints, finishes, insulation, electrical provisions and furniture described on this page are options; the items supplied are confirmed in the approved specification and quotation for each order. The images on this page are concept views of one office cabin, not photographs of installations in Bellandur. Bellandur, the Bellandur Post (560103) area and the localities listed are named only to describe where enquiries are welcome; they are not clients, completed projects or confirmed delivery sites. The notes on association approvals, placement, lake and drain works and power billing are general guidance, not legal, engineering or electrical advice; the association, project authority or site team confirms the requirements that apply to each site.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE CABINS IN JAYANAGAR — the general portable-cabin intent for Jayanagar, south Bengaluru
@@ -69317,7 +69549,7 @@ export const CITY_PAGES: CityPage[] = [
    * Images: three owner-dropped webp renders ("public/images/jayanagar portable cabin city
    * page/jayanagar portable cabin/cabin (1–3).webp", 1774×887, plain VP8, no EXIF / XMP / ICC), copied
    * with their image data byte-for-byte under descriptive names, with a truthful XMP dc:title /
-   * dc:description ("Illustrative render of …") added; no camera, GPS, date or creator data. They show
+   * dc:description ("Concept view of …") added; no camera, GPS, date or creator data. They show
    * one charcoal container-style cabin. (2) front elevation (wide window, wood-finish door, lit canopy)
    * → hero and og:image with the brief's file name; (1) aerial view → "Placing a Cabin"; (3) plain long
    * side → "Portable Cabin Sizes". Every image is captioned as an illustrative render. No elder-room,
@@ -69348,7 +69580,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a portable cabin in a walled, landscaped compound, with a wide window and a wood-finish door",
       width: 1774,
       height: 887,
-      caption: "Illustrative design render of a portable cabin, not a photograph of a cabin in Jayanagar. The ramp, accessibility and room fit-outs described on this page are not shown.",
+      caption: "Concept view of a portable cabin, not a photograph of a cabin in Jayanagar. The ramp, accessibility and room fit-outs described on this page are not shown.",
     },
     ogImageDimensions: true,
 
@@ -69502,7 +69734,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Aerial view of a portable cabin roof beside trees, with a long window and an entrance canopy along one side",
           width: 1774,
           height: 887,
-          caption: "Illustrative aerial render of the same cabin design, showing its footprint, roof and entrance canopy.",
+          caption: "Aerial concept view of the same cabin design, showing its footprint, roof and entrance canopy.",
         },
         paragraphs: ["A portable cabin is not exempt from local approvals. Before ordering, check:"],
         bullets: [
@@ -69524,7 +69756,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Plain long side of a charcoal portable cabin without doors or windows",
           width: 1774,
           height: 887,
-          caption: "Illustrative render of the same cabin’s plain long side. Door and window positions are planned for each layout.",
+          caption: "Concept view of the same cabin’s plain long side. Door and window positions are planned for each layout.",
         },
         table: {
           caption: "These are planning examples, not guaranteed accessibility-compliant or clinically approved layouts. Clear internal dimensions, structural suitability and availability are confirmed in the quotation.",
@@ -69636,7 +69868,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Areas We Serve", href: "/cities-we-serve" },
     ],
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office or yard in Jayanagar. Jayanagar, its blocks and the localities listed are named only to describe where enquiries are welcome; they are not clients, completed projects or confirmed delivery sites. The layouts, sizes, accessibility features, bathroom and clinic fittings, flooring, insulation and other features described here are options; what is supplied is confirmed in the approved specification and quotation for each order, and delivery, unloading and placement are arranged for each site without guaranteed dates. The images are illustrative design renders of one cabin, not photographs of installations in Jayanagar, and they do not show the accessibility, bathroom, clinic or studio fit-outs described. Accessibility features are not certified against a standard unless that is specified for the order, a cabin is not a certified healthcare facility, and acoustic insulation reduces but does not eliminate sound. The notes on accessibility, clinic permissions, biomedical waste, dance flooring, placement and utility connections are general guidance, not medical, legal, engineering or regulatory advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office or yard in Jayanagar. Jayanagar, its blocks and the localities listed are named only to describe where enquiries are welcome; they are not clients, completed projects or confirmed delivery sites. The layouts, sizes, accessibility features, bathroom and clinic fittings, flooring, insulation and other features described here are options; what is supplied is confirmed in the approved specification and quotation for each order, and delivery, unloading and placement are arranged for each site without guaranteed dates. The images are concept views of one cabin, not photographs of installations in Jayanagar, and they do not show the accessibility, bathroom, clinic or studio fit-outs described. Accessibility features are not certified against a standard unless that is specified for the order, a cabin is not a certified healthcare facility, and acoustic insulation reduces but does not eliminate sound. The notes on accessibility, clinic permissions, biomedical waste, dance flooring, placement and utility connections are general guidance, not medical, legal, engineering or regulatory advice.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE CABINS IN VIRUDHUNAGAR — the general portable-cabin intent for Virudhunagar district
@@ -69689,14 +69921,14 @@ export const CITY_PAGES: CityPage[] = [
    * Images: four owner-dropped webp renders ("public/images/Virudhunagar for Industrial Sites city
    * page/Virudhunagar for Industrial Sites/cabin (1–4).webp": 1200×896, 1451×1084 ×2, 1450×1085; no
    * EXIF / XMP / ICC), copied under descriptive names with a truthful XMP dc:title / dc:description
-   * ("Illustrative render of…") added losslessly; the decoded pixels are identical and no camera, GPS
+   * ("Concept view of…") added losslessly; the decoded pixels are identical and no camera, GPS
    * or date data is added. They show one dark grey cabin and one furnished interior. Only the exterior
    * hero slot of the brief's image table is used (its file name and XMP title); its alt text, caption
    * and XMP description name one cabin, because the render shows one cabin with a single entrance, not
    * "cabins with separate entrances". No image shows a guard cabin service window, pre-press
    * workstations, an attendance counter or records shelving, so those four slots are omitted; the side
    * view (feature band), the front elevation (gallery, after the sizes table) and the interior (beside
-   * the price section) carry their own descriptive alt text and an "illustrative render" caption.
+   * the price section) carry their own descriptive alt text and an "concept view" caption.
    *
    * No ₹ figure, stock, lead time, client, completed project, PM MITRA status or affiliation, or
    * hazardous-area / fireworks-storage suitability claim. Opts into the CSS-only motion pass
@@ -69757,21 +69989,21 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Dark grey portable site cabin with ribbed steel walls, a door, three black-framed sliding windows and corner lifting points",
       width: 1200,
       height: 896,
-      caption: "Illustrative site cabin for an industrial plot.",
+      caption: "Concept view: site cabin for an industrial plot.",
     },
     featureImage: {
       src: "/images/cities/portable-cabin-virudhunagar/virudhunagar-site-cabin-side-view.webp",
       alt: "Side of a dark grey portable cabin with ribbed steel walls and two black-framed sliding windows, standing on a paved yard",
       width: 1451,
       height: 1084,
-      caption: "Illustrative render. Leave clear space around each module for unloading, access and utility connections.",
+      caption: "Concept view. Leave clear space around each module for unloading, access and utility connections.",
     },
     interiorImage: {
       src: "/images/cities/portable-cabin-virudhunagar/virudhunagar-site-office-cabin-interior.webp",
       alt: "Portable site office cabin interior with panelled walls and ceiling, wood-look flooring, a desk, a computer, office chairs, a low storage cabinet and sliding windows",
       width: 1450,
       height: 1085,
-      caption: "Illustrative render, shown with optional furniture. Fit-out items are included only as agreed in the quotation.",
+      caption: "Concept view, shown with optional furniture. Fit-out items are included only as agreed in the quotation.",
     },
     gallery: [
       {
@@ -69779,7 +70011,7 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Front elevation of a dark grey portable cabin: a central steel door between two black-framed sliding windows",
         width: 1451,
         height: 1084,
-        caption: "Illustrative render of the front elevation. Door and window positions are confirmed in the approved layout.",
+        caption: "Concept view of the front elevation. Door and window positions are confirmed in the approved layout.",
       },
     ],
 
@@ -70032,7 +70264,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Virudhunagar district. Delivery, unloading and placement are assessed and arranged for each location, and delivery schedules are not guaranteed. Rental is subject to availability and the rental quotation. The cabin combinations, sizes, layouts, fittings and specifications described on this page are examples for discussion; the items supplied are confirmed in the approved specification and quotation for each order. The cabins described here are general-purpose units for support activities: they are not designed or offered for hazardous areas, for fireworks, match or chemical manufacturing, or for storing fireworks, chemicals or other hazardous materials, and whether a location at a licensed or regulated site is suitable is for that site's safety team and the relevant authorities to decide. The images on this page are illustrative renders of one Portable Office Cabin design, shown with an optionally furnished interior; they are not photographs of installations in Virudhunagar district or at the PM MITRA park. The PM MITRA textile park area at E. Kumaralingapuram is named only to describe the location; Portable Office Cabin is not affiliated with the park, its developer or any business there, this page makes no claim about the park's status, and the mills, printers, market yards and other businesses mentioned are not clients or completed projects. Notes on placement, utilities and site safety are general guidance, not engineering, safety or legal advice.",
+      "Portable Office Cabin manufactures at its factory near Hosur, Tamil Nadu, and has an office in Electronic City, Bengaluru; it does not operate a factory, office, yard or service partner in Virudhunagar district. Delivery, unloading and placement are assessed and arranged for each location, and delivery schedules are not guaranteed. Rental is subject to availability and the rental quotation. The cabin combinations, sizes, layouts, fittings and specifications described on this page are examples for discussion; the items supplied are confirmed in the approved specification and quotation for each order. The cabins described here are general-purpose units for support activities: they are not designed or offered for hazardous areas, for fireworks, match or chemical manufacturing, or for storing fireworks, chemicals or other hazardous materials, and whether a location at a licensed or regulated site is suitable is for that site's safety team and the relevant authorities to decide. The images on this page are concept views of one Portable Office Cabin design, shown with an optionally furnished interior; they are not photographs of installations in Virudhunagar district or at the PM MITRA park. The PM MITRA textile park area at E. Kumaralingapuram is named only to describe the location; Portable Office Cabin is not affiliated with the park, its developer or any business there, this page makes no claim about the park's status, and the mills, printers, market yards and other businesses mentioned are not clients or completed projects. Notes on placement, utilities and site safety are general guidance, not engineering, safety or legal advice.",
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * PORTABLE OFFICE CABINS IN MARATHAHALLI AND THE OUTER RING ROAD (east Bengaluru) —
@@ -70096,18 +70328,18 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-office-cabin-marathahalli/portable-office-cabin-front.webp",
-      alt: "Front exterior of a portable office cabin with two grilled windows and a central entrance door — illustrative image of a green corrugated steel cabin on concrete support blocks",
+      alt: "Front exterior of a portable office cabin with two grilled windows and a central entrance door — concept view of a green corrugated steel cabin on concrete support blocks",
       width: 1200,
       height: 896,
-      caption: "Illustrative office cabin exterior. Final size, finish and fittings depend on the approved specification.",
+      caption: "Concept view: office cabin exterior. Final size, finish and fittings depend on the approved specification.",
     },
     gallery: [
       {
         src: "/images/cities/portable-office-cabin-marathahalli/portable-office-cabin-rear.webp",
-        alt: "Rear elevation of a portable office cabin — illustrative image of a plain green corrugated steel wall without openings, on concrete support blocks",
+        alt: "Rear elevation of a portable office cabin — concept view of a plain green corrugated steel wall without openings, on concrete support blocks",
         width: 1200,
         height: 896,
-        caption: "Illustrative rear view of the same office cabin. Final fittings depend on the approved specification.",
+        caption: "Rear concept view of the same office cabin. Final fittings depend on the approved specification.",
       },
     ],
 
@@ -70183,10 +70415,10 @@ export const CITY_PAGES: CityPage[] = [
         placement: "afterSolutions",
         image: {
           src: "/images/cities/portable-office-cabin-marathahalli/portable-office-cabin-interior-desk.webp",
-          alt: "Portable office cabin interior with a desk, office chair and computer monitor, open shelving, wood-finish wall panels, two grilled windows and a grey door — illustrative image",
+          alt: "Portable office cabin interior with a desk, office chair and computer monitor, open shelving, wood-finish wall panels, two grilled windows and a grey door — reference image",
           width: 600,
           height: 448,
-          caption: "Illustrative office cabin layout. Final fittings depend on the approved specification.",
+          caption: "Reference image: office cabin layout. Final fittings depend on the approved specification.",
         },
         table: {
           caption: "Use furniture dimensions and circulation space to review the drawing. Confirm sizes, fittings and special configurations in the quotation.",
@@ -70281,7 +70513,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office or yard in Marathahalli. Delivery, unloading and placement are arranged for each order, and delivery dates are not guaranteed. The layouts, fittings, partitions, data cabling, acoustic treatment, backup-power provisions, joined layouts and toilet or pantry configurations described on this page are options to discuss; what is supplied is confirmed in the approved drawing, specification and quotation for each order. The images on this page are illustrative images of one office cabin design, not photographs of installations in Marathahalli. The project types and places named here are not clients, completed projects or confirmed delivery areas, and placement on a campus, road or housing site is subject to the approval of whoever is responsible for it. The notes on video calls, backup power and drainage are general planning guidance, not electrical, acoustic or engineering advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate an office or yard in Marathahalli. Delivery, unloading and placement are arranged for each order, and delivery dates are not guaranteed. The layouts, fittings, partitions, data cabling, acoustic treatment, backup-power provisions, joined layouts and toilet or pantry configurations described on this page are options to discuss; what is supplied is confirmed in the approved drawing, specification and quotation for each order. The images on this page are concept views and reference images of one office cabin design, not photographs of installations in Marathahalli. The project types and places named here are not clients, completed projects or confirmed delivery areas, and placement on a campus, road or housing site is subject to the approval of whoever is responsible for it. The notes on video calls, backup power and drainage are general planning guidance, not electrical, acoustic or engineering advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -70373,7 +70605,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a teal portable cabin with wood-slat cladding and a glazed double door, suitable for an amenity or waiting room",
       width: 1536,
       height: 1024,
-      caption: "Illustrative render of a portable cabin exterior. The layout and fittings for each use are agreed in the quotation.",
+      caption: "Concept view of a portable cabin exterior. The layout and fittings for each use are agreed in the quotation.",
     },
 
     h1: "Portable Cabins in Mahadevapura",
@@ -70546,7 +70778,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a teal portable cabin's corrugated roof and wood-clad glazed end on a paved yard beside a planter",
           width: 1774,
           height: 887,
-          caption: "Illustrative top view. The cabin's position, door clearance and unloading space are agreed for each site.",
+          caption: "Top concept view. The cabin's position, door clearance and unloading space are agreed for each site.",
         },
         paragraphs: [
           "Cabins must sit on authorised private land, such as a mall's service area, an EV charging hub's premises, a restaurant cluster's forecourt or an apartment complex's grounds, with the permission of the landowner, operator or association. They are not placed on public roads or footpaths without lawful authorisation.",
@@ -70579,7 +70811,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Long corrugated side wall of a teal container-style portable cabin with wood-slat corner trims on a paved yard",
           width: 1536,
           height: 1024,
-          caption: "Illustrative side view. The internal dimensions of the cabin you choose are confirmed in its quotation.",
+          caption: "Side concept view. The internal dimensions of the cabin you choose are confirmed in its quotation.",
         },
         // Sizes use no-break spaces (\u00a0) so a footprint never splits over two lines on a narrow phone.
         table: {
@@ -70719,7 +70951,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Areas We Serve", href: "/cities-we-serve" },
     ],
 
-    disclaimer: `Portable Office Cabin builds its cabins at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office is in Electronic City, Bengaluru; it has no factory, yard or branch in Mahadevapura. Every cabin is subject to availability. Its quotation states the dimensions, construction, fit-out and electrical provisions, any rental terms, and who arranges transport, unloading, placement and utility connections; no delivery date or time window is guaranteed. The rider rest, EV lounge, gym, playroom and reading room layouts on this page are planning examples: a cabin is not certified as EV charging infrastructure, gym use depends on a verified floor-load and vibration assessment, and a playroom's suitability for children depends on its final layout, fittings and supervision. All three images are illustrative renders of one container-style cabin; none was photographed in Mahadevapura or shows a supplied unit, a rider rest point, an EV charging hub or an apartment amenity room. Mahadevapura, Whitefield Road, Hoodi, Garudacharpalya, Basavanagar and the ITPL Road approach indicate where enquiries can come from; they do not identify customers or completed installations. Portable Office Cabin has no affiliation with any mall, restaurant, delivery platform, EV charging operator, apartment builder or residents' association. Notes on electrical and fire safety, loading, accessibility and permissions are general guidance, not engineering, electrical or legal advice.`,
+    disclaimer: `Portable Office Cabin builds its cabins at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office is in Electronic City, Bengaluru; it has no factory, yard or branch in Mahadevapura. Every cabin is subject to availability. Its quotation states the dimensions, construction, fit-out and electrical provisions, any rental terms, and who arranges transport, unloading, placement and utility connections; no delivery date or time window is guaranteed. The rider rest, EV lounge, gym, playroom and reading room layouts on this page are planning examples: a cabin is not certified as EV charging infrastructure, gym use depends on a verified floor-load and vibration assessment, and a playroom's suitability for children depends on its final layout, fittings and supervision. All three images are concept views of one container-style cabin; none was photographed in Mahadevapura or shows a supplied unit, a rider rest point, an EV charging hub or an apartment amenity room. Mahadevapura, Whitefield Road, Hoodi, Garudacharpalya, Basavanagar and the ITPL Road approach indicate where enquiries can come from; they do not identify customers or completed installations. Portable Office Cabin has no affiliation with any mall, restaurant, delivery platform, EV charging operator, apartment builder or residents' association. Notes on electrical and fire safety, loading, accessibility and permissions are general guidance, not engineering, electrical or legal advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -70824,7 +71056,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1672,
       height: 941,
       caption:
-        "Illustrative render of a cabin exterior on a paved yard; the roof deck and staircase are design options, not standard items. Size, layout and fittings are agreed in the quotation.",
+        "Concept view of a cabin exterior on a paved yard; the roof deck and staircase are design options, not standard items. Size, layout and fittings are agreed in the quotation.",
     },
 
     h1: "Portable Cabins in Kaggadasapura (Porta Cabins)",
@@ -70852,7 +71084,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative interior render, furnished here as a study; it does not show a terrace installation. A guest, hobby or family room is laid out to your requirements.",
+            "Interior concept view, furnished here as a study; it does not show a terrace installation. A guest, hobby or family room is laid out to your requirements.",
         },
         paragraphs: [
           "A terrace cabin is a prefabricated room designed for installation on a suitable rooftop or terrace.",
@@ -70943,7 +71175,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Side view of a green container-style portable cabin with two sliding windows and wall-mounted lights",
           width: 1672,
           height: 941,
-          caption: "Illustrative side view. The rooms, doors and windows of a living cabin are planned with you before it is built.",
+          caption: "Side concept view. The rooms, doors and windows of a living cabin are planned with you before it is built.",
         },
         paragraphs: [
           "Rebuilding or substantially renovating a home may require families to arrange temporary accommodation.",
@@ -71033,7 +71265,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corner view of a green container-style portable cabin with steel end doors, a glazed side wall and a railed roof deck",
           width: 1200,
           height: 896,
-          caption: "Illustrative corner view. Exact dimensions and weight are set out for each cabin before you order.",
+          caption: "Concept view: corner view. Exact dimensions and weight are set out for each cabin before you order.",
         },
         // Sizes use no-break spaces (\u00a0) so a footprint never splits over two lines on a narrow phone.
         table: {
@@ -71114,7 +71346,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a green container-style portable cabin with a railed wooden roof deck, planters and a spiral staircase on a paved yard",
           width: 1774,
           height: 887,
-          caption: "Illustrative top view, not a terrace installation. Your site's access, space and clearances are checked before the cabin is built.",
+          caption: "Top concept view, not a terrace installation. Your site's access, space and clearances are checked before the cabin is built.",
         },
         ordered: true,
         bullets: [
@@ -71233,7 +71465,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Areas We Serve", href: "/cities-we-serve" },
     ],
 
-    disclaimer: `Portable Office Cabin builds its cabins at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office is in Electronic City, Bengaluru; it has no factory, yard or branch in Kaggadasapura. Every cabin is subject to availability, and its quotation states the dimensions, construction, fit-out, electrical and plumbing provisions, any hire terms, and who arranges transport, unloading, lifting, placement and utility connections; no delivery date or installation time is guaranteed. Portable Office Cabin does not assess or certify the structural capacity of a terrace, does not guarantee that any rooftop can carry a cabin, and does not obtain building permissions or association consent; a terrace installation needs a qualified structural engineer's approval and the permissions that apply, and a crane lift is planned and carried out by a qualified lifting contractor. The sizes on this page are illustrative layouts, not stock, and relocation or reuse of a cabin after reconstruction is not promised. All five images are illustrative renders of one container-style cabin on a paved yard; none was photographed in Kaggadasapura, shows a supplied unit or shows a terrace installation, a bedroom or a bathroom, and the roof deck and staircase they show are design options, not standard items. Kaggadasapura, Kaggadasapura Main Road, the lake area, Malleshpalya, Vignana Nagar, Nagavarapalya and GM Palya indicate where enquiries can come from; they do not identify customers or completed installations. Notes on structural safety, waterproofing, gas, electrical and fire safety, construction-site placement and permissions are general guidance, not engineering or legal advice.`,
+    disclaimer: `Portable Office Cabin builds its cabins at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office is in Electronic City, Bengaluru; it has no factory, yard or branch in Kaggadasapura. Every cabin is subject to availability, and its quotation states the dimensions, construction, fit-out, electrical and plumbing provisions, any hire terms, and who arranges transport, unloading, lifting, placement and utility connections; no delivery date or installation time is guaranteed. Portable Office Cabin does not assess or certify the structural capacity of a terrace, does not guarantee that any rooftop can carry a cabin, and does not obtain building permissions or association consent; a terrace installation needs a qualified structural engineer's approval and the permissions that apply, and a crane lift is planned and carried out by a qualified lifting contractor. The sizes on this page are illustrative layouts, not stock, and relocation or reuse of a cabin after reconstruction is not promised. All five images are concept views of one container-style cabin on a paved yard; none was photographed in Kaggadasapura, shows a supplied unit or shows a terrace installation, a bedroom or a bathroom, and the roof deck and staircase they show are design options, not standard items. Kaggadasapura, Kaggadasapura Main Road, the lake area, Malleshpalya, Vignana Nagar, Nagavarapalya and GM Palya indicate where enquiries can come from; they do not identify customers or completed installations. Notes on structural safety, waterproofing, gas, electrical and fire safety, construction-site placement and permissions are general guidance, not engineering or legal advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -71342,7 +71574,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of a cabin exterior, not a unit delivered in RR Nagar. Doors, windows and rooms are planned to your layout in the quotation.",
+        "Concept view of a cabin exterior, not a unit delivered in RR Nagar. Doors, windows and rooms are planned to your layout in the quotation.",
     },
 
     h1: "Portable Cabins in Rajarajeshwari Nagar (Porta Cabins)",
@@ -71371,7 +71603,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of an unfurnished interior. Makeup counters, mirrors and extra sockets are fitted only where they are part of your quoted layout.",
+            "Concept view of an unfurnished interior. Makeup counters, mirrors and extra sockets are fitted only where they are part of your quoted layout.",
         },
         paragraphs: [
           "Film and television productions sometimes use residential properties as shooting locations.",
@@ -71541,7 +71773,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Side wall of a grey corrugated portable cabin with two barred windows and an orange roof trim",
           width: 1672,
           height: 941,
-          caption: "Illustrative side view. For a bridal room, the direction the windows and door face is agreed before the cabin is built.",
+          caption: "Side concept view. For a bridal room, the direction the windows and door face is agreed before the cabin is built.",
         },
         paragraphs: [
           "Families hosting weddings and traditional ceremonies at home may need additional private space for preparation.",
@@ -71636,7 +71868,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Grey portable cabin with an orange door at each end and two barred windows between them",
           width: 1672,
           height: 941,
-          caption: "Illustrative render of a cabin with a door at each end, a layout that can be divided into two rooms with separate entrances.",
+          caption: "Concept view of a cabin with a door at each end, a layout that can be divided into two rooms with separate entrances.",
         },
         // Sizes use no-break spaces (\u00a0) so a footprint never splits over two lines on a narrow phone.
         table: {
@@ -71834,7 +72066,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Areas We Serve", href: "/cities-we-serve" },
     ],
 
-    disclaimer: `Portable Office Cabin builds its cabins at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office is in Electronic City, Bengaluru; it has no factory, yard or branch in Rajarajeshwari Nagar. Every cabin is subject to availability, and its quotation states the dimensions, layout, fit-out, lighting, electrical and plumbing provisions, any hire terms, and who arranges transport, unloading, placement and utility connections; no delivery date is guaranteed. Portable Office Cabin does not supply vanity vans, does not obtain permissions from homeowners, landowners, neighbours or the authorities, and does not guarantee the security of anything kept in a cabin. The sizes on this page are example planning sizes, not stock. All four images are illustrative renders of one grey cabin; none was photographed in RR Nagar or shows a supplied unit, and none shows a makeup counter, mirror, costume rail, sofa, bridal room, rest room or toilet. Film and television productions and families are named to describe typical uses, not as customers, and Rajarajeshwari Nagar, Ideal Homes Township, Kenchenahalli, Pattanagere, Halagevaderahalli, Channasandra and Gattigere indicate where enquiries can come from, not completed installations. Notes on lighting, electrical loads, plumbing, placement, privacy and permissions are general guidance, not electrical, engineering or legal advice.`,
+    disclaimer: `Portable Office Cabin builds its cabins at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office is in Electronic City, Bengaluru; it has no factory, yard or branch in Rajarajeshwari Nagar. Every cabin is subject to availability, and its quotation states the dimensions, layout, fit-out, lighting, electrical and plumbing provisions, any hire terms, and who arranges transport, unloading, placement and utility connections; no delivery date is guaranteed. Portable Office Cabin does not supply vanity vans, does not obtain permissions from homeowners, landowners, neighbours or the authorities, and does not guarantee the security of anything kept in a cabin. The sizes on this page are example planning sizes, not stock. All four images are concept views of one grey cabin; none was photographed in RR Nagar or shows a supplied unit, and none shows a makeup counter, mirror, costume rail, sofa, bridal room, rest room or toilet. Film and television productions and families are named to describe typical uses, not as customers, and Rajarajeshwari Nagar, Ideal Homes Township, Kenchenahalli, Pattanagere, Halagevaderahalli, Channasandra and Gattigere indicate where enquiries can come from, not completed installations. Notes on lighting, electrical loads, plumbing, placement, privacy and permissions are general guidance, not electrical, engineering or legal advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -71949,7 +72181,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1445,
       height: 1088,
       caption:
-        "Illustrative render of one cabin design, not photographed in Richmond Town. The window, door and finish choices for your cabin are agreed before it is built.",
+        "Concept view of one cabin design, not photographed in Richmond Town. The window, door and finish choices for your cabin are agreed before it is built.",
     },
 
     h1: "Portable Cabin Manufacturers in Richmond Town",
@@ -72017,7 +72249,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of a furnished office interior. Furniture, the false ceiling and AC units are included only where your quotation lists them.",
+            "Concept view of a furnished office interior. Furniture, the false ceiling and AC units are included only where your quotation lists them.",
         },
         paragraphs: [
           "Commercial establishments undergoing interior renovation may need temporary working accommodation while their permanent offices are being upgraded.",
@@ -72498,7 +72730,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Front view of an olive-green portable cabin with two barred sliding windows, a steel door at one end and steel steps",
           width: 1774,
           height: 887,
-          caption: "Illustrative render of a painted steel exterior. The colour, window canopies and lights are chosen with you before the cabin is built.",
+          caption: "Concept view of a painted steel exterior. The colour, window canopies and lights are chosen with you before the cabin is built.",
         },
         paragraphs: [
           "Richmond Town has established residences and commercial properties where the appearance of a portable cabin can matter.",
@@ -72553,7 +72785,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Rear wall of an olive-green portable cabin with a split AC outdoor unit mounted on brackets",
           width: 1774,
           height: 887,
-          caption: "Illustrative render of a split AC outdoor unit on a wall bracket. The AC unit itself is supplied only where your quotation includes it.",
+          caption: "Concept view of a split AC outdoor unit on a wall bracket. The AC unit itself is supplied only where your quotation includes it.",
         },
         subsections: [
           {
@@ -72677,7 +72909,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top view of an olive-green portable cabin showing its corrugated steel roof, window canopies and entrance steps",
           width: 1672,
           height: 941,
-          caption: "Illustrative top view of a cabin on a paved pad. The base, lifting and access for your site are assessed before delivery.",
+          caption: "Top concept view of a cabin on a paved pad. The base, lifting and access for your site are assessed before delivery.",
         },
         paragraphs: ["Delivery and installation need an assessment of the approved placement area, road access and site conditions."],
         subsections: [
@@ -72931,7 +73163,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Areas We Serve", href: "/cities-we-serve" },
     ],
 
-    disclaimer: `Portable Office Cabin builds its cabins at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office is in Electronic City, Bengaluru; it has no factory, yard, showroom or branch in Richmond Town. Every cabin is subject to availability, and its quotation states the dimensions, layout, fit-out, furniture, electrical and plumbing provisions, any hire terms, and who arranges the base, transport, unloading, placement and utility connections; no delivery or installation date is guaranteed. Portable Office Cabin does not obtain permissions from property owners, building management, associations or the authorities. The sizes and staff numbers on this page are planning examples, not stock or certified occupancy limits. All five images are illustrative renders of one olive-green cabin; none was photographed in Richmond Town or shows a supplied unit, and none shows a reception counter, guard booth, valet booth, toilet, ACP cladding or glass frontage. Hotels, restaurants, schools, churches and clubs are mentioned only as examples of typical uses, not as customers, and Richmond Town and the neighbourhoods named indicate where enquiries can come from, not completed installations. Notes on electrical work, lifting, foundations, fire safety and permissions are general guidance, not electrical, engineering or legal advice.`,
+    disclaimer: `Portable Office Cabin builds its cabins at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its office is in Electronic City, Bengaluru; it has no factory, yard, showroom or branch in Richmond Town. Every cabin is subject to availability, and its quotation states the dimensions, layout, fit-out, furniture, electrical and plumbing provisions, any hire terms, and who arranges the base, transport, unloading, placement and utility connections; no delivery or installation date is guaranteed. Portable Office Cabin does not obtain permissions from property owners, building management, associations or the authorities. The sizes and staff numbers on this page are planning examples, not stock or certified occupancy limits. All five images are concept views of one olive-green cabin; none was photographed in Richmond Town or shows a supplied unit, and none shows a reception counter, guard booth, valet booth, toilet, ACP cladding or glass frontage. Hotels, restaurants, schools, churches and clubs are mentioned only as examples of typical uses, not as customers, and Richmond Town and the neighbourhoods named indicate where enquiries can come from, not completed installations. Notes on electrical work, lifting, foundations, fire safety and permissions are general guidance, not electrical, engineering or legal advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -73000,7 +73232,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Corrugated steel storage container with double cargo doors",
       width: 1200,
       height: 896,
-      caption: "Illustrative storage container exterior.",
+      caption: "Concept view: storage container exterior.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-koramangala/koramangala-storage-container-lined-interior.webp",
@@ -73008,7 +73240,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1451,
       height: 1084,
       caption:
-        "Illustrative lined interior before any bays or racks are fitted. Lining, lighting and flooring are fitted only where agreed for the specific unit.",
+        "Concept view: lined interior before any bays or racks are fitted. Lining, lighting and flooring are fitted only where agreed for the specific unit.",
     },
     gallery: [
       {
@@ -73016,21 +73248,21 @@ export const CITY_PAGES: CityPage[] = [
         alt: "Closed double cargo doors of a steel storage container with vertical locking bars, handles and a lockbox where the doors meet",
         width: 1451,
         height: 1084,
-        caption: "Illustrative cargo-door view. Ask which locks and lockbox suit the selected unit.",
+        caption: "Concept view: cargo-door view. Ask which locks and lockbox suit the selected unit.",
       },
       {
         src: "/images/cities/shipping-container-koramangala/koramangala-storage-container-side-wall.webp",
         alt: "Long corrugated steel side wall of a teal container standing on a paved yard",
         width: 1451,
         height: 1084,
-        caption: "Illustrative side view. Check the approach and unloading space for the unit's full length.",
+        caption: "Side concept view. Check the approach and unloading space for the unit's full length.",
       },
       {
         src: "/images/cities/shipping-container-koramangala/koramangala-storage-container-roof-overhead.webp",
         alt: "Top-down view of a teal container's corrugated roof on a paved courtyard, with planters near its corners",
         width: 1451,
         height: 1084,
-        caption: "Illustrative overhead view. Leave clearance beyond the footprint for the cargo doors and pedestrian access.",
+        caption: "Overhead concept view. Leave clearance beyond the footprint for the cargo doors and pedestrian access.",
       },
     ],
 
@@ -73191,7 +73423,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Containers are supplied by Portable Office Cabin, whose factory is at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and from its Electronic City office in Bengaluru; there is no Portable Office Cabin yard, depot or branch in Koramangala. Units are offered subject to availability. The quotation for a unit sets out its size, condition, grade and internal dimensions, any partitions, racks, ramp, locks or lighting, any hire terms, and who handles transport, unloading, placement and collection; no delivery date is guaranteed. All five images are illustrative renders of one teal container; none was taken in Koramangala, and none shows a delivered or fitted unit. The self-storage guidance is for customers planning their own operation: Portable Office Cabin supplies the container and any agreed fit-out. The localities listed describe where enquiries are welcome, and the storage uses are examples rather than clients, finished projects or confirmed delivery points. Guidance on approvals, appliance storage, bicycle parking, battery charging, site access and placement is general information, not legal, fire-safety, engineering or insurance advice.`,
+    disclaimer: `Containers are supplied by Portable Office Cabin, whose factory is at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and from its Electronic City office in Bengaluru; there is no Portable Office Cabin yard, depot or branch in Koramangala. Units are offered subject to availability. The quotation for a unit sets out its size, condition, grade and internal dimensions, any partitions, racks, ramp, locks or lighting, any hire terms, and who handles transport, unloading, placement and collection; no delivery date is guaranteed. All five images are concept views of one teal container; none was taken in Koramangala, and none shows a delivered or fitted unit. The self-storage guidance is for customers planning their own operation: Portable Office Cabin supplies the container and any agreed fit-out. The localities listed describe where enquiries are welcome, and the storage uses are examples rather than clients, finished projects or confirmed delivery points. Guidance on approvals, appliance storage, bicycle parking, battery charging, site access and placement is general information, not legal, fire-safety, engineering or insurance advice.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & CARGO CONTAINERS IN RICHMOND TOWN (central Bengaluru, PIN 560025) — temporary storage for
@@ -73333,7 +73565,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1445,
       height: 1088,
       caption:
-        "Illustrative render, not a photograph taken in Richmond Town or of a delivered unit. The sliding side window is a modification that a standard cargo container does not have.",
+        "Concept view, not a photograph taken in Richmond Town or of a delivered unit. The sliding side window is a modification that a standard cargo container does not have.",
     },
 
     h1: "Shipping & Cargo Containers in Richmond Town",
@@ -73416,7 +73648,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1445,
           height: 1088,
           caption:
-            "Illustrative render of an empty interior. The window is a modification; racks, shelving and lighting are fitted only where your quotation lists them, and none are shown here.",
+            "Concept view of an empty interior. The window is a modification; racks, shelving and lighting are fitted only where your quotation lists them, and none are shown here.",
         },
         paragraphs: [
           "Office buildings and co-working spaces undergoing interior renovation may need temporary storage for furniture and compatible equipment.",
@@ -73830,7 +74062,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1774,
           height: 887,
           caption:
-            "Illustrative overhead render. Plan for the container's footprint plus clear space at the door end and room for the delivery vehicle.",
+            "Overhead concept view. Plan for the container's footprint plus clear space at the door end and room for the delivery vehicle.",
         },
         paragraphs: [
           "Commercial premises in Richmond Town may have limited space for a container. Before selecting a size, measure the actual parking area, service yard or authorised placement location.",
@@ -73911,7 +74143,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1538,
           height: 1022,
           caption:
-            "Illustrative render of a plain painted side wall. The shade and finish of a supplied unit are as stated in its quotation.",
+            "Concept view of a plain painted side wall. The shade and finish of a supplied unit are as stated in its quotation.",
         },
         paragraphs: ["Businesses with customer-facing premises may want a container whose exterior suits its surroundings."],
         subsections: [
@@ -73978,7 +74210,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1539,
           height: 1022,
           caption:
-            "Illustrative render of a modified container. Windows and extra doors are cut only on order, after a structural review; a standard dry container has none.",
+            "Concept view of a modified container. Windows and extra doors are cut only on order, after a structural review; a standard dry container has none.",
         },
         paragraphs: [
           "Most compatible refurbishment storage is served by standard dry shipping containers. Other types, supplied or arranged subject to stock, include:",
@@ -74187,7 +74419,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Portable Office Cabin dispatches containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and runs its Bengaluru office from Electronic City; it has no yard, depot, showroom or branch in Richmond Town. What a unit is and includes is set by its written quotation: size, grade and condition, internal and door dimensions, payload limits, any paint finish, branding, lockbox, shelving, lighting, insulation, windows or extra doors, any hire terms, and how it is delivered, lifted, unloaded and collected. Stock changes, so a size, a delivery date, a night or early-morning slot, a crane lift or a staggered delivery holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as condensation-free, floodproof, theft-proof or temperature- or humidity-controlled storage, and an ordinary storage container is not supplied for food, LPG cylinders, fuel or other hazardous materials, for long-term preservation of documents, antiques or artwork, or for operating or charging electrical equipment. The five pictures are illustrative renders of one maroon container, not photographs taken in Richmond Town; none shows a delivered unit, a unit for sale, a customer's premises or stored goods, and the window shown in four of them is a modification, not a feature of a standard cargo container. Footprints and dimensions are approximate. Offices, hotels, restaurants, schools, event companies, retailers and property owners are named as possible uses, not as customers or completed projects, and Richmond Road and Richmond Circle are named to describe where enquiries are welcome, not confirmed delivery addresses. Guidance on storage, placement, parking slabs, cranes, permissions and signage is general information, not legal, structural, fire-safety, insurance or engineering advice; follow the manufacturers' instructions and the requirements of the authorities and building managers concerned.`,
+    disclaimer: `Portable Office Cabin dispatches containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and runs its Bengaluru office from Electronic City; it has no yard, depot, showroom or branch in Richmond Town. What a unit is and includes is set by its written quotation: size, grade and condition, internal and door dimensions, payload limits, any paint finish, branding, lockbox, shelving, lighting, insulation, windows or extra doors, any hire terms, and how it is delivered, lifted, unloaded and collected. Stock changes, so a size, a delivery date, a night or early-morning slot, a crane lift or a staggered delivery holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as condensation-free, floodproof, theft-proof or temperature- or humidity-controlled storage, and an ordinary storage container is not supplied for food, LPG cylinders, fuel or other hazardous materials, for long-term preservation of documents, antiques or artwork, or for operating or charging electrical equipment. The five pictures are concept views of one maroon container, not photographs taken in Richmond Town; none shows a delivered unit, a unit for sale, a customer's premises or stored goods, and the window shown in four of them is a modification, not a feature of a standard cargo container. Footprints and dimensions are approximate. Offices, hotels, restaurants, schools, event companies, retailers and property owners are named as possible uses, not as customers or completed projects, and Richmond Road and Richmond Circle are named to describe where enquiries are welcome, not confirmed delivery addresses. Guidance on storage, placement, parking slabs, cranes, permissions and signage is general information, not legal, structural, fire-safety, insurance or engineering advice; follow the manufacturers' instructions and the requirements of the authorities and building managers concerned.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN INDIRANAGAR (east Bengaluru) — storage for bars, pubs and
@@ -74273,7 +74505,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of an olive steel shipping container with closed cargo doors and locking bars beside planted beds on a paved yard",
       width: 1200,
       height: 896,
-      caption: "Render of a container exterior, shown for illustration only.",
+      caption: "Concept view. Render of a container exterior, shown for illustration only.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-indiranagar/storage-container-empty-interior-indiranagar.webp",
@@ -74281,7 +74513,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1774,
       height: 887,
       caption:
-        "An empty interior, for illustration. Keg racks, shelves, garment rails and lights go in only if they're part of your agreed quotation.",
+        "Concept view. An empty interior, for illustration. Keg racks, shelves, garment rails and lights go in only if they're part of your agreed quotation.",
     },
 
     h1: "Shipping & Storage Containers in Indiranagar",
@@ -74397,7 +74629,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of an olive shipping container roof on a paved surface",
           width: 1774,
           height: 887,
-          caption: "Top-down render. Keep a clear margin around the unit for opening the doors and for unloading.",
+          caption: "Concept view. Top-down render. Keep a clear margin around the unit for opening the doors and for unloading.",
         },
         paragraphs: [
           "Indiranagar is short on land. A container may only stand on private property with the owner's consent: a building's service area, a back lot or a vacant plot nearby, never on roads or footpaths. Many businesses keep their container a short drive away on cheaper land.",
@@ -74419,7 +74651,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated end wall of an olive shipping container with corner castings and forklift pockets on a paved yard",
           width: 1448,
           height: 1086,
-          caption: "End-wall render. Before you accept a unit, ask for up-to-date photos of its walls, roof, floor and doors.",
+          caption: "Concept view. End-wall render. Before you accept a unit, ask for up-to-date photos of its walls, roof, floor and doors.",
         },
         table: {
           caption:
@@ -74448,7 +74680,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of an olive shipping container with four vertical locking bars, handles and a lockbox at the centre",
           width: 1448,
           height: 1086,
-          caption: "Doors, locking bars and lockbox (render). The quotation names the locks included with your unit.",
+          caption: "Doors, locking bars and lockbox (concept view). The quotation names the locks included with your unit.",
         },
         paragraphs: ["Your quotation is built from:"],
         bullets: [
@@ -74597,10 +74829,10 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-indiranagar/indiranagar-portable-shop-awning-windows.webp",
-      alt: "Portable shop cabin with two serving windows under lift-up awnings, a side door, dark grey corrugated walls and gold-coloured trim — illustrative render",
+      alt: "Portable shop cabin with two serving windows under lift-up awnings, a side door, dark grey corrugated walls and gold-coloured trim — concept view",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable shop exterior. Final size, frontage, finish and fittings depend on the approved quotation.",
+      caption: "Concept view: portable shop exterior. Final size, frontage, finish and fittings depend on the approved quotation.",
     },
 
     h1: "Portable Shops & Pop-Up Stores in Indiranagar",
@@ -74646,10 +74878,10 @@ export const CITY_PAGES: CityPage[] = [
         placement: "afterSolutions",
         image: {
           src: "/images/cities/portable-shop-indiranagar/indiranagar-portable-shop-front-elevation.webp",
-          alt: "Front of a portable shop cabin with a glazed serving window under an awning, a steel door, a wall light and gold-coloured trim — illustrative render",
+          alt: "Front of a portable shop cabin with a glazed serving window under an awning, a steel door, a wall light and gold-coloured trim — concept view",
           width: 1451,
           height: 1084,
-          caption: "Illustrative shopfront with a serving window and gold-coloured trim. Cladding, colours and branding are confirmed in the quotation.",
+          caption: "Concept view: shopfront with a serving window and gold-coloured trim. Cladding, colours and branding are confirmed in the quotation.",
         },
         paragraphs: [
           "Discuss wood-look cladding, matte paint, a glazed frontage, removable brand graphics or entrance lighting. Share artwork dimensions and tell us if you plan to reuse the cabin for later campaigns. Confirm any replacement graphics, exterior deck, planters or shutter separately.",
@@ -74660,10 +74892,10 @@ export const CITY_PAGES: CityPage[] = [
         placement: "afterSolutions",
         image: {
           src: "/images/cities/portable-shop-indiranagar/indiranagar-portable-shop-aerial-view.webp",
-          alt: "Portable shop cabin seen from above on a paved base, with a pitched roof and two open awning windows — illustrative render",
+          alt: "Portable shop cabin seen from above on a paved base, with a pitched roof and two open awning windows — concept view",
           width: 1451,
           height: 1084,
-          caption: "Illustrative view of a shop cabin on a paved base. The base, access and unloading are confirmed for each site.",
+          caption: "Concept view of a shop cabin on a paved base. The base, access and unloading are confirmed for each site.",
         },
         paragraphs: [
           "For a site near 100 Feet Road, 12th Main or CMH Road, start with an owner-approved private forecourt, commercial plot or event venue. Ask the relevant local authority what applies to the proposed business activity, site use and outdoor signage. Confirm usable frontage, customer access, utilities, gate dimensions and unloading space before booking delivery.",
@@ -74674,10 +74906,10 @@ export const CITY_PAGES: CityPage[] = [
         placement: "afterSolutions",
         image: {
           src: "/images/cities/portable-shop-indiranagar/indiranagar-portable-shop-side-door.webp",
-          alt: "Compact portable shop cabin with one serving window under an awning beside a steel door — illustrative render",
+          alt: "Compact portable shop cabin with one serving window under an awning beside a steel door — concept view",
           width: 1451,
           height: 1084,
-          caption: "Illustrative compact shop cabin. Usable dimensions and layout are confirmed in the quotation.",
+          caption: "Concept view: compact shop cabin. Usable dimensions and layout are confirmed in the quotation.",
         },
         table: {
           caption: "These footprints are starting points. Confirm the usable dimensions, equipment, fittings and availability in the quotation.",
@@ -74772,7 +75004,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a shop, office or yard in Indiranagar. Delivery, unloading and placement are assessed and arranged for each site, and delivery dates are not guaranteed. Hire of a shop cabin is subject to availability and the quotation. The footprints, layouts, fitting rooms, display fittings, lighting, joined modules, wet-area and grooming fit-outs, utility provisions, branding, installation, collection and removal described on this page are options to discuss; what is supplied is confirmed in the approved drawing, specification and quotation for each order. The images on this page are illustrative renders of one portable shop cabin design, not photographs of installations in Indiranagar, and they do not show the apparel, gallery or grooming layouts described. The roads, localities and venues named here are used only to describe locations; they are not clients, completed projects or confirmed sites. HAL 2nd Stage and HAL 3rd Stage are locality names, and Portable Office Cabin is not affiliated with Hindustan Aeronautics Limited. Business activity, site use and outdoor signage are subject to the site owner and the relevant local authority; the notes on this page are general planning guidance, not legal, licensing, electrical or engineering advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a shop, office or yard in Indiranagar. Delivery, unloading and placement are assessed and arranged for each site, and delivery dates are not guaranteed. Hire of a shop cabin is subject to availability and the quotation. The footprints, layouts, fitting rooms, display fittings, lighting, joined modules, wet-area and grooming fit-outs, utility provisions, branding, installation, collection and removal described on this page are options to discuss; what is supplied is confirmed in the approved drawing, specification and quotation for each order. The images on this page are concept views of one portable shop cabin design, not photographs of installations in Indiranagar, and they do not show the apparel, gallery or grooming layouts described. The roads, localities and venues named here are used only to describe locations; they are not clients, completed projects or confirmed sites. HAL 2nd Stage and HAL 3rd Stage are locality names, and Portable Office Cabin is not affiliated with Hindustan Aeronautics Limited. Business activity, site use and outdoor signage are subject to the site owner and the relevant local authority; the notes on this page are general planning guidance, not legal, licensing, electrical or engineering advice.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -74913,7 +75145,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1200,
       height: 896,
       caption:
-        "Illustrative render of a storage container, also shown on our Bellandur page. It was not photographed in New Thippasandra and is not a delivered unit.",
+        "Concept view of a storage container, also shown on our Bellandur page. It was not photographed in New Thippasandra and is not a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in New Thippasandra",
@@ -74957,7 +75189,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1451,
           height: 1084,
           caption:
-            "Illustrative render of a fitted-out interior. Steel shelving, wall lining and lights are added only where your quotation lists them, and heavy paper cartons belong on the lowest shelves.",
+            "Concept view of a fitted-out interior. Steel shelving, wall lining and lights are added only where your quotation lists them, and heavy paper cartons belong on the lowest shelves.",
         },
         paragraphs: [
           "Stationery shops handle notebooks, copier paper, registers, pens, files, school supplies and office accessories. Inventory requirements may increase before school reopening periods and during seasonal retail demand.",
@@ -75115,7 +75347,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1451,
           height: 1084,
           caption:
-            "Illustrative render. Measure your largest carton, whether a cooker set, a boxed stove or a gift-set crate, against the clear door opening as well as the floor area.",
+            "Concept view. Measure your largest carton, whether a cooker set, a boxed stove or a gift-set crate, against the clear door opening as well as the floor area.",
         },
         paragraphs: [
           "Kitchenware shops sell household utensils, cookware, pressure cookers, steel vessels, pans, tawas and other kitchen accessories. Bulky cartons and seasonal inventory may require additional storage space.",
@@ -75268,7 +75500,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1451,
           height: 1084,
           caption:
-            "Illustrative overhead view. Behind a market street, the plot has to leave room for the lorry to set the unit down and for both cargo doors to swing fully open.",
+            "Overhead concept view. Behind a market street, the plot has to leave room for the lorry to set the unit down and for both cargo doors to swing fully open.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises, including approved commercial yards, suitable storage compounds, permitted shop service areas and other authorised private plots.",
@@ -75306,7 +75538,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 2051,
           height: 767,
           caption:
-            "Illustrative side view with a small vent near each top corner. Vents help air move but do not control humidity, so paper still needs pallets and dry packing.",
+            "Side concept view with a small vent near each top corner. Vents help air move but do not control humidity, so paper still needs pallets and dry packing.",
         },
         table: {
           caption:
@@ -75458,7 +75690,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Karnataka", href: "/promotions/shipping-container-in-karnataka" },
     ],
 
-    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in New Thippasandra or the layouts this page names. Each unit is defined by its written quotation: internal and door-opening sizes, grade and condition, floor-loading and payload limits, any shelving, pallets, drawers, bins, lights, vents, insulation or locks, the hire terms where it is rented, and how it is delivered, unloaded and collected. Stock changes, so a delivery date or an early-morning slot holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as moisture-free, humidity-controlled, fire-rated or certified for hazardous materials, and a container is not supplied to hold gas cylinders, kerosene or other fuel, connected gas equipment, thinners, aerosol paints or solvents. The five pictures are illustrative renders from our existing imagery, also shown on our Bellandur page, not photographs taken in New Thippasandra; none shows a delivered or fitted unit, stationery or kitchenware stock. Volumes are approximate and are not payload ratings. Stationery, office-supply and kitchenware shops are named as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. Notes on paper, craft supplies, gas stoves, cylinders, fuel, cleaning products, floor loading, placement and permissions are general information, not safety, legal, insurance or engineering advice; follow the manufacturers' instructions and the requirements of the authorities concerned.`,
+    disclaimer: `Every container is dispatched from Portable Office Cabin's factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and the company's Bengaluru office is in Electronic City; there is no yard, depot, showroom or branch in New Thippasandra or the layouts this page names. Each unit is defined by its written quotation: internal and door-opening sizes, grade and condition, floor-loading and payload limits, any shelving, pallets, drawers, bins, lights, vents, insulation or locks, the hire terms where it is rented, and how it is delivered, unloaded and collected. Stock changes, so a delivery date or an early-morning slot holds only once the quotation confirms it. Unless an approved specification says otherwise, no unit is offered as moisture-free, humidity-controlled, fire-rated or certified for hazardous materials, and a container is not supplied to hold gas cylinders, kerosene or other fuel, connected gas equipment, thinners, aerosol paints or solvents. The five pictures are concept views from our existing imagery, also shown on our Bellandur page, not photographs taken in New Thippasandra; none shows a delivered or fitted unit, stationery or kitchenware stock. Volumes are approximate and are not payload ratings. Stationery, office-supply and kitchenware shops are named as possible uses, not as customers or completed projects, and the localities listed show where enquiries are accepted, not confirmed delivery addresses. Notes on paper, craft supplies, gas stoves, cylinders, fuel, cleaning products, floor loading, placement and permissions are general information, not safety, legal, insurance or engineering advice; follow the manufacturers' instructions and the requirements of the authorities concerned.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -75564,7 +75796,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Green steel shipping container with closed double cargo doors and vertical locking bars, standing on a paved yard, suitable for commercial equipment storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative picture of a container exterior; it does not show a Domlur premises or a delivered unit.",
+      caption: "Concept view of a container exterior; it does not show a Domlur premises or a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Domlur",
@@ -75615,7 +75847,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative view of a bare interior. Shelving, parts drawers, racks, restraints or lighting are fitted only where your quote names them.",
+            "Concept view of a bare interior. Shelving, parts drawers, racks, restraints or lighting are fitted only where your quote names them.",
         },
         paragraphs: [
           "Office coffee and vending machine operators install, maintain and service equipment at workplaces. Their operations may involve spare machines, returned equipment, replacement parts and technician supplies.",
@@ -75862,7 +76094,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative top-down view of a container roof. Allow for the unit's footprint, the lorry or crane that sets it down, and the full swing of its cargo doors.",
+            "Top-down concept view of a container roof. Allow for the unit's footprint, the lorry or crane that sets it down, and the full swing of its cargo doors.",
         },
         paragraphs: [
           "Shipping containers may be installed on suitable authorised private premises, such as commercial yards, warehouse compounds and approved storage plots.",
@@ -75899,7 +76131,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Side elevation of a green container: ribbed steel panels between corner posts, with two forklift slots in the bottom rail",
           width: 1671,
           height: 941,
-          caption: "Illustrative side view. Your quote states the actual unit's length, internal size and door clearance.",
+          caption: "Side concept view. Your quote states the actual unit's length, internal size and door clearance.",
         },
         table: {
           caption:
@@ -76066,7 +76298,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Portable Office Cabin makes its containers at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, with its Bengaluru office in Electronic City. There is no yard, depot, branch or shop in Domlur. Size, grade, condition, internal dimensions, door opening and every fitting (shelves, drawers, racks, restraints, insulation, lights, vents and locks), together with hire terms and the delivery, unloading and collection arrangements, are fixed in the written quotation for each unit. Stock moves quickly, so delivery dates and times are never guaranteed. All four photos are illustrative pictures of a single container: they were not taken in Domlur and do not show a delivered or fitted unit, coffee or vending machines, or event games. Volumes are approximate. Coffee and vending operators and event games rental firms are examples of the uses we are asked about, not named customers or finished projects, and the listed localities show where enquiries are accepted. Notes on machines, consumables, chemicals, batteries, game equipment, permits and site access are general pointers only, not safety, electrical, food-safety, legal or engineering advice; follow the manufacturer's and supplier's instructions.`,
+    disclaimer: `Portable Office Cabin makes its containers at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, with its Bengaluru office in Electronic City. There is no yard, depot, branch or shop in Domlur. Size, grade, condition, internal dimensions, door opening and every fitting (shelves, drawers, racks, restraints, insulation, lights, vents and locks), together with hire terms and the delivery, unloading and collection arrangements, are fixed in the written quotation for each unit. Stock moves quickly, so delivery dates and times are never guaranteed. All four images are concept views of a single container: they were not taken in Domlur and do not show a delivered or fitted unit, coffee or vending machines, or event games. Volumes are approximate. Coffee and vending operators and event games rental firms are examples of the uses we are asked about, not named customers or finished projects, and the listed localities show where enquiries are accepted. Notes on machines, consumables, chemicals, batteries, game equipment, permits and site access are general pointers only, not safety, electrical, food-safety, legal or engineering advice; follow the manufacturer's and supplier's instructions.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -76194,7 +76426,7 @@ export const CITY_PAGES: CityPage[] = [
       width: 1408,
       height: 1056,
       caption:
-        "Illustrative render of a closed storage container at ground level. It was not photographed in Murugeshpalya and shows neither a delivered unit nor a raised base.",
+        "Concept view of a closed storage container at ground level. It was not photographed in Murugeshpalya and shows neither a delivered unit nor a raised base.",
     },
 
     h1: "Shipping & Storage Containers in Murugeshpalya",
@@ -76243,7 +76475,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render. Before the rains, check that the door gaskets are whole and the doors close tight, because worn seals are a common way for water to get in.",
+            "Concept view. Before the rains, check that the door gaskets are whole and the doors close tight, because worn seals are a common way for water to get in.",
         },
         paragraphs: [
           "Ground-floor homes and shops may require temporary storage when heavy rainfall creates a risk of water entering the premises.",
@@ -76367,7 +76599,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1448,
           height: 1086,
           caption:
-            "Illustrative render of a container resting straight on the ground. Set down like this, the floor is raised only by the depth of the bottom rails, so how the spot drains in heavy rain matters more than the steel walls.",
+            "Concept view of a container resting straight on the ground. Set down like this, the floor is raised only by the depth of the bottom rails, so how the spot drains in heavy rain matters more than the steel walls.",
         },
         paragraphs: [
           "A raised container may reduce exposure to some shallow waterlogging conditions, but it cannot guarantee protection against flooding.",
@@ -76526,7 +76758,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative render of an unfitted interior. Raised shelves, pump racks, hose reels and equipment bays are added only where the written quotation lists them.",
+            "Concept view of an unfitted interior. Raised shelves, pump racks, hose reels and equipment bays are added only where the written quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -76567,7 +76799,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 940,
           caption:
-            "Illustrative top-down render. Mark out the footprint with the door swing included, and keep the ground around it sloping away so rainwater does not pool against the doors.",
+            "Top-down concept view. Mark out the footprint with the door swing included, and keep the ground around it sloping away so rainwater does not pool against the doors.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises: approved commercial storage plots, suitable business compounds, contractor yards and other permitted private sites.",
@@ -76768,7 +77000,7 @@ export const CITY_PAGES: CityPage[] = [
       { label: "Shipping Container in Bangalore", href: "/promotions/shipping-container-in-bangalore" },
     ],
 
-    disclaimer: `Portable Office Cabin supplies these containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its Bengaluru office is in Electronic City; it keeps no stock, yard or branch in Murugeshpalya, Vimanapura, Konena Agrahara, Rustam Bagh or Challaghatta. A unit's grade, condition, internal measurements, door opening and floor rating, any shelves, racks, reels, bays, lights, vents, insulation or locks, any hire terms, and how it is delivered, unloaded and collected are fixed only in its written quotation, and no date or slot counts until that quotation confirms it. No container on this page is certified as a flood shelter, a flood barrier or a submersible store, and none is sold as climate-controlled, as approved for fuel, fuel-powered equipment or other hazardous materials, or as a charging or electrical testing facility. A raised foundation is something to design for the actual site and loads, not a product offered here. All five images are illustrative renders of one beige container rather than photographs from Murugeshpalya; none of them shows a delivered unit, a raised base, waterlogging, or any stock, furniture or restoration equipment. Listed volumes are rough guides, not payload ratings. Ground-floor homes, shops and restoration firms are examples of how a container can be used, not past customers or completed installations, and the localities listed are where enquiries are accepted, not confirmed delivery addresses. The guidance on flood-season storage, foundations, equipment cleaning and electrical safety is general information rather than engineering, electrical, insurance or legal advice, so always follow the instructions of manufacturers and the relevant authorities.`,
+    disclaimer: `Portable Office Cabin supplies these containers from its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, near Hosur, Tamil Nadu, and its Bengaluru office is in Electronic City; it keeps no stock, yard or branch in Murugeshpalya, Vimanapura, Konena Agrahara, Rustam Bagh or Challaghatta. A unit's grade, condition, internal measurements, door opening and floor rating, any shelves, racks, reels, bays, lights, vents, insulation or locks, any hire terms, and how it is delivered, unloaded and collected are fixed only in its written quotation, and no date or slot counts until that quotation confirms it. No container on this page is certified as a flood shelter, a flood barrier or a submersible store, and none is sold as climate-controlled, as approved for fuel, fuel-powered equipment or other hazardous materials, or as a charging or electrical testing facility. A raised foundation is something to design for the actual site and loads, not a product offered here. All five images are concept views of one beige container rather than photographs from Murugeshpalya; none of them shows a delivered unit, a raised base, waterlogging, or any stock, furniture or restoration equipment. Listed volumes are rough guides, not payload ratings. Ground-floor homes, shops and restoration firms are examples of how a container can be used, not past customers or completed installations, and the localities listed are where enquiries are accepted, not confirmed delivery addresses. The guidance on flood-season storage, foundations, equipment cleaning and electrical safety is general information rather than engineering, electrical, insurance or legal advice, so always follow the instructions of manufacturers and the relevant authorities.`,
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -76848,10 +77080,10 @@ export const CITY_PAGES: CityPage[] = [
 
     heroImage: {
       src: "/images/cities/portable-shop-cabin-rajarajeshwari-nagar/portable-shop-cabin-rajarajeshwari-nagar.webp",
-      alt: "Portable shop cabin with a wood-look rolling shutter above a fold-out serving ledge, a side door and dark grey corrugated walls — illustrative render",
+      alt: "Portable shop cabin with a wood-look rolling shutter above a fold-out serving ledge, a side door and dark grey corrugated walls — concept view",
       width: 1200,
       height: 896,
-      caption: "Illustrative portable shop cabin exterior. Final size, frontage, finish and fittings depend on the approved quotation.",
+      caption: "Concept view: portable shop cabin exterior. Final size, frontage, finish and fittings depend on the approved quotation.",
     },
 
     h1: "Portable Shop Cabins in Rajarajeshwari Nagar (RR Nagar)",
@@ -77078,10 +77310,10 @@ export const CITY_PAGES: CityPage[] = [
         placement: "afterSolutions",
         image: {
           src: "/images/cities/portable-shop-cabin-rajarajeshwari-nagar/portable-shop-cabin-interior-shelves-counter.webp",
-          alt: "Inside a portable shop cabin: wall shelves stocked with packaged snacks, an L-shaped counter under an open serving window, lower shelves with bottled water and a steel door — illustrative render",
+          alt: "Inside a portable shop cabin: wall shelves stocked with packaged snacks, an L-shaped counter under an open serving window, lower shelves with bottled water and a steel door — concept view",
           width: 1451,
           height: 1084,
-          caption: "Illustrative shop interior with shelving and a serving counter. Shelves, counters and stock are shown for illustration and are quoted separately.",
+          caption: "Concept view: shop interior with shelving and a serving counter. Shelves, counters and stock are shown for illustration and are quoted separately.",
         },
         paragraphs: [
           "Larger residential communities may consider a compact convenience shop for daily household essentials.",
@@ -77160,10 +77392,10 @@ export const CITY_PAGES: CityPage[] = [
         placement: "afterSolutions",
         image: {
           src: "/images/cities/portable-shop-cabin-rajarajeshwari-nagar/portable-shop-cabin-roof-aerial-view.webp",
-          alt: "Portable shop cabin seen from above, with a pitched standing-seam roof, a side door and a wood-look rolling shutter over a serving ledge — illustrative render",
+          alt: "Portable shop cabin seen from above, with a pitched standing-seam roof, a side door and a wood-look rolling shutter over a serving ledge — concept view",
           width: 1451,
           height: 1084,
-          caption: "Illustrative view from above. Footprint, base and placement are confirmed for each site.",
+          caption: "Concept view from above. Footprint, base and placement are confirmed for each site.",
         },
         paragraphs: [
           "Choose a size from the shop's layout, stock and any equipment it must hold. The sizes below are starting points for planning.",
@@ -77192,10 +77424,10 @@ export const CITY_PAGES: CityPage[] = [
         placement: "afterSolutions",
         image: {
           src: "/images/cities/portable-shop-cabin-rajarajeshwari-nagar/portable-shop-cabin-shutter-counter-front.webp",
-          alt: "Front of a portable shop cabin with a closed wood-look rolling shutter, a wood-look fascia and a serving ledge on three steel brackets — illustrative render",
+          alt: "Front of a portable shop cabin with a closed wood-look rolling shutter, a wood-look fascia and a serving ledge on three steel brackets — concept view",
           width: 1451,
           height: 1084,
-          caption: "Illustrative shutter front with a serving ledge. Frontage, finishes and fittings are confirmed in the quotation.",
+          caption: "Concept view: shutter front with a serving ledge. Frontage, finishes and fittings are confirmed in the quotation.",
         },
         paragraphs: ["Depending on the cabin specification, options to discuss include:"],
         bullets: [
@@ -77352,7 +77584,7 @@ export const CITY_PAGES: CityPage[] = [
       ],
     },
 
-    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a shop, office or yard in Rajarajeshwari Nagar. Delivery, unloading and placement are assessed and arranged for each site, and delivery dates are not guaranteed. The sizes, layouts, reinforced floors, equipment areas, glazing, shutters, shelving, counters, insulation, ventilation, electrical provisions, canopies and signage described on this page are options to discuss; what is supplied is confirmed in the approved drawing, specification and quotation for each order. Oil extraction machinery, weighing scales, billing equipment and refrigerators are not part of the cabin unless the quotation lists them. FSSAI registration or licensing, trade permissions, electrical connection approval and the permission of the association or property owner are the business operator's responsibility unless agreed otherwise in writing. The images on this page are illustrative renders of one portable shop cabin design, not photographs of installations in Rajarajeshwari Nagar, and they do not show the oil-press, millet-store or organic-store layouts described. The localities named here are used only to describe locations; they are not clients, completed projects or confirmed sites. The notes on this page are general planning guidance, not legal, licensing, food-safety, electrical or engineering advice.`,
+    disclaimer: `Portable Office Cabin manufactures at its factory at ${COMPANY.addresses.tamilNaduFactory.street}, ${COMPANY.addresses.tamilNaduFactory.locality}, in Krishnagiri district near Hosur, and has an office in Electronic City, Bengaluru; it does not operate a shop, office or yard in Rajarajeshwari Nagar. Delivery, unloading and placement are assessed and arranged for each site, and delivery dates are not guaranteed. The sizes, layouts, reinforced floors, equipment areas, glazing, shutters, shelving, counters, insulation, ventilation, electrical provisions, canopies and signage described on this page are options to discuss; what is supplied is confirmed in the approved drawing, specification and quotation for each order. Oil extraction machinery, weighing scales, billing equipment and refrigerators are not part of the cabin unless the quotation lists them. FSSAI registration or licensing, trade permissions, electrical connection approval and the permission of the association or property owner are the business operator's responsibility unless agreed otherwise in writing. The images on this page are concept views of one portable shop cabin design, not photographs of installations in Rajarajeshwari Nagar, and they do not show the oil-press, millet-store or organic-store layouts described. The localities named here are used only to describe locations; they are not clients, completed projects or confirmed sites. The notes on this page are general planning guidance, not legal, licensing, food-safety, electrical or engineering advice.`,
   },
   /* ──────────────────────────────────────────────────────────────────────────────────────
    * SHIPPING & STORAGE CONTAINERS IN HSR LAYOUT (south-east Bengaluru) —
@@ -77438,14 +77670,14 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior with closed double cargo doors and locking bars for secure storage",
       width: 1408,
       height: 1056,
-      caption: "Illustrative container exterior.",
+      caption: "Concept view: container exterior.",
     },
     featureImage: {
       src: "/images/cities/shipping-container-hsr-layout/shipping-container-storage-interior-hsr-layout.webp",
       alt: "Empty interior of a shipping container with corrugated steel walls and a plywood floor, with space for stored materials",
       width: 1672,
       height: 941,
-      caption: "Illustrative empty interior. Racks and shelving are fitted only where agreed for the unit.",
+      caption: "Concept view: empty interior. Racks and shelving are fitted only where agreed for the unit.",
     },
 
     h1: "Shipping & Storage Containers in HSR Layout",
@@ -77589,7 +77821,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a shipping container's corrugated roof on a concrete yard",
           width: 1672,
           height: 941,
-          caption: "Illustrative overhead view. Plan for the footprint plus room to open the cargo doors and unload.",
+          caption: "Overhead concept view. Plan for the footprint plus room to open the cargo doors and unload.",
         },
         paragraphs: [
           "Containers are placed on private land, or on another site where the owner or the relevant authority has given permission.",
@@ -77613,7 +77845,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Three-quarter view of a shipping container showing its cargo doors and corrugated side wall",
           width: 515,
           height: 388,
-          caption: "Illustrative three-quarter view.",
+          caption: "Three-quarter reference image.",
         },
         paragraphs: [
           "Measure your largest items and the space available on site, then allow room for an aisle so you can reach what you need.",
@@ -77645,7 +77877,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated end wall of a shipping container with corner castings and forklift pockets",
           width: 1448,
           height: 1086,
-          caption: "Illustrative end-wall view. Inspect the walls, frame and corner castings of the actual unit.",
+          caption: "End-wall concept view. Inspect the walls, frame and corner castings of the actual unit.",
         },
         paragraphs: [
           "Containers come in different conditions. Ask which grades are available in your size and for your dates, as not every grade is in stock at all times.",
@@ -77819,7 +78051,7 @@ export const CITY_PAGES: CityPage[] = [
     ],
 
     disclaimer:
-      "Our cabins are made at the Portable Office Cabin factory near Hosur in Tamil Nadu, and our Bengaluru office is in Electronic City; HSR Layout has no Portable Office Cabin yard, depot or office. Every container is subject to availability. Its quotation sets out the size, grade, condition, internal dimensions and fittings, any rental terms, and who arranges transport, unloading, positioning and collection; arrival dates and times are not guaranteed. All images are illustrative; none was taken in HSR Layout or shows a delivered unit. Capacities are approximate. The localities named show where we accept enquiries, and the building, moving and community uses are examples, not clients or past projects. Advice here on materials, packing, insurance, permissions and site access is general information, not legal, safety, engineering or insurance advice.",
+      "Our cabins are made at the Portable Office Cabin factory near Hosur in Tamil Nadu, and our Bengaluru office is in Electronic City; HSR Layout has no Portable Office Cabin yard, depot or office. Every container is subject to availability. Its quotation sets out the size, grade, condition, internal dimensions and fittings, any rental terms, and who arranges transport, unloading, positioning and collection; arrival dates and times are not guaranteed. All images are concept views and reference images; none was taken in HSR Layout or shows a delivered unit. Capacities are approximate. The localities named show where we accept enquiries, and the building, moving and community uses are examples, not clients or past projects. Advice here on materials, packing, insurance, permissions and site access is general information, not legal, safety, engineering or insurance advice.",
   },
 
   /* ──────────────────────────────────────────────────────────────────────────────────────
@@ -77951,7 +78183,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior suitable for building fit-out equipment storage: a green box seen at an angle on a paved yard, its two cargo doors shut with four galvanised locking bars",
       width: 1024,
       height: 1024,
-      caption: "Illustrative image of a closed container in a yard; not a photograph taken in Kudlu Gate or of a unit supplied there.",
+      caption: "Reference image of a closed container in a yard; not a photograph taken in Kudlu Gate or of a unit supplied there.",
     },
 
     h1: "Shipping & Storage Containers in Kudlu Gate",
@@ -77996,7 +78228,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative image. Measure your largest panel crate, cloud or slab pack against the door opening of the unit you are offered; the outside size of a container says little about what passes through its doors.",
+            "Reference image. Measure your largest panel crate, cloud or slab pack against the door opening of the unit you are offered; the outside size of a container says little about what passes through its doors.",
         },
         paragraphs: [
           "Acoustic installation contractors work on meeting rooms, call booths, podcast rooms, studios and other spaces requiring sound treatment.",
@@ -78165,7 +78397,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative image. Bare steel walls in full sun can make the inside of a closed container very hot, which matters for film rolls that carry a storage temperature range.",
+            "Reference image. Bare steel walls in full sun can make the inside of a closed container very hot, which matters for film rolls that carry a storage temperature range.",
         },
         paragraphs: [
           "Building window film contractors install solar control, privacy, decorative and suitable safety films on glass surfaces.",
@@ -78341,7 +78573,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1024,
           height: 1024,
           caption:
-            "Illustrative image: bare walls and a timber floor, nothing more. Panel shelves, baffle racks, roll holders or tool drawers are part of a unit only when its quotation lists them.",
+            "Reference image: bare walls and a timber floor, nothing more. Panel shelves, baffle racks, roll holders or tool drawers are part of a unit only when its quotation lists them.",
         },
         paragraphs: ["Depending on the application, a suitable container may include:"],
         bullets: [
@@ -78375,7 +78607,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 800,
           height: 800,
           caption:
-            "Illustrative image of a container on a raised concrete base. The ground under the four corners has to be firm and level; what your site needs is agreed before delivery.",
+            "Reference image of a container on a raised concrete base. The ground under the four corners has to be firm and level; what your site needs is agreed before delivery.",
         },
         paragraphs: [
           "Containers may be placed on suitable authorised private premises: approved contractor yards, suitable commercial storage plots, building service areas where permission has been given, and other permitted private sites.",
@@ -78656,7 +78888,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Exterior view of a green shipping container with cargo doors, locking bars and a glazed side door",
       width: 1200,
       height: 896,
-      caption: "Illustrative render. The glazed side door is an optional modification; a standard unit opens through its cargo doors.",
+      caption: "Concept view. The glazed side door is an optional modification; a standard unit opens through its cargo doors.",
     },
 
     h1: "Shipping & Storage Containers in Brookefield",
@@ -78694,7 +78926,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Side view of a green shipping container with a corrugated wall and a glazed side door with a keypad lock",
           width: 1451,
           height: 1084,
-          caption: "Illustrative render. A lockable side door like this one is a modification, quoted separately where it suits the unit.",
+          caption: "Concept view. A lockable side door like this one is a modification, quoted separately where it suits the unit.",
         },
         paragraphs: [
           "Furniture and appliance rental businesses do best when they can deliver fast and collect without fuss. A central warehouse on the city's edge means long trips through traffic. A container mini-hub in Brookefield keeps popular items close to the customers who rent them.",
@@ -78832,7 +79064,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a green shipping container roof with corner castings on a paved yard",
           width: 1774,
           height: 887,
-          caption: "Illustrative overhead view. Plan the footprint plus clear space for lifting, unloading and opening the cargo doors.",
+          caption: "Overhead concept view. Plan the footprint plus clear space for lifting, unloading and opening the cargo doors.",
         },
         paragraphs: [
           "Containers must sit on private land, such as a business yard, a company campus service area, an NGO's premises or a vacant plot, with the owner's permission. A container is never placed on a public road or footpath without the required authorisation.",
@@ -78872,7 +79104,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated side wall of a green shipping container with forklift pockets and corner castings",
           width: 1451,
           height: 1084,
-          caption: "Illustrative side view. Check the walls, frame, floor, roof and seals of the actual unit before you accept it.",
+          caption: "Side concept view. Check the walls, frame, floor, roof and seals of the actual unit before you accept it.",
         },
         paragraphs: [
           "Upholstered furniture, mattresses, clothes and books all need a clean, dry box. Whichever grade you pick, look over the unit itself, or current photos of it, before it's delivered.",
@@ -79136,7 +79368,7 @@ export const CITY_PAGES: CityPage[] = [
       alt: "Shipping container exterior with white corrugated steel walls and double cargo doors, suitable for commercial storage",
       width: 1200,
       height: 896,
-      caption: "Illustrative render of a storage container exterior, not a photograph of a delivered unit.",
+      caption: "Concept view of a storage container exterior, not a photograph of a delivered unit.",
     },
 
     h1: "Shipping & Storage Containers in Kundalahalli",
@@ -79166,7 +79398,7 @@ export const CITY_PAGES: CityPage[] = [
           width: 1672,
           height: 941,
           caption:
-            "Illustrative render of an empty interior before fit-out. Shelving, vents and lighting are added only where they are part of the quoted specification.",
+            "Concept view of an empty interior before fit-out. Shelving, vents and lighting are added only where they are part of the quoted specification.",
         },
         paragraphs: [
           "PG accommodation, co-living properties and small hospitality businesses need regular supplies of fresh bedsheets, pillow covers, towels and blankets.",
@@ -79206,7 +79438,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Closed double cargo doors of a white shipping container with four locking bars, cam handles and a central lockbox",
           width: 1451,
           height: 1084,
-          caption: "Illustrative render. Locks and access arrangements are confirmed on the actual unit before any equipment goes inside.",
+          caption: "Concept view. Locks and access arrangements are confirmed on the actual unit before any equipment goes inside.",
         },
         paragraphs: [
           "Photography studios, wedding photographers, production teams and camera rental businesses handle expensive equipment that needs organised storage and suitable environmental protection.",
@@ -79272,7 +79504,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Top-down view of a white shipping container roof with four corner castings, on a paved yard",
           width: 1774,
           height: 887,
-          caption: "Illustrative overhead view. Allow for the footprint plus clear space to lift the container down and swing its doors open.",
+          caption: "Overhead concept view. Allow for the footprint plus clear space to lift the container down and swing its doors open.",
         },
         paragraphs: [
           "Shipping containers may be placed on suitable private premises, leased commercial plots or authorised service areas.",
@@ -79307,7 +79539,7 @@ export const CITY_PAGES: CityPage[] = [
           alt: "Corrugated white steel wall of a shipping container with two forklift pockets and corner castings, on a paved yard",
           width: 1451,
           height: 1084,
-          caption: "Illustrative render. Your quotation gives the actual unit's size, inside measurements and condition.",
+          caption: "Concept view. Your quotation gives the actual unit's size, inside measurements and condition.",
         },
         paragraphs: [
           "Choose a size that holds your stock at its busiest, with an aisle left clear for loading and checking items.",
