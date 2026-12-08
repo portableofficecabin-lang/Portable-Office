@@ -71,6 +71,10 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative render of the portable shop cabin from above, showing the roof, glazed front and entrance door",
   "portable-shop-cabin-rear-wall.webp":
     "Illustrative render of the portable shop cabin's solid rear wall, standing on corner blocks",
+  // Workmen Accommodation (id 39), 2026-12-04 (#415 wording, moved to #431): its one gallery image is a
+  // render, so the alt says "Illustrative render" and names only what is visible (no size claim).
+  "workmen-accommodation-g1-main.webp":
+    "Illustrative render of two-storey prefab accommodation blocks with an upper walkway, railings and external steps",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -153,6 +157,9 @@ export const productImageLabels: Record<string, string> = {
 export const productGalleryNotes: Record<string, string> = {
   "portable-shop-cabin":
     "All images on this page are illustrative renders of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
+  // Workmen Accommodation, 2026-12-04 (#415 wording, moved to #431): every image on this page is a render.
+  "workmen-accommodation":
+    "All images on this page are illustrative renders of prefab accommodation blocks, not photographs of a completed camp.",
   "container-cafe-restaurant":
     "All images on this page are illustrative renders of container cafe concepts, not photographs of a completed project.",
   "ms-container-office-cabin":

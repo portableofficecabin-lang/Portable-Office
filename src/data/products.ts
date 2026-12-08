@@ -1814,26 +1814,32 @@ export const products: Product[] = [
     name: "Workmen Accommodation",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
-    description: "Prefabricated workmen accommodation — labour colonies, portable camps, and modular dormitory blocks for 50–500 workers. G+1 double-storey designs with PUF insulation, sanitary blocks, kitchens, and dining halls. 20–40% cheaper than RCC, installed across India.",
-    shortDescription: "Prefab labour colonies & portable camps for 50–500 workers — G+1 modular blocks, delivered and installed on site.",
+    // Owner, 2026-12-08 (#431): ENQUIRY-ONLY (productCommerce.ts). No quotation, floor plan or job card
+    // states what the listed price bought, so the dimensions, room and bed capacity, fittings and
+    // installation scope (including crane and stacking) are confirmed in the written quotation. No
+    // document supports a BIS, NBC 2016, BOCW Act or EHS/ESG claim for this build, so none is made.
+    // Worker ranges, single-storey options and turnkey camp contents are custom camps, quoted
+    // separately on the page (WorkmenAccommodationContent.tsx). price/priceLabel below are the legacy
+    // catalogue figure kept for the admin record; no customer-facing page shows them for this SKU.
+    description: "G+1 (two-storey) prefabricated workmen accommodation on a modular steel frame, supplied on enquiry. The dimensions, room and bed capacity, fittings and installation scope, including crane and stacking, are confirmed in your written quotation.",
+    shortDescription: "G+1 prefab workmen accommodation on a modular steel frame, supplied on enquiry. Size, capacity, fittings and installation are confirmed in your written quotation.",
     specifications: [
-      { label: "Capacity Range", value: "50–500+ workers per colony" },
-      { label: "Configuration", value: "Single-storey & G+1 double-storey modular blocks" },
-      { label: "Structural System", value: "Steel framework, PEB structures, containerized modules" },
-      { label: "Wall/Roof Panels", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
-      { label: "Insulation", value: "40–60 mm PUF for hot and coastal climates" },
-      { label: "Installation", value: "On-site time depends on the camp size, layout and site readiness" },
+      { label: "Floors", value: "G+1 (ground + first floor)" },
+      { label: "Frame", value: "Modular steel frame" },
+      { label: "Dimensions", value: "Confirmed in your written quotation" },
+      { label: "Room & Bed Capacity", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
+      { label: "Wall/Roof Panel Options", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
+      { label: "Insulation Options", value: "40–60 mm PUF for hot and coastal climates" },
+      { label: "Installation", value: "Scope confirmed in your written quotation, including crane and stacking of the upper floor" },
       { label: "Cost Savings", value: "20–40% lower than conventional RCC construction" },
-      { label: "Compliance", value: "BIS, NBC 2016, BOCW Act, EHS/ESG guidelines" },
     ],
     features: [
-      "G+1 double-storey modular colonies for land-constrained urban sites and metro rail projects",
-      "Complete ecosystem — dormitories, kitchens, dining halls, toilets, recreation rooms, security cabins",
-      "40–60 mm PUF insulation for thermal comfort in hot Rajasthan or coastal Chennai/Mumbai climates",
+      "G+1 double-storey modular accommodation for land-constrained urban sites and metro rail projects",
+      "Dimensions, room and bed capacity, fittings and installation scope (including crane and stacking) confirmed in your written quotation",
+      "40–60 mm PUF insulation options for hot Rajasthan or coastal Chennai/Mumbai climates",
       "20–40% cost savings with ability to relocate entire colonies to new project sites",
-      "Turnkey delivery including bunk beds, mattresses, sanitary fittings, and utility connections",
-      "Compliance with BIS standards, NBC 2016, BOCW Act, and client EHS/ESG audit requirements",
-      "Scalable from 50-bed single-storey to 500+ bed double-storey configurations",
+      "Complete camps with dormitories, kitchens and toilet blocks quoted to your headcount and site",
       "Pan-India delivery across 20+ states with after-sales expansion and relocation support",
     ],
     images: [],
