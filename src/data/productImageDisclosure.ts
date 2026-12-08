@@ -8,7 +8,9 @@
  * delivered unit, so their alt text says "Illustrative render" and they carry the visible label.
  * One is a photograph (container-site-office-main.webp) and is described without a label. One has a
  * source that cannot be verified either way (security-cabin-residential-gate.webp), so it is labelled
- * "Illustrative image" and its alt text describes only what is visible (owner, 2026-12-08).
+ * "Illustrative image" and its alt text describes only what is visible (owner, 2026-12-08). One is a
+ * confirmed AI-generated image (used-20ft-shipping-container-as-is-concept-three-quarter.webp), so it
+ * is labelled "Concept view" (owner, 2026-12-08).
  *
  * Five of these file names exist twice in the repo with DIFFERENT pictures — public/images/products/
  * and src/assets/products/. The alt text below names only what is true of both versions, because the
@@ -29,6 +31,13 @@ export const EXAMPLE_LABEL = "Illustrative example";
  * as a render. Its alt text describes only what is visible (owner, 2026-12-08: Security Cabin).
  */
 export const IMAGE_LABEL = "Illustrative image";
+/**
+ * Label for a confirmed AI-generated image (owner, 2026-12-08): its supplied original carries AI
+ * provenance (signed C2PA content credentials, IPTC digital source type "trainedAlgorithmicMedia"),
+ * and the website copy carries the same digital source type in its own XMP. The originals and their
+ * content credentials stay in the owner's private image-provenance records, never in this repo.
+ */
+export const CONCEPT_VIEW_LABEL = "Concept view";
 
 export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
   // Site office containers
@@ -74,6 +83,15 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
   // that this product is built in-house. It carries no label because it shows no product at all.
   "vip-container-office-photos-to-follow.webp": {
     alt: "VIP Container Office: photographs of the finished unit to follow. Built in-house by Portable Office Cabin.",
+  },
+  // Used 20 ft Shipping Container, As-Is Grade (id 29, POC-SC-KRMG): card and first gallery image
+  // (owner, 2026-12-08). Generated with ChatGPT (gpt-image): the supplied original carries signed
+  // OpenAI C2PA content credentials (created 2026-12-04), and this file carries the IPTC digital
+  // source type "trainedAlgorithmicMedia" in its XMP. It is not a photograph of the unit sold, and it
+  // is never the Merchant feed image (POC-SC-KRMG is held out of the feed, merchantFeedPolicy.ts).
+  "used-20ft-shipping-container-as-is-concept-three-quarter.webp": {
+    alt: "Concept view of a weathered navy-blue used shipping container from a front corner, with closed cargo doors, steel locking bars and rust on the corner posts and lower rails",
+    label: CONCEPT_VIEW_LABEL,
   },
 };
 

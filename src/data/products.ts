@@ -1496,7 +1496,19 @@ export const products: Product[] = [
       "AutoCAD drawings (1:50 scale) for BBMP/BDA approvals",
       "90% container reuse — minimal debris vs brick-and-mortar",
     ],
-    images: [],
+    /* 2026-12-08 owner decision: the gallery is the four images supplied for #408, in this order:
+     * three-quarter exterior, door end, rear, interior. They were generated with ChatGPT (gpt-image);
+     * the originals carry signed OpenAI C2PA content credentials and stay in the owner's private
+     * image-provenance records. Each file keeps the IPTC digital source type "trainedAlgorithmicMedia"
+     * in its XMP, and each image is labelled "Concept view" (productImageDisclosure.ts,
+     * productImageCaptions.ts). They are not photographs of the unit sold. Website only: POC-SC-KRMG
+     * stays out of the Merchant feed (merchantFeedPolicy.ts), and these images are never its feed image. */
+    images: [
+      "/images/products/used-20ft-shipping-container-as-is-concept-three-quarter.webp",
+      "/images/products/used-20ft-shipping-container-as-is-concept-door-end.webp",
+      "/images/products/used-20ft-shipping-container-as-is-concept-rear-wall.webp",
+      "/images/products/used-20ft-shipping-container-as-is-concept-interior-doors-open.webp",
+    ],
     price: 50000,
     priceLabel: "Starting Price (Used Container, GST & Transport Extra)",
     featured: false,

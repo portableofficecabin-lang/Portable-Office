@@ -17,6 +17,7 @@ import { FREE_DELIVERY_PIN_PREFIXES_TEXT, INSTALLATION, INSTALLATION_NOT_COVERED
 import { CATEGORY_LANDING_SLUGS } from "./categoryLandings";
 import {
   CARD_IMAGE_DISCLOSURE,
+  CONCEPT_VIEW_LABEL,
   EXAMPLE_LABEL,
   IMAGE_LABEL,
   RENDER_LABEL,
@@ -94,8 +95,9 @@ describe("card image disclosure", () => {
       } else if (d.label) {
         // "Illustrative render" for a generated illustration, "Illustrative example" for an image of a
         // similar unit (Container Office, 2026-12-01), "Illustrative image" for an image whose source
-        // cannot be verified (Security Cabin, 2026-12-08); the alt text opens with the same words.
-        expect([RENDER_LABEL, EXAMPLE_LABEL, IMAGE_LABEL]).toContain(d.label);
+        // cannot be verified (Security Cabin, 2026-12-08), "Concept view" for a confirmed AI-generated
+        // image (used 20 ft as-is container, 2026-12-08); the alt text opens with the same words.
+        expect([RENDER_LABEL, EXAMPLE_LABEL, IMAGE_LABEL, CONCEPT_VIEW_LABEL]).toContain(d.label);
         expect({ file, says: d.alt.startsWith(d.label) }).toEqual({ file, says: true });
       } else {
         expect({ file, photo: d.alt.startsWith("Photograph") }).toEqual({ file, photo: true });
