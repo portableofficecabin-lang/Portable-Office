@@ -74,9 +74,6 @@ export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, st
   // 40 × 10 ft unit, checked when it was released to the feed (PR #389, 2026-11-30); recorded as a
   // photograph in productImageDisclosure.ts.
   "42": ["container-site-office-main.webp", "PR #389 (2026-11-30): photographs of the 40 ft × 10 ft unit"],
-  // Security Cabin (POC-SC-SECAB): the owner confirmed on 2026-12-08 that its card image is a real
-  // photograph ("remove that text as it's real", #430); recorded as a photograph in productImageDisclosure.ts.
-  "26": ["security-cabin-residential-gate.webp", "Owner, 2026-12-08 (#430): a real photograph of our security cabin"],
 };
 
 /**
@@ -176,7 +173,7 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       image,
       imageAlt: isVerifiedPhoto
         ? (disclosureAlt ?? `Photograph of the ${name}`)
-        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example) of /, "")}` : ""}`,
+        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example|image) of /, "")}` : ""}`,
       imageLabel: isVerifiedPhoto ? undefined : EXAMPLE_LABEL,
     });
   }

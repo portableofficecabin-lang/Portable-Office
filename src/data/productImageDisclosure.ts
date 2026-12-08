@@ -6,13 +6,13 @@
  *
  * Every frame was checked by eye. Six are generated product illustrations, not photographs of a
  * delivered unit, so their alt text says "Illustrative render" and they carry the visible label.
- * Two are photographs (container-site-office-main.webp; security-cabin-residential-gate.webp, which
- * the owner confirmed is a real photograph on 2026-12-08) and are described without a label.
+ * One is a photograph (container-site-office-main.webp) and is described without a label. One has a
+ * source that cannot be verified either way (security-cabin-residential-gate.webp), so it is labelled
+ * "Illustrative image" and its alt text describes only what is visible (owner, 2026-12-08).
  *
  * Five of these file names exist twice in the repo with DIFFERENT pictures — public/images/products/
- * and src/assets/products/ (both versions are renders, except security-cabin-residential-gate.webp:
- * see its entry). The alt text below names only what is true of both versions, because the lookup is
- * by file name.
+ * and src/assets/products/. The alt text below names only what is true of both versions, because the
+ * lookup is by file name; security-cabin-residential-gate.webp is the exception (see its entry).
  */
 
 export interface ImageDisclosure {
@@ -24,6 +24,11 @@ export interface ImageDisclosure {
 export const RENDER_LABEL = "Illustrative render";
 /** Label for an image of a similar unit, not the unit sold (productImageCaptions.ts uses the same text). */
 export const EXAMPLE_LABEL = "Illustrative example";
+/**
+ * Label for an image whose source cannot be verified: not confirmed as a photograph of the unit, nor
+ * as a render. Its alt text describes only what is visible (owner, 2026-12-08: Security Cabin).
+ */
+export const IMAGE_LABEL = "Illustrative image";
 
 export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
   // Site office containers
@@ -47,12 +52,15 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Illustrative render of a grey-framed security cabin with glazed walls and an open glass door showing a desk and chair inside",
     label: RENDER_LABEL,
   },
-  // The Security Cabin (id 26) card and gallery image, /images/products/: a real photograph (owner,
-  // 2026-12-08: "remove that text as it's real"), so it carries no label. Its src/assets/ namesake
-  // (a different picture, a render) is only used with its own inline alt text and caption
-  // (SecurityCabinContent, industriesData), so this alt describes the public photograph alone.
+  // The Security Cabin (id 26) card and gallery image, /images/products/. Its source cannot be verified
+  // (no camera, editing or AI metadata in any committed version; the June original is 1024 × 1024), so
+  // the owner's decision of 2026-12-08 applies: label it "Illustrative image" and describe only what is
+  // visible, calling it neither a photograph nor a render. Its src/assets/ namesake (a different
+  // picture, a render) is only used with its own inline alt text and caption (SecurityCabinContent,
+  // industriesData), so this alt describes the public image alone.
   "security-cabin-residential-gate.webp": {
-    alt: "Photograph of a security cabin with cream-framed glazed upper walls, a half-glazed door, dark grey lower panels and a flat overhanging roof",
+    alt: "Illustrative image of a security cabin with cream-framed glazed upper walls, a half-glazed door, dark grey lower panels and a flat overhanging roof",
+    label: IMAGE_LABEL,
   },
   // Container Office, 25 ft x 14 ft (id 10). Its card image is one of the owner-supplied steel
   // container-office images: the right construction but a standard container body, not the unit

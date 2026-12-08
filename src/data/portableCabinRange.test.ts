@@ -174,7 +174,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       expect({ sku: m.sku, label: m.imageLabel }).toEqual({ sku: m.sku, label: verified ? undefined : EXAMPLE_LABEL });
       if (!verified) expect(m.imageAlt).toMatch(/^Illustrative example for the /);
     }
-    expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual(["POC-CSO-4010", "POC-SC-SECAB"]);
+    expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual(["POC-CSO-4010"]);
   });
 
   it("lets buyers compare up to three models", () => {

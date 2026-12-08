@@ -7,6 +7,8 @@ import { products, getProductDetailPath } from "./products";
 import { feedEligible, getCommerce, isOutrightSale, isPurchasable } from "./productCommerce";
 import { feedExclusionFor } from "./merchantFeedPolicy";
 import { getImageAltText, getImageLabel, getProductGalleryNote } from "./productImageCaptions";
+import { EXAMPLE_LABEL, IMAGE_LABEL } from "./productImageDisclosure";
+import { portableCabinRangeModels, VERIFIED_MODEL_PHOTOS } from "./portableCabinRange";
 import { getProductSEO } from "./productSEO";
 import { computeTotals } from "@/lib/pricing/orderTotals";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
@@ -117,11 +119,19 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     expect(content).not.toMatch(/Standard sizes range from 3'×3'/);
   });
 
-  it("its gallery image is a real photograph (owner, 2026-12-08): no Illustrative label, described as a photograph", () => {
+  it("its main image is labelled Illustrative image, and its alt calls it neither a photograph nor a render (owner, 2026-12-08)", () => {
     const image = "/images/products/security-cabin-residential-gate.webp";
-    expect(getImageLabel(image)).toBeUndefined();
-    expect(getImageAltText(image)).toMatch(/^Photograph of a security cabin with /);
-    expect(getProductGalleryNote("security-cabin")).not.toMatch(/illustrative|render/i);
+    expect(IMAGE_LABEL).toBe("Illustrative image");
+    expect(getImageLabel(image)).toBe(IMAGE_LABEL);
+    const alt = getImageAltText(image) ?? "";
+    expect(alt).toMatch(/^Illustrative image of a security cabin with /);
+    expect(alt).not.toMatch(/photograph|photo|render/i);
+    expect(getProductGalleryNote("security-cabin")).not.toMatch(/illustrative|render|photograph/i);
+    // Not on the range page's list of real photos: its range card is labelled like every other example.
+    expect(VERIFIED_MODEL_PHOTOS[ID]).toBeUndefined();
+    const card = portableCabinRangeModels(products).find((m) => m.sku === SKU)!;
+    expect(card.imageLabel).toBe(EXAMPLE_LABEL);
+    expect(card.imageAlt).toBe("Illustrative example for the Security Cabin: a security cabin with cream-framed glazed upper walls, a half-glazed door, dark grey lower panels and a flat overhanging roof");
     // The two generated pictures in the page content keep their own "Illustrative render" captions.
     expect(content.split("<figcaption className=\"mt-2 text-xs text-muted-foreground\">Illustrative render</figcaption>").length - 1).toBe(2);
   });
