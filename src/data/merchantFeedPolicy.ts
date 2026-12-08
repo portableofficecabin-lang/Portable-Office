@@ -39,6 +39,9 @@ export type FeedExclusionCategory =
   | "city-page"
   /** Purchasable on-site, but the per-SKU spec + image review has not been done yet. */
   | "pending-review"
+  /** The owner has confirmed it is the same product as a fed SKU, sold from a second URL: Google
+   *  gets one offer, under the other SKU's already-submitted id. */
+  | "duplicate"
   /** Deliberately submitted to Merchant Center by hand; feeding it too would duplicate the offer. */
   | "manual-submission";
 
@@ -154,19 +157,19 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "before feeding a fixed price.",
   },
 
-  /* Steel Portable Cabin (added 2026-09-04). Its six renders are clean — no baked-in text, logo
-   * or watermark — and its landing copy carries no ₹ figure, so it fails neither of those tests.
-   * It is held back for a different reason: at basePrice 440000 it is the SAME fixed offer as
-   * POC-PC-MSPC (the identical cabin sold under its material name), and submitting both would
-   * put two identical offers at ₹5,19,200 into Shopping from two URLs. Decide which of the two
-   * is the Shopping offer — or differentiate the configurations — then delete this entry.
-   * The page stays live, indexable and fully purchasable throughout. */
+  /* Steel Portable Cabin (added 2026-09-04). At basePrice 440000 it is the SAME fixed offer as
+   * POC-PC-MSPC (the identical cabin sold under its material name). Decided by the owner on
+   * 2026-12-04: "Steel Portable Cabin and MS Portable Cabin are the same product. Keep one
+   * Merchant offer and preserve the existing submitted offer ID where possible." The one offer is
+   * POC-PC-MSPC (already submitted), which now states this SKU's 20 × 10 × 8.5 ft build, so this
+   * entry STAYS: feeding both would put two identical ₹5,19,200 offers into Shopping from two
+   * URLs. The page stays live, indexable and fully purchasable. */
   "POC-PC-STEEL": {
-    category: "pending-review",
+    category: "duplicate",
     reason:
-      "duplicate of POC-PC-MSPC: same basePrice 440000 (₹5,19,200 incl. GST) and same cabin, fed "
-      + "from a second URL. Images and copy are feed-clean — pick ONE of the two SKUs for Shopping "
-      + "(or give them distinct priced configurations) and remove this entry.",
+      "same product as POC-PC-MSPC (owner, 2026-12-04): one Merchant offer is kept under the "
+      + "already-submitted id POC-PC-MSPC, which states the same 20 ft x 10 ft x 8.5 ft build at "
+      + "basePrice 440000 (₹5,19,200 incl. GST). Keep this entry while both pages are live.",
   },
 
   /* POC-PC-PORTA (Porta Cabin, 40 ft x 12 ft x 9 ft, ₹16,52,000 incl. GST) — TEMPORARY HOLD, owner

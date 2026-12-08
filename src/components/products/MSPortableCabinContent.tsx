@@ -31,12 +31,14 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 /* ── "STEEL PORTABLE CABIN": HISTORY AND THE CURRENT SPLIT ───────────────────────────────────
  * On 2026-09-04 /products/steel-portable-cabin was 301'd here (same material, same price) and this
  * page absorbed the phrase as a secondary keyword. On 2026-09-05 the owner RESTORED the steel page
- * as its own live product (id 46, POC-PC-STEEL); that redirect no longer exists. Since 2026-10-10
- * the two pages are differentiated by WHAT THEY SELL rather than by material: the steel page is the
- * standard 20 ft × 10 ft build sold as listed, this page is the same construction made to the
- * buyer's own size. The section and FAQ below say exactly that — the old "the same cabin" wording
- * told Google two indexable URLs were one product. The six owner-supplied renders stay here as
- * editorial figures.
+ * as its own live product (id 46, POC-PC-STEEL); that redirect no longer exists. From 2026-10-10
+ * the two pages were told apart by what they sold (steel page = the standard 20 × 10 ft build,
+ * this page = the same construction made to size). On 2026-12-04 the owner confirmed they are the
+ * SAME product: this page now sells that standard 20 ft × 10 ft × 8.5 ft build too, at the same
+ * price, and is the one listing submitted to Google Shopping (POC-PC-MSPC). Other sizes stay
+ * available as made-to-order work, quoted separately. Both URLs stay live (no redirect or canonical
+ * change without the owner's decision). The section and FAQ below say exactly that. The six
+ * owner-supplied renders stay here as editorial figures.
  *
  * The figures deliberately do NOT go into products.ts `images[]`: that array drives the gallery,
  * the OG image and the Merchant feed's <g:image_link> for a LIVE offer (POC-PC-MSPC). Changing
@@ -114,38 +116,39 @@ const keyFeatures = [
   },
 ];
 
+// The 20 × 10 × 8.5 ft card is the build sold at the fixed price (owner, 2026-12-04). It used to
+// appear twice (as "10’ x 20’" and "20’ x 10’", the same 200 sq ft footprint, one of them called
+// "luxury"); it is now one card that says it is the priced build. The others are made to order.
 const sizeExamples = [
   {
     size: "8’ x 20’ x 8.5’",
     area: "160 sq ft",
-    use: "2–4 person site office, QC room, or compact meeting space",
-  },
-  {
-    size: "10’ x 20’ x 8.5’",
-    area: "200 sq ft",
-    use: "Project manager office for 4–6 people with AC provision and optional attached toilet",
+    use: "Made to order: 2–4 person site office, QC room, or compact meeting space",
   },
   {
     size: "20’ x 10’ x 8.5’",
     area: "200 sq ft",
-    use: "Luxury office or premium staff accommodation cabin",
+    use: "The standard build sold on this page at the price shown: a project office for 4–6 people, a staff room or a security post",
   },
   {
     size: "40’ x 10’ x 8.5’",
     area: "400 sq ft",
-    use: "Large office, training room, or bunk house for 8–12 workers",
+    use: "Made to order: large office, training room, or bunk house for 8–12 workers",
   },
 ];
 
+// The priced 20 × 10 × 8.5 ft build, in the same words as its spec rows (products.ts id 11 = the
+// owner-supplied id 46 record). The old "50 mm PUF/glass wool" wall and "50 mm" roof rows
+// contradicted the listing's "30–50 mm glass wool or rock wool" (claims issue #107, M4b).
 const technicalSpecs = [
-  ["Frame material", "MS C-channel 75x40 mm or RHS 50x50x3 mm"],
-  ["Wall panels", "MS sheet (1.5–2 mm) + 50 mm PUF/glass wool insulation"],
-  ["Roof type", "Sloping MS roof with 50 mm insulation and EPDM waterproofing"],
-  ["Flooring", "18 mm cement board + 2 mm vinyl sheet"],
-  ["Windows", "Aluminium sliding 3’ x 4’ with tinted glass"],
-  ["Door", "MS flush door 3’ x 7’ with hardware"],
-  ["Electrical", "6–10 points per 200 sq ft, MCB board, LED lights"],
-  ["Paint system", "Epoxy zinc phosphate primer + PU top coat"],
+  ["Frame material", "Welded MS C-channel 75 × 40 mm or RHS 50 × 50 × 3 mm, galvanised C and Z purlins"],
+  ["Wall panels", "1.5–2 mm MS sheet outside, 30–50 mm glass wool or rock wool insulation, interior finish sheet"],
+  ["Roof type", "Sloping insulated MS roof with EPDM waterproofing"],
+  ["Flooring", "18 mm cement board base with 2 mm vinyl finish"],
+  ["Windows", "Aluminium sliding 3 × 4 ft, tinted glass, mosquito mesh on request"],
+  ["Door", "MS flush door 3 × 7 ft with lock, handle and stopper"],
+  ["Electrical", "6–10 points per 200 sq ft, concealed wiring, MCB board, LED lights, modular switches"],
+  ["Paint system", "Epoxy zinc phosphate primer + PU topcoat, in the colour of your choice"],
 ];
 
 const cabinTypes = [
@@ -191,7 +194,7 @@ const faqs = [
   },
   {
     q: "What sizes are commonly available?",
-    a: "Common sizes include 8x20 ft, 10x20 ft, 10x30 ft, and 40x10 ft. Custom lengths and widths are also possible depending on transport limitations and use case.",
+    a: "The cabin sold on this page at the fixed price is the standard 20 ft × 10 ft × 8.5 ft build. 8x20 ft, 10x30 ft and 40x10 ft cabins, and other lengths and widths within transport limits, are made to order and quoted separately.",
   },
   {
     q: "Are MS cabins better than GI or FRP cabins?",
@@ -205,13 +208,12 @@ const faqs = [
     q: "What information is needed for an accurate quote?",
     a: "You should share required size, quantity, usage type, occupancy, site location, timeline, duration of use, and any special needs like attached toilets, premium finishes, or extra insulation.",
   },
-  /* Kept from the period when the steel page redirected here. That page is live again
-   * (2026-09-05), so the answer now sends the buyer to the right listing instead of claiming two
-   * indexable URLs are one product. This array is rendered on the page AND emitted as the FAQPage
-   * schema, so the two always agree. */
+  /* The owner confirmed on 2026-12-04 that the Steel Portable Cabin and MS Portable Cabin are the
+   * same product, so the answer says so plainly. This array is rendered on the page AND emitted as
+   * the FAQPage schema, so the two always agree. */
   {
     q: "Is a steel portable cabin the same as an MS portable cabin?",
-    a: "MS stands for mild steel, so the two share the same welded frame and insulated panel system. On this site they are two different listings: the Steel Portable Cabin is our standard 20 ft × 10 ft build, sold as listed, while the MS Portable Cabin is the same construction built to your own size and layout.",
+    a: "Yes. MS stands for mild steel, and the Steel Portable Cabin and MS Portable Cabin pages sell the same cabin at the same price: our standard 20 ft × 10 ft × 8.5 ft build. Other sizes and layouts are made to order and quoted separately.",
   },
   {
     q: "Does a steel cabin get hot inside?",
@@ -262,36 +264,35 @@ export function MSPortableCabinContent() {
         </div>
       </section>
 
-      {/* Answers the first question a visitor arriving on "steel portable cabin" has — and, since
-          the steel page is a live product again (2026-09-05), tells them which of the two listings
-          they want. The sizes quoted are the two commerce records' own `size` fields. */}
+      {/* Answers the first question a visitor arriving on "steel portable cabin" has. The owner
+          confirmed on 2026-12-04 that the two listings are the same product, so it says so; the
+          size quoted is the commerce record's own `size` field (the same on both SKUs). */}
       <section className="space-y-6 rounded-3xl border border-border bg-secondary p-6 md:p-8">
         <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-          Steel Portable Cabin or MS Portable Cabin — Which Page Do You Need?
+          Steel Portable Cabin or MS Portable Cabin — Is There a Difference?
         </h2>
         <p className="leading-relaxed text-muted-foreground">
           If you searched for a <strong className="font-semibold text-foreground">steel portable
-          cabin</strong>, both pages describe the same construction: MS stands for mild steel, so
-          each is a welded mild steel frame carrying insulated steel wall and roof panels, built
-          complete in the factory and delivered ready to use. What differs is what each page sells.
-          The{" "}
+          cabin</strong>, it is the same cabin as this one: MS stands for mild steel, so it is a
+          welded mild steel frame carrying insulated steel wall and roof panels, built complete in the
+          factory and delivered ready to use. The{" "}
           <Link href="/products/steel-portable-cabin" className="font-medium text-accent underline-offset-4 hover:underline">
             Steel Portable Cabin
           </Link>{" "}
-          is our standard 20 ft × 10 ft build, priced and ready to order as listed. This MS
-          Portable Cabin page is the same construction made to your own size and layout.
+          page and this page sell the same standard 20 ft × 10 ft × 8.5 ft build at the same fixed
+          price.
         </p>
         <p className="leading-relaxed text-muted-foreground">
-          If the ready-made 20 × 10 ft unit suits your site, order it from the Steel Portable Cabin
-          page. If you need a different footprint, a partition layout or an attached toilet, stay
-          here and tell us the size. The wall-system choice — plain insulated MS sheet, galvanised
-          sheet for coastal humidity, or PUF sandwich panel for rooms that are air-conditioned all
-          day — applies to both and is compared further down the page.
+          If the standard 20 × 10 ft cabin suits your site, you can order it here. If you need a
+          different footprint, a partition layout or an attached toilet, tell us the size: those
+          cabins are made to order and quoted separately. Other wall systems — galvanised sheet for
+          coastal humidity, or PUF sandwich panel for rooms that are air-conditioned all day — are
+          made to order too, and are compared further down the page.
         </p>
         <Figure
           src="/images/products/steel-portable-cabin/steel-portable-cabin-front.webp"
-          alt="Steel portable cabin front elevation — welded MS frame, insulated walls, grilled sliding windows and a flush entrance door"
-          caption="A steel (MS) portable cabin as delivered — welded mild steel frame, insulated profiled walls, grilled sliding windows and a lockable flush door."
+          alt="Illustrative render of a dark grey steel portable cabin from the front, with a wood-finish door, two windows with steel grilles and outdoor wall lights"
+          caption="Illustrative render of a steel (MS) portable cabin, not a photograph of a delivered unit. The priced 20 × 10 ft build has an MS flush door and aluminium sliding windows (see the specifications)."
         />
       </section>
 
@@ -338,7 +339,7 @@ export function MSPortableCabinContent() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            "Thermal insulation: 25–50 mm glass wool or rock wool",
+            "Thermal insulation: 30–50 mm glass wool or rock wool",
             "Sound reduction for office and classroom comfort",
             "Steel doors with secure locking hardware",
             "Concealed wiring with modular switches and MCB boards",
@@ -351,7 +352,7 @@ export function MSPortableCabinContent() {
       <section className="space-y-6">
         <h2 className="text-2xl font-bold text-foreground sm:text-3xl">MS Portable Cabin Specifications (Standard Sizes & Materials)</h2>
         <p className="leading-relaxed text-muted-foreground">
-          Portable Office Cabin typically offers dimensions that balance usable floor area with transport practicality. Standard lengths usually include 8 ft, 10 ft, 20 ft, 30 ft, and 40 ft, with widths of 8 ft or 10 ft and an overall height close to 8.5 ft.
+          Portable Office Cabin typically offers dimensions that balance usable floor area with transport practicality. Standard lengths usually include 8 ft, 10 ft, 20 ft, 30 ft, and 40 ft, with widths of 8 ft or 10 ft and an overall height close to 8.5 ft. The cabin sold on this page at the fixed price is the 20 ft × 10 ft × 8.5 ft build; the other sizes are made to order and quoted separately.
         </p>
         <div className="grid gap-4 md:grid-cols-2">
           {sizeExamples.map((item) => (
@@ -382,8 +383,8 @@ export function MSPortableCabinContent() {
         <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Types of MS Portable Cabins Offered</h2>
         <Figure
           src="/images/products/steel-portable-cabin/steel-portable-cabin-ventilated-unit.webp"
-          alt="MS steel portable cabin in a two-tone site finish with louvred ventilation windows and a steel flush door"
-          caption="The same shell in a plainer site finish — louvred ventilation instead of glazing, for stores, plant rooms and worker accommodation."
+          alt="Illustrative render of a two-tone green and grey steel site cabin with louvred windows and a door, in a yard beside stacked containers"
+          caption="Illustrative render of a plainer site finish — louvred ventilation instead of glazing, made to order for stores, plant rooms and worker accommodation."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cabinTypes.map((item) => (
@@ -428,8 +429,8 @@ export function MSPortableCabinContent() {
         <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Design, Customisation and Interior Options</h2>
         <Figure
           src="/images/products/steel-portable-cabin/steel-portable-cabin-interior-office.webp"
-          alt="Interior of an MS steel portable cabin fitted out as a site office with desks, storage and LED lighting"
-          caption="The same shell fitted out inside — insulated lined walls, vinyl flooring, concealed wiring and LED lighting, handed over ready to occupy."
+          alt="Illustrative render of a steel portable cabin fitted out as an office, with desks, office chairs, a storage unit and grilled windows"
+          caption="Illustrative render of a cabin fitted out inside — lined walls, vinyl flooring, concealed wiring and LED lighting. Furniture is not part of the priced build."
         />
         <div className="grid gap-6 md:grid-cols-3">
           <div className="rounded-2xl border border-border bg-card p-5">
@@ -456,7 +457,7 @@ export function MSPortableCabinContent() {
           <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Price & Standard Cabin Types</h2>
         </div>
         <p className="leading-relaxed text-muted-foreground">
-          The MS portable cabin listed on this page is sold at the single price shown at the top, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode. The table below is a size reference for the standard cabin types we build — other sizes and finishes are made to order and quoted separately.
+          The MS portable cabin listed on this page is the standard 20 ft × 10 ft × 8.5 ft build (200 sq ft), sold at the single price shown at the top, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode. The table below is a size reference for the other cabin types we build — those sizes and finishes are made to order and quoted separately.
         </p>
         <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <table className="w-full text-sm">
@@ -482,8 +483,8 @@ export function MSPortableCabinContent() {
         <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Installation, Transport and Site Requirements</h2>
         <Figure
           src="/images/products/steel-portable-cabin/steel-portable-cabin-angled-exterior.webp"
-          alt="MS steel portable cabin angled exterior showing the full 20ft length, entrance door and external utility cabinet"
-          caption="Craned into place as one rigid unit — the corner lifting points are what let the same cabin move between sites for years."
+          alt="Illustrative render of the steel portable cabin at an angle, showing its full length, grilled windows, a small high window at one end and an equipment box"
+          caption="Illustrative render. The cabin is craned into place as one rigid unit — the corner lifting points are what let the same cabin move between sites for years."
         />
         <div className="grid gap-4 md:grid-cols-2">
           {[

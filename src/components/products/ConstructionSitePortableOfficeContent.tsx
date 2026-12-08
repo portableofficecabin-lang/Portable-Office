@@ -167,7 +167,8 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           <h3 className="font-display text-2xl font-bold text-foreground mb-5">Construction and materials</h3>
           <div className="space-y-4">
             {[
-              ["Structural frame", "IS-grade MS framework with multi-layer anti-corrosion primer and paint system, with hot-dip galvanizing optional for aggressive environments."],
+              /* "IS-grade" removed 2026-12-04: no record names the grade (docs/claims, IS/ISO-grade rows). */
+              ["Structural frame", "MS framework with multi-layer anti-corrosion primer and paint system, with hot-dip galvanizing optional for aggressive environments."],
               ["Wall and roof build-up", "PUF sandwich panels or insulated GI sheets for thermal and acoustic performance in Indian climate extremes."],
               ["Flooring", "Marine ply or cement board with vinyl, tiles, or anti-static finish depending on use."],
               ["Doors and windows", "Powder-coated steel or aluminium doors with UPVC or aluminium sliding windows and safety grills."],

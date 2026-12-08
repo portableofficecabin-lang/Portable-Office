@@ -327,7 +327,7 @@ export function OfficePortableCabinContent() {
             Construction & Materials
           </h2>
           <p className="text-muted-foreground">
-            Structural integrity starts with an IS-standard mild steel frame, welded joints, integrated lifting hooks, and pre-coated exterior sheets with insulated wall and roof systems. Marine plywood flooring and corrosion-resistant hardware improve durability in Indian conditions.
+            Structural integrity starts with a mild steel frame, welded joints, integrated lifting hooks, and pre-coated exterior sheets with insulated wall and roof systems. Marine plywood flooring and corrosion-resistant hardware improve durability in Indian conditions.
           </p>
           <div className="space-y-3">
             {[

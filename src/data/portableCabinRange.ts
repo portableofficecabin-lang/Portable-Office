@@ -81,12 +81,10 @@ export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, st
  * this price" instead of the commerce `size` text (id → why). Owner display rule, 2026-12-04.
  */
 export const UNCONFIRMED_SIZE: Readonly<Record<string, string>> = {
-  // MS Portable Cabin (POC-PC-MSPC, ₹5,19,200 incl. GST): its commerce size is "Custom sizes", its spec
-  // rows and feed item list four "popular sizes" (8x20, 10x20, 10x30, 40x10 ft), and its page FAQ
-  // (MSPortableCabinContent.tsx, 2026-10-10) calls it "the same construction built to your own size"
-  // while it sells one fixed price. The Steel Portable Cabin (id 46) at the same price is the standard
-  // 20 ft × 10 ft × 8.5 ft build and keeps its own card with that size.
-  "11": "MS record gives Custom sizes and four popular sizes, not the size ₹5,19,200 buys",
+  // Empty since 2026-12-04. The MS Portable Cabin (id 11) was listed here while its record said
+  // "Custom sizes". The owner then confirmed that MS and Steel Portable Cabin are the same product,
+  // and the MS record now states the priced 20 ft × 10 ft × 8.5 ft build (productCommerce.ts id 11),
+  // so its card shows that size. The display path stays for any future model whose size is open.
 };
 
 /**
@@ -114,9 +112,10 @@ export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
  * `material` text (id → why). The product page itself is unchanged.
  */
 export const UNCONFIRMED_CONSTRUCTION: Readonly<Record<string, string>> = {
-  // Staff Hutment (POC-LH-STAFF): the "IS 800" frame claim is unverified, and the records give only
-  // ranges (3–5 mm sections; 40–60 mm PUF or EPS panels; G, G+1 or G+2), not one priced build.
-  "22": "IS 800 claim unverified; frame, panel and storey configuration given only as ranges",
+  // Staff Hutment (POC-LH-STAFF): the records give only ranges (3–5 mm sections; 40–60 mm PUF or EPS
+  // panels; G, G+1 or G+2), not one priced build. The unverified "IS 800" claim was removed from the
+  // listing itself on 2026-12-04.
+  "22": "frame, panel and storey configuration given only as ranges",
 };
 
 export interface RangeModel {
