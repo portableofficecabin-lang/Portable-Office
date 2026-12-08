@@ -21,6 +21,7 @@ import { getBestProductImage } from "@/data/productImages";
 import { getImageSourceLabel, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
 import {
   getImageAltText,
+  getImageBadge,
   getImageCaption,
   getImageLabel,
   getProductGalleryFit,
@@ -883,7 +884,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 </Button>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {relatedRail.map((related) => (
+                {relatedRail.map((related) => {
+                  const tileImage = relatedImageFor(related);
+                  /* The tile badges its image as the product's own gallery does (getImageBadge); a
+                   * product with no exact photo badges any other image too. A badged tile image with
+                   * recorded alt text ("Concept view of …", "Reference image of …") uses it, so the
+                   * alt says what the badge says; any other tile keeps the generic alt. */
+                  const tileBadge =
+                    getImageBadge(tileImage) ??
+                    (!hasExactProductPhoto(related) && !isPhotoNoticeImage(tileImage)
+                      ? getImageSourceLabel(tileImage)
+                      : undefined);
+                  return (
                   <Link
                     key={related.id}
                     href={getProductDetailPath(related)}
@@ -891,15 +903,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   >
                     <div className="relative aspect-video bg-muted">
                       <Image
-                        src={relatedImageFor(related)}
-                        alt={`${getCommerce(related.id)?.h1Title || related.name} — ${related.category} by Portable Office Cabin`}
+                        src={tileImage}
+                        alt={
+                          (tileBadge && getImageAltText(tileImage)) ||
+                          `${getCommerce(related.id)?.h1Title || related.name} — ${related.category} by Portable Office Cabin`
+                        }
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover"
                       />
-                      {!hasExactProductPhoto(related) && !isPhotoNoticeImage(relatedImageFor(related)) && (
+                      {tileBadge && (
                         <span className="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                          {getImageSourceLabel(relatedImageFor(related))}
+                          {tileBadge}
                         </span>
                       )}
                     </div>
@@ -916,7 +931,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       </p>
                     </div>
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}

@@ -2,8 +2,9 @@ import { describe, it, expect } from "vitest";
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-import { productImageAltText, productImageLabels, productGalleryNotes, getImageAltText } from "./productImageCaptions";
+import { productImageAltText, productImageLabels, productGalleryNotes, getImageAltText, getImageBadge } from "./productImageCaptions";
 import {
+  CARD_IMAGE_DISCLOSURE,
   CONCEPT_VIEW_IMAGES,
   CONCEPT_VIEW_LABEL,
   PRODUCT_PHOTO_LABEL,
@@ -80,5 +81,28 @@ describe("product image registry", () => {
       expect({ file, exists: publicFiles.has(file) }).toEqual({ file, exists: true });
       expect(productImageAltText[file]?.startsWith("Concept view of ")).toBe(true);
     }
+  });
+
+  it("badges an image outside its gallery (related tiles, home cards) as its gallery does", () => {
+    // A labelled image keeps its gallery label, wherever its key is looked up from.
+    for (const [file, label] of Object.entries(productImageLabels)) {
+      expect({ file, badge: getImageBadge(`/images/products/${file}?v=2`) }).toEqual({ file, badge: label });
+    }
+    // A confirmed concept view is badged even where no gallery label is recorded for it.
+    for (const file of Object.keys(CONCEPT_VIEW_IMAGES)) {
+      expect({ file, badge: getImageBadge(`/images/${file}`) }).toEqual({ file, badge: CONCEPT_VIEW_LABEL });
+    }
+    // A card disclosure's label carries over; an unbadged card image (no label) stays unbadged.
+    for (const [file, d] of Object.entries(CARD_IMAGE_DISCLOSURE)) {
+      if (d.label) expect({ file, badge: getImageBadge(file) }).toEqual({ file, badge: productImageLabels[file] ?? d.label });
+    }
+    // An image whose recorded alt discloses it as a reference image is badged so; an alt that does
+    // not (e.g. the unbadged container-site-office-main.webp) gives no badge.
+    for (const [file, alt] of Object.entries(productImageAltText)) {
+      if (alt.startsWith("Reference image of ")) expect({ file, badge: getImageBadge(file) }).toEqual({ file, badge: REFERENCE_IMAGE_LABEL });
+    }
+    expect(getImageBadge("container-site-office-main.webp")).toBe(undefined);
+    expect(getImageBadge("vip-container-office-photos-to-follow.webp")).toBe(undefined);
+    expect(getImageBadge("")).toBe(undefined);
   });
 });

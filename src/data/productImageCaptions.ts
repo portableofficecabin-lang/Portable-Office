@@ -6,7 +6,10 @@ import {
   CARD_IMAGE_DISCLOSURE,
   CONCEPT_VIEW_LABEL,
   REFERENCE_IMAGE_LABEL,
+  getCardImageDisclosure,
   imageFileBasename,
+  isConceptViewImage,
+  isPhotoNoticeImage,
 } from "./productImageDisclosure";
 
 export const productImageCaptions: Record<string, string> = {
@@ -262,4 +265,22 @@ export function getImageAltText(imageUrl: string): string | undefined {
 export function getImageLabel(imageUrl: string): string | undefined {
   if (!imageUrl) return undefined;
   return productImageLabels[imageBasename(imageUrl)];
+}
+
+/**
+ * The badge for a product image shown OUTSIDE its own gallery (related-product tiles, home featured
+ * cards), so it reads the same as on its product page: the gallery label, else the card
+ * disclosure's label, else "Concept view" for a confirmed AI-generated image, else "Reference
+ * image" when its recorded alt text discloses it as one (galleries that say so in the alt and the
+ * page note rather than an on-image label). Undefined when none is recorded; a text-only notice
+ * image never carries one.
+ */
+export function getImageBadge(imageUrl: string): string | undefined {
+  if (!imageUrl || isPhotoNoticeImage(imageUrl)) return undefined;
+  return (
+    getImageLabel(imageUrl) ??
+    getCardImageDisclosure(imageUrl)?.label ??
+    (isConceptViewImage(imageUrl) ? CONCEPT_VIEW_LABEL : undefined) ??
+    (getImageAltText(imageUrl)?.startsWith(`${REFERENCE_IMAGE_LABEL} of `) ? REFERENCE_IMAGE_LABEL : undefined)
+  );
 }
