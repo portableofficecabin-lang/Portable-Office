@@ -342,7 +342,19 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
-    id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * ENQUIRY-ONLY FROM 2026-12-08 (owner, #430): no quotation, drawing or job card on file defines the
+     * ₹3,30,400 package (the 8 ft x 8 ft rental cabin is a different model), so "if the package remains
+     * unverified, make this Security Cabin enquiry-only". priceConfirmed is false, so isPurchasable()
+     * and feedEligible() both refuse this SKU: the page shows "Contact us for pricing" with WhatsApp and
+     * Call instead of a price and Add to Cart, its JSON-LD carries no offer, and a cart line saved
+     * earlier is never charged (Cart, Checkout and the Razorpay order route all price through
+     * computeTotals, which refuses it; the buyer removes it and pays for the rest). The SKU was already
+     * held out of the Merchant feed (merchantFeedPolicy.ts), so the feed does not change. basePrice is
+     * kept so the sale can be restored by setting priceConfirmed back to true, together with the
+     * verified size and fittings on the page, once a record defines the package.
+     */
+    id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Security Cabin",
     feedTitle: "Security Guard Cabin MS Steel Insulated for Gate & Watchman Posts | Portable Office Cabin",
     size: "Custom sizes", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",

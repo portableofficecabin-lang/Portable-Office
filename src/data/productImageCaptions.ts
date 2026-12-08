@@ -2,7 +2,7 @@
 // unique, keyword-rich alt/title text for each gallery image (server-rendered in
 // ProductDetailServer). Falls back to the generic product alt when not listed.
 
-import { CARD_IMAGE_DISCLOSURE, imageFileBasename } from "./productImageDisclosure";
+import { CARD_IMAGE_DISCLOSURE, RENDER_LABEL, imageFileBasename } from "./productImageDisclosure";
 
 export const productImageCaptions: Record<string, string> = {
   // Portable Cabin 40ft Bunkhouse
@@ -123,6 +123,15 @@ export const productImageAltText: Record<string, string> = {
     "Reference photo of a white and blue container office cabin with a door and three windows fitted with grilles",
   "container-office-cabin-interior-example.webp":
     "Reference photo of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
+  // Security Cabin (id 26): front, side and roof views supplied by the owner on 2026-12-08. Their
+  // source files carry OpenAI (ChatGPT) content credentials, so each alt says "Illustrative render"
+  // and names only what is visible: no size, material or included-fitting claims.
+  "security-cabin-front-elevation.webp":
+    "Illustrative render of a security cabin from the front, with a half-glazed door between a narrow window and a sliding window, cream upper walls, dark grey lower panels and an overhanging flat roof",
+  "security-cabin-side-elevation.webp":
+    "Illustrative render of the security cabin from the side, with a wide two-panel sliding window above a dark grey lower panel, under the overhanging flat roof",
+  "security-cabin-roof-top-view.webp":
+    "Illustrative render of the security cabin seen from directly above, showing its flat dark grey roof in three panels",
   // Site-office-container, portable-toilet and security-cabin card images (2026-11-27) — see
   // productImageDisclosure.ts; the same alt text is used on the category cards.
   ...Object.fromEntries(Object.entries(CARD_IMAGE_DISCLOSURE).map(([file, d]) => [file, d.alt])),
@@ -139,6 +148,10 @@ export const productImageLabels: Record<string, string> = {
   "container-office-3.webp": "Illustrative example",
   "container-office-4.webp": "Illustrative example",
   "container-office-5.webp": "Illustrative example",
+  // Security Cabin (id 26) front, side and roof views: generated images (see their alt text above).
+  "security-cabin-front-elevation.webp": RENDER_LABEL,
+  "security-cabin-side-elevation.webp": RENDER_LABEL,
+  "security-cabin-roof-top-view.webp": RENDER_LABEL,
   // Renders among the category card images (productImageDisclosure.ts).
   ...Object.fromEntries(
     Object.entries(CARD_IMAGE_DISCLOSURE).flatMap(([file, d]) => (d.label ? [[file, d.label]] : [])),
@@ -164,6 +177,10 @@ export const productGalleryNotes: Record<string, string> = {
   // supplied 2026-09-04", id 46), and every frame was checked by eye: all are 3D renders.
   "luxury-prefab-villa-g-1-floors":
     "All images on this page are illustrative design renders of the villa, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
+  // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
+  // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
+  "security-cabin":
+    "Your cabin’s size, windows, fittings and finish are confirmed in your written quotation.",
   // The renders show a wood-finish door, grilled windows and office furniture; the priced build has
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":

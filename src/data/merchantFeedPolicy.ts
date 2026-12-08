@@ -80,9 +80,16 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
     category: "image-policy",
     reason: "only image has an embedded 'MST' logo — supply a clean photo",
   },
+  /* POC-SC-SECAB: held for review, no longer for its image (owner, 2026-12-08, #430). No quotation,
+   * drawing or job card defines the sale package, so the page is enquiry-only (priceConfirmed: false
+   * in productCommerce.ts) and feedEligible() refuses it as well. The old reason (baked-in "SECURITY"
+   * text and a logo) described an earlier image, not the current one; a clean photo alone does not
+   * release it. */
   "POC-SC-SECAB": {
-    category: "image-policy",
-    reason: "only image has 'SECURITY' text + a logo baked in — supply a clean photo",
+    category: "pending-review",
+    reason:
+      "held until the exact sale configuration and matching camera photos are verified (owner, 2026-12-08). "
+      + "Then restore priceConfirmed with the verified package and lift this hold only with Merchant approval",
   },
   "POC-VIP-40": {
     category: "image-policy",
