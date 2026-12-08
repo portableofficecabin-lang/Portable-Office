@@ -1922,12 +1922,14 @@ export const products: Product[] = [
       "Attached washroom & pantry — self-contained configurations on request",
       "Branding-ready exterior — wrapped or painted in your company colours",
     ],
+    // No photograph of this product exists yet (owner, 2026-12-04). The five "MODU-L" renders that
+    // were here showed another company's branding on a smaller unit, and this product is built
+    // in-house, so they are no longer shown. Their files stay in public/images/products/
+    // vip-container-office/. Until original camera photographs of a finished 40 x 14 ft unit are
+    // supplied, the page shows a text-only notice; productImageDisclosure.ts lists id 41 so no
+    // image is published as this product's photo (JSON-LD, og:image, cart thumbnail).
     images: [
-      "/images/products/vip-container-office/vip-container-office.webp",
-      "/images/products/vip-container-office/vip-container-office-exterior.webp",
-      "/images/products/vip-container-office/vip-container-office-entrance.webp",
-      "/images/products/vip-container-office/vip-container-office-side.webp",
-      "/images/products/vip-container-office/vip-container-office-interior.webp",
+      "/images/products/vip-container-office-photos-to-follow.webp",
     ],
     price: 800000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
