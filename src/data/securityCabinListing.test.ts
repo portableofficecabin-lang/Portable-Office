@@ -53,7 +53,7 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     expect(xml).not.toContain(SKU);
   });
 
-  it("its Product JSON-LD carries no offer, price or availability", () => {
+  it("its structured data carries no offer, price or availability (a Service node, as on every unpriced quote-only page)", () => {
     const ld = generateProductStructuredData({
       id: ID,
       name: getCommerce(ID)!.h1Title ?? secab.name,
@@ -61,6 +61,8 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
       sku: SKU,
       slug: getProductDetailPath(secab).replace(/^\/products\//, ""),
     }) as Record<string, unknown>;
+    // With no offer and no reviews the builder emits schema.org Service, not a Product node.
+    expect(ld["@type"]).toBe("Service");
     expect(ld.offers).toBeUndefined();
     expect(JSON.stringify(ld)).not.toMatch(/"price"|"availability"|330400|280000/);
   });
