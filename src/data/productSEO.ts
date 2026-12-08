@@ -189,7 +189,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // MS Container Office Cabin — INTENT: Mild-steel material variant (heavy-duty)
   "20": {
     title: "MS Container Office Cabin | Portable Office Cabin",
-    description: "Heavy-duty MS (mild steel) container office cabin with ISMB frame, 40–60mm insulation & corrugated cladding. Built for monsoons & repeat relocation. Buy online.",
+    description: "Heavy-duty MS (mild steel) container office cabin with ISMB frame, insulated walls & corrugated cladding. Size, fittings & price confirmed in a written quote.",
     keywords: "MS container office cabin, mild steel container office, heavy duty container office cabin, ISMB frame office cabin, corrugated steel office cabin India, MS office cabin price",
   },
   // Office Portable Cabin
@@ -225,7 +225,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Security Cabin
   "26": {
     title: "Portable Security Guard Cabin | Portable Office Cabin",
-    description: "Portable security & guard cabin in MS steel with PUF insulation. Police, toll & gate booths with pan-India dispatch in 7–15 working days. Price incl. GST, buy online.",
+    description: "MS steel security & guard cabin with PUF insulation for gate & watchman posts, made to order. Size, fittings & price confirmed in your written quotation.",
     keywords: "security cabin, portable security cabin, security guard cabin, watchman cabin, GI security cabin, FRP security cabin, MS security cabin, steel security cabin, portable guard cabin, gate security cabin, toll booth cabin, police booth cabin, security cabin price, security cabin manufacturer India",
   },
   // Cabins in Office

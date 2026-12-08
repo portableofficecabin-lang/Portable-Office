@@ -80,7 +80,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     });
   });
 
-  it("the 10 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
+  it("the 9 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
     // Every id maps to the SKU named beside it.
     for (const [id, sku] of Object.entries(CONFIRM_CONFIGURATION)) {
       expect({ id, sku: products.find((p) => p.id === id)?.sku }).toEqual({ id, sku });
@@ -88,9 +88,12 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     const flagged = models.filter((m) => m.confirmConfiguration).map((m) => m.sku).sort();
     expect(flagged).toEqual([
       "POC-LH-STAFF", "POC-LH-WORKER", "POC-PC-CABPORT", "POC-PC-OFFICE", "POC-PC-PPCB", "POC-PC-PREFAB",
-      "POC-SC-SECAB", "POC-SOC-CSPO", "POC-SOC-MFR", "POC-SOC-SPOC",
+      "POC-SOC-CSPO", "POC-SOC-MFR", "POC-SOC-SPOC",
     ]);
-    // WA-G1 is enquiry-only (#431): listed in CONFIRM_CONFIGURATION but priced on quotation, so not flagged.
+    // Security Cabin (#430) and Workmen Accommodation (#431) are enquiry-only: listed in
+    // CONFIRM_CONFIGURATION but priced on quotation, so not flagged.
+    const secab = models.find((m) => m.sku === "POC-SC-SECAB")!;
+    expect({ price: secab.price, confirmConfiguration: secab.confirmConfiguration }).toEqual({ price: null, confirmConfiguration: false });
     const waG1 = models.find((m) => m.sku === "POC-WA-G1")!;
     expect({ price: waG1.price, confirmConfiguration: waG1.confirmConfiguration }).toEqual({ price: null, confirmConfiguration: false });
     for (const m of models.filter((x) => x.confirmConfiguration)) {
@@ -113,8 +116,8 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       const expected = isOutrightSale(m.id) ? sellPrice(c.basePrice) : null;
       expect({ sku: m.sku, price: m.price }).toEqual({ sku: m.sku, price: expected });
     }
-    // Workmen Accommodation is enquiry-only from 2026-12-08 (#431).
-    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-CCR-CUSTOM", "POC-WA-G1"]);
+    // Security Cabin (#430) and Workmen Accommodation (#431) are enquiry-only from 2026-12-08.
+    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM", "POC-WA-G1"]);
   });
 
   it("names, sizes and builds come from the commerce record, and each card links to the model's existing page", () => {

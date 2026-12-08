@@ -176,7 +176,7 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       image,
       imageAlt: isVerifiedPhoto
         ? (disclosureAlt ?? `Photograph of the ${name}`)
-        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example) of /, "")}` : ""}`,
+        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example|image) of /, "")}` : ""}`,
       imageLabel: isVerifiedPhoto ? undefined : EXAMPLE_LABEL,
     });
   }

@@ -1135,17 +1135,23 @@ export const products: Product[] = [
     description: "Purpose-built MS container office cabin for Indian projects with insulated walls, office-ready electricals, strong mild steel construction, and quick relocation for site offices, industrial blocks, schools, and petrol bunks.",
     shortDescription: "Purpose-built mild steel office cabin for fast deployment and repeat relocation",
     specifications: [
-      { label: "Popular Sizes", value: "10x10 ft, 10x15 ft, 10x20 ft, 20x10 ft, 10x30 ft, 10x40 ft" },
+      // Owner, 2026-12-04 (#426): the generic "Popular Sizes" list (10x10 to 10x40 ft) is replaced
+      // while this listing is enquiry-only: no size is stated until the outside dimensions are verified.
+      { label: "Sizes", value: "Dimensions confirmed in your quotation." },
       { label: "Frame", value: "Heavy-duty MS sections using ISMB / ISMC profiles" },
       { label: "Walls", value: "MS or GI corrugated sheets with 40–60 mm insulation" },
       { label: "Roof", value: "Sloped double-skin roof with waterproof coating" },
       { label: "Flooring", value: "MS chequered base with 18 mm marine plywood and vinyl finish" },
       { label: "Electrical", value: "Concealed copper wiring, MCB board, LED lights, sockets, AC points" },
       { label: "Openings", value: "Powder-coated steel or aluminium windows with safety grills" },
-      { label: "Configuration", value: "15ft x 10ft (this listing); other sizes on quotation" },
+      // 2026-12-04 (owner): enquiry-only until the outside dimensions and fittings are verified
+      // (productCommerce.ts). Only verified dimensions may be stated here; the 15ft x 10ft pinned in
+      // 2026-07 is not confirmed by any measurement, drawing or quotation on file.
+      { label: "Configuration", value: "Size and fittings confirmed in your written quotation" },
     ],
     features: [
-      "Ready-to-use delivery with flooring and basic electricals included",
+      // Owner, 2026-12-04 (#426): no fittings are stated as included until they are verified.
+      "Flooring and electrical options can be specified in your quotation.",
       "Built for monsoons, heat, and frequent project relocation",
       "Custom layouts for offices, meeting rooms, pantries, and attached toilets",
       "Pan-India transport and hydra crane installation support",
@@ -1156,7 +1162,7 @@ export const products: Product[] = [
     // interior second, then the other exterior views and the roof. The original "MST" render was
     // removed from the gallery on the owner's instruction (it still illustrates the content section).
     // 2026-12-03 (owner): real photographs, shown as reference photos — "Reference photo" alts and one
-    // gallery note that the cabin shown may differ in size and layout from the 15 ft x 10 ft unit
+    // gallery note that the cabin shown may differ in size and layout from the cabin quoted
     // (productImageCaptions.ts); displayed whole (productGalleryFit "contain"). The first image is
     // also the JSON-LD, OG and product-card image. This SKU stays OUT of the Merchant feed
     // (merchantFeedPolicy.ts) until the owner confirms the photos show the exact unit sold or
@@ -1344,30 +1350,44 @@ export const products: Product[] = [
     name: "Security Cabin",
     category: "Security Cabins",
     categorySlug: "security-cabins",
-    description: "Complete range of portable security cabins including MS, GI, FRP, ACP, PVC, PUF, and steel variants. Engineered for durability, weather resistance, quick installation, and minimal maintenance. Available in sizes from 3'×3' compact kiosks to 10'×8' multi-person cabins with pan-India delivery.",
-    shortDescription: "Portable security guard & watchman cabins — MS, GI, FRP, ACP, PVC, PUF & steel variants for all sites",
+    /* Owner, 2026-12-08 (#430): ENQUIRY-ONLY. No quotation, drawing or job card on file defines the
+     * ₹3,30,400 package (the 8 ft × 8 ft rental cabin is a different model, owner 2026-12-04), so this
+     * listing is not sold online (productCommerce.ts, priceConfirmed false) and states no size, no
+     * included fittings and no price: all three are confirmed in the buyer's written quotation. It
+     * states only its record's material, and lists every other build and fitting as an option. Only
+     * verified dimensions and fittings come back here, with the online price, once a record defines them. */
+    description: "Portable security guard cabin in MS steel with PUF insulation, for gate and watchman posts. Made to order: its size, fittings and price are confirmed in your written quotation. Call or WhatsApp us with your site, the number of guards and the fittings you need. GI, FRP, ACP and PVC builds, custom layouts and branding are also available.",
+    shortDescription: "MS steel security guard cabin with PUF insulation for gate & watchman posts; size, fittings and price confirmed in your written quotation",
     specifications: [
-      { label: "Materials", value: "MS, GI, FRP, ACP, PVC, PUF, Steel" },
-      { label: "Size Range", value: "3'×3' kiosks to 10'×8' multi-person" },
-      { label: "Wall Insulation", value: "40–60mm PUF/glass wool/mineral wool" },
-      { label: "Flooring", value: "18mm plywood with FRP/vinyl coating" },
-      { label: "Windows", value: "Powder-coated aluminum/UPVC sliding with grill" },
-      { label: "Electrical", value: "MCB protection, LED lighting, AC provision" },
-      { label: "Dispatch Time", value: "7–15 working days (standard sizes bought online)" },
+      { label: "Material", value: "MS steel with PUF insulation" },
+      { label: "Size", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
+      { label: "Price", value: "Confirmed in your written quotation" },
+      { label: "Flooring Options", value: "18mm plywood with FRP or vinyl coating" },
+      { label: "Window Options", value: "Powder-coated aluminium or UPVC sliding, with grill" },
+      { label: "Electrical Options", value: "MCB protection, LED lighting, AC provision" },
+      { label: "Other Builds", value: "GI, FRP, ACP and PVC cabins, glass wool or mineral wool insulation, custom layouts" },
+      { label: "Dispatch Time", value: "7–15 working days" },
     ],
     features: [
-      "MS, GI, FRP, ACP, PVC, PUF & steel options for every budget",
-      "Insulated wall panels (40–60mm) for weather protection",
-      "Ergonomic writing counter and 3-side visibility windows",
-      "Anti-skid flooring with FRP coating",
-      "Pre-wired electrical with MCB protection and AC provision",
-      "Forklift pockets and lifting hooks for easy relocation",
-      "Powder-coated exterior",
-      "Custom branding, corporate colours, and logo panels",
-      "Police booth, toll booth, and container office variants",
+      "MS steel security guard cabin with PUF insulation",
+      "Made to order: size, fittings and price confirmed in your written quotation",
+      "Fitting options: writing counter, sliding windows, plywood floor with FRP or vinyl coating, MCB electrics, LED lighting and AC provision",
+      "Custom options: branding and corporate colours, other layouts, GI, FRP, ACP and PVC builds",
+      "Police booth, toll booth and container office variants",
+      "Transport and optional on-site installation quoted for your delivery location",
       "Pan-India delivery; dispatched within 7–15 working days",
     ],
-    images: [],
+    /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
+     * The front, side and roof views were supplied by the owner on 2026-12-08; their source files
+     * carry OpenAI (ChatGPT) content credentials, so each is labelled "Illustrative render" and its
+     * alt text says so (productImageCaptions.ts). */
+    images: [
+      "/images/products/security-cabin-residential-gate.webp",
+      "/images/products/security-cabin-front-elevation.webp",
+      "/images/products/security-cabin-side-elevation.webp",
+      "/images/products/security-cabin-roof-top-view.webp",
+    ],
     price: 280000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
@@ -1928,12 +1948,14 @@ export const products: Product[] = [
       "Attached washroom & pantry — self-contained configurations on request",
       "Branding-ready exterior — wrapped or painted in your company colours",
     ],
+    // No photograph of this product exists yet (owner, 2026-12-04). The five "MODU-L" renders that
+    // were here showed another company's branding on a smaller unit, and this product is built
+    // in-house, so they are no longer shown. Their files stay in public/images/products/
+    // vip-container-office/. Until original camera photographs of a finished 40 x 14 ft unit are
+    // supplied, the page shows a text-only notice; productImageDisclosure.ts lists id 41 so no
+    // image is published as this product's photo (JSON-LD, og:image, cart thumbnail).
     images: [
-      "/images/products/vip-container-office/vip-container-office.webp",
-      "/images/products/vip-container-office/vip-container-office-exterior.webp",
-      "/images/products/vip-container-office/vip-container-office-entrance.webp",
-      "/images/products/vip-container-office/vip-container-office-side.webp",
-      "/images/products/vip-container-office/vip-container-office-interior.webp",
+      "/images/products/vip-container-office-photos-to-follow.webp",
     ],
     price: 800000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
