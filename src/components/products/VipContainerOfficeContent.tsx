@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { getCommerce, isPurchasable, priceUnitSuffix } from "@/data/productCommerce";
+import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import {
   Sparkles, ShieldCheck, HardHat, Building2, Megaphone, Factory, PartyPopper,
   CheckCircle2, Phone, MessageCircle, ChevronRight, Truck, IndianRupee,
@@ -21,6 +23,17 @@ const CONTACT = {
   email: "sales@portableofficecabin.com",
 };
 
+/**
+ * This page's listed price as displayed ("₹9,44,000"): read from the commerce record with the same
+ * GST rounding as the buy box, cart, checkout and Product JSON-LD, never typed by hand. Undefined if
+ * the product ever stops being purchasable, so the FAQ then names no price.
+ */
+const VIP_LISTED_PRICE: string | undefined = (() => {
+  const commerce = getCommerce("41");
+  if (!commerce || !isPurchasable("41")) return undefined;
+  return `${formatINR(sellPrice(commerce.basePrice))}${priceUnitSuffix("41")}`;
+})();
+
 export const VIP_FAQS: { question: string; answer: string }[] = [
   {
     question: "What is a VIP container office?",
@@ -34,8 +47,10 @@ export const VIP_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Is the VIP container office air-conditioned?",
-    answer:
-      "Yes. Split air conditioning is fitted as standard, along with insulation for year-round comfort.",
+    // Owner, 2026-12-04: the split AC is included in the listed price; executive furniture is a paid add-on.
+    answer: VIP_LISTED_PRICE
+      ? `Yes. Split air conditioning is fitted as standard and included in the listed price of ${VIP_LISTED_PRICE} (inclusive of 18% GST), along with insulation for year-round comfort. Executive furniture is available as a paid add-on.`
+      : "Yes. Split air conditioning is fitted as standard and included in the listed price, along with insulation for year-round comfort. Executive furniture is available as a paid add-on.",
   },
   {
     question: "Can the VIP container office be customised?",
@@ -93,7 +108,7 @@ const COMPARISON = [
   { aspect: "Interiors", standard: "Functional", vip: "Premium finish & false ceiling" },
   { aspect: "Climate control", standard: "AC-ready", vip: "Split AC fitted" },
   { aspect: "Windows", standard: "Standard", vip: "Large glass / glass façade" },
-  { aspect: "Furniture", standard: "Optional / basic", vip: "Executive options included" },
+  { aspect: "Furniture", standard: "Optional / basic", vip: "Executive furniture available" },
   { aspect: "Look & feel", standard: "Utilitarian", vip: "Modern & professional" },
 ];
 
@@ -196,9 +211,6 @@ export function VipContainerOfficeContent() {
             </p>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground mt-4">
-          Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
-        </p>
       </section>
 
       {/* Process */}
@@ -256,7 +268,7 @@ export function VipContainerOfficeContent() {
       <section className="bg-gradient-to-br from-primary via-primary/95 to-secondary text-primary-foreground rounded-3xl p-8 lg:p-12 text-center">
         <h2 className="font-display text-2xl sm:text-3xl font-bold mb-4">Ready for Your VIP Container Office?</h2>
         <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-7">
-          Get a fully furnished, air-conditioned, premium workspace delivered to your site — without the cost and delay of construction. Portable Office Cabin builds VIP container offices that make the right impression.
+          Get a premium, insulated workspace delivered to your site — without the cost and delay of construction. Portable Office Cabin builds VIP container offices that make the right impression.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a href={`tel:${CONTACT.tel}`} className="inline-flex items-center gap-2 bg-white text-primary font-bold px-6 py-3 rounded-full hover:bg-white/90 transition-colors">

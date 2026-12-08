@@ -53,19 +53,37 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Illustrative example of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
     label: EXAMPLE_LABEL,
   },
+  // VIP Container Office (id 41). A text-only notice, not a picture of any unit: the five "MODU-L"
+  // renders it replaces showed another company's branding, and the owner confirmed on 2026-12-04
+  // that this product is built in-house. It carries no label because it shows no product at all.
+  "vip-container-office-photos-to-follow.webp": {
+    alt: "VIP Container Office: photographs of the finished unit to follow. Built in-house by Portable Office Cabin.",
+  },
 };
 
 /**
+ * Text-only NOTICE images that stand in a gallery or card slot while a product has no photograph
+ * at all. They show no product, so no "Illustrative example" badge is drawn over them.
+ */
+const PHOTO_NOTICE_IMAGES = new Set<string>(["vip-container-office-photos-to-follow.webp"]);
+
+/** True for a text-only notice image (by file basename), which must never be labelled as an example. */
+export function isPhotoNoticeImage(imageUrl: string | null | undefined): boolean {
+  return !!imageUrl && PHOTO_NOTICE_IMAGES.has(imageFileBasename(imageUrl));
+}
+
+/**
  * Products with NO photograph of the unit actually sold (owner, 2026-12-01). Their pages show
- * labelled illustrative examples only, and NO image is published as the product's own photo:
- * not in the Product / ProductGroup JSON-LD, not as og:image / twitter:image, and not as the cart
- * thumbnail. The Merchant feed holds them out separately (merchantFeedPolicy.ts). Keyed by the
- * catalogue id and the SKU, as productImages.ts is.
+ * labelled illustrative examples (or a text-only notice) only, and NO image is published as the
+ * product's own photo: not in the Product / ProductGroup JSON-LD, not as og:image / twitter:image,
+ * and not as the cart thumbnail. The Merchant feed holds them out separately
+ * (merchantFeedPolicy.ts). Keyed by the catalogue id and the SKU, as productImages.ts is.
  *
  * POC-CO-GEN leaves this list only when the owner supplies a verified photograph of the actual
- * 25 ft x 14 ft MS steel unit.
+ * 25 ft x 14 ft MS steel unit. POC-VIP-40 (id 41) leaves it only with original camera photographs
+ * of a finished in-house 40 x 14 ft VIP unit and verified dimensions (owner, 2026-12-04).
  */
-const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN"]);
+const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN", "41", "POC-VIP-40"]);
 
 /** False when the product has no photograph of the unit sold, so no image may stand for it. */
 export function hasExactProductPhoto(product: { id: string; sku?: string | null }): boolean {
