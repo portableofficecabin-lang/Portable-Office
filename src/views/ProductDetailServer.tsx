@@ -12,6 +12,7 @@ import type { ProductReview } from "@/components/products/ProductReviews";
 import { ProductRatingSummary } from "@/components/products/ProductRatingSummary";
 import type { RatingSummary } from "@/lib/reviews/summary";
 import {
+  getProductById,
   getProductBySlug,
   getProductDetailPath,
   getProductSlug,
@@ -27,7 +28,7 @@ import {
   getProductGalleryNote,
 } from "@/data/productImageCaptions";
 import { getProductApplication } from "@/data/productApplications";
-import { getCommerce, hasGenuineSalePrice, isPurchasable } from "@/data/productCommerce";
+import { getCommerce, hasGenuineSalePrice, isPurchasable, offerProductIdFor } from "@/data/productCommerce";
 import { brandRowLabel } from "@/data/productIdentifiers";
 import { getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
 import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
@@ -157,8 +158,16 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   // sold. `purchasable` is the SINGLE predicate that gates the fixed price shown below, the
   // Add to Cart CTA and the JSON-LD `offers` block, so the three can never disagree.
   const commerce = getCommerce(product.id);
-  const purchasable = isPurchasable(product.id);
-  const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
+  // The offer this page sells. It is the product itself, except on a location page that sells
+  // another product's offer (offerProductIdFor: the Peenya page sells Cargo Container for Sale).
+  // There the price, the buy buttons, the SKU label and the dispatch line are that product's, so
+  // the cart, checkout and Razorpay charge exactly what its own page shows. The H1, copy, spec
+  // chips and JSON-LD stay this page's own (the JSON-LD of a location page carries no offer).
+  const offerProductId = offerProductIdFor(product.id);
+  const offerCommerce = getCommerce(offerProductId);
+  const offerProduct = offerProductId !== product.id ? getProductById(offerProductId) : undefined;
+  const purchasable = isPurchasable(offerProductId);
+  const sellingPrice = offerCommerce ? sellPrice(offerCommerce.basePrice) : undefined;
 
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
@@ -197,7 +206,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    */
   const contentOffer =
     purchasable && commerce && sellingPrice !== undefined
-      ? { productId: product.id, sellPriceInr: sellingPrice, name: commerce.h1Title }
+      ? { productId: offerProductId, sellPriceInr: sellingPrice, name: commerce.h1Title }
       : undefined;
 
   // The <h1> is the commerce catalog's short, clean product name. getProductH1() still drives
@@ -213,8 +222,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   // in India, a misleading advertisement under the CPA). The saving is COMPUTED from the two
   // real numbers; no promotional copy is asserted.
   const compareAtPrice =
-    commerce && hasGenuineSalePrice(commerce) && commerce.compareAtBasePrice !== undefined
-      ? sellPrice(commerce.compareAtBasePrice)
+    offerCommerce && hasGenuineSalePrice(offerCommerce) && offerCommerce.compareAtBasePrice !== undefined
+      ? sellPrice(offerCommerce.compareAtBasePrice)
       : undefined;
   const savePercent =
     compareAtPrice !== undefined && sellingPrice !== undefined && compareAtPrice > sellingPrice
@@ -465,7 +474,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   {product.category.toUpperCase()}
                 </Link>
                 <span className="text-xs text-muted-foreground font-mono bg-muted px-3 py-1 rounded-full">
-                  SKU: {product.sku}
+                  SKU: {offerProduct && offerCommerce ? offerCommerce.sku : product.sku}
                 </span>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4">
@@ -602,6 +611,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                     Transport &amp; installation charges calculated at checkout based on delivery
                     pincode.
                   </p>
+                  {/* A location page selling another product's offer says so, because the cart
+                      and checkout show that product's name. */}
+                  {offerProduct && offerCommerce && (
+                    <p className="text-sm text-muted-foreground mt-3">
+                      Bought online as our{" "}
+                      <Link href={getProductDetailPath(offerProduct)} className="text-accent hover:underline">
+                        {offerCommerce.h1Title}
+                      </Link>{" "}
+                      listing (SKU {offerCommerce.sku}): the same item at the same price. Your cart
+                      and checkout show it under that name.
+                    </p>
+                  )}
                 </div>
               ) : commerce?.showIndicativePrice ? (
                 /* QUOTE-ONLY, but the owner has supplied an indicative project price.

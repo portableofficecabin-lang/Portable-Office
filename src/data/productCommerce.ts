@@ -153,6 +153,17 @@ export interface ProductCommerce {
 
   /** Why a SKU is not sellable. Surfaced in reviews and the admin. */
   note?: string;
+
+  /**
+   * LOCATION PAGES ONLY (kind "location"): the Product.id of the catalogue product whose OFFER
+   * this page sells. The page keeps its own URL, H1, copy and spec chips, but its price, Buy Now /
+   * Add to Cart and dispatch line are that product's, so a purchase made here is the very same
+   * SKU, price, cart line, checkout total and Razorpay order as on that product's own page.
+   * The location row itself stays unsellable: it is never in the cart, never an Offer in JSON-LD
+   * and never in the Merchant feed, so the item has exactly one offer. Resolve it with
+   * offerProductIdFor(); never read a price from a location row.
+   */
+  sellsProductId?: string;
 }
 
 /** Everything on this site is manufactured and sold by one brand. */
@@ -716,17 +727,22 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    // basePrice 139830.51 is deliberately fractional: it is the ONLY value whose sellPrice()
-    // rounds to exactly ₹1,65,000 incl. GST — the final price the owner supplied. Every
-    // customer surface derives from sellPrice(), so the fraction never leaks.
-    id: "34", sku: "POC-SC-PNYA", basePrice: 139830.51, priceConfirmed: true, kind: "product", inStock: true,
+    // PEENYA LOCATION PAGE: it sells POC-CC-FS's offer (owner, 2026-12-08, option B in PR #432).
+    // No stock record, inspection report or warranty term told this listing (then ₹1,65,000) apart
+    // from Cargo Container for Sale (POC-CC-FS, ₹1,47,500, the Merchant feed item): both are one
+    // used, cargo-worthy 20 ft container on the same delivery terms. The page stays for local
+    // buyers, and a purchase made from it is POC-CC-FS at its own price (sellsProductId).
+    // This SKU is no longer sold on its own: kind "location", priceConfirmed false, basePrice 0.
+    // Its former basePrice 139830.51 (₹1,65,000 incl. GST) is retired and must not come back.
+    id: "34", sku: "POC-SC-PNYA", basePrice: 0, priceConfirmed: false, kind: "location", inStock: true,
+    sellsProductId: "17",
     h1Title: "Used 20 ft Shipping Container (Cargo-Worthy)",
     feedTitle: "Used 20 ft Cargo-Worthy Shipping Container | Portable Office Cabin",
     size: "20 ft", material: "Corten Steel, Marine Plywood Floor", bestFor: "Storage & Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
     // 2026-12-04: the size chip read "20ft / 40ft", but the price buys the unit the H1 names (owner,
     // Aug 2026): one used, cargo-worthy 20 ft container. 40 ft and high-cube units are quoted
-    // separately. Display only: price, purchasability and the feed hold are unchanged.
+    // separately. Display only: the chips describe the same unit POC-CC-FS sells.
     extraSpecs: [{ label: "Condition", value: "Used, cargo-worthy" }],
   },
 
@@ -820,6 +836,25 @@ export function getCommerce(productId: string): ProductCommerce | undefined {
 export function isPurchasable(productId: string): boolean {
   const c = BY_ID.get(productId);
   return !!c && c.kind === "product" && c.priceConfirmed && c.inStock;
+}
+
+/**
+ * The product id whose OFFER a page or card sells: the id every price, Buy Now / Add to Cart
+ * button, cart line and price list must use.
+ *
+ * Every product maps to itself, except a location page that sells another product's offer
+ * (sellsProductId — today only the Peenya page, id 34 → Cargo Container for Sale, id 17). That
+ * page maps to the product it sells, while that product is purchasable. If it ever is not, the
+ * location page maps to itself and, being kind "location", shows no price and no cart button: it
+ * can never fall back to a price of its own.
+ *
+ * NOT for the Product JSON-LD offer or the Merchant feed: those stay on the offer's own page,
+ * keyed by its own id, so one item never carries two offers.
+ */
+export function offerProductIdFor(productId: string): string {
+  const c = BY_ID.get(productId);
+  const target = c?.kind === "location" ? c.sellsProductId : undefined;
+  return target && target !== productId && isPurchasable(target) ? target : productId;
 }
 
 /** What the money on a SKU actually means. Absent = "outright". */

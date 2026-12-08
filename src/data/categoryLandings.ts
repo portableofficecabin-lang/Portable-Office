@@ -30,7 +30,7 @@
  */
 
 import { getProductDetailPath, type Category, type Product } from "@/data/products";
-import { getCommerce, isOutrightSale, isPurchasable, priceUnitSuffix, isRentalPrice } from "@/data/productCommerce";
+import { getCommerce, isOutrightSale, isPurchasable, offerProductIdFor, priceUnitSuffix, isRentalPrice } from "@/data/productCommerce";
 import { cityPageBySlug } from "@/data/cityPages";
 import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES, type ShippingZone } from "@/data/shippingZones";
 import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
@@ -1150,8 +1150,12 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
       const c = getCommerce(p.id);
       const size = c?.size || p.specifications?.find((s) => /^(dimensions?|size)/i.test(s.label))?.value || "—";
       const areaSpec = p.specifications?.find((s) => AREA_SPEC.test(s.label.trim()))?.value;
-      const purchasable = isPurchasable(p.id) && !!c;
-      const price = purchasable ? sellPrice(c.basePrice) : undefined;
+      // The money is the offer the page sells: the product itself, or, for a location page that
+      // sells another product's offer (offerProductIdFor), that product's price.
+      const offerId = offerProductIdFor(p.id);
+      const offer = getCommerce(offerId);
+      const purchasable = isPurchasable(offerId) && !!offer;
+      const price = purchasable ? sellPrice(offer.basePrice) : undefined;
       return {
         id: p.id,
         name: c?.h1Title || p.name,
@@ -1161,8 +1165,8 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
         construction: c?.material || "—",
         bestFor: c?.bestFor || "—",
         priceInr: price,
-        priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(p.id)}` : undefined,
-        rental: isRentalPrice(p.id),
+        priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(offerId)}` : undefined,
+        rental: isRentalPrice(offerId),
       };
     });
   const rank = (m: CategoryModel) => (m.priceInr === undefined ? 2 : m.rental ? 1 : 0);
@@ -1209,7 +1213,7 @@ function facts(slug: string, categoryName: string, products: Product[]): Categor
     categoryName,
     models,
     modelCount: models.length,
-    outrightCount: models.filter((m) => isOutrightSale(m.id)).length,
+    outrightCount: models.filter((m) => isOutrightSale(offerProductIdFor(m.id))).length,
     rental: models.find((m) => m.rental && m.priceLabel),
     dispatch: `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`,
     installation: formatINR(INSTALLATION.rate),

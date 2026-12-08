@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products, getProductById, getProductDetailPath } from "./products";
-import { BRAND, PRODUCT_COMMERCE, getKeySpecs, isOutrightSale, isPurchasable } from "./productCommerce";
+import { BRAND, PRODUCT_COMMERCE, getKeySpecs, isOutrightSale, isPurchasable, offerProductIdFor } from "./productCommerce";
 import { variantCommerceRows } from "./productFamilies";
 import { conditionFor } from "./productCondition";
 import { RESOLD_UNITS, brandRowLabel, isOwnManufacture } from "./productIdentifiers";
@@ -41,7 +41,12 @@ describe("Product identifiers (feed + JSON-LD + page)", () => {
     for (const sku of Object.keys(RESOLD_UNITS)) {
       const c = PRODUCT_COMMERCE.find((x) => x.sku === sku);
       expect({ sku, known: !!c }).toEqual({ sku, known: true });
-      expect({ sku, outright: isOutrightSale(c!.id) }).toEqual({ sku, outright: true });
+      // A location page that sells another product's offer (Peenya → POC-CC-FS, offerProductIdFor)
+      // may stay listed, so its visible row keeps saying "Sold by": the offer it sells must itself
+      // be an outright-sale resold unit. For every other SKU this is the original check.
+      const offer = PRODUCT_COMMERCE.find((x) => x.id === offerProductIdFor(c!.id))!;
+      expect({ sku, outright: isOutrightSale(offer.id) }).toEqual({ sku, outright: true });
+      expect({ sku, offerResold: offer.sku in RESOLD_UNITS }).toEqual({ sku, offerResold: true });
       expect({ sku, variant: variantSkus.has(sku) }).toEqual({ sku, variant: false });
       // A unit we resell second-hand is, by definition, not new.
       expect({ sku, condition: conditionFor(sku) === "new" ? "new" : "not-new" }).toEqual({ sku, condition: "not-new" });

@@ -270,7 +270,10 @@ const productSEOMap: Record<string, ProductSEOData> = {
   },
   "34": {
     title: "Shipping Container in Peenya | Portable Office Cabin",
-    description: "Shipping containers in Peenya, Bengaluru for sale or rent — storage, offices, security cabins & modular solutions. Request a free quote.",
+    // 2026-12-08 (owner, option B in PR #432): the page sells one used, cargo-worthy 20 ft container
+    // online (as Cargo Container for Sale), so the description no longer offers rent or a quote. No
+    // figure here: the price appears on the page, read from the commerce catalogue.
+    description: "Used, cargo-worthy 20 ft shipping container for factories in Peenya, Bengaluru. Buy online at a fixed price incl. GST; delivery to your PIN shown at checkout.",
     keywords: "shipping container Peenya, container office Peenya Industrial Area, shipping container Bengaluru, container storage Tumkur Road, portable office Peenya, container Peenya 2nd Stage, modular container Bengaluru, used shipping container Peenya",
   },
   "35": {
