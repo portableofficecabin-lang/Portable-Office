@@ -205,7 +205,16 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         </div>
 
         <div className="rounded-3xl border border-border bg-card p-8">
-          <h3 className="font-display text-2xl font-bold text-foreground mb-5">Comfort, productivity and safety</h3>
+          <h3 className="font-display text-2xl font-bold text-foreground mb-5">
+            {offer ? "Comfort, productivity and safety options" : "Comfort, productivity and safety"}
+          </h3>
+          {offer && (
+            /* Owner, 2026-12-08: flooring, electrics and extras are shown as included only once confirmed.
+               These fit-outs are not part of the unit sold at the price on this page. */
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              These fit-outs are available to order and quoted separately; they are not included in the price on this page.
+            </p>
+          )}
           <div className="space-y-3">
             {[
               "Split or window AC sized for cabin volume and local climate",

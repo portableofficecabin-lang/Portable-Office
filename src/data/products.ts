@@ -1029,7 +1029,9 @@ export const products: Product[] = [
     /* Owner, 2026-12-08: this listing sells the same build as the Standard Site Office Container
      * (id 2, POC-SOC-20ST) at the same price, so the description, specification rows and features
      * below are that record's own text, not new claims. The old rows offered ranges (20 / 40 /
-     * 55 ft; MS frame, panel or container; PUF or rockwool) that no single unit matched. */
+     * 55 ft; MS frame, panel or container; PUF or rockwool) that no single unit matched.
+     * Owner, 2026-12-08 (approving #435): flooring, electrics and extras are listed as included only
+     * once confirmed, so the SOC-20ST feature "Wiring done and ready" is NOT repeated here. */
     description: "A 20 ft x 8 ft x 8.5 ft construction site portable office, built from a modified shipping container in Corten steel and insulated with 50 mm rockwool. It is the same build as our Standard Site Office Container, at the same price, and gives contractors, developers, EPC firms and infrastructure teams a ready project office for planning, billing, meetings and documentation on site. 40 ft units, custom sizes and fit-outs such as toilets or a pantry are built to order and quoted separately.",
     shortDescription: "20 ft Corten steel container office for project control, meetings and daily coordination",
     specifications: [
@@ -1044,7 +1046,6 @@ export const products: Product[] = [
     features: [
       "Built from shipping container steel",
       "Proper locks and security",
-      "Wiring done and ready",
       "Forklift pockets for easy moving",
       "Can stack two high if needed",
     ],

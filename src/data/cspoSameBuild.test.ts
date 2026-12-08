@@ -47,7 +47,8 @@ describe("Construction Site Portable Office = Standard Site Office Container (ow
     for (const label of ["Dimensions", "Floor Area", "Frame", "Insulation", "Door", "Windows"]) {
       expect({ label, value: row(cspoProduct, label) }).toEqual({ label, value: row(socProduct, label) });
     }
-    expect(cspoProduct.features).toEqual(socProduct.features);
+    // SOC-20ST's features, less "Wiring done and ready": electrics are listed only once confirmed.
+    expect(cspoProduct.features).toEqual(socProduct.features.filter((f) => !/wiring/i.test(f)));
     for (const gone of ["Popular Sizes", "Structure", "Openings", "Flooring", "Electrical", "Mobility"]) {
       expect({ gone, present: cspoProduct.specifications.some((s) => s.label === gone) }).toEqual({ gone, present: false });
     }
@@ -63,11 +64,22 @@ describe("Construction Site Portable Office = Standard Site Office Container (ow
     expect(CSPO_PRICED_BUILD).not.toMatch(/₹|\d{2},\d{3}/);
   });
 
-  it("the guide's larger builds are headed as built to order, not as the unit sold at this price", () => {
+  it("the guide's larger builds and fit-outs are headed as options, not as the unit sold at this price", () => {
     const src = readFileSync(join(process.cwd(), "src/components/products/ConstructionSitePortableOfficeContent.tsx"), "utf8");
     expect(src).toContain('offer ? "Construction options for offices built to order"');
     expect(src).toContain('offer ? "Typical 40 ft × 10 ft layout (built to order)"');
+    expect(src).toContain('offer ? "Comfort, productivity and safety options"');
+    expect(src).toContain("they are not included in the price on this page");
     expect(src).toContain('href="/products/standard-site-office-container"');
+  });
+
+  it("states no flooring, electrics or extras as included until the owner confirms them (owner, 2026-12-08)", () => {
+    const stated = [
+      cspo.size, cspo.material, cspo.feedTitle, cspoProduct.description, cspoProduct.shortDescription,
+      ...cspoProduct.features, ...cspoProduct.specifications.map((s) => `${s.label} ${s.value}`), CSPO_PRICED_BUILD,
+    ].join(" | ");
+    const claim = /wiring|electric|MCB|\bLED\b|socket|\bAC\b|air.?condition|flooring|vinyl|marine ply|furnish|furniture|toilet incl|pantry incl/i;
+    expect({ claim: stated.match(claim)?.[0] ?? null }).toEqual({ claim: null });
   });
 
   it("Google gets ONE offer: POC-SOC-20ST fed, POC-SOC-CSPO held as its duplicate", () => {
