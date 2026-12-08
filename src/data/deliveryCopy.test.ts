@@ -21,6 +21,7 @@ import {
   RENDER_LABEL,
   getCardImageDisclosure,
   imageFileBasename,
+  isPhotoNoticeImage,
 } from "./productImageDisclosure";
 import { getImageAltText, getImageLabel } from "./productImageCaptions";
 import { formatINR, GST_PERCENT_LABEL } from "@/lib/pricing/gst";
@@ -84,7 +85,12 @@ describe("card image disclosure", () => {
     for (const [file, d] of Object.entries(CARD_IMAGE_DISCLOSURE)) {
       const exists = existsSync(join(ROOT, "public/images/products", file)) || existsSync(join(ROOT, "src/assets/products", file));
       expect({ file, exists }).toEqual({ file, exists: true });
-      if (d.label) {
+      if (isPhotoNoticeImage(file)) {
+        // A text-only notice (VIP Container Office, 2026-12-04) shows no product: no label, and its
+        // alt text says photographs are to follow, never that it is a photograph.
+        expect({ file, label: d.label }).toEqual({ file, label: undefined });
+        expect({ file, notice: /photographs of the finished unit to follow/i.test(d.alt) && !d.alt.startsWith("Photograph") }).toEqual({ file, notice: true });
+      } else if (d.label) {
         // "Illustrative render" for a generated illustration, "Illustrative example" for an image of a
         // similar unit (Container Office, 2026-12-01); the alt text opens with the same words.
         expect([RENDER_LABEL, EXAMPLE_LABEL]).toContain(d.label);
