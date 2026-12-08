@@ -2,7 +2,12 @@
 // unique, keyword-rich alt/title text for each gallery image (server-rendered in
 // ProductDetailServer). Falls back to the generic product alt when not listed.
 
-import { CARD_IMAGE_DISCLOSURE, RENDER_LABEL, imageFileBasename } from "./productImageDisclosure";
+import {
+  CARD_IMAGE_DISCLOSURE,
+  CONCEPT_VIEW_LABEL,
+  REFERENCE_IMAGE_LABEL,
+  imageFileBasename,
+} from "./productImageDisclosure";
 
 export const productImageCaptions: Record<string, string> = {
   // Portable Cabin 40ft Bunkhouse
@@ -35,42 +40,44 @@ export const productImageCaptions: Record<string, string> = {
 // ProductDetailServer, in place of the "<product name> — <caption>" form built from the
 // captions above. Only the images listed here are affected.
 export const productImageAltText: Record<string, string> = {
-  // Luxury Prefab Villa G+1 (id 8). Owner-supplied 3D renders; each alt says so, then names only
-  // what is visible in the frame (product SEO pass 2026-11-25).
+  // Luxury Prefab Villa G+1 (id 8). Owner-supplied render set with no recorded source file (no AI or
+  // camera metadata), so each alt says "Reference image", then names only what is visible in the
+  // frame (product SEO pass 2026-11-25; badge rule 2026-12-08).
   "luxury-prefab-villa-g1-front-elevation.webp":
-    "Illustrative render of a two-storey prefab villa from the front, with a glazed ground-floor living room, an upper balcony with glass railings and a pool beside the lawn",
+    "Reference image of a two-storey prefab villa from the front, with a glazed ground-floor living room, an upper balcony with glass railings and a pool beside the lawn",
   "luxury-prefab-villa-g1-hillside-view.webp":
-    "Illustrative render of the two-storey prefab villa at an angle on a hillside, showing the glazed ground floor, the upper balcony and an infinity pool",
+    "Reference image of the two-storey prefab villa at an angle on a hillside, showing the glazed ground floor, the upper balcony and an infinity pool",
   "luxury-prefab-villa-g1-corner-pool.webp":
-    "Illustrative render of the villa's panel-clad side and rear beside a swimming pool, with a slatted upper window, sliding glass doors and an outdoor grill",
+    "Reference image of the villa's panel-clad side and rear beside a swimming pool, with a slatted upper window, sliding glass doors and an outdoor grill",
   "luxury-prefab-villa-g1-poolside-living.webp":
-    "Illustrative render of the villa's ground-floor corner with sliding glass doors open to a living room, a dining table and a kitchen",
+    "Reference image of the villa's ground-floor corner with sliding glass doors open to a living room, a dining table and a kitchen",
   "luxury-prefab-villa-g1-interior-living.webp":
-    "Illustrative render of a wood-panelled living room with slatted sliding screens opening onto a terrace and garden",
-  // Steel Portable Cabin (id 46). Owner-supplied 3D renders (2026-09-04); each alt says so and
-  // describes only what is visible — the priced build's door and windows differ (gallery note).
+    "Reference image of a wood-panelled living room with slatted sliding screens opening onto a terrace and garden",
+  // Steel Portable Cabin (id 46). Owner-supplied renders (2026-09-04) with no recorded source file, so
+  // each alt says "Reference image" and describes only what is visible — the priced build's door and
+  // windows differ (gallery note).
   "steel-portable-cabin-front.webp":
-    "Illustrative render of a dark grey steel portable cabin from the front, with a wood-finish door, two windows with steel grilles and outdoor wall lights",
+    "Reference image of a dark grey steel portable cabin from the front, with a wood-finish door, two windows with steel grilles and outdoor wall lights",
   "steel-portable-cabin-angled-exterior.webp":
-    "Illustrative render of the steel portable cabin at an angle, showing its full length, grilled windows, a small high window at one end and an equipment box",
+    "Reference image of the steel portable cabin at an angle, showing its full length, grilled windows, a small high window at one end and an equipment box",
   "steel-portable-cabin-interior-office.webp":
-    "Illustrative render of a steel portable cabin fitted out as an office, with desks, office chairs, a storage unit and grilled windows",
+    "Reference image of a steel portable cabin fitted out as an office, with desks, office chairs, a storage unit and grilled windows",
   "steel-portable-cabin-side-rear.webp":
-    "Illustrative render of the steel portable cabin's plain corrugated side wall with ventilation louvres and an equipment box at one end",
+    "Reference image of the steel portable cabin's plain corrugated side wall with ventilation louvres and an equipment box at one end",
   "steel-portable-cabin-ventilated-unit.webp":
-    "Illustrative render of a two-tone green and grey steel site cabin with louvred windows and a door, in a yard beside stacked containers",
+    "Reference image of a two-tone green and grey steel site cabin with louvred windows and a door, in a yard beside stacked containers",
   "steel-portable-cabin-roof.webp":
-    "Illustrative render of the steel portable cabin's corrugated roof seen from above, with stepping slabs leading to the door",
-  // Portable Shop Cabin (id 48). All four are AI-generated renders, not photographs of a
-  // delivered cabin, so each alt says so before describing the frame.
+    "Reference image of the steel portable cabin's corrugated roof seen from above, with stepping slabs leading to the door",
+  // Portable Shop Cabin (id 48). None is a photograph of a delivered cabin and none has a recorded
+  // source file, so each alt says "Reference image" before describing the frame.
   "portable-shop-cabin-front-three-quarter.webp":
-    "Illustrative render of a 10 ft × 10 ft portable shop cabin with a glazed display front, a lockable entrance door and a glazed side",
+    "Reference image of a 10 ft × 10 ft portable shop cabin with a glazed display front, a lockable entrance door and a glazed side",
   "portable-shop-cabin-glazed-side.webp":
-    "Illustrative render of the portable shop cabin's glazed side, with display shelving visible inside",
+    "Reference image of the portable shop cabin's glazed side, with display shelving visible inside",
   "portable-shop-cabin-overhead.webp":
-    "Illustrative render of the portable shop cabin from above, showing the roof, glazed front and entrance door",
+    "Reference image of the portable shop cabin from above, showing the roof, glazed front and entrance door",
   "portable-shop-cabin-rear-wall.webp":
-    "Illustrative render of the portable shop cabin's solid rear wall, standing on corner blocks",
+    "Reference image of the portable shop cabin's solid rear wall, standing on corner blocks",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -78,60 +85,64 @@ export const productImageAltText: Record<string, string> = {
     "20ft Corten Steel Storage Container front view with cargo doors – Portable Office Cabin",
   "20ft-storage-container-corten-steel-side-elevation.webp":
     "20ft Corten Steel Storage Container side view – Portable Office Cabin",
-  // Container Cafe & Restaurant (id 47). All five are AI-generated renders, not photographs of a
-  // delivered cafe, so each alt says so before describing the frame.
+  // Container Cafe & Restaurant (id 47). None is a photograph of a delivered cafe. The front exterior
+  // is a confirmed AI-generated image (CONCEPT_VIEW_IMAGES, productImageDisclosure.ts), so its alt
+  // says "Concept view"; the other four have no recorded source file and say "Reference image".
   "container-cafe-restaurant-kitchen.webp":
-    "Illustrative render of a container kitchen with stainless steel counters, exhaust hood and a garden-facing window",
+    "Reference image of a container kitchen with stainless steel counters, exhaust hood and a garden-facing window",
   "container-cafe-restaurant-front-exterior.webp":
-    "Illustrative render of a two-storey container cafe concept with a glass-fronted upper container on steel columns",
+    "Concept view of a two-storey container cafe from the front: a blue upper container with a long glazed dining room on steel columns, a yellow ground-floor container cafe, an outside staircase and a lawn with benches",
   "container-cafe-restaurant-staircase-deck.webp":
-    "Illustrative render of a steel staircase to an upper deck beside a yellow ground-floor container cafe",
+    "Reference image of a steel staircase to an upper deck beside a yellow ground-floor container cafe",
   "container-cafe-restaurant-aerial.webp":
-    "Illustrative render of a stacked container cafe concept seen from above, with a lawn and outdoor seating",
+    "Reference image of a stacked container cafe concept seen from above, with a lawn and outdoor seating",
   "container-cafe-restaurant-dining-interior.webp":
-    "Illustrative render of the upper-floor dining room in a container restaurant concept, with full-height glazing",
-  // MS Container Office Cabin (id 20). Owner-supplied real photographs (owner, 2026-12-03), shown as
-  // REFERENCE PHOTOS: not confirmed as the 15 ft x 10 ft unit sold, so each alt says "Reference photo"
-  // and names only what is visible (no size, material or included-fitting claims), and one gallery
-  // note says the cabin shown may differ. No on-image label. The five full-frame images in the gallery:
+    "Reference image of the upper-floor dining room in a container restaurant concept, with full-height glazing",
+  // MS Container Office Cabin (id 20). Owner-supplied pictures (owner, 2026-12-03), shown as REFERENCE
+  // IMAGES: no camera original or stock record verifies them or ties them to the 15 ft x 10 ft unit
+  // sold, so each alt says "Reference image" and names only what is visible (no size, material or
+  // included-fitting claims), and one gallery note says the cabin shown may differ. No on-image label.
+  // The five full-frame images in the gallery:
   "container-office-cabin-exterior-door-side-example.webp":
-    "Reference photo of a white and blue container office cabin with a door and three windows fitted with grilles",
+    "Reference image of a white and blue container office cabin with a door and three windows fitted with grilles",
   "container-office-cabin-interior-wide-example.webp":
-    "Reference photo of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
+    "Reference image of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
   "container-office-cabin-exterior-end-view-example.webp":
-    "Reference photo of a white and blue container office cabin seen from one end, with an outdoor wall light and three windows fitted with grilles",
+    "Reference image of a white and blue container office cabin seen from one end, with an outdoor wall light and three windows fitted with grilles",
   "container-office-cabin-exterior-long-side-example.webp":
-    "Reference photo of the long side of a white and blue container office cabin, with three windows fitted with grilles",
+    "Reference image of the long side of a white and blue container office cabin, with three windows fitted with grilles",
   "container-office-cabin-roof-aerial-example.webp":
-    "Reference photo of a container office cabin seen from above, showing its blue profiled roof sheets",
+    "Reference image of a container office cabin seen from above, showing its blue profiled roof sheets",
   // Container Office (id 10, 25 ft x 14 ft), 2026-12-01. Owner-supplied steel container-office
-  // images showing a standard container body, not the 25 × 14 ft unit, so each alt says
-  // "illustrative example" and names only what is visible: no size claim.
+  // images showing a standard container body, not the 25 × 14 ft unit, with no recorded source file,
+  // so each alt says "Reference image" and names only what is visible: no size claim.
   "container-office-3.webp":
-    "Illustrative example of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
+    "Reference image of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
   "container-office-5.webp":
-    "Illustrative example of a white and blue steel container office seen side-on, with a steel door between two aluminium sliding windows",
+    "Reference image of a white and blue steel container office seen side-on, with a steel door between two aluminium sliding windows",
   "container-office-2.webp":
-    "Illustrative example of a white and blue steel container office, showing its windowed side and corrugated end wall",
+    "Reference image of a white and blue steel container office, showing its windowed side and corrugated end wall",
   "container-office-1.webp":
-    "Illustrative example of a white and blue steel container office seen from above, showing its corrugated steel roof and corner lifting lugs",
+    "Reference image of a white and blue steel container office seen from above, showing its corrugated steel roof and corner lifting lugs",
   "container-office-4.webp":
-    "Illustrative example of a finished container office interior with wood-grain wall and ceiling panels, wood-look flooring, ceiling fans and roller blinds",
+    "Reference image of a finished container office interior with wood-grain wall and ceiling panels, wood-look flooring, ceiling fans and roller blinds",
   // The first version's 4:3 crops of two of them. No longer in the gallery; the files are kept so
   // URLs already crawled (og:image, JSON-LD) resolve.
   "container-office-cabin-exterior-example.webp":
-    "Reference photo of a white and blue container office cabin with a door and three windows fitted with grilles",
+    "Reference image of a white and blue container office cabin with a door and three windows fitted with grilles",
   "container-office-cabin-interior-example.webp":
-    "Reference photo of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
-  // Security Cabin (id 26): front, side and roof views supplied by the owner on 2026-12-08. Their
-  // source files carry OpenAI (ChatGPT) content credentials, so each alt says "Illustrative render"
-  // and names only what is visible: no size, material or included-fitting claims.
+    "Reference image of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
+  // Security Cabin (id 26): front, rear and roof views supplied by the owner on 2026-12-08. Their
+  // source files carry OpenAI (ChatGPT) content credentials (confirmed AI-generated), so each alt says
+  // "Concept view" and names only what is visible: no size, material or included-fitting claims.
   "security-cabin-front-elevation.webp":
-    "Illustrative render of a security cabin from the front, with a half-glazed door between a narrow window and a sliding window, cream upper walls, dark grey lower panels and an overhanging flat roof",
-  "security-cabin-side-elevation.webp":
-    "Illustrative render of the security cabin from the side, with a wide two-panel sliding window above a dark grey lower panel, under the overhanging flat roof",
+    "Concept view of a security cabin from the front, with a half-glazed door between a narrow window and a sliding window, cream upper walls, dark grey lower panels and an overhanging flat roof",
+  // The rear view was published as security-cabin-side-elevation.webp until 2026-12-08; its source file
+  // is titled "rear view", so the website copy was renamed (the old file is kept, unused).
+  "security-cabin-rear-elevation.webp":
+    "Concept view of the security cabin from the rear, with a wide two-panel sliding window above a dark grey lower panel, under the overhanging flat roof",
   "security-cabin-roof-top-view.webp":
-    "Illustrative render of the security cabin seen from directly above, showing its flat dark grey roof in three panels",
+    "Concept view of the security cabin seen from directly above, showing its flat dark grey roof in three panels",
   // Site-office-container, portable-toilet and security-cabin card images (2026-11-27) — see
   // productImageDisclosure.ts; the same alt text is used on the category cards.
   ...Object.fromEntries(Object.entries(CARD_IMAGE_DISCLOSURE).map(([file, d]) => [file, d.alt])),
@@ -143,16 +154,17 @@ export const productImageAltText: Record<string, string> = {
  * disclosure sits on the image itself and not only in its alt text or the gallery note.
  */
 export const productImageLabels: Record<string, string> = {
-  "container-office-1.webp": "Illustrative example",
-  "container-office-2.webp": "Illustrative example",
-  "container-office-3.webp": "Illustrative example",
-  "container-office-4.webp": "Illustrative example",
-  "container-office-5.webp": "Illustrative example",
-  // Security Cabin (id 26) front, side and roof views: generated images (see their alt text above).
-  "security-cabin-front-elevation.webp": RENDER_LABEL,
-  "security-cabin-side-elevation.webp": RENDER_LABEL,
-  "security-cabin-roof-top-view.webp": RENDER_LABEL,
-  // Renders among the category card images (productImageDisclosure.ts).
+  "container-office-1.webp": REFERENCE_IMAGE_LABEL,
+  "container-office-2.webp": REFERENCE_IMAGE_LABEL,
+  "container-office-3.webp": REFERENCE_IMAGE_LABEL,
+  "container-office-4.webp": REFERENCE_IMAGE_LABEL,
+  "container-office-5.webp": REFERENCE_IMAGE_LABEL,
+  // Security Cabin (id 26) front, rear and roof views: confirmed AI-generated images (see their alt
+  // text above and CONCEPT_VIEW_IMAGES in productImageDisclosure.ts).
+  "security-cabin-front-elevation.webp": CONCEPT_VIEW_LABEL,
+  "security-cabin-rear-elevation.webp": CONCEPT_VIEW_LABEL,
+  "security-cabin-roof-top-view.webp": CONCEPT_VIEW_LABEL,
+  // Badged images among the category card images (productImageDisclosure.ts).
   ...Object.fromEntries(
     Object.entries(CARD_IMAGE_DISCLOSURE).flatMap(([file, d]) => (d.label ? [[file, d.label]] : [])),
   ),
@@ -165,26 +177,27 @@ export const productImageLabels: Record<string, string> = {
  */
 export const productGalleryNotes: Record<string, string> = {
   "portable-shop-cabin":
-    "All images on this page are illustrative renders of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
+    "All images on this page are reference images of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
   "container-cafe-restaurant":
-    "All images on this page are illustrative renders of container cafe concepts, not photographs of a completed project.",
+    "The images on this page are concept views and reference images of container cafe designs, not photographs of a completed project.",
   "ms-container-office-cabin":
-    "Reference photos. The cabin shown may differ in size and layout from the cabin we quote for you; its outside dimensions and fittings are confirmed in your written quotation.",
+    "Reference images. The cabin shown may differ in size and layout from the cabin we quote for you; its outside dimensions and fittings are confirmed in your written quotation.",
   "container-office":
-    "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
+    "Images marked “Reference image” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Product SEO pass 2026-11-25 (brief: identify generated product illustrations accurately).
   // products.ts records both galleries as renders ("Owner-supplied render set", id 8; "six renders
-  // supplied 2026-09-04", id 46), and every frame was checked by eye: all are 3D renders.
+  // supplied 2026-09-04", id 46), and every frame was checked by eye. No source file with AI or camera
+  // metadata is on record, so since 2026-12-08 they are called reference images (badge rule).
   "luxury-prefab-villa-g-1-floors":
-    "All images on this page are illustrative design renders of the villa, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
+    "All images on this page are reference images of the villa design, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
   // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
   // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
   "security-cabin":
     "Your cabin’s size, windows, fittings and finish are confirmed in your written quotation.",
-  // The renders show a wood-finish door, grilled windows and office furniture; the priced build has
+  // The images show a wood-finish door, grilled windows and office furniture; the priced build has
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":
-    "All images on this page are illustrative renders of steel portable cabins, not photographs of a delivered unit. Doors, windows, colours and finish may differ from the priced 20 × 10 ft build, and furniture shown inside is not included.",
+    "All images on this page are reference images of steel portable cabins, not photographs of a delivered unit. Doors, windows, colours and finish may differ from the priced 20 × 10 ft build, and furniture shown inside is not included.",
   // Owner, 2026-12-02: window grills are fitted as standard on the Porta Cabin, but no image in its
   // gallery shows them. The spec row (products.ts) states the grill; this note is the one visible
   // place that says the images do not show it.
@@ -204,7 +217,7 @@ export function getProductGalleryNote(slug: string): string | undefined {
  */
 const sizeGalleryNotes: Record<string, (sizeLabel: string) => string> = {
   "container-office": (sizeLabel) =>
-    `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
+    `Images marked “Reference image” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
 };
 
 /** The visible gallery note for one standard-size page of a family, if the family has one. */

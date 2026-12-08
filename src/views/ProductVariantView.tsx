@@ -148,8 +148,8 @@ export function ProductVariantView({
           title: `${family.groupTitle} — ${caption} | Portable Office Cabin`,
         }
       : { alt: `${imageAlt} – view ${i + 1}`, title: `${imageTitle} – view ${i + 1}` };
-    /* As on the parent page (ProductDetailServer): an image recorded as an illustrative example
-     * says so in its alt text and carries the visible on-image label. */
+    /* As on the parent page (ProductDetailServer): an image recorded as a reference image or a
+     * concept view says so in its alt text and carries the visible on-image badge. */
     const exampleAlt = getImageAltText(img);
     const label = getImageLabel(img);
     return { ...meta, ...(exampleAlt ? { alt: exampleAlt } : {}), ...(label ? { label } : {}) };

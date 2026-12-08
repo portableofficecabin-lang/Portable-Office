@@ -31,7 +31,8 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
   const { addToCart } = useCart();
   const router = useRouter();
   const productImage = getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
-  // Accurate alt text and, for a render, a visible "Illustrative render" label (productImageDisclosure.ts).
+  // Accurate alt text and, for an image that is not a photograph of the unit, a visible "Reference
+  // image" or "Concept view" badge (productImageDisclosure.ts).
   const imageDisclosure = getCardImageDisclosure(productImage);
 
   // Same commerce catalog, same isPurchasable() gate as the product page and the JSON-LD, so

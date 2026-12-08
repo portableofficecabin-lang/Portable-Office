@@ -14,7 +14,7 @@ import {
 } from "./portableCabinRange";
 import { products, getProductDetailPath } from "./products";
 import { getCommerce, isOutrightSale } from "./productCommerce";
-import { EXAMPLE_LABEL, imageFileBasename } from "./productImageDisclosure";
+import { CONCEPT_VIEW_LABEL, REFERENCE_IMAGE_LABEL, getImageSourceLabel, imageFileBasename } from "./productImageDisclosure";
 import { sellPrice } from "@/lib/pricing/gst";
 
 const ROOT = process.cwd();
@@ -162,7 +162,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     }
   });
 
-  it("labels every image Illustrative example unless it is a recorded photograph of that model", () => {
+  it("badges every image Concept view or Reference image unless it is a recorded photograph of that model", () => {
     for (const [id, [file, source]] of Object.entries(VERIFIED_MODEL_PHOTOS)) {
       const m = models.find((x) => x.id === id)!;
       expect(source.length).toBeGreaterThan(10);
@@ -171,8 +171,12 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     }
     for (const m of models) {
       const verified = m.id in VERIFIED_MODEL_PHOTOS;
-      expect({ sku: m.sku, label: m.imageLabel }).toEqual({ sku: m.sku, label: verified ? undefined : EXAMPLE_LABEL });
-      if (!verified) expect(m.imageAlt).toMatch(/^Illustrative example for the /);
+      expect({ sku: m.sku, label: m.imageLabel }).toEqual({ sku: m.sku, label: verified ? undefined : getImageSourceLabel(m.image) });
+      if (!verified) {
+        expect([CONCEPT_VIEW_LABEL, REFERENCE_IMAGE_LABEL]).toContain(m.imageLabel);
+        expect(m.imageAlt.startsWith(`${m.imageLabel} for the `)).toBe(true);
+        expect(m.imageAlt).not.toMatch(/Illustrative/);
+      }
     }
     expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual(["POC-CSO-4010"]);
   });

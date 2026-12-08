@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, EXAMPLE_LABEL } from "./productImageDisclosure";
+import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, REFERENCE_IMAGE_LABEL } from "./productImageDisclosure";
 import { getProductBySlug } from "./products";
 import { getImageAltText, getProductGalleryNote } from "./productImageCaptions";
 import { getFamilyBySlug, publishedVariants, variantAsProduct } from "./productFamilies";
@@ -55,10 +55,10 @@ describe("products with no photograph of the unit sold", () => {
     expect((meta.twitter as { card?: string }).card).toBe("summary_large_image");
   });
 
-  it("its card image carries the visible Illustrative example label", () => {
+  it("its card image carries the visible Reference image badge", () => {
     const disclosure = getCardImageDisclosure("/images/products/container-office-3.webp");
-    expect(disclosure?.label).toBe(EXAMPLE_LABEL);
-    expect(disclosure?.alt).toMatch(/^Illustrative example/);
+    expect(disclosure?.label).toBe(REFERENCE_IMAGE_LABEL);
+    expect(disclosure?.alt).toMatch(/^Reference image of /);
   });
 });
 

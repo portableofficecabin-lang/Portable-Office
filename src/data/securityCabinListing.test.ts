@@ -7,7 +7,7 @@ import { products, getProductDetailPath } from "./products";
 import { feedEligible, getCommerce, isOutrightSale, isPurchasable } from "./productCommerce";
 import { feedExclusionFor } from "./merchantFeedPolicy";
 import { getImageAltText, getImageLabel, getProductGalleryNote } from "./productImageCaptions";
-import { EXAMPLE_LABEL, IMAGE_LABEL } from "./productImageDisclosure";
+import { REFERENCE_IMAGE_LABEL } from "./productImageDisclosure";
 import { portableCabinRangeModels, VERIFIED_MODEL_PHOTOS } from "./portableCabinRange";
 import { getProductSEO } from "./productSEO";
 import { computeTotals } from "@/lib/pricing/orderTotals";
@@ -18,7 +18,7 @@ import { generateProductStructuredData } from "@/lib/seo/structured-data";
  * drawing or job card on file defines the ₹3,30,400 package (the 8 ft × 8 ft rental cabin is a
  * different model), so the listing is not sold online and tells the buyer that the size, fittings
  * and price are confirmed in their written quotation. It states only its record's material, lists
- * other builds and fittings as options, and says its images are illustrative renders.
+ * other builds and fittings as options, and badges its images "Concept view" or "Reference image".
  * Restoring the online sale means changing this test on purpose, with the verified package.
  */
 const ID = "26";
@@ -121,20 +121,20 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     expect(content).not.toMatch(/Standard sizes range from 3'×3'/);
   });
 
-  it("its main image is labelled Illustrative image, and its alt calls it neither a photograph nor a render (owner, 2026-12-08)", () => {
+  it("its main image is badged Reference image, and its alt calls it neither a photograph nor a render (owner, 2026-12-08)", () => {
     const image = "/images/products/security-cabin-residential-gate.webp";
-    expect(IMAGE_LABEL).toBe("Illustrative image");
-    expect(getImageLabel(image)).toBe(IMAGE_LABEL);
+    expect(REFERENCE_IMAGE_LABEL).toBe("Reference image");
+    expect(getImageLabel(image)).toBe(REFERENCE_IMAGE_LABEL);
     const alt = getImageAltText(image) ?? "";
-    expect(alt).toMatch(/^Illustrative image of a security cabin with /);
+    expect(alt).toMatch(/^Reference image of a security cabin with /);
     expect(alt).not.toMatch(/photograph|photo|render/i);
     expect(getProductGalleryNote("security-cabin")).not.toMatch(/illustrative|render|photograph/i);
-    // Not on the range page's list of real photos: its range card is labelled like every other example.
+    // Not on the range page's list of real photos: its range card is badged like every other one.
     expect(VERIFIED_MODEL_PHOTOS[ID]).toBeUndefined();
     const card = portableCabinRangeModels(products).find((m) => m.sku === SKU)!;
-    expect(card.imageLabel).toBe(EXAMPLE_LABEL);
-    expect(card.imageAlt).toBe("Illustrative example for the Security Cabin: a security cabin with cream-framed glazed upper walls, a half-glazed door, dark grey lower panels and a flat overhanging roof");
-    // The two generated pictures in the page content keep their own "Illustrative render" captions.
-    expect(content.split("<figcaption className=\"mt-2 text-xs text-muted-foreground\">Illustrative render</figcaption>").length - 1).toBe(2);
+    expect(card.imageLabel).toBe(REFERENCE_IMAGE_LABEL);
+    expect(card.imageAlt).toBe("Reference image for the Security Cabin: a security cabin with cream-framed glazed upper walls, a half-glazed door, dark grey lower panels and a flat overhanging roof");
+    // The two pictures in the page content keep their own captions: "Reference image" (no recorded source).
+    expect(content.split("<figcaption className=\"mt-2 text-xs text-muted-foreground\">Reference image</figcaption>").length - 1).toBe(2);
   });
 });

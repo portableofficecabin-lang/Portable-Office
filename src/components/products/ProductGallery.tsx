@@ -15,7 +15,7 @@ interface ProductGalleryProps {
   /** Per-image alt/title, aligned by index with galleryImages. Overrides the
    *  generic alt/title for that image when present (per-image descriptive SEO).
    *  `label` is an optional short visible tag printed on the image while it is shown
-   *  (e.g. "Illustrative example"); unset = no element. */
+   *  (e.g. "Reference image" or "Concept view"); unset = no element. */
   imageMeta?: { alt: string; title: string; label?: string }[];
   featured?: boolean;
   inStock?: boolean;

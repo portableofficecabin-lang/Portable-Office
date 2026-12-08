@@ -18,7 +18,7 @@ import {
   type Product,
 } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
-import { EXAMPLE_LABEL, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import { getImageSourceLabel, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
 import {
   getImageAltText,
   getImageCaption,
@@ -365,7 +365,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
       title: `${imageTitle} – view ${i + 1}`,
     };
   });
-  /* An image listed in productImageLabels (e.g. an illustrative example, not a photo of the unit
+  /* An image listed in productImageLabels (e.g. a reference image, not a photo of the unit
    * sold) also carries a visible on-image label. The key is only added when there is one, so every
    * other gallery receives exactly what it did before. */
   const labelledImageMeta = imageMeta.map((meta, i) => {
@@ -888,7 +888,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       />
                       {!hasExactProductPhoto(related) && !isPhotoNoticeImage(relatedImageFor(related)) && (
                         <span className="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                          {EXAMPLE_LABEL}
+                          {getImageSourceLabel(relatedImageFor(related))}
                         </span>
                       )}
                     </div>

@@ -93,12 +93,12 @@ export function SecurityCabinContent() {
           <figure>
             <OptimizedImage
               src={resolveImageUrl(securityCabinResidential)}
-              alt="Illustrative render of a portable security cabin beside a boom barrier at a residential gate"
+              alt="Reference image of a portable security cabin beside a boom barrier at a residential gate"
               className="rounded-xl shadow-lg"
               aspectRatio="16/10"
               productName="Security Cabin"
             />
-            <figcaption className="mt-2 text-xs text-muted-foreground">Illustrative render</figcaption>
+            <figcaption className="mt-2 text-xs text-muted-foreground">Reference image</figcaption>
           </figure>
         </div>
       </section>
@@ -214,12 +214,12 @@ export function SecurityCabinContent() {
           <figure>
             <OptimizedImage
               src={resolveImageUrl(securityCabinIndustrial)}
-              alt="Illustrative render of a steel security cabin beside a boom barrier at an industrial gate"
+              alt="Reference image of a steel security cabin beside a boom barrier at an industrial gate"
               className="rounded-xl shadow-lg"
               aspectRatio="16/10"
               productName="GI Security Cabin"
             />
-            <figcaption className="mt-2 text-xs text-muted-foreground">Illustrative render</figcaption>
+            <figcaption className="mt-2 text-xs text-muted-foreground">Reference image</figcaption>
           </figure>
         </div>
       </section>
