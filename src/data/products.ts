@@ -1135,17 +1135,23 @@ export const products: Product[] = [
     description: "Purpose-built MS container office cabin for Indian projects with insulated walls, office-ready electricals, strong mild steel construction, and quick relocation for site offices, industrial blocks, schools, and petrol bunks.",
     shortDescription: "Purpose-built mild steel office cabin for fast deployment and repeat relocation",
     specifications: [
-      { label: "Popular Sizes", value: "10x10 ft, 10x15 ft, 10x20 ft, 20x10 ft, 10x30 ft, 10x40 ft" },
+      // Owner, 2026-12-04 (#426): the generic "Popular Sizes" list (10x10 to 10x40 ft) is replaced
+      // while this listing is enquiry-only: no size is stated until the outside dimensions are verified.
+      { label: "Sizes", value: "Dimensions confirmed in your quotation." },
       { label: "Frame", value: "Heavy-duty MS sections using ISMB / ISMC profiles" },
       { label: "Walls", value: "MS or GI corrugated sheets with 40–60 mm insulation" },
       { label: "Roof", value: "Sloped double-skin roof with waterproof coating" },
       { label: "Flooring", value: "MS chequered base with 18 mm marine plywood and vinyl finish" },
       { label: "Electrical", value: "Concealed copper wiring, MCB board, LED lights, sockets, AC points" },
       { label: "Openings", value: "Powder-coated steel or aluminium windows with safety grills" },
-      { label: "Configuration", value: "15ft x 10ft (this listing); other sizes on quotation" },
+      // 2026-12-04 (owner): enquiry-only until the outside dimensions and fittings are verified
+      // (productCommerce.ts). Only verified dimensions may be stated here; the 15ft x 10ft pinned in
+      // 2026-07 is not confirmed by any measurement, drawing or quotation on file.
+      { label: "Configuration", value: "Size and fittings confirmed in your written quotation" },
     ],
     features: [
-      "Ready-to-use delivery with flooring and basic electricals included",
+      // Owner, 2026-12-04 (#426): no fittings are stated as included until they are verified.
+      "Flooring and electrical options can be specified in your quotation.",
       "Built for monsoons, heat, and frequent project relocation",
       "Custom layouts for offices, meeting rooms, pantries, and attached toilets",
       "Pan-India transport and hydra crane installation support",
@@ -1156,7 +1162,7 @@ export const products: Product[] = [
     // interior second, then the other exterior views and the roof. The original "MST" render was
     // removed from the gallery on the owner's instruction (it still illustrates the content section).
     // 2026-12-03 (owner): real photographs, shown as reference photos — "Reference photo" alts and one
-    // gallery note that the cabin shown may differ in size and layout from the 15 ft x 10 ft unit
+    // gallery note that the cabin shown may differ in size and layout from the cabin quoted
     // (productImageCaptions.ts); displayed whole (productGalleryFit "contain"). The first image is
     // also the JSON-LD, OG and product-card image. This SKU stays OUT of the Merchant feed
     // (merchantFeedPolicy.ts) until the owner confirms the photos show the exact unit sold or

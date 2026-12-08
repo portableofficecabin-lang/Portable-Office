@@ -1,4 +1,5 @@
-import { getKeySpecs, type ProductCommerce } from "@/data/productCommerce";
+import { getKeySpecs, isPurchasable, type ProductCommerce } from "@/data/productCommerce";
+import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 
 /**
  * The key-spec grid shown directly under the price on the product page.
@@ -19,7 +20,10 @@ export function ProductKeySpecs({
   commerce: ProductCommerce;
   className?: string;
 }) {
-  const specs = getKeySpecs(commerce);
+  // A quote-only SKU with a delivery note (quoteOnlyDeliveryNotes.ts) states no delivery window: its
+  // "Delivery" chip is left out, and the buy box shows the note instead.
+  const noWindow = !!quoteOnlyDeliveryNote(commerce.sku, isPurchasable(commerce.id));
+  const specs = getKeySpecs(commerce).filter((spec) => !(noWindow && spec.label === "Delivery"));
   if (specs.length === 0) return null;
 
   return (
