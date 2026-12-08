@@ -31,7 +31,8 @@ import { getCommerce, hasGenuineSalePrice, isPurchasable } from "@/data/productC
 import { brandRowLabel } from "@/data/productIdentifiers";
 import { getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
 import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
-import { generateProductGroupSchema, productGroupNodeId } from "@/lib/seo/productGroupSchema";
+import { generateProductGroupSchema, productGroupNodeId, variantUrl } from "@/lib/seo/productGroupSchema";
+import { linkParentProductToGroup } from "@/lib/seo/parentVariantNode";
 import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
 import { GST_PERCENT_LABEL, formatINR, gstAmount, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
@@ -295,6 +296,16 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
 
   const productGroupSchema = family ? generateProductGroupSchema(family, markupImages) : undefined;
 
+  /* PROTECTED (Product JSON-LD): the size this parent page sells (rendersAtParent, POC-CO-GEN) is ONE
+     entity. The page's Product node takes that size's @id and the group's hasVariant entry becomes a
+     bare reference to it, instead of a second full Product node with the same SKU. No offer, price,
+     image, name or URL changes. See src/lib/seo/parentVariantNode.ts. */
+  const { product: pageProductNode, group: pageGroupNode } = linkParentProductToGroup(
+    structuredData,
+    productGroupSchema,
+    family && parentRenderedVariant ? `${variantUrl(family, parentRenderedVariant)}#product` : undefined,
+  );
+
   const cs = product.categorySlug;
 
   /* The shared site-office guide (SiteOfficeContainerContent) renders on the static site-office
@@ -402,7 +413,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           used by OptimizedImage's stage-2 fallback, i.e. when the optimizer has already
           failed — which is not a path worth preloading for. */}
       <Layout>
-        <JsonLd data={productGroupSchema ? [structuredData, breadcrumb, productGroupSchema] : [structuredData, breadcrumb]} />
+        <JsonLd data={pageGroupNode ? [pageProductNode, breadcrumb, pageGroupNode] : [pageProductNode, breadcrumb]} />
 
       {/* Breadcrumb */}
       <section className="bg-muted/50 py-4 border-b border-border">
