@@ -92,7 +92,9 @@ describe("Product identifiers (feed + JSON-LD + page)", () => {
       expect({ sku: c.sku, brand, maker }).toEqual({ sku: c.sku, brand: expected, maker: expected });
       checked++;
     }
-    expect(checked).toBeGreaterThan(40);
+    // Coverage floor, not a business count: each listing made enquiry-only (MSCO #426, SECAB #430,
+    // WA-G1 #431, the two buying guides 2026-12-08, Peenya #432) leaves this loop, so keep a margin.
+    expect(checked).toBeGreaterThan(30);
   });
 
   it("the visible company row says \"Sold by\" for a resold unit and \"Brand\" for everything we build", () => {
