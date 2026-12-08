@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getProductEnquirySizes } from "@/data/productEnquirySizes";
 
 /**
- * OTHER SIZES ON ENQUIRY: the sizes a product page lists apart from the one configuration its fixed
+ * OTHER SIZES: the sizes a product page lists apart from the one configuration its fixed
  * price buys (content rules in src/data/productEnquirySizes.ts). Renders nothing for a product
  * without an entry, so mounting it on every product page is free.
  *

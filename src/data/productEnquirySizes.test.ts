@@ -42,7 +42,7 @@ describe("Container Office priced configuration", () => {
   });
 });
 
-describe("other sizes on enquiry", () => {
+describe("other sizes", () => {
   it("only lists static catalogue products", () => {
     for (const id of productIdsWithEnquirySizes()) expect(products.some((p) => p.id === id)).toBe(true);
   });
@@ -55,21 +55,47 @@ describe("other sizes on enquiry", () => {
     }
   });
 
-  it("Container Office: 20 x 8 ft (unpriced family size), 40 x 8 ft (separate product), custom (contact)", () => {
+  it("Container Office: 20 x 8 ft and 40 x 8 ft go to the separate products that sell them; custom to contact", () => {
     const s = getProductEnquirySizes("10")!;
     expect(s.options.map((o) => o.label)).toEqual(["20 ft × 8 ft", "40 ft × 8 ft", "Custom sizes"]);
-
-    const twentyByEight = publishedVariants(family).find((v) => v.sizeSlug === "20x8-ft")!;
-    expect(twentyByEight.priceConfirmed).toBe(false);
-    expect(s.options[0].link.href).toBe(`/products/${family.slug}/${twentyByEight.sizeSlug}`);
-
-    const modern = getProductBySlug("modern-container-office")!;
-    expect(modern.id).toBe("3");
-    expect(getCommerce("3")?.size).toMatch(/^40ft x 8ft/);
-    expect(s.options[1].link.href).toBe("/products/modern-container-office");
-
-    expect(s.options[2].link.href).toBe("/contact");
+    expect(s.options.map((o) => o.link.href)).toEqual([
+      "/products/standard-site-office-container",
+      "/products/modern-container-office",
+      "/contact",
+    ]);
+    expect(getProductBySlug("standard-site-office-container")?.sku).toBe("POC-SOC-20ST");
+    expect(getProductBySlug("modern-container-office")?.sku).toBe("POC-CO-40MD");
     expect(existsSync("app/(site)/contact/page.tsx")).toBe(true);
+  });
+
+  it("never links an unpriced size page (no record that we still offer it)", () => {
+    const unpriced = publishedVariants(family).filter((v) => !v.priceConfirmed);
+    expect(unpriced.length).toBeGreaterThan(0);
+    for (const id of productIdsWithEnquirySizes()) {
+      for (const o of getProductEnquirySizes(id)!.options) {
+        expect(o.link.href).not.toMatch(/^\/products\/[^/]+\/[^/]+/);
+        for (const v of unpriced) expect(o.link.href).not.toBe(`/products/${family.slug}/${v.sizeSlug}`);
+      }
+    }
+  });
+
+  it("every product page an option links to sells that exact length x width online at an owner-confirmed price", () => {
+    for (const id of productIdsWithEnquirySizes()) {
+      for (const o of getProductEnquirySizes(id)!.options) {
+        const slug = o.link.href.match(/^\/products\/([^/]+)$/)?.[1];
+        if (!slug) continue;
+        const linked = getProductBySlug(slug);
+        expect(linked).toBeDefined();
+        const commerce = getCommerce(linked!.id);
+        expect(commerce?.priceConfirmed).toBe(true);
+        expect(isPurchasable(linked!.id)).toBe(true);
+        const size = o.label.match(/^(\d+) ft × (\d+) ft$/);
+        expect(size).not.toBeNull();
+        const lxw = new RegExp(`^${size![1]}ft x ${size![2]}ft\\b`);
+        expect(commerce?.size).toMatch(lxw);
+        expect(linked!.specifications?.find((x) => x.label === "Dimensions")?.value).toMatch(lxw);
+      }
+    }
   });
 
   it("the intro names the priced configuration exactly as the table does", () => {
