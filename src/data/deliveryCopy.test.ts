@@ -18,6 +18,7 @@ import { CATEGORY_LANDING_SLUGS } from "./categoryLandings";
 import {
   CARD_IMAGE_DISCLOSURE,
   EXAMPLE_LABEL,
+  IMAGE_LABEL,
   RENDER_LABEL,
   getCardImageDisclosure,
   imageFileBasename,
@@ -92,8 +93,9 @@ describe("card image disclosure", () => {
         expect({ file, notice: /photographs of the finished unit to follow/i.test(d.alt) && !d.alt.startsWith("Photograph") }).toEqual({ file, notice: true });
       } else if (d.label) {
         // "Illustrative render" for a generated illustration, "Illustrative example" for an image of a
-        // similar unit (Container Office, 2026-12-01); the alt text opens with the same words.
-        expect([RENDER_LABEL, EXAMPLE_LABEL]).toContain(d.label);
+        // similar unit (Container Office, 2026-12-01), "Illustrative image" for an image whose source
+        // cannot be verified (Security Cabin, 2026-12-08); the alt text opens with the same words.
+        expect([RENDER_LABEL, EXAMPLE_LABEL, IMAGE_LABEL]).toContain(d.label);
         expect({ file, says: d.alt.startsWith(d.label) }).toEqual({ file, says: true });
       } else {
         expect({ file, photo: d.alt.startsWith("Photograph") }).toEqual({ file, photo: true });

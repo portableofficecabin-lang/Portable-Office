@@ -1350,27 +1350,32 @@ export const products: Product[] = [
     name: "Security Cabin",
     category: "Security Cabins",
     categorySlug: "security-cabins",
-    description: "Complete range of portable security cabins including MS, GI, FRP, ACP, PVC, PUF, and steel variants. Engineered for durability, weather resistance, quick installation, and minimal maintenance. Available in sizes from 3'×3' compact kiosks to 10'×8' multi-person cabins with pan-India delivery.",
-    shortDescription: "Portable security guard & watchman cabins — MS, GI, FRP, ACP, PVC, PUF & steel variants for all sites",
+    /* Owner, 2026-12-08 (#430): ENQUIRY-ONLY. No quotation, drawing or job card on file defines the
+     * ₹3,30,400 package (the 8 ft × 8 ft rental cabin is a different model, owner 2026-12-04), so this
+     * listing is not sold online (productCommerce.ts, priceConfirmed false) and states no size, no
+     * included fittings and no price: all three are confirmed in the buyer's written quotation. It
+     * states only its record's material, and lists every other build and fitting as an option. Only
+     * verified dimensions and fittings come back here, with the online price, once a record defines them. */
+    description: "Portable security guard cabin in MS steel with PUF insulation, for gate and watchman posts. Made to order: its size, fittings and price are confirmed in your written quotation. Call or WhatsApp us with your site, the number of guards and the fittings you need. GI, FRP, ACP and PVC builds, custom layouts and branding are also available.",
+    shortDescription: "MS steel security guard cabin with PUF insulation for gate & watchman posts; size, fittings and price confirmed in your written quotation",
     specifications: [
-      { label: "Materials", value: "MS, GI, FRP, ACP, PVC, PUF, Steel" },
-      { label: "Size Range", value: "3'×3' kiosks to 10'×8' multi-person" },
-      { label: "Wall Insulation", value: "40–60mm PUF/glass wool/mineral wool" },
-      { label: "Flooring", value: "18mm plywood with FRP/vinyl coating" },
-      { label: "Windows", value: "Powder-coated aluminum/UPVC sliding with grill" },
-      { label: "Electrical", value: "MCB protection, LED lighting, AC provision" },
-      { label: "Dispatch Time", value: "7–15 working days (standard sizes bought online)" },
+      { label: "Material", value: "MS steel with PUF insulation" },
+      { label: "Size", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
+      { label: "Price", value: "Confirmed in your written quotation" },
+      { label: "Flooring Options", value: "18mm plywood with FRP or vinyl coating" },
+      { label: "Window Options", value: "Powder-coated aluminium or UPVC sliding, with grill" },
+      { label: "Electrical Options", value: "MCB protection, LED lighting, AC provision" },
+      { label: "Other Builds", value: "GI, FRP, ACP and PVC cabins, glass wool or mineral wool insulation, custom layouts" },
+      { label: "Dispatch Time", value: "7–15 working days" },
     ],
     features: [
-      "MS, GI, FRP, ACP, PVC, PUF & steel options for every budget",
-      "Insulated wall panels (40–60mm) for weather protection",
-      "Ergonomic writing counter and 3-side visibility windows",
-      "Anti-skid flooring with FRP coating",
-      "Pre-wired electrical with MCB protection and AC provision",
-      "Forklift pockets and lifting hooks for easy relocation",
-      "Powder-coated exterior",
-      "Custom branding, corporate colours, and logo panels",
-      "Police booth, toll booth, and container office variants",
+      "MS steel security guard cabin with PUF insulation",
+      "Made to order: size, fittings and price confirmed in your written quotation",
+      "Fitting options: writing counter, sliding windows, plywood floor with FRP or vinyl coating, MCB electrics, LED lighting and AC provision",
+      "Custom options: branding and corporate colours, other layouts, GI, FRP, ACP and PVC builds",
+      "Police booth, toll booth and container office variants",
+      "Transport and optional on-site installation quoted for your delivery location",
       "Pan-India delivery; dispatched within 7–15 working days",
     ],
     /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
