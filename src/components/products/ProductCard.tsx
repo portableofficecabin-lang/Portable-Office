@@ -65,17 +65,15 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
           />
         </div>
         
-        {imageDisclosure?.label && (
-          <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-            {imageDisclosure.label}
-          </span>
-        )}
-
         {/* Gradient overlay for better text visibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
         
-        {/* Badges */}
-        <div className="absolute top-4 left-4 flex gap-2">
+        {/* Badges (left) and the image's disclosure label (right) share ONE wrapping row: when the
+            card is too narrow for all of them, the label drops onto its own line instead of being
+            drawn over "Featured" / "Available to Order". The row has no z-index of its own, so the
+            badges still sit under the hover overlay as before; the label keeps z-10 and stays
+            visible on hover, as it did when it was positioned on its own. */}
+        <div className="absolute top-4 left-4 right-4 flex flex-wrap items-start gap-2">
           {product.featured && (
             <span className="bg-gradient-to-r from-accent to-amber-light text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
               ⭐ Featured
@@ -88,6 +86,11 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
           {product.inStock && (
             <span className="bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
               {purchasable ? "Available to Order" : "Made to Order"}
+            </span>
+          )}
+          {imageDisclosure?.label && (
+            <span className="relative z-10 ml-auto rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
+              {imageDisclosure.label}
             </span>
           )}
         </div>
