@@ -49,8 +49,10 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     expect(isPurchasable(ID)).toBe(false);
     expect(isOutrightSale(ID)).toBe(false);
     expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(false);
-    // The explicit feed hold stays as a second layer.
-    expect(feedExclusionFor(SKU)).toBeTruthy();
+    // The explicit feed hold stays as a second layer, held until the exact sale configuration and
+    // matching camera photos are verified (owner, 2026-12-08): not merely until a clean photo arrives.
+    expect(feedExclusionFor(SKU)?.category).toBe("pending-review");
+    expect(feedExclusionFor(SKU)?.reason).toMatch(/exact sale configuration and matching camera photos are verified/);
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(SKU);
   });
