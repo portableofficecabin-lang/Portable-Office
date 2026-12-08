@@ -90,8 +90,8 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative render of a stacked container cafe concept seen from above, with a lawn and outdoor seating",
   "container-cafe-restaurant-dining-interior.webp":
     "Illustrative render of the upper-floor dining room in a container restaurant concept, with full-height glazing",
-  // Held cabin and office pages, 2026-12-04: renders, so each alt says "Illustrative render" and
-  // names only what is visible (no size claim). Porta Cabin (id 9): the -v2 set from #396.
+  // Porta Cabin (id 9), held cabin page 2026-12-04: the -v2 renders from #396, so each alt says
+  // "Illustrative render" and names only what is visible (no size claim).
   "porta-cabin-front-v2.webp":
     "Illustrative render of a dark grey porta cabin with a full-height glass front, a single door and a wall light, on a timber deck in a gravel yard",
   "porta-cabin-side.webp":
@@ -102,9 +102,6 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative render of a porta cabin interior set up as an office, with a desk, a chair, a wood-look floor and full-height windows",
   "porta-cabin-interior-kitchen-v2.webp":
     "Illustrative render of a porta cabin interior with a kitchenette counter, full-height windows and a bed in the foreground",
-  // Workmen Accommodation (id 39): its one gallery image.
-  "workmen-accommodation-g1-main.webp":
-    "Illustrative render of two-storey prefab accommodation blocks with an upper walkway, railings and external steps",
   // MS Container Office Cabin (id 20). Owner-supplied real photographs (owner, 2026-12-03), shown as
   // REFERENCE PHOTOS: not confirmed as the 15 ft x 10 ft unit sold, so each alt says "Reference photo"
   // and names only what is visible (no size, material or included-fitting claims), and one gallery
@@ -188,10 +185,6 @@ export const productGalleryNotes: Record<string, string> = {
   // place that says the images do not show it.
   "porta-cabin":
     "Window grills are fitted as standard on this cabin but are not shown in the images on this page.",
-  // Held cabin page, 2026-12-04: every image on this page is a render. (The VIP Container Office renders
-  // leave its gallery in #429, so it has no render note or render alts here.)
-  "workmen-accommodation":
-    "All images on this page are illustrative renders of prefab accommodation blocks, not photographs of a completed camp.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
