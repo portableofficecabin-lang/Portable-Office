@@ -30,6 +30,11 @@ import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { imageToPngDataUrl } from "@/lib/pdf/imageToPng";
+import {
+  DEFAULT_RENTAL_TERMS, DEFAULT_SALE_TERMS, QUOTATION_OPTIONAL_COLUMN_GROUPS, drawTermsBox,
+  normalizeQuotationType, optionalColumnsToDrop, parseTermPoints, rentalTermsOf, selectedTerms,
+  termsDbPayload, termsFromDbRow, termsHeading, type QuotationType,
+} from "@/lib/quotation/quotationTerms";
 import logoImg from "@/assets/logo.webp";
 
 /* ==================== TYPES ==================== */
@@ -169,7 +174,13 @@ interface Quotation {
   // "(Portable Office Cabin)" sits on its OWN line below the owner name instead of
   // on the same line. Default false (same line).
   company_below_owner?: boolean;
+  // Terms & Conditions — two independent editable sets; only the one matching quotation_type is
+  // printed (see src/lib/quotation/quotationTerms.ts). `terms` is the Sales set: quotations saved
+  // before the Sale/Rental split have only this field and open as Sale with their saved terms.
+  // quotation_type undefined = "sale"; rental_terms undefined = not filled in yet (defaults on first use).
+  quotation_type?: QuotationType;
   terms: string[];
+  rental_terms?: string[];
   bank: BankDetails;
   status: "draft" | "pending" | "approved" | "rejected";
   subject?: string;
@@ -216,15 +227,6 @@ const SPEC_CATEGORIES = [
   "Painting / Finish",
   "Transportation",
   "Installation",
-];
-
-const DEFAULT_TERMS = [
-  "GST extra as applicable",
-  "Transportation extra unless specified",
-  "Delivery timeline depends on advance payment",
-  "Work starts after work order / advance",
-  "Quotation validity: 7 days",
-  "Additional work will be charged extra",
 ];
 
 const DEFAULT_SPECS: SpecRow[] = [
@@ -426,7 +428,8 @@ const mapDbQuotation = (row: any, items: any[] = []): Quotation => ({
   gst_percent: Number(row.gst_percent ?? 18),
   advance_paid_value: Number(row.advance_paid ?? 0),
   advance_paid_type: "amount",
-  terms: row.terms ? String(row.terms).split("\n").filter(Boolean) : [...DEFAULT_TERMS],
+  // quotation_type + Sales terms + Rental terms (older rows: `terms` are the Sales terms, as before).
+  ...termsFromDbRow(row),
   notes: row.notes || "",
   status: (row.status || "draft") as Quotation["status"],
   created_at: row.created_at || new Date().toISOString(),
@@ -478,7 +481,8 @@ const saveRemoteQuotation = async (q: Quotation) => {
     balance_due: totals.balanceDue,
     gst_percent: q.gst_percent || 18,
     validity_days: parseInt(q.validity || "15", 10) || 15,
-    terms: (q.terms || []).join("\n"),
+    // terms (printed set, newline-separated) + quotation_type + sale_terms + rental_terms
+    ...termsDbPayload(q),
     notes: q.notes || null,
     status: q.status || "draft",
     updated_at: new Date().toISOString(),
@@ -486,14 +490,20 @@ const saveRemoteQuotation = async (q: Quotation) => {
   };
 
   let { error } = await supabase.from("quotations").upsert(payload as any, { onConflict: "id" });
-  // advance_paid / balance_due require the 20260630 migration. If the database
-  // hasn't been migrated yet, PostgREST rejects the whole upsert (PGRST204:
-  // "Could not find the 'advance_paid' column ... in the schema cache"). Retry
-  // without those two columns so the quotation still syncs — the advance stays in
-  // localStorage and will persist to the DB automatically once the migration runs.
-  if (error && (error.code === "PGRST204" || /schema cache|advance_paid|balance_due/i.test(error.message || ""))) {
-    const { advance_paid, balance_due, ...legacyPayload } = payload as Record<string, unknown>;
-    ({ error } = await supabase.from("quotations").upsert(legacyPayload as any, { onConflict: "id" }));
+  // Some columns need a later migration: advance_paid / balance_due (20260630) and
+  // quotation_type / sale_terms / rental_terms (20261204). If the database hasn't been
+  // migrated yet, PostgREST rejects the whole upsert (PGRST204: "Could not find the
+  // 'advance_paid' column ... in the schema cache"). Retry without the missing column(s)
+  // so the quotation still syncs — the full quotation stays in localStorage and those
+  // fields persist to the DB automatically once the migration runs. When the error names a
+  // column, only that column's migration group is dropped; an unnamed schema error drops every
+  // optional column (the old behaviour).
+  let body = payload as Record<string, unknown>;
+  for (let attempt = 0; error && attempt < QUOTATION_OPTIONAL_COLUMN_GROUPS.length; attempt++) {
+    const drop = optionalColumnsToDrop(Object.keys(body), error);
+    if (drop.length === 0) break;
+    body = Object.fromEntries(Object.entries(body).filter(([k]) => !drop.includes(k)));
+    ({ error } = await supabase.from("quotations").upsert(body as any, { onConflict: "id" }));
   }
   if (error) throw error;
 
@@ -695,7 +705,9 @@ const blankQuotation = (): Quotation => ({
   include_gst: true,
   proprietor_first: false,
   company_below_owner: false,
-  terms: [...DEFAULT_TERMS],
+  quotation_type: "sale",
+  terms: [...DEFAULT_SALE_TERMS],
+  rental_terms: [...DEFAULT_RENTAL_TERMS],
   bank: {
     account_holder: "PORTABLE OFFICE CABIN",
     bank_name: "Axis Bank",
@@ -1409,13 +1421,23 @@ function QuotationForm({
     set({ specs: arr });
   };
 
-  const updateTerm = (i: number, val: string) => {
-    const next = [...q.terms];
-    next[i] = val;
-    set({ terms: next });
+  // Terms edit the set of the selected quotation type only; the other set is left untouched,
+  // so switching Sale ⇄ Rental and back keeps every edit in both.
+  const quotationType = normalizeQuotationType(q.quotation_type);
+  const activeTerms = selectedTerms(q);
+  const setActiveTerms = (next: string[]) => set(quotationType === "rental" ? { rental_terms: next } : { terms: next });
+  const setQuotationType = (type: QuotationType) => {
+    if (type === quotationType) return;
+    // An older quotation gets the default Rental terms the first time Rental is chosen.
+    set(type === "rental" ? { quotation_type: type, rental_terms: rentalTermsOf(q) } : { quotation_type: type });
   };
-  const addTerm = () => set({ terms: [...q.terms, ""] });
-  const removeTerm = (i: number) => set({ terms: q.terms.filter((_, idx) => idx !== i) });
+  const updateTerm = (i: number, val: string) => {
+    const next = [...activeTerms];
+    next[i] = val;
+    setActiveTerms(next);
+  };
+  const addTerm = () => setActiveTerms([...activeTerms, ""]);
+  const removeTerm = (i: number) => setActiveTerms(activeTerms.filter((_, idx) => idx !== i));
 
   const docTypeMeta: Record<string, { label: string; emoji: string }> = {
     quotation: { label: "Quotation", emoji: "📄" },
@@ -2148,18 +2170,49 @@ function QuotationForm({
         <TabsContent value="terms">
           <AdminCard>
             <AdminCardContent>
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <SectionTitle icon={FileCheck2} title="Terms & Conditions" className="!mb-0" />
-                <Button onClick={addTerm} variant="accent" size="sm" className="gap-2"><Plus className="h-4 w-4" /> Add Term</Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Sale / Rental: which editable set this quotation uses and prints */}
+                  <div role="group" aria-label="Quotation type" className="inline-flex items-center gap-1 rounded-xl border bg-muted/40 p-1">
+                    {(["sale", "rental"] as const).map((type) => (
+                      <Button
+                        key={type}
+                        type="button"
+                        size="sm"
+                        variant={quotationType === type ? "accent" : "ghost"}
+                        aria-pressed={quotationType === type}
+                        onClick={() => setQuotationType(type)}
+                        className="h-8 min-w-[76px] rounded-lg"
+                      >
+                        {type === "sale" ? "Sale" : "Rental"}
+                      </Button>
+                    ))}
+                  </div>
+                  <Button onClick={addTerm} variant="accent" size="sm" className="gap-2"><Plus className="h-4 w-4" /> Add Term</Button>
+                </div>
               </div>
+              <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
+                Editing <span className="font-semibold text-foreground">{termsHeading(quotationType)}</span>. Only this set prints on the preview and PDF; the other set keeps its own edits.
+                {" "}A line that starts with your own number (1.) or bullet (•, -) prints exactly as typed. A plain line prints as a • bullet, and a plain line directly under a numbered or bulleted line continues that point.
+              </p>
               <div className="space-y-2">
-                {q.terms.map((t, i) => (
-                  <div key={i} className="flex gap-2 items-center">
-                    <Badge variant="outline" className="shrink-0 w-8 justify-center">{i + 1}</Badge>
-                    <Input value={t} onChange={(e) => updateTerm(i, e.target.value)} />
-                    <Button size="icon" variant="ghost" onClick={() => removeTerm(i)} className="text-destructive shrink-0"><Trash2 className="h-4 w-4" /></Button>
+                {activeTerms.map((t, i) => (
+                  <div key={`${quotationType}-${i}`} className="flex gap-2 items-start">
+                    <Badge variant="outline" className="shrink-0 w-8 justify-center mt-2.5">{i + 1}</Badge>
+                    <Textarea
+                      value={t}
+                      rows={Math.max(1, t.split("\n").length)}
+                      onChange={(e) => updateTerm(i, e.target.value)}
+                      aria-label={`${termsHeading(quotationType)}, point ${i + 1}`}
+                      className="min-h-[40px] resize-y [field-sizing:content]"
+                    />
+                    <Button size="icon" variant="ghost" onClick={() => removeTerm(i)} aria-label={`Remove point ${i + 1}`} className="text-destructive shrink-0"><Trash2 className="h-4 w-4" /></Button>
                   </div>
                 ))}
+                {parseTermPoints(activeTerms).length === 0 && (
+                  <p className="text-xs text-muted-foreground">This set is empty, so the Terms &amp; Conditions box is hidden on the preview and PDF.</p>
+                )}
               </div>
             </AdminCardContent>
           </AdminCard>
@@ -2811,6 +2864,9 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
   const optionalTotal = optionalItems.reduce((s, i) => s + itemAmount(i), 0);
   // Option Items — customer-requested change options (increase/decrease vs base total).
   const optionItems = q.include_option_items ? (q.option_items || []) : [];
+  // Only the selected Terms & Conditions set (Sales or Rental) is shown and printed.
+  const quotationType = normalizeQuotationType(q.quotation_type);
+  const printedTerms = selectedTerms(q);
   const [generating, setGenerating] = useState(false);
   // Persist the watermark choice per quotation so reopening it later restores the
   // same watermarks without rework (no PDF size impact — watermarks are vector text).
@@ -3476,17 +3532,21 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
         y += 2;
       }
 
-      // Terms
-      if (y + 30 > 275) { doc.addPage(); y = M; }
-      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(30, 58, 95);
-      doc.text("Terms & Conditions:", M, y); y += 4;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(50);
-      q.terms.filter(Boolean).forEach((t, i) => {
-        if (y > 278) { doc.addPage(); y = M; }
-        const tl = doc.splitTextToSize(`${i + 1}. ${t}`, W - 2 * M - 4);
-        tl.forEach((l: string) => { doc.text(l, M + 2, y); y += 3.5; });
+      // Terms — only the selected set (Sales or Rental), in a bordered light-grey box. The box
+      // keeps its heading with the first point, keeps each point on one page where it fits and
+      // continues on the next page under a "(continued)" heading. Empty terms → no box.
+      const termsTop = y + 1;
+      const termsBottom = drawTermsBox(doc, {
+        heading: termsHeading(quotationType),
+        terms: printedTerms,
+        x: M,
+        y: termsTop,
+        width: W - 2 * M,
+        pageTop: M,
+        pageBottom: 279,
       });
-      doc.setTextColor(0);
+      if (termsBottom !== termsTop) y = termsBottom;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(0);
 
       // Bank + UPI QR
       if (q.bank.bank_name || q.bank.account_number) {
@@ -4183,13 +4243,8 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
           </div>
         )}
 
-        {/* Terms */}
-        <div className="mt-4">
-          <div className="font-bold text-xs mb-1" style={{ color: "#1e3a5f" }}>Terms & Conditions:</div>
-          <ol className="text-[10px] text-gray-700 list-decimal list-inside space-y-0.5">
-            {q.terms.filter(Boolean).map((t, i) => <li key={i}>{t}</li>)}
-          </ol>
-        </div>
+        {/* Terms — only the selected set (Sales or Rental), in a bordered light-grey box */}
+        <TermsBox heading={termsHeading(quotationType)} terms={printedTerms} />
 
         {/* Bank + UPI QR */}
         {(q.bank.bank_name || q.bank.account_number) && (
@@ -4248,8 +4303,38 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
           #qtn-print { box-shadow: none !important; margin: 0 !important; }
           @page { size: A4; margin: 0; }
         }
+        /* Terms box: print its grey background and border, repeat the border on every printed
+           page it spans, keep the heading with the first point and each point on one page. */
+        .qtn-terms-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        .qtn-terms-heading { break-after: avoid; page-break-after: avoid; }
+        .qtn-term { break-inside: avoid; page-break-inside: avoid; }
       `}</style>
     </div>
+  );
+}
+
+/* Terms & Conditions box for the on-screen preview and browser Print. The PDF draws the same box
+   with drawTermsBox (src/lib/quotation/quotationTerms.ts), which also adds the "(continued)"
+   heading when the box runs onto another page. Renders nothing when the selected terms are empty. */
+function TermsBox({ heading, terms }: { heading: string; terms: readonly string[] }) {
+  const points = parseTermPoints(terms);
+  if (points.length === 0) return null;
+  // One marker column for every point, so wrapped lines all align under the start of the text.
+  const markerWidth = `${Math.max(...points.map((p) => p.marker.length)) + 1}ch`;
+  return (
+    <section className="qtn-terms-box mt-4 rounded-sm border border-gray-600 bg-gray-100 px-4 py-3 text-black" aria-label={heading}>
+      <h3 className="qtn-terms-heading text-[12px] font-bold leading-tight mb-2">{heading}</h3>
+      <ul className="list-none m-0 p-0 space-y-1.5 text-[10.5px] leading-[1.45]">
+        {points.map((p, i) => (
+          <li key={i} className="qtn-term flex">
+            <span className="shrink-0" style={{ width: markerWidth }}>{p.marker}</span>
+            <span className="min-w-0 flex-1 break-words">
+              {p.lines.map((line, j) => <span key={j} className="block">{line || " "}</span>)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
