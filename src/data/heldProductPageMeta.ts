@@ -34,7 +34,11 @@
  *     names a place that has its own shipping-container city page (checked against cityPages.ts);
  *   • no ₹ figure in the lead (the price comes from the commerce record).
  *
- * Not listed: POC-SC-KRMG (its page is being changed in Merchant PR #408) and every fed SKU.
+ * Not listed: every fed SKU, and the held SKUs that another PR redefines, so that a title or lead
+ * written from the old record cannot outlive it: POC-SC-KRMG (Merchant PR #408 changes the unit
+ * sold), POC-SOC-CSPO (a Merchant draft makes it the SOC-20ST build, owner decision 2026-12-08) and
+ * POC-WA-G1 (PR #431, owner decision 2026-12-08: enquiry-only, and #431 owns every WA-G1 change).
+ * Their pages keep the title and description they have today, or get them from that PR.
  */
 
 import { feedExclusionFor } from "@/data/merchantFeedPolicy";
@@ -56,10 +60,6 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
     title: "Container Office 25 ft x 14 ft in MS Steel for Project Sites",
     descriptionLead: "25 ft x 14 ft container office in high-tensile MS steel, built for project site offices.",
   },
-  "POC-SOC-CSPO": {
-    title: "Construction Site Portable Office, MS Frame, Insulated",
-    descriptionLead: "Portable site office for construction projects, with an MS frame and insulated panels.",
-  },
   "POC-CO-MSCO": {
     // No size: no quotation on file confirms the record's 15 ft x 10 ft (owner review 2026-12-04).
     title: "MS Container Office Cabin, ISMB Frame, Insulated",
@@ -70,13 +70,11 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
     descriptionLead: "Portable security guard cabin in MS steel with PUF insulation, for gates and watchman posts.",
   },
   "POC-VIP-40": {
-    // No size, AC or furniture: no quotation on file confirms them (owner review 2026-12-04).
+    // No size: no quotation on file confirms the record's 40 ft x 14 ft (owner review 2026-12-04). The
+    // owner has since confirmed split AC included and furniture a paid add-on (stated on the page by
+    // #415 and #422); this lead keeps to the frame and panels and names no fitting.
     title: "VIP Container Office for Executive Site Offices",
     descriptionLead: "VIP container office for executive site offices, on a heavy-gauge steel frame with insulated panels.",
-  },
-  "POC-WA-G1": {
-    title: "G+1 Workmen Accommodation, Prefab Blocks for Labour Camps",
-    descriptionLead: "Prefabricated G+1 workmen accommodation for labour camps, built on a modular steel frame.",
   },
 
   /* ── Location container pages (each owns "shipping container" × its own place) ───────────── */

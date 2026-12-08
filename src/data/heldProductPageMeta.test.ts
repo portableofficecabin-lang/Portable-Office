@@ -25,7 +25,7 @@ const metaFor = (sku: string) => {
 const entries = Object.entries(HELD_PRODUCT_PAGE_META);
 
 describe("held-out product pages: website title and meta description", () => {
-  it("lists only SKUs that the feed policy currently holds back, each purchasable unless enquiry-only, and never KRMG (Merchant PR #408)", () => {
+  it("lists only SKUs that the feed policy currently holds back, each purchasable unless enquiry-only, and never KRMG (Merchant PR #408), CSPO (Merchant draft, 2026-12-08) or WA-G1 (PR #431)", () => {
     expect(entries.length).toBeGreaterThan(0);
     for (const [sku] of entries) {
       expect({ sku, commerce: bySku.has(sku) }).toEqual({ sku, commerce: true });
@@ -38,6 +38,8 @@ describe("held-out product pages: website title and meta description", () => {
       }
     }
     expect(HELD_PRODUCT_PAGE_META["POC-SC-KRMG"]).toBeUndefined();
+    expect(HELD_PRODUCT_PAGE_META["POC-SOC-CSPO"]).toBeUndefined();
+    expect(HELD_PRODUCT_PAGE_META["POC-WA-G1"]).toBeUndefined();
   });
 
   it("a held SKU's entry is used, and a SKU that is not held never gets one", () => {
