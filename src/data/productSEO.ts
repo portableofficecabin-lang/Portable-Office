@@ -225,7 +225,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Security Cabin
   "26": {
     title: "Portable Security Guard Cabin | Portable Office Cabin",
-    description: "Portable security & guard cabin in MS steel with PUF insulation. Police, toll & gate booths with pan-India dispatch in 7–15 working days. Price incl. GST, buy online.",
+    description: "MS steel security & guard cabin with PUF insulation for gate & watchman posts, made to order. Size, fittings & price confirmed in your written quotation.",
     keywords: "security cabin, portable security cabin, security guard cabin, watchman cabin, GI security cabin, FRP security cabin, MS security cabin, steel security cabin, portable guard cabin, gate security cabin, toll booth cabin, police booth cabin, security cabin price, security cabin manufacturer India",
   },
   // Cabins in Office

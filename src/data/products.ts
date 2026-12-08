@@ -1350,31 +1350,32 @@ export const products: Product[] = [
     name: "Security Cabin",
     category: "Security Cabins",
     categorySlug: "security-cabins",
-    /* Owner brief 2026-12-04: no quotation, drawing, job card or photo on file yet ties this listing to
-     * one cabin (the 8 ft × 8 ft draft, #398, was a different unit). So the listing states only its
-     * record's material, asks the buyer to confirm the size and fittings, and labels every other
-     * build and fitting as an option or quoted separately. No size range: verified dimensions only.
-     * When the owner confirms the unit, its size and included fittings replace the "Confirm" rows. */
-    description: "Portable security guard cabin in MS steel with PUF insulation, for gate and watchman posts, sold online at the single GST-inclusive price shown. Its size and included fittings are not stated on this listing, so call or WhatsApp us to confirm them before you order. GI, FRP, ACP and PVC builds, other sizes, custom layouts and branding are made to order and quoted separately.",
-    shortDescription: "MS steel security guard cabin with PUF insulation for gate & watchman posts; other materials and sizes quoted separately",
+    /* Owner, 2026-12-08 (#430): ENQUIRY-ONLY. No quotation, drawing or job card on file defines the
+     * ₹3,30,400 package (the 8 ft × 8 ft rental cabin is a different model, owner 2026-12-04), so this
+     * listing is not sold online (productCommerce.ts, priceConfirmed false) and states no size, no
+     * included fittings and no price: all three are confirmed in the buyer's written quotation. It
+     * states only its record's material, and lists every other build and fitting as an option. Only
+     * verified dimensions and fittings come back here, with the online price, once a record defines them. */
+    description: "Portable security guard cabin in MS steel with PUF insulation, for gate and watchman posts. Made to order: its size, fittings and price are confirmed in your written quotation. Call or WhatsApp us with your site, the number of guards and the fittings you need. GI, FRP, ACP and PVC builds, custom layouts and branding are also available.",
+    shortDescription: "MS steel security guard cabin with PUF insulation for gate & watchman posts; size, fittings and price confirmed in your written quotation",
     specifications: [
       { label: "Material", value: "MS steel with PUF insulation" },
-      { label: "Size", value: "Confirm with us before you order" },
-      { label: "Included Fittings", value: "Confirm with us before you order" },
+      { label: "Size", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
+      { label: "Price", value: "Confirmed in your written quotation" },
       { label: "Flooring Options", value: "18mm plywood with FRP or vinyl coating" },
       { label: "Window Options", value: "Powder-coated aluminium or UPVC sliding, with grill" },
       { label: "Electrical Options", value: "MCB protection, LED lighting, AC provision" },
-      { label: "Other Builds", value: "GI, FRP, ACP and PVC cabins, glass wool or mineral wool insulation, other sizes and custom layouts: quoted separately" },
-      { label: "Dispatch Time", value: "7–15 working days (standard sizes bought online)" },
+      { label: "Other Builds", value: "GI, FRP, ACP and PVC cabins, glass wool or mineral wool insulation, custom layouts" },
+      { label: "Dispatch Time", value: "7–15 working days" },
     ],
     features: [
       "MS steel security guard cabin with PUF insulation",
-      "One fixed GST-inclusive price, paid in full online",
-      "Size and included fittings confirmed with you before you order",
+      "Made to order: size, fittings and price confirmed in your written quotation",
       "Fitting options: writing counter, sliding windows, plywood floor with FRP or vinyl coating, MCB electrics, LED lighting and AC provision",
-      "Transport charge by delivery PIN code and optional on-site installation, both shown at checkout before you pay",
-      "Custom options, quoted separately: branding and corporate colours, other sizes and layouts, GI, FRP, ACP and PVC builds",
-      "Police booth, toll booth and container office variants, quoted separately",
+      "Custom options: branding and corporate colours, other layouts, GI, FRP, ACP and PVC builds",
+      "Police booth, toll booth and container office variants",
+      "Transport and optional on-site installation quoted for your delivery location",
       "Pan-India delivery; dispatched within 7–15 working days",
     ],
     images: [],
