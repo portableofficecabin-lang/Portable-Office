@@ -159,6 +159,17 @@ export const productImageAltText: Record<string, string> = {
     "Reference image of the container office's plain corrugated side wall, with a glazed corner at one end and a planted border along its base",
   "vip-container-office-render-interior.webp":
     "Reference image of the container office interior with pale and wood-finish wall panels, recessed and pendant lights, a desk with two office chairs, a low cabinet and full-height windows",
+  // Container Site Office, 40 ft × 10 ft (POC-CSO-4010): the rest of its gallery. Same source as its
+  // main image (PR #389, no camera original or job record), so "Reference image" (owner, 2026-12-08);
+  // each alt names only what is visible. The main image's alt is in productImageDisclosure.ts.
+  "container-site-office-side.webp":
+    "Reference image of a long white container site office seen at an angle from its left end, with two doors and four windows along its front, a navy-blue base band and a planted gravel border",
+  "container-site-office-side-angle.webp":
+    "Reference image of a white container site office seen at an angle from one end, with three windows and a small high window along its long side, a navy-blue base band and a planted gravel border",
+  "container-site-office-rear.webp":
+    "Reference image of a white container site office from a rear corner, its long back wall without doors or windows above a navy-blue base band, with a smaller cabin behind it",
+  "container-site-office-interior.webp":
+    "Reference image of a container site office interior: two rows of wood-finish workstations with black mesh chairs, overhead cabinets, a half-height partition at the far end, ceiling fans and sliding windows",
   // Site-office-container, portable-toilet and security-cabin card images (2026-11-27) — see
   // productImageDisclosure.ts; the same alt text is used on the category cards.
   ...Object.fromEntries(Object.entries(CARD_IMAGE_DISCLOSURE).map(([file, d]) => [file, d.alt])),
@@ -186,6 +197,12 @@ export const productImageLabels: Record<string, string> = {
   "vip-container-office-render-entrance.webp": REFERENCE_IMAGE_LABEL,
   "vip-container-office-render-side.webp": REFERENCE_IMAGE_LABEL,
   "vip-container-office-render-interior.webp": REFERENCE_IMAGE_LABEL,
+  // Container Site Office (POC-CSO-4010) gallery: source unverified (see the alt text above). Its main
+  // image's label comes from productImageDisclosure.ts below.
+  "container-site-office-side.webp": REFERENCE_IMAGE_LABEL,
+  "container-site-office-side-angle.webp": REFERENCE_IMAGE_LABEL,
+  "container-site-office-rear.webp": REFERENCE_IMAGE_LABEL,
+  "container-site-office-interior.webp": REFERENCE_IMAGE_LABEL,
   // Badged images among the category card images (productImageDisclosure.ts).
   ...Object.fromEntries(
     Object.entries(CARD_IMAGE_DISCLOSURE).flatMap(([file, d]) => (d.label ? [[file, d.label]] : [])),

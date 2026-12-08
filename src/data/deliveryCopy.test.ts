@@ -101,7 +101,10 @@ describe("card image disclosure", () => {
         expect({ file, photo: d.alt.startsWith("Photograph") }).toEqual({ file, photo: true });
       }
     }
-    expect(CARD_IMAGE_DISCLOSURE["container-site-office-main.webp"].label).toBeUndefined();
+    // POC-CSO-4010's main image: badged "Reference image" since 2026-12-08 (owner); no card image is
+    // left unbadged as a photograph.
+    expect(CARD_IMAGE_DISCLOSURE["container-site-office-main.webp"].label).toBe(REFERENCE_IMAGE_LABEL);
+    expect(Object.values(CARD_IMAGE_DISCLOSURE).filter((d) => d.alt.startsWith("Photograph"))).toEqual([]);
   });
 
   it("the product-page gallery uses the same alt text and label", () => {

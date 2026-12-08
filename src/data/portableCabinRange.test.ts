@@ -178,7 +178,10 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
         expect(m.imageAlt).not.toMatch(/Illustrative/);
       }
     }
-    expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual(["POC-CSO-4010"]);
+    // No card image is a verified photograph yet (owner, 2026-12-08): every card is badged, including
+    // the Container Site Office (POC-CSO-4010) as a "Reference image".
+    expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual([]);
+    expect(models.find((m) => m.sku === "POC-CSO-4010")?.imageLabel).toBe(REFERENCE_IMAGE_LABEL);
   });
 
   it("lets buyers compare up to three models", () => {
