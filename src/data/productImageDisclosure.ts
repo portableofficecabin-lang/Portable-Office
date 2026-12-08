@@ -4,13 +4,15 @@
  * a client component, so it imports only this file — productImageCaptions.ts spreads these entries
  * into its own maps for the product-page galleries.
  *
- * Every frame was checked by eye. Seven are generated product illustrations, not photographs of a
+ * Every frame was checked by eye. Six are generated product illustrations, not photographs of a
  * delivered unit, so their alt text says "Illustrative render" and they carry the visible label.
- * One is a photograph (container-site-office-main.webp) and is described without a label.
+ * One is a photograph (container-site-office-main.webp) and is described without a label. One has a
+ * source that cannot be verified either way (security-cabin-residential-gate.webp), so it is labelled
+ * "Illustrative image" and its alt text describes only what is visible (owner, 2026-12-08).
  *
  * Five of these file names exist twice in the repo with DIFFERENT pictures — public/images/products/
- * and src/assets/products/ (both versions are renders). The alt text below names only what is true
- * of both versions, because the lookup is by file name.
+ * and src/assets/products/. The alt text below names only what is true of both versions, because the
+ * lookup is by file name; security-cabin-residential-gate.webp is the exception (see its entry).
  */
 
 export interface ImageDisclosure {
@@ -22,6 +24,11 @@ export interface ImageDisclosure {
 export const RENDER_LABEL = "Illustrative render";
 /** Label for an image of a similar unit, not the unit sold (productImageCaptions.ts uses the same text). */
 export const EXAMPLE_LABEL = "Illustrative example";
+/**
+ * Label for an image whose source cannot be verified: not confirmed as a photograph of the unit, nor
+ * as a render. Its alt text describes only what is visible (owner, 2026-12-08: Security Cabin).
+ */
+export const IMAGE_LABEL = "Illustrative image";
 
 export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
   // Site office containers
@@ -45,7 +52,16 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Illustrative render of a grey-framed security cabin with glazed walls and an open glass door showing a desk and chair inside",
     label: RENDER_LABEL,
   },
-  "security-cabin-residential-gate.webp": { alt: "Illustrative render of a glazed security cabin", label: RENDER_LABEL },
+  // The Security Cabin (id 26) card and gallery image, /images/products/. Its source cannot be verified
+  // (no camera, editing or AI metadata in any committed version; the June original is 1024 × 1024), so
+  // the owner's decision of 2026-12-08 applies: label it "Illustrative image" and describe only what is
+  // visible, calling it neither a photograph nor a render. Its src/assets/ namesake (a different
+  // picture, a render) is only used with its own inline alt text and caption (SecurityCabinContent,
+  // industriesData), so this alt describes the public image alone.
+  "security-cabin-residential-gate.webp": {
+    alt: "Illustrative image of a security cabin with cream-framed glazed upper walls, a half-glazed door, dark grey lower panels and a flat overhanging roof",
+    label: IMAGE_LABEL,
+  },
   // Container Office, 25 ft x 14 ft (id 10). Its card image is one of the owner-supplied steel
   // container-office images: the right construction but a standard container body, not the unit
   // sold (owner, 2026-12-01). Same alt text as its gallery entry in productImageCaptions.ts.
@@ -53,19 +69,37 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Illustrative example of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
     label: EXAMPLE_LABEL,
   },
+  // VIP Container Office (id 41). A text-only notice, not a picture of any unit: the five "MODU-L"
+  // renders it replaces showed another company's branding, and the owner confirmed on 2026-12-04
+  // that this product is built in-house. It carries no label because it shows no product at all.
+  "vip-container-office-photos-to-follow.webp": {
+    alt: "VIP Container Office: photographs of the finished unit to follow. Built in-house by Portable Office Cabin.",
+  },
 };
 
 /**
+ * Text-only NOTICE images that stand in a gallery or card slot while a product has no photograph
+ * at all. They show no product, so no "Illustrative example" badge is drawn over them.
+ */
+const PHOTO_NOTICE_IMAGES = new Set<string>(["vip-container-office-photos-to-follow.webp"]);
+
+/** True for a text-only notice image (by file basename), which must never be labelled as an example. */
+export function isPhotoNoticeImage(imageUrl: string | null | undefined): boolean {
+  return !!imageUrl && PHOTO_NOTICE_IMAGES.has(imageFileBasename(imageUrl));
+}
+
+/**
  * Products with NO photograph of the unit actually sold (owner, 2026-12-01). Their pages show
- * labelled illustrative examples only, and NO image is published as the product's own photo:
- * not in the Product / ProductGroup JSON-LD, not as og:image / twitter:image, and not as the cart
- * thumbnail. The Merchant feed holds them out separately (merchantFeedPolicy.ts). Keyed by the
- * catalogue id and the SKU, as productImages.ts is.
+ * labelled illustrative examples (or a text-only notice) only, and NO image is published as the
+ * product's own photo: not in the Product / ProductGroup JSON-LD, not as og:image / twitter:image,
+ * and not as the cart thumbnail. The Merchant feed holds them out separately
+ * (merchantFeedPolicy.ts). Keyed by the catalogue id and the SKU, as productImages.ts is.
  *
  * POC-CO-GEN leaves this list only when the owner supplies a verified photograph of the actual
- * 25 ft x 14 ft MS steel unit.
+ * 25 ft x 14 ft MS steel unit. POC-VIP-40 (id 41) leaves it only with original camera photographs
+ * of a finished in-house 40 x 14 ft VIP unit and verified dimensions (owner, 2026-12-04).
  */
-const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN"]);
+const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN", "41", "POC-VIP-40"]);
 
 /** False when the product has no photograph of the unit sold, so no image may stand for it. */
 export function hasExactProductPhoto(product: { id: string; sku?: string | null }): boolean {

@@ -266,16 +266,22 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * SIZE PINNED BY THE OWNER (2026-07): this listing is the 15ft x 10ft configuration at the
-     * confirmed ₹2,40,000 ex-GST → ₹2,83,200 incl. GST. It previously said "Custom sizes" — a
-     * fixed-price offer cannot describe an unbounded size range (the id-10 ambiguity), and its
-     * products.ts spec table carried a "₹1,40,000 to ₹3,80,000+" Price Range chip that contradicted
-     * the checkout price (removed the same day). Other sizes remain available on quotation.
+     * ENQUIRY-ONLY FROM 2026-12-04 (owner): "make MSCO enquiry-only until we verify the outside
+     * dimensions and fittings of the ₹2,83,200 offer". priceConfirmed is false, so isPurchasable()
+     * and feedEligible() both refuse this SKU: the page shows "Contact us for pricing" instead of a
+     * price and Add to Cart, its JSON-LD carries no offer, and the cart and the Razorpay order route (both via
+     * computeTotals) refuse to charge for it. basePrice is kept unchanged so the sale can be restored
+     * by setting priceConfirmed back to true, together with the verified size, once the unit is checked.
+     *
+     * History: the size was pinned by the owner in 2026-07 as "15ft x 10ft" at ₹2,40,000 ex-GST →
+     * ₹2,83,200 incl. GST. On 2026-12-04 no measurement, drawing or quotation on file confirmed that
+     * size, so `size` and `feedTitle` (also the page title and the JSON-LD name) no longer state it.
+     * Only verified outside dimensions go back on this listing.
      */
-    id: "20", sku: "POC-CO-MSCO", basePrice: 240000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "20", sku: "POC-CO-MSCO", basePrice: 240000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "MS Container Office Cabin",
-    feedTitle: "MS Container Office Cabin 15ft x 10ft ISMB Frame Insulated for Site Offices | Portable Office Cabin",
-    size: "15ft x 10ft", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
+    feedTitle: "MS Container Office Cabin ISMB Frame Insulated for Site Offices | Portable Office Cabin",
+    size: "", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Container Offices",
   },
   {
@@ -323,7 +329,19 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
-    id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * ENQUIRY-ONLY FROM 2026-12-08 (owner, #430): no quotation, drawing or job card on file defines the
+     * ₹3,30,400 package (the 8 ft x 8 ft rental cabin is a different model), so "if the package remains
+     * unverified, make this Security Cabin enquiry-only". priceConfirmed is false, so isPurchasable()
+     * and feedEligible() both refuse this SKU: the page shows "Contact us for pricing" with WhatsApp and
+     * Call instead of a price and Add to Cart, its JSON-LD carries no offer, and a cart line saved
+     * earlier is never charged (Cart, Checkout and the Razorpay order route all price through
+     * computeTotals, which refuses it; the buyer removes it and pays for the rest). The SKU was already
+     * held out of the Merchant feed (merchantFeedPolicy.ts), so the feed does not change. basePrice is
+     * kept so the sale can be restored by setting priceConfirmed back to true, together with the
+     * verified size and fittings on the page, once a record defines the package.
+     */
+    id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Security Cabin",
     feedTitle: "Security Guard Cabin MS Steel Insulated for Gate & Watchman Posts | Portable Office Cabin",
     size: "Custom sizes", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
