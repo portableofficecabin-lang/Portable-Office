@@ -129,7 +129,11 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         </div>
 
         <div className="rounded-3xl border border-border bg-muted/30 p-8">
-          <h3 className="font-display text-2xl font-bold text-foreground mb-4">Typical 40 ft × 10 ft layout</h3>
+          {/* With an offer the unit sold here is the 20 ft x 8 ft container (160 sq ft); this 400 sq ft
+              layout is a larger office built to order, so the heading says so. */}
+          <h3 className="font-display text-2xl font-bold text-foreground mb-4">
+            {offer ? "Typical 40 ft × 10 ft layout (built to order)" : "Typical 40 ft × 10 ft layout"}
+          </h3>
           {/* overflow-x-auto, not overflow-hidden: on a narrow phone the table scrolls sideways
               inside its rounded box instead of having its last column cut off. */}
           <div className="overflow-x-auto rounded-2xl border border-border bg-background">

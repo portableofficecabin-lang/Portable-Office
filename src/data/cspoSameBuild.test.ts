@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { feedEligible, getCommerce, isPurchasable } from "./productCommerce";
 import { feedExclusionFor } from "./merchantFeedPolicy";
 import { products } from "./products";
@@ -59,6 +61,13 @@ describe("Construction Site Portable Office = Standard Site Office Container (ow
       expect({ part, found: text.includes(part) }).toEqual({ part, found: true });
     }
     expect(CSPO_PRICED_BUILD).not.toMatch(/₹|\d{2},\d{3}/);
+  });
+
+  it("the guide's larger builds are headed as built to order, not as the unit sold at this price", () => {
+    const src = readFileSync(join(process.cwd(), "src/components/products/ConstructionSitePortableOfficeContent.tsx"), "utf8");
+    expect(src).toContain('offer ? "Construction options for offices built to order"');
+    expect(src).toContain('offer ? "Typical 40 ft × 10 ft layout (built to order)"');
+    expect(src).toContain('href="/products/standard-site-office-container"');
   });
 
   it("Google gets ONE offer: POC-SOC-20ST fed, POC-SOC-CSPO held as its duplicate", () => {
