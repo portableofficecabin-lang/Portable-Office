@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, REFERENCE_IMAGE_LABEL } from "./productImageDisclosure";
 import { getProductBySlug } from "./products";
-import { getImageAltText, getProductGalleryNote } from "./productImageCaptions";
+import { getImageAltText, getImageLabel, getProductGalleryNote } from "./productImageCaptions";
 import { getFamilyBySlug, publishedVariants, variantAsProduct } from "./productFamilies";
 import { buildProductPageMetadata } from "../lib/seo/productPageMeta";
 import { buildVariantPageMetadata } from "../lib/seo/variantPageMeta";
@@ -64,11 +64,16 @@ describe("products with no photograph of the unit sold", () => {
 
 /**
  * VIP Container Office (id 41, POC-VIP-40): built in-house (owner, 2026-12-04), no photograph yet.
- * The five "MODU-L" renders showed another company's branding, so the page shows a text-only
- * notice and no image stands for the product anywhere.
+ * Its gallery shows the owner's own five renders (owner, 2026-12-08), with the "MODU-L" lettering
+ * removed. Their source is not on record (no metadata, no original with a C2PA or IPTC record), so
+ * under the badge rule (owner, 2026-12-08) each is a "Reference image", not a "Concept view". No
+ * image stands for the product as its photo.
  */
-describe("VIP Container Office: no MODU-L render, no image published as its photo", () => {
+describe("VIP Container Office: labelled renders, no image published as its photo", () => {
   const vip = getProductBySlug("vip-container-office")!;
+  const renders = ["front", "angled", "entrance", "side", "interior"].map(
+    (view) => `/images/products/vip-container-office-render-${view}.webp`,
+  );
   const notice = "/images/products/vip-container-office-photos-to-follow.webp";
 
   it("is listed as having no photograph of the unit sold", () => {
@@ -78,21 +83,32 @@ describe("VIP Container Office: no MODU-L render, no image published as its phot
     expect(hasExactProductPhoto({ id: "x", sku: "POC-VIP-40" })).toBe(false);
   });
 
-  it("its gallery holds only the text notice, and no MODU-L render", () => {
+  it("its gallery holds the five cleaned renders, served from public/, and none of the lettered originals", () => {
     const images = (vip.images ?? []).map((i) => (typeof i === "string" ? i : i.src));
-    expect(images).toEqual([notice]);
-    expect(existsSync(join(process.cwd(), "public", notice))).toBe(true);
-    for (const old of ["vip-container-office.webp", "vip-container-office-exterior.webp", "vip-container-office-entrance.webp", "vip-container-office-side.webp", "vip-container-office-interior.webp"]) {
+    expect(images).toEqual(renders);
+    for (const image of renders) {
+      expect({ image, exists: existsSync(join(process.cwd(), "public", image)) }).toEqual({ image, exists: true });
+    }
+    for (const old of ["vip-container-office.webp", "vip-container-office-exterior.webp", "vip-container-office-entrance.webp", "vip-container-office-side.webp", "vip-container-office-interior.webp", "vip-container-office-photos-to-follow.webp"]) {
       expect({ old, used: images.some((i) => i.endsWith(`/${old}`)) }).toEqual({ old, used: false });
     }
   });
 
-  it("the notice is recognised as a notice, carries no example label, and has accurate alt text", () => {
+  it("every render carries the visible Reference image label and says so in its alt text", () => {
+    for (const image of renders) {
+      expect({ image, label: getImageLabel(image) }).toEqual({ image, label: REFERENCE_IMAGE_LABEL });
+      expect({ image, says: /^Reference image of /.test(getImageAltText(image) ?? "") }).toEqual({ image, says: true });
+      expect({ image, notice: isPhotoNoticeImage(image) }).toEqual({ image, notice: false });
+    }
+    // The card image (the first render) has the same label on category cards.
+    expect(getCardImageDisclosure(renders[0])?.label).toBe(REFERENCE_IMAGE_LABEL);
+  });
+
+  it("the old notice is still recognised as a notice, so its URL keeps accurate alt text", () => {
     expect(isPhotoNoticeImage(notice)).toBe(true);
     expect(isPhotoNoticeImage("/images/products/container-office-3.webp")).toBe(false);
-    const disclosure = getCardImageDisclosure(notice);
-    expect(disclosure?.label).toBeUndefined();
-    expect(disclosure?.alt).toMatch(/photographs of the finished unit to follow/i);
+    expect(getCardImageDisclosure(notice)?.label).toBeUndefined();
+    expect(existsSync(join(process.cwd(), "public", notice))).toBe(true);
   });
 
   it("its product page publishes no og:image / twitter:image", () => {
@@ -101,11 +117,10 @@ describe("VIP Container Office: no MODU-L render, no image published as its phot
     expect(meta.twitter && "images" in meta.twitter).toBe(false);
   });
 
-  it("no gallery note or alt text describes a render the page no longer shows", () => {
-    // The gallery shows only the notice, so a note or alt about renders or lettering would be false.
-    // Draft PR #415 adds both; this fails whichever of the two PRs merges second.
-    const note = getProductGalleryNote("vip-container-office");
-    expect({ note, describesRenders: !!note && /render|lettering/i.test(note) }).toEqual({ note, describesRenders: false });
-    expect(getImageAltText(notice)).toBe(getCardImageDisclosure(notice)?.alt);
+  it("the gallery note says every image is a reference image and the unit sold may differ", () => {
+    const note = getProductGalleryNote("vip-container-office") ?? "";
+    expect(note).toMatch(/reference images, not photographs/i);
+    expect(note).toMatch(/may differ from the 40 × 14 ft unit/);
+    expect(note).not.toMatch(/lettering|MODU-L/i);
   });
 });

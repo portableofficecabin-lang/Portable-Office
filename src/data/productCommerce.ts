@@ -615,16 +615,32 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Capability page sold as the base custom-size site office at the owner-confirmed price (Aug 2026). Feed-blocked pending review.",
   },
 
-  // ═════════ CATEGORY GUIDES — purchasable on-site since Aug 2026 (owner decision), feed-blocked ═════════
+  // ═════════ CATEGORY GUIDES — guide pages, not a single unit; no online price (owner review, 2026-12-08) ═════════
+  /**
+   * NO FIXED-PRICE OFFER ON THE TWO GUIDE PAGES (owner brief 2026-12-08, for review): the owner asked whether
+   * the buying guides, held out of the Merchant feed as "not-a-product", still publish a fixed-price,
+   * in-stock offer. They did: both pages sold one ₹3,30,400 item whose size read "20ft / 40ft" (and
+   * "40ft HC"), with no record of which container that price buys, and both emitted a priced InStock
+   * Product offer in JSON-LD that Google's "found on your store" crawl can list. The guides compare
+   * sizes, grades and conversions; the containers we actually sell online each have their own page and
+   * one fixed price (Cargo Shipping Container, Cargo Container for Sale, 20ft Storage Container, ...).
+   *
+   * priceConfirmed is false, so isPurchasable() and feedEligible() both refuse these SKUs: the page shows
+   * "Contact us for pricing" and the WhatsApp / Call buttons instead of a price and Add to Cart, its
+   * JSON-LD carries no offer, and the cart, checkout and Razorpay order route (all via computeTotals)
+   * refuse a stale cart line. The guide content links buyers to the separately priced containers.
+   * basePrice is kept only so the old record stays readable; do not set priceConfirmed back to true
+   * without a stated configuration that this price buys.
+   */
   {
-    id: "35", sku: "POC-CSC-GUIDE", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "35", sku: "POC-CSC-GUIDE", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Cargo Storage Containers",
     feedTitle: "Cargo Storage Container 20ft & 40ft for Industrial Storage | Portable Office Cabin",
     size: "20ft / 40ft", material: "Corten Steel", bestFor: "Industrial Storage",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    id: "36", sku: "POC-CC-GUIDE", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "36", sku: "POC-CC-GUIDE", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Cargo Containers",
     feedTitle: "Cargo Container Corten & Mild Steel for Freight & Storage | Portable Office Cabin",
     size: "20ft / 40ft / 40ft HC", material: "Corten (ASTM A588) / MS (IS 2062)", bestFor: "Freight & Storage",

@@ -5,11 +5,12 @@
  * into its own maps for the product-page galleries.
  *
  * Every frame was checked by eye; where each picture comes from is recorded below (owner's badge
- * rule, 2026-12-08). Eight card images have no recorded source — no camera, editing or AI metadata
+ * rule, 2026-12-08). Nine card images have no recorded source — no camera, editing or AI metadata
  * in any committed version and no matching supplied original — so they carry the "Reference image"
- * badge. One (container-site-office-main.webp) was recorded as a photograph by eye when it entered
- * the feed (PR #389) and carries no badge; it is NOT called a "Product photo", which needs a verified
- * camera image. One is a text-only notice (vip-container-office-photos-to-follow.webp).
+ * badge; the VIP Container Office front render is one of them. One (container-site-office-main.webp)
+ * was recorded as a photograph by eye when it entered the feed (PR #389) and carries no badge; it is
+ * NOT called a "Product photo", which needs a verified camera image. One is a text-only notice
+ * (vip-container-office-photos-to-follow.webp).
  *
  * Five of these file names exist twice in the repo with DIFFERENT pictures — public/images/products/
  * and src/assets/products/. The alt text below names only what is true of both versions, because the
@@ -126,11 +127,18 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Reference image of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
     label: REFERENCE_IMAGE_LABEL,
   },
-  // VIP Container Office (id 41). A text-only notice, not a picture of any unit: the five "MODU-L"
-  // renders it replaces showed another company's branding, and the owner confirmed on 2026-12-04
-  // that this product is built in-house. It carries no label because it shows no product at all.
+  // VIP Container Office (id 41). A text-only notice, not a picture of any unit, that stood in the
+  // gallery from 2026-12-04 to 2026-12-08. No longer shown; the file is kept so URLs already crawled
+  // resolve. It carries no label because it shows no product at all.
   "vip-container-office-photos-to-follow.webp": {
     alt: "VIP Container Office: photographs of the finished unit to follow. Built in-house by Portable Office Cabin.",
+  },
+  // VIP Container Office (id 41) card and first gallery image: the owner's own render (owner,
+  // 2026-12-08), lettering removed. Not a photograph of the unit sold, and its source is not on
+  // record (no metadata, no original with a C2PA or IPTC record), so it is a "Reference image".
+  "vip-container-office-render-front.webp": {
+    alt: "Reference image of a grey steel container office from the front, with full-height glazing at both ends, a steel door with a wall light and a planted border along its base",
+    label: REFERENCE_IMAGE_LABEL,
   },
 };
 

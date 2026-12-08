@@ -146,6 +146,19 @@ export const productImageAltText: Record<string, string> = {
     "Concept view of the security cabin from the rear, with a wide two-panel sliding window above a dark grey lower panel, under the overhanging flat roof",
   "security-cabin-roof-top-view.webp":
     "Concept view of the security cabin seen from directly above, showing its flat dark grey roof in three panels",
+  // VIP Container Office (id 41): the owner's own renders (owner, 2026-12-08), lettering removed. They
+  // carry no source metadata and no original with a C2PA or IPTC record is on file, so under the
+  // badge rule (owner, 2026-12-08) they are "Reference image", not "Concept view". Each alt names only
+  // what is visible: no size claim (the unit sold is 40 x 14 ft; the gallery note says the one shown
+  // may differ). The front view's alt is in productImageDisclosure.ts, as it is also the card image.
+  "vip-container-office-render-angled.webp":
+    "Reference image of the grey container office at an angle, showing its corrugated side wall, a glazed end, the steel door and timber entrance steps",
+  "vip-container-office-render-entrance.webp":
+    "Reference image of the container office's glazed corner room with a table and chairs inside, beside the steel entrance door with a wall light and timber steps",
+  "vip-container-office-render-side.webp":
+    "Reference image of the container office's plain corrugated side wall, with a glazed corner at one end and a planted border along its base",
+  "vip-container-office-render-interior.webp":
+    "Reference image of the container office interior with pale and wood-finish wall panels, recessed and pendant lights, a desk with two office chairs, a low cabinet and full-height windows",
   // Site-office-container, portable-toilet and security-cabin card images (2026-11-27) — see
   // productImageDisclosure.ts; the same alt text is used on the category cards.
   ...Object.fromEntries(Object.entries(CARD_IMAGE_DISCLOSURE).map(([file, d]) => [file, d.alt])),
@@ -167,6 +180,12 @@ export const productImageLabels: Record<string, string> = {
   "security-cabin-front-elevation.webp": CONCEPT_VIEW_LABEL,
   "security-cabin-rear-elevation.webp": CONCEPT_VIEW_LABEL,
   "security-cabin-roof-top-view.webp": CONCEPT_VIEW_LABEL,
+  // VIP Container Office (id 41): the owner's own renders, source not on record (see their alt text
+  // above). The front view gets its label from productImageDisclosure.ts.
+  "vip-container-office-render-angled.webp": REFERENCE_IMAGE_LABEL,
+  "vip-container-office-render-entrance.webp": REFERENCE_IMAGE_LABEL,
+  "vip-container-office-render-side.webp": REFERENCE_IMAGE_LABEL,
+  "vip-container-office-render-interior.webp": REFERENCE_IMAGE_LABEL,
   // Badged images among the category card images (productImageDisclosure.ts).
   ...Object.fromEntries(
     Object.entries(CARD_IMAGE_DISCLOSURE).flatMap(([file, d]) => (d.label ? [[file, d.label]] : [])),
@@ -206,6 +225,10 @@ export const productGalleryNotes: Record<string, string> = {
   // place that says the images do not show it.
   "porta-cabin":
     "Window grills are fitted as standard on this cabin but are not shown in the images on this page.",
+  // VIP Container Office (id 41): every image is a render (owner, 2026-12-08), and the unit shown is
+  // not confirmed as the 40 × 14 ft unit sold. Furniture is a paid add-on (products.ts).
+  "vip-container-office":
+    "All images on this page are reference images, not photographs of a delivered unit. Size, layout, glazing and finish may differ from the 40 × 14 ft unit sold on this page, and furniture shown is a paid add-on.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */

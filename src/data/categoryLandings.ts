@@ -515,6 +515,23 @@ function priceFaq(f: CategoryFacts, noun: string): Faq {
   };
 }
 
+/** The two container buying guides (POC-CSC-GUIDE, POC-CC-GUIDE): listed, but with no online price. */
+const BUYING_GUIDE_IDS: ReadonlySet<string> = new Set(["35", "36"]);
+
+/**
+ * Names the buying-guide rows, which show "Price on request" in the comparison table (owner review
+ * 2026-12-08: a guide has no single price, so neither sells online). Empty when none is listed or when
+ * a guide is ever sold online again, so the sentence follows isPurchasable() through priceLabel.
+ */
+function guideSentence(f: CategoryFacts): string {
+  const guides = f.models.filter((m) => BUYING_GUIDE_IDS.has(m.id) && m.priceLabel === undefined);
+  if (guides.length === 0) return "";
+  const names = guides.map((m) => m.name).join(" and ");
+  return guides.length === 1
+    ? ` ${names} is a buying guide with no single price: it compares sizes and grades, and links to the priced listings.`
+    : ` ${names} are buying guides with no single price: they compare sizes and grades, and link to the priced listings.`;
+}
+
 const LANDING_COPY: Record<string, CategoryLandingCopy> = {
   "site-office-containers": {
     heading: "Site Office Containers: Compare Before You Order",
@@ -836,6 +853,7 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
         (f.rental
           ? ` The rental listing is priced per month (${f.rental.priceLabel}) and is booked online as the first month's rent.`
           : "") +
+        guideSentence(f) +
         " Containers converted into offices, homes or cafés are priced by quotation.",
     ],
     applicationsHeading: "What the containers are used for",
