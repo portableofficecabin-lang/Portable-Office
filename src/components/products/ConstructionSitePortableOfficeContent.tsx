@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Building2, Calendar, CheckCircle2, ClipboardCheck, IndianRupee, ShieldCheck, Truck, Users, Wrench } from "lucide-react";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
+import Link from "next/link";
 
 const useCases = [
   "Building sites in Mumbai, Delhi, Bengaluru and Chennai",
@@ -29,6 +30,15 @@ const buyingChecklist = [
   "Interior fit-out level: basic, furnished, or premium",
   "Need for attached toilets, canteen, labour accommodation, or storage",
 ];
+
+/**
+ * What the fixed price on this page buys (owner, 2026-12-08): the Standard Site Office Container's
+ * build (products.ts id 2), word for word from its specification rows — 20ft x 8ft x 8.5ft, Corten
+ * Steel, Rockwool 50mm, Steel security door, 2x reinforced glass. cspoSameBuild.test.ts keeps it in
+ * step with both records.
+ */
+export const CSPO_PRICED_BUILD =
+  "This price buys one 20 ft x 8 ft x 8.5 ft site office built from a Corten steel shipping container, insulated with 50 mm rockwool, with a steel security door and two reinforced glass windows.";
 
 /**
  * `offer` is present when the CURRENT product page is purchasable (isPurchasable() — passed in by
@@ -164,7 +174,16 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-3xl border border-border bg-card p-8">
-          <h3 className="font-display text-2xl font-bold text-foreground mb-5">Construction and materials</h3>
+          <h3 className="font-display text-2xl font-bold text-foreground mb-5">
+            {offer ? "Construction options for offices built to order" : "Construction and materials"}
+          </h3>
+          {offer && (
+            /* Owner, 2026-12-08: the unit sold here is the Corten steel container stated under Price.
+               The rows below describe builds made to order, so they must not read as this unit's spec. */
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              These options apply to offices built to order and quoted separately. The unit sold at the price on this page is the Corten steel container described under Price below.
+            </p>
+          )}
           <div className="space-y-4">
             {[
               ["Structural frame", "IS-grade MS framework with multi-layer anti-corrosion primer and paint system, with hot-dip galvanizing optional for aggressive environments."],
@@ -240,7 +259,7 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           /* Purchasable SKU: the indicative range table is replaced by the one real figure — a
              "₹2,50,000 – ₹5,00,000" row beside a fixed checkout price is exactly the landing-page
              contradiction the offer prop exists to prevent. */
-          <FixedPriceCallout offer={offer} />
+          <FixedPriceCallout offer={offer} note={CSPO_PRICED_BUILD} />
         ) : (
           <div className="overflow-hidden rounded-3xl border border-border bg-card">
             <table className="w-full text-sm">
@@ -267,9 +286,17 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           </div>
         )}
         <p className="text-sm text-muted-foreground mt-4">
-          {offer
-            ? "The price above is fixed for this configuration—transport and installation are calculated separately by delivery pincode at checkout."
-            : "Final pricing depends on size, insulation thickness, windows, electrical grade, furnishings, HVAC, transport distance, and site access constraints."}
+          {offer ? (
+            <>
+              The price above is fixed for this configuration—transport and installation are calculated separately by delivery pincode at checkout. It is the same build, at the same price, as our{" "}
+              <Link href="/products/standard-site-office-container" className="font-medium text-accent hover:underline">
+                Standard Site Office Container
+              </Link>
+              . 40 ft units, custom sizes and fit-outs such as toilets or a pantry are built to order and quoted separately.
+            </>
+          ) : (
+            "Final pricing depends on size, insulation thickness, windows, electrical grade, furnishings, HVAC, transport distance, and site access constraints."
+          )}
         </p>
       </section>
 
