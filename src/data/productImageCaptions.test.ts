@@ -105,4 +105,23 @@ describe("product image registry", () => {
     expect(getImageBadge("vip-container-office-photos-to-follow.webp")).toBe(undefined);
     expect(getImageBadge("")).toBe(undefined);
   });
+
+  it("gives every product-gallery image disclosed in its alt the same visible badge", () => {
+    // The galleries (ProductDetailServer, ProductVariantView) draw getImageBadge on each image, so a
+    // picture whose alt says "Concept view of" or "Reference image of" is badged on its own page too,
+    // as it is on the related-product tiles; the confirmed AI cafe front reads "Concept view".
+    let checked = 0;
+    for (const p of products) {
+      for (const img of p.images ?? []) {
+        if (typeof img !== "string") continue;
+        const alt = getImageAltText(img) ?? "";
+        const m = alt.match(/^(Concept view|Reference image) of /);
+        if (!m) continue;
+        expect({ img, badge: getImageBadge(img) }).toEqual({ img, badge: m[1] });
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(30);
+    expect(getImageBadge("/images/products/container-cafe-restaurant/container-cafe-restaurant-front-exterior.webp")).toBe(CONCEPT_VIEW_LABEL);
+  });
 });

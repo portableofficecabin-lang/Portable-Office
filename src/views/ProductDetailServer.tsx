@@ -23,7 +23,6 @@ import {
   getImageAltText,
   getImageBadge,
   getImageCaption,
-  getImageLabel,
   getProductGalleryFit,
   getProductGalleryNote,
 } from "@/data/productImageCaptions";
@@ -377,11 +376,13 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
       title: `${imageTitle} – view ${i + 1}`,
     };
   });
-  /* An image listed in productImageLabels (e.g. a reference image, not a photo of the unit
-   * sold) also carries a visible on-image label. The key is only added when there is one, so every
-   * other gallery receives exactly what it did before. */
+  /* An image recorded as a reference image or a concept view (not a photo of the unit sold) also
+   * carries a visible on-image label: the same badge the related-product tiles and home cards show
+   * (getImageBadge: its productImageLabels entry, its card disclosure, a confirmed AI-generated
+   * image, or an alt that opens "Reference image of"). The key is only added when there is one, so
+   * every other gallery receives exactly what it did before. */
   const labelledImageMeta = imageMeta.map((meta, i) => {
-    const label = getImageLabel(galleryImages[i]);
+    const label = getImageBadge(galleryImages[i]);
     return label ? { ...meta, label } : meta;
   });
 

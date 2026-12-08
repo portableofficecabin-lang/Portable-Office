@@ -12,8 +12,8 @@ import { getProductApplication } from "@/data/productApplications";
 import { getBestProductImage } from "@/data/productImages";
 import {
   getImageAltText,
+  getImageBadge,
   getImageCaption,
-  getImageLabel,
   getProductGalleryFit,
   getSizeGalleryNote,
 } from "@/data/productImageCaptions";
@@ -151,7 +151,7 @@ export function ProductVariantView({
     /* As on the parent page (ProductDetailServer): an image recorded as a reference image or a
      * concept view says so in its alt text and carries the visible on-image badge. */
     const exampleAlt = getImageAltText(img);
-    const label = getImageLabel(img);
+    const label = getImageBadge(img);
     return { ...meta, ...(exampleAlt ? { alt: exampleAlt } : {}), ...(label ? { label } : {}) };
   });
 
