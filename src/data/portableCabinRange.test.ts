@@ -80,7 +80,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     });
   });
 
-  it("the 9 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
+  it("the 8 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
     // Every id maps to the SKU named beside it.
     for (const [id, sku] of Object.entries(CONFIRM_CONFIGURATION)) {
       expect({ id, sku: products.find((p) => p.id === id)?.sku }).toEqual({ id, sku });
@@ -88,8 +88,10 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     const flagged = models.filter((m) => m.confirmConfiguration).map((m) => m.sku).sort();
     expect(flagged).toEqual([
       "POC-LH-STAFF", "POC-LH-WORKER", "POC-PC-CABPORT", "POC-PC-OFFICE", "POC-PC-PPCB", "POC-PC-PREFAB",
-      "POC-SOC-CSPO", "POC-SOC-MFR", "POC-SOC-SPOC",
+      "POC-SOC-MFR", "POC-SOC-SPOC",
     ]);
+    // Construction Site Portable Office left the list 2026-12-08 (#435): its size is now the stated
+    // 20 ft x 8 ft x 8.5 ft build, not "Custom sizes".
     // Security Cabin (#430) and Workmen Accommodation (#431) are enquiry-only: listed in
     // CONFIRM_CONFIGURATION but priced on quotation, so not flagged.
     const secab = models.find((m) => m.sku === "POC-SC-SECAB")!;
