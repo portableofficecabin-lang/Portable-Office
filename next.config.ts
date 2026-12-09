@@ -318,6 +318,14 @@ const nextConfig: NextConfig = {
       { source: "/products/shipping-container-in-narsapura-industrial.html", destination: "/products/refurbished-20ft-shipping-container", statusCode: 301 },
       { source: "/products/shipping-container-in-peenya-industrial", destination: "/products/used-20ft-shipping-container-cargo-worthy", statusCode: 301 },
       { source: "/products/shipping-container-in-peenya-industrial.html", destination: "/products/used-20ft-shipping-container-cargo-worthy", statusCode: 301 },
+      // ── One product sold from two URLs (src/data/redirectedProducts.ts) ────
+      // Steel Portable Cabin and MS Portable Cabin are the same product (owner, 2026-12-04); MS
+      // Portable Cabin keeps the Google Shopping offer (POC-PC-MSPC) and is the one page kept. ONE hop
+      // from the old URL and its `.html` form, above the generic `.html` rule for the same reason as
+      // the renames. The id 46 catalogue record stays (cart / checkout / order history read it);
+      // src/data/redirectedProducts.test.ts checks these rules against that file.
+      { source: "/products/steel-portable-cabin", destination: "/products/ms-portable-cabin", statusCode: 301 },
+      { source: "/products/steel-portable-cabin.html", destination: "/products/ms-portable-cabin", statusCode: 301 },
       // ── Legacy .html → clean extensionless URLs ───────────────────────────
       // Product `.html` URLs 301 to the clean form (the page's rel=canonical,
       // sitemap, internal links and JSON-LD all use the clean form).
