@@ -7,7 +7,7 @@ import {
   splitByDeliveryCharge,
 } from "./locationContainerDelivery";
 import { resolveShippingZone } from "./shippingZones";
-import { getCommerce, isPurchasable } from "./productCommerce";
+import { getCommerce, isPurchasable, offerProductIdFor } from "./productCommerce";
 import { CITY_PAGES } from "./cityPages";
 
 /**
@@ -20,7 +20,7 @@ describe("location container delivery line", () => {
   it("covers exactly the five location container products, all of them purchasable", () => {
     expect(entries.map(([id]) => id).sort()).toEqual(["30", "31", "32", "33", "34"]);
     for (const [id] of entries) {
-      expect({ id, purchasable: isPurchasable(id), commerce: !!getCommerce(id) }).toEqual({ id, purchasable: true, commerce: true });
+      expect({ id, purchasable: isPurchasable(offerProductIdFor(id)), commerce: !!getCommerce(id) }).toEqual({ id, purchasable: true, commerce: true });
     }
   });
 
