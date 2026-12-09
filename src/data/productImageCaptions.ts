@@ -90,6 +90,18 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative render of a stacked container cafe concept seen from above, with a lawn and outdoor seating",
   "container-cafe-restaurant-dining-interior.webp":
     "Illustrative render of the upper-floor dining room in a container restaurant concept, with full-height glazing",
+  // Porta Cabin (id 9), held cabin page 2026-12-04: the -v2 renders from #396, so each alt says
+  // "Illustrative render" and names only what is visible (no size claim).
+  "porta-cabin-front-v2.webp":
+    "Illustrative render of a dark grey porta cabin with a full-height glass front, a single door and a wall light, on a timber deck in a gravel yard",
+  "porta-cabin-side.webp":
+    "Illustrative render of the long side of a dark grey porta cabin with a light strip under the roof edge, on gravel",
+  "porta-cabin-rear-v2.webp":
+    "Illustrative render of the rear end of a dark grey porta cabin with a small service panel, beside a timber deck",
+  "porta-cabin-interior-office-v2.webp":
+    "Illustrative render of a porta cabin interior set up as an office, with a desk, a chair, a wood-look floor and full-height windows",
+  "porta-cabin-interior-kitchen-v2.webp":
+    "Illustrative render of a porta cabin interior with a kitchenette counter, full-height windows and a bed in the foreground",
   // MS Container Office Cabin (id 20). Owner-supplied real photographs (owner, 2026-12-03), shown as
   // REFERENCE PHOTOS: not confirmed as the 15 ft x 10 ft unit sold, so each alt says "Reference photo"
   // and names only what is visible (no size, material or included-fitting claims), and one gallery
@@ -104,6 +116,21 @@ export const productImageAltText: Record<string, string> = {
     "Reference photo of the long side of a white and blue container office cabin, with three windows fitted with grilles",
   "container-office-cabin-roof-aerial-example.webp":
     "Reference photo of a container office cabin seen from above, showing its blue profiled roof sheets",
+  // Location shipping containers (ids 30–34), 2026-12-04: the one gallery image of each page is a
+  // studio render, not a photograph of the unit sold, so the alt says "Illustrative example" and
+  // names only what is visible (no size, place or grade claim). src/assets/products holds DIFFERENT
+  // pictures under the same file names for the pages' content sections; those carry their own alt
+  // props in the ShippingContainer*Content.tsx components and never read this table.
+  "shipping-container-krishnagiri-storage.webp":
+    "Illustrative example of a maroon steel shipping container with its cargo doors closed",
+  "shipping-container-sipcot-yard.webp":
+    "Illustrative example of a dark green steel shipping container with its cargo doors closed, standing on a concrete plinth",
+  "shipping-container-chennai-port.webp":
+    "Illustrative example of a beige steel shipping container with its cargo doors closed",
+  "shipping-container-narsapura-yard.webp":
+    "Illustrative example of a charcoal-grey steel shipping container with its cargo doors closed, on a concrete slab",
+  "shipping-container-peenya-industrial.webp":
+    "Illustrative example of a grey steel shipping container with its cargo doors closed, on a low concrete plinth",
   // Container Office (id 10, 25 ft x 14 ft), 2026-12-01. Owner-supplied steel container-office
   // images showing a standard container body, not the 25 × 14 ft unit, so each alt says
   // "illustrative example" and names only what is visible: no size claim.
@@ -207,6 +234,17 @@ export const productGalleryNotes: Record<string, string> = {
     "Reference photos. The cabin shown may differ in size and layout from the cabin we quote for you; its outside dimensions and fittings are confirmed in your written quotation.",
   "container-office":
     "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
+  // Location shipping containers (ids 30–34), 2026-12-04: every image on these pages is a render.
+  "refurbished-20ft-shipping-container-premium":
+    "All images on this page are illustrative examples of shipping containers, not photographs of the unit you receive.",
+  "refurbished-20ft-shipping-container-industrial":
+    "All images on this page are illustrative examples of shipping containers, not photographs of the unit you receive.",
+  "used-20ft-shipping-container-wind-water-tight":
+    "All images on this page are illustrative examples of shipping containers, not photographs of the unit you receive.",
+  "refurbished-20ft-shipping-container":
+    "All images on this page are illustrative examples of shipping containers, not photographs of the unit you receive.",
+  "used-20ft-shipping-container-cargo-worthy":
+    "All images on this page are illustrative examples of shipping containers, not photographs of the unit you receive.",
   // Product SEO pass 2026-11-25 (brief: identify generated product illustrations accurately).
   // products.ts records both galleries as renders ("Owner-supplied render set", id 8; "six renders
   // supplied 2026-09-04", id 46), and every frame was checked by eye: all are 3D renders.
