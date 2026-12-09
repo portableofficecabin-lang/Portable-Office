@@ -103,11 +103,15 @@ export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
   "25": "POC-PC-CABPORT", // Custom sizes
   "19": "POC-SOC-MFR", // Custom sizes
   "21": "POC-PC-OFFICE", // Custom sizes
-  "15": "POC-SOC-CSPO", // Custom sizes
+  // "15" POC-SOC-CSPO left this list 2026-12-08: the owner confirmed it is the 20 ft x 8 ft x 8.5 ft
+  // Standard Site Office Container build, so its card now shows that size at the same price.
   "26": "POC-SC-SECAB", // Custom sizes
   "24": "POC-LH-WORKER", // Custom sizes
   "22": "POC-LH-STAFF", // Custom sizes
-  "39": "POC-WA-G1", // G+1, 50–500 workers
+  // Enquiry-only since 2026-12-08 (#431): its card shows "Request a quote" and no price, so this entry
+  // has no effect while it stays quote-only. Kept so a restored online sale is flagged again until the
+  // verified package (rooms, beds, size) is stated.
+  "39": "POC-WA-G1",
 };
 
 /**

@@ -81,6 +81,11 @@ export const productImageAltText: Record<string, string> = {
     "Reference image of the portable shop cabin from above, showing the roof, glazed front and entrance door",
   "portable-shop-cabin-rear-wall.webp":
     "Reference image of the portable shop cabin's solid rear wall, standing on corner blocks",
+  // Workmen Accommodation (id 39), 2026-12-04 (#415 wording, moved to #431): its one gallery image is a
+  // render with no source file or AI record on file, so under the badge rule (owner, 2026-12-08) the
+  // alt says "Reference image" (was "Illustrative render") and names only what is visible (no size claim).
+  "workmen-accommodation-g1-main.webp":
+    "Reference image of two-storey prefab accommodation blocks with an upper walkway, railings and external steps",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -101,6 +106,19 @@ export const productImageAltText: Record<string, string> = {
     "Reference image of a stacked container cafe concept seen from above, with a lawn and outdoor seating",
   "container-cafe-restaurant-dining-interior.webp":
     "Reference image of the upper-floor dining room in a container restaurant concept, with full-height glazing",
+  // Porta Cabin (id 9), held cabin page 2026-12-04 (#415): the -v2 renders from #396. No original with
+  // a C2PA or IPTC record is on file for them, so under the badge rule (owner, 2026-12-08) each alt
+  // says "Reference image" (was "Illustrative render") and names only what is visible (no size claim).
+  "porta-cabin-front-v2.webp":
+    "Reference image of a dark grey porta cabin with a full-height glass front, a single door and a wall light, on a timber deck in a gravel yard",
+  "porta-cabin-side.webp":
+    "Reference image of the long side of a dark grey porta cabin with a light strip under the roof edge, on gravel",
+  "porta-cabin-rear-v2.webp":
+    "Reference image of the rear end of a dark grey porta cabin with a small service panel, beside a timber deck",
+  "porta-cabin-interior-office-v2.webp":
+    "Reference image of a porta cabin interior set up as an office, with a desk, a chair, a wood-look floor and full-height windows",
+  "porta-cabin-interior-kitchen-v2.webp":
+    "Reference image of a porta cabin interior with a kitchenette counter, full-height windows and a bed in the foreground",
   // MS Container Office Cabin (id 20). Owner-supplied pictures (owner, 2026-12-03), shown as REFERENCE
   // IMAGES: no camera original or stock record verifies them or ties them to the 15 ft x 10 ft unit
   // sold, so each alt says "Reference image" and names only what is visible (no size, material or
@@ -116,6 +134,22 @@ export const productImageAltText: Record<string, string> = {
     "Reference image of the long side of a white and blue container office cabin, with three windows fitted with grilles",
   "container-office-cabin-roof-aerial-example.webp":
     "Reference image of a container office cabin seen from above, showing its blue profiled roof sheets",
+  // Location shipping containers (ids 30–34), 2026-12-04 (#414): the one gallery image of each page is
+  // a studio render, not a photograph of the unit sold, with no source file on record, so under the
+  // badge rule (owner, 2026-12-08) the alt says "Reference image" (was "Illustrative example") and
+  // names only what is visible (no size, place or grade claim). src/assets/products holds DIFFERENT
+  // pictures under the same file names for the pages' content sections; those carry their own alt
+  // props in the ShippingContainer*Content.tsx components and never read this table.
+  "shipping-container-krishnagiri-storage.webp":
+    "Reference image of a maroon steel shipping container with its cargo doors closed",
+  "shipping-container-sipcot-yard.webp":
+    "Reference image of a dark green steel shipping container with its cargo doors closed, standing on a concrete plinth",
+  "shipping-container-chennai-port.webp":
+    "Reference image of a beige steel shipping container with its cargo doors closed",
+  "shipping-container-narsapura-yard.webp":
+    "Reference image of a charcoal-grey steel shipping container with its cargo doors closed, on a concrete slab",
+  "shipping-container-peenya-industrial.webp":
+    "Reference image of a grey steel shipping container with its cargo doors closed, on a low concrete plinth",
   // Container Office (id 10, 25 ft x 14 ft), 2026-12-01. Owner-supplied steel container-office
   // images showing a standard container body, not the 25 × 14 ft unit, with no recorded source file,
   // so each alt says "Reference image" and names only what is visible: no size claim.
@@ -217,12 +251,28 @@ export const productImageLabels: Record<string, string> = {
 export const productGalleryNotes: Record<string, string> = {
   "portable-shop-cabin":
     "All images on this page are reference images of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
+  // Workmen Accommodation, 2026-12-04 (#415 wording, moved to #431): every image on this page is a
+  // render with no source on record, so they are called reference images (badge rule, 2026-12-08).
+  "workmen-accommodation":
+    "All images on this page are reference images of prefab accommodation blocks, not photographs of a completed camp.",
   "container-cafe-restaurant":
     "The images on this page are concept views and reference images of container cafe designs, not photographs of a completed project.",
   "ms-container-office-cabin":
     "Reference images. The cabin shown may differ in size and layout from the cabin we quote for you; its outside dimensions and fittings are confirmed in your written quotation.",
   "container-office":
     "Images marked “Reference image” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
+  // Location shipping containers (ids 30–34), 2026-12-04 (#414): every image on these pages is a
+  // render with no source on record, so they are called reference images (badge rule, 2026-12-08).
+  "refurbished-20ft-shipping-container-premium":
+    "All images on this page are reference images of shipping containers, not photographs of the unit you receive.",
+  "refurbished-20ft-shipping-container-industrial":
+    "All images on this page are reference images of shipping containers, not photographs of the unit you receive.",
+  "used-20ft-shipping-container-wind-water-tight":
+    "All images on this page are reference images of shipping containers, not photographs of the unit you receive.",
+  "refurbished-20ft-shipping-container":
+    "All images on this page are reference images of shipping containers, not photographs of the unit you receive.",
+  "used-20ft-shipping-container-cargo-worthy":
+    "All images on this page are reference images of shipping containers, not photographs of the unit you receive.",
   // Product SEO pass 2026-11-25 (brief: identify generated product illustrations accurately).
   // products.ts records both galleries as renders ("Owner-supplied render set", id 8; "six renders
   // supplied 2026-09-04", id 46), and every frame was checked by eye. No source file with AI or camera

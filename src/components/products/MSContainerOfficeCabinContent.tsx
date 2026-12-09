@@ -1,6 +1,8 @@
 import msContainerOfficeCabinMain from "@/assets/products/ms-container-office-cabin-main.webp";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
+import Link from "next/link";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME, fixedPriceText } from "@/data/productBuyingFacts";
 import {
   Accordion,
   AccordionContent,
@@ -139,7 +141,9 @@ const faqs = [
   {
     question: "What is included in the price shown on this page?",
     answer:
-      "The price shown above is inclusive of 18% GST and covers flooring, standard electrical wiring, LED lights, ceiling fans, and standard windows and doors. Transport and optional installation are added at checkout based on your delivery pincode. Premium interiors, attached toilets, and ACs are optional extras quoted separately.",
+      /* Owner review 2026-12-04: no quotation on file confirms the size or the fittings this price buys,
+         so the answer no longer lists them; the buyer confirms first. */
+      "The price shown above is inclusive of 18% GST. Transport and optional installation are added at checkout based on your delivery pincode. Call or WhatsApp us to confirm the size and fittings this price covers before you order. Premium interiors, attached toilets, and ACs are optional extras quoted separately.",
   },
   {
     question: "Are these cabins suitable for hot and rainy Indian climates?",
@@ -147,6 +151,9 @@ const faqs = [
       "Yes. Proper insulation, sloped waterproof roofing, anti-corrosive coatings, and sealed openings make them suitable for monsoons, high summer temperatures, and industrial environments.",
   },
 ];
+
+/** The listed price of this page's unit (undefined if it ever stops being purchasable). */
+const listedPrice = fixedPriceText("20");
 
 export function MSContainerOfficeCabinContent() {
   return (
@@ -156,7 +163,22 @@ export function MSContainerOfficeCabinContent() {
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
             MS Container Office Cabin
           </h2>
+          {/* What this listing is (its record's frame and walls), then how to buy it. Its size and fittings are
+              not confirmed by any quotation on file, so the buyer confirms them first; nothing here states them.
+              Owner rule 2026-12-04: only verified dimensions on this listing, so no size range either. */}
           <p className="text-lg leading-relaxed text-muted-foreground">
+            This listing is an MS container office cabin with a heavy-duty ISMB / ISMC frame and insulated walls{listedPrice ? `, at a fixed ${listedPrice} including GST. Call or WhatsApp us to confirm the size and fittings this price covers before you order` : ""}. The specifications below describe how we build these cabins; other sizes are made to order on quotation.
+          </p>
+          {listedPrice && (
+            <p className="text-muted-foreground">
+              {DELIVERY_SENTENCES} Once the size and fittings are agreed, add the cabin to your cart, enter your PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Weighing mild steel against PUF panels? Read our{" "}
+              <Link href="/guides/portable-cabin-materials-ms-vs-puf" className="font-medium text-accent hover:underline">MS vs PUF materials guide</Link>
+              , or see all our{" "}
+              <Link href="/products/category/container-offices" className="font-medium text-accent hover:underline">container offices</Link>
+              .
+            </p>
+          )}
+          <p className="text-muted-foreground">
             When project timelines are tight and mobility matters, an MS container office cabin gives you a ready-to-use workspace with far less time on site than conventional construction. Businesses across India choose these mild steel office cabins for structural strength, weather resistance, and easy relocation.
           </p>
           <p className="text-muted-foreground">
@@ -175,8 +197,8 @@ export function MSContainerOfficeCabinContent() {
         <div className="overflow-hidden rounded-2xl bg-card shadow-card">
           <OptimizedImage
             src={resolveImageUrl(msContainerOfficeCabinMain)}
-            alt="MS container office cabin installed at a construction project site in India"
-            title="MS Container Office Cabin"
+            alt="Reference image of a white container office cabin with a door, two windows and a wall-mounted AC unit on a construction site, with engineers reviewing a drawing"
+            title="Reference image: container office cabin on a construction site"
             productName="MS Container Office Cabin"
             aspectRatio="4/3"
             className="rounded-2xl"

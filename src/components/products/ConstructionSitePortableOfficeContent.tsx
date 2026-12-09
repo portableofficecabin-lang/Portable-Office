@@ -5,6 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Building2, Calendar, CheckCircle2, ClipboardCheck, IndianRupee, ShieldCheck, Truck, Users, Wrench } from "lucide-react";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
+import Link from "next/link";
 
 const useCases = [
   "Building sites in Mumbai, Delhi, Bengaluru and Chennai",
@@ -31,6 +32,15 @@ const buyingChecklist = [
 ];
 
 /**
+ * What the fixed price on this page buys (owner, 2026-12-08): the Standard Site Office Container's
+ * build (products.ts id 2), word for word from its specification rows — 20ft x 8ft x 8.5ft, Corten
+ * Steel, Rockwool 50mm, Steel security door, 2x reinforced glass. cspoSameBuild.test.ts keeps it in
+ * step with both records.
+ */
+export const CSPO_PRICED_BUILD =
+  "This price buys one 20 ft x 8 ft x 8.5 ft site office built from a Corten steel shipping container, insulated with 50 mm rockwool, with a steel security door and two reinforced glass windows.";
+
+/**
  * `offer` is present when the CURRENT product page is purchasable (isPurchasable() — passed in by
  * ProductDetailServer). Every generic ₹ figure below — the "₹50 lakh" intro claim and the
  * indicative price-range table (₹80,000 … ₹15,00,000+) — renders ONLY when `offer` is absent,
@@ -44,7 +54,8 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         <div className="grid gap-5 md:grid-cols-2">
           <OptimizedImage
             src={resolveImageUrl(siteOfficeHero)}
-            alt="Construction site portable office cabin being lifted by crane for project deployment by Portable Office Cabin"
+            alt="Reference image of a white site office cabin being lifted by a crane on a building site"
+            title="Reference image: site office cabin lifted by crane"
             productName="Construction Site Portable Office"
             aspectRatio="16/10"
             className="rounded-3xl border border-border"
@@ -52,7 +63,8 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           />
           <OptimizedImage
             src={resolveImageUrl(siteOfficeCabin)}
-            alt="Construction site portable office cabin with site engineers at a modular site office container by Portable Office Cabin"
+            alt="Reference image of a white cabin marked “Site Office” on a construction site, with engineers in safety vests walking to it"
+            title="Reference image: site office cabin on a construction site"
             productName="Construction Site Portable Office"
             aspectRatio="16/10"
             className="rounded-3xl border border-border"
@@ -119,7 +131,11 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         </div>
 
         <div className="rounded-3xl border border-border bg-muted/30 p-8">
-          <h3 className="font-display text-2xl font-bold text-foreground mb-4">Typical 40 ft × 10 ft layout</h3>
+          {/* With an offer the unit sold here is the 20 ft x 8 ft container (160 sq ft); this 400 sq ft
+              layout is a larger office built to order, so the heading says so. */}
+          <h3 className="font-display text-2xl font-bold text-foreground mb-4">
+            {offer ? "Typical 40 ft × 10 ft layout (built to order)" : "Typical 40 ft × 10 ft layout"}
+          </h3>
           {/* overflow-x-auto, not overflow-hidden: on a narrow phone the table scrolls sideways
               inside its rounded box instead of having its last column cut off. */}
           <div className="overflow-x-auto rounded-2xl border border-border bg-background">
@@ -164,7 +180,16 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-3xl border border-border bg-card p-8">
-          <h3 className="font-display text-2xl font-bold text-foreground mb-5">Construction and materials</h3>
+          <h3 className="font-display text-2xl font-bold text-foreground mb-5">
+            {offer ? "Construction options for offices built to order" : "Construction and materials"}
+          </h3>
+          {offer && (
+            /* Owner, 2026-12-08: the unit sold here is the Corten steel container stated under Price.
+               The rows below describe builds made to order, so they must not read as this unit's spec. */
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              These options apply to offices built to order and quoted separately. The unit sold at the price on this page is the Corten steel container described under Price below.
+            </p>
+          )}
           <div className="space-y-4">
             {[
               ["Structural frame", "IS-grade MS framework with multi-layer anti-corrosion primer and paint system, with hot-dip galvanizing optional for aggressive environments."],
@@ -182,7 +207,16 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         </div>
 
         <div className="rounded-3xl border border-border bg-card p-8">
-          <h3 className="font-display text-2xl font-bold text-foreground mb-5">Comfort, productivity and safety</h3>
+          <h3 className="font-display text-2xl font-bold text-foreground mb-5">
+            {offer ? "Comfort, productivity and safety options" : "Comfort, productivity and safety"}
+          </h3>
+          {offer && (
+            /* Owner, 2026-12-08: flooring, electrics and extras are shown as included only once confirmed.
+               These fit-outs are not part of the unit sold at the price on this page. */
+            <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+              These fit-outs are available to order and quoted separately; they are not included in the price on this page.
+            </p>
+          )}
           <div className="space-y-3">
             {[
               "Split or window AC sized for cabin volume and local climate",
@@ -240,7 +274,7 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           /* Purchasable SKU: the indicative range table is replaced by the one real figure — a
              "₹2,50,000 – ₹5,00,000" row beside a fixed checkout price is exactly the landing-page
              contradiction the offer prop exists to prevent. */
-          <FixedPriceCallout offer={offer} />
+          <FixedPriceCallout offer={offer} note={CSPO_PRICED_BUILD} />
         ) : (
           <div className="overflow-hidden rounded-3xl border border-border bg-card">
             <table className="w-full text-sm">
@@ -267,9 +301,17 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           </div>
         )}
         <p className="text-sm text-muted-foreground mt-4">
-          {offer
-            ? "The price above is fixed for this configuration—transport and installation are calculated separately by delivery pincode at checkout."
-            : "Final pricing depends on size, insulation thickness, windows, electrical grade, furnishings, HVAC, transport distance, and site access constraints."}
+          {offer ? (
+            <>
+              The price above is fixed for this configuration—transport and installation are calculated separately by delivery pincode at checkout. It is the same build, at the same price, as our{" "}
+              <Link href="/products/standard-site-office-container" className="font-medium text-accent hover:underline">
+                Standard Site Office Container
+              </Link>
+              . 40 ft units, custom sizes and fit-outs such as toilets or a pantry are built to order and quoted separately.
+            </>
+          ) : (
+            "Final pricing depends on size, insulation thickness, windows, electrical grade, furnishings, HVAC, transport distance, and site access constraints."
+          )}
         </p>
       </section>
 
