@@ -15,10 +15,14 @@ import {
 import { products, getProductDetailPath } from "./products";
 import { getCommerce, isOutrightSale } from "./productCommerce";
 import { EXAMPLE_LABEL, imageFileBasename } from "./productImageDisclosure";
+import { withoutRedirectedProducts } from "./redirectedProducts";
 import { sellPrice } from "@/lib/pricing/gst";
 
 const ROOT = process.cwd();
-const models = portableCabinRangeModels(products);
+// The page builds the range from getAllProductsMerged(), which leaves out a product whose URL 301s to
+// another product page (src/data/redirectedProducts.ts: Steel Portable Cabin → MS Portable Cabin).
+const listed = withoutRedirectedProducts(products);
+const models = portableCabinRangeModels(listed);
 const RANGE_CATEGORIES = [
   "portable-cabins",
   "site-office-containers",
@@ -28,10 +32,11 @@ const RANGE_CATEGORIES = [
 ];
 
 describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () => {
-  it("shows the 23 models of the five groups on the current catalogue", () => {
-    expect(models.length).toBe(23);
+  it("shows the 22 models of the five groups on the current catalogue", () => {
+    // 23 until 2026-12-08: Steel Portable Cabin had its own card; its URL now 301s to MS Portable Cabin.
+    expect(models.length).toBe(22);
     expect(Object.fromEntries(RANGE_GROUPS.map((g) => [g.label, models.filter((m) => m.group === g.id).length]))).toEqual({
-      "Office & Site": 13,
+      "Office & Site": 12,
       Security: 2,
       Shops: 2,
       Toilets: 1,
@@ -40,7 +45,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
   });
 
   it("includes every product of the five categories exactly once, and nothing else", () => {
-    const expected = products.filter((p) => RANGE_CATEGORIES.includes(p.categorySlug)).map((p) => p.id).sort();
+    const expected = listed.filter((p) => RANGE_CATEGORIES.includes(p.categorySlug)).map((p) => p.id).sort();
     expect(models.map((m) => m.id).sort()).toEqual(expected);
     expect(new Set(models.map((m) => m.id)).size).toBe(models.length);
     for (const p of products.filter((x) => !RANGE_CATEGORIES.includes(x.categorySlug))) {
@@ -59,18 +64,14 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     expect(groupOf("POC-PT-4UT")).toBe("toilets");
   });
 
-  it("Steel Portable Cabin shows 20 × 10 × 8.5 ft at ₹5,19,200; MS Portable Cabin shows ₹5,19,200 with Confirm size for this price", () => {
+  it("MS Portable Cabin is the one card for the Steel / MS cabin: ₹5,19,200 with Confirm size for this price; no Steel card", () => {
     const pick = (sku: string) => {
       const m = models.find((x) => x.sku === sku)!;
       return { name: m.name, href: m.href, price: m.price, size: m.size, confirmConfiguration: m.confirmConfiguration };
     };
-    expect(pick("POC-PC-STEEL")).toEqual({
-      name: "Steel Portable Cabin",
-      href: "/products/steel-portable-cabin",
-      price: 519200,
-      size: "20 ft × 10 ft × 8.5 ft (200 sq ft)",
-      confirmConfiguration: false,
-    });
+    // The Steel URL 301s to the MS page (2026-12-08), so it has no card and no card links to it.
+    expect(models.find((m) => m.sku === "POC-PC-STEEL")).toBeUndefined();
+    expect(models.filter((m) => m.href === "/products/steel-portable-cabin")).toEqual([]);
     expect(pick("POC-PC-MSPC")).toEqual({
       name: "MS Portable Cabin",
       href: "/products/ms-portable-cabin",
