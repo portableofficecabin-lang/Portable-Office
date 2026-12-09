@@ -5,7 +5,7 @@
  * into its own maps for the product-page galleries.
  *
  * Every frame was checked by eye; where each picture comes from is recorded below (owner's badge
- * rule, 2026-12-08). Ten card images have no verified source — no camera original, stock or job
+ * rule, 2026-12-08). Eleven card images have no verified source — no camera original, stock or job
  * record, and no matching supplied original with AI provenance — so they carry the "Reference image"
  * badge. They include the VIP Container Office front render and container-site-office-main.webp,
  * recorded as a photograph by eye when it entered the feed (PR #389) and badged since 2026-12-08
@@ -130,6 +130,14 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
   // productImageCaptions.ts.
   "container-office-3.webp": {
     alt: "Reference image of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
+    label: REFERENCE_IMAGE_LABEL,
+  },
+  // Porta Cabin, 40 ft x 12 ft (id 9). Its card and first gallery image is one of the owner's four
+  // images of a built cabin (2026-12-09). The owner says the cabin shown is SMALLER than the unit
+  // sold, and the file carries no camera or generator metadata, so it is a "Reference image". The
+  // other three gallery images are in productImageCaptions.ts.
+  "porta-cabin-reference-exterior-angled.webp": {
+    alt: "Reference image of a green and beige profiled-steel porta cabin seen from a front corner, with three grilled sliding windows under small sunshades along its side, standing on concrete blocks at a construction site",
     label: REFERENCE_IMAGE_LABEL,
   },
   // VIP Container Office (id 41). A text-only notice, not a picture of any unit, that stood in the

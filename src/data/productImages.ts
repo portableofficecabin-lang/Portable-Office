@@ -52,9 +52,11 @@ export const productImages: Record<string, string | StaticImageData> = {
   "8": "/images/products/luxury-prefab-villa-g1-main.webp",
   "POC-PH-3LUX": "/images/products/luxury-prefab-villa-g1-main.webp",
   "luxury-prefab-villa": "/images/products/luxury-prefab-villa-g1-main.webp",
-  "9": "/images/products/porta-cabin-front-v2.webp",
-  "POC-PC-PORTA": "/images/products/porta-cabin-front-v2.webp",
-  "porta-cabin": "/images/products/porta-cabin-front-v2.webp",
+  // Porta Cabin (id 9): the first gallery image (products.ts), a "Reference image" of a smaller cabin
+  // than the unit sold (2026-12-09); the card draws its alt and badge from productImageDisclosure.ts.
+  "9": "/images/products/porta-cabin-reference-exterior-angled.webp",
+  "POC-PC-PORTA": "/images/products/porta-cabin-reference-exterior-angled.webp",
+  "porta-cabin": "/images/products/porta-cabin-reference-exterior-angled.webp",
   "7": "/images/products/portable-cabin-40ft-bunkhouse-front.webp",
   "POC-PC-40BH": "/images/products/portable-cabin-40ft-bunkhouse-front.webp",
   "portable-cabin-40ft-bunkhouse": "/images/products/portable-cabin-40ft-bunkhouse-front.webp",
