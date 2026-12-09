@@ -66,9 +66,16 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
     category: "image-policy",
     reason: "only image has an embedded 'MST' logo — supply a clean photo",
   },
+  /* POC-SC-SECAB: held for review, no longer for its image (owner, 2026-12-08, #430). No quotation,
+   * drawing or job card defines the sale package, so the page is enquiry-only (priceConfirmed: false
+   * in productCommerce.ts) and feedEligible() refuses it as well. The old reason (baked-in "SECURITY"
+   * text and a logo) described an earlier image, not the current one; a clean photo alone does not
+   * release it. */
   "POC-SC-SECAB": {
-    category: "image-policy",
-    reason: "only image has 'SECURITY' text + a logo baked in — supply a clean photo",
+    category: "pending-review",
+    reason:
+      "held until the exact sale configuration and matching camera photos are verified (owner, 2026-12-08). "
+      + "Then restore priceConfirmed with the verified package and lift this hold only with Merchant approval",
   },
   "POC-VIP-40": {
     category: "image-policy",
@@ -97,7 +104,9 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   "POC-SC-SIPCOT": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-CHN": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-NRSP": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
-  "POC-SC-PNYA": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
+  // Owner, 2026-12-08 (PR #432): the Peenya page sells POC-CC-FS's offer (sellsProductId), so this
+  // SKU is kind "location" and never feed-eligible; the hold stays as a second layer. One feed entry.
+  "POC-SC-PNYA": { category: "city-page", reason: "location page — sells the POC-CC-FS offer; never fed separately" },
 
   /* ── Awaiting the per-SKU spec + image review (Aug 2026 Buy Now batch) ────────────────────────
    * RELEASED 2026-08-18 after review, at the owner's confirmed fixed GST-inclusive prices (each

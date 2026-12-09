@@ -2,7 +2,7 @@
 // unique, keyword-rich alt/title text for each gallery image (server-rendered in
 // ProductDetailServer). Falls back to the generic product alt when not listed.
 
-import { CARD_IMAGE_DISCLOSURE, imageFileBasename } from "./productImageDisclosure";
+import { CARD_IMAGE_DISCLOSURE, RENDER_LABEL, imageFileBasename } from "./productImageDisclosure";
 
 export const productImageCaptions: Record<string, string> = {
   // Portable Cabin 40ft Bunkhouse
@@ -138,6 +138,27 @@ export const productImageAltText: Record<string, string> = {
     "Reference photo of a white and blue container office cabin with a door and three windows fitted with grilles",
   "container-office-cabin-interior-example.webp":
     "Reference photo of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
+  // Security Cabin (id 26): front, side and roof views supplied by the owner on 2026-12-08. Their
+  // source files carry OpenAI (ChatGPT) content credentials, so each alt says "Illustrative render"
+  // and names only what is visible: no size, material or included-fitting claims.
+  "security-cabin-front-elevation.webp":
+    "Illustrative render of a security cabin from the front, with a half-glazed door between a narrow window and a sliding window, cream upper walls, dark grey lower panels and an overhanging flat roof",
+  "security-cabin-side-elevation.webp":
+    "Illustrative render of the security cabin from the side, with a wide two-panel sliding window above a dark grey lower panel, under the overhanging flat roof",
+  "security-cabin-roof-top-view.webp":
+    "Illustrative render of the security cabin seen from directly above, showing its flat dark grey roof in three panels",
+  // VIP Container Office (id 41): the owner's own renders (owner, 2026-12-08), lettering removed. Each
+  // alt says "Illustrative render" and names only what is visible: no size claim (the unit sold is
+  // 40 x 14 ft; the gallery note says the one shown may differ). The front view's alt is in
+  // productImageDisclosure.ts, as it is also the card image.
+  "vip-container-office-render-angled.webp":
+    "Illustrative render of the grey container office at an angle, showing its corrugated side wall, a glazed end, the steel door and timber entrance steps",
+  "vip-container-office-render-entrance.webp":
+    "Illustrative render of the container office's glazed corner room with a table and chairs inside, beside the steel entrance door with a wall light and timber steps",
+  "vip-container-office-render-side.webp":
+    "Illustrative render of the container office's plain corrugated side wall, with a glazed corner at one end and a planted border along its base",
+  "vip-container-office-render-interior.webp":
+    "Illustrative render of the container office interior with pale and wood-finish wall panels, recessed and pendant lights, a desk with two office chairs, a low cabinet and full-height windows",
   // Site-office-container, portable-toilet and security-cabin card images (2026-11-27) — see
   // productImageDisclosure.ts; the same alt text is used on the category cards.
   ...Object.fromEntries(Object.entries(CARD_IMAGE_DISCLOSURE).map(([file, d]) => [file, d.alt])),
@@ -154,6 +175,16 @@ export const productImageLabels: Record<string, string> = {
   "container-office-3.webp": "Illustrative example",
   "container-office-4.webp": "Illustrative example",
   "container-office-5.webp": "Illustrative example",
+  // Security Cabin (id 26) front, side and roof views: generated images (see their alt text above).
+  "security-cabin-front-elevation.webp": RENDER_LABEL,
+  "security-cabin-side-elevation.webp": RENDER_LABEL,
+  "security-cabin-roof-top-view.webp": RENDER_LABEL,
+  // VIP Container Office (id 41): the owner's own renders (see their alt text above). The front view
+  // gets its label from productImageDisclosure.ts.
+  "vip-container-office-render-angled.webp": RENDER_LABEL,
+  "vip-container-office-render-entrance.webp": RENDER_LABEL,
+  "vip-container-office-render-side.webp": RENDER_LABEL,
+  "vip-container-office-render-interior.webp": RENDER_LABEL,
   // Renders among the category card images (productImageDisclosure.ts).
   ...Object.fromEntries(
     Object.entries(CARD_IMAGE_DISCLOSURE).flatMap(([file, d]) => (d.label ? [[file, d.label]] : [])),
@@ -171,7 +202,7 @@ export const productGalleryNotes: Record<string, string> = {
   "container-cafe-restaurant":
     "All images on this page are illustrative renders of container cafe concepts, not photographs of a completed project.",
   "ms-container-office-cabin":
-    "Reference photos. The cabin shown may differ in size and layout from the 15 × 10 ft unit listed on this page.",
+    "Reference photos. The cabin shown may differ in size and layout from the cabin we quote for you; its outside dimensions and fittings are confirmed in your written quotation.",
   "container-office":
     "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Location shipping containers (ids 30–34), 2026-12-04: every image on these pages is a render.
@@ -190,6 +221,10 @@ export const productGalleryNotes: Record<string, string> = {
   // supplied 2026-09-04", id 46), and every frame was checked by eye: all are 3D renders.
   "luxury-prefab-villa-g-1-floors":
     "All images on this page are illustrative design renders of the villa, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
+  // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
+  // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
+  "security-cabin":
+    "Your cabin’s size, windows, fittings and finish are confirmed in your written quotation.",
   // The renders show a wood-finish door, grilled windows and office furniture; the priced build has
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":
@@ -199,6 +234,10 @@ export const productGalleryNotes: Record<string, string> = {
   // place that says the images do not show it.
   "porta-cabin":
     "Window grills are fitted as standard on this cabin but are not shown in the images on this page.",
+  // VIP Container Office (id 41): every image is a render (owner, 2026-12-08), and the unit shown is
+  // not confirmed as the 40 × 14 ft unit sold. Furniture is a paid add-on (products.ts).
+  "vip-container-office":
+    "All images on this page are illustrative renders, not photographs of a delivered unit. Size, layout, glazing and finish may differ from the 40 × 14 ft unit sold on this page, and furniture shown is a paid add-on.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */

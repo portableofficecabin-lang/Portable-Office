@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 
-import { getCardImageDisclosure, hasExactProductPhoto, EXAMPLE_LABEL } from "./productImageDisclosure";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
+import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, EXAMPLE_LABEL, RENDER_LABEL } from "./productImageDisclosure";
 import { getProductBySlug } from "./products";
+import { getImageAltText, getImageLabel, getProductGalleryNote } from "./productImageCaptions";
 import { getFamilyBySlug, publishedVariants, variantAsProduct } from "./productFamilies";
 import { buildProductPageMetadata } from "../lib/seo/productPageMeta";
 import { buildVariantPageMetadata } from "../lib/seo/variantPageMeta";
@@ -55,5 +59,66 @@ describe("products with no photograph of the unit sold", () => {
     const disclosure = getCardImageDisclosure("/images/products/container-office-3.webp");
     expect(disclosure?.label).toBe(EXAMPLE_LABEL);
     expect(disclosure?.alt).toMatch(/^Illustrative example/);
+  });
+});
+
+/**
+ * VIP Container Office (id 41, POC-VIP-40): built in-house (owner, 2026-12-04), no photograph yet.
+ * Its gallery shows the owner's own five renders (owner, 2026-12-08), with the "MODU-L" lettering
+ * removed, each labelled "Illustrative render". No image stands for the product as its photo.
+ */
+describe("VIP Container Office: labelled renders, no image published as its photo", () => {
+  const vip = getProductBySlug("vip-container-office")!;
+  const renders = ["front", "angled", "entrance", "side", "interior"].map(
+    (view) => `/images/products/vip-container-office-render-${view}.webp`,
+  );
+  const notice = "/images/products/vip-container-office-photos-to-follow.webp";
+
+  it("is listed as having no photograph of the unit sold", () => {
+    expect(vip.id).toBe("41");
+    expect(vip.sku).toBe("POC-VIP-40");
+    expect(hasExactProductPhoto(vip)).toBe(false);
+    expect(hasExactProductPhoto({ id: "x", sku: "POC-VIP-40" })).toBe(false);
+  });
+
+  it("its gallery holds the five cleaned renders, served from public/, and none of the lettered originals", () => {
+    const images = (vip.images ?? []).map((i) => (typeof i === "string" ? i : i.src));
+    expect(images).toEqual(renders);
+    for (const image of renders) {
+      expect({ image, exists: existsSync(join(process.cwd(), "public", image)) }).toEqual({ image, exists: true });
+    }
+    for (const old of ["vip-container-office.webp", "vip-container-office-exterior.webp", "vip-container-office-entrance.webp", "vip-container-office-side.webp", "vip-container-office-interior.webp", "vip-container-office-photos-to-follow.webp"]) {
+      expect({ old, used: images.some((i) => i.endsWith(`/${old}`)) }).toEqual({ old, used: false });
+    }
+  });
+
+  it("every render carries the visible Illustrative render label and says so in its alt text", () => {
+    for (const image of renders) {
+      expect({ image, label: getImageLabel(image) }).toEqual({ image, label: RENDER_LABEL });
+      expect({ image, says: /^Illustrative render of /.test(getImageAltText(image) ?? "") }).toEqual({ image, says: true });
+      expect({ image, notice: isPhotoNoticeImage(image) }).toEqual({ image, notice: false });
+    }
+    // The card image (the first render) has the same label on category cards.
+    expect(getCardImageDisclosure(renders[0])?.label).toBe(RENDER_LABEL);
+  });
+
+  it("the old notice is still recognised as a notice, so its URL keeps accurate alt text", () => {
+    expect(isPhotoNoticeImage(notice)).toBe(true);
+    expect(isPhotoNoticeImage("/images/products/container-office-3.webp")).toBe(false);
+    expect(getCardImageDisclosure(notice)?.label).toBeUndefined();
+    expect(existsSync(join(process.cwd(), "public", notice))).toBe(true);
+  });
+
+  it("its product page publishes no og:image / twitter:image", () => {
+    const meta = buildProductPageMetadata(vip, "/products/vip-container-office");
+    expect(meta.openGraph && "images" in meta.openGraph).toBe(false);
+    expect(meta.twitter && "images" in meta.twitter).toBe(false);
+  });
+
+  it("the gallery note says every image is a render and the unit sold may differ", () => {
+    const note = getProductGalleryNote("vip-container-office") ?? "";
+    expect(note).toMatch(/illustrative renders, not photographs/i);
+    expect(note).toMatch(/may differ from the 40 × 14 ft unit/);
+    expect(note).not.toMatch(/lettering|MODU-L/i);
   });
 });

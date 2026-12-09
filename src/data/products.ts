@@ -1135,17 +1135,23 @@ export const products: Product[] = [
     description: "Purpose-built MS container office cabin for Indian projects with insulated walls, office-ready electricals, strong mild steel construction, and quick relocation for site offices, industrial blocks, schools, and petrol bunks.",
     shortDescription: "Purpose-built mild steel office cabin for fast deployment and repeat relocation",
     specifications: [
-      { label: "Popular Sizes", value: "10x10 ft, 10x15 ft, 10x20 ft, 20x10 ft, 10x30 ft, 10x40 ft" },
+      // Owner, 2026-12-04 (#426): the generic "Popular Sizes" list (10x10 to 10x40 ft) is replaced
+      // while this listing is enquiry-only: no size is stated until the outside dimensions are verified.
+      { label: "Sizes", value: "Dimensions confirmed in your quotation." },
       { label: "Frame", value: "Heavy-duty MS sections using ISMB / ISMC profiles" },
       { label: "Walls", value: "MS or GI corrugated sheets with 40–60 mm insulation" },
       { label: "Roof", value: "Sloped double-skin roof with waterproof coating" },
       { label: "Flooring", value: "MS chequered base with 18 mm marine plywood and vinyl finish" },
       { label: "Electrical", value: "Concealed copper wiring, MCB board, LED lights, sockets, AC points" },
       { label: "Openings", value: "Powder-coated steel or aluminium windows with safety grills" },
-      { label: "Configuration", value: "15ft x 10ft (this listing); other sizes on quotation" },
+      // 2026-12-04 (owner): enquiry-only until the outside dimensions and fittings are verified
+      // (productCommerce.ts). Only verified dimensions may be stated here; the 15ft x 10ft pinned in
+      // 2026-07 is not confirmed by any measurement, drawing or quotation on file.
+      { label: "Configuration", value: "Size and fittings confirmed in your written quotation" },
     ],
     features: [
-      "Ready-to-use delivery with flooring and basic electricals included",
+      // Owner, 2026-12-04 (#426): no fittings are stated as included until they are verified.
+      "Flooring and electrical options can be specified in your quotation.",
       "Built for monsoons, heat, and frequent project relocation",
       "Custom layouts for offices, meeting rooms, pantries, and attached toilets",
       "Pan-India transport and hydra crane installation support",
@@ -1156,7 +1162,7 @@ export const products: Product[] = [
     // interior second, then the other exterior views and the roof. The original "MST" render was
     // removed from the gallery on the owner's instruction (it still illustrates the content section).
     // 2026-12-03 (owner): real photographs, shown as reference photos — "Reference photo" alts and one
-    // gallery note that the cabin shown may differ in size and layout from the 15 ft x 10 ft unit
+    // gallery note that the cabin shown may differ in size and layout from the cabin quoted
     // (productImageCaptions.ts); displayed whole (productGalleryFit "contain"). The first image is
     // also the JSON-LD, OG and product-card image. This SKU stays OUT of the Merchant feed
     // (merchantFeedPolicy.ts) until the owner confirms the photos show the exact unit sold or
@@ -1344,30 +1350,44 @@ export const products: Product[] = [
     name: "Security Cabin",
     category: "Security Cabins",
     categorySlug: "security-cabins",
-    description: "Complete range of portable security cabins including MS, GI, FRP, ACP, PVC, PUF, and steel variants. Engineered for durability, weather resistance, quick installation, and minimal maintenance. Available in sizes from 3'×3' compact kiosks to 10'×8' multi-person cabins with pan-India delivery.",
-    shortDescription: "Portable security guard & watchman cabins — MS, GI, FRP, ACP, PVC, PUF & steel variants for all sites",
+    /* Owner, 2026-12-08 (#430): ENQUIRY-ONLY. No quotation, drawing or job card on file defines the
+     * ₹3,30,400 package (the 8 ft × 8 ft rental cabin is a different model, owner 2026-12-04), so this
+     * listing is not sold online (productCommerce.ts, priceConfirmed false) and states no size, no
+     * included fittings and no price: all three are confirmed in the buyer's written quotation. It
+     * states only its record's material, and lists every other build and fitting as an option. Only
+     * verified dimensions and fittings come back here, with the online price, once a record defines them. */
+    description: "Portable security guard cabin in MS steel with PUF insulation, for gate and watchman posts. Made to order: its size, fittings and price are confirmed in your written quotation. Call or WhatsApp us with your site, the number of guards and the fittings you need. GI, FRP, ACP and PVC builds, custom layouts and branding are also available.",
+    shortDescription: "MS steel security guard cabin with PUF insulation for gate & watchman posts; size, fittings and price confirmed in your written quotation",
     specifications: [
-      { label: "Materials", value: "MS, GI, FRP, ACP, PVC, PUF, Steel" },
-      { label: "Size Range", value: "3'×3' kiosks to 10'×8' multi-person" },
-      { label: "Wall Insulation", value: "40–60mm PUF/glass wool/mineral wool" },
-      { label: "Flooring", value: "18mm plywood with FRP/vinyl coating" },
-      { label: "Windows", value: "Powder-coated aluminum/UPVC sliding with grill" },
-      { label: "Electrical", value: "MCB protection, LED lighting, AC provision" },
-      { label: "Dispatch Time", value: "7–15 working days (standard sizes bought online)" },
+      { label: "Material", value: "MS steel with PUF insulation" },
+      { label: "Size", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
+      { label: "Price", value: "Confirmed in your written quotation" },
+      { label: "Flooring Options", value: "18mm plywood with FRP or vinyl coating" },
+      { label: "Window Options", value: "Powder-coated aluminium or UPVC sliding, with grill" },
+      { label: "Electrical Options", value: "MCB protection, LED lighting, AC provision" },
+      { label: "Other Builds", value: "GI, FRP, ACP and PVC cabins, glass wool or mineral wool insulation, custom layouts" },
+      { label: "Dispatch Time", value: "7–15 working days" },
     ],
     features: [
-      "MS, GI, FRP, ACP, PVC, PUF & steel options for every budget",
-      "Insulated wall panels (40–60mm) for weather protection",
-      "Ergonomic writing counter and 3-side visibility windows",
-      "Anti-skid flooring with FRP coating",
-      "Pre-wired electrical with MCB protection and AC provision",
-      "Forklift pockets and lifting hooks for easy relocation",
-      "Powder-coated exterior",
-      "Custom branding, corporate colours, and logo panels",
-      "Police booth, toll booth, and container office variants",
+      "MS steel security guard cabin with PUF insulation",
+      "Made to order: size, fittings and price confirmed in your written quotation",
+      "Fitting options: writing counter, sliding windows, plywood floor with FRP or vinyl coating, MCB electrics, LED lighting and AC provision",
+      "Custom options: branding and corporate colours, other layouts, GI, FRP, ACP and PVC builds",
+      "Police booth, toll booth and container office variants",
+      "Transport and optional on-site installation quoted for your delivery location",
       "Pan-India delivery; dispatched within 7–15 working days",
     ],
-    images: [],
+    /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
+     * The front, side and roof views were supplied by the owner on 2026-12-08; their source files
+     * carry OpenAI (ChatGPT) content credentials, so each is labelled "Illustrative render" and its
+     * alt text says so (productImageCaptions.ts). */
+    images: [
+      "/images/products/security-cabin-residential-gate.webp",
+      "/images/products/security-cabin-front-elevation.webp",
+      "/images/products/security-cabin-side-elevation.webp",
+      "/images/products/security-cabin-roof-top-view.webp",
+    ],
     price: 280000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
@@ -1631,9 +1651,13 @@ export const products: Product[] = [
     slug: "used-20ft-shipping-container-cargo-worthy", // was "shipping-container-in-peenya-industrial" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    description: "Shipping containers for Peenya Industrial Area, Bengaluru — new and used 20 ft & 40 ft ISO units for storage, container offices, security cabins, labour accommodation, and modular conversions. Supplied across all four phases of Asia's largest industrial hub.",
+    // 2026-12-04: the description listed new and used 20 ft and 40 ft units; the price buys one used,
+    // cargo-worthy 20 ft container (H1, owner Aug 2026). Other sizes and fit-outs are quoted separately.
+    description: "One used, cargo-worthy 20 ft shipping container in Corten steel with a marine plywood floor, for storage at factories and warehouses in Peenya Industrial Area, Bengaluru. 40 ft and high-cube units, container offices, security cabins and other conversions are quoted separately.",
     shortDescription: "Shipping containers for Peenya Industrial Area — storage, offices & modular solutions along Tumkur Road",
     specifications: [
+      { label: "Size", value: "20 ft" },
+      { label: "Condition", value: "Used, cargo-worthy" },
       { label: "Sizes Available", value: "20 ft, 40 ft GP & 40 ft HC" },
       { label: "Material", value: "Corten steel — ISO-grade with marine plywood flooring" },
       { label: "Insulation", value: "PUF 50–100mm or Rockwool for office conversions" },
@@ -1642,7 +1666,7 @@ export const products: Product[] = [
       { label: "Dispatch Time", value: "7–15 working days from our Tamil Nadu factory (bought online)" },
     ],
     features: [
-      "20 ft and 40 ft ISO storage containers for raw materials, spares, and finished goods",
+      "This listing is one used, cargo-worthy 20 ft container for raw materials, spares, and finished goods; 40 ft and high-cube units are quoted separately",
       "Container offices with PUF insulation, UPVC windows, split AC, and data cabling",
       "Portable security cabins with three-side windows, desk, and electrical fittings",
       "Labour accommodation blocks with bunk beds and ventilation for contract workers",
@@ -1888,6 +1912,9 @@ export const products: Product[] = [
     inStock: true,
   },
   {
+    // Owner, 2026-12-04: the listed price includes the split AC; executive furniture is a paid add-on
+    // (not "fully furnished"); built in-house. Sale only: rental is its own listing, not this page.
+    // The overall size below is the existing record's; no drawing or measurement on file verifies it yet.
     id: "41",
     sku: "POC-VIP-40",
     name: "VIP Container Office",
@@ -1895,35 +1922,44 @@ export const products: Product[] = [
     categorySlug: "container-offices",
     slug: "vip-container-office",
     description:
-      "The VIP Container Office is a premium, fully furnished portable office built on a heavy-gauge 40 ft steel container footprint and finished to executive standards. Air-conditioned, insulated and fitted with a glass façade, modern interiors and a false ceiling with concealed lighting, it delivers the polish of a permanent office with the flexibility of a relocatable one. Available for sale and on rent across India, every unit arrives ready to use — ideal for project offices, real estate sales lounges, corporate meeting rooms and executive cabins.",
+      "The VIP Container Office is a premium portable office built on a heavy-gauge 40 ft steel container footprint and finished to executive standards. Air-conditioned, insulated and fitted with a glass façade, modern interiors and a false ceiling with concealed lighting, it delivers the polish of a permanent office with the flexibility of a relocatable one. Built in-house by Portable Office Cabin and sold across India, every unit arrives finished with its split AC fitted, and the AC is included in the listed price; executive furniture is available as a paid add-on. Ideal for project offices, real estate sales lounges, corporate meeting rooms and executive cabins.",
     shortDescription:
-      "Premium, fully furnished VIP container office — AC, insulated, glass façade and executive interiors. 40×14×9 ft. For sale & on rent across India.",
+      "Premium VIP container office, built in-house — split AC fitted and included in the price, insulated, glass façade and executive interiors; executive furniture is a paid add-on. 40×14×9 ft. For sale across India.",
     specifications: [
       { label: "Overall Size", value: "40 ft (L) × 14 ft (W) × 9 ft (H)" },
       { label: "Structure", value: "Heavy-gauge steel frame, corrosion-resistant" },
       { label: "Wall Panels", value: "Insulated PUF / rockwool sandwich panels" },
       { label: "Flooring", value: "Anti-skid vinyl or laminated wooden finish" },
       { label: "Ceiling", value: "False ceiling with concealed LED lighting" },
-      { label: "Climate Control", value: "Split AC fitted as standard" },
+      { label: "Climate Control", value: "Split AC fitted as standard, included in the price" },
       { label: "Windows & Doors", value: "Glass façade / sliding glass windows, secure steel door" },
-      { label: "Add-ons", value: "Washroom, pantry, partitions, executive furniture, branding" },
+      { label: "Add-ons", value: "Executive furniture (paid add-on); washroom, pantry, partitions and branding on request" },
+      { label: "Manufacturing", value: "Built in-house by Portable Office Cabin" },
     ],
     features: [
       "High-grade thermal insulation — PUF or rockwool sandwich panels for year-round comfort",
       "Premium interiors — laminated wall panelling, vinyl or wooden flooring, false ceiling with concealed lighting",
-      "Split air conditioning fitted as standard",
+      "Split air conditioning fitted as standard and included in the price",
       "Ambient LED lighting and ample power points",
       "Glass façade / large windows for natural light and a contemporary, high-end look",
-      "Executive furniture options — desks, conference table, cabinets and seating",
+      "Executive furniture as a paid add-on — desks, conference table, cabinets and seating",
       "Attached washroom & pantry — self-contained configurations on request",
       "Branding-ready exterior — wrapped or painted in your company colours",
     ],
+    // No photograph of this product exists yet (owner, 2026-12-04). The gallery shows the owner's
+    // own five renders (owner, 2026-12-08: "it was our product"), with the "MODU-L" lettering an
+    // earlier edit had put on them removed and nothing else changed. Each is labelled "Illustrative
+    // render" (productImageDisclosure.ts / productImageCaptions.ts), and the gallery note says the
+    // unit sold may differ. The lettered originals stay in public/images/products/
+    // vip-container-office/, unused. productImageDisclosure.ts still lists id 41, so no image is
+    // published as this product's photo (JSON-LD, og:image, cart thumbnail) until original camera
+    // photographs of a finished 40 x 14 ft unit are supplied.
     images: [
-      "/images/products/vip-container-office/vip-container-office.webp",
-      "/images/products/vip-container-office/vip-container-office-exterior.webp",
-      "/images/products/vip-container-office/vip-container-office-entrance.webp",
-      "/images/products/vip-container-office/vip-container-office-side.webp",
-      "/images/products/vip-container-office/vip-container-office-interior.webp",
+      "/images/products/vip-container-office-render-front.webp",
+      "/images/products/vip-container-office-render-angled.webp",
+      "/images/products/vip-container-office-render-entrance.webp",
+      "/images/products/vip-container-office-render-side.webp",
+      "/images/products/vip-container-office-render-interior.webp",
     ],
     price: 800000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",

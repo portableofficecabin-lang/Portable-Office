@@ -153,6 +153,17 @@ export interface ProductCommerce {
 
   /** Why a SKU is not sellable. Surfaced in reviews and the admin. */
   note?: string;
+
+  /**
+   * LOCATION PAGES ONLY (kind "location"): the Product.id of the catalogue product whose OFFER
+   * this page sells. The page keeps its own URL, H1, copy and spec chips, but its price, Buy Now /
+   * Add to Cart and dispatch line are that product's, so a purchase made here is the very same
+   * SKU, price, cart line, checkout total and Razorpay order as on that product's own page.
+   * The location row itself stays unsellable: it is never in the cart, never an Offer in JSON-LD
+   * and never in the Merchant feed, so the item has exactly one offer. Resolve it with
+   * offerProductIdFor(); never read a price from a location row.
+   */
+  sellsProductId?: string;
 }
 
 /** Everything on this site is manufactured and sold by one brand. */
@@ -266,16 +277,22 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * SIZE PINNED BY THE OWNER (2026-07): this listing is the 15ft x 10ft configuration at the
-     * confirmed ₹2,40,000 ex-GST → ₹2,83,200 incl. GST. It previously said "Custom sizes" — a
-     * fixed-price offer cannot describe an unbounded size range (the id-10 ambiguity), and its
-     * products.ts spec table carried a "₹1,40,000 to ₹3,80,000+" Price Range chip that contradicted
-     * the checkout price (removed the same day). Other sizes remain available on quotation.
+     * ENQUIRY-ONLY FROM 2026-12-04 (owner): "make MSCO enquiry-only until we verify the outside
+     * dimensions and fittings of the ₹2,83,200 offer". priceConfirmed is false, so isPurchasable()
+     * and feedEligible() both refuse this SKU: the page shows "Contact us for pricing" instead of a
+     * price and Add to Cart, its JSON-LD carries no offer, and the cart and the Razorpay order route (both via
+     * computeTotals) refuse to charge for it. basePrice is kept unchanged so the sale can be restored
+     * by setting priceConfirmed back to true, together with the verified size, once the unit is checked.
+     *
+     * History: the size was pinned by the owner in 2026-07 as "15ft x 10ft" at ₹2,40,000 ex-GST →
+     * ₹2,83,200 incl. GST. On 2026-12-04 no measurement, drawing or quotation on file confirmed that
+     * size, so `size` and `feedTitle` (also the page title and the JSON-LD name) no longer state it.
+     * Only verified outside dimensions go back on this listing.
      */
-    id: "20", sku: "POC-CO-MSCO", basePrice: 240000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "20", sku: "POC-CO-MSCO", basePrice: 240000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "MS Container Office Cabin",
-    feedTitle: "MS Container Office Cabin 15ft x 10ft ISMB Frame Insulated for Site Offices | Portable Office Cabin",
-    size: "15ft x 10ft", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
+    feedTitle: "MS Container Office Cabin ISMB Frame Insulated for Site Offices | Portable Office Cabin",
+    size: "", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Container Offices",
   },
   {
@@ -323,7 +340,19 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
-    id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * ENQUIRY-ONLY FROM 2026-12-08 (owner, #430): no quotation, drawing or job card on file defines the
+     * ₹3,30,400 package (the 8 ft x 8 ft rental cabin is a different model), so "if the package remains
+     * unverified, make this Security Cabin enquiry-only". priceConfirmed is false, so isPurchasable()
+     * and feedEligible() both refuse this SKU: the page shows "Contact us for pricing" with WhatsApp and
+     * Call instead of a price and Add to Cart, its JSON-LD carries no offer, and a cart line saved
+     * earlier is never charged (Cart, Checkout and the Razorpay order route all price through
+     * computeTotals, which refuses it; the buyer removes it and pays for the rest). The SKU was already
+     * held out of the Merchant feed (merchantFeedPolicy.ts), so the feed does not change. basePrice is
+     * kept so the sale can be restored by setting priceConfirmed back to true, together with the
+     * verified size and fittings on the page, once a record defines the package.
+     */
+    id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Security Cabin",
     feedTitle: "Security Guard Cabin MS Steel Insulated for Gate & Watchman Posts | Portable Office Cabin",
     size: "Custom sizes", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
@@ -597,16 +626,32 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Capability page sold as the base custom-size site office at the owner-confirmed price (Aug 2026). Feed-blocked pending review.",
   },
 
-  // ═════════ CATEGORY GUIDES — purchasable on-site since Aug 2026 (owner decision), feed-blocked ═════════
+  // ═════════ CATEGORY GUIDES — guide pages, not a single unit; no online price (owner review, 2026-12-08) ═════════
+  /**
+   * NO FIXED-PRICE OFFER ON THE TWO GUIDE PAGES (owner brief 2026-12-08, for review): the owner asked whether
+   * the buying guides, held out of the Merchant feed as "not-a-product", still publish a fixed-price,
+   * in-stock offer. They did: both pages sold one ₹3,30,400 item whose size read "20ft / 40ft" (and
+   * "40ft HC"), with no record of which container that price buys, and both emitted a priced InStock
+   * Product offer in JSON-LD that Google's "found on your store" crawl can list. The guides compare
+   * sizes, grades and conversions; the containers we actually sell online each have their own page and
+   * one fixed price (Cargo Shipping Container, Cargo Container for Sale, 20ft Storage Container, ...).
+   *
+   * priceConfirmed is false, so isPurchasable() and feedEligible() both refuse these SKUs: the page shows
+   * "Contact us for pricing" and the WhatsApp / Call buttons instead of a price and Add to Cart, its
+   * JSON-LD carries no offer, and the cart, checkout and Razorpay order route (all via computeTotals)
+   * refuse a stale cart line. The guide content links buyers to the separately priced containers.
+   * basePrice is kept only so the old record stays readable; do not set priceConfirmed back to true
+   * without a stated configuration that this price buys.
+   */
   {
-    id: "35", sku: "POC-CSC-GUIDE", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "35", sku: "POC-CSC-GUIDE", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Cargo Storage Containers",
     feedTitle: "Cargo Storage Container 20ft & 40ft for Industrial Storage | Portable Office Cabin",
     size: "20ft / 40ft", material: "Corten Steel", bestFor: "Industrial Storage",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    id: "36", sku: "POC-CC-GUIDE", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "36", sku: "POC-CC-GUIDE", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Cargo Containers",
     feedTitle: "Cargo Container Corten & Mild Steel for Freight & Storage | Portable Office Cabin",
     size: "20ft / 40ft / 40ft HC", material: "Corten (ASTM A588) / MS (IS 2062)", bestFor: "Freight & Storage",
@@ -716,14 +761,23 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    // basePrice 139830.51 is deliberately fractional: it is the ONLY value whose sellPrice()
-    // rounds to exactly ₹1,65,000 incl. GST — the final price the owner supplied. Every
-    // customer surface derives from sellPrice(), so the fraction never leaks.
-    id: "34", sku: "POC-SC-PNYA", basePrice: 139830.51, priceConfirmed: true, kind: "product", inStock: true,
+    // PEENYA LOCATION PAGE: it sells POC-CC-FS's offer (owner, 2026-12-08, option B in PR #432).
+    // No stock record, inspection report or warranty term told this listing (then ₹1,65,000) apart
+    // from Cargo Container for Sale (POC-CC-FS, ₹1,47,500, the Merchant feed item): both are one
+    // used, cargo-worthy 20 ft container on the same delivery terms. The page stays for local
+    // buyers, and a purchase made from it is POC-CC-FS at its own price (sellsProductId).
+    // This SKU is no longer sold on its own: kind "location", priceConfirmed false, basePrice 0.
+    // Its former basePrice 139830.51 (₹1,65,000 incl. GST) is retired and must not come back.
+    id: "34", sku: "POC-SC-PNYA", basePrice: 0, priceConfirmed: false, kind: "location", inStock: true,
+    sellsProductId: "17",
     h1Title: "Used 20 ft Shipping Container (Cargo-Worthy)",
     feedTitle: "Used 20 ft Cargo-Worthy Shipping Container | Portable Office Cabin",
-    size: "20ft / 40ft", material: "Corten Steel, Marine Plywood Floor", bestFor: "Storage & Offices",
+    size: "20 ft", material: "Corten Steel, Marine Plywood Floor", bestFor: "Storage & Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
+    // 2026-12-04: the size chip read "20ft / 40ft", but the price buys the unit the H1 names (owner,
+    // Aug 2026): one used, cargo-worthy 20 ft container. 40 ft and high-cube units are quoted
+    // separately. Display only: the chips describe the same unit POC-CC-FS sells.
+    extraSpecs: [{ label: "Condition", value: "Used, cargo-worthy" }],
   },
 
   /**
@@ -816,6 +870,25 @@ export function getCommerce(productId: string): ProductCommerce | undefined {
 export function isPurchasable(productId: string): boolean {
   const c = BY_ID.get(productId);
   return !!c && c.kind === "product" && c.priceConfirmed && c.inStock;
+}
+
+/**
+ * The product id whose OFFER a page or card sells: the id every price, Buy Now / Add to Cart
+ * button, cart line and price list must use.
+ *
+ * Every product maps to itself, except a location page that sells another product's offer
+ * (sellsProductId — today only the Peenya page, id 34 → Cargo Container for Sale, id 17). That
+ * page maps to the product it sells, while that product is purchasable. If it ever is not, the
+ * location page maps to itself and, being kind "location", shows no price and no cart button: it
+ * can never fall back to a price of its own.
+ *
+ * NOT for the Product JSON-LD offer or the Merchant feed: those stay on the offer's own page,
+ * keyed by its own id, so one item never carries two offers.
+ */
+export function offerProductIdFor(productId: string): string {
+  const c = BY_ID.get(productId);
+  const target = c?.kind === "location" ? c.sellsProductId : undefined;
+  return target && target !== productId && isPurchasable(target) ? target : productId;
 }
 
 /** What the money on a SKU actually means. Absent = "outright". */

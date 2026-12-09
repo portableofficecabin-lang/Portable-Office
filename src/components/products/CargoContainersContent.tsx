@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import {
   Box,
   Truck,
@@ -741,19 +740,26 @@ export function CargoContainersContent() {
             </div>
           </div>
           <p className="text-muted-foreground text-sm">
-            Portable Office Cabin guides customers through these steps, from concept and design through manufacturing, delivery, and installation across India. Standard cargo containers can be ordered directly online at a fixed GST-inclusive price; for custom conversions, prepare basic site data—location, access conditions, and layout sketches—to speed up the design discussion.
+            Portable Office Cabin guides customers through these steps, from concept and design through manufacturing, delivery, and installation across India. The standard containers listed with a price on our{" "}
+            <Link href="/products/category/cargo-storage-shipping-containers" className="font-medium text-accent hover:underline">Cargo Storage &amp; Shipping Containers</Link>{" "}
+            page can be ordered online at that fixed GST-inclusive price; for custom conversions, prepare basic site data—location, access conditions, and layout sketches—to speed up the design discussion.
           </p>
         </div>
       </section>
 
       {/* CTA */}
       <section className="bg-primary/5 rounded-2xl p-8 text-center">
-        <h2 className="text-2xl font-bold text-foreground mb-4">Buy Your Cargo Container Online</h2>
+        {/* This is a buying GUIDE (POC-CC-GUIDE), not one unit: no online price and no cart buttons
+            (owner review 2026-12-08; priceConfirmed false in productCommerce.ts). The next step is the
+            containers we sell online, each on its own page at one fixed GST-inclusive price. */}
+        <h2 className="text-2xl font-bold text-foreground mb-4">Choose Your Cargo Container</h2>
         <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-          Order your cargo container online at a fixed GST-inclusive price with secure payment and PAN-India delivery. Need converted modular buildings or a complete prefab solution instead? With 500+ completed projects, Portable Office Cabin brings engineering expertise and reliable execution to every project—reach us on WhatsApp or by phone.
+          This page is a buying guide, so it has no single price. Compare the containers we sell online at fixed GST-inclusive prices, with secure payment and PAN-India delivery. Need 40 ft or high cube units, converted modular buildings or a complete prefab solution instead? With 500+ completed projects, Portable Office Cabin brings engineering expertise and reliable execution to every project—reach us on WhatsApp or by phone for a written quotation.
         </p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <BuyNowCTA productId="36" />
+          <Button size="lg" asChild>
+            <Link href="/products/category/cargo-storage-shipping-containers">Compare priced containers</Link>
+          </Button>
           <a
             href={`${COMPANY.whatsapp.url}?text=${encodeURIComponent("Hi, I'm interested in cargo containers")}`}
             target="_blank"
