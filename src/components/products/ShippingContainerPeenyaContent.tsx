@@ -12,6 +12,8 @@ import { getCommerce, offerProductIdFor } from "@/data/productCommerce";
 import { getProductById, getProductDetailPath } from "@/data/products";
 import { INSTALLATION as CHECKOUT_INSTALLATION, resolveShippingZone } from "@/data/shippingZones";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
+import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 
 const PEENYA_PRODUCT_ID = "34";
 // This page sells Cargo Container for Sale's offer (offerProductIdFor; owner, 2026-12-08): the one
@@ -31,6 +33,9 @@ const peenyaTransport =
     : "Transport to Peenya is charged by delivery zone at checkout";
 const peenyaTransit = `${peenyaZone.transitDaysMin}–${peenyaZone.transitDaysMax} working days`;
 const installationLabel = CHECKOUT_INSTALLATION.label.toLowerCase();
+
+// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
+const deliveryLine = locationContainerDeliveryLine(PEENYA_PRODUCT_ID);
 
 const highlights = [
   { icon: Clock, title: "Quick Setup", description: "Quick deployment versus weeks for traditional construction on Peenya's leased plots" },
@@ -118,12 +123,14 @@ export function ShippingContainerPeenyaContent() {
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
           src={peenyaIndustrial}
-          alt="Shipping container at Peenya Industrial Area warehouse loading dock by Portable Office Cabin"
+          alt="Illustrative example of a weathered grey shipping container standing in front of a warehouse loading dock"
+          title="Illustrative example: grey shipping container at a warehouse loading dock"
           className="w-full rounded-xl shadow-lg"
         />
         <OptimizedImage
           src={peenyaYard}
-          alt="20ft ISO shipping container at Bengaluru container yard for Peenya industrial supply by Portable Office Cabin"
+          alt="Illustrative example of a dark blue shipping container with its cargo doors closed, in a port yard under red cranes"
+          title="Illustrative example: dark blue shipping container in a port yard"
           className="w-full rounded-xl shadow-lg"
         />
       </section>
@@ -131,11 +138,15 @@ export function ShippingContainerPeenyaContent() {
       {/* Introduction */}
       <section>
         <h2 className="text-3xl font-bold text-foreground mb-6">
-          Shipping Container in Peenya Industrial Area, Bengaluru
+          Used 20 ft Cargo-Worthy Shipping Container for Peenya Industrial Area
         </h2>
         <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
           <p>
-            Peenya Industrial Area stands as one of Asia's largest industrial hubs, spanning approximately 1,200 to 1,800 acres across four phases along the Tumkur Road corridor in Bengaluru, Karnataka. This manufacturing powerhouse hosts over 3,500 MSME industries covering engineering fabrication, auto ancillaries, electronics, machine tools, and pharmaceuticals.
+            This page sells a used 20 ft cargo-worthy shipping container in Corten steel with a marine plywood floor, at a fixed {peenyaPrice} including GST. Fabrication shops, auto-component makers and machine-tool units in Peenya&apos;s 1st to 4th Phase keep raw material, dies, spares and finished stock in it beside the shop floor, and it can be lifted onto a trailer and moved if the unit relocates.
+          </p>
+          <p>
+            {deliveryLine} To order, add the container to your cart, enter your factory&apos;s PIN code at checkout, tick {INSTALLATION.label.toLowerCase()} if you want it placed for you, and pay online by UPI, card or net banking. It is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. A 40 ft unit or a fitted container office is built to order and quoted in writing. Every container we sell is listed under{" "}
+            <Link href="/products/category/cargo-storage-shipping-containers" className="text-accent hover:underline">cargo storage and shipping containers</Link>.
           </p>
           <p>
             Portable Office Cabin supplies new and used shipping containers, container offices, and prefab solutions specifically to Peenya industries, with regular dispatch from our Tamil Nadu factory near Hosur, just about 40 km from Bengaluru. Typical use cases include raw material storage, finished goods storage, factory expansion offices, security cabins, labour accommodation, and temporary project facilities.
@@ -188,7 +199,8 @@ export function ShippingContainerPeenyaContent() {
           </div>
           <OptimizedImage
             src={peenyaStorage}
-            alt="Used shipping container for industrial storage at Peenya 2nd Stage Bengaluru by Portable Office Cabin"
+            alt="Illustrative example of a blue shipping container with its cargo doors closed, in front of stacked containers"
+            title="Illustrative example: blue shipping container in front of stacked containers"
             className="w-full rounded-xl shadow-lg"
           />
         </div>
@@ -266,7 +278,8 @@ export function ShippingContainerPeenyaContent() {
           </div>
           <OptimizedImage
             src={peenyaPort}
-            alt="New one-trip shipping container for Peenya industrial office conversion by Portable Office Cabin"
+            alt="Illustrative example of an orange shipping container with blank side panels, at a port quay"
+            title="Illustrative example: orange shipping container at a port quay"
             className="w-full rounded-xl shadow-lg"
           />
         </div>
@@ -293,7 +306,8 @@ export function ShippingContainerPeenyaContent() {
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <OptimizedImage
             src={peenyaOffice}
-            alt="40ft shipping container for Peenya factory office with ISO certification by Portable Office Cabin"
+            alt="Illustrative example of a light blue shipping container with its cargo doors closed, in a port yard"
+            title="Illustrative example: light blue shipping container in a port yard"
             className="w-full rounded-xl shadow-lg"
           />
           <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
