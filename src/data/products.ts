@@ -1033,28 +1033,31 @@ export const products: Product[] = [
     name: "Construction Site Portable Office",
     category: "Site Office Containers",
     categorySlug: "site-office-containers",
-    description: "Construction site portable offices are prefabricated, relocatable cabins and container offices that act as the control hub for project planning, billing, meetings, documentation, and coordination. Built for Indian site conditions with insulated wall systems, durable steel structures, and office-ready electrical fit-outs, these units help contractors, developers, EPC firms, and infrastructure teams deploy organised workspaces quickly across active project locations.",
-    shortDescription: "Portable site office cabin for project control, meetings, and daily coordination",
+    /* Owner, 2026-12-08: this listing sells the same build as the Standard Site Office Container
+     * (id 2, POC-SOC-20ST) at the same price, so the description, specification rows and features
+     * below are that record's own text, not new claims. The old rows offered ranges (20 / 40 /
+     * 55 ft; MS frame, panel or container; PUF or rockwool) that no single unit matched.
+     * Owner, 2026-12-08 (approving #435): flooring, electrics and extras are listed as included only
+     * once confirmed, so the SOC-20ST feature "Wiring done and ready" is NOT repeated here. */
+    description: "A 20 ft x 8 ft x 8.5 ft construction site portable office, built from a modified shipping container in Corten steel and insulated with 50 mm rockwool. It is the same build as our Standard Site Office Container, at the same price, and gives contractors, developers, EPC firms and infrastructure teams a ready project office for planning, billing, meetings and documentation on site. 40 ft units, custom sizes and fit-outs such as toilets or a pantry are built to order and quoted separately.",
+    shortDescription: "20 ft Corten steel container office for project control, meetings and daily coordination",
     specifications: [
-      { label: "Popular Sizes", value: "20 ft / 40 ft / custom 55 ft office containers" },
+      { label: "Dimensions", value: "20ft x 8ft x 8.5ft" },
+      { label: "Floor Area", value: "160 sq ft" },
+      { label: "Frame", value: "Corten Steel" },
+      { label: "Insulation", value: "Rockwool 50mm" },
+      { label: "Door", value: "Steel security door" },
+      { label: "Windows", value: "2x reinforced glass" },
       { label: "Primary Use", value: "Project office, manager cabin, meeting room, office + storage" },
-      { label: "Structure", value: "IS-grade MS frame / insulated panel build / container-based options" },
-      { label: "Insulation", value: "PUF panels or rockwool for thermal and acoustic comfort" },
-      { label: "Electrical", value: "LED lights, MCB board, sockets, AC provision, LAN conduit" },
-      { label: "Flooring", value: "Marine ply or cement board with vinyl / tile finish" },
-      { label: "Openings", value: "Powder-coated doors, sliding windows, safety grills" },
-      { label: "Mobility", value: "Designed for lifting, transport, installation, and relocation" },
     ],
     features: [
-      "Fast deployment for building, infrastructure, and industrial projects",
-      "Available as standard MS cabins, container offices, and premium visitor-facing units",
-      "Supports workstations, meeting rooms, storage, pantry, and toilet integration",
-      "Insulated for heat, dust, and long workdays on site",
-      "Can be shifted across workfronts and reused on future projects",
-      "Custom branding, interiors, and support-facility clustering available",
+      "Built from shipping container steel",
+      "Proper locks and security",
+      "Forklift pockets for easy moving",
+      "Can stack two high if needed",
     ],
     images: ["/placeholder.svg"],
-    price: 300000,
+    price: 340000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
     inStock: true,
