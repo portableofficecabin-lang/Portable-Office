@@ -8,12 +8,29 @@ import peenyaStorage from "@/assets/products/shipping-container-peenya-storage.w
 import peenyaPort from "@/assets/products/shipping-container-peenya-port.webp";
 import peenyaOffice from "@/assets/products/shipping-container-peenya-office.webp";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
-import { getCommerce } from "@/data/productCommerce";
+import { getCommerce, offerProductIdFor } from "@/data/productCommerce";
+import { getProductById, getProductDetailPath } from "@/data/products";
+import { INSTALLATION as CHECKOUT_INSTALLATION, resolveShippingZone } from "@/data/shippingZones";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 
 const PEENYA_PRODUCT_ID = "34";
-// Single authoritative customer price — same source as the buy box, cart, checkout and JSON-LD.
-const peenyaPrice = formatINR(sellPrice(getCommerce(PEENYA_PRODUCT_ID)!.basePrice));
+// This page sells Cargo Container for Sale's offer (offerProductIdFor; owner, 2026-12-08): the one
+// price, name and SKU stated here are that product's, the same as the buy box, cart and checkout.
+const PEENYA_OFFER_ID = offerProductIdFor(PEENYA_PRODUCT_ID);
+const peenyaOffer = getCommerce(PEENYA_OFFER_ID)!;
+const peenyaOfferProduct = getProductById(PEENYA_OFFER_ID);
+const peenyaOfferPath = peenyaOfferProduct ? getProductDetailPath(peenyaOfferProduct) : "/products/category/cargo-storage-shipping-containers";
+const peenyaPrice = formatINR(sellPrice(peenyaOffer.basePrice));
+// Delivery to a Peenya site, read from the zone table checkout charges from, using Peenya Industrial
+// Area's PIN code (560058), so the page cannot promise what checkout does not charge.
+const PEENYA_PIN = "560058";
+const peenyaZone = resolveShippingZone(PEENYA_PIN)!;
+const peenyaTransport =
+  peenyaZone.rate === 0
+    ? `Delivery to Peenya PIN codes (beginning ${PEENYA_PIN.slice(0, 3)}) is free at checkout`
+    : "Transport to Peenya is charged by delivery zone at checkout";
+const peenyaTransit = `${peenyaZone.transitDaysMin}–${peenyaZone.transitDaysMax} working days`;
+const installationLabel = CHECKOUT_INSTALLATION.label.toLowerCase();
 
 const highlights = [
   { icon: Clock, title: "Quick Setup", description: "Quick deployment versus weeks for traditional construction on Peenya's leased plots" },
@@ -62,11 +79,11 @@ const faqs = [
   },
   {
     q: "How quickly can a container be delivered and set up in Peenya?",
-    a: "The standard container bought online is dispatched within 7–15 working days of order confirmation from our Tamil Nadu factory near Hosur — roughly 40 km from Bengaluru — reaching Peenya via the Outer Ring Road and Tumkur Road, and checkout shows the delivery estimate for your PIN code. Setup time — placement, electrical connections and AC installation — depends on the customisation level and is set out in your written quotation."
+    a: `The container bought online is dispatched within 7–15 working days of order confirmation from our Tamil Nadu factory near Hosur — roughly 40 km from Bengaluru — and reaches Peenya via the Outer Ring Road and Tumkur Road in ${peenyaTransit}. ${peenyaTransport}, and checkout shows the delivery estimate for your PIN code before you pay. Unloading and placing it on your site is the optional ${installationLabel} you can add at checkout. Electrical connections and AC for a container office are set out in a written quotation.`
   },
   {
     q: "What is the price of a shipping container in Peenya?",
-    a: `The shipping container for Peenya Industrial Area can be ordered online at a fixed price of ${peenyaPrice} including GST — the same price shown in the buy box, cart and checkout. Transport is calculated at checkout from your delivery PIN code. Custom sizes and fitted container offices are available on request.`
+    a: `The used, cargo-worthy 20 ft container on this page is sold online as our ${peenyaOffer.h1Title} listing (SKU ${peenyaOffer.sku}), at a fixed price of ${peenyaPrice} including GST — the same name and price in the buy box, cart and checkout. ${peenyaTransport}. Custom sizes and fitted container offices are quoted separately.`
   },
   {
     q: "Can containers be relocated if our factory moves from Peenya?",
@@ -86,7 +103,7 @@ const faqs = [
   },
   {
     q: "What compliance and safety features are included?",
-    a: "All units include proper electrical wiring with MCBs, earthing, and industrial sockets. Insulation and ventilation control internal temperatures. Optional fire extinguishers, emergency exits, and signage are available for factory inspector audits. Interiors can be tailored to corporate or export client requirements."
+    a: "Our container offices include proper electrical wiring with MCBs, earthing, and industrial sockets. Insulation and ventilation control internal temperatures. Optional fire extinguishers, emergency exits, and signage are available for factory inspector audits. Interiors can be tailored to corporate or export client requirements."
   },
   {
     q: "Which areas near Peenya do you serve?",
@@ -309,11 +326,13 @@ export function ShippingContainerPeenyaContent() {
         <h2 className="text-2xl font-bold text-foreground mb-6">Fixed Online Price for Peenya Industrial Area</h2>
         <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
           <p className="text-muted-foreground mb-2">
-            The shipping container for Peenya Industrial Area is available to buy online at a fixed price of{" "}
-            <span className="font-semibold text-foreground">{peenyaPrice}</span> including GST — the same price shown in the buy box, cart and checkout.
+            The used, cargo-worthy 20 ft container on this page is the unit we sell online as{" "}
+            <Link href={peenyaOfferPath} className="text-accent hover:underline">{peenyaOffer.h1Title}</Link>{" "}
+            (SKU {peenyaOffer.sku}), at the same fixed price of{" "}
+            <span className="font-semibold text-foreground">{peenyaPrice}</span> including GST. Buying it here puts that listing in your cart, and the cart and checkout show its name and this price.
           </p>
           <p className="text-sm text-muted-foreground">
-            Transport to your site is calculated at checkout from your delivery PIN code. Custom sizes and fitted container offices are available on request. Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
+            {peenyaTransport}; for any other site, transport is calculated at checkout from your delivery PIN code and shown before you pay. Custom sizes and fitted container offices are available on request. Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
           </p>
         </div>
       </section>
@@ -322,11 +341,12 @@ export function ShippingContainerPeenyaContent() {
       <section>
         <h2 className="text-2xl font-bold text-foreground mb-4">Logistics and Delivery to Peenya Industrial Area</h2>
         <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
-          <p>Portable Office Cabin arranges end-to-end transport, unloading, and placement for containers throughout Peenya.</p>
+          <p>Portable Office Cabin delivers containers throughout Peenya. For a container bought online, the terms are the ones checkout charges:</p>
           <ul className="space-y-2">
             <li>Delivery from our Tamil Nadu factory near Hosur — about 40 km from Bengaluru — via Outer Ring Road / Tumkur Road</li>
+            <li>{peenyaTransport}, {peenyaTransit} on the road after dispatch</li>
             <li>Trailers for 40 ft containers, multi-axle trucks for 20 ft units</li>
-            <li>On-site crane or hydra support for unloading where required</li>
+            <li>Unloading and positioning on your site are the optional {installationLabel} at checkout, which includes crane or hydra charges for a standard single-unit placement; a non-standard placement is quoted in writing before you pay</li>
             <li>Units bought online dispatched within 7–15 working days; custom builds per written quotation</li>
             <li>Coordination with factory management for gate permissions and placement within tight internal roads</li>
           </ul>

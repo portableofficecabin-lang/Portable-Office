@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { ProductCard } from "@/components/products/ProductCard";
 import dynamic from "next/dynamic";
 import { Product, Category, getProductDetailPath } from "@/data/products";
-import { getCommerce, isPurchasable, priceUnitSuffix } from "@/data/productCommerce";
+import { getCommerce, isPurchasable, offerProductIdFor, priceUnitSuffix } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { categoryServiceLinks as CATEGORY_SERVICE_LINKS } from "@/lib/site-navigation";
 import { CATEGORY_H1, PortableCabinsCategoryContent } from "@/components/products/PortableCabinsCategoryContent";
@@ -438,9 +438,11 @@ export function ProductsPageContent({
                               suspended. Quote-only products show no figure at all. */}
                           <span className="text-accent font-semibold">
                             {(() => {
-                              const c = getCommerce(p.id);
-                              return isPurchasable(p.id) && c
-                                ? `${formatINR(sellPrice(c.basePrice))} incl. GST${priceUnitSuffix(p.id)}`
+                              // A location page shows the offer it sells (offerProductIdFor).
+                              const offerId = offerProductIdFor(p.id);
+                              const c = getCommerce(offerId);
+                              return isPurchasable(offerId) && c
+                                ? `${formatINR(sellPrice(c.basePrice))} incl. GST${priceUnitSuffix(offerId)}`
                                 : "Contact for price";
                             })()}
                           </span>

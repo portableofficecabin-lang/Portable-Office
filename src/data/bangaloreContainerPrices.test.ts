@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { BANGALORE_CONTAINER_ROWS, bangaloreContainerRows } from "./bangaloreContainerPrices";
 import { products } from "./products";
-import { getCommerce, isPurchasable } from "./productCommerce";
+import { getCommerce, isPurchasable, offerProductIdFor } from "./productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 
 /**
@@ -17,8 +17,10 @@ describe("Bangalore container price table — catalogue products only", () => {
     expect(rows.length).toBe(BANGALORE_CONTAINER_ROWS.length);
     for (const row of rows) {
       for (const item of row.items) {
-        expect(isPurchasable(item.id)).toBe(true);
-        expect(item.price).toBe(formatINR(sellPrice(getCommerce(item.id)!.basePrice)));
+        // A location page shows the price of the offer it sells (Peenya → Cargo Container for Sale).
+        const offerId = offerProductIdFor(item.id);
+        expect(isPurchasable(offerId)).toBe(true);
+        expect(item.price).toBe(formatINR(sellPrice(getCommerce(offerId)!.basePrice)));
         expect(item.href.startsWith("/products/")).toBe(true);
       }
     }
