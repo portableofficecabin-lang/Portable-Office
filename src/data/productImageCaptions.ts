@@ -81,6 +81,11 @@ export const productImageAltText: Record<string, string> = {
     "Reference image of the portable shop cabin from above, showing the roof, glazed front and entrance door",
   "portable-shop-cabin-rear-wall.webp":
     "Reference image of the portable shop cabin's solid rear wall, standing on corner blocks",
+  // Workmen Accommodation (id 39), 2026-12-04 (#415 wording, moved to #431): its one gallery image is a
+  // render with no source file or AI record on file, so under the badge rule (owner, 2026-12-08) the
+  // alt says "Reference image" (was "Illustrative render") and names only what is visible (no size claim).
+  "workmen-accommodation-g1-main.webp":
+    "Reference image of two-storey prefab accommodation blocks with an upper walkway, railings and external steps",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -229,6 +234,10 @@ export const productImageLabels: Record<string, string> = {
 export const productGalleryNotes: Record<string, string> = {
   "portable-shop-cabin":
     "All images on this page are reference images of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
+  // Workmen Accommodation, 2026-12-04 (#415 wording, moved to #431): every image on this page is a
+  // render with no source on record, so they are called reference images (badge rule, 2026-12-08).
+  "workmen-accommodation":
+    "All images on this page are reference images of prefab accommodation blocks, not photographs of a completed camp.",
   "container-cafe-restaurant":
     "The images on this page are concept views and reference images of container cafe designs, not photographs of a completed project.",
   "ms-container-office-cabin":

@@ -258,10 +258,23 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    id: "15", sku: "POC-SOC-CSPO", basePrice: 300000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * SAME BUILD AS POC-SOC-20ST, AT THE SAME PRICE (owner, 2026-12-08). Asked which build the
+     * ₹3,54,000 listing sells, the owner answered that it is the Standard Site Office Container's:
+     * the 20 ft x 8 ft x 8.5 ft Corten steel container with 50 mm rockwool. Asked how to restore one
+     * price, the owner chose to move this SKU to that listing's ₹3,40,000 ex-GST → ₹4,01,200 incl.
+     * 18% GST (it was 300000 → ₹3,54,000). size and material are now POC-SOC-20ST's own text; the
+     * old "Custom sizes" / "IS-Grade MS Frame, Insulated Panels" described no single unit. No
+     * quotation or drawing for this SKU exists on file; the build is the owner's statement.
+     *
+     * The page stays live and purchasable. Google gets ONE offer for this build: POC-SOC-20ST,
+     * already submitted, keeps its id; this SKU stays out of the feed as a "duplicate"
+     * (merchantFeedPolicy.ts).
+     */
+    id: "15", sku: "POC-SOC-CSPO", basePrice: 340000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Construction Site Portable Office",
-    feedTitle: "Construction Site Portable Office MS Frame for Project Control Rooms | Portable Office Cabin",
-    size: "Custom sizes", material: "IS-Grade MS Frame, Insulated Panels", bestFor: "Construction Site Offices",
+    feedTitle: "Construction Site Portable Office 20ft x 8ft Corten Steel Container for Project Control Rooms | Portable Office Cabin",
+    size: "20ft x 8ft x 8.5ft (160 sq ft)", material: "Corten Steel, 50mm Rockwool", bestFor: "Construction Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Site Office Containers",
   },
   {
@@ -576,12 +589,27 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Owner-confirmed fixed price for the base G+1 3BHK configuration (Aug 2026); custom briefs quoted separately. Feed-blocked pending review.",
   },
   {
-    id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * ENQUIRY-ONLY FROM 2026-12-08 (owner, PR #431): no quotation, floor plan, job card or production
+     * record states what the ₹23,60,000 offer bought, so priceConfirmed is false. isPurchasable() and
+     * feedEligible() both refuse this SKU: the page shows "Contact us for pricing" and the WhatsApp /
+     * Call enquiry buttons instead of a price, Buy Now and Add to Cart; its Product JSON-LD carries no
+     * offer; and the cart, checkout and Razorpay order route (all via computeTotals) refuse to charge
+     * for a stale cart line. The outside dimensions, room and bed capacity, fittings and installation
+     * scope (including crane and stacking of the upper floor) are confirmed in the written quotation.
+     * It also stays in FEED_EXCLUSIONS (merchantFeedPolicy.ts).
+     *
+     * basePrice is kept so the sale can be restored by setting priceConfirmed back to true, but only
+     * with the verified package: outside L × W × H, floors, rooms and beds, inclusions and a camera
+     * photograph of that build. "50–500 workers" and the other floor options are custom camps, quoted
+     * separately (WorkmenAccommodationContent.tsx).
+     */
+    id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Workmen Accommodation",
-    feedTitle: "G+1 Workmen Accommodation Prefab Camp for 50-500 Workers | Portable Office Cabin",
-    size: "G+1, 50–500 workers", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    feedTitle: "G+1 Prefab Workmen Accommodation, Modular Steel Frame | Portable Office Cabin",
+    size: "G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
-    note: "Project-scale build, priced by the labour-colony calculator.",
+    note: "Enquiry-only from 2026-12-08 (#431). ₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became a fixed online price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
   },
   {
     // ₹42,00,000 ex-GST → ₹49,56,000 incl. 18% GST for the stated 80ft × 24ft G+2 configuration.

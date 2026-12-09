@@ -39,6 +39,9 @@ export type FeedExclusionCategory =
   | "city-page"
   /** Purchasable on-site, but the per-SKU spec + image review has not been done yet. */
   | "pending-review"
+  /** The owner has confirmed it is the same product as a fed SKU, sold from a second URL: Google
+   *  gets one offer, under the other SKU's already-submitted id. */
+  | "duplicate"
   /** Deliberately submitted to Merchant Center by hand; feeding it too would duplicate the offer. */
   | "manual-submission";
 
@@ -58,9 +61,20 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    * promotional or brand TEXT over the product. (Genuine, incidental container ID markings on a
    * real container photo are NOT a violation and are left alone.) The page stays live and
    * indexable throughout — only the Shopping offer pauses until clean photography is supplied. */
+  /* POC-SOC-CSPO (Construction Site Portable Office) — now held as a DUPLICATE, not for its image.
+   * Owner, 2026-12-08: it is the same build as the Standard Site Office Container (POC-SOC-20ST,
+   * fed): 20 ft x 8 ft x 8.5 ft Corten steel container, 50 mm rockwool, now at the same basePrice
+   * 340000 (₹4,01,200 incl. GST). POC-SOC-20ST, already submitted, stays the ONE Shopping offer and
+   * keeps its id; feeding this SKU too would put a second identical offer into Shopping from a
+   * second URL. (The old "SITE OFFICE text" reason was stale: the page and card image is the
+   * text-free render construction-site-portable-office-site-office.webp.) The page stays live,
+   * indexable and purchasable. */
   "POC-SOC-CSPO": {
-    category: "image-policy",
-    reason: "only image has 'SITE OFFICE' text baked in — supply a clean photo",
+    category: "duplicate",
+    reason:
+      "same product as POC-SOC-20ST (owner, 2026-12-08): one Merchant offer is kept under the "
+      + "already-submitted id POC-SOC-20ST, which states the same 20 ft x 8 ft x 8.5 ft Corten build at "
+      + "basePrice 340000 (₹4,01,200 incl. GST). Keep this entry while both pages are live.",
   },
   "POC-CO-MSCO": {
     category: "image-policy",
