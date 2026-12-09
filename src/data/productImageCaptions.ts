@@ -90,6 +90,18 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative render of a stacked container cafe concept seen from above, with a lawn and outdoor seating",
   "container-cafe-restaurant-dining-interior.webp":
     "Illustrative render of the upper-floor dining room in a container restaurant concept, with full-height glazing",
+  // Porta Cabin (id 9), held cabin page 2026-12-04: the -v2 renders from #396, so each alt says
+  // "Illustrative render" and names only what is visible (no size claim).
+  "porta-cabin-front-v2.webp":
+    "Illustrative render of a dark grey porta cabin with a full-height glass front, a single door and a wall light, on a timber deck in a gravel yard",
+  "porta-cabin-side.webp":
+    "Illustrative render of the long side of a dark grey porta cabin with a light strip under the roof edge, on gravel",
+  "porta-cabin-rear-v2.webp":
+    "Illustrative render of the rear end of a dark grey porta cabin with a small service panel, beside a timber deck",
+  "porta-cabin-interior-office-v2.webp":
+    "Illustrative render of a porta cabin interior set up as an office, with a desk, a chair, a wood-look floor and full-height windows",
+  "porta-cabin-interior-kitchen-v2.webp":
+    "Illustrative render of a porta cabin interior with a kitchenette counter, full-height windows and a bed in the foreground",
   // MS Container Office Cabin (id 20). Owner-supplied real photographs (owner, 2026-12-03), shown as
   // REFERENCE PHOTOS: not confirmed as the 15 ft x 10 ft unit sold, so each alt says "Reference photo"
   // and names only what is visible (no size, material or included-fitting claims), and one gallery
