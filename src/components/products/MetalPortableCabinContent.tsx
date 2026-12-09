@@ -141,8 +141,9 @@ const APPLICATIONS = [
 ];
 
 const RELATED = [
-  { href: "/products/steel-portable-cabin", label: "Steel Portable Cabin", note: "Our standard insulated steel build" },
-  { href: "/products/ms-portable-cabin", label: "MS Portable Cabin", note: "Mild steel, ready to order online" },
+  // Steel and MS Portable Cabin are one product with one page since 2026-12-08 (the Steel URL 301s
+  // to MS; src/data/redirectedProducts.ts), so they share one entry here.
+  { href: "/products/ms-portable-cabin", label: "MS (Steel) Portable Cabin", note: "Mild steel, ready to order online" },
   { href: "/products/steel-portable-office-container", label: "Steel Office Container", note: "Container-grade, stackable" },
   { href: "/products/guard-security-cabin", label: "Guard Security Cabin", note: "Compact gate and checkpoint cabins" },
 ];

@@ -104,7 +104,9 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   "POC-SC-SIPCOT": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-CHN": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-NRSP": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
-  "POC-SC-PNYA": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
+  // Owner, 2026-12-08 (PR #432): the Peenya page sells POC-CC-FS's offer (sellsProductId), so this
+  // SKU is kind "location" and never feed-eligible; the hold stays as a second layer. One feed entry.
+  "POC-SC-PNYA": { category: "city-page", reason: "location page — sells the POC-CC-FS offer; never fed separately" },
 
   /* ── Awaiting the per-SKU spec + image review (Aug 2026 Buy Now batch) ────────────────────────
    * RELEASED 2026-08-18 after review, at the owner's confirmed fixed GST-inclusive prices (each
