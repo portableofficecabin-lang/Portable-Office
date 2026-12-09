@@ -12,13 +12,14 @@ import type { ProductReview } from "@/components/products/ProductReviews";
 import { ProductRatingSummary } from "@/components/products/ProductRatingSummary";
 import type { RatingSummary } from "@/lib/reviews/summary";
 import {
+  getProductById,
   getProductBySlug,
   getProductDetailPath,
   getProductSlug,
   type Product,
 } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
-import { EXAMPLE_LABEL, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import { EXAMPLE_LABEL, getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
 import {
   getImageAltText,
   getImageCaption,
@@ -27,7 +28,7 @@ import {
   getProductGalleryNote,
 } from "@/data/productImageCaptions";
 import { getProductApplication } from "@/data/productApplications";
-import { getCommerce, hasGenuineSalePrice, isPurchasable } from "@/data/productCommerce";
+import { getCommerce, hasGenuineSalePrice, isPurchasable, offerProductIdFor } from "@/data/productCommerce";
 import { brandRowLabel } from "@/data/productIdentifiers";
 import { getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
 import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
@@ -164,6 +165,17 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const deliveryNote = quoteOnlyDeliveryNote(commerce?.sku, purchasable);
   const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
 
+  // The offer this page SELLS. It is the product itself, except on a location page that sells
+  // another product's offer (offerProductIdFor: the Peenya page sells Cargo Container for Sale).
+  // There the price, the buy buttons, the SKU label and the dispatch line are that product's, so
+  // the cart, checkout and Razorpay charge exactly what its own page shows. The H1, copy, spec
+  // chips and JSON-LD stay this page's own (a location page's JSON-LD carries no offer). For every
+  // other product `buyable` and `buyPrice` are exactly `purchasable` and `sellingPrice`.
+  const offerProductId = offerProductIdFor(product.id);
+  const offerProduct = offerProductId !== product.id ? getProductById(offerProductId) : undefined;
+  const offerCommerce = offerProduct ? getCommerce(offerProductId) : commerce;
+  const buyable = offerProduct ? isPurchasable(offerProductId) : purchasable;
+  const buyPrice = offerProduct && offerCommerce ? sellPrice(offerCommerce.basePrice) : sellingPrice;
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -200,8 +212,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * `undefined` and keep their indicative ranges, where no chargeable price exists to contradict.
    */
   const contentOffer =
-    purchasable && commerce && sellingPrice !== undefined
-      ? { productId: product.id, sellPriceInr: sellingPrice, name: commerce.h1Title }
+    buyable && commerce && buyPrice !== undefined
+      ? { productId: offerProductId, sellPriceInr: buyPrice, name: commerce.h1Title }
       : undefined;
 
   // The <h1> is the commerce catalog's short, clean product name. getProductH1() still drives
@@ -217,12 +229,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   // in India, a misleading advertisement under the CPA). The saving is COMPUTED from the two
   // real numbers; no promotional copy is asserted.
   const compareAtPrice =
-    commerce && hasGenuineSalePrice(commerce) && commerce.compareAtBasePrice !== undefined
-      ? sellPrice(commerce.compareAtBasePrice)
+    offerCommerce && hasGenuineSalePrice(offerCommerce) && offerCommerce.compareAtBasePrice !== undefined
+      ? sellPrice(offerCommerce.compareAtBasePrice)
       : undefined;
   const savePercent =
-    compareAtPrice !== undefined && sellingPrice !== undefined && compareAtPrice > sellingPrice
-      ? Math.round(((compareAtPrice - sellingPrice) / compareAtPrice) * 100)
+    compareAtPrice !== undefined && buyPrice !== undefined && compareAtPrice > buyPrice
+      ? Math.round(((compareAtPrice - buyPrice) / compareAtPrice) * 100)
       : undefined;
 
   /**
@@ -460,7 +472,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               imageMeta={labelledImageMeta}
               featured={product.featured}
               inStock={product.inStock}
-              purchasable={purchasable}
+              purchasable={buyable}
               note={getProductGalleryNote(slug)}
               fit={getProductGalleryFit(slug)}
             />
@@ -479,7 +491,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   {product.category.toUpperCase()}
                 </Link>
                 <span className="text-xs text-muted-foreground font-mono bg-muted px-3 py-1 rounded-full">
-                  SKU: {product.sku}
+                  SKU: {offerProduct && offerCommerce ? offerCommerce.sku : product.sku}
                 </span>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4">
@@ -593,7 +605,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   contradicts it is exactly the landing-page mismatch GMC disapproves for.
                   Quote-only → no number at all. Showing an unconfirmed figure as if it were
                   payable is the misrepresentation we are here to remove. */}
-              {purchasable && sellingPrice !== undefined ? (
+              {buyable && buyPrice !== undefined ? (
                 <div className="bg-muted rounded-xl p-6 mb-6">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     {/* Renders for NO SKU today — compareAtBasePrice is deliberately unset
@@ -604,7 +616,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       </span>
                     )}
                     <span className="font-display text-4xl font-bold text-foreground">
-                      {formatINR(sellingPrice)}
+                      {formatINR(buyPrice)}
                     </span>
                     {savePercent !== undefined && savePercent > 0 && (
                       <span className="text-sm font-semibold text-accent bg-accent/10 px-2.5 py-1 rounded-full">
@@ -620,6 +632,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                     Transport &amp; installation charges calculated at checkout based on delivery
                     pincode.
                   </p>
+                  {/* A location page selling another product's offer says so, because the cart
+                      and checkout show that product's name. */}
+                  {offerProduct && offerCommerce && (
+                    <p className="text-sm text-muted-foreground mt-3">
+                      Bought online as our{" "}
+                      <Link href={getProductDetailPath(offerProduct)} className="text-accent hover:underline">
+                        {offerCommerce.h1Title}
+                      </Link>{" "}
+                      listing (SKU {offerCommerce.sku}): the same item at the same price. Your cart
+                      and checkout show it under that name.
+                    </p>
+                  )}
                 </div>
               ) : commerce?.showIndicativePrice ? (
                 /* QUOTE-ONLY, but the owner has supplied an indicative project price.
@@ -716,9 +740,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     <Truck className="h-4 w-4 text-accent" />
                     <span className="font-medium text-foreground">
-                      {purchasable ? "Dispatch:" : "Delivery:"}
+                      {buyable ? "Dispatch:" : "Delivery:"}
                     </span>{" "}
-                    {purchasable
+                    {buyable
                       ? `Within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`
                       : commerce.deliveryDays}
                   </span>
@@ -728,7 +752,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       className={`h-2 w-2 rounded-full ${commerce.inStock ? "bg-green-500" : "bg-amber-500"}`}
                       aria-hidden="true"
                     />
-                    {purchasable ? "Available to Order" : "Made to Order"}
+                    {buyable ? "Available to Order" : "Made to Order"}
                   </span>
                 </div>
               )}
@@ -899,7 +923,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       />
                       {!hasExactProductPhoto(related) && !isPhotoNoticeImage(relatedImageFor(related)) && (
                         <span className="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                          {EXAMPLE_LABEL}
+                          {getCardImageDisclosure(relatedImageFor(related))?.label ?? EXAMPLE_LABEL}
                         </span>
                       )}
                     </div>

@@ -6,7 +6,7 @@ import { ArrowRight, Eye, MessageCircle, Phone, ShoppingCart, Zap } from "lucide
 import { Button } from "@/components/ui/button";
 import { Product, getProductDetailPath } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
-import { getCommerce, hasGenuineSalePrice, isPurchasable, priceUnitSuffix } from "@/data/productCommerce";
+import { getCommerce, hasGenuineSalePrice, isPurchasable, offerProductIdFor, priceUnitSuffix } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { useCart } from "@/contexts/CartContext";
@@ -37,8 +37,11 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
   // Same commerce catalog, same isPurchasable() gate as the product page and the JSON-LD, so
   // the card price is the identical GST-inclusive integer the product page shows. Quote-only
   // SKUs show no price and no cart CTA.
-  const commerce = getCommerce(product.id);
-  const purchasable = isPurchasable(product.id);
+  // offerId is product.id for every product except a location page that sells another
+  // product's offer (offerProductIdFor): its card shows and adds that product, at its price.
+  const offerId = offerProductIdFor(product.id);
+  const commerce = getCommerce(offerId);
+  const purchasable = isPurchasable(offerId);
   const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
 
   // Struck-through "was" price — only where the unit genuinely sold at it (no SKU today).
@@ -108,7 +111,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
             </Link>
           </Button>
           {purchasable && (
-            <Button size="sm" variant="accent" className="shadow-lg" onClick={() => addToCart(product.id)}>
+            <Button size="sm" variant="accent" className="shadow-lg" onClick={() => addToCart(offerId)}>
               <ShoppingCart className="mr-2 h-4 w-4" />
               Add to Cart
             </Button>
@@ -126,7 +129,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
             </span>
           </div>
           <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded">
-            SKU: {product.sku}
+            SKU: {offerId !== product.id && commerce ? commerce.sku : product.sku}
           </span>
         </div>
         <h3 className="font-display font-bold text-xl text-foreground mb-2 group-hover:text-accent transition-colors">
@@ -146,7 +149,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
                   </span>
                 )}
                 <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
-                  {formatINR(sellingPrice)}{priceUnitSuffix(product.id)}
+                  {formatINR(sellingPrice)}{priceUnitSuffix(offerId)}
                 </div>
               </div>
               <span className="text-xs text-muted-foreground">Incl. taxes</span>
@@ -171,7 +174,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
             <Button
               variant="accent"
               onClick={async () => {
-                await addToCart(product.id);
+                await addToCart(offerId);
                 router.push("/cart");
               }}
               aria-label={`Buy ${product.name} now`}
@@ -181,7 +184,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
             </Button>
             <Button
               variant="outline"
-              onClick={() => addToCart(product.id)}
+              onClick={() => addToCart(offerId)}
               aria-label={`Add ${product.name} to cart`}
             >
               <ShoppingCart className="mr-2 h-4 w-4" />

@@ -78,9 +78,9 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Illustrative example of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
     label: EXAMPLE_LABEL,
   },
-  // VIP Container Office (id 41). A text-only notice, not a picture of any unit: the five "MODU-L"
-  // renders it replaces showed another company's branding, and the owner confirmed on 2026-12-04
-  // that this product is built in-house. It carries no label because it shows no product at all.
+  // VIP Container Office (id 41). A text-only notice, not a picture of any unit, that stood in the
+  // gallery from 2026-12-04 to 2026-12-08. No longer shown; the file is kept so URLs already crawled
+  // resolve. It carries no label because it shows no product at all.
   "vip-container-office-photos-to-follow.webp": {
     alt: "VIP Container Office: photographs of the finished unit to follow. Built in-house by Portable Office Cabin.",
   },
@@ -92,6 +92,12 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
   "used-20ft-shipping-container-as-is-concept-three-quarter.webp": {
     alt: "Concept view of a weathered navy-blue used shipping container from a front corner, with closed cargo doors, steel locking bars and rust on the corner posts and lower rails",
     label: CONCEPT_VIEW_LABEL,
+  },
+  // VIP Container Office (id 41) card and first gallery image: the owner's own render (owner,
+  // 2026-12-08), lettering removed. A render, not a photograph of the unit sold, so it is labelled.
+  "vip-container-office-render-front.webp": {
+    alt: "Illustrative render of a grey steel container office from the front, with full-height glazing at both ends, a steel door with a wall light and a planted border along its base",
+    label: RENDER_LABEL,
   },
 };
 
@@ -108,7 +114,7 @@ export function isPhotoNoticeImage(imageUrl: string | null | undefined): boolean
 
 /**
  * Products with NO photograph of the unit actually sold (owner, 2026-12-01). Their pages show
- * labelled illustrative examples (or a text-only notice) only, and NO image is published as the
+ * labelled illustrative examples or renders (or a text-only notice) only, and NO image is published as the
  * product's own photo: not in the Product / ProductGroup JSON-LD, not as og:image / twitter:image,
  * and not as the cart thumbnail. The Merchant feed holds them out separately
  * (merchantFeedPolicy.ts). Keyed by the catalogue id and the SKU, as productImages.ts is.

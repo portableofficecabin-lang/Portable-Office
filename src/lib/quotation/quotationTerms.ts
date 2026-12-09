@@ -319,6 +319,7 @@ export function termsDbPayload(q: QuotationTermsFields) {
 export const QUOTATION_OPTIONAL_COLUMN_GROUPS: readonly (readonly string[])[] = [
   ["advance_paid", "balance_due"], // 20260630120000_quotation_advance_balance
   ["quotation_type", "sale_terms", "rental_terms"], // 20261204120000_quotation_sale_rental_terms
+  ["document"], // 20261208170000_quotation_full_document (see quotationSync.ts)
 ];
 
 /**

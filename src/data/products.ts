@@ -1663,9 +1663,13 @@ export const products: Product[] = [
     slug: "used-20ft-shipping-container-cargo-worthy", // was "shipping-container-in-peenya-industrial" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    description: "Shipping containers for Peenya Industrial Area, Bengaluru — new and used 20 ft & 40 ft ISO units for storage, container offices, security cabins, labour accommodation, and modular conversions. Supplied across all four phases of Asia's largest industrial hub.",
+    // 2026-12-04: the description listed new and used 20 ft and 40 ft units; the price buys one used,
+    // cargo-worthy 20 ft container (H1, owner Aug 2026). Other sizes and fit-outs are quoted separately.
+    description: "One used, cargo-worthy 20 ft shipping container in Corten steel with a marine plywood floor, for storage at factories and warehouses in Peenya Industrial Area, Bengaluru. 40 ft and high-cube units, container offices, security cabins and other conversions are quoted separately.",
     shortDescription: "Shipping containers for Peenya Industrial Area — storage, offices & modular solutions along Tumkur Road",
     specifications: [
+      { label: "Size", value: "20 ft" },
+      { label: "Condition", value: "Used, cargo-worthy" },
       { label: "Sizes Available", value: "20 ft, 40 ft GP & 40 ft HC" },
       { label: "Material", value: "Corten steel — ISO-grade with marine plywood flooring" },
       { label: "Insulation", value: "PUF 50–100mm or Rockwool for office conversions" },
@@ -1674,7 +1678,7 @@ export const products: Product[] = [
       { label: "Dispatch Time", value: "7–15 working days from our Tamil Nadu factory (bought online)" },
     ],
     features: [
-      "20 ft and 40 ft ISO storage containers for raw materials, spares, and finished goods",
+      "This listing is one used, cargo-worthy 20 ft container for raw materials, spares, and finished goods; 40 ft and high-cube units are quoted separately",
       "Container offices with PUF insulation, UPVC windows, split AC, and data cabling",
       "Portable security cabins with three-side windows, desk, and electrical fittings",
       "Labour accommodation blocks with bunk beds and ventilation for contract workers",
@@ -1954,14 +1958,20 @@ export const products: Product[] = [
       "Attached washroom & pantry — self-contained configurations on request",
       "Branding-ready exterior — wrapped or painted in your company colours",
     ],
-    // No photograph of this product exists yet (owner, 2026-12-04). The five "MODU-L" renders that
-    // were here showed another company's branding on a smaller unit, and this product is built
-    // in-house, so they are no longer shown. Their files stay in public/images/products/
-    // vip-container-office/. Until original camera photographs of a finished 40 x 14 ft unit are
-    // supplied, the page shows a text-only notice; productImageDisclosure.ts lists id 41 so no
-    // image is published as this product's photo (JSON-LD, og:image, cart thumbnail).
+    // No photograph of this product exists yet (owner, 2026-12-04). The gallery shows the owner's
+    // own five renders (owner, 2026-12-08: "it was our product"), with the "MODU-L" lettering an
+    // earlier edit had put on them removed and nothing else changed. Each is labelled "Illustrative
+    // render" (productImageDisclosure.ts / productImageCaptions.ts), and the gallery note says the
+    // unit sold may differ. The lettered originals stay in public/images/products/
+    // vip-container-office/, unused. productImageDisclosure.ts still lists id 41, so no image is
+    // published as this product's photo (JSON-LD, og:image, cart thumbnail) until original camera
+    // photographs of a finished 40 x 14 ft unit are supplied.
     images: [
-      "/images/products/vip-container-office-photos-to-follow.webp",
+      "/images/products/vip-container-office-render-front.webp",
+      "/images/products/vip-container-office-render-angled.webp",
+      "/images/products/vip-container-office-render-entrance.webp",
+      "/images/products/vip-container-office-render-side.webp",
+      "/images/products/vip-container-office-render-interior.webp",
     ],
     price: 800000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
