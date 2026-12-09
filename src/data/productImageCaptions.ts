@@ -106,18 +106,20 @@ export const productImageAltText: Record<string, string> = {
     "Reference image of a stacked container cafe concept seen from above, with a lawn and outdoor seating",
   "container-cafe-restaurant-dining-interior.webp":
     "Reference image of the upper-floor dining room in a container restaurant concept, with full-height glazing",
-  // Porta Cabin (id 9). The owner's four images of a built cabin (2026-12-09), replacing the renders
-  // below. The owner says the cabin shown is SMALLER than the 40 ft × 12 ft unit sold, and the files
-  // carry no camera or generator metadata, so under the badge rule (owner, 2026-12-08) each is a
-  // "Reference image": the alt says so and names only what is visible (no size claim), and the
-  // gallery note says the cabin shown is smaller than the unit sold. Shown whole (productGalleryFit).
-  // The first image's alt and badge are in productImageDisclosure.ts, as it is also the card image.
-  "porta-cabin-reference-exterior-side.webp":
-    "Reference image of the long side of a green and beige profiled-steel porta cabin, with three grilled sliding windows under sunshades, standing on concrete blocks behind a heap of excavated earth",
-  "porta-cabin-reference-interior-office.webp":
-    "Reference image of a porta cabin interior set up as an office, with plywood-finish walls and ceiling, recessed lights, grilled windows, two desks, an office chair, a two-seater sofa and a bookshelf",
-  "porta-cabin-reference-roof-aerial.webp":
-    "Reference image of a green and beige profiled-steel porta cabin seen from above, showing its profiled roof sheets and three grilled windows, on a concrete base at a construction site",
+  // Porta Cabin (id 9). The four images supplied on 2026-12-09, replacing the -v2 renders below. Each
+  // is pixel-identical to an AI-tool original with signed C2PA content credentials (Seedream and
+  // Ideogram; CONCEPT_VIEW_IMAGES in productImageDisclosure.ts), so under the badge rule (owner,
+  // 2026-12-08) each is a CONFIRMED AI-generated "Concept view": the alt says so and names only what
+  // is visible (no size claim). The cabin shown is also smaller than the 40 ft × 12 ft unit sold
+  // (owner), which the gallery note says. Shown whole (productGalleryFit); none is published as the
+  // product's photo (NO_EXACT_PRODUCT_PHOTO). The first image's alt and badge are in
+  // productImageDisclosure.ts, as it is also the card image.
+  "porta-cabin-concept-exterior-side.webp":
+    "Concept view of the long side of a green and beige profiled-steel porta cabin design, with three grilled sliding windows under sunshades, standing on concrete blocks behind a heap of excavated earth",
+  "porta-cabin-concept-interior-office.webp":
+    "Concept view of a porta cabin interior design set up as an office, with plywood-finish walls and ceiling, recessed lights, grilled windows, two desks, an office chair, a two-seater sofa and a bookshelf",
+  "porta-cabin-concept-roof-aerial.webp":
+    "Concept view of a green and beige profiled-steel porta cabin design seen from above, showing its profiled roof sheets and three grilled windows, on a concrete base at a construction site",
   // The -v2 renders from #396 that stood in the gallery until 2026-12-09. No longer shown; the files
   // are kept so URLs already crawled (og:image, JSON-LD, Merchant) resolve, and they stay "Reference
   // image" (no original with a C2PA or IPTC record is on file for them).
@@ -227,11 +229,11 @@ export const productImageAltText: Record<string, string> = {
  * disclosure sits on the image itself and not only in its alt text or the gallery note.
  */
 export const productImageLabels: Record<string, string> = {
-  // Porta Cabin (id 9) gallery, 2026-12-09: the cabin shown is smaller than the unit sold (see the
-  // alt text above). The first image gets its badge from productImageDisclosure.ts.
-  "porta-cabin-reference-exterior-side.webp": REFERENCE_IMAGE_LABEL,
-  "porta-cabin-reference-interior-office.webp": REFERENCE_IMAGE_LABEL,
-  "porta-cabin-reference-roof-aerial.webp": REFERENCE_IMAGE_LABEL,
+  // Porta Cabin (id 9) gallery, 2026-12-09: confirmed AI-generated images (see their alt text above
+  // and CONCEPT_VIEW_IMAGES). The first image gets its badge from productImageDisclosure.ts.
+  "porta-cabin-concept-exterior-side.webp": CONCEPT_VIEW_LABEL,
+  "porta-cabin-concept-interior-office.webp": CONCEPT_VIEW_LABEL,
+  "porta-cabin-concept-roof-aerial.webp": CONCEPT_VIEW_LABEL,
   "container-office-1.webp": REFERENCE_IMAGE_LABEL,
   "container-office-2.webp": REFERENCE_IMAGE_LABEL,
   "container-office-3.webp": REFERENCE_IMAGE_LABEL,
@@ -304,11 +306,12 @@ export const productGalleryNotes: Record<string, string> = {
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":
     "All images on this page are reference images of steel portable cabins, not photographs of a delivered unit. Doors, windows, colours and finish may differ from the priced 20 × 10 ft build, and furniture shown inside is not included.",
-  // Porta Cabin (id 9), 2026-12-09: the owner's images show a smaller cabin than the 40 ft × 12 ft
-  // unit sold (owner), so the note says so. (The earlier note, that no image showed the standard
-  // window grills, is retired: every exterior image now shows them.)
+  // Porta Cabin (id 9), 2026-12-09: every gallery image is a confirmed AI-generated concept view
+  // (CONCEPT_VIEW_IMAGES), and the cabin shown is smaller than the 40 ft × 12 ft unit sold (owner),
+  // so the note says both. (The earlier note, that no image showed the standard window grills, is
+  // retired: every exterior image now shows them.)
   "porta-cabin":
-    "Reference images. The cabin shown is smaller than the 40 ft × 12 ft unit sold on this page and may differ from it in layout and finish; the unit's outside dimensions and fittings are confirmed in your written quotation.",
+    "All images on this page are concept views of a porta cabin design (AI-generated), not photographs of a delivered unit. The cabin shown is smaller than the 40 ft × 12 ft unit sold on this page and may differ from it in layout and finish; the unit's outside dimensions and fittings are confirmed in your written quotation.",
   // VIP Container Office (id 41): every image is a render (owner, 2026-12-08), and the unit shown is
   // not confirmed as the 40 × 14 ft unit sold. Furniture is a paid add-on (products.ts).
   "vip-container-office":

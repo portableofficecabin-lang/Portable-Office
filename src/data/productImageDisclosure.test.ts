@@ -23,6 +23,10 @@ describe("products with no photograph of the unit sold", () => {
     expect(hasExactProductPhoto(containerOffice)).toBe(false);
     expect(hasExactProductPhoto({ id: "10" })).toBe(false);
     expect(hasExactProductPhoto({ id: "x", sku: "POC-CO-GEN" })).toBe(false);
+    // Porta Cabin (id 9 / POC-PC-PORTA), 2026-12-09: four confirmed AI-generated concept views of a
+    // smaller cabin, so no image is published as its photo either.
+    expect(hasExactProductPhoto(getProductBySlug("porta-cabin")!)).toBe(false);
+    expect(hasExactProductPhoto({ id: "x", sku: "POC-PC-PORTA" })).toBe(false);
     for (const slug of ["container-site-office", "ms-container-office-cabin", "ms-portable-cabin"]) {
       expect({ slug, exact: hasExactProductPhoto(getProductBySlug(slug)!) }).toEqual({ slug, exact: true });
     }

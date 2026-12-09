@@ -5,7 +5,7 @@
  * into its own maps for the product-page galleries.
  *
  * Every frame was checked by eye; where each picture comes from is recorded below (owner's badge
- * rule, 2026-12-08). Eleven card images have no verified source — no camera original, stock or job
+ * rule, 2026-12-08). Ten card images have no verified source — no camera original, stock or job
  * record, and no matching supplied original with AI provenance — so they carry the "Reference image"
  * badge. They include the VIP Container Office front render and container-site-office-main.webp,
  * recorded as a photograph by eye when it entered the feed (PR #389) and badged since 2026-12-08
@@ -54,6 +54,14 @@ export const CONCEPT_VIEW_IMAGES: Readonly<Record<string, string>> = {
   // Container Cafe & Restaurant (id 47): re-encode of a supplied original with signed OpenAI C2PA
   // content credentials (gpt-image, digital source type trainedAlgorithmicMedia, created 2026-10-17).
   "container-cafe-restaurant-front-exterior.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-10-17)",
+  // Porta Cabin (id 9), supplied 2026-12-09 as "real" images of a built cabin, but each is pixel-
+  // identical to an AI-tool original carrying signed C2PA content credentials (digital source type
+  // trainedAlgorithmicMedia); converting them to WebP had stripped that metadata. Three are Seedream
+  // (BytePlus ModelArk) and one is Ideogram, all created 2026-12-09 (scripts/convert-porta-cabin-images.mjs).
+  "porta-cabin-concept-exterior-angled.webp": "Seedream 5.5 (BytePlus ModelArk) C2PA content credentials on the supplied original (created 2026-12-09)",
+  "porta-cabin-concept-exterior-side.webp": "Seedream 5.0 Pro (BytePlus ModelArk) C2PA content credentials on the supplied original (created 2026-12-09)",
+  "porta-cabin-concept-interior-office.webp": "Seedream 5.0 Pro (BytePlus ModelArk) C2PA content credentials on the supplied original (created 2026-12-09)",
+  "porta-cabin-concept-roof-aerial.webp": "Ideogram V_4_0 C2PA content credentials on the supplied original (created 2026-12-09)",
 };
 
 /** True when the image (by file basename) is a confirmed AI-generated concept view. */
@@ -132,13 +140,12 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Reference image of a white and blue steel container office, three-quarter view, with a steel door and two aluminium sliding windows",
     label: REFERENCE_IMAGE_LABEL,
   },
-  // Porta Cabin, 40 ft x 12 ft (id 9). Its card and first gallery image is one of the owner's four
-  // images of a built cabin (2026-12-09). The owner says the cabin shown is SMALLER than the unit
-  // sold, and the file carries no camera or generator metadata, so it is a "Reference image". The
-  // other three gallery images are in productImageCaptions.ts.
-  "porta-cabin-reference-exterior-angled.webp": {
-    alt: "Reference image of a green and beige profiled-steel porta cabin seen from a front corner, with three grilled sliding windows under small sunshades along its side, standing on concrete blocks at a construction site",
-    label: REFERENCE_IMAGE_LABEL,
+  // Porta Cabin, 40 ft x 12 ft (id 9). Its card and first gallery image is a confirmed AI-generated
+  // image (CONCEPT_VIEW_IMAGES above), so it is a "Concept view"; the cabin shown is also smaller than
+  // the unit sold (owner, 2026-12-09). The other three gallery images are in productImageCaptions.ts.
+  "porta-cabin-concept-exterior-angled.webp": {
+    alt: "Concept view of a green and beige profiled-steel porta cabin design seen from a front corner, with three grilled sliding windows under small sunshades along its side, standing on concrete blocks at a construction site",
+    label: CONCEPT_VIEW_LABEL,
   },
   // VIP Container Office (id 41). A text-only notice, not a picture of any unit, that stood in the
   // gallery from 2026-12-04 to 2026-12-08. No longer shown; the file is kept so URLs already crawled
@@ -176,8 +183,11 @@ export function isPhotoNoticeImage(imageUrl: string | null | undefined): boolean
  * POC-CO-GEN leaves this list only when the owner supplies a verified photograph of the actual
  * 25 ft x 14 ft MS steel unit. POC-VIP-40 (id 41) leaves it only with original camera photographs
  * of a finished in-house 40 x 14 ft VIP unit and verified dimensions (owner, 2026-12-04).
+ * POC-PC-PORTA (id 9) joined on 2026-12-09: its gallery is four confirmed AI-generated concept views
+ * of a smaller cabin (CONCEPT_VIEW_IMAGES), so none may be published as its photo; it leaves only
+ * with a verified photograph of the actual 40 ft x 12 ft unit.
  */
-const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN", "41", "POC-VIP-40"]);
+const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN", "41", "POC-VIP-40", "9", "POC-PC-PORTA"]);
 
 /** False when the product has no photograph of the unit sold, so no image may stand for it. */
 export function hasExactProductPhoto(product: { id: string; sku?: string | null }): boolean {

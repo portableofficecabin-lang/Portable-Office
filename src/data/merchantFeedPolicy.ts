@@ -187,17 +187,17 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
 
   /* POC-PC-PORTA (Porta Cabin, 40 ft x 12 ft x 9 ft, ₹16,52,000 incl. GST) — TEMPORARY HOLD, owner
    * 2026-12-02. The renders that caused it (the "-v2" files from #396 and porta-cabin-side.webp)
-   * left the gallery on 2026-12-09 for the owner's four images of a built cabin, but the owner says
-   * that cabin is SMALLER than the 40 ft x 12 ft unit sold, so they are "Reference image"s
-   * (productImageCaptions.ts) and no verified photograph of the actual unit exists yet.
+   * left the gallery on 2026-12-09 for four images that are confirmed AI-generated (Seedream and
+   * Ideogram C2PA credentials; CONCEPT_VIEW_IMAGES) and show a cabin SMALLER than the 40 ft x 12 ft
+   * unit sold, so no verified photograph of the actual unit exists yet.
    * Feed-only: the product page, gallery, structured data, price, Add to Cart and website title
    * (productPageTitles.ts) are unchanged. Delete this entry once verified photos of the 40 ft x
    * 12 ft cabin are in its gallery. */
   "POC-PC-PORTA": {
     category: "image-policy",
     reason:
-      "TEMPORARY: no verified photo of the actual 40 ft x 12 ft cabin; the gallery's reference images "
-      + "show a smaller cabin. Supply photos of the real unit, put them in the gallery, then remove this entry.",
+      "TEMPORARY: no verified photo of the actual 40 ft x 12 ft cabin; the gallery's AI-generated concept "
+      + "views show a smaller cabin. Supply photos of the real unit, put them in the gallery, then remove this entry.",
   },
 
   /* POC-CSO-4010 (Container Site Office, 40 ft x 10 ft, 15 workstations) — RELEASED to the feed.

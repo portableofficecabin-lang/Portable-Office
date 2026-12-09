@@ -54,7 +54,7 @@ const locations = [
 const productImages: Record<string, string> = {
   "Portable Cabin": "/images/products/executive-portable-cabin-20ft-front.webp",
   "Container Office": "/images/products/container-office-front.webp",
-  "Porta Cabin": "/images/products/porta-cabin-reference-exterior-angled.webp",
+  "Porta Cabin": "/images/products/porta-cabin-concept-exterior-angled.webp",
   "Site Office Container": "/images/products/standard-site-office-container-hero-1280.webp",
   "Cargo Storage Container": "/images/products/ms-container-office-cabin-main.webp",
   "Shipping Container": "/images/products/shipping-container-stacked.webp",
@@ -90,11 +90,11 @@ const keywordImagePools: Record<string, string[]> = {
     "/images/products/container-office-wood-glass.webp",
   ],
   "Porta Cabin": [
-    // The Porta Cabin product gallery (products.ts, 2026-12-09): reference images of a smaller cabin.
-    "/images/products/porta-cabin-reference-exterior-angled.webp",
-    "/images/products/porta-cabin-reference-exterior-side.webp",
-    "/images/products/porta-cabin-reference-interior-office.webp",
-    "/images/products/porta-cabin-reference-roof-aerial.webp",
+    // The Porta Cabin product gallery (products.ts, 2026-12-09): AI-generated concept views of a smaller cabin.
+    "/images/products/porta-cabin-concept-exterior-angled.webp",
+    "/images/products/porta-cabin-concept-exterior-side.webp",
+    "/images/products/porta-cabin-concept-interior-office.webp",
+    "/images/products/porta-cabin-concept-roof-aerial.webp",
     "/images/products/prefab-porta-cabin-exterior.webp",
     "/images/products/executive-portable-cabin-20ft-front.webp",
     "/images/products/ms-portable-cabin-front.webp",
@@ -159,7 +159,7 @@ const keywordImagePools: Record<string, string[]> = {
     "/images/products/cabin-portable-site.webp",
     "/images/products/prefab-porta-cabin-exterior.webp",
     "/images/products/family-prefab-home-2bhk-front-deck.webp",
-    "/images/products/porta-cabin-reference-interior-office.webp",
+    "/images/products/porta-cabin-concept-interior-office.webp",
   ],
   "Security Cabin": [
     "/images/products/guard-security-cabin-front.webp",
@@ -168,7 +168,7 @@ const keywordImagePools: Record<string, string[]> = {
     "/images/products/guard-security-cabin-back.webp",
     "/images/products/guard-security-cabin-interior.webp",
     "/images/products/security-cabin-residential-gate.webp",
-    "/images/products/porta-cabin-reference-exterior-angled.webp",
+    "/images/products/porta-cabin-concept-exterior-angled.webp",
     "/images/products/ms-portable-cabin-front.webp",
     "/images/products/cabin-portable-site.webp",
     "/images/products/executive-portable-cabin-20ft-side.webp",
@@ -179,7 +179,7 @@ const keywordImagePools: Record<string, string[]> = {
     "/images/products/portable-toilet-block-4unit-right-angle.webp",
     "/images/products/portable-toilet-block-4unit-back.webp",
     "/images/products/portable-toilet-block-4unit-interior.webp",
-    "/images/products/porta-cabin-reference-exterior-angled.webp",
+    "/images/products/porta-cabin-concept-exterior-angled.webp",
     "/images/products/cabin-portable-site.webp",
     "/images/products/ms-portable-cabin-side.webp",
     "/images/products/executive-portable-cabin-20ft-front.webp",
