@@ -898,6 +898,9 @@ export default function QuotationPro() {
   const [backups, setBackups] = useState<Backup<Quotation>[]>([]);
   const [savedTotals, setSavedTotals] = useState<Record<string, number>>({});
   const [syncOpen, setSyncOpen] = useState(false);
+  // The quotation as it was opened in the editor / preview: Preview saves only when it has changed since.
+  const [openedAs, setOpenedAs] = useState("");
+  const markOpened = (q: Quotation) => setOpenedAs(JSON.stringify(q));
 
   // Every computer opens what was last saved; see reconcileQuotations() for the rules.
   const loadFromServer = useCallback(async () => {
@@ -1029,15 +1032,21 @@ export default function QuotationPro() {
   }, [filteredList]);
 
   const openNew = () => {
-    setCurrent(blankQuotation());
+    const next = blankQuotation();
+    setCurrent(next);
+    markOpened(next);
     setView("form");
   };
   const openEdit = (q: Quotation) => {
-    setCurrent(withAutoGstMode(q));
+    const next = withAutoGstMode(q);
+    setCurrent(next);
+    markOpened(next);
     setView("form");
   };
   const openPreview = (q: Quotation) => {
-    setCurrent(withAutoGstMode(q));
+    const next = withAutoGstMode(q);
+    setCurrent(next);
+    markOpened(next);
     setView("preview");
   };
   const remove = async (id: string) => {
@@ -1118,11 +1127,26 @@ export default function QuotationPro() {
   };
   const openBackup = (b: Backup<Quotation>) => {
     setSyncOpen(false);
-    setCurrent(withAutoGstMode(b.quotation));
+    const next = withAutoGstMode(b.quotation);
+    setCurrent(next);
+    markOpened(next);
     setView("form");
   };
   // Opened on a computer that does not hold the details of a record saved before they were stored.
-  const showLegacyNotice = !!current && withoutDocument.has(current.id) && !syncCandidates.some((c) => c.id === current.id);
+  const isLegacyHere = (id: string) => withoutDocument.has(id) && !syncCandidates.some((c) => c.id === id);
+  const showLegacyNotice = !!current && isLegacyHere(current.id);
+  // Saving such a record here would make this computer's copy (descriptions, addresses and other details
+  // missing, defaults in their place) the saved quotation, and "Sync from this browser" on the computer
+  // that holds the details would no longer apply. Only on an explicit confirmation.
+  // (Before the database could hold full details a save here never blocked that sync: no question then.)
+  const confirmLegacySave = (q: Quotation) =>
+    !documentColumn ||
+    !isLegacyHere(q.id) ||
+    window.confirm(
+      `${q.quotation_number} was saved before full quotation details were stored, and this computer does not have its item descriptions, addresses or other details.\n\n` +
+        `Saving here makes this computer's version the saved quotation. The computer it was created on can then no longer add its details with "Sync from this browser".\n\n` +
+        `Save anyway?`,
+    );
 
   return (
     <div className="space-y-6">
@@ -1354,8 +1378,21 @@ export default function QuotationPro() {
               quotation={current}
               onChange={setCurrent}
               onBack={() => setView("dashboard")}
-              onSave={(q) => { persist(q); setView("dashboard"); }}
-              onPreview={(q) => { const next = withAutoGstMode(q); persist(next); setCurrent(next); setView("preview"); }}
+              onSave={(q) => {
+                if (!confirmLegacySave(q)) return;
+                persist(q);
+                setView("dashboard");
+              }}
+              onPreview={(q) => {
+                const next = withAutoGstMode(q);
+                // Opening the preview saves edits made in the editor; a quotation only being viewed is not re-saved.
+                if (JSON.stringify(next) !== openedAs && confirmLegacySave(next)) {
+                  persist(next);
+                  markOpened(next);
+                }
+                setCurrent(next);
+                setView("preview");
+              }}
             />
           </motion.div>
         )}
@@ -1373,12 +1410,14 @@ export default function QuotationPro() {
               onBack={() => setView("dashboard")}
               onEdit={() => setView("form")}
               onConvert={(type) => {
+                if (!confirmLegacySave(current)) return;
                 const updated: Quotation = withAutoGstMode(
                   type === current.doc_type
                     ? current
                     : { ...current, doc_type: type, quotation_number: newDocNumber(type) }
                 );
                 setCurrent(updated);
+                markOpened(updated);
                 persist(updated);
               }}
             />
