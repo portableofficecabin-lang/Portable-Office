@@ -655,10 +655,15 @@ export const products: Product[] = [
     categorySlug: "container-offices",
     description: "The way businesses approach workspace infrastructure has shifted dramatically. Our container offices deliver functional, professional workspaces in a fraction of the time and cost of conventional buildings. From metro construction sites in Mumbai to logistics parks in Gujarat, these modular workspaces are the preferred choice for organizations that need to move fast without compromising on quality.",
     shortDescription: "Modern workspace solution — rapid deployment, fully customizable, relocatable",
+    /* The configuration sold at the fixed price (owner, 2026-12-04): 25 ft x 14 ft, 350 sq ft.
+     * The external height is NOT stated: this row said "H 9 ft", the family standard is 8 ft 6 in,
+     * and neither is confirmed for this unit; it is added only once verified (job card, drawing,
+     * quotation or measurement). Other sizes — 20 ft x 8 ft, custom sizes, and the separate
+     * 40 ft x 8 ft Modern Container Office — are listed under the table as enquiry options
+     * (src/data/productEnquirySizes.ts), not in this table. */
     specifications: [
-      { label: "Dimensions", value: "L 25 ft x W 14 ft x H 9 ft" },
-      { label: "Sizes Available", value: "20ft x 8ft / 40ft x 8ft / Custom" },
-      { label: "Floor Area", value: "160–320+ sq ft" },
+      { label: "Dimensions", value: "L 25 ft x W 14 ft" },
+      { label: "Floor Area", value: "350 sq ft" },
       { label: "Frame", value: "High-tensile MS / Corten steel" },
       { label: "Wall Panels", value: "50mm PUF / EPS / Rockwool sandwich panels" },
       { label: "Flooring", value: "Vinyl or laminate finish on cement board" },
