@@ -5,6 +5,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
+import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 import narsapuraYard from "@/assets/products/shipping-container-narsapura-yard.webp";
 import narsapuraSite from "@/assets/products/shipping-container-narsapura-site.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
@@ -12,6 +14,9 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 const NARSAPURA_PRODUCT_ID = "33";
 // Single authoritative customer price — same source as the buy box, cart, checkout and JSON-LD.
 const narsapuraPrice = formatINR(sellPrice(getCommerce(NARSAPURA_PRODUCT_ID)!.basePrice));
+
+// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
+const deliveryLine = locationContainerDeliveryLine(NARSAPURA_PRODUCT_ID);
 
 // Areas that have their own page link to it; the rest stay plain labels.
 const serviceAreas: { area: string; href?: string }[] = [
@@ -85,34 +90,38 @@ export function ShippingContainerNarsapuraContent() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <OptimizedImage
             src={resolveImageUrl(narsapuraYard)}
-            alt="Stacked 20 ft and 40 ft shipping containers at Narsapura Industrial Area yard near NH-75 Kolar by Portable Office Cabin"
-            title="Shipping container yard at Narsapura Industrial Area — storage and office containers by Portable Office Cabin"
+            alt="Reference image of a container yard lane between stacks of red, blue and green shipping containers"
+            title="Reference image: container yard with stacked shipping containers"
             productName="Shipping Container in Narsapura Industrial"
             aspectRatio="16/9"
           />
           <OptimizedImage
             src={resolveImageUrl(narsapuraSite)}
-            alt="Container office cabins with LED lighting at KIADB Narsapura construction site with workers in safety vests by Portable Office Cabin"
-            title="Container site offices at Narsapura KIADB plot — prefabricated modular cabins by Portable Office Cabin"
+            alt="Reference image of a row of grey container site cabins with lit windows, with site workers in safety vests outside"
+            title="Reference image: row of grey container site cabins"
             productName="Shipping Container in Narsapura Industrial"
             aspectRatio="16/9"
           />
         </div>
       </section>
 
-      {/* Introduction */}
+      {/* Introduction — what this page sells, where delivery is free, and how to buy it. */}
       <section>
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-          Shipping Container Solutions for Narsapura Industrial Area
+          Refurbished 20 ft Shipping Container for Narsapura Industrial Area
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
-          Narsapura Industrial Area, located approximately 55 kilometres east of Bengaluru along NH-75, has emerged as a critical hub for logistics, manufacturing, and warehousing in Karnataka. With major players like Honda's largest two-wheeler plant, Volvo, and Lumax operating in this KIADB-notified zone, the demand for flexible infrastructure solutions continues to grow rapidly.
+          This page sells one refurbished 20 ft shipping container in Corten steel at a fixed {narsapuraPrice} including GST. On KIADB plots in Narsapura, about 55 km east of Bengaluru on NH-75, it is placed on PCC pads or concrete blocks as a lockable store for raw material, dies and finished parts while the plant is built or expanded.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-4">
+          {deliveryLine} Add it to your cart, enter the plot&apos;s PIN code at checkout, add {INSTALLATION.label.toLowerCase()} if you want our team to place it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. 40 ft, high cube and fitted units are built to order and quoted in writing. Every container we sell is listed under{" "}
+          <Link href="/products/category/cargo-storage-shipping-containers" className="text-accent hover:underline">cargo storage and shipping containers</Link>.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-4">
           Portable Office Cabin supplies and customizes shipping containers for factories, warehouses, and project sites across Narsapura Industrial Area and surrounding clusters including Vemgal, Malur, and Hoskote. Whether you need storage for raw materials, container offices for OEM administration, worker accommodation, or temporary site facilities during plant construction, our shipping container products serve as practical alternatives to traditional RCC structures.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Contact Portable Office Cabin directly — a trusted manufacturer who understands your industrial requirements — for delivery from our Tamil Nadu factory at Kamandoddi near Hosur, roughly 40 km from Bengaluru, with standard units bought online dispatched within 7–15 working days, customization for KIADB plot specifications, and end-to-end services from design to installation.
+          Units leave our Tamil Nadu factory at Kamandoddi near Hosur, roughly 40 km from Bengaluru. For custom layouts for KIADB plot specifications, call or WhatsApp us with the plot location and what the container is for.
         </p>
       </section>
 

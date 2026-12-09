@@ -10,9 +10,15 @@ import Link from "next/link";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
+import { FREE_DELIVERY_LINE, OTHER_ZONES_LINE } from "@/data/deliveryCopy";
+import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 
 /** Single source of truth for the on-page price — matches the buy box, cart and Razorpay. */
 const sipcotPrice = formatINR(sellPrice(getCommerce("31")!.basePrice));
+
+// Free or charged, per estate, read from the zone table checkout charges from (no ₹ figure).
+const deliveryLine = locationContainerDeliveryLine("31");
 
 const highlights = [
   { icon: Factory, title: "Built for SIPCOT Estates", description: "Purpose-designed containers for Sriperumbudur, Oragadam, Hosur, and Gummidipoondi industrial parks" },
@@ -48,7 +54,8 @@ const whyBuy = [
   { factor: "Best for", purchase: "Permanent plant offices, long-term stores, fixed labour colonies" },
   { factor: "Price", purchase: `${sipcotPrice} incl. GST — buy online` },
   { factor: "Customization", purchase: "Full flexibility" },
-  { factor: "Includes", purchase: "Container + delivery" },
+  { factor: "Includes", purchase: "The 20 ft container as listed" },
+  { factor: "Delivery", purchase: `${FREE_DELIVERY_LINE}. ${OTHER_ZONES_LINE}.` },
 ];
 
 const faqs = [
@@ -69,8 +76,8 @@ export function ShippingContainerSIPCOTContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(sipcotYard)}
-            alt="40 ft dark blue Corten steel shipping container with lock rods at SIPCOT Sriperumbudur industrial estate by Portable Office Cabin"
-            title="Shipping container in SIPCOT Sriperumbudur — 40 ft storage unit by Portable Office Cabin"
+            alt="Reference image of a dark blue shipping container with its cargo doors closed, resting on timber blocks"
+            title="Reference image: dark blue shipping container on timber blocks"
             productName="Shipping Container in SIPCOT"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -79,8 +86,8 @@ export function ShippingContainerSIPCOTContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(sipcotPort)}
-            alt="Blue 40 ft ISO shipping container at dispatch yard ready for delivery to SIPCOT Oragadam and Gummidipoondi by Portable Office Cabin"
-            title="ISO container for SIPCOT industrial parks — dispatched from Tamil Nadu by Portable Office Cabin"
+            alt="Reference image of a blue shipping container with its cargo doors closed, in a port yard with cranes behind"
+            title="Reference image: blue shipping container in a port yard"
             productName="Shipping Container in SIPCOT"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -89,8 +96,8 @@ export function ShippingContainerSIPCOTContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(sipcotOpen)}
-            alt="20 ft blue shipping container with doors open showing marine plywood flooring for SIPCOT Irungattukottai factory storage by Portable Office Cabin"
-            title="Open shipping container for SIPCOT factory storage — 20 ft unit with plywood floor by Portable Office Cabin"
+            alt="Reference image of a blue shipping container with its end open, showing a white-painted empty interior"
+            title="Reference image: blue shipping container with its end open"
             productName="Shipping Container in SIPCOT"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -98,13 +105,16 @@ export function ShippingContainerSIPCOTContent() {
         </div>
       </div>
 
-      {/* Introduction */}
+      {/* Introduction — what this page sells, which estates it delivers to, and how to buy it. */}
       <section>
         <h2 className="font-display text-2xl font-bold text-foreground mb-4">
-          Shipping Containers for SIPCOT Industrial Estates
+          Refurbished 20 ft Shipping Container for SIPCOT Estates
         </h2>
         <p className="text-muted-foreground mb-4">
-          SIPCOT industrial estates across Tamil Nadu — including Sriperumbudur, Oragadam, Hosur, and Gummidipoondi — host hundreds of factories requiring fast, flexible infrastructure. Portable Office Cabin manufactures and supplies shipping containers and container-based structures designed specifically for these estates.
+          This page sells a refurbished 20 ft × 8 ft industrial-grade shipping container in Corten steel, at a fixed {sipcotPrice} including GST. Plants and EPC contractors on SIPCOT estates use it to keep raw material, spares and tools locked on their own plot, near the line, without waiting for a civil store to be built.
+        </p>
+        <p className="text-muted-foreground mb-4">
+          {deliveryLine} Put the container in your cart and give the estate&apos;s PIN code at checkout: the transport for that PIN and the optional {INSTALLATION.label.toLowerCase()} are shown before you pay by UPI, card or net banking. Bought online, it is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. 40 ft units, fitted plant offices and labour colonies are built to order and quoted in writing.
         </p>
         <p className="text-muted-foreground mb-4">
           Industries operating here include automotive, electronics, FMCG, logistics, and engineering companies. These businesses constantly need project offices, secure storage for machinery and spare parts, worker accommodation, and security cabins at entry gates. Shipping containers meet these specific needs because they reduce construction time, require minimal land approvals, and can be relocated easily when needed.
@@ -160,7 +170,11 @@ export function ShippingContainerSIPCOTContent() {
           Container Offices & Site Cabins in SIPCOT
         </h2>
         <p className="text-muted-foreground mb-4">
-          Container offices serve as project management hubs, quality labs, and administrative blocks inside SIPCOT estates. Unlike brick building construction, these units offer quick installation and easy relocation.
+          Container offices serve as project management hubs, quality labs, and administrative blocks inside SIPCOT estates. Unlike brick building construction, these units offer quick installation and easy relocation. For a finished office on a particular estate, see our container office pages for{" "}
+          <Link href="/cities-we-serve/container-office-in-sipcot-hosur" className="text-accent hover:underline">SIPCOT Hosur</Link>,{" "}
+          <Link href="/cities-we-serve/container-office-in-sipcot-shoolagiri" className="text-accent hover:underline">SIPCOT Shoolagiri</Link>,{" "}
+          <Link href="/cities-we-serve/container-office-in-sipcot-krishnagiri" className="text-accent hover:underline">SIPCOT Krishnagiri</Link> and{" "}
+          <Link href="/cities-we-serve/container-office-in-sipcot-coimbatore" className="text-accent hover:underline">SIPCOT Coimbatore</Link>.
         </p>
         <ul className="space-y-2 mb-4">
           {[
@@ -266,7 +280,8 @@ export function ShippingContainerSIPCOTContent() {
           </table>
         </div>
         <p className="text-muted-foreground mt-4 text-sm">
-          Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
+          Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>. Every container we sell is listed under{" "}
+          <Link href="/products/category/cargo-storage-shipping-containers" className="text-accent hover:underline">cargo storage and shipping containers</Link>.
         </p>
       </section>
 
