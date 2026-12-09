@@ -958,17 +958,38 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
     metaDescription: () =>
       "Multi-storey workmen accommodation and labour colony blocks in modular steel. Compare priced " +
       "configurations or send your headcount for a site layout.",
-    intro: (f) => [
-      "When a project has to house a large workforce on limited land, building upwards is the " +
-        "practical answer. The accommodation in this category is modular steel construction designed " +
-        "for multi-storey blocks, with dormitories, toilets, kitchens and dining space planned as one " +
-        "colony rather than as scattered single cabins.",
-      `${f.modelCount === 2 ? "Both listings are" : `The ${countWord(f.modelCount, "listing")} are`} priced ` +
-        `for the configuration shown in the Size column and can be bought online at that fixed price, ` +
-        `which includes ${f.gst} GST. Most colonies are planned around the site, because headcount, ` +
-        "land shape and the toilet and kitchen requirement change the layout, so larger or different " +
-        "configurations are quoted in writing after we review your plan.",
-    ],
+    intro: (f) => {
+      // Only listings that can actually be bought online are described as sold at a fixed price.
+      // Workmen Accommodation (POC-WA-G1) is enquiry-only from 2026-12-08 (#431), so it is named as
+      // quoted; the sentence follows isPurchasable() through CategoryModel.priceLabel.
+      const online = f.models.filter((m) => m.priceLabel !== undefined && !m.rental);
+      const quoted = f.models.filter((m) => m.priceLabel === undefined);
+      const onlineSentence =
+        online.length === 0
+          ? ""
+          : `${
+              online.length === f.modelCount
+                ? f.modelCount === 2 ? "Both listings are" : `The ${countWord(f.modelCount, "listing")} are`
+                : `${online.map((m) => m.name).join(" and ")} ${online.length === 1 ? "is" : "are"}`
+            } priced for the configuration shown in the Size column and can be bought online at that ` +
+            `fixed price, which includes ${f.gst} GST. `;
+      const quotedSentence =
+        quoted.length === 0
+          ? ""
+          : `${quoted.map((m) => m.name).join(" and ")} ${quoted.length === 1 ? "is" : "are"} supplied on ` +
+            "enquiry: the dimensions, capacity, fittings and installation are confirmed in a written quotation. ";
+      return [
+        "When a project has to house a large workforce on limited land, building upwards is the " +
+          "practical answer. The accommodation in this category is modular steel construction designed " +
+          "for multi-storey blocks, with dormitories, toilets, kitchens and dining space planned as one " +
+          "colony rather than as scattered single cabins.",
+        onlineSentence +
+          quotedSentence +
+          "Most colonies are planned around the site, because headcount, land shape and the toilet and " +
+          "kitchen requirement change the layout, so larger or different configurations are quoted in " +
+          "writing after we review your plan.",
+      ];
+    },
     applicationsHeading: "Where workmen accommodation is used",
     applications: [
       {
@@ -1018,9 +1039,12 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
       {
         question: "What is the difference between the listings in this category?",
         answer:
-          "They are priced for different configurations: " +
-          f.models.map((m) => `${m.name} is listed as ${m.size}`).join("; ") +
-          ". Each product page sets out what its configuration includes.",
+          "They are different configurations: " +
+          f.models
+            .map((m) => `${m.name} is listed as ${m.size}${m.priceLabel === undefined ? ", supplied on enquiry" : ""}`)
+            .join("; ") +
+          ". Each product page sets out what its configuration includes; for a listing supplied on enquiry, " +
+          "your written quotation confirms it.",
       },
       {
         question: "How many workers can a colony house?",
@@ -1039,7 +1063,8 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
       {
         question: "Are toilets and kitchens included?",
         answer:
-          "Each product page states what its priced configuration includes. Additional toilet blocks, " +
+          "Each priced product page states what its configuration includes; for a listing supplied on " +
+          "enquiry, the written quotation does. Additional toilet blocks, " +
           "kitchens or dining halls are added to the colony layout and quoted in writing.",
       },
       priceFaq(f, "workmen accommodation"),
