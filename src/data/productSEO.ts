@@ -201,13 +201,13 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Prefabricated Labour Hutments & Staff Accommodation
   "22": {
     title: "Prefab Labour Hutments & Staff Housing",
-    description: "Prefabricated labour hutments & staff accommodation in India. Modular G+1/G+2 colonies for 50–500 workers. 20–30% cheaper than RCC. Call us today!",
+    description: "Prefabricated labour hutments & staff accommodation in India. Modular G+1/G+2 colonies for 50–500 workers. Call us today!",
     keywords: "prefabricated labour hutments, staff accommodation, labour colony, worker housing India, prefab labour camp, modular staff quarters, construction worker accommodation, BOCW compliant housing",
   },
   // Prefab Porta Cabin
   "23": {
     title: "Prefab Porta Cabin – Types, Pricing & Guide",
-    description: "Prefab porta cabin for India — MS frame, PUF sandwich panels, bolted assembly, relocatable. 40–60% cheaper than RCC. Price incl. GST, buy online.",
+    description: "Prefab porta cabin for India — MS frame, PUF sandwich panels, bolted assembly, relocatable. Price incl. GST, buy online.",
     keywords: "prefab porta cabin, porta cabin price India, portable cabin types, prefab cabin manufacturer, modular porta cabin, site office porta cabin, porta cabin sizes India",
   },
   // Labor Hutments
@@ -219,7 +219,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Cabin Portable
   "25": {
     title: "Cabin Portable – Offices, Sites & Solutions",
-    description: "Guide to portable cabin solutions in India — site offices, worker accommodation, security cabins, toilets & containers. 40–60% cheaper than RCC. Call us today!",
+    description: "Guide to portable cabin solutions in India — site offices, worker accommodation, security cabins, toilets & containers. Call us today!",
     keywords: "cabin portable, portable cabin India, portable office cabin, site office cabin, container office, security cabin, portable toilet, labour accommodation cabin, prefab cabin",
   },
   // Security Cabin

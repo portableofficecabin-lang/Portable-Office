@@ -435,7 +435,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "2", sku: "POC-SOC-20ST", basePrice: 340000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Standard Site Office Container",
-    feedTitle: "Standard Site Office Container 20ft x 8ft Corten Steel for Construction Sites | Portable Office Cabin",
+    feedTitle: "20x8 ft Standard Site Office Container - Corten Steel Construction Site Cabin | Portable Office Cabin",
     size: "20ft x 8ft x 8.5ft (160 sq ft)", material: "Corten Steel, 50mm Rockwool", bestFor: "Construction Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Site Office Containers",
   },
@@ -450,7 +450,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "7", sku: "POC-PC-40BH", basePrice: 965000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Portable Cabin 40ft Bunkhouse",
-    feedTitle: "Portable Cabin 40ft Bunkhouse with Bathroom for Worker Accommodation | Portable Office Cabin",
+    feedTitle: "Portable Bunkhouse Cabin 40x10 ft with Bathroom for Worker Accommodation | Portable Office Cabin",
     size: "40ft x 10ft x 9.5ft", material: "MS Frame with Insulated Panels", bestFor: "Worker Accommodation (8–12)",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
@@ -468,7 +468,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "3", sku: "POC-CO-40MD", basePrice: 1600000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Modern Container Office",
-    feedTitle: "Modern Container Office 40ft x 8ft Insulated for Workspaces | Portable Office Cabin",
+    feedTitle: "40x8 ft Modern Container Office - Insulated Office Cabin | Portable Office Cabin",
     size: "40ft x 8ft x 9.5ft (320 sq ft)", material: "Corten Steel Container Shell", bestFor: "Modern Workspaces",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Container Offices",
   },
@@ -488,7 +488,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "5", sku: "POC-PT-4UT", basePrice: 580000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Portable Toilet Block - 4 Unit",
-    feedTitle: "Portable Toilet Block 20ft 4-Unit for Construction Sites & Events | Portable Office Cabin",
+    feedTitle: "Portable Toilet Block 20x8 ft - 4 Toilet Units for Construction Sites & Events | Portable Office Cabin",
     size: "20ft x 8ft x 8ft", material: "MS Steel with Ceramic Sanitary Fittings", bestFor: "Construction Sites & Events",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Toilet Cabins",
     extraSpecs: [{ label: "Configuration", value: "Complete block of 4 toilet units in one 20 ft cabin" }],
@@ -513,7 +513,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "6", sku: "POC-SC-6GD", basePrice: 480000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Guard Security Cabin",
-    feedTitle: "Guard Security Cabin 20ft x 10ft with 360 Degree Visibility for Gate Posts | Portable Office Cabin",
+    feedTitle: "20x10 ft Guard Security Cabin with 360 Degree Visibility | Portable Office Cabin",
     size: "20ft x 10ft x 8ft", material: "MS Steel with Toughened Glass", bestFor: "Gate & Toll Posts",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Security Cabins",
   },
@@ -704,7 +704,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // NOT the generic size menu; the fixed price must name one exact configuration.
     id: "43", sku: "POC-MO-CNTR", basePrice: 7118644, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Marketing Office",
-    feedTitle: "Marketing Office Container Sales Gallery for Project Launches | Portable Office Cabin",
+    feedTitle: "Portable Marketing Office Container - Sales Gallery for Project Launches | Portable Office Cabin",
     size: "40 ft × 65 ft", material: "MS container modules, insulated PUF/rockwool panels", bestFor: "Project Sales Galleries & Launches",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Container Offices",
   },
@@ -719,7 +719,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // automated Merchant feed via FEED_IMAGE_POLICY until the per-SKU spec/image review.
     id: "44", sku: "POC-PMO-165", basePrice: 9830508.47, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Prefab Marketing Office",
-    feedTitle: "Prefab Marketing Office Sales Gallery Built to Plan | Portable Office Cabin",
+    feedTitle: "Prefabricated Marketing Office Cabin - Sales Gallery Built to Plan | Portable Office Cabin",
     size: "165 ft × 58 ft", material: "Steel truss-roof frame, insulated PUF/rockwool sandwich panels", bestFor: "Township & Large-Launch Sales Galleries",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Container Offices",
   },
@@ -730,7 +730,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // it automatically would create a duplicate offer.
     id: "42", sku: "POC-CSO-4010", basePrice: 620000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Container Site Office",
-    feedTitle: "Container Site Office 40x10 ft MS with 15 Workstations | Portable Office Cabin",
+    feedTitle: "40x10 ft Portable Site Office Container - MS Steel with 15 Workstations | Portable Office Cabin",
     size: "40 ft × 10 ft", material: "MS (Mild Steel) Container Structure", bestFor: "Site Offices & Project Teams",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Site Office Containers",
   },
