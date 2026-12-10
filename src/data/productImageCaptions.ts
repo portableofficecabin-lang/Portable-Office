@@ -2,7 +2,7 @@
 // unique, keyword-rich alt/title text for each gallery image (server-rendered in
 // ProductDetailServer). Falls back to the generic product alt when not listed.
 
-import { CARD_IMAGE_DISCLOSURE, RENDER_LABEL, imageFileBasename } from "./productImageDisclosure";
+import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_LABEL, RENDER_LABEL, imageFileBasename } from "./productImageDisclosure";
 
 export const productImageCaptions: Record<string, string> = {
   // Portable Cabin 40ft Bunkhouse
@@ -163,6 +163,18 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative render of the security cabin from the side, with a wide two-panel sliding window above a dark grey lower panel, under the overhanging flat roof",
   "security-cabin-roof-top-view.webp":
     "Illustrative render of the security cabin seen from directly above, showing its flat dark grey roof in three panels",
+  // Used 20 ft Shipping Container, As-Is Grade (id 29, POC-SC-KRMG): the door end, rear and interior
+  // views (owner, 2026-12-08). Generated with ChatGPT (gpt-image); each supplied original carries
+  // signed OpenAI C2PA content credentials, and each file carries the IPTC digital source type
+  // "trainedAlgorithmicMedia" in its XMP. Each alt says "Concept view" and names only what is visible:
+  // no size, grade or condition claim about the unit sold. The three-quarter view, the first image,
+  // is in productImageDisclosure.ts because it is also the card image.
+  "used-20ft-shipping-container-as-is-concept-door-end.webp":
+    "Concept view of the closed cargo doors of a weathered navy-blue shipping container, seen straight on, with four vertical locking bars and handles and rust along the bottom rail",
+  "used-20ft-shipping-container-as-is-concept-rear-wall.webp":
+    "Concept view of the corrugated rear end wall of a weathered navy-blue shipping container, with rust on the corner posts and along the top and bottom rails",
+  "used-20ft-shipping-container-as-is-concept-interior-doors-open.webp":
+    "Concept view of a weathered navy-blue shipping container with both cargo doors open, showing an empty interior with grey corrugated walls, a ribbed ceiling and a worn wooden floor",
   // VIP Container Office (id 41): the owner's own renders (owner, 2026-12-08), lettering removed. Each
   // alt says "Illustrative render" and names only what is visible: no size claim (the unit sold is
   // 40 x 14 ft; the gallery note says the one shown may differ). The front view's alt is in
@@ -195,6 +207,11 @@ export const productImageLabels: Record<string, string> = {
   "security-cabin-front-elevation.webp": RENDER_LABEL,
   "security-cabin-side-elevation.webp": RENDER_LABEL,
   "security-cabin-roof-top-view.webp": RENDER_LABEL,
+  // Used 20 ft Shipping Container, As-Is Grade (id 29) door end, rear and interior views: AI-generated
+  // (see their alt text above). The three-quarter view's label comes from productImageDisclosure.ts.
+  "used-20ft-shipping-container-as-is-concept-door-end.webp": CONCEPT_VIEW_LABEL,
+  "used-20ft-shipping-container-as-is-concept-rear-wall.webp": CONCEPT_VIEW_LABEL,
+  "used-20ft-shipping-container-as-is-concept-interior-doors-open.webp": CONCEPT_VIEW_LABEL,
   // VIP Container Office (id 41): the owner's own renders (see their alt text above). The front view
   // gets its label from productImageDisclosure.ts.
   "vip-container-office-render-angled.webp": RENDER_LABEL,
