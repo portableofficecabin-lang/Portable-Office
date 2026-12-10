@@ -7,6 +7,8 @@ import { Shield, Truck, IndianRupee, Recycle, Clock, Wrench, MapPin, Building2, 
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
+import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 import krishnagiriStorage from "@/assets/products/shipping-container-krishnagiri-storage.webp";
 import krishnagiriOffice from "@/assets/products/shipping-container-krishnagiri-office.webp";
 import krishnagiriSite from "@/assets/products/shipping-container-krishnagiri-site.webp";
@@ -16,6 +18,9 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 // Live GST-inclusive online price — the same source of truth as the buy box, cart,
 // checkout and Razorpay. Never hardcode a rupee figure beside it.
 const onlinePrice = formatINR(sellPrice(getCommerce("30")!.basePrice));
+
+// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
+const deliveryLine = locationContainerDeliveryLine("30");
 
 const highlights = [
   { icon: Shield, title: "Corten Steel Durability", description: "Corrosion-resistant steel withstands hot summers and monsoon rains in Krishnagiri" },
@@ -73,8 +78,8 @@ export function ShippingContainerKrishnagiriContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(krishnagiriStorage)}
-            alt="20 ft orange and blue shipping container with doors open for industrial storage in Krishnagiri SIPCOT area by Portable Office Cabin"
-            title="Shipping container in Krishnagiri for storage — 20 ft Corten steel unit by Portable Office Cabin"
+            alt="Illustrative example of a shipping container with orange and blue sides, its end open to show the empty interior and timber floor"
+            title="Illustrative example: empty shipping container with its end open"
             productName="Shipping Container in Krishnagiri"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -83,8 +88,8 @@ export function ShippingContainerKrishnagiriContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(krishnagiriOffice)}
-            alt="Blue 40 ft shipping container converted to site office with marine plywood flooring delivered near Hosur Krishnagiri by Portable Office Cabin"
-            title="40 ft container office in Krishnagiri district — insulated modular workspace by Portable Office Cabin"
+            alt="Illustrative example of a blue shipping container with its end open, showing a clean empty interior with a timber floor"
+            title="Illustrative example: blue shipping container, interior and floor"
             productName="Shipping Container in Krishnagiri"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -93,8 +98,8 @@ export function ShippingContainerKrishnagiriContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(krishnagiriSite)}
-            alt="Blue ISO shipping container at port yard ready for dispatch to Krishnagiri and Dharmapuri by Portable Office Cabin"
-            title="ISO shipping container dispatched to Krishnagiri — cargo-worthy Corten steel unit by Portable Office Cabin"
+            alt="Illustrative example of a blue shipping container with its cargo doors closed, in a port container yard"
+            title="Illustrative example: blue shipping container with closed cargo doors"
             productName="Shipping Container in Krishnagiri"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -103,8 +108,8 @@ export function ShippingContainerKrishnagiriContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(krishnagiriYard)}
-            alt="Orange 20 ft shipping container with double doors open at storage yard serving Krishnagiri Rayakottai and Vellore by Portable Office Cabin"
-            title="Used shipping container for sale in Krishnagiri — refurbished 20 ft unit by Portable Office Cabin"
+            alt="Illustrative example of an orange shipping container with both cargo doors open, in a container yard"
+            title="Illustrative example: orange shipping container with cargo doors open"
             productName="Shipping Container in Krishnagiri"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -112,16 +117,31 @@ export function ShippingContainerKrishnagiriContent() {
         </div>
       </div>
 
-      {/* Introduction */}
+      {/* Introduction — what this page sells, where it delivers free, and how to buy it. */}
       <section>
         <h2 className="font-display text-2xl font-bold text-foreground mb-4">
-          Shipping Containers in Krishnagiri — Storage, Offices & Modular Solutions
+          Refurbished 20 ft Shipping Container for Krishnagiri
         </h2>
         <p className="text-muted-foreground mb-4">
-          As India's industrial growth accelerates, demand for shipping container solutions in Krishnagiri continues rising. Portable Office Cabin serves as a trusted manufacturer and supplier of portable and prefabricated container structures for customers across Krishnagiri, Hosur, Rayakottai, and throughout India. Whether you need storage, site offices, or modular buildings, our products are designed for both B2B construction firms and B2C small businesses.
+          The container sold on this page is a refurbished 20 ft × 8 ft premium-grade shipping container in Corten steel, at a fixed {onlinePrice} including GST. In Krishnagiri it is bought as a lockable store for tools, spares, farm equipment and stock beside a factory, a farm or a building site, and it can be lifted onto a trailer and moved again when the work moves.
         </p>
         <p className="text-muted-foreground mb-4">
-          There are several manufacturers and suppliers of used shipping containers in Krishnagiri. Portable Office Cabin is a provider of used shipping containers for storage in Krishnagiri, offering 20 ft and 40 ft units. Prefabricated and portable building solutions offer substantial cost savings compared to traditional construction methods, reducing construction time, labour costs, and material waste through streamlined manufacturing processes.
+          {deliveryLine} To buy it, add the container to your cart, enter your delivery PIN code at checkout, choose whether you want {INSTALLATION.label.toLowerCase()}, and pay online by UPI, card or net banking. A container bought online is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days.
+        </p>
+        <p className="text-muted-foreground mb-4">
+          A 40 ft unit, a fitted container office or a container home is built to order and quoted in writing. For a finished office at the estate, see our{" "}
+          <Link href="/cities-we-serve/container-office-in-sipcot-krishnagiri" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            container office in SIPCOT Krishnagiri
+          </Link>
+          ; for a gate or watchman post, the{" "}
+          <Link href="/cities-we-serve/portable-security-cabin-krishnagiri" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            portable security cabin in Krishnagiri
+          </Link>
+          . Every container we sell is listed under{" "}
+          <Link href="/products/category/cargo-storage-shipping-containers" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            cargo storage and shipping containers
+          </Link>
+          .
         </p>
       </section>
 
@@ -194,8 +214,22 @@ export function ShippingContainerKrishnagiriContent() {
             </div>
           ))}
         </div>
+        {/* Dharmapuri, Vellore and Mettur (Salem) have their own shipping-container pages (one
+            product × place intent per page), so this page links to them instead of targeting them. */}
         <p className="text-muted-foreground mt-4">
-          Many suppliers have branches in nearby industrial areas like Hosur, Vellore, and Chennai, effectively covering the Krishnagiri district. We also serve Dharmapuri and Salem regions.
+          Buying for a site further out? See our shipping container pages for{" "}
+          <Link href="/cities-we-serve/shipping-container-dharmapuri" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            Dharmapuri
+          </Link>
+          ,{" "}
+          <Link href="/cities-we-serve/shipping-container-vellore" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            Vellore
+          </Link>{" "}
+          and{" "}
+          <Link href="/cities-we-serve/shipping-container-in-mettur-salem" className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+            Mettur, Salem
+          </Link>
+          .
         </p>
         {/* Retail intent belongs to the Krishnagiri portable-shop page (2026-11-05); this page keeps
             storage and cargo containers, and hands shop buyers on with the anchor "container shop". */}

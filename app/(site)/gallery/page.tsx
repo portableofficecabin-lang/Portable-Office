@@ -8,7 +8,7 @@ import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 export const metadata = buildPageMetadata({
   title: "Portable Cabin Project Gallery",
   description:
-    "See real installations of our portable cabins, container offices and prefab structures delivered across India — site offices, labour colonies and more.",
+    "Explore cabin designs: portable cabins, container offices and prefab structures for sites across India — site offices, labour colonies and more.",
   path: "/gallery",
 });
 

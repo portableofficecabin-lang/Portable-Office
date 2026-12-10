@@ -8,12 +8,34 @@ import peenyaStorage from "@/assets/products/shipping-container-peenya-storage.w
 import peenyaPort from "@/assets/products/shipping-container-peenya-port.webp";
 import peenyaOffice from "@/assets/products/shipping-container-peenya-office.webp";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
-import { getCommerce } from "@/data/productCommerce";
+import { getCommerce, offerProductIdFor } from "@/data/productCommerce";
+import { getProductById, getProductDetailPath } from "@/data/products";
+import { INSTALLATION as CHECKOUT_INSTALLATION, resolveShippingZone } from "@/data/shippingZones";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
+import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 
 const PEENYA_PRODUCT_ID = "34";
-// Single authoritative customer price — same source as the buy box, cart, checkout and JSON-LD.
-const peenyaPrice = formatINR(sellPrice(getCommerce(PEENYA_PRODUCT_ID)!.basePrice));
+// This page sells Cargo Container for Sale's offer (offerProductIdFor; owner, 2026-12-08): the one
+// price, name and SKU stated here are that product's, the same as the buy box, cart and checkout.
+const PEENYA_OFFER_ID = offerProductIdFor(PEENYA_PRODUCT_ID);
+const peenyaOffer = getCommerce(PEENYA_OFFER_ID)!;
+const peenyaOfferProduct = getProductById(PEENYA_OFFER_ID);
+const peenyaOfferPath = peenyaOfferProduct ? getProductDetailPath(peenyaOfferProduct) : "/products/category/cargo-storage-shipping-containers";
+const peenyaPrice = formatINR(sellPrice(peenyaOffer.basePrice));
+// Delivery to a Peenya site, read from the zone table checkout charges from, using Peenya Industrial
+// Area's PIN code (560058), so the page cannot promise what checkout does not charge.
+const PEENYA_PIN = "560058";
+const peenyaZone = resolveShippingZone(PEENYA_PIN)!;
+const peenyaTransport =
+  peenyaZone.rate === 0
+    ? `Delivery to Peenya PIN codes (beginning ${PEENYA_PIN.slice(0, 3)}) is free at checkout`
+    : "Transport to Peenya is charged by delivery zone at checkout";
+const peenyaTransit = `${peenyaZone.transitDaysMin}–${peenyaZone.transitDaysMax} working days`;
+const installationLabel = CHECKOUT_INSTALLATION.label.toLowerCase();
+
+// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
+const deliveryLine = locationContainerDeliveryLine(PEENYA_PRODUCT_ID);
 
 const highlights = [
   { icon: Clock, title: "Quick Setup", description: "Quick deployment versus weeks for traditional construction on Peenya's leased plots" },
@@ -62,11 +84,11 @@ const faqs = [
   },
   {
     q: "How quickly can a container be delivered and set up in Peenya?",
-    a: "The standard container bought online is dispatched within 7–15 working days of order confirmation from our Tamil Nadu factory near Hosur — roughly 40 km from Bengaluru — reaching Peenya via the Outer Ring Road and Tumkur Road, and checkout shows the delivery estimate for your PIN code. Setup time — placement, electrical connections and AC installation — depends on the customisation level and is set out in your written quotation."
+    a: `The container bought online is dispatched within 7–15 working days of order confirmation from our Tamil Nadu factory near Hosur — roughly 40 km from Bengaluru — and reaches Peenya via the Outer Ring Road and Tumkur Road in ${peenyaTransit}. ${peenyaTransport}, and checkout shows the delivery estimate for your PIN code before you pay. Unloading and placing it on your site is the optional ${installationLabel} you can add at checkout. Electrical connections and AC for a container office are set out in a written quotation.`
   },
   {
     q: "What is the price of a shipping container in Peenya?",
-    a: `The shipping container for Peenya Industrial Area can be ordered online at a fixed price of ${peenyaPrice} including GST — the same price shown in the buy box, cart and checkout. Transport is calculated at checkout from your delivery PIN code. Custom sizes and fitted container offices are available on request.`
+    a: `The used, cargo-worthy 20 ft container on this page is sold online as our ${peenyaOffer.h1Title} listing (SKU ${peenyaOffer.sku}), at a fixed price of ${peenyaPrice} including GST — the same name and price in the buy box, cart and checkout. ${peenyaTransport}. Custom sizes and fitted container offices are quoted separately.`
   },
   {
     q: "Can containers be relocated if our factory moves from Peenya?",
@@ -86,7 +108,7 @@ const faqs = [
   },
   {
     q: "What compliance and safety features are included?",
-    a: "All units include proper electrical wiring with MCBs, earthing, and industrial sockets. Insulation and ventilation control internal temperatures. Optional fire extinguishers, emergency exits, and signage are available for factory inspector audits. Interiors can be tailored to corporate or export client requirements."
+    a: "Our container offices include proper electrical wiring with MCBs, earthing, and industrial sockets. Insulation and ventilation control internal temperatures. Optional fire extinguishers, emergency exits, and signage are available for factory inspector audits. Interiors can be tailored to corporate or export client requirements."
   },
   {
     q: "Which areas near Peenya do you serve?",
@@ -101,12 +123,14 @@ export function ShippingContainerPeenyaContent() {
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
           src={peenyaIndustrial}
-          alt="Shipping container at Peenya Industrial Area warehouse loading dock by Portable Office Cabin"
+          alt="Illustrative example of a weathered grey shipping container standing in front of a warehouse loading dock"
+          title="Illustrative example: grey shipping container at a warehouse loading dock"
           className="w-full rounded-xl shadow-lg"
         />
         <OptimizedImage
           src={peenyaYard}
-          alt="20ft ISO shipping container at Bengaluru container yard for Peenya industrial supply by Portable Office Cabin"
+          alt="Illustrative example of a dark blue shipping container with its cargo doors closed, in a port yard under red cranes"
+          title="Illustrative example: dark blue shipping container in a port yard"
           className="w-full rounded-xl shadow-lg"
         />
       </section>
@@ -114,11 +138,15 @@ export function ShippingContainerPeenyaContent() {
       {/* Introduction */}
       <section>
         <h2 className="text-3xl font-bold text-foreground mb-6">
-          Shipping Container in Peenya Industrial Area, Bengaluru
+          Used 20 ft Cargo-Worthy Shipping Container for Peenya Industrial Area
         </h2>
         <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
           <p>
-            Peenya Industrial Area stands as one of Asia's largest industrial hubs, spanning approximately 1,200 to 1,800 acres across four phases along the Tumkur Road corridor in Bengaluru, Karnataka. This manufacturing powerhouse hosts over 3,500 MSME industries covering engineering fabrication, auto ancillaries, electronics, machine tools, and pharmaceuticals.
+            This page sells a used 20 ft cargo-worthy shipping container in Corten steel with a marine plywood floor, at a fixed {peenyaPrice} including GST. Fabrication shops, auto-component makers and machine-tool units in Peenya&apos;s 1st to 4th Phase keep raw material, dies, spares and finished stock in it beside the shop floor, and it can be lifted onto a trailer and moved if the unit relocates.
+          </p>
+          <p>
+            {deliveryLine} To order, add the container to your cart, enter your factory&apos;s PIN code at checkout, tick {INSTALLATION.label.toLowerCase()} if you want it placed for you, and pay online by UPI, card or net banking. It is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. A 40 ft unit or a fitted container office is built to order and quoted in writing. Every container we sell is listed under{" "}
+            <Link href="/products/category/cargo-storage-shipping-containers" className="text-accent hover:underline">cargo storage and shipping containers</Link>.
           </p>
           <p>
             Portable Office Cabin supplies new and used shipping containers, container offices, and prefab solutions specifically to Peenya industries, with regular dispatch from our Tamil Nadu factory near Hosur, just about 40 km from Bengaluru. Typical use cases include raw material storage, finished goods storage, factory expansion offices, security cabins, labour accommodation, and temporary project facilities.
@@ -171,7 +199,8 @@ export function ShippingContainerPeenyaContent() {
           </div>
           <OptimizedImage
             src={peenyaStorage}
-            alt="Used shipping container for industrial storage at Peenya 2nd Stage Bengaluru by Portable Office Cabin"
+            alt="Illustrative example of a blue shipping container with its cargo doors closed, in front of stacked containers"
+            title="Illustrative example: blue shipping container in front of stacked containers"
             className="w-full rounded-xl shadow-lg"
           />
         </div>
@@ -249,7 +278,8 @@ export function ShippingContainerPeenyaContent() {
           </div>
           <OptimizedImage
             src={peenyaPort}
-            alt="New one-trip shipping container for Peenya industrial office conversion by Portable Office Cabin"
+            alt="Illustrative example of an orange shipping container with blank side panels, at a port quay"
+            title="Illustrative example: orange shipping container at a port quay"
             className="w-full rounded-xl shadow-lg"
           />
         </div>
@@ -276,7 +306,8 @@ export function ShippingContainerPeenyaContent() {
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <OptimizedImage
             src={peenyaOffice}
-            alt="40ft shipping container for Peenya factory office with ISO certification by Portable Office Cabin"
+            alt="Illustrative example of a light blue shipping container with its cargo doors closed, in a port yard"
+            title="Illustrative example: light blue shipping container in a port yard"
             className="w-full rounded-xl shadow-lg"
           />
           <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
@@ -309,11 +340,13 @@ export function ShippingContainerPeenyaContent() {
         <h2 className="text-2xl font-bold text-foreground mb-6">Fixed Online Price for Peenya Industrial Area</h2>
         <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
           <p className="text-muted-foreground mb-2">
-            The shipping container for Peenya Industrial Area is available to buy online at a fixed price of{" "}
-            <span className="font-semibold text-foreground">{peenyaPrice}</span> including GST — the same price shown in the buy box, cart and checkout.
+            The used, cargo-worthy 20 ft container on this page is the unit we sell online as{" "}
+            <Link href={peenyaOfferPath} className="text-accent hover:underline">{peenyaOffer.h1Title}</Link>{" "}
+            (SKU {peenyaOffer.sku}), at the same fixed price of{" "}
+            <span className="font-semibold text-foreground">{peenyaPrice}</span> including GST. Buying it here puts that listing in your cart, and the cart and checkout show its name and this price.
           </p>
           <p className="text-sm text-muted-foreground">
-            Transport to your site is calculated at checkout from your delivery PIN code. Custom sizes and fitted container offices are available on request. Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
+            {peenyaTransport}; for any other site, transport is calculated at checkout from your delivery PIN code and shown before you pay. Custom sizes and fitted container offices are available on request. Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
           </p>
         </div>
       </section>
@@ -322,11 +355,12 @@ export function ShippingContainerPeenyaContent() {
       <section>
         <h2 className="text-2xl font-bold text-foreground mb-4">Logistics and Delivery to Peenya Industrial Area</h2>
         <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
-          <p>Portable Office Cabin arranges end-to-end transport, unloading, and placement for containers throughout Peenya.</p>
+          <p>Portable Office Cabin delivers containers throughout Peenya. For a container bought online, the terms are the ones checkout charges:</p>
           <ul className="space-y-2">
             <li>Delivery from our Tamil Nadu factory near Hosur — about 40 km from Bengaluru — via Outer Ring Road / Tumkur Road</li>
+            <li>{peenyaTransport}, {peenyaTransit} on the road after dispatch</li>
             <li>Trailers for 40 ft containers, multi-axle trucks for 20 ft units</li>
-            <li>On-site crane or hydra support for unloading where required</li>
+            <li>Unloading and positioning on your site are the optional {installationLabel} at checkout, which includes crane or hydra charges for a standard single-unit placement; a non-standard placement is quoted in writing before you pay</li>
             <li>Units bought online dispatched within 7–15 working days; custom builds per written quotation</li>
             <li>Coordination with factory management for gate permissions and placement within tight internal roads</li>
           </ul>

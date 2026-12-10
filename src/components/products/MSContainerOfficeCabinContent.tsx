@@ -1,12 +1,15 @@
 import msContainerOfficeCabinMain from "@/assets/products/ms-container-office-cabin-main.webp";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
+import Link from "next/link";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME, fixedPriceText } from "@/data/productBuyingFacts";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { isPurchasable } from "@/data/productCommerce";
 import {
   Building2,
   CheckCircle,
@@ -22,15 +25,40 @@ import {
 } from "lucide-react";
 
 const quickHighlights = [
-  "Ready-to-use office delivery with flooring and basic electricals included",
+  "Flooring and electrical options can be specified in your quotation.",
   "Weather-resistant construction for monsoons, heat, and industrial conditions",
   "Custom layouts for site offices, petrol bunks, schools, and admin blocks",
   "Pan-India transport with hydra crane unloading and fast installation",
 ];
 
-// Size reference only. The price of the unit sold on this page is the single figure shown
-// in the header above (inclusive of 18% GST) — no ranges are published here, so the page,
-// the cart and the Merchant Center feed can never disagree.
+// 2026-12-09 (owner): this listing is SOLD ONLINE again as the 20 ft × 10 ft cabin (productCommerce.ts,
+// priceConfirmed: true), after being enquiry-only from 2026-12-04. Every sentence below that speaks of a
+// price "shown above", buying online or checkout is chosen from this flag, so the page reads correctly in
+// either state. While the sale is live, the price of the unit is the single figure in the header above
+// (inclusive of 18% GST) and no ranges are published here, so the page, the cart and the Merchant Center
+// feed can never disagree.
+const sellsOnline = isPurchasable("20");
+
+/** How this cabin is bought while it is enquiry-only. States no size, fitting or price. */
+const enquiryText =
+  "This cabin is currently sold on enquiry while we verify the outside dimensions and fittings of the listed unit. Call or WhatsApp us with your site, headcount and layout, and we confirm the size, fittings, price, transport and installation in a written quotation.";
+
+/** The FAQ whose answer describes "the price shown on this page" and checkout. Matched by its question,
+ *  so the answer can be reworded elsewhere without touching this rule (mscoEnquiryOnly.test.ts checks
+ *  that the question still exists). */
+export const MSCO_PRICE_FAQ_QUESTION = "What is included in the price shown on this page?";
+
+/** While the listing is enquiry-only, that question is replaced by how the cabin is quoted. */
+function forThisListing(faq: { question: string; answer: string }) {
+  if (sellsOnline || faq.question !== MSCO_PRICE_FAQ_QUESTION) return faq;
+  return {
+    question: "How is this cabin priced?",
+    answer:
+      "It is sold on enquiry for now: we are verifying the outside dimensions and fittings of the listed unit before it is offered online again. Tell us your site, headcount and layout, and your written quotation states the size, the fittings included, the price with GST, transport and installation. Premium interiors, attached toilets and ACs are optional extras quoted separately.",
+  };
+}
+
+// Size reference only: the standard configurations we build, not the size of the listed unit.
 const sizeRows = [
   ["6' x 6' x 8.5'", "Security post / small office"],
   ["20' x 10' x 8.6'", "Standard office for 4–6 staff"],
@@ -101,8 +129,9 @@ const comparisons = [
 const faqs = [
   {
     question: "How fast can an MS container office cabin be delivered?",
-    answer:
-      "Standard sizes bought online are dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Larger custom layouts or multi-cabin complexes follow the timeline in your written quotation.",
+    answer: sellsOnline
+      ? "Standard sizes bought online are dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Larger custom layouts or multi-cabin complexes follow the timeline in your written quotation."
+      : "The dispatch date is confirmed in your written quotation, together with the size, fittings and price. Larger custom layouts or multi-cabin complexes follow the timeline in that quotation.",
   },
   {
     question: "Can the cabin be shifted to another project site later?",
@@ -112,7 +141,8 @@ const faqs = [
   {
     question: "What is included in the price shown on this page?",
     answer:
-      "The price shown above is inclusive of 18% GST and covers flooring, standard electrical wiring, LED lights, ceiling fans, and standard windows and doors. Transport and optional installation are added at checkout based on your delivery pincode. Premium interiors, attached toilets, and ACs are optional extras quoted separately.",
+      /* Owner, 2026-12-09: the price covers the 20 ft × 10 ft cabin built to the specifications on this page. */
+      "The price shown above is for the 20 ft × 10 ft cabin built to the specifications on this page, inclusive of 18% GST. Transport and optional installation are added at checkout based on your delivery pincode. Premium interiors, attached toilets, and ACs are optional extras quoted separately.",
   },
   {
     question: "Are these cabins suitable for hot and rainy Indian climates?",
@@ -120,6 +150,9 @@ const faqs = [
       "Yes. Proper insulation, sloped waterproof roofing, anti-corrosive coatings, and sealed openings make them suitable for monsoons, high summer temperatures, and industrial environments.",
   },
 ];
+
+/** The listed price of this page's unit (undefined if it ever stops being purchasable). */
+const listedPrice = fixedPriceText("20");
 
 export function MSContainerOfficeCabinContent() {
   return (
@@ -129,7 +162,21 @@ export function MSContainerOfficeCabinContent() {
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
             MS Container Office Cabin
           </h2>
+          {/* What this listing is (its record's size, frame and walls), then how to buy it. Owner,
+              2026-12-09: the 20 ft × 10 ft size is the one stated; no size range is published here. */}
           <p className="text-lg leading-relaxed text-muted-foreground">
+            This listing is a 20 ft × 10 ft MS container office cabin with a heavy-duty ISMB / ISMC frame and insulated walls{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. The specifications below describe how we build these cabins; other sizes are made to order on quotation.
+          </p>
+          {listedPrice && (
+            <p className="text-muted-foreground">
+              {DELIVERY_SENTENCES} Add the cabin to your cart, enter your PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Weighing mild steel against PUF panels? Read our{" "}
+              <Link href="/guides/portable-cabin-materials-ms-vs-puf" className="font-medium text-accent hover:underline">MS vs PUF materials guide</Link>
+              , or see all our{" "}
+              <Link href="/products/category/container-offices" className="font-medium text-accent hover:underline">container offices</Link>
+              .
+            </p>
+          )}
+          <p className="text-muted-foreground">
             When project timelines are tight and mobility matters, an MS container office cabin gives you a ready-to-use workspace with far less time on site than conventional construction. Businesses across India choose these mild steel office cabins for structural strength, weather resistance, and easy relocation.
           </p>
           <p className="text-muted-foreground">
@@ -148,8 +195,8 @@ export function MSContainerOfficeCabinContent() {
         <div className="overflow-hidden rounded-2xl bg-card shadow-card">
           <OptimizedImage
             src={resolveImageUrl(msContainerOfficeCabinMain)}
-            alt="MS container office cabin installed at a construction project site in India"
-            title="MS Container Office Cabin"
+            alt="Illustrative render of a white container office cabin with a door, two windows and a wall-mounted AC unit on a construction site, with engineers reviewing a drawing"
+            title="Illustrative render: container office cabin on a construction site"
             productName="MS Container Office Cabin"
             aspectRatio="4/3"
             className="rounded-2xl"
@@ -162,7 +209,9 @@ export function MSContainerOfficeCabinContent() {
           Quick Overview of MS Container Office Cabins
         </h2>
         <p className="text-muted-foreground">
-          This unit is sold at the single price shown above, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode, so what you see is what you pay.
+          {sellsOnline
+            ? "This unit is sold at the single price shown above, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode, so what you see is what you pay."
+            : enquiryText}
         </p>
         <p className="text-muted-foreground">
           Unlike repurposed shipping containers, these cabins are purpose-built from new MS sections, designed specifically for office use with insulation, ventilation, flooring, and electrical readiness built into the fabrication process.
@@ -192,7 +241,9 @@ export function MSContainerOfficeCabinContent() {
           </table>
         </div>
         <p className="text-sm italic text-muted-foreground">
-          * Sizes are the standard configurations we build. The unit listed on this page is priced at the amount shown above, inclusive of 18% GST. Other sizes and custom layouts are quoted separately — talk to our team.
+          {sellsOnline
+            ? "* Sizes are the standard configurations we build. The unit listed on this page is priced at the amount shown above, inclusive of 18% GST. Other sizes and custom layouts are quoted separately — talk to our team."
+            : "* Sizes are the standard configurations we build. Every size and layout, including the cabin listed on this page, is quoted separately with its dimensions and fittings confirmed in writing — talk to our team."}
         </p>
       </section>
 
@@ -296,7 +347,9 @@ export function MSContainerOfficeCabinContent() {
           </p>
           <div className="space-y-3">
             {[
-              "Standard sizes bought online dispatched within 7–15 working days",
+              sellsOnline
+                ? "Standard sizes bought online dispatched within 7–15 working days"
+                : "Dispatch date confirmed in your written quotation",
               "Flatbed truck transport with hydra crane unloading at site",
               "Level ground or PCC support blocks recommended before arrival",
               "Ready to use once service connections are completed",
@@ -317,7 +370,8 @@ export function MSContainerOfficeCabinContent() {
           <div className="mt-4 space-y-3 text-muted-foreground">
             <p>Define the purpose first: admin office, control room, petrol bunk cabin, school office, security room, or multi-function site office.</p>
             <p>Then align the layout with headcount, climate, mobility needs, attached facilities, and budget approach.</p>
-            <p>A 10’x15’ cabin suits 4–5 staff, while a 10’x30’ configuration can handle 10–12 occupants with furniture and support space.</p>
+            {/* Owner, 2026-12-09: the cabin on this page is 20 ft × 10 ft; other dimensions are quoted. */}
+            <p>The cabin on this page is 20 ft × 10 ft. For another size, your quotation states the dimensions that fit your headcount, furniture and support space.</p>
           </div>
         </div>
       </section>
@@ -327,7 +381,7 @@ export function MSContainerOfficeCabinContent() {
           FAQs
         </h2>
         <Accordion type="single" collapsible className="rounded-2xl border border-border bg-card px-6">
-          {faqs.map((faq, index) => (
+          {faqs.map(forThisListing).map((faq, index) => (
             <AccordionItem key={faq.question} value={`faq-${index}`}>
               <AccordionTrigger className="text-left font-display text-base text-foreground hover:no-underline">
                 {faq.question}

@@ -153,6 +153,17 @@ export interface ProductCommerce {
 
   /** Why a SKU is not sellable. Surfaced in reviews and the admin. */
   note?: string;
+
+  /**
+   * LOCATION PAGES ONLY (kind "location"): the Product.id of the catalogue product whose OFFER
+   * this page sells. The page keeps its own URL, H1, copy and spec chips, but its price, Buy Now /
+   * Add to Cart and dispatch line are that product's, so a purchase made here is the very same
+   * SKU, price, cart line, checkout total and Razorpay order as on that product's own page.
+   * The location row itself stays unsellable: it is never in the cart, never an Offer in JSON-LD
+   * and never in the Merchant feed, so the item has exactly one offer. Resolve it with
+   * offerProductIdFor(); never read a price from a location row.
+   */
+  sellsProductId?: string;
 }
 
 /** Everything on this site is manufactured and sold by one brand. */
@@ -247,10 +258,23 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    id: "15", sku: "POC-SOC-CSPO", basePrice: 300000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * SAME BUILD AS POC-SOC-20ST, AT THE SAME PRICE (owner, 2026-12-08). Asked which build the
+     * ₹3,54,000 listing sells, the owner answered that it is the Standard Site Office Container's:
+     * the 20 ft x 8 ft x 8.5 ft Corten steel container with 50 mm rockwool. Asked how to restore one
+     * price, the owner chose to move this SKU to that listing's ₹3,40,000 ex-GST → ₹4,01,200 incl.
+     * 18% GST (it was 300000 → ₹3,54,000). size and material are now POC-SOC-20ST's own text; the
+     * old "Custom sizes" / "IS-Grade MS Frame, Insulated Panels" described no single unit. No
+     * quotation or drawing for this SKU exists on file; the build is the owner's statement.
+     *
+     * The page stays live and purchasable. Google gets ONE offer for this build: POC-SOC-20ST,
+     * already submitted, keeps its id; this SKU stays out of the feed as a "duplicate"
+     * (merchantFeedPolicy.ts).
+     */
+    id: "15", sku: "POC-SOC-CSPO", basePrice: 340000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Construction Site Portable Office",
-    feedTitle: "Construction Site Portable Office MS Frame for Project Control Rooms | Portable Office Cabin",
-    size: "Custom sizes", material: "IS-Grade MS Frame, Insulated Panels", bestFor: "Construction Site Offices",
+    feedTitle: "Construction Site Portable Office 20ft x 8ft Corten Steel Container for Project Control Rooms | Portable Office Cabin",
+    size: "20ft x 8ft x 8.5ft (160 sq ft)", material: "Corten Steel, 50mm Rockwool", bestFor: "Construction Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Site Office Containers",
   },
   {
@@ -266,16 +290,21 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * SIZE PINNED BY THE OWNER (2026-07): this listing is the 15ft x 10ft configuration at the
-     * confirmed ₹2,40,000 ex-GST → ₹2,83,200 incl. GST. It previously said "Custom sizes" — a
-     * fixed-price offer cannot describe an unbounded size range (the id-10 ambiguity), and its
-     * products.ts spec table carried a "₹1,40,000 to ₹3,80,000+" Price Range chip that contradicted
-     * the checkout price (removed the same day). Other sizes remain available on quotation.
+     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): the owner priced this cabin as the 20 ft x 10 ft
+     * size, a little under the same size on the competitor ladder they named (samanportable.com MS
+     * porta cabin 20x10 ft, ₹2,25,000 ex-GST): ₹2,16,000 ex-GST → ₹2,54,880 incl. 18% GST. That is
+     * the ONE price on the page, in the cart, at checkout and in the JSON-LD offer. It stays OUT of
+     * the Merchant feed (merchantFeedPolicy.ts) until a clean photograph of the actual unit exists.
+     *
+     * History: enquiry-only from 2026-12-04 to 2026-12-09 while the outside dimensions and fittings
+     * of the earlier ₹2,83,200 offer were unverified (the 2026-07 "15ft x 10ft" was never confirmed
+     * by a measurement, drawing or quotation, and is not stated anywhere). The size now stated is the
+     * owner's 2026-12-09 decision, taken from the competitor's standard size.
      */
-    id: "20", sku: "POC-CO-MSCO", basePrice: 240000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "20", sku: "POC-CO-MSCO", basePrice: 216000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "MS Container Office Cabin",
-    feedTitle: "MS Container Office Cabin 15ft x 10ft ISMB Frame Insulated for Site Offices | Portable Office Cabin",
-    size: "15ft x 10ft", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
+    feedTitle: "MS Container Office Cabin 20 ft x 10 ft ISMB Frame Insulated for Site Offices | Portable Office Cabin",
+    size: "20 ft × 10 ft (200 sq ft)", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Container Offices",
   },
   {
@@ -323,10 +352,22 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
   {
-    id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): priced as the 6 ft x 6 ft MS cabin with PUF
+     * insulation, a little under the competitor's standard 6x6 ft MS security cabin the owner named
+     * (samanportable.com, ₹75,000 ex-GST): ₹72,000 ex-GST → ₹84,960 incl. 18% GST. That is the ONE
+     * price on the page, in the cart, at checkout and in the JSON-LD offer. Other sizes and builds
+     * stay quoted. It stays OUT of the Merchant feed (merchantFeedPolicy.ts) until camera photos of
+     * this cabin exist.
+     *
+     * History: enquiry-only from 2026-12-08 (#430) to 2026-12-09 because no record defined the
+     * earlier ₹3,30,400 package (the 8 ft x 8 ft rental cabin is a different model). The size and
+     * price now stated are the owner's 2026-12-09 decision.
+     */
+    id: "26", sku: "POC-SC-SECAB", basePrice: 72000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Security Cabin",
-    feedTitle: "Security Guard Cabin MS Steel Insulated for Gate & Watchman Posts | Portable Office Cabin",
-    size: "Custom sizes", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
+    feedTitle: "Security Guard Cabin 6 ft x 6 ft MS Steel PUF Insulated for Gate & Watchman Posts | Portable Office Cabin",
+    size: "6 ft × 6 ft", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Security Cabins",
   },
   {
@@ -393,7 +434,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "2", sku: "POC-SOC-20ST", basePrice: 340000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Standard Site Office Container",
-    feedTitle: "Standard Site Office Container 20ft x 8ft Corten Steel for Construction Sites | Portable Office Cabin",
+    feedTitle: "20x8 ft Standard Site Office Container - Corten Steel Construction Site Cabin | Portable Office Cabin",
     size: "20ft x 8ft x 8.5ft (160 sq ft)", material: "Corten Steel, 50mm Rockwool", bestFor: "Construction Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Site Office Containers",
   },
@@ -408,7 +449,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "7", sku: "POC-PC-40BH", basePrice: 965000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Portable Cabin 40ft Bunkhouse",
-    feedTitle: "Portable Cabin 40ft Bunkhouse with Bathroom for Worker Accommodation | Portable Office Cabin",
+    feedTitle: "Portable Bunkhouse Cabin 40x10 ft with Bathroom for Worker Accommodation | Portable Office Cabin",
     size: "40ft x 10ft x 9.5ft", material: "MS Frame with Insulated Panels", bestFor: "Worker Accommodation (8–12)",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
   },
@@ -426,7 +467,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "3", sku: "POC-CO-40MD", basePrice: 1600000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Modern Container Office",
-    feedTitle: "Modern Container Office 40ft x 8ft Insulated for Workspaces | Portable Office Cabin",
+    feedTitle: "40x8 ft Modern Container Office - Insulated Office Cabin | Portable Office Cabin",
     size: "40ft x 8ft x 9.5ft (320 sq ft)", material: "Corten Steel Container Shell", bestFor: "Modern Workspaces",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Container Offices",
   },
@@ -446,7 +487,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "5", sku: "POC-PT-4UT", basePrice: 580000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Portable Toilet Block - 4 Unit",
-    feedTitle: "Portable Toilet Block 20ft 4-Unit for Construction Sites & Events | Portable Office Cabin",
+    feedTitle: "Portable Toilet Block 20x8 ft - 4 Toilet Units for Construction Sites & Events | Portable Office Cabin",
     size: "20ft x 8ft x 8ft", material: "MS Steel with Ceramic Sanitary Fittings", bestFor: "Construction Sites & Events",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Toilet Cabins",
     extraSpecs: [{ label: "Configuration", value: "Complete block of 4 toilet units in one 20 ft cabin" }],
@@ -471,7 +512,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      */
     id: "6", sku: "POC-SC-6GD", basePrice: 480000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Guard Security Cabin",
-    feedTitle: "Guard Security Cabin 20ft x 10ft with 360 Degree Visibility for Gate Posts | Portable Office Cabin",
+    feedTitle: "20x10 ft Guard Security Cabin with 360 Degree Visibility | Portable Office Cabin",
     size: "20ft x 10ft x 8ft", material: "MS Steel with Toughened Glass", bestFor: "Gate & Toll Posts",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Security Cabins",
   },
@@ -547,12 +588,25 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Owner-confirmed fixed price for the base G+1 3BHK configuration (Aug 2026); custom briefs quoted separately. Feed-blocked pending review.",
   },
   {
-    id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): priced as ONE configuration, a 60 ft x 24 ft G+1 block
+     * (2,880 sq ft built-up), a little under the competitor's smallest labour-colony block the owner
+     * named (samanportable.com 60x24 ft G+1 at ₹675/sq ft = ₹19,44,000 ex-GST): ₹18,70,000 ex-GST →
+     * ₹22,06,600 incl. 18% GST. That is the ONE price on the page, in the cart, at checkout and in the
+     * JSON-LD offer. The room and bed layout, fittings and installation scope (crane and stacking of
+     * the upper floor) are still set out in the written quotation. "50–500 workers" and the other
+     * floor options are custom camps, quoted separately (WorkmenAccommodationContent.tsx). Stays in
+     * FEED_EXCLUSIONS (merchantFeedPolicy.ts) until a camera photograph of that build exists.
+     *
+     * History: enquiry-only from 2026-12-08 (PR #431) to 2026-12-09, because no quotation, floor plan,
+     * job card or production record stated what the earlier ₹23,60,000 offer bought.
+     */
+    id: "39", sku: "POC-WA-G1", basePrice: 1870000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Workmen Accommodation",
-    feedTitle: "G+1 Workmen Accommodation Prefab Camp for 50-500 Workers | Portable Office Cabin",
-    size: "G+1, 50–500 workers", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    feedTitle: "G+1 Prefab Workmen Accommodation 60 ft x 24 ft, Modular Steel Frame | Portable Office Cabin",
+    size: "60 ft × 24 ft, Ground + 1 Floor (G+1)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
-    note: "Project-scale build, priced by the labour-colony calculator.",
+    note: "Owner-priced 2026-12-09 as the 60 ft x 24 ft G+1 block at ₹18,70,000 ex-GST, a little under the competitor block the owner named. Enquiry-only from 2026-12-08 (#431) to 2026-12-09 while no record stated what the earlier ₹20,00,000 + GST bought.",
   },
   {
     // ₹42,00,000 ex-GST → ₹49,56,000 incl. 18% GST for the stated 80ft × 24ft G+2 configuration.
@@ -597,16 +651,32 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Capability page sold as the base custom-size site office at the owner-confirmed price (Aug 2026). Feed-blocked pending review.",
   },
 
-  // ═════════ CATEGORY GUIDES — purchasable on-site since Aug 2026 (owner decision), feed-blocked ═════════
+  // ═════════ CATEGORY GUIDES — guide pages, not a single unit; no online price (owner review, 2026-12-08) ═════════
+  /**
+   * NO FIXED-PRICE OFFER ON THE TWO GUIDE PAGES (owner brief 2026-12-08, for review): the owner asked whether
+   * the buying guides, held out of the Merchant feed as "not-a-product", still publish a fixed-price,
+   * in-stock offer. They did: both pages sold one ₹3,30,400 item whose size read "20ft / 40ft" (and
+   * "40ft HC"), with no record of which container that price buys, and both emitted a priced InStock
+   * Product offer in JSON-LD that Google's "found on your store" crawl can list. The guides compare
+   * sizes, grades and conversions; the containers we actually sell online each have their own page and
+   * one fixed price (Cargo Shipping Container, Cargo Container for Sale, 20ft Storage Container, ...).
+   *
+   * priceConfirmed is false, so isPurchasable() and feedEligible() both refuse these SKUs: the page shows
+   * "Contact us for pricing" and the WhatsApp / Call buttons instead of a price and Add to Cart, its
+   * JSON-LD carries no offer, and the cart, checkout and Razorpay order route (all via computeTotals)
+   * refuse a stale cart line. The guide content links buyers to the separately priced containers.
+   * basePrice is kept only so the old record stays readable; do not set priceConfirmed back to true
+   * without a stated configuration that this price buys.
+   */
   {
-    id: "35", sku: "POC-CSC-GUIDE", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "35", sku: "POC-CSC-GUIDE", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Cargo Storage Containers",
     feedTitle: "Cargo Storage Container 20ft & 40ft for Industrial Storage | Portable Office Cabin",
     size: "20ft / 40ft", material: "Corten Steel", bestFor: "Industrial Storage",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    id: "36", sku: "POC-CC-GUIDE", basePrice: 280000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "36", sku: "POC-CC-GUIDE", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Cargo Containers",
     feedTitle: "Cargo Container Corten & Mild Steel for Freight & Storage | Portable Office Cabin",
     size: "20ft / 40ft / 40ft HC", material: "Corten (ASTM A588) / MS (IS 2062)", bestFor: "Freight & Storage",
@@ -631,7 +701,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // NOT the generic size menu; the fixed price must name one exact configuration.
     id: "43", sku: "POC-MO-CNTR", basePrice: 7118644, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Marketing Office",
-    feedTitle: "Marketing Office Container Sales Gallery for Project Launches | Portable Office Cabin",
+    feedTitle: "Portable Marketing Office Container - Sales Gallery for Project Launches | Portable Office Cabin",
     size: "40 ft × 65 ft", material: "MS container modules, insulated PUF/rockwool panels", bestFor: "Project Sales Galleries & Launches",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Container Offices",
   },
@@ -646,7 +716,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // automated Merchant feed via FEED_IMAGE_POLICY until the per-SKU spec/image review.
     id: "44", sku: "POC-PMO-165", basePrice: 9830508.47, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Prefab Marketing Office",
-    feedTitle: "Prefab Marketing Office Sales Gallery Built to Plan | Portable Office Cabin",
+    feedTitle: "Prefabricated Marketing Office Cabin - Sales Gallery Built to Plan | Portable Office Cabin",
     size: "165 ft × 58 ft", material: "Steel truss-roof frame, insulated PUF/rockwool sandwich panels", bestFor: "Township & Large-Launch Sales Galleries",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Container Offices",
   },
@@ -657,7 +727,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // it automatically would create a duplicate offer.
     id: "42", sku: "POC-CSO-4010", basePrice: 620000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Container Site Office",
-    feedTitle: "Container Site Office 40x10 ft MS with 15 Workstations | Portable Office Cabin",
+    feedTitle: "40x10 ft Portable Site Office Container - MS Steel with 15 Workstations | Portable Office Cabin",
     size: "40 ft × 10 ft", material: "MS (Mild Steel) Container Structure", bestFor: "Site Offices & Project Teams",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Site Office Containers",
   },
@@ -716,14 +786,23 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    // basePrice 139830.51 is deliberately fractional: it is the ONLY value whose sellPrice()
-    // rounds to exactly ₹1,65,000 incl. GST — the final price the owner supplied. Every
-    // customer surface derives from sellPrice(), so the fraction never leaks.
-    id: "34", sku: "POC-SC-PNYA", basePrice: 139830.51, priceConfirmed: true, kind: "product", inStock: true,
+    // PEENYA LOCATION PAGE: it sells POC-CC-FS's offer (owner, 2026-12-08, option B in PR #432).
+    // No stock record, inspection report or warranty term told this listing (then ₹1,65,000) apart
+    // from Cargo Container for Sale (POC-CC-FS, ₹1,47,500, the Merchant feed item): both are one
+    // used, cargo-worthy 20 ft container on the same delivery terms. The page stays for local
+    // buyers, and a purchase made from it is POC-CC-FS at its own price (sellsProductId).
+    // This SKU is no longer sold on its own: kind "location", priceConfirmed false, basePrice 0.
+    // Its former basePrice 139830.51 (₹1,65,000 incl. GST) is retired and must not come back.
+    id: "34", sku: "POC-SC-PNYA", basePrice: 0, priceConfirmed: false, kind: "location", inStock: true,
+    sellsProductId: "17",
     h1Title: "Used 20 ft Shipping Container (Cargo-Worthy)",
     feedTitle: "Used 20 ft Cargo-Worthy Shipping Container | Portable Office Cabin",
-    size: "20ft / 40ft", material: "Corten Steel, Marine Plywood Floor", bestFor: "Storage & Offices",
+    size: "20 ft", material: "Corten Steel, Marine Plywood Floor", bestFor: "Storage & Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
+    // 2026-12-04: the size chip read "20ft / 40ft", but the price buys the unit the H1 names (owner,
+    // Aug 2026): one used, cargo-worthy 20 ft container. 40 ft and high-cube units are quoted
+    // separately. Display only: the chips describe the same unit POC-CC-FS sells.
+    extraSpecs: [{ label: "Condition", value: "Used, cargo-worthy" }],
   },
 
   /**
@@ -816,6 +895,25 @@ export function getCommerce(productId: string): ProductCommerce | undefined {
 export function isPurchasable(productId: string): boolean {
   const c = BY_ID.get(productId);
   return !!c && c.kind === "product" && c.priceConfirmed && c.inStock;
+}
+
+/**
+ * The product id whose OFFER a page or card sells: the id every price, Buy Now / Add to Cart
+ * button, cart line and price list must use.
+ *
+ * Every product maps to itself, except a location page that sells another product's offer
+ * (sellsProductId — today only the Peenya page, id 34 → Cargo Container for Sale, id 17). That
+ * page maps to the product it sells, while that product is purchasable. If it ever is not, the
+ * location page maps to itself and, being kind "location", shows no price and no cart button: it
+ * can never fall back to a price of its own.
+ *
+ * NOT for the Product JSON-LD offer or the Merchant feed: those stay on the offer's own page,
+ * keyed by its own id, so one item never carries two offers.
+ */
+export function offerProductIdFor(productId: string): string {
+  const c = BY_ID.get(productId);
+  const target = c?.kind === "location" ? c.sellsProductId : undefined;
+  return target && target !== productId && isPurchasable(target) ? target : productId;
 }
 
 /** What the money on a SKU actually means. Absent = "outright". */

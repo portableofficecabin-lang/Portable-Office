@@ -39,6 +39,9 @@ export type FeedExclusionCategory =
   | "city-page"
   /** Purchasable on-site, but the per-SKU spec + image review has not been done yet. */
   | "pending-review"
+  /** The owner has confirmed it is the same product as a fed SKU, sold from a second URL: Google
+   *  gets one offer, under the other SKU's already-submitted id. */
+  | "duplicate"
   /** Deliberately submitted to Merchant Center by hand; feeding it too would duplicate the offer. */
   | "manual-submission";
 
@@ -58,17 +61,38 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    * promotional or brand TEXT over the product. (Genuine, incidental container ID markings on a
    * real container photo are NOT a violation and are left alone.) The page stays live and
    * indexable throughout — only the Shopping offer pauses until clean photography is supplied. */
+  /* POC-SOC-CSPO (Construction Site Portable Office) — now held as a DUPLICATE, not for its image.
+   * Owner, 2026-12-08: it is the same build as the Standard Site Office Container (POC-SOC-20ST,
+   * fed): 20 ft x 8 ft x 8.5 ft Corten steel container, 50 mm rockwool, now at the same basePrice
+   * 340000 (₹4,01,200 incl. GST). POC-SOC-20ST, already submitted, stays the ONE Shopping offer and
+   * keeps its id; feeding this SKU too would put a second identical offer into Shopping from a
+   * second URL. (The old "SITE OFFICE text" reason was stale: the page and card image is the
+   * text-free render construction-site-portable-office-site-office.webp.) The page stays live,
+   * indexable and purchasable. */
   "POC-SOC-CSPO": {
-    category: "image-policy",
-    reason: "only image has 'SITE OFFICE' text baked in — supply a clean photo",
+    category: "duplicate",
+    reason:
+      "same product as POC-SOC-20ST (owner, 2026-12-08): one Merchant offer is kept under the "
+      + "already-submitted id POC-SOC-20ST, which states the same 20 ft x 8 ft x 8.5 ft Corten build at "
+      + "basePrice 340000 (₹4,01,200 incl. GST). Keep this entry while both pages are live.",
   },
   "POC-CO-MSCO": {
     category: "image-policy",
-    reason: "only image has an embedded 'MST' logo — supply a clean photo",
+    reason:
+      "priced 2026-12-09 as the 20 ft x 10 ft cabin (owner), but no photograph of that unit: the gallery "
+      + "is reference images and the content image carries an embedded 'MST' logo — supply a clean photo of "
+      + "the 20 ft x 10 ft unit, put it in the gallery, then remove this entry",
   },
+  /* POC-SC-SECAB: sold online again from 2026-12-09 as the 6 ft x 6 ft MS cabin at ₹72,000 ex-GST
+   * (owner; productCommerce.ts). Held here for its IMAGES: the gallery is reference images and concept
+   * views, not photographs of that cabin. (Enquiry-only 2026-12-08 to 2026-12-09, #430, while no record
+   * defined the earlier package.) */
   "POC-SC-SECAB": {
     category: "image-policy",
-    reason: "only image has 'SECURITY' text + a logo baked in — supply a clean photo",
+    reason:
+      "priced 2026-12-09 as the 6 ft x 6 ft MS cabin (owner), but no camera photograph of that cabin: the "
+      + "gallery is reference images and concept views — supply photos of the 6 ft x 6 ft unit, put them in "
+      + "the gallery, then remove this entry",
   },
   "POC-VIP-40": {
     category: "image-policy",
@@ -97,7 +121,9 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   "POC-SC-SIPCOT": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-CHN": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-NRSP": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
-  "POC-SC-PNYA": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
+  // Owner, 2026-12-08 (PR #432): the Peenya page sells POC-CC-FS's offer (sellsProductId), so this
+  // SKU is kind "location" and never feed-eligible; the hold stays as a second layer. One feed entry.
+  "POC-SC-PNYA": { category: "city-page", reason: "location page — sells the POC-CC-FS offer; never fed separately" },
 
   /* ── Awaiting the per-SKU spec + image review (Aug 2026 Buy Now batch) ────────────────────────
    * RELEASED 2026-08-18 after review, at the owner's confirmed fixed GST-inclusive prices (each
@@ -132,19 +158,17 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "one unconfirmed 'H 9 ft'; those are owner copy and need the owner's decision.",
   },
 
-  /* POC-WA-G1 — HELD 2026-08-18 on the fixed-configuration audit, not on images (its render is
-   * clean and representative). The listing does not describe one deliverable thing: "Configuration:
-   * Single-storey & G+1 double-storey modular blocks" and "Capacity Range: 50-500+ workers per
-   * colony", with no built-up area or overall dimension anywhere. One fixed price of ₹23,60,000
-   * cannot honestly cover a 50-worker single-storey block AND a 500-worker G+1 camp. Compare
-   * POC-LC-PREFAB, which solves exactly this by naming a "Priced Configuration" row; do the same
-   * here and it can be released. */
+  /* POC-WA-G1 — the 2026-08-18 "no single priced configuration" hold is resolved: on 2026-12-09 the
+   * owner priced ONE configuration, a 60 ft x 24 ft G+1 block (2,880 sq ft built-up) at ₹18,70,000
+   * ex-GST, stated in a "Priced Configuration" row as POC-LC-PREFAB does. What remains is the image:
+   * products.ts lists no gallery image and the page's pictures are reference renders, not a
+   * photograph of that block. */
   "POC-WA-G1": {
-    category: "pending-review",
+    category: "image-policy",
     reason:
-      "no single priced configuration — spec table offers single-storey OR G+1 for 50 to 500+ "
-      + "workers with no built-up area. State one priced configuration (as POC-LC-PREFAB does) "
-      + "before feeding a fixed price.",
+      "priced 2026-12-09 as the 60 ft x 24 ft G+1 block (owner), but no photograph of that build: the page "
+      + "shows reference renders only — supply a camera photo of the block, put it in the gallery, then "
+      + "remove this entry",
   },
 
   /* Steel Portable Cabin (added 2026-09-04). Its six renders are clean — no baked-in text, logo

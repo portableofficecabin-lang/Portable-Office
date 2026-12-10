@@ -8,9 +8,9 @@ import securityCabinIndustrial from "@/assets/products/security-cabin-industrial
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { COMPANY } from "@/lib/company";
 
-// Cabin families and where each one fits. No price column: the cabin sold on this page has
-// one fixed, GST-inclusive price (shown in the header above), and publishing ranges alongside
-// it would contradict the cart, the JSON-LD offer and the Merchant Center feed.
+// Cabin families and where each one fits. No price column: only the 6 ft × 6 ft MS cabin is sold online
+// (owner, 2026-12-09, at the single price in the buy box); every other cabin's size, fittings and price
+// are confirmed in the buyer's written quotation, and a price range here would read as a second price.
 const cabinTypeRows = [
   ["Entry-level MS cabins (4'×4')", "Gates, small sites"],
   ["Mid-range GI/FRP cabins (6'×4' – 8'×5')", "Industrial, coastal"],
@@ -31,7 +31,7 @@ const applicationAreas = [
 const faqs = [
   {
     q: "What sizes are available for portable security cabins?",
-    a: "Standard sizes range from 3'×3' compact kiosks to 10'×8' multi-person cabins. Popular mid-sizes include 4'×4', 4'×6', 6'×4', and 8'×5'. Custom dimensions are available on request to match specific site requirements."
+    a: "Sizes range from compact single-guard kiosks to multi-person cabins. The 6 ft × 6 ft MS cabin with PUF insulation is sold online at the price shown on this page; other sizes are made to order, with the size, fittings and price confirmed in your written quotation."
   },
   {
     q: "Which material is best for security cabins — MS, GI, or FRP?",
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "Can security cabins be air-conditioned?",
-    a: "Yes. All cabin types come with pre-provisioned AC cut-outs, drainage provisions, and adequate electrical capacity for split AC units. PUF-insulated cabins offer the best energy efficiency for air-conditioned applications."
+    a: "Yes. Split-AC cut-outs, drainage and the electrical capacity for a split AC can be built into a security cabin; your written quotation states whether your cabin includes them. Air-conditioning units are quoted separately. PUF-insulated cabins offer the best energy efficiency for air-conditioned applications."
   },
   {
     q: "What is the delivery timeline for security cabins?",
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Can security cabins be relocated?",
-    a: "Yes. MS portable security cabins feature forklift pockets and lifting hooks for easy relocation. Transport and crane setup for a later move are arranged and quoted separately at the time. Cabins can be safely relocated 4–6 times with structural integrity checks."
+    a: "Yes. MS portable security cabins feature forklift pockets and lifting hooks for easy relocation. Transport and crane setup for a later move are arranged and quoted separately at the time. Relocation depends on the cabin’s condition, lifting points, and site access. Contact us to confirm whether your cabin can be moved."
   },
   {
     q: "Do I need permissions to install a security cabin?",
@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     q: "What is the minimum order quantity for security cabins?",
-    a: "Single units are available for most MS, GI, FRP, and steel security cabins — the cabin listed on this page can be ordered as one unit at the price shown. PVC cabins may have minimum order quantity requirements (e.g., 5 units). Bulk orders of 10+ units are quoted separately by our sales team."
+    a: "Single units are available for most MS, GI, FRP, and steel security cabins — the 6 ft × 6 ft MS cabin is sold online, and your written quotation confirms the size, fittings and price of any other cabin. PVC cabins may have minimum order quantity requirements (e.g., 5 units). Bulk orders of 10+ units are quoted separately by our sales team."
   },
 ];
 
@@ -111,15 +111,15 @@ export function SecurityCabinContent() {
             <p>
               A portable security guard cabin serves as a compact shelter for guards stationed at residential gates, industrial entrances, and commercial complexes. These cabins are designed for single or two-person operations with quick deployment capabilities.
             </p>
-            <h4 className="font-semibold text-foreground">Standard sizes available:</h4>
+            <h4 className="font-semibold text-foreground">Guard-cabin sizes:</h4>
             <ul className="list-disc list-inside space-y-1 text-sm">
-              <li>4' × 4' × 8' (compact single-guard)</li>
-              <li>4' × 6' × 8.5' (two-person use)</li>
-              <li>6' × 6' × 8.5' (enhanced space)</li>
+              <li>4' × 4' × 8' (compact single-guard, made to order)</li>
+              <li>4' × 6' × 8.5' (two-person use, made to order)</li>
+              <li>6' × 6' (enhanced space — the MS cabin sold online on this page)</li>
               <li>Custom sizes on request</li>
             </ul>
             <p className="text-sm bg-primary/5 rounded-lg p-3 border border-primary/20">
-              <strong className="text-foreground">Pricing:</strong> The cabin sold on this page is priced at the amount shown above, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode.
+              <strong className="text-foreground">Pricing:</strong> The 6 ft × 6 ft MS cabin with PUF insulation is sold online at the price shown above, inclusive of 18% GST; transport to your delivery location and optional installation are added at checkout. Other sizes, builds and fittings are priced in your written quotation.
             </p>
           </div>
           <div className="space-y-4">
@@ -168,7 +168,7 @@ export function SecurityCabinContent() {
             </p>
           </div>
           <div>
-            <h4 className="font-semibold text-foreground mb-3">Optional add-ons:</h4>
+            <h4 className="font-semibold text-foreground mb-3">Optional add-ons (quoted separately):</h4>
             <ul className="space-y-2">
               {[
                 "Split AC cut-outs with drainage provision",
@@ -208,7 +208,7 @@ export function SecurityCabinContent() {
               <li>Single FRP or metal door</li>
             </ul>
             <p className="text-sm bg-primary/5 rounded-lg p-3 border border-primary/20">
-              <strong className="text-foreground">Note:</strong> GI cabins in 6' × 4' and larger 8' × 6' formats are built to order and quoted separately from the unit listed on this page.
+              <strong className="text-foreground">Note:</strong> GI cabins in 6' × 4' and larger 8' × 6' formats are built to order and quoted to your specification.
             </p>
           </div>
           <figure>
@@ -279,7 +279,7 @@ export function SecurityCabinContent() {
                 <li>6' × 4' cabin with 60mm wall thickness for better insulation</li>
               </ul>
               <p className="text-sm bg-primary/5 rounded-lg p-3 border border-primary/20 mt-3">
-                <strong className="text-foreground">Note:</strong> Single-guard MS sizes other than the unit listed on this page are made to order and quoted separately.
+                <strong className="text-foreground">Note:</strong> Single-guard MS sizes are made to order and quoted to your specification.
               </p>
             </div>
             <div>
@@ -348,7 +348,7 @@ export function SecurityCabinContent() {
               <li>Pyramid or Kaul style FRP roof</li>
             </ul>
             <p className="text-sm bg-primary/5 rounded-lg p-3 border border-primary/20">
-              <strong className="text-foreground">Note:</strong> FRP and ACP cabins are a different build from the steel cabin listed on this page and are quoted separately.
+              <strong className="text-foreground">Note:</strong> FRP and ACP cabins are a different build from MS steel cabins and are quoted to your specification.
             </p>
           </div>
           <div className="space-y-4 text-muted-foreground leading-relaxed">
@@ -454,12 +454,12 @@ export function SecurityCabinContent() {
           </table>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
-          The security cabin listed on this page is sold at the single price shown above, inclusive of 18% GST. Transport and optional installation are added at checkout from your delivery pincode. Other materials, sizes and custom layouts are quoted separately.
+          The 6 ft × 6 ft MS cabin is sold online at the fixed price shown above. Every other cabin on this page is made to order: its size, fittings and price are confirmed in your written quotation, with transport and optional installation quoted for your delivery location. MS steel, GI, FRP, ACP and PVC builds and custom layouts are all available.
         </p>
         <div className="grid md:grid-cols-2 gap-6">
           <div>
             <h4 className="font-semibold text-foreground mb-2">Lead time:</h4>
-            <p className="text-sm text-muted-foreground">Common sizes bought online are dispatched within 7–15 working days of order confirmation. Fully customised designs and large orders follow the timeline in your written quotation.</p>
+            <p className="text-sm text-muted-foreground">Standard sizes are dispatched within 7–15 working days of order confirmation. Fully customised designs and large orders follow the timeline in your written quotation.</p>
           </div>
           <div>
             <h4 className="font-semibold text-foreground mb-2">Ordering steps (custom cabins):</h4>
@@ -472,7 +472,7 @@ export function SecurityCabinContent() {
               <li>Dispatch and installation guidance</li>
             </ol>
             <p className="mt-2 text-sm text-muted-foreground">
-              The standard cabin listed on this page skips all of that — add it to the cart and pay the full price shown online.
+              Every custom cabin follows these steps: its size, fittings and price are confirmed in your written quotation before fabrication starts.
             </p>
           </div>
         </div>
@@ -536,7 +536,7 @@ export function SecurityCabinContent() {
       <section className="bg-accent/10 rounded-2xl p-8 text-center">
         <h3 className="text-xl font-bold text-foreground mb-2">Ready to Order Your Security Cabin?</h3>
         <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-          Buy online with secure payment — delivery across India. Need a custom size or material? Call or WhatsApp us and we will help you configure the right cabin for your site, or compare every model and price on our{" "}
+          The 6 ft × 6 ft MS cabin can be ordered online above, with delivery across India. For any other size or build, call or WhatsApp us with your site and requirements, and we will confirm the size, fittings and price in a written quotation. You can also compare every model on our{" "}
           <Link href="/products/category/security-cabins" className="font-medium text-accent hover:underline">
             security cabins
           </Link>{" "}

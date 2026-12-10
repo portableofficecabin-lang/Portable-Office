@@ -102,11 +102,15 @@ export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
   "25": "POC-PC-CABPORT", // Custom sizes
   "19": "POC-SOC-MFR", // Custom sizes
   "21": "POC-PC-OFFICE", // Custom sizes
-  "15": "POC-SOC-CSPO", // Custom sizes
-  "26": "POC-SC-SECAB", // Custom sizes
+  // "15" POC-SOC-CSPO left this list 2026-12-08: the owner confirmed it is the 20 ft x 8 ft x 8.5 ft
+  // Standard Site Office Container build, so its card now shows that size at the same price.
+  // "26" POC-SC-SECAB left this list 2026-12-09: the owner priced it as the 6 ft x 6 ft MS cabin, so its
+  // card shows that size at the fixed price with nothing to confirm.
   "24": "POC-LH-WORKER", // Custom sizes
   "22": "POC-LH-STAFF", // Custom sizes
-  "39": "POC-WA-G1", // G+1, 50–500 workers
+  // "39" POC-WA-G1 left this list 2026-12-09: the owner priced it as one 60 ft x 24 ft G+1 block, so its
+  // card shows that size at the fixed price. (The room and bed layout is set out in the written
+  // quotation, which the product page states; the card flag is for size ranges and "Custom sizes".)
 };
 
 /**
@@ -173,7 +177,7 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       image,
       imageAlt: isVerifiedPhoto
         ? (disclosureAlt ?? `Photograph of the ${name}`)
-        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example) of /, "")}` : ""}`,
+        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example|image) of /, "")}` : ""}`,
       imageLabel: isVerifiedPhoto ? undefined : EXAMPLE_LABEL,
     });
   }
