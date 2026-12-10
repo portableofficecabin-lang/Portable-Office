@@ -52,10 +52,6 @@ export interface HeldProductPageMeta {
 
 export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta>> = {
   /* ── Cabins and offices held for photos or configuration ─────────────────────────────────── */
-  "POC-PC-PORTA": {
-    // Website title already set in productPageTitles.ts (kept while the feed hold lasts).
-    descriptionLead: "40 ft x 12 ft MS steel porta cabin with grilled windows, for offices and accommodation.",
-  },
   "POC-CO-GEN": {
     title: "Container Office 25 ft x 14 ft in MS Steel for Project Sites",
     descriptionLead: "25 ft x 14 ft container office in high-tensile MS steel, built for project site offices.",
@@ -65,18 +61,8 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
     title: "MS Container Office Cabin, ISMB Frame, Insulated",
     descriptionLead: "MS container office cabin with an ISMB / ISMC frame and insulated walls, for site offices.",
   },
-  "POC-SC-SECAB": {
-    // Size from the record since 2026-12-09 (owner: the 6 ft x 6 ft MS cabin is the unit sold).
-    title: "Security Guard Cabin 6 ft x 6 ft, MS Steel, PUF Insulated",
-    descriptionLead: "6 ft x 6 ft portable security guard cabin in MS steel with PUF insulation, for gates and watchman posts.",
-  },
-  "POC-VIP-40": {
-    // No size: no quotation on file confirms the record's 40 ft x 14 ft (owner review 2026-12-04). The
-    // owner has since confirmed split AC included and furniture a paid add-on (stated on the page by
-    // #415 and #422); this lead keeps to the frame and panels and names no fitting.
-    title: "VIP Container Office for Executive Site Offices",
-    descriptionLead: "VIP container office for executive site offices, on a heavy-gauge steel frame with insulated panels.",
-  },
+  // POC-PC-PORTA, POC-SC-SECAB and POC-VIP-40 left this list on 2026-12-10 when their feed holds were
+  // lifted (owner's image rule); their website titles now live in productPageTitles.ts like every fed SKU.
 
   /* ── Location container pages (each owns "shipping container" × its own place) ───────────── */
   "POC-SC-KRSH": {

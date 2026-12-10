@@ -25,9 +25,10 @@ import { getProductSEO } from "./productSEO";
  * (2,880 sq ft built-up) at ₹18,70,000 ex-GST (₹22,06,600 incl. 18% GST), priced a little under the
  * competitor's smallest labour-colony block the owner named. The room and bed layout, fittings and
  * installation scope (including crane and stacking) are still set out in the written quotation. It
- * was enquiry-only from 2026-12-08 (#431) while no record stated what the earlier price bought. It
- * stays OUT of the Merchant feed until a camera photograph of that block exists. Changing the price
- * or the configuration means changing this test on purpose, with the owner's decision.
+ * was enquiry-only from 2026-12-08 (#431) while no record stated what the earlier price bought. From
+ * 2026-12-10 it is IN the Merchant feed with its clean labelled render as the product image: the
+ * owner withdrew the camera-photo requirement. Changing the price or the configuration means
+ * changing this test on purpose, with the owner's decision.
  */
 const ID = "39";
 const SKU = "POC-WA-G1";
@@ -61,16 +62,19 @@ describe("Workmen Accommodation (POC-WA-G1) is sold online as one 60 ft x 24 ft 
     expect(commerce.feedTitle).toMatch(/60 ft x 24 ft/);
   });
 
-  it("can be bought online at that one price, passes the commerce gates, and stays out of the Merchant feed until it has a photo", async () => {
+  it("can be bought online at that one price, passes the commerce gates, and is in the Merchant feed with its render", async () => {
     expect(commerce.priceConfirmed).toBe(true);
     expect(isPurchasable(ID)).toBe(true);
     expect(isOutrightSale(ID)).toBe(true);
     expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(true);
-    // The explicit feed exclusion stays, now for its image only (owner, 2026-12-09).
-    expect(feedExclusionFor(SKU)?.category).toBe("image-policy");
-    expect(feedExclusionFor(SKU)?.reason).toMatch(/60 ft x 24 ft G\+1/);
+    // The image hold was lifted on 2026-12-10 (owner's image rule).
+    expect(feedExclusionFor(SKU)).toBeUndefined();
+    expect(product.images).toEqual(["/images/products/workmen-accommodation-g1-main.webp"]);
     const xml = await merchantFeedGET().text();
-    expect(xml).not.toContain(SKU);
+    const item = xml.split("<item>").slice(1).map((c) => c.split("</item>")[0]).find((c) => c.includes(`<g:id>${SKU}</g:id>`));
+    expect(item).toBeTruthy();
+    expect(item).toContain("<g:price>2206600.00 INR</g:price>");
+    expect(item).toContain("/images/products/workmen-accommodation-g1-main.webp");
   });
 
   it("the cart, checkout and Razorpay order route all charge it at the same price", () => {

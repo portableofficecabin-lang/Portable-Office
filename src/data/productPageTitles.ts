@@ -49,6 +49,10 @@ export const PRODUCT_PAGE_TITLES: Readonly<Record<string, string>> = {
   "POC-PT-4UT": "Portable Toilet Block 20ft 4-Unit for Construction Sites",
   "POC-SC-6GD": "Guard Security Cabin 20ft x 10ft with 4-Side Glass Windows",
   "POC-PC-PORTA": "Porta Cabin 40ft x 12ft MS Steel for Offices & Accommodation",
+  // Fed from 2026-12-10 (owner's image rule lifted their holds); titles carried over from heldProductPageMeta.ts.
+  "POC-SC-SECAB": "Security Guard Cabin 6 ft x 6 ft, MS Steel, PUF Insulated",
+  "POC-VIP-40": "VIP Container Office for Executive Site Offices",
+  "POC-WA-G1": "Workmen Accommodation G+1, 60 ft x 24 ft Prefab Block",
   "POC-PH-2BHK": "Family Prefab Home 2BHK Light Gauge Steel",
   "POC-PH-3LUX": "Luxury Prefab Villa G+1 3BHK for Residential Use",
   "POC-LC-PREFAB": "Prefab Labour Colony G+2, 80 ft x 24 ft",
