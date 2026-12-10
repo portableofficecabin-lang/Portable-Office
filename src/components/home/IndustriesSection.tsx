@@ -5,8 +5,10 @@
 // card markup (names, descriptions, chips) is still server-rendered on first paint, so the
 // section's SEO content remains in the raw HTML either way.
 //
-// The photographs are REAL project/product shots from the existing asset library (no stock,
-// no AI). Copy rules (site-wide): no unbacked figures — no project counts or years.
+// The images come from the existing asset library and their sources are NOT verified (several
+// are generated pictures), so the copy offers them as examples, never as real installations or
+// delivered work (see industriesData.ts). Copy rules (site-wide): no unbacked figures — no
+// project counts or years.
 import { Button } from "@/components/ui/button";
 import { WhatsAppGlyph } from "@/components/WhatsAppGlyph";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
@@ -28,7 +30,7 @@ export function IndustriesSection() {
           <p className="text-muted-foreground max-w-2xl">
             Reliable portable cabins and prefabricated structures engineered for commercial,
             industrial and infrastructure projects across India — tap any industry to see
-            real installations.
+            example cabins for that sector.
           </p>
         </div>
 
