@@ -85,14 +85,26 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
     category: "image-policy",
     reason: "only image has an embedded 'MST' logo — supply a clean image of the cabin without it",
   },
-  /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-SC-SECAB (6 ft x 6 ft MS cabin,
-   * clean labelled reference images), POC-VIP-40 (the owner's own five renders, lettering removed in
-   * #438), POC-WA-G1 (60 ft x 24 ft G+1 block, clean labelled render) and POC-PC-PORTA (40 ft x 12 ft,
-   * clean "-v2" renders). Each was held only for lacking a camera photograph of the unit; none of
-   * their images carries text, a logo or a watermark. */
+  /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-VIP-40 (the owner's own five renders,
+   * lettering removed in #438) and POC-PC-PORTA (40 ft x 12 ft, clean "-v2" renders). Each was held
+   * only for lacking a camera photograph of the unit; none of their images carries text, a logo or a
+   * watermark. (POC-SC-SECAB and POC-WA-G1 were released with them and are held again below; POC-VIP-40
+   * and POC-PC-PORTA are held again further down, for image accuracy — #452.) */
+  /* POC-SC-SECAB: fed 2026-12-10 (6c5f235c) as the 6 ft x 6 ft cabin at ₹84,960, then held again the
+   * same day — not for its images but for its PACKAGE (owner, 2026-12-10: restore enquiry-only if the
+   * 6 x 6 ft package, its included fittings and the price are unconfirmed; they are). The page is
+   * enquiry-only (priceConfirmed: false in productCommerce.ts), so feedEligible() refuses it as well;
+   * this entry is the second layer. */
+  "POC-SC-SECAB": {
+    category: "pending-review",
+    reason:
+      "held until the owner confirms in writing the exact sale package — size, included fittings and the "
+      + "GST-inclusive price (owner, 2026-12-10). Then restore priceConfirmed with that package on the page "
+      + "and lift this hold only with Merchant approval",
+  },
 
   /* ── TEMPORARILY HELD AGAIN 2026-12-10: the image does not show the unit sold ──────────────────
-   * Owner's review of the nine offers fed by 6c5f235c (DRAFT, awaiting the owner's approval). The
+   * Owner's review of the nine offers fed by 6c5f235c (#452). The
    * owner's rule stands: a clean render, AI-generated or not, is a valid feed image when it depicts
    * the configuration being sold and the served file keeps any AI metadata it carries. These holds
    * are about PRODUCT ACCURACY, not provenance: Google judges the feed image against the offer it
@@ -101,7 +113,7 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    * indexable and purchasable at the same price with the same images; only the Shopping offer pauses.
    * To lift one: wire in an image of the unit sold (photograph or render), confirm it against the
    * spec, then delete the entry. The other seven of the nine (POC-SC-SECAB, POC-WA-G1 and the five
-   * POC-CO sizes) are handled by the owner's separate enquiry-only draft, not here. */
+   * POC-CO sizes) were made enquiry-only by #453, not here. */
   "POC-PC-PORTA": {
     category: "image-policy",
     reason:
@@ -174,6 +186,24 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "they depict. Two catalogue rows in products.ts also still carry the old ranges "
       + "('Sizes Available: 20ft x 8ft / 40ft x 8ft / Custom', 'Floor Area: 160-320+ sq ft') and "
       + "one unconfirmed 'H 9 ft'; those are owner copy and need the owner's decision.",
+  },
+
+  /* POC-WA-G1 — HELD 2026-08-18 on the fixed-configuration audit, not on images (its render is
+   * clean and representative). The listing does not describe one deliverable thing: "Configuration:
+   * Single-storey & G+1 double-storey modular blocks" and "Capacity Range: 50-500+ workers per
+   * colony", with no built-up area or overall dimension anywhere. One fixed price of ₹23,60,000
+   * cannot honestly cover a 50-worker single-storey block AND a 500-worker G+1 camp. Compare
+   * POC-LC-PREFAB, which solves exactly this by naming a "Priced Configuration" row; do the same
+   * here and it can be released.
+   * Fed 2026-12-10 (6c5f235c) after 1d13bc77 priced one 60 ft x 24 ft G+1 block; held again the
+   * same day with the page back to enquiry-only (priceConfirmed: false, so feedEligible() refuses it
+   * too) until the owner confirms the configuration, what it includes and its price. */
+  "POC-WA-G1": {
+    category: "pending-review",
+    reason:
+      "no single priced configuration — spec table offers single-storey OR G+1 for 50 to 500+ "
+      + "workers with no built-up area. State one priced configuration (as POC-LC-PREFAB does) "
+      + "before feeding a fixed price.",
   },
 
   /* Steel Portable Cabin (added 2026-09-04). Its six renders are clean — no baked-in text, logo

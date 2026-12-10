@@ -225,7 +225,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Security Cabin
   "26": {
     title: "Portable Security Guard Cabin | Portable Office Cabin",
-    description: "6 ft x 6 ft MS steel security & guard cabin with PUF insulation for gate & watchman posts, sold online at a fixed price. Other sizes & builds quoted.",
+    description: "MS steel security & guard cabin with PUF insulation for gate & watchman posts, made to order. Size, fittings & price confirmed in your written quotation.",
     keywords: "security cabin, portable security cabin, security guard cabin, watchman cabin, GI security cabin, FRP security cabin, MS security cabin, steel security cabin, portable guard cabin, gate security cabin, toll booth cabin, police booth cabin, security cabin price, security cabin manufacturer India",
   },
   // Cabins in Office
@@ -297,12 +297,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "20ft & 40ft cargo shipping containers in Bangalore & across India. ISO-certified new & used units for storage, freight & office use. Contact us for pricing.",
     keywords: "cargo shipping container for sale Bangalore, buy cargo container India, 20ft shipping container price Bangalore, 40ft cargo container India, ISO shipping container Bangalore, used cargo container for sale, shipping container price India, cargo container manufacturer Bangalore",
   },
-  /* Workmen Accommodation (id 39). `description` is what the Product JSON-LD reads, so it is the same
-   * sentence as the visible description in products.ts (owner, 2026-12-09: one priced 60 ft x 24 ft G+1
-   * configuration; no worker range or camp contents). */
+  /* Workmen Accommodation (id 39). `description` is what the Product JSON-LD and (for this quote-only
+   * SKU) the meta description read, so it is the same sentence as the visible description in
+   * products.ts (owner, 2026-12-08, #431: enquiry-only; no worker range, price or camp contents). */
   "39": {
     title: "Workmen Accommodation – Prefab Labour Colonies",
-    description: "G+1 (two-storey) prefabricated workmen accommodation block, 60 ft × 24 ft (2,880 sq ft built-up), on a modular steel frame, sold online at a fixed price. The room and bed layout, fittings and installation scope, including crane and stacking, are set out in your written quotation.",
+    description: "G+1 (two-storey) prefabricated workmen accommodation on a modular steel frame, supplied on enquiry. The dimensions, room and bed capacity, fittings and installation scope, including crane and stacking, are confirmed in your written quotation.",
     keywords: "workmen accommodation, prefab labour colony, worker housing India, labour camp, prefab dormitory, G+1 worker accommodation, construction site housing, labour hutments, portable camp India",
   },
   "40": {

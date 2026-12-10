@@ -39,6 +39,11 @@ describe("product page titles separate from Shopping titles", () => {
     for (const sku of TEMPORARILY_HELD_KEEP_TITLE) {
       expect({ sku, held: !!feedExclusionFor(sku), hasTitle: !!PRODUCT_PAGE_TITLES[sku] }).toEqual({ sku, held: true, hasTitle: true });
     }
+    // Workmen Accommodation was fed for part of 2026-12-10 and is held again (enquiry-only, as under #431);
+    // its page title is its feed title, as it was then.
+    expect({ held: !!feedExclusionFor("POC-WA-G1"), hasTitle: !!PRODUCT_PAGE_TITLES["POC-WA-G1"] }).toEqual({ held: true, hasTitle: false });
+    // Security Cabin was fed for part of 2026-12-10 and is held again (enquiry-only, package unconfirmed).
+    expect({ held: !!feedExclusionFor("POC-SC-SECAB"), hasTitle: !!PRODUCT_PAGE_TITLES["POC-SC-SECAB"] }).toEqual({ held: true, hasTitle: false });
   });
 
   it("every website title is ≤ 60 characters, has no brand suffix and differs from the feed title", () => {
