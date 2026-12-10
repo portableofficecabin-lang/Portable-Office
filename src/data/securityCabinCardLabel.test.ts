@@ -15,9 +15,10 @@ import { resolveImageUrl } from "../utils/resolveImageUrl";
 /**
  * The Security Cabin (id 26, POC-SC-SECAB) card image is labelled "Illustrative image" (owner,
  * 2026-12-08). The category and /products cards already showed that label; the related-product
- * tiles, the home Featured cards and the promotion-page hero did not, because they label only
- * products with no photograph of the unit sold. getEveryCardImageLabel() closes that gap for this
- * one image and changes nothing for any other product (owner, 2026-12-10).
+ * tiles and the home Featured cards did not (they label only products with no photograph of the unit
+ * sold), and neither did the promotion-page hero or the /marketplace promotion card (no labels at
+ * all). getEveryCardImageLabel() closes that gap for this one image and changes nothing for any
+ * other product (owner, 2026-12-10).
  */
 const CARD_IMAGE = "/images/products/security-cabin-residential-gate.webp";
 
@@ -64,7 +65,8 @@ describe("Security Cabin card image is labelled on every card", () => {
     }
   });
 
-  it("labels the promotion-page hero only where it is the Security Cabin card image", () => {
+  // The promotion-page hero and its /marketplace card both show promotion.imageUrl.
+  it("labels the promotion hero and marketplace card only where it is the Security Cabin card image", () => {
     const withCard = seoPromotions.filter((p) => p.imageUrl === CARD_IMAGE);
     expect(withCard.length).toBeGreaterThan(0);
     for (const p of seoPromotions) {
