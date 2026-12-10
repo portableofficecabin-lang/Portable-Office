@@ -30,7 +30,7 @@ import {
 import { getProductApplication } from "@/data/productApplications";
 import { getCommerce, hasGenuineSalePrice, isPurchasable, offerProductIdFor } from "@/data/productCommerce";
 import { brandRowLabel } from "@/data/productIdentifiers";
-import { getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
+import { builtUpAreaSqFt, getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
 import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
 import { generateProductGroupSchema, productGroupNodeId, variantUrl } from "@/lib/seo/productGroupSchema";
 import { linkParentProductToGroup } from "@/lib/seo/parentVariantNode";
@@ -88,6 +88,7 @@ import { ConstructionIndividualBuildingContent } from "@/components/products/Con
 import { ContainerCafeRestaurantContent } from "@/components/products/ContainerCafeRestaurantContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
+import { ProductEnquirySizes } from "@/components/products/ProductEnquirySizes";
 
 const SITE = "https://portableofficecabin.com";
 
@@ -628,6 +629,15 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   </div>
                   {/* The price above is the final, all-in figure for the item. */}
                   <div className="text-sm text-muted-foreground mt-1">Inclusive of all taxes</div>
+                  {/* A family's parent page sells ONE size (rendersAtParent): name that configuration
+                      beside the price, from the size's own definition (length x width), so the price
+                      can never read as covering the other sizes in the selector above. Today this is
+                      only the Container Office Cabin's 25 ft x 14 ft unit (350 sq ft). */}
+                  {parentRenderedVariant && (
+                    <p className="text-sm font-medium text-foreground mt-2">
+                      {`Price for one ${parentRenderedVariant.sizeLabel} unit (${builtUpAreaSqFt(parentRenderedVariant)} sq ft)`}
+                    </p>
+                  )}
                   {/* Required disclosure and genuinely true: freight is distance-based per
                       src/data/shippingZones.ts and installation is a separate optional line. */}
                   <p className="text-sm text-muted-foreground mt-3">
@@ -796,6 +806,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {/* Site-office pair: the product's OWN section, directly under its Specifications table.
               Renders nothing for any product without an entry in src/data/siteOfficeOwnSections.ts. */}
           <SiteOfficeOwnSection productId={product.id} sharedGuideBelow={rendersSharedSiteOfficeGuide} />
+          {/* Sizes sold apart from the priced configuration in the table above (enquiry only, no ₹).
+              Renders only for products listed in src/data/productEnquirySizes.ts. */}
+          <ProductEnquirySizes productId={product.id} />
           {/* Delivery and installation terms in the HTML, from the checkout constants (deliveryCopy.ts).
               Renders only for PRODUCT_DELIVERY_SECTION_IDS (the 4-unit toilet block). */}
           <ProductDeliveryInstallation productId={product.id} />

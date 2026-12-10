@@ -258,7 +258,7 @@ export const productGalleryNotes: Record<string, string> = {
   "container-cafe-restaurant":
     "The images on this page are concept views and reference images of container cafe designs, not photographs of a completed project.",
   "ms-container-office-cabin":
-    "Reference images. The cabin shown may differ in size and layout from the cabin we quote for you; its outside dimensions and fittings are confirmed in your written quotation.",
+    "Reference images. The cabin shown may differ in size, layout and finish from the 20 ft × 10 ft unit sold on this page; what the unit includes is set out in its specifications.",
   "container-office":
     "Images marked “Reference image” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Location shipping containers (ids 30–34), 2026-12-04 (#414): every image on these pages is a
@@ -282,7 +282,7 @@ export const productGalleryNotes: Record<string, string> = {
   // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
   // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
   "security-cabin":
-    "Your cabin’s size, windows, fittings and finish are confirmed in your written quotation.",
+    "The cabin shown may differ in size, windows, fittings and finish from the 6 ft × 6 ft unit sold on this page; what the unit includes is set out in its specifications.",
   // The images show a wood-finish door, grilled windows and office furniture; the priced build has
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":
