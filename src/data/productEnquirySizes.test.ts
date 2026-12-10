@@ -68,10 +68,9 @@ describe("other sizes", () => {
     expect(existsSync("app/(site)/contact/page.tsx")).toBe(true);
   });
 
-  it("never links a size page, priced or not (an option links only to a product page that sells that size)", () => {
-    // Since 2026-12-09 every published size of the family is owner-priced, so `unpriced` may be empty;
-    // the rule below still holds for any size page.
+  it("never links an unpriced size page (no record that we still offer it)", () => {
     const unpriced = publishedVariants(family).filter((v) => !v.priceConfirmed);
+    expect(unpriced.length).toBeGreaterThan(0);
     for (const id of productIdsWithEnquirySizes()) {
       for (const o of getProductEnquirySizes(id)!.options) {
         expect(o.link.href).not.toMatch(/^\/products\/[^/]+\/[^/]+/);

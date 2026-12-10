@@ -373,63 +373,6 @@ function unpricedContainerOfficeSize(
   };
 }
 
-/**
- * A size the owner PRICED on 2026-12-09.
- *
- * The owner set each of these five sizes a little under the same size on the competitor price
- * ladder they named (samanportable.com, container office cabin, ex-GST, 2026-12-09), as the ONE
- * fixed ex-GST price of that size: the customer pays sellPrice(basePrice) online, and the cart,
- * checkout and Razorpay order all read it from the commerce row this size becomes.
- *
- * What the price does NOT change:
- *   • `merchantEligible` stays false — no photograph of the actual MS steel unit in this size
- *     exists yet (the family's five images show the parent build, held in merchantFeedPolicy.ts
- *     for the same reason), so no feed row until one does;
- *   • `contentComplete` stays false — the page is still the family boilerplate with the
- *     dimensions substituted, so it emits no Offer node, is absent from ProductGroup.hasVariant
- *     and the sitemap, and is noindex until size-specific copy is written. The price and Add
- *     to Cart render on the page regardless (variantIsPurchasable), which is what the owner asked.
- */
-/**
- * The owner-supplied, watermark-free steel container-office renders (public/images/products/
- * container-office-1..5.webp, each labelled "Illustrative example" in productImageCaptions.ts).
- * Under the owner's image rule of 2026-12-10 a clean render of the kind of unit sold is a valid
- * product image, so each priced size takes one of them as its main image and the other four as
- * its gallery. None depicts one exact size, which the label says.
- */
-const CONTAINER_OFFICE_RENDERS = [1, 2, 3, 4, 5].map((n) => `/images/products/container-office-${n}.webp`);
-
-function pricedContainerOfficeSize(
-  lengthFt: number,
-  widthFt: number,
-  baseRupees: number,
-  /** 0-based index into CONTAINER_OFFICE_RENDERS for this size's main image. */
-  mainRender: number,
-): SizeVariant {
-  const mainImage = CONTAINER_OFFICE_RENDERS[mainRender];
-  return {
-    ...unpricedContainerOfficeSize(lengthFt, widthFt),
-    basePricePaise: baseRupees * 100,
-    priceConfirmed: true,
-    // Sold online, so the online door-to-door window applies (same as every purchasable SKU).
-    leadTime: DELIVERY,
-    mainImage,
-    additionalImages: CONTAINER_OFFICE_RENDERS.filter((url) => url !== mainImage),
-    /* RELEASED 2026-12-10. The owner withdrew the camera-photo bar ("dont set anything like real
-     * camera image as i also use the ai images without logo or water mark"), so the clean renders
-     * above are this size's images and it is fed under the family's item_group_id. contentComplete
-     * is true for the same reason the 25 ft x 14 ft size has it: the page carries the family's
-     * owner-written Container Office content with this size's dimensions, price and images, which
-     * is what Google compares the feed item against. */
-    merchantEligible: true,
-    contentComplete: true,
-    note:
-      `Owner-priced 2026-12-09 at ₹${baseRupees.toLocaleString("en-IN")} ex-GST, set a little under the ` +
-      "same size on the competitor ladder the owner named. Sold online and fed from 2026-12-10 with the " +
-      "family's clean steel renders (owner's image rule).",
-  };
-}
-
 export const PRODUCT_FAMILIES: ProductFamily[] = [
   {
     productGroupId: "POC-CO",
@@ -474,11 +417,9 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     categorySlug: "container-offices",
     variesBy: ["https://schema.org/size"],
     variants: [
-      /* Owner, 2026-12-09: the five sizes below are priced (see pricedContainerOfficeSize). The
-       * 25 ft x 14 ft size further down keeps its long-standing owner-verified price untouched. */
-      pricedContainerOfficeSize(10, 10, 138_000, 0),
-      pricedContainerOfficeSize(20, 8, 211_000, 1),
-      pricedContainerOfficeSize(20, 10, 240_000, 2),
+      unpricedContainerOfficeSize(10, 10),
+      unpricedContainerOfficeSize(20, 8),
+      unpricedContainerOfficeSize(20, 10),
       /**
        * ── 25 ft x 14 ft — THE ONE PRICED SIZE, AND IT ALREADY HAS A PAGE ─────────────────
        *
@@ -556,8 +497,8 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
           "x 12 ft unit appears in the catalogue or site copy, so it is not indexed on instruction " +
           "alone. Returns a real 404 until confirmed.",
       }),
-      pricedContainerOfficeSize(30, 10, 345_000, 3),
-      pricedContainerOfficeSize(40, 10, 456_000, 4),
+      unpricedContainerOfficeSize(30, 10),
+      unpricedContainerOfficeSize(40, 10),
     ],
   },
 ];

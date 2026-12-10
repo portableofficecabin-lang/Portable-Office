@@ -260,7 +260,7 @@ export const productGalleryNotes: Record<string, string> = {
   // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
   // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
   "security-cabin":
-    "The cabin shown may differ in size, windows, fittings and finish from the 6 ft × 6 ft unit sold on this page; what the unit includes is set out in its specifications.",
+    "Your cabin’s size, windows, fittings and finish are confirmed in your written quotation.",
   // The renders show a wood-finish door, grilled windows and office furniture; the priced build has
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":

@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products, categories, getProductDetailPath } from "./products";
 import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable } from "./productCommerce";
 import { feedExclusionFor } from "./merchantFeedPolicy";
@@ -10,7 +9,6 @@ import { categoryModels, resolveCategoryLanding } from "./categoryLandings";
 import { portableCabinRangeModels } from "./portableCabinRange";
 import { getProductGalleryNote, productImageAltText } from "./productImageCaptions";
 import { computeTotals } from "@/lib/pricing/orderTotals";
-import { sellPrice } from "@/lib/pricing/gst";
 import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
 import { getProductSEO } from "./productSEO";
@@ -18,28 +16,23 @@ import { getProductSEO } from "./productSEO";
 /**
  * Workmen Accommodation (POC-WA-G1, id 39).
  *
- * Owner brief 2026-12-04: no document supports a BIS, NBC 2016, BOCW Act, EHS/ESG, wind-speed,
- * zinc-coating or seismic claim for this build, so none is made (still enforced below).
+ * Owner brief 2026-12-04: no quotation, floor plan, job card or production record states what the
+ * ₹23,60,000 price bought, and no document supports a BIS, NBC 2016, BOCW Act, EHS/ESG, wind-speed,
+ * zinc-coating or seismic claim for this build.
  *
- * Owner, 2026-12-09: SOLD ONLINE again as ONE priced configuration, a 60 ft × 24 ft G+1 block
- * (2,880 sq ft built-up) at ₹18,70,000 ex-GST (₹22,06,600 incl. 18% GST), priced a little under the
- * competitor's smallest labour-colony block the owner named. The room and bed layout, fittings and
- * installation scope (including crane and stacking) are still set out in the written quotation. It
- * was enquiry-only from 2026-12-08 (#431) while no record stated what the earlier price bought. From
- * 2026-12-10 it is IN the Merchant feed with its clean labelled render as the product image: the
- * owner withdrew the camera-photo requirement. Changing the price or the configuration means
- * changing this test on purpose, with the owner's decision.
+ * Owner, 2026-12-08 (#431): so it is ENQUIRY-ONLY. Nothing may sell it online, emit a price offer for
+ * it, or send it to Merchant Center; the page states that the dimensions, room and bed capacity,
+ * fittings and installation scope (including crane and stacking) are confirmed in the written
+ * quotation. Restoring the sale means changing this test on purpose, together with the verified package.
  */
 const ID = "39";
 const SKU = "POC-WA-G1";
-const BASE = 1870000;
-const CONFIGURATION = "60 ft × 24 ft, Ground + 1 Floor (G+1) — 2,880 sq ft built-up";
 const UNSUPPORTED_CLAIM = /\bBIS\b|\bNBC\b|\bBOCW\b|\bEHS\b|\bESG\b|\d\s*m\/s\b|\bgsm\b|[Ss]eismic/;
 /** Cost-saving and coverage figures no record supports (owner, 2026-12-08): "20–40% lower than RCC", "20+ states". */
 const UNSUPPORTED_FIGURE = /\d+\s*(?:[-–]\s*\d+\s*)?%\s*(?:cost|saving|lower|cheaper)|(?:cheaper|lower) than (?:conventional )?RCC|\d+\s*\+\s*(?:Indian\s+)?states/i;
 const WORKER_RANGE = /50\s*(?:[-–]|to)\s*500/;
-/** Enquiry-only wording that the record and page no longer carry for the block sold online. */
-const ENQUIRY_ONLY = /supplied on enquiry|not sold online|dimensions, room and bed capacity, fittings and installation scope[^.]*are confirmed in your written quotation/i;
+/** Wording that offers an online purchase or a price the buyer could pay. */
+const SALE_WORDING = /buy (?:it |the [^.]* )?online|order online|add to cart|buy now|secure payment|fixed (?:online |GST-inclusive )?price|before you order/i;
 
 const product = products.find((p) => p.id === ID)!;
 const commerce = getCommerce(ID)!;
@@ -48,44 +41,40 @@ const pageSource = readFileSync(join(process.cwd(), "src/components/products/Wor
 const jsonLdDescription = getProductSEO(ID, product.name).description;
 const meta = () => buildProductPageMetadata(product, getProductDetailPath(product));
 
-describe("Workmen Accommodation (POC-WA-G1) is sold online as one 60 ft x 24 ft G+1 block", () => {
-  it("keeps its static commerce identity, at the owner's price and configuration", () => {
+describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
+  it("keeps its static commerce identity and price record", () => {
     expect({ id: commerce.id, sku: commerce.sku, kind: commerce.kind, basePrice: commerce.basePrice }).toEqual({
       id: ID,
       sku: SKU,
       kind: "product",
-      basePrice: BASE,
+      // Kept unchanged so the sale can be restored by one flag, with the verified package.
+      basePrice: 2000000,
     });
-    expect(sellPrice(commerce.basePrice)).toBe(2206600);
     expect(product.sku).toBe(SKU);
-    expect(commerce.size).toBe("60 ft × 24 ft, Ground + 1 Floor (G+1)");
-    expect(commerce.feedTitle).toMatch(/60 ft x 24 ft/);
   });
 
-  it("can be bought online at that one price, passes the commerce gates, and is in the Merchant feed with its render", async () => {
-    expect(commerce.priceConfirmed).toBe(true);
-    expect(isPurchasable(ID)).toBe(true);
-    expect(isOutrightSale(ID)).toBe(true);
-    expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(true);
-    // The image hold was lifted on 2026-12-10 (owner's image rule).
-    expect(feedExclusionFor(SKU)).toBeUndefined();
-    expect(product.images).toEqual(["/images/products/workmen-accommodation-g1-main.webp"]);
-    const xml = await merchantFeedGET().text();
-    const item = xml.split("<item>").slice(1).map((c) => c.split("</item>")[0]).find((c) => c.includes(`<g:id>${SKU}</g:id>`));
-    expect(item).toBeTruthy();
-    expect(item).toContain("<g:price>2206600.00 INR</g:price>");
-    expect(item).toContain("/images/products/workmen-accommodation-g1-main.webp");
+  it("cannot be bought online, priced as a sale, or sent to Merchant Center", () => {
+    expect(commerce.priceConfirmed).toBe(false);
+    expect(isPurchasable(ID)).toBe(false);
+    expect(isOutrightSale(ID)).toBe(false);
+    expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(false);
+    // The explicit feed exclusion stays as a second layer.
+    expect(feedExclusionFor(SKU)).toBeDefined();
   });
 
-  it("the cart, checkout and Razorpay order route all charge it at the same price", () => {
+  it("a stale cart line is never charged: the cart, checkout and Razorpay order route all refuse it", () => {
     // Cart, Checkout and app/api/razorpay/order all price through computeTotals.
     const alone = computeTotals({ items: [{ productId: ID, quantity: 1 }], pincode: "560001" });
-    expect(alone.skipped).toEqual([]);
-    expect(alone.lines.map((l) => [l.productId, l.unitPrice])).toEqual([[ID, 2206600]]);
-    expect(alone.payable).toBe(true);
+    expect(alone.lines).toEqual([]);
+    expect(alone.skipped.map((s) => s.productId)).toEqual([ID]);
+    expect(alone.payable).toBe(false);
+    // Beside a purchasable product the whole order is refused, not silently charged without it.
+    const mixed = computeTotals({ items: [{ productId: "48", quantity: 1 }, { productId: ID, quantity: 1 }], pincode: "560001" });
+    expect(mixed.lines.map((l) => l.productId)).toEqual(["48"]);
+    expect(mixed.payable).toBe(false);
   });
 
-  it("its Product JSON-LD carries one offer at the GST-inclusive price, with the visible description", () => {
+  it("its Product JSON-LD carries no offer, price or availability", () => {
     const ld = generateProductStructuredData({
       id: ID,
       name: commerce.h1Title,
@@ -94,31 +83,24 @@ describe("Workmen Accommodation (POC-WA-G1) is sold online as one 60 ft x 24 ft 
       slug: getProductDetailPath(product).replace(/^\/products\//, ""),
       category: product.category,
     }) as Record<string, unknown>;
-    const offers = (Array.isArray(ld.offers) ? ld.offers[0] : ld.offers) as Record<string, unknown>;
-    expect(offers).toBeTruthy();
-    expect(Number(offers.price)).toBe(2206600);
-    expect(JSON.stringify(ld)).not.toMatch(/2360000|2000000/);
-    // The JSON-LD description is the visible description, word for word.
-    expect(jsonLdDescription).toBe(product.description);
+    expect(ld.offers).toBeUndefined();
+    const text = JSON.stringify(ld);
+    expect(text).not.toMatch(/"price"|InStock|"priceCurrency"|2360000|2000000/);
   });
 
-  it("states the priced configuration, and that the layout, fittings and installation come with the quotation", () => {
+  it("states that dimensions, room and bed capacity, fittings and installation (crane, stacking) come with the quotation", () => {
+    expect(product.description).toMatch(/dimensions, room and bed capacity, fittings and installation scope, including crane and stacking, are confirmed in your written quotation/);
     const specs = Object.fromEntries((product.specifications ?? []).map((s) => [s.label, s.value]));
-    expect((product.specifications ?? [])[0]?.label).toBe("Priced Configuration");
-    expect(specs["Priced Configuration"]).toBe(CONFIGURATION);
-    expect(specs["Dimensions"]).toBe("60 ft × 24 ft (2,880 sq ft built-up)");
-    expect(specs["Floors"]).toBe("G+1 (ground + first floor)");
-    expect(specs["Room & Bed Capacity"]).toBe("Layout and bed count set out in your written quotation");
-    expect(specs["Fittings"]).toBe("Set out in your written quotation");
+    expect(specs["Dimensions"]).toBe("Confirmed in your written quotation");
+    expect(specs["Room & Bed Capacity"]).toBe("Confirmed in your written quotation");
+    expect(specs["Fittings"]).toBe("Confirmed in your written quotation");
     expect(specs["Installation"]).toMatch(/written quotation, including crane and stacking/);
-    expect(product.description).toMatch(/60 ft × 24 ft \(2,880 sq ft built-up\)/);
-    expect(product.description).toMatch(/room and bed layout, fittings and installation scope, including crane and stacking, are set out in your written quotation/);
-    expect(pageSource).toContain("This page lists a 60 ft × 24 ft (2,880 sq ft built-up) G+1 (two-storey) workmen accommodation block");
-    expect(pageSource).toContain("at the fixed price shown above, inclusive of 18% GST");
-    expect(pageSource).toContain("For the 60 ft × 24 ft G+1 block sold on this page, your written quotation sets out the room and bed layout, fittings and installation scope, including crane and stacking of the upper floor");
+    // The page says it twice: in the opening paragraph and in the closing quotation band.
+    expect(pageSource.split("including crane and stacking of the upper floor, are confirmed in your written quotation").length - 1).toBe(1);
+    expect(pageSource).toContain("Your written quotation confirms the dimensions, room and bed capacity, fittings and installation scope, including crane and stacking of the upper floor.");
   });
 
-  it("names no ₹ figure itself and no enquiry-only wording: the one price is the buy box, the cart and the JSON-LD", () => {
+  it("offers no online purchase or price anywhere on its page, record or metadata", () => {
     const m = meta();
     const texts: Record<string, string> = {
       description: product.description,
@@ -127,14 +109,13 @@ describe("Workmen Accommodation (POC-WA-G1) is sold online as one 60 ft x 24 ft 
       features: (product.features ?? []).join(" | "),
       jsonLdDescription,
       metaTitle: String(m.title ?? ""),
+      metaDescription: String(m.description ?? ""),
       page: pageSource,
     };
     for (const [where, text] of Object.entries(texts)) {
-      expect({ where, enquiry: text.match(ENQUIRY_ONLY)?.[0] ?? null, rupee: text.match(/₹\s*[\d,]+/)?.[0] ?? null }).toEqual({ where, enquiry: null, rupee: null });
+      expect({ where, sale: text.match(SALE_WORDING)?.[0] ?? null, rupee: text.match(/₹\s*[\d,]+/)?.[0] ?? null }).toEqual({ where, sale: null, rupee: null });
     }
-    // The meta description carries the commerce price, as for every product sold online.
-    expect(String(m.description)).toContain("22,06,600");
-    // No Buy Now / Add to Cart band in the content: the buy box above it renders the cart buttons.
+    // No Buy Now / Add to Cart band in the content (the buy box switches to WhatsApp + Call by itself).
     expect(pageSource).not.toMatch(/BuyNowCTA|addToCart|useCart/);
   });
 
@@ -176,9 +157,7 @@ describe("Workmen Accommodation (POC-WA-G1) is sold online as one 60 ft x 24 ft 
     }
     // The JSON-LD description (and, for this quote-only SKU, the meta description) is the visible description.
     expect(jsonLdDescription).toBe(product.description);
-    // Purchasable, so the meta description is the commerce line (use, price, delivery, CTA); the size
-    // is shed because the full line would overrun 160 characters.
-    expect(String(m.description)).toContain("Workmen Accommodation for Labour Camps. ₹22,06,600 (incl. GST). Delivery ");
+    expect(String(m.description)).toBe(product.description);
   });
 
   it("puts worker ranges and turnkey camp contents only in the quoted-separately section", () => {
@@ -202,21 +181,17 @@ describe("Workmen Accommodation (POC-WA-G1) is sold online as one 60 ft x 24 ft 
     for (const alt of alts) expect(alt).toMatch(/^Illustrative render of /);
   });
 
-  it("is listed with its fixed price on the G+1 category page and the cabin range, with nothing to confirm", () => {
+  it("is listed without a price on the G+1 category page and the cabin range, and the category copy says so", () => {
     const model = categoryModels("g1-workmen-accommodation", products).find((x) => x.id === ID)!;
-    expect(model.priceLabel).toContain("22,06,600");
+    expect(model.priceLabel).toBeUndefined();
     const card = portableCabinRangeModels(products).find((x) => x.sku === SKU)!;
-    expect({ price: card.price, size: card.size, confirmConfiguration: card.confirmConfiguration }).toEqual({
-      price: 2206600,
-      size: commerce.size,
-      confirmConfiguration: false,
-    });
+    expect({ price: card.price, confirmConfiguration: card.confirmConfiguration }).toEqual({ price: null, confirmConfiguration: false });
 
     const landing = resolveCategoryLanding("g1-workmen-accommodation", products, categories)!;
     const intro = landing.intro.join(" ");
-    expect(intro).not.toContain("Workmen Accommodation is supplied on enquiry");
+    expect(intro).toContain("Workmen Accommodation is supplied on enquiry");
+    expect(intro).not.toMatch(/Both listings are/);
     const faq = landing.faqs.map((f) => f.answer).join(" ");
-    expect(faq).toContain(`Workmen Accommodation is listed as ${commerce.size}`);
-    expect(faq).not.toContain(`Workmen Accommodation is listed as ${commerce.size}, supplied on enquiry`);
+    expect(faq).toContain("Workmen Accommodation is listed as G+1 (two-storey), supplied on enquiry");
   });
 });
