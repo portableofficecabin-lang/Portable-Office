@@ -19,9 +19,9 @@ import { generateProductStructuredData } from "@/lib/seo/structured-data";
  * MS cabin with PUF insulation at ₹72,000 ex-GST (₹84,960 incl. 18% GST), priced a little under the
  * competitor's standard 6x6 ft MS security cabin the owner named. Every other size, build and fitting
  * stays quoted in writing. It was enquiry-only from 2026-12-08 (#430) while no record defined the
- * earlier ₹3,30,400 package. It stays OUT of the Merchant feed until camera photos of the 6 ft × 6 ft
- * cabin exist. Changing the price or the size means changing this test on purpose, with the owner's
- * decision.
+ * earlier ₹3,30,400 package. From 2026-12-10 it is IN the Merchant feed: the owner withdrew the
+ * camera-photo requirement (clean labelled images are valid product images). Changing the price or
+ * the size means changing this test on purpose, with the owner's decision.
  */
 const ID = "26";
 const SKU = "POC-SC-SECAB";
@@ -48,16 +48,18 @@ describe("Security Cabin listing (POC-SC-SECAB) is sold online as the 6 ft x 6 f
     expect(secab.specifications.find((s) => s.label === "Material")?.value).toBe("MS steel with PUF insulation");
   });
 
-  it("can be bought online at that one price, passes the commerce gates, and stays out of the Merchant feed until it has photos", async () => {
+  it("can be bought online at that one price, passes the commerce gates, and is in the Merchant feed at the same price", async () => {
     expect(getCommerce(ID)!.priceConfirmed).toBe(true);
     expect(isPurchasable(ID)).toBe(true);
     expect(isOutrightSale(ID)).toBe(true);
     expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(true);
-    // The explicit feed hold stays, now for its images only (owner, 2026-12-09).
-    expect(feedExclusionFor(SKU)?.category).toBe("image-policy");
-    expect(feedExclusionFor(SKU)?.reason).toMatch(/6 ft x 6 ft/);
+    // The image hold was lifted on 2026-12-10 (owner's image rule).
+    expect(feedExclusionFor(SKU)).toBeUndefined();
     const xml = await merchantFeedGET().text();
-    expect(xml).not.toContain(SKU);
+    const item = xml.split("<item>").slice(1).map((c) => c.split("</item>")[0]).find((c) => c.includes(`<g:id>${SKU}</g:id>`));
+    expect(item).toBeTruthy();
+    expect(item).toContain("<g:price>84960.00 INR</g:price>");
+    expect(item).toContain("/images/products/security-cabin-residential-gate.webp");
   });
 
   it("its structured data is a Product with one offer at the GST-inclusive price", () => {

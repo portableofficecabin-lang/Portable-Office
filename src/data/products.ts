@@ -1892,7 +1892,8 @@ export const products: Product[] = [
       "Complete camps with dormitories, kitchens and toilet blocks quoted to your headcount and site",
       "Pan-India delivery with after-sales expansion and relocation support",
     ],
-    images: [],
+    // Owner's image rule 2026-12-10: the clean labelled render of a G+1 block is the gallery and feed image.
+    images: ["/images/products/workmen-accommodation-g1-main.webp"],
     price: 1870000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
