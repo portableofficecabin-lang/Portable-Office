@@ -90,15 +90,15 @@ export function ShippingContainerNarsapuraContent() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <OptimizedImage
             src={resolveImageUrl(narsapuraYard)}
-            alt="Illustrative image of a container yard lane between stacks of red, blue and green shipping containers"
-            title="Illustrative image: container yard with stacked shipping containers"
+            alt="Reference image of a container yard lane between stacks of red, blue and green shipping containers"
+            title="Reference image: container yard with stacked shipping containers"
             productName="Shipping Container in Narsapura Industrial"
             aspectRatio="16/9"
           />
           <OptimizedImage
             src={resolveImageUrl(narsapuraSite)}
-            alt="Illustrative example of a row of grey container site cabins with lit windows, with site workers in safety vests outside"
-            title="Illustrative example: row of grey container site cabins"
+            alt="Reference image of a row of grey container site cabins with lit windows, with site workers in safety vests outside"
+            title="Reference image: row of grey container site cabins"
             productName="Shipping Container in Narsapura Industrial"
             aspectRatio="16/9"
           />

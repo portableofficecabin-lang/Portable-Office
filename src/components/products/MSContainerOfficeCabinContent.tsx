@@ -195,8 +195,8 @@ export function MSContainerOfficeCabinContent() {
         <div className="overflow-hidden rounded-2xl bg-card shadow-card">
           <OptimizedImage
             src={resolveImageUrl(msContainerOfficeCabinMain)}
-            alt="Illustrative render of a white container office cabin with a door, two windows and a wall-mounted AC unit on a construction site, with engineers reviewing a drawing"
-            title="Illustrative render: container office cabin on a construction site"
+            alt="Reference image of a white container office cabin with a door, two windows and a wall-mounted AC unit on a construction site, with engineers reviewing a drawing"
+            title="Reference image: container office cabin on a construction site"
             productName="MS Container Office Cabin"
             aspectRatio="4/3"
             className="rounded-2xl"

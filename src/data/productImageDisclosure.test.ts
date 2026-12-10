@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, EXAMPLE_LABEL, RENDER_LABEL } from "./productImageDisclosure";
+import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, REFERENCE_IMAGE_LABEL } from "./productImageDisclosure";
 import { getProductBySlug } from "./products";
 import { getImageAltText, getImageLabel, getProductGalleryNote } from "./productImageCaptions";
 import { getFamilyBySlug, publishedVariants, variantAsProduct } from "./productFamilies";
@@ -55,19 +55,21 @@ describe("products with no photograph of the unit sold", () => {
     expect((meta.twitter as { card?: string }).card).toBe("summary_large_image");
   });
 
-  it("its card image carries the visible Illustrative example label", () => {
+  it("its card image carries the visible Reference image badge", () => {
     const disclosure = getCardImageDisclosure("/images/products/container-office-3.webp");
-    expect(disclosure?.label).toBe(EXAMPLE_LABEL);
-    expect(disclosure?.alt).toMatch(/^Illustrative example/);
+    expect(disclosure?.label).toBe(REFERENCE_IMAGE_LABEL);
+    expect(disclosure?.alt).toMatch(/^Reference image of /);
   });
 });
 
 /**
  * VIP Container Office (id 41, POC-VIP-40): built in-house (owner, 2026-12-04). Its gallery shows the
- * owner's own five renders (owner, 2026-12-08), with the "MODU-L" lettering removed, each labelled
- * "Illustrative render". Since 2026-12-10 (owner's image rule: a clean render is a valid product
- * image, no camera photo required) the first render stands as the product image in og:image, the
- * JSON-LD and the feed; the labels and alt text still call it a render, never a photograph.
+ * owner's own five renders (owner, 2026-12-08), with the "MODU-L" lettering removed, each badged
+ * "Reference image": their source is not on record (no metadata, no original with a C2PA or IPTC
+ * record), so under the badge rule (owner, 2026-12-08) they are not "Concept view". Since 2026-12-10
+ * (owner's image rule: a clean render is a valid product image, no camera photo required) the first
+ * render stands as the product image in og:image, the JSON-LD and the feed; the labels and alt text
+ * never call it a photograph.
  */
 describe("VIP Container Office: labelled renders, the first one published as its product image", () => {
   const vip = getProductBySlug("vip-container-office")!;
@@ -94,14 +96,14 @@ describe("VIP Container Office: labelled renders, the first one published as its
     }
   });
 
-  it("every render carries the visible Illustrative render label and says so in its alt text", () => {
+  it("every render carries the visible Reference image label and says so in its alt text", () => {
     for (const image of renders) {
-      expect({ image, label: getImageLabel(image) }).toEqual({ image, label: RENDER_LABEL });
-      expect({ image, says: /^Illustrative render of /.test(getImageAltText(image) ?? "") }).toEqual({ image, says: true });
+      expect({ image, label: getImageLabel(image) }).toEqual({ image, label: REFERENCE_IMAGE_LABEL });
+      expect({ image, says: /^Reference image of /.test(getImageAltText(image) ?? "") }).toEqual({ image, says: true });
       expect({ image, notice: isPhotoNoticeImage(image) }).toEqual({ image, notice: false });
     }
     // The card image (the first render) has the same label on category cards.
-    expect(getCardImageDisclosure(renders[0])?.label).toBe(RENDER_LABEL);
+    expect(getCardImageDisclosure(renders[0])?.label).toBe(REFERENCE_IMAGE_LABEL);
   });
 
   it("the old notice is still recognised as a notice, so its URL keeps accurate alt text", () => {
@@ -117,9 +119,9 @@ describe("VIP Container Office: labelled renders, the first one published as its
     expect(images?.[0]?.url).toBe(`https://portableofficecabin.com${renders[0]}`);
   });
 
-  it("the gallery note says every image is a render and the unit sold may differ", () => {
+  it("the gallery note says every image is a reference image and the unit sold may differ", () => {
     const note = getProductGalleryNote("vip-container-office") ?? "";
-    expect(note).toMatch(/illustrative renders, not photographs/i);
+    expect(note).toMatch(/reference images, not photographs/i);
     expect(note).toMatch(/may differ from the 40 × 14 ft unit/);
     expect(note).not.toMatch(/lettering|MODU-L/i);
   });

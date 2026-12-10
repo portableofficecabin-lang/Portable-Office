@@ -78,8 +78,8 @@ export function ShippingContainerKrishnagiriContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(krishnagiriStorage)}
-            alt="Illustrative example of a shipping container with orange and blue sides, its end open to show the empty interior and timber floor"
-            title="Illustrative example: empty shipping container with its end open"
+            alt="Reference image of a shipping container with orange and blue sides, its end open to show the empty interior and timber floor"
+            title="Reference image: empty shipping container with its end open"
             productName="Shipping Container in Krishnagiri"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -88,8 +88,8 @@ export function ShippingContainerKrishnagiriContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(krishnagiriOffice)}
-            alt="Illustrative example of a blue shipping container with its end open, showing a clean empty interior with a timber floor"
-            title="Illustrative example: blue shipping container, interior and floor"
+            alt="Reference image of a blue shipping container with its end open, showing a clean empty interior with a timber floor"
+            title="Reference image: blue shipping container, interior and floor"
             productName="Shipping Container in Krishnagiri"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -98,8 +98,8 @@ export function ShippingContainerKrishnagiriContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(krishnagiriSite)}
-            alt="Illustrative example of a blue shipping container with its cargo doors closed, in a port container yard"
-            title="Illustrative example: blue shipping container with closed cargo doors"
+            alt="Reference image of a blue shipping container with its cargo doors closed, in a port container yard"
+            title="Reference image: blue shipping container with closed cargo doors"
             productName="Shipping Container in Krishnagiri"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -108,8 +108,8 @@ export function ShippingContainerKrishnagiriContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(krishnagiriYard)}
-            alt="Illustrative example of an orange shipping container with both cargo doors open, in a container yard"
-            title="Illustrative example: orange shipping container with cargo doors open"
+            alt="Reference image of an orange shipping container with both cargo doors open, in a container yard"
+            title="Reference image: orange shipping container with cargo doors open"
             productName="Shipping Container in Krishnagiri"
             className="w-full h-auto"
             aspectRatio="4/3"

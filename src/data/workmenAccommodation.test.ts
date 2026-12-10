@@ -194,12 +194,14 @@ describe("Workmen Accommodation (POC-WA-G1) is sold online as one 60 ft x 24 ft 
     expect({ rangeOutsideCustomSection: WORKER_RANGE.test(outside) }).toEqual({ rangeOutsideCustomSection: false });
   });
 
-  it("labels its renders as illustrative (alts and gallery note)", () => {
-    expect(productImageAltText["workmen-accommodation-g1-main.webp"]).toMatch(/^Illustrative render of /);
-    expect(getProductGalleryNote("workmen-accommodation")).toMatch(/illustrative renders/);
+  // Badge rule (owner, 2026-12-08): no source file or AI record is on file for these renders, so they
+  // are "Reference image" (not "Concept view", and no longer "Illustrative render").
+  it("labels its renders as reference images (alts and gallery note)", () => {
+    expect(productImageAltText["workmen-accommodation-g1-main.webp"]).toMatch(/^Reference image of /);
+    expect(getProductGalleryNote("workmen-accommodation")).toMatch(/reference images/);
     const alts = [...pageSource.matchAll(/alt="([^"]+)"/g)].map((x) => x[1]);
     expect(alts.length).toBe(4);
-    for (const alt of alts) expect(alt).toMatch(/^Illustrative render of /);
+    for (const alt of alts) expect(alt).toMatch(/^Reference image of /);
   });
 
   it("is listed with its fixed price on the G+1 category page and the cabin range, with nothing to confirm", () => {

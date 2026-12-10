@@ -682,7 +682,7 @@ export const products: Product[] = [
     // 2026-12-01 owner decision: the previous five renders showed a dark timber/composite-clad
     // garden module, not an MS steel container office. These owner-supplied steel container-office
     // images show the right construction but a standard container body, not the 25 × 14 ft unit,
-    // so each is labelled "Illustrative example" with a gallery note (productImageCaptions.ts) and
+    // so each is labelled "Reference image" with a gallery note (productImageCaptions.ts) and
     // shown whole (productGalleryFit "contain"), as on the MS Container Office Cabin page. They are
     // not grounds for releasing POC-CO-GEN to the Merchant feed (merchantFeedPolicy.ts): that still
     // needs a photograph of an actual 25 × 14 ft unit.
@@ -1176,7 +1176,7 @@ export const products: Product[] = [
     // The owner's five images (2026-10-19), uncropped: the exterior with the door first, the
     // interior second, then the other exterior views and the roof. The original "MST" render was
     // removed from the gallery on the owner's instruction (it still illustrates the content section).
-    // 2026-12-03 (owner): real photographs, shown as reference photos — "Reference photo" alts and one
+    // 2026-12-03 (owner): shown as reference images (no camera original on record) — "Reference image" alts and one
     // gallery note that the cabin shown may differ in size and layout from the cabin quoted
     // (productImageCaptions.ts); displayed whole (productGalleryFit "contain"). The first image is
     // also the JSON-LD, OG and product-card image. This SKU stays OUT of the Merchant feed
@@ -1392,13 +1392,13 @@ export const products: Product[] = [
       "Pan-India delivery; dispatched within 7–15 working days",
     ],
     /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
-     * The front, side and roof views were supplied by the owner on 2026-12-08; their source files
-     * carry OpenAI (ChatGPT) content credentials, so each is labelled "Illustrative render" and its
+     * The front, rear and roof views were supplied by the owner on 2026-12-08; their source files
+     * carry OpenAI (ChatGPT) content credentials, so each is labelled "Concept view" and its
      * alt text says so (productImageCaptions.ts). */
     images: [
       "/images/products/security-cabin-residential-gate.webp",
       "/images/products/security-cabin-front-elevation.webp",
-      "/images/products/security-cabin-side-elevation.webp",
+      "/images/products/security-cabin-rear-elevation.webp",
       "/images/products/security-cabin-roof-top-view.webp",
     ],
     price: 72000,
@@ -1981,9 +1981,10 @@ export const products: Product[] = [
     ],
     // No photograph of this product exists yet (owner, 2026-12-04). The gallery shows the owner's
     // own five renders (owner, 2026-12-08: "it was our product"), with the "MODU-L" lettering an
-    // earlier edit had put on them removed and nothing else changed. Each is labelled "Illustrative
-    // render" (productImageDisclosure.ts / productImageCaptions.ts), and the gallery note says the
-    // unit sold may differ. The lettered originals stay in public/images/products/
+    // earlier edit had put on them removed and nothing else changed. Each is labelled "Reference
+    // image" (badge rule, owner 2026-12-08: no original with a C2PA or IPTC record is on file;
+    // productImageDisclosure.ts / productImageCaptions.ts), and the gallery note says the unit sold
+    // may differ. The lettered originals stay in public/images/products/
     // vip-container-office/, unused. productImageDisclosure.ts still lists id 41, so no image is
     // published as this product's photo (JSON-LD, og:image, cart thumbnail) until original camera
     // photographs of a finished 40 x 14 ft unit are supplied.

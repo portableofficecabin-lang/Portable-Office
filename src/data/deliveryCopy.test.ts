@@ -18,10 +18,9 @@ import { CATEGORY_LANDING_SLUGS } from "./categoryLandings";
 import {
   CARD_IMAGE_DISCLOSURE,
   CONCEPT_VIEW_LABEL,
-  EXAMPLE_LABEL,
-  IMAGE_LABEL,
-  RENDER_LABEL,
+  REFERENCE_IMAGE_LABEL,
   getCardImageDisclosure,
+  getImageSourceLabel,
   imageFileBasename,
   isPhotoNoticeImage,
 } from "./productImageDisclosure";
@@ -80,10 +79,10 @@ describe("card image disclosure", () => {
   it("strips Next's asset content hash and query strings", () => {
     expect(imageFileBasename("/_next/static/media/standard-site-office-container.3f2a1b9c.webp")).toBe("standard-site-office-container.webp");
     expect(imageFileBasename("/images/products/guard-security-cabin-front.webp?v=2")).toBe("guard-security-cabin-front.webp");
-    expect(getCardImageDisclosure("/_next/static/media/standard-site-office-container.3f2a1b9c.webp")?.label).toBe(RENDER_LABEL);
+    expect(getCardImageDisclosure("/_next/static/media/standard-site-office-container.3f2a1b9c.webp")?.label).toBe(REFERENCE_IMAGE_LABEL);
   });
 
-  it("every listed image exists, renders and examples are labelled and say so, the photograph is not labelled", () => {
+  it("every listed image exists, badged images say so in their alt, the photograph is not badged", () => {
     for (const [file, d] of Object.entries(CARD_IMAGE_DISCLOSURE)) {
       const exists = existsSync(join(ROOT, "public/images/products", file)) || existsSync(join(ROOT, "src/assets/products", file));
       expect({ file, exists }).toEqual({ file, exists: true });
@@ -93,11 +92,10 @@ describe("card image disclosure", () => {
         expect({ file, label: d.label }).toEqual({ file, label: undefined });
         expect({ file, notice: /photographs of the finished unit to follow/i.test(d.alt) && !d.alt.startsWith("Photograph") }).toEqual({ file, notice: true });
       } else if (d.label) {
-        // "Illustrative render" for a generated illustration, "Illustrative example" for an image of a
-        // similar unit (Container Office, 2026-12-01), "Illustrative image" for an image whose source
-        // cannot be verified (Security Cabin, 2026-12-08), "Concept view" for a confirmed AI-generated
-        // image (used 20 ft as-is container, 2026-12-08); the alt text opens with the same words.
-        expect([RENDER_LABEL, EXAMPLE_LABEL, IMAGE_LABEL, CONCEPT_VIEW_LABEL]).toContain(d.label);
+        // "Concept view" for a confirmed AI-generated image, otherwise "Reference image" (source
+        // unverified; owner's badge rule, 2026-12-08); the alt text opens with the same words.
+        expect([CONCEPT_VIEW_LABEL, REFERENCE_IMAGE_LABEL]).toContain(d.label);
+        expect({ file, label: d.label }).toEqual({ file, label: getImageSourceLabel(file) });
         expect({ file, says: d.alt.startsWith(d.label) }).toEqual({ file, says: true });
       } else {
         expect({ file, photo: d.alt.startsWith("Photograph") }).toEqual({ file, photo: true });

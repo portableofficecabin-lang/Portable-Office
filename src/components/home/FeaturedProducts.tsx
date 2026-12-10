@@ -14,7 +14,8 @@ import { ArrowRight, Eye, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAllProductsMerged } from "@/lib/products/server";
 import { getBestProductImage } from "@/data/productImages";
-import { EXAMPLE_LABEL, getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import { getImageSourceLabel, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import { getImageBadge } from "@/data/productImageCaptions";
 import { getProductDetailPath } from "@/data/products";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { getCommerce, isPurchasable } from "@/data/productCommerce";
@@ -88,16 +89,23 @@ export async function FeaturedProducts() {
                   </div>
                 )}
 
-                {/* No photograph of the unit sold (productImageDisclosure.ts): the card image is an
-                    illustrative example or render and says so, with the image's own label when it
-                    has one (e.g. "Illustrative render"). A text-only notice image shows no product,
-                    so it is not labelled as an example. */}
-                {!hasExactProductPhoto(product) &&
-                  !isPhotoNoticeImage(getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku)) && (
-                  <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                    {getCardImageDisclosure(getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku))?.label ?? EXAMPLE_LABEL}
-                  </span>
-                )}
+                {/* The card image carries the badge its product gallery shows (getImageBadge:
+                    "Reference image", or "Concept view" for a confirmed AI-generated image); a product
+                    with no photograph of the unit sold (productImageDisclosure.ts) badges any other
+                    image too. A text-only notice image shows no product, so it carries no badge. */}
+                {(() => {
+                  const cardImage = getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
+                  const badge =
+                    getImageBadge(cardImage) ??
+                    (!hasExactProductPhoto(product) && !isPhotoNoticeImage(cardImage)
+                      ? getImageSourceLabel(cardImage)
+                      : undefined);
+                  return badge ? (
+                    <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
+                      {badge}
+                    </span>
+                  ) : null;
+                })()}
 
                 {/* Product Name on Image — a visual label only. The card's ONE heading is the <h3>
                     below; this used to be a second <h3> with the same text, so every product name

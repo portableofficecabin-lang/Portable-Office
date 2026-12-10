@@ -92,8 +92,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden col-span-2 lg:col-span-2">
           <OptimizedImage
             src={resolveImageUrl(chennaiPort)}
-            alt="Illustrative image of a container port from above, with rows of stacked shipping containers, gantry cranes and trucks on the quay"
-            title="Illustrative image: container port with stacked containers and gantry cranes"
+            alt="Reference image of a container port from above, with rows of stacked shipping containers, gantry cranes and trucks on the quay"
+            title="Reference image: container port with stacked containers and gantry cranes"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="16/9"
@@ -102,8 +102,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(chennaiOffice)}
-            alt="Illustrative example of a white container office with a glass front and a split AC unit, on a construction site"
-            title="Illustrative example: white container office with a glass front"
+            alt="Reference image of a white container office with a glass front and a split AC unit, on a construction site"
+            title="Reference image: white container office with a glass front"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="16/9"
@@ -112,8 +112,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(chennaiYard)}
-            alt="Illustrative example of a blue shipping container with its cargo doors closed, in front of stacked containers"
-            title="Illustrative example: blue shipping container in a container yard"
+            alt="Reference image of a blue shipping container with its cargo doors closed, in front of stacked containers"
+            title="Reference image: blue shipping container in a container yard"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -122,8 +122,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(chennaiWet)}
-            alt="Illustrative example of a blue shipping container with its cargo doors closed, standing on a wet yard surface"
-            title="Illustrative example: blue shipping container on a wet yard"
+            alt="Reference image of a blue shipping container with its cargo doors closed, standing on a wet yard surface"
+            title="Reference image: blue shipping container on a wet yard"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -132,8 +132,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(chennaiDock)}
-            alt="Illustrative example of a blue shipping container with its cargo doors closed, at a port with gantry cranes behind"
-            title="Illustrative example: blue shipping container at a port"
+            alt="Reference image of a blue shipping container with its cargo doors closed, at a port with gantry cranes behind"
+            title="Reference image: blue shipping container at a port"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="4/3"

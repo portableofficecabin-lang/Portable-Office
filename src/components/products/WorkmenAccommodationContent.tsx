@@ -123,8 +123,8 @@ export const WorkmenAccommodationContent = () => {
           <div className="rounded-xl overflow-hidden">
             <OptimizedImage
               src={resolveImageUrl(workmenMain)}
-              alt="Illustrative render of two-storey prefab accommodation blocks with upper walkways and external steps, beside floodlit paving"
-              title="Illustrative render: two-storey prefab accommodation blocks"
+              alt="Reference image of two-storey prefab accommodation blocks with upper walkways and external steps, beside floodlit paving"
+              title="Reference image: two-storey prefab accommodation blocks"
               className="rounded-xl"
               aspectRatio="4/3"
             />
@@ -138,9 +138,9 @@ export const WorkmenAccommodationContent = () => {
           Workmen Accommodation Gallery
         </h2>
         <div className="grid sm:grid-cols-3 gap-4">
-          <OptimizedImage src={resolveImageUrl(workmenDouble)} alt="Illustrative render of a two-storey prefab accommodation block with an external steel staircase, behind temporary site fencing" className="rounded-xl" aspectRatio="4/3" />
-          <OptimizedImage src={resolveImageUrl(workmenModular)} alt="Illustrative render of two-storey prefab units with balconies, an external staircase and a covered upper walkway" className="rounded-xl" aspectRatio="4/3" />
-          <OptimizedImage src={resolveImageUrl(workmenSite)} alt="Illustrative render of a row of two-storey prefab accommodation blocks with blue trim, with workers in safety vests on site" className="rounded-xl" aspectRatio="4/3" />
+          <OptimizedImage src={resolveImageUrl(workmenDouble)} alt="Reference image of a two-storey prefab accommodation block with an external steel staircase, behind temporary site fencing" className="rounded-xl" aspectRatio="4/3" />
+          <OptimizedImage src={resolveImageUrl(workmenModular)} alt="Reference image of two-storey prefab units with balconies, an external staircase and a covered upper walkway" className="rounded-xl" aspectRatio="4/3" />
+          <OptimizedImage src={resolveImageUrl(workmenSite)} alt="Reference image of a row of two-storey prefab accommodation blocks with blue trim, with workers in safety vests on site" className="rounded-xl" aspectRatio="4/3" />
         </div>
       </section>
 

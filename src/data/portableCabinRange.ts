@@ -23,15 +23,16 @@
  * These are range-page display rules only: product pages, commerce records and the feed are unchanged.
  *
  * IMAGES: the product's existing catalogue card image (getBestProductImage, the same image as its
- * category card). Every card carries the visible "Illustrative example" label, EXCEPT a model listed
- * in VERIFIED_MODEL_PHOTOS, whose card image is a recorded photograph of that model. Renders, and
- * photographs of a different or unconfirmed configuration, are always labelled.
+ * category card). Every card carries a visible image badge, EXCEPT a model listed in
+ * VERIFIED_MODEL_PHOTOS, whose card image is a recorded photograph of that model: "Concept view" for
+ * a confirmed AI-generated image, otherwise "Reference image" (productImageDisclosure.ts, owner's
+ * badge rule 2026-12-08). Images of a different or unconfirmed configuration are always badged.
  */
 import type { Product } from "@/data/products";
 import { getProductDetailPath } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
 import { getCommerce, isOutrightSale } from "@/data/productCommerce";
-import { EXAMPLE_LABEL, getCardImageDisclosure, imageFileBasename } from "@/data/productImageDisclosure";
+import { getCardImageDisclosure, getImageSourceLabel, imageFileBasename } from "@/data/productImageDisclosure";
 import { sellPrice } from "@/lib/pricing/gst";
 
 /** The most models a buyer can compare side by side. */
@@ -67,7 +68,7 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
 
 /**
  * Models whose card image is a recorded photograph OF THAT MODEL (id → [file basename, source]).
- * Only these cards are shown without the "Illustrative example" label.
+ * Only these cards are shown without an image badge.
  */
 export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, string]>> = {
   // Container Site Office, 40 ft × 10 ft (POC-CSO-4010): real exterior and interior photographs of the
@@ -140,7 +141,7 @@ export interface RangeModel {
   href: string;
   image: string;
   imageAlt: string;
-  /** "Illustrative example", or undefined for a verified photograph of the model. */
+  /** "Concept view" or "Reference image", or undefined for a recorded photograph of the model. */
   imageLabel?: string;
 }
 
@@ -162,6 +163,7 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
     const isVerifiedPhoto = !!verified && imageFileBasename(image) === verified[0];
     const name = c.h1Title || p.name;
     const disclosureAlt = getCardImageDisclosure(image)?.alt;
+    const sourceLabel = getImageSourceLabel(image);
     const price = isOutrightSale(p.id) ? sellPrice(c.basePrice) : null;
     models.push({
       id: p.id,
@@ -177,8 +179,8 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       image,
       imageAlt: isVerifiedPhoto
         ? (disclosureAlt ?? `Photograph of the ${name}`)
-        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example|image) of /, "")}` : ""}`,
-      imageLabel: isVerifiedPhoto ? undefined : EXAMPLE_LABEL,
+        : `${sourceLabel} for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^(Concept view|Reference image|Illustrative (render|example|image)) of /, "")}` : ""}`,
+      imageLabel: isVerifiedPhoto ? undefined : sourceLabel,
     });
   }
   return models.sort(
