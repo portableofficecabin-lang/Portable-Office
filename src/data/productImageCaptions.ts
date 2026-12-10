@@ -238,7 +238,7 @@ export const productGalleryNotes: Record<string, string> = {
   "container-cafe-restaurant":
     "All images on this page are illustrative renders of container cafe concepts, not photographs of a completed project.",
   "ms-container-office-cabin":
-    "Reference images. The cabin shown may differ in size, layout and finish from the 20 ft × 10 ft unit sold on this page; what the unit includes is set out in its specifications.",
+    "Reference photos. The cabin shown may differ in size and layout from the cabin we quote for you; its outside dimensions and fittings are confirmed in your written quotation.",
   "container-office":
     "Images marked “Illustrative example” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Location shipping containers (ids 30–34), 2026-12-04: every image on these pages is a render.

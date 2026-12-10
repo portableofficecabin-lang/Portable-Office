@@ -290,21 +290,27 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): the owner priced this cabin as the 20 ft x 10 ft
-     * size, a little under the same size on the competitor ladder they named (samanportable.com MS
-     * porta cabin 20x10 ft, ₹2,25,000 ex-GST): ₹2,16,000 ex-GST → ₹2,54,880 incl. 18% GST. That is
-     * the ONE price on the page, in the cart, at checkout and in the JSON-LD offer. It stays OUT of
-     * the Merchant feed (merchantFeedPolicy.ts) until a clean photograph of the actual unit exists.
+     * ENQUIRY-ONLY (owner, restored 2026-12-10, as approved in #426): "Restore online sale for MSCO
+     * later only after I confirm the actual build, fittings and selling price." priceConfirmed is
+     * false, so isPurchasable() and feedEligible() both refuse this SKU: the page shows "Contact us
+     * for pricing" with WhatsApp and Call instead of a price and Add to Cart, its JSON-LD carries no
+     * offer, and the cart and the Razorpay order route (both via computeTotals) refuse to charge for
+     * a stale cart line. No size is stated: the dimensions, fittings, price and delivery are confirmed
+     * in the written quotation.
      *
-     * History: enquiry-only from 2026-12-04 to 2026-12-09 while the outside dimensions and fittings
-     * of the earlier ₹2,83,200 offer were unverified (the 2026-07 "15ft x 10ft" was never confirmed
-     * by a measurement, drawing or quotation, and is not stated anywhere). The size now stated is the
-     * owner's 2026-12-09 decision, taken from the competitor's standard size.
+     * History:
+     * - 2026-07: size pinned as "15ft x 10ft" at ₹2,40,000 ex-GST (₹2,83,200 incl. GST); never
+     *   confirmed by a measurement, drawing or quotation.
+     * - 2026-12-04 (#426): enquiry-only until the outside dimensions and fittings were verified.
+     * - 2026-12-10 (1d13bc77): sold online as "20 ft x 10 ft" at ₹2,16,000 ex-GST (₹2,54,880); that
+     *   size and price were not confirmed for this cabin.
+     * - 2026-12-10: the owner restored the #426 state. basePrice is the #426 record, and it is
+     *   never shown while priceConfirmed is false.
      */
-    id: "20", sku: "POC-CO-MSCO", basePrice: 216000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "20", sku: "POC-CO-MSCO", basePrice: 240000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "MS Container Office Cabin",
-    feedTitle: "MS Container Office Cabin 20 ft x 10 ft ISMB Frame Insulated for Site Offices | Portable Office Cabin",
-    size: "20 ft × 10 ft (200 sq ft)", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
+    feedTitle: "MS Container Office Cabin ISMB Frame Insulated for Site Offices | Portable Office Cabin",
+    size: "", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Container Offices",
   },
   {

@@ -189,7 +189,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // MS Container Office Cabin — INTENT: Mild-steel material variant (heavy-duty)
   "20": {
     title: "MS Container Office Cabin | Portable Office Cabin",
-    description: "Heavy-duty MS (mild steel) container office cabin, 20 ft x 10 ft, with ISMB frame, insulated walls & corrugated cladding. Fixed price, buy online with delivery across India.",
+    description: "Heavy-duty MS (mild steel) container office cabin with ISMB frame, insulated walls & corrugated cladding. Size, fittings & price confirmed in a written quote.",
     keywords: "MS container office cabin, mild steel container office, heavy duty container office cabin, ISMB frame office cabin, corrugated steel office cabin India, MS office cabin price",
   },
   // Office Portable Cabin

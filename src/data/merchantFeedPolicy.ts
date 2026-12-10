@@ -83,10 +83,7 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   },
   "POC-CO-MSCO": {
     category: "image-policy",
-    reason:
-      "priced 2026-12-09 as the 20 ft x 10 ft cabin (owner), but no photograph of that unit: the gallery "
-      + "is reference images and the content image carries an embedded 'MST' logo — supply a clean photo of "
-      + "the 20 ft x 10 ft unit, put it in the gallery, then remove this entry",
+    reason: "only image has an embedded 'MST' logo — supply a clean image of the cabin without it",
   },
   /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-VIP-40 (the owner's own five renders,
    * lettering removed in #438), POC-WA-G1 (60 ft x 24 ft G+1 block, clean labelled render) and
