@@ -35,7 +35,8 @@
 -- If two quotations already share a number, this stops before changing anything and lists them
 -- (2026-12-10: none).
 --
--- Safe to run more than once: IF NOT EXISTS / ON CONFLICT / CREATE OR REPLACE; counters only move up.
+-- Safe to run more than once (IF NOT EXISTS / ON CONFLICT / CREATE OR REPLACE): a later run changes
+-- nothing. It records numbers saved meanwhile, if any, and leaves the counters where they are.
 -- Needs 20261208170000_quotation_full_document (the document column) applied first.
 -- It must run as one transaction: supabase db push and supabase db query run a file that way. The
 -- first block locks the table, so no other save runs until that transaction ends. The lock is taken
@@ -126,6 +127,9 @@ SELECT DISTINCT ON (k) k, n, id, at
 ON CONFLICT (number_key) DO NOTHING;
 
 -- Each counter starts after the highest <PREFIX>-<digits> number recorded (1000 when there is none).
+-- A counter is set only when it is created. A later run of this file does not move it: a number
+-- typed far ahead (e.g. QTN-9000) must not make the next automatic number jump. Numbers recorded
+-- meanwhile are stepped over by the function anyway.
 -- [0-9], not \d: with production's ICU locale \d also matches other scripts' digits (e.g. ०-९),
 -- which would make the integer cast fail.
 INSERT INTO public.quotation_number_counters (prefix, last_value)
@@ -134,8 +138,7 @@ SELECT p.prefix,
   FROM (VALUES ('QTN'), ('PI'), ('INV'), ('DC')) AS p(prefix)
   LEFT JOIN public.quotation_numbers_used AS u ON u.quotation_number ~ ('^' || p.prefix || '-[0-9]{1,9}$')
  GROUP BY p.prefix
-ON CONFLICT (prefix) DO UPDATE
-   SET last_value = greatest(public.quotation_number_counters.last_value, EXCLUDED.last_value);
+ON CONFLICT (prefix) DO NOTHING;
 
 CREATE OR REPLACE FUNCTION public.generate_quotation_number()
  RETURNS trigger
