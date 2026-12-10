@@ -25,15 +25,19 @@ const productFor = (sku: string) => {
 describe("product page titles separate from Shopping titles", () => {
   const entries = Object.entries(PRODUCT_PAGE_TITLES);
 
-  // The Porta Cabin exception of 2026-12-02 (a title kept while its feed hold lasted) ended on
-  // 2026-12-10, when the owner's image rule lifted the hold and the SKU is fed again.
-  it("only feed-eligible SKUs get a separate website title", () => {
+  // Two SKUs fed on 2026-12-10 (6c5f235c) are held again by the owner's review of those nine
+  // offers, because their images show a smaller unit than the one sold. The hold is TEMPORARY and
+  // feed-only, so each keeps its website title and the page does not change while it lasts (the
+  // same exception the Porta Cabin had from 2026-12-02 to 2026-12-10). No other held SKU may have one.
+  const TEMPORARILY_HELD_KEEP_TITLE = ["POC-PC-PORTA", "POC-VIP-40"];
+  it("only feed-eligible SKUs get a separate website title, apart from the two temporary holds", () => {
     expect(entries.length).toBeGreaterThan(0);
     for (const [sku] of entries) {
+      if (TEMPORARILY_HELD_KEEP_TITLE.includes(sku)) continue;
       expect({ sku, fed: fedSkus.has(sku) }).toEqual({ sku, fed: true });
     }
-    for (const sku of ["POC-PC-PORTA", "POC-SC-SECAB", "POC-VIP-40", "POC-WA-G1"]) {
-      expect({ sku, held: !!feedExclusionFor(sku), hasTitle: !!PRODUCT_PAGE_TITLES[sku] }).toEqual({ sku, held: false, hasTitle: true });
+    for (const sku of TEMPORARILY_HELD_KEEP_TITLE) {
+      expect({ sku, held: !!feedExclusionFor(sku), hasTitle: !!PRODUCT_PAGE_TITLES[sku] }).toEqual({ sku, held: true, hasTitle: true });
     }
   });
 

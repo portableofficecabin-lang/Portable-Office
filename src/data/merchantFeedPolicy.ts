@@ -91,6 +91,32 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    * clean "-v2" renders). Each was held only for lacking a camera photograph of the unit; none of
    * their images carries text, a logo or a watermark. */
 
+  /* ── TEMPORARILY HELD AGAIN 2026-12-10: the image does not show the unit sold ──────────────────
+   * Owner's review of the nine offers fed by 6c5f235c (DRAFT, awaiting the owner's approval). The
+   * owner's rule stands: a clean render, AI-generated or not, is a valid feed image when it depicts
+   * the configuration being sold and the served file keeps any AI metadata it carries. These holds
+   * are about PRODUCT ACCURACY, not provenance: Google judges the feed image against the offer it
+   * advertises, and each image below shows a smaller unit than the one this SKU sells. Sizes are
+   * scaled from a 7 ft door or an 8.5 ft wall in each image. Feed-only: each page stays live,
+   * indexable and purchasable at the same price with the same images; only the Shopping offer pauses.
+   * To lift one: wire in an image of the unit sold (photograph or render), confirm it against the
+   * spec, then delete the entry. The other seven of the nine (POC-SC-SECAB, POC-WA-G1 and the five
+   * POC-CO sizes) are handled by the owner's separate enquiry-only draft, not here. */
+  "POC-PC-PORTA": {
+    category: "image-policy",
+    reason:
+      "every image shows a glazed garden studio about 22-26 ft wide (flat roof, full-height glazing "
+      + "without grills, furnished bedroom and kitchen), not the 40 ft x 12 ft x 9 ft MS cabin sold "
+      + "(sloped PPGI roof, grilled windows). The four AI concept views on the reference-photos branch "
+      + "show a cabin about 27-28 ft long. Supply an image of a 40 ft x 12 ft unit, then remove this entry",
+  },
+  "POC-VIP-40": {
+    category: "image-policy",
+    reason:
+      "all five renders show one converted 20 ft shipping container, not the 40 ft x 14 ft x 9 ft unit "
+      + "sold. Supply an image of a 40 ft x 14 ft unit, then remove this entry",
+  },
+
   /* ── Not a Shopping product ──────────────────────────────────────────────────────────────── */
   "POC-SC-RENT": {
     category: "not-a-product",
