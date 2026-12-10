@@ -1150,19 +1150,19 @@ export const products: Product[] = [
     description: "Purpose-built MS container office cabin for Indian projects with insulated walls, office-ready electricals, strong mild steel construction, and quick relocation for site offices, industrial blocks, schools, and petrol bunks.",
     shortDescription: "Purpose-built mild steel office cabin for fast deployment and repeat relocation",
     specifications: [
-      // Owner, 2026-12-09: priced as the 20 ft x 10 ft size (productCommerce.ts). The generic "Popular
-      // Sizes" list (10x10 to 10x40 ft) stays out: one size, one price.
-      { label: "Size", value: "20 ft × 10 ft (200 sq ft built-up)" },
+      // Owner, 2026-12-04 (#426), restored 2026-12-10: the generic "Popular Sizes" list (10x10 to 10x40 ft)
+      // is replaced while this listing is enquiry-only: no size is stated until the actual build is confirmed.
+      { label: "Sizes", value: "Dimensions confirmed in your quotation." },
       { label: "Frame", value: "Heavy-duty MS sections using ISMB / ISMC profiles" },
       { label: "Walls", value: "MS or GI corrugated sheets with 40–60 mm insulation" },
       { label: "Roof", value: "Sloped double-skin roof with waterproof coating" },
       { label: "Flooring", value: "MS chequered base with 18 mm marine plywood and vinyl finish" },
       { label: "Electrical", value: "Concealed copper wiring, MCB board, LED lights, sockets, AC points" },
       { label: "Openings", value: "Powder-coated steel or aluminium windows with safety grills" },
-      // Owner, 2026-12-09: the 20 ft x 10 ft cabin built to the rows above is the unit sold at the
-      // listed price. Other sizes and layouts are quoted; the 15ft x 10ft once pinned in 2026-07 was
-      // never confirmed and is not stated anywhere.
-      { label: "Configuration", value: "20 ft × 10 ft cabin built to the specifications above, at the listed price; other sizes and layouts quoted separately" },
+      // Owner, 2026-12-04 (#426), restored 2026-12-10: enquiry-only until the actual build, fittings and
+      // selling price are confirmed (productCommerce.ts). Neither the 15ft x 10ft pinned in 2026-07 nor the
+      // 20 ft x 10 ft stated on 2026-12-10 is confirmed for this cabin, so no size is stated here.
+      { label: "Configuration", value: "Size and fittings confirmed in your written quotation" },
     ],
     features: [
       // Owner, 2026-12-04 (#426): no fittings are stated as included until they are verified.
@@ -1189,7 +1189,7 @@ export const products: Product[] = [
       "/images/products/ms-container-office-cabin/container-office-cabin-exterior-long-side-example.webp",
       "/images/products/ms-container-office-cabin/container-office-cabin-roof-aerial-example.webp",
     ],
-    price: 216000,
+    price: 240000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
     inStock: true,

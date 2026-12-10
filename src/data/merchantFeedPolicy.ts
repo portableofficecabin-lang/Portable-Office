@@ -78,10 +78,7 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   },
   "POC-CO-MSCO": {
     category: "image-policy",
-    reason:
-      "priced 2026-12-09 as the 20 ft x 10 ft cabin (owner), but no photograph of that unit: the gallery "
-      + "is reference images and the content image carries an embedded 'MST' logo — supply a clean photo of "
-      + "the 20 ft x 10 ft unit, put it in the gallery, then remove this entry",
+    reason: "only image has an embedded 'MST' logo — supply a clean photo",
   },
   /* POC-SC-SECAB: sold online again from 2026-12-09 as the 6 ft x 6 ft MS cabin at ₹72,000 ex-GST
    * (owner; productCommerce.ts). Held here for its IMAGES: the gallery is reference images and concept
