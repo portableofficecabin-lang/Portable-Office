@@ -93,10 +93,11 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     ]);
     // Construction Site Portable Office left the list 2026-12-08 (#435): its size is now the stated
     // 20 ft x 8 ft x 8.5 ft build, not "Custom sizes".
-    // Security Cabin and Workmen Accommodation left the list 2026-12-09: the owner priced them as one
-    // size each (6 ft x 6 ft; 60 ft x 24 ft G+1), so their cards show that size at the fixed price.
+    // Workmen Accommodation left the list 2026-12-09: the owner priced it as one size (60 ft x 24 ft
+    // G+1), so its card shows that size at the fixed price. Security Cabin is enquiry-only again from
+    // 2026-12-10: listed in CONFIRM_CONFIGURATION but priced on quotation, so not flagged.
     const secab = models.find((m) => m.sku === "POC-SC-SECAB")!;
-    expect({ price: secab.price, size: secab.size, confirmConfiguration: secab.confirmConfiguration }).toEqual({ price: 84960, size: "6 ft × 6 ft", confirmConfiguration: false });
+    expect({ price: secab.price, confirmConfiguration: secab.confirmConfiguration }).toEqual({ price: null, confirmConfiguration: false });
     const waG1 = models.find((m) => m.sku === "POC-WA-G1")!;
     expect({ price: waG1.price, size: waG1.size, confirmConfiguration: waG1.confirmConfiguration }).toEqual({ price: 2206600, size: "60 ft × 24 ft, Ground + 1 Floor (G+1)", confirmConfiguration: false });
     for (const m of models.filter((x) => x.confirmConfiguration)) {
@@ -119,8 +120,9 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       const expected = isOutrightSale(m.id) ? sellPrice(c.basePrice) : null;
       expect({ sku: m.sku, price: m.price }).toEqual({ sku: m.sku, price: expected });
     }
-    // Security Cabin and Workmen Accommodation are sold online again from 2026-12-09 (owner-priced).
-    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-CCR-CUSTOM"]);
+    // Workmen Accommodation is sold online from 2026-12-09 (owner-priced); Security Cabin is
+    // enquiry-only again from 2026-12-10 (package unconfirmed).
+    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM"]);
   });
 
   it("names, sizes and builds come from the commerce record, and each card links to the model's existing page", () => {

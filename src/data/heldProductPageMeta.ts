@@ -61,8 +61,14 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
     title: "MS Container Office Cabin, ISMB Frame, Insulated",
     descriptionLead: "MS container office cabin with an ISMB / ISMC frame and insulated walls, for site offices.",
   },
-  // POC-PC-PORTA, POC-SC-SECAB and POC-VIP-40 left this list on 2026-12-10 when their feed holds were
-  // lifted (owner's image rule); their website titles now live in productPageTitles.ts like every fed SKU.
+  // POC-PC-PORTA and POC-VIP-40 left this list on 2026-12-10 when their feed holds were lifted (owner's
+  // image rule); their website titles now live in productPageTitles.ts like every fed SKU.
+  "POC-SC-SECAB": {
+    // Back on 2026-12-10, enquiry-only again: no size or fitting, because no record or written owner
+    // confirmation defines the package (the 6 ft x 6 ft of 2026-12-09 came from a competitor's cabin).
+    title: "Security Guard Cabin in MS Steel with PUF Insulation",
+    descriptionLead: "Portable security guard cabin in MS steel with PUF insulation, for gates and watchman posts.",
+  },
 
   /* ── Location container pages (each owns "shipping container" × its own place) ───────────── */
   "POC-SC-KRSH": {
