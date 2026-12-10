@@ -959,9 +959,9 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
       "Multi-storey workmen accommodation and labour colony blocks in modular steel. Compare priced " +
       "configurations or send your headcount for a site layout.",
     intro: (f) => {
-      // Only listings that can actually be bought online are described as sold at a fixed price; a
-      // listing without one is named as quoted. The sentence follows isPurchasable() through
-      // CategoryModel.priceLabel (Workmen Accommodation, POC-WA-G1, was quoted 2026-12-08 to 2026-12-09).
+      // Only listings that can actually be bought online are described as sold at a fixed price.
+      // Workmen Accommodation (POC-WA-G1) is enquiry-only from 2026-12-08 (#431), so it is named as
+      // quoted; the sentence follows isPurchasable() through CategoryModel.priceLabel.
       const online = f.models.filter((m) => m.priceLabel !== undefined && !m.rental);
       const quoted = f.models.filter((m) => m.priceLabel === undefined);
       const onlineSentence =
@@ -1043,11 +1043,8 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
           f.models
             .map((m) => `${m.name} is listed as ${m.size}${m.priceLabel === undefined ? ", supplied on enquiry" : ""}`)
             .join("; ") +
-          ". Each product page sets out what its configuration includes" +
-          // Only while some listing in the category is quoted rather than sold online.
-          (f.models.some((m) => m.priceLabel === undefined)
-            ? "; for a listing supplied on enquiry, your written quotation confirms it."
-            : "."),
+          ". Each product page sets out what its configuration includes; for a listing supplied on enquiry, " +
+          "your written quotation confirms it.",
       },
       {
         question: "How many workers can a colony house?",

@@ -1869,39 +1869,38 @@ export const products: Product[] = [
     name: "Workmen Accommodation",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
-    // Owner, 2026-12-09: SOLD ONLINE as ONE priced configuration, a 60 ft × 24 ft G+1 block (2,880 sq ft
-    // built-up), at the fixed price in productCommerce.ts (₹18,70,000 ex-GST, ₹22,06,600 incl. GST). The
-    // room and bed layout, fittings and installation scope (including crane and stacking) are still set
-    // out in the written quotation. No document supports a BIS, NBC 2016, BOCW Act or EHS/ESG claim for
-    // this build, so none is made. Worker ranges, single-storey options and turnkey camp contents are
-    // custom camps, quoted separately on the page (WorkmenAccommodationContent.tsx). Enquiry-only from
-    // 2026-12-08 (#431) to 2026-12-09, while no record stated what the earlier price bought.
-    description: "G+1 (two-storey) prefabricated workmen accommodation block, 60 ft × 24 ft (2,880 sq ft built-up), on a modular steel frame, sold online at a fixed price. The room and bed layout, fittings and installation scope, including crane and stacking, are set out in your written quotation.",
-    shortDescription: "60 ft × 24 ft G+1 prefab workmen accommodation block on a modular steel frame, sold online at a fixed price. Room and bed layout, fittings and installation are set out in your written quotation.",
+    // Owner, 2026-12-08 (#431): ENQUIRY-ONLY (productCommerce.ts). No quotation, floor plan or job card
+    // states what the listed price bought, so the dimensions, room and bed capacity, fittings and
+    // installation scope (including crane and stacking) are confirmed in the written quotation. No
+    // document supports a BIS, NBC 2016, BOCW Act or EHS/ESG claim for this build, so none is made.
+    // Worker ranges, single-storey options and turnkey camp contents are custom camps, quoted
+    // separately on the page (WorkmenAccommodationContent.tsx). price/priceLabel below are the legacy
+    // catalogue figure kept for the admin record; no customer-facing page shows them for this SKU.
+    description: "G+1 (two-storey) prefabricated workmen accommodation on a modular steel frame, supplied on enquiry. The dimensions, room and bed capacity, fittings and installation scope, including crane and stacking, are confirmed in your written quotation.",
+    shortDescription: "G+1 prefab workmen accommodation on a modular steel frame, supplied on enquiry. Size, capacity, fittings and installation are confirmed in your written quotation.",
     specifications: [
-      // First row on purpose: this is the configuration the price on the page covers.
-      { label: "Priced Configuration", value: "60 ft × 24 ft, Ground + 1 Floor (G+1) — 2,880 sq ft built-up" },
       { label: "Floors", value: "G+1 (ground + first floor)" },
       { label: "Frame", value: "Modular steel frame" },
-      { label: "Dimensions", value: "60 ft × 24 ft (2,880 sq ft built-up)" },
-      { label: "Room & Bed Capacity", value: "Layout and bed count set out in your written quotation" },
-      { label: "Fittings", value: "Set out in your written quotation" },
+      { label: "Dimensions", value: "Confirmed in your written quotation" },
+      { label: "Room & Bed Capacity", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
       { label: "Wall/Roof Panel Options", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
       { label: "Insulation Options", value: "40–60 mm PUF for hot and coastal climates" },
       { label: "Installation", value: "Scope confirmed in your written quotation, including crane and stacking of the upper floor" },
     ],
     features: [
       "G+1 double-storey modular accommodation for land-constrained urban sites and metro rail projects",
-      "60 ft × 24 ft G+1 block sold online at a fixed price; room and bed layout, fittings and installation scope (including crane and stacking) set out in your written quotation",
+      "Dimensions, room and bed capacity, fittings and installation scope (including crane and stacking) confirmed in your written quotation",
       "40–60 mm PUF insulation options for hot Rajasthan or coastal Chennai/Mumbai climates",
       "Relocatable: entire colonies can be moved to new project sites",
       "Complete camps with dormitories, kitchens and toilet blocks quoted to your headcount and site",
       "Pan-India delivery with after-sales expansion and relocation support",
     ],
-    // Owner's image rule 2026-12-10: the clean labelled render of a G+1 block is the gallery and feed image.
+    // Owner's image rule 2026-12-10: the clean labelled render of a G+1 block is the gallery image (added
+    // 2026-12-10, kept while the listing is enquiry-only; it is no longer in the feed).
     images: ["/images/products/workmen-accommodation-g1-main.webp"],
-    price: 1870000,
-    priceLabel: "Basic Price (GST, Transport & Installation Extra)",
+    price: 2000000,
+    priceLabel: "Starting Price (GST & Transport Extra)",
     featured: true,
     inStock: true,
   },

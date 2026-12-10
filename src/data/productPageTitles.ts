@@ -50,10 +50,9 @@ export const PRODUCT_PAGE_TITLES: Readonly<Record<string, string>> = {
   "POC-SC-6GD": "Guard Security Cabin 20ft x 10ft with 4-Side Glass Windows",
   "POC-PC-PORTA": "Porta Cabin 40ft x 12ft MS Steel for Offices & Accommodation",
   // Fed from 2026-12-10 (owner's image rule lifted their holds); titles carried over from heldProductPageMeta.ts.
-  // (POC-SC-SECAB was here for part of 2026-12-10; it is enquiry-only and held again, so its title is
-  // back in heldProductPageMeta.ts.)
+  // (POC-SC-SECAB and POC-WA-G1 were here for part of 2026-12-10; both are enquiry-only and held again.
+  // SECAB's title is back in heldProductPageMeta.ts; WA-G1's page title is its feed title, as under #431.)
   "POC-VIP-40": "VIP Container Office for Executive Site Offices",
-  "POC-WA-G1": "Workmen Accommodation G+1, 60 ft x 24 ft Prefab Block",
   "POC-PH-2BHK": "Family Prefab Home 2BHK Light Gauge Steel",
   "POC-PH-3LUX": "Luxury Prefab Villa G+1 3BHK for Residential Use",
   "POC-LC-PREFAB": "Prefab Labour Colony G+2, 80 ft x 24 ft",

@@ -605,24 +605,31 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): priced as ONE configuration, a 60 ft x 24 ft G+1 block
-     * (2,880 sq ft built-up), a little under the competitor's smallest labour-colony block the owner
-     * named (samanportable.com 60x24 ft G+1 at ₹675/sq ft = ₹19,44,000 ex-GST): ₹18,70,000 ex-GST →
-     * ₹22,06,600 incl. 18% GST. That is the ONE price on the page, in the cart, at checkout and in the
-     * JSON-LD offer. The room and bed layout, fittings and installation scope (crane and stacking of
-     * the upper floor) are still set out in the written quotation. "50–500 workers" and the other
-     * floor options are custom camps, quoted separately (WorkmenAccommodationContent.tsx). Stays in
-     * FEED_EXCLUSIONS (merchantFeedPolicy.ts) until a camera photograph of that build exists.
+     * ENQUIRY-ONLY (owner, 2026-12-08, PR #431; restored 2026-12-10): no quotation, floor plan, job card or production
+     * record states what the ₹23,60,000 offer bought, so priceConfirmed is false. isPurchasable() and
+     * feedEligible() both refuse this SKU: the page shows "Contact us for pricing" and the WhatsApp /
+     * Call enquiry buttons instead of a price, Buy Now and Add to Cart; its Product JSON-LD carries no
+     * offer; and the cart, checkout and Razorpay order route (all via computeTotals) refuse to charge
+     * for a stale cart line. The outside dimensions, room and bed capacity, fittings and installation
+     * scope (including crane and stacking of the upper floor) are confirmed in the written quotation.
+     * It also stays in FEED_EXCLUSIONS (merchantFeedPolicy.ts).
      *
-     * History: enquiry-only from 2026-12-08 (PR #431) to 2026-12-09, because no quotation, floor plan,
-     * job card or production record stated what the earlier ₹23,60,000 offer bought.
+     * basePrice is kept so the sale can be restored by setting priceConfirmed back to true, but only
+     * with the verified package: outside L × W × H, floors, rooms and beds, inclusions and a camera
+     * photograph of that build. "50–500 workers" and the other floor options are custom camps, quoted
+     * separately (WorkmenAccommodationContent.tsx).
+     *
+     * History: sold online from 2026-12-09 (1d13bc77) as a 60 ft x 24 ft G+1 block at ₹18,70,000 ex-GST,
+     * a size and price set a little under a competitor's block with no record of what it includes, and
+     * fed from 2026-12-10 (6c5f235c). Restored to enquiry-only on 2026-12-10 (owner: make the seven
+     * offers priced by 1d13bc77 enquiry-only and take them out of the feed until confirmed).
      */
-    id: "39", sku: "POC-WA-G1", basePrice: 1870000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Workmen Accommodation",
-    feedTitle: "G+1 Prefab Workmen Accommodation 60 ft x 24 ft, Modular Steel Frame | Portable Office Cabin",
-    size: "60 ft × 24 ft, Ground + 1 Floor (G+1)", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    feedTitle: "G+1 Prefab Workmen Accommodation, Modular Steel Frame | Portable Office Cabin",
+    size: "G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
-    note: "Owner-priced 2026-12-09 as the 60 ft x 24 ft G+1 block at ₹18,70,000 ex-GST, a little under the competitor block the owner named. Enquiry-only from 2026-12-08 (#431) to 2026-12-09 while no record stated what the earlier ₹20,00,000 + GST bought.",
+    note: "Enquiry-only from 2026-12-08 (#431). ₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became a fixed online price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
   },
   {
     // ₹42,00,000 ex-GST → ₹49,56,000 incl. 18% GST for the stated 80ft × 24ft G+2 configuration.

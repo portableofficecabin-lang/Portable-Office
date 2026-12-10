@@ -93,13 +93,13 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     ]);
     // Construction Site Portable Office left the list 2026-12-08 (#435): its size is now the stated
     // 20 ft x 8 ft x 8.5 ft build, not "Custom sizes".
-    // Workmen Accommodation left the list 2026-12-09: the owner priced it as one size (60 ft x 24 ft
-    // G+1), so its card shows that size at the fixed price. Security Cabin is enquiry-only again from
-    // 2026-12-10: listed in CONFIRM_CONFIGURATION but priced on quotation, so not flagged.
+    // Security Cabin (#430) and Workmen Accommodation (#431) are enquiry-only again from 2026-12-10
+    // (sold online from 2026-12-09 at sizes and prices no record confirms): listed in
+    // CONFIRM_CONFIGURATION but priced on quotation, so not flagged.
     const secab = models.find((m) => m.sku === "POC-SC-SECAB")!;
     expect({ price: secab.price, confirmConfiguration: secab.confirmConfiguration }).toEqual({ price: null, confirmConfiguration: false });
     const waG1 = models.find((m) => m.sku === "POC-WA-G1")!;
-    expect({ price: waG1.price, size: waG1.size, confirmConfiguration: waG1.confirmConfiguration }).toEqual({ price: 2206600, size: "60 ft × 24 ft, Ground + 1 Floor (G+1)", confirmConfiguration: false });
+    expect({ price: waG1.price, confirmConfiguration: waG1.confirmConfiguration }).toEqual({ price: null, confirmConfiguration: false });
     for (const m of models.filter((x) => x.confirmConfiguration)) {
       // The size stays visible (the commerce text), and the price is still the fixed GST-inclusive price.
       expect({ sku: m.sku, size: m.size, fixed: m.price !== null }).toEqual({ sku: m.sku, size: getCommerce(m.id)!.size, fixed: true });
@@ -120,9 +120,8 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       const expected = isOutrightSale(m.id) ? sellPrice(c.basePrice) : null;
       expect({ sku: m.sku, price: m.price }).toEqual({ sku: m.sku, price: expected });
     }
-    // Workmen Accommodation is sold online from 2026-12-09 (owner-priced); Security Cabin is
-    // enquiry-only again from 2026-12-10 (package unconfirmed).
-    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM"]);
+    // Security Cabin and Workmen Accommodation are enquiry-only again from 2026-12-10 (package unconfirmed).
+    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM", "POC-WA-G1"]);
   });
 
   it("names, sizes and builds come from the commerce record, and each card links to the model's existing page", () => {

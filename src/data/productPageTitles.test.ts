@@ -32,9 +32,12 @@ describe("product page titles separate from Shopping titles", () => {
     for (const [sku] of entries) {
       expect({ sku, fed: fedSkus.has(sku) }).toEqual({ sku, fed: true });
     }
-    for (const sku of ["POC-PC-PORTA", "POC-VIP-40", "POC-WA-G1"]) {
+    for (const sku of ["POC-PC-PORTA", "POC-VIP-40"]) {
       expect({ sku, held: !!feedExclusionFor(sku), hasTitle: !!PRODUCT_PAGE_TITLES[sku] }).toEqual({ sku, held: false, hasTitle: true });
     }
+    // Workmen Accommodation was fed for part of 2026-12-10 and is held again (enquiry-only, as under #431);
+    // its page title is its feed title, as it was then.
+    expect({ held: !!feedExclusionFor("POC-WA-G1"), hasTitle: !!PRODUCT_PAGE_TITLES["POC-WA-G1"] }).toEqual({ held: true, hasTitle: false });
     // Security Cabin was fed for part of 2026-12-10 and is held again (enquiry-only, package unconfirmed).
     expect({ held: !!feedExclusionFor("POC-SC-SECAB"), hasTitle: !!PRODUCT_PAGE_TITLES["POC-SC-SECAB"] }).toEqual({ held: true, hasTitle: false });
   });
