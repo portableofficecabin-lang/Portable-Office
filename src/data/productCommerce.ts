@@ -359,21 +359,31 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): priced as the 6 ft x 6 ft MS cabin with PUF
-     * insulation, a little under the competitor's standard 6x6 ft MS security cabin the owner named
-     * (samanportable.com, ₹75,000 ex-GST): ₹72,000 ex-GST → ₹84,960 incl. 18% GST. That is the ONE
-     * price on the page, in the cart, at checkout and in the JSON-LD offer. Other sizes and builds
-     * stay quoted. It stays OUT of the Merchant feed (merchantFeedPolicy.ts) until camera photos of
-     * this cabin exist.
+     * ENQUIRY-ONLY AGAIN FROM 2026-12-10 (owner: "Check whether our records or my written approval
+     * confirm the 6 × 6 ft package, included fittings and ₹84,960 GST-inclusive price. If those
+     * details are unconfirmed, prepare a separate PR to restore enquiry-only"). They are unconfirmed:
+     * 1d13bc77 (2026-12-09) took the 6 ft x 6 ft size and ₹72,000 ex-GST from the competitor's
+     * standard 6x6 ft cabin (samanportable.com, ₹75,000), the owner did not answer the request to
+     * approve that size and price as listed, and no quotation, drawing or job card states what the
+     * cabin includes (the listing said only "Standard cabin as listed"). priceConfirmed is false, so
+     * isPurchasable() and feedEligible() both refuse this SKU: the page shows "Contact us for
+     * pricing" with WhatsApp and Call instead of a price and Add to Cart, its JSON-LD carries no
+     * offer, and a cart line saved earlier is never charged (Cart, Checkout and the Razorpay order
+     * route all price through computeTotals, which refuses it; the buyer removes it and pays for
+     * the rest). It also leaves the Merchant feed (merchantFeedPolicy.ts holds it as well).
      *
-     * History: enquiry-only from 2026-12-08 (#430) to 2026-12-09 because no record defined the
-     * earlier ₹3,30,400 package (the 8 ft x 8 ft rental cabin is a different model). The size and
-     * price now stated are the owner's 2026-12-09 decision.
+     * basePrice keeps the 2026-12-09 figure so the sale can be restored by setting priceConfirmed
+     * back to true, together with the size and included fittings on the page, once the owner
+     * confirms the package in writing.
+     *
+     * History: enquiry-only from 2026-12-08 (#430) because no record defined the earlier ₹3,30,400
+     * package (the 8 ft x 8 ft rental cabin is a different model); sold online as 6 ft x 6 ft at
+     * ₹84,960 incl. GST from 2026-12-09 (1d13bc77) and fed from 2026-12-10 (6c5f235c).
      */
-    id: "26", sku: "POC-SC-SECAB", basePrice: 72000, priceConfirmed: true, kind: "product", inStock: true,
+    id: "26", sku: "POC-SC-SECAB", basePrice: 72000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Security Cabin",
-    feedTitle: "Security Guard Cabin 6 ft x 6 ft MS Steel PUF Insulated for Gate & Watchman Posts | Portable Office Cabin",
-    size: "6 ft × 6 ft", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
+    feedTitle: "Security Guard Cabin MS Steel Insulated for Gate & Watchman Posts | Portable Office Cabin",
+    size: "Custom sizes", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Security Cabins",
   },
   {

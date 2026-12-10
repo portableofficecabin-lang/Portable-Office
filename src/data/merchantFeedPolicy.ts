@@ -85,11 +85,22 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
     category: "image-policy",
     reason: "only image has an embedded 'MST' logo — supply a clean image of the cabin without it",
   },
-  /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-SC-SECAB (6 ft x 6 ft MS cabin,
-   * clean labelled reference images), POC-VIP-40 (the owner's own five renders, lettering removed in
-   * #438), POC-WA-G1 (60 ft x 24 ft G+1 block, clean labelled render) and POC-PC-PORTA (40 ft x 12 ft,
-   * clean "-v2" renders). Each was held only for lacking a camera photograph of the unit; none of
-   * their images carries text, a logo or a watermark. */
+  /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-VIP-40 (the owner's own five renders,
+   * lettering removed in #438), POC-WA-G1 (60 ft x 24 ft G+1 block, clean labelled render) and
+   * POC-PC-PORTA (40 ft x 12 ft, clean "-v2" renders). Each was held only for lacking a camera
+   * photograph of the unit; none of their images carries text, a logo or a watermark. */
+  /* POC-SC-SECAB: fed 2026-12-10 (6c5f235c) as the 6 ft x 6 ft cabin at ₹84,960, then held again the
+   * same day — not for its images but for its PACKAGE (owner, 2026-12-10: restore enquiry-only if the
+   * 6 x 6 ft package, its included fittings and the price are unconfirmed; they are). The page is
+   * enquiry-only (priceConfirmed: false in productCommerce.ts), so feedEligible() refuses it as well;
+   * this entry is the second layer. */
+  "POC-SC-SECAB": {
+    category: "pending-review",
+    reason:
+      "held until the owner confirms in writing the exact sale package — size, included fittings and the "
+      + "GST-inclusive price (owner, 2026-12-10). Then restore priceConfirmed with that package on the page "
+      + "and lift this hold only with Merchant approval",
+  },
 
   /* ── Not a Shopping product ──────────────────────────────────────────────────────────────── */
   "POC-SC-RENT": {
