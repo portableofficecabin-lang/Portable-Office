@@ -85,12 +85,14 @@ describe("held-out product pages: website title and meta description", () => {
 
   it("states no size or fitting for the SKUs whose size and inclusions no quotation confirms (owner review 2026-12-04)", () => {
     const sizeOrFitting = /\d+\s*(ft|feet|')|\bAC\b|air[- ]condition|furnish|furniture/i;
-    // POC-VIP-40 left this list on 2026-12-10 (fed again); its page title is in productPageTitles.ts.
-    for (const sku of ["POC-CO-MSCO"]) {
-      const entry = HELD_PRODUCT_PAGE_META[sku];
-      expect(entry).toBeDefined();
-      for (const text of [entry.title ?? "", entry.descriptionLead]) {
-        expect({ sku, text, sizeOrFitting: sizeOrFitting.test(text) }).toEqual({ sku, text, sizeOrFitting: false });
+    // POC-VIP-40 and POC-CO-MSCO left this list on 2026-12-10 (fed again); their page titles are in
+    // productPageTitles.ts. Nothing is held for an unconfirmed size today; the rule stays for the next one.
+    for (const sku of ["POC-VIP-40", "POC-CO-MSCO"]) expect(HELD_PRODUCT_PAGE_META[sku]).toBeUndefined();
+    for (const [sku, entry] of entries) {
+      if (!/^POC-SC-/.test(sku)) {
+        for (const text of [entry.title ?? "", entry.descriptionLead]) {
+          expect({ sku, text, sizeOrFitting: sizeOrFitting.test(text) }).toEqual({ sku, text, sizeOrFitting: false });
+        }
       }
     }
   });

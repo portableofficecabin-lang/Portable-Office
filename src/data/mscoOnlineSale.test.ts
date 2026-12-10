@@ -16,9 +16,10 @@ import { quoteOnlyDeliveryNote, skusWithQuoteOnlyDeliveryNote } from "./quoteOnl
  * 20 ft × 10 ft cabin at ₹2,16,000 ex-GST (₹2,54,880 incl. 18% GST), priced a little under the same size
  * on the competitor ladder the owner named. It was enquiry-only from 2026-12-04 while the outside
  * dimensions and fittings of the earlier ₹2,83,200 offer were unverified; the 2026-07 "15 × 10 ft" was
- * never confirmed and must still appear nowhere. It stays OUT of the Merchant feed until a clean
- * photograph of the 20 ft × 10 ft unit exists. Changing the price or the size means changing this test
- * on purpose, with the owner's decision.
+ * never confirmed and must still appear nowhere. Since 2026-12-10 it is IN the Merchant feed (owner's
+ * image rule: a clean labelled render is a valid product image), led by its site render with the 'MST'
+ * lettering painted out. Changing the price or the size means changing this test on purpose, with the
+ * owner's decision.
  */
 const ID = "20";
 const SKU = "POC-CO-MSCO";
@@ -53,12 +54,18 @@ describe("MSCO is sold online as the 20 ft x 10 ft cabin (owner, 2026-12-09)", (
     expect(alone.payable).toBe(true);
   });
 
-  it("passes the commerce gates but stays out of the Merchant feed until a photo of the unit exists", async () => {
+  it("is in the Merchant feed at that price, led by the cleaned site render (owner, 2026-12-10)", async () => {
     expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(true);
-    expect(feedExclusionFor(SKU)?.category).toBe("image-policy");
-    expect(feedExclusionFor(SKU)?.reason).toMatch(/20 ft x 10 ft/);
+    expect(feedExclusionFor(SKU)).toBeUndefined();
     const xml = await merchantFeedGET().text();
-    expect(xml).not.toContain(SKU);
+    const start = xml.indexOf(`<g:id>${SKU}</g:id>`);
+    expect(start).toBeGreaterThan(-1);
+    const item = xml.slice(xml.lastIndexOf("<item>", start), xml.indexOf("</item>", start));
+    expect(item).toContain("<g:price>254880.00 INR</g:price>");
+    expect(item).toContain("/images/products/ms-container-office-cabin/container-office-cabin-site-render.webp");
+    expect(products.find((p) => p.id === ID)!.images[0]).toBe(
+      "/images/products/ms-container-office-cabin/container-office-cabin-site-render.webp",
+    );
   });
 
   it("states the 20 ft x 10 ft size, and the unverified 15 x 10 ft size nowhere", () => {

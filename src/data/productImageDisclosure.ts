@@ -119,14 +119,13 @@ export function isPhotoNoticeImage(imageUrl: string | null | undefined): boolean
  * and not as the cart thumbnail. The Merchant feed holds them out separately
  * (merchantFeedPolicy.ts). Keyed by the catalogue id and the SKU, as productImages.ts is.
  *
- * POC-CO-GEN stays listed because its five gallery images show a timber-clad garden module, not the
- * MS steel container office sold; it leaves when a clean image of the right kind of unit is wired in.
- * POC-VIP-40 (id 41) LEFT this list on 2026-12-10: the owner withdrew the camera-photo requirement
- * ("i also use the ai images without logo or water mark"), and its five renders, lettering removed in
- * #438, are clean images of the unit sold. They stay labelled "Illustrative render"; nothing calls
- * them photographs.
+ * EMPTY since 2026-12-10: the owner withdrew the camera-photo requirement ("i also use the ai images
+ * without logo or water mark"), so a clean, labelled render of the unit sold may stand as the product
+ * image. POC-VIP-40 (id 41) left first (its five renders, lettering removed in #438), then
+ * POC-CO-GEN (id 10: five clean steel renders, each labelled "Illustrative example"). The list and
+ * hasExactProductPhoto() stay so a product can be re-listed by adding its id and SKU here.
  */
-const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN"]);
+const NO_EXACT_PRODUCT_PHOTO = new Set<string>([]);
 
 /** False when the product has no photograph of the unit sold, so no image may stand for it. */
 export function hasExactProductPhoto(product: { id: string; sku?: string | null }): boolean {

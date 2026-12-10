@@ -53,6 +53,8 @@ export const PRODUCT_PAGE_TITLES: Readonly<Record<string, string>> = {
   "POC-SC-SECAB": "Security Guard Cabin 6 ft x 6 ft, MS Steel, PUF Insulated",
   "POC-VIP-40": "VIP Container Office for Executive Site Offices",
   "POC-WA-G1": "Workmen Accommodation G+1, 60 ft x 24 ft Prefab Block",
+  "POC-CO-GEN": "Container Office 25 ft x 14 ft in MS Steel for Project Sites",
+  "POC-CO-MSCO": "MS Container Office Cabin, ISMB Frame, Insulated",
   "POC-PH-2BHK": "Family Prefab Home 2BHK Light Gauge Steel",
   "POC-PH-3LUX": "Luxury Prefab Villa G+1 3BHK for Residential Use",
   "POC-LC-PREFAB": "Prefab Labour Colony G+2, 80 ft x 24 ft",

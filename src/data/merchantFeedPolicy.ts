@@ -81,13 +81,11 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "already-submitted id POC-SOC-20ST, which states the same 20 ft x 8 ft x 8.5 ft Corten build at "
       + "basePrice 340000 (₹4,01,200 incl. GST). Keep this entry while both pages are live.",
   },
-  "POC-CO-MSCO": {
-    category: "image-policy",
-    reason:
-      "priced 2026-12-09 as the 20 ft x 10 ft cabin (owner), but no photograph of that unit: the gallery "
-      + "is reference images and the content image carries an embedded 'MST' logo — supply a clean photo of "
-      + "the 20 ft x 10 ft unit, put it in the gallery, then remove this entry",
-  },
+  /* RELEASED 2026-12-10 (owner, same day: "the image is already there u clean the image"): POC-CO-MSCO.
+   * The 'MST' lettering was painted out of its site render (the content image); the cleaned render is
+   * now the first gallery image, so the page lead image, og:image, JSON-LD image and <g:image_link>
+   * are all /images/products/ms-container-office-cabin/container-office-cabin-site-render.webp. It
+   * stays labelled "Illustrative render"; the four reference photos follow it unchanged. */
   /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-SC-SECAB (6 ft x 6 ft MS cabin,
    * clean labelled reference images), POC-VIP-40 (the owner's own five renders, lettering removed in
    * #438), POC-WA-G1 (60 ft x 24 ft G+1 block, clean labelled render) and POC-PC-PORTA (40 ft x 12 ft,
@@ -128,30 +126,11 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    *   POC-MO-CNTR ₹84,00,000 (with an image drop, below)  POC-PMO-165 ₹1,16,00,000
    * Each was checked for: a clean primary photo, a title and description free of any price claim,
    * and a feed image URL that is stable (a public path, not a bundler-hashed asset). */
-  /* POC-CO-GEN — RE-HELD 2026-08-18 after image confirmation.
-   * The five renders are clean (no baked-in text, logo or watermark) but they do not depict the
-   * product as listed: all five show one dark timber/composite-clad module with a fully glazed
-   * front, standing on paving in a landscaped garden. The listing sells a "Container Office
-   * 25ft x 14ft HIGH-TENSILE MS STEEL for Project Sites". Cladding material and setting both
-   * contradict the copy, and Google judges the image against the landing page, not only against
-   * its own image rules. Release once a render of the actual MS steel unit is supplied. */
-  "POC-CO-GEN": {
-    category: "image-policy",
-    reason:
-      "ONE issue remaining (was two). RESOLVED 2026-08-21: the owner confirmed this SKU is the "
-      + "25 ft x 14 ft configuration, and it is now catalogued as that size of the Container Office "
-      + "Cabin family (src/data/productFamilies.ts). Its commerce record states 'Size: 25 ft x 14 ft' "
-      + "with no range and no unconfirmed height, so the old 'the spec table offers a RANGE' blocker "
-      + "is gone. STILL BLOCKING: the images are clean but not product-accurate — all five show a "
-      + "timber/composite-clad garden module, while the listing sells a high-tensile MS steel "
-      + "container office for project sites. Fix: supply a photograph or render of the actual MS "
-      + "steel unit and delete this entry. NOTE public/images/products/container-office-1..5.webp "
-      + "are owner-supplied, watermark-free steel container-office renders that look like the right "
-      + "subject — they are NOT wired in yet because it has not been confirmed which size (if any) "
-      + "they depict. Two catalogue rows in products.ts also still carry the old ranges "
-      + "('Sizes Available: 20ft x 8ft / 40ft x 8ft / Custom', 'Floor Area: 160-320+ sq ft') and "
-      + "one unconfirmed 'H 9 ft'; those are owner copy and need the owner's decision.",
-  },
+  /* POC-CO-GEN — RELEASED 2026-12-10 (owner's image rule, see the header). The hold text written on
+   * 2026-08-18 described a timber garden module, but the gallery wired in since then is the owner's
+   * five clean steel container-office renders (container-office-1..5.webp, each labelled
+   * "Illustrative example"), the same renders that the five priced sizes of the family submit. The
+   * 25 ft x 14 ft parent now submits container-office-3.webp, its card and lead image. */
 
   /* Steel Portable Cabin (added 2026-09-04). Its six renders are clean — no baked-in text, logo
    * or watermark — and its landing copy carries no ₹ figure, so it fails neither of those tests.

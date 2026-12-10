@@ -51,18 +51,9 @@ export interface HeldProductPageMeta {
 }
 
 export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta>> = {
-  /* ── Cabins and offices held for photos or configuration ─────────────────────────────────── */
-  "POC-CO-GEN": {
-    title: "Container Office 25 ft x 14 ft in MS Steel for Project Sites",
-    descriptionLead: "25 ft x 14 ft container office in high-tensile MS steel, built for project site offices.",
-  },
-  "POC-CO-MSCO": {
-    // No size: no quotation on file confirms the record's 15 ft x 10 ft (owner review 2026-12-04).
-    title: "MS Container Office Cabin, ISMB Frame, Insulated",
-    descriptionLead: "MS container office cabin with an ISMB / ISMC frame and insulated walls, for site offices.",
-  },
-  // POC-PC-PORTA, POC-SC-SECAB and POC-VIP-40 left this list on 2026-12-10 when their feed holds were
-  // lifted (owner's image rule); their website titles now live in productPageTitles.ts like every fed SKU.
+  // POC-PC-PORTA, POC-SC-SECAB, POC-VIP-40, POC-CO-GEN and POC-CO-MSCO left this list on 2026-12-10
+  // when their feed holds were lifted (owner's image rule); their website titles now live in
+  // productPageTitles.ts like every fed SKU's.
 
   /* ── Location container pages (each owns "shipping container" × its own place) ───────────── */
   "POC-SC-KRSH": {

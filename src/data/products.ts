@@ -1179,10 +1179,11 @@ export const products: Product[] = [
     // 2026-12-03 (owner): real photographs, shown as reference photos — "Reference photo" alts and one
     // gallery note that the cabin shown may differ in size and layout from the cabin quoted
     // (productImageCaptions.ts); displayed whole (productGalleryFit "contain"). The first image is
-    // also the JSON-LD, OG and product-card image. This SKU stays OUT of the Merchant feed
-    // (merchantFeedPolicy.ts) until the owner confirms the photos show the exact unit sold or
-    // supplies matching photos; releasing it then needs its own Merchant-approved PR.
+    // also the JSON-LD, OG, product-card and Merchant feed image: since 2026-12-10 that is the site
+    // render from the page content (src/assets), with the 'MST' lettering painted out, labelled
+    // "Illustrative render" (owner's image rule, merchantFeedPolicy.ts header).
     images: [
+      "/images/products/ms-container-office-cabin/container-office-cabin-site-render.webp",
       "/images/products/ms-container-office-cabin/container-office-cabin-exterior-door-side-example.webp",
       "/images/products/ms-container-office-cabin/container-office-cabin-interior-wide-example.webp",
       "/images/products/ms-container-office-cabin/container-office-cabin-exterior-end-view-example.webp",

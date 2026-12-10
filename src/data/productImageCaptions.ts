@@ -110,6 +110,9 @@ export const productImageAltText: Record<string, string> = {
   // REFERENCE PHOTOS: not confirmed as the 15 ft x 10 ft unit sold, so each alt says "Reference photo"
   // and names only what is visible (no size, material or included-fitting claims), and one gallery
   // note says the cabin shown may differ. No on-image label. The five full-frame images in the gallery:
+  // The lead image since 2026-12-10: the page's site render with the 'MST' lettering painted out.
+  "container-office-cabin-site-render.webp":
+    "Illustrative render of a white container office cabin with a door, two windows and a wall-mounted AC unit on a construction site, with engineers reviewing a drawing",
   "container-office-cabin-exterior-door-side-example.webp":
     "Reference photo of a white and blue container office cabin with a door and three windows fitted with grilles",
   "container-office-cabin-interior-wide-example.webp":
@@ -198,6 +201,7 @@ export const productImageAltText: Record<string, string> = {
  * disclosure sits on the image itself and not only in its alt text or the gallery note.
  */
 export const productImageLabels: Record<string, string> = {
+  "container-office-cabin-site-render.webp": "Illustrative render",
   "container-office-1.webp": "Illustrative example",
   "container-office-2.webp": "Illustrative example",
   "container-office-3.webp": "Illustrative example",
