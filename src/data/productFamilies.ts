@@ -373,6 +373,38 @@ function unpricedContainerOfficeSize(
   };
 }
 
+/**
+ * A size the owner PRICED on 2026-12-09.
+ *
+ * The owner set each of these five sizes a little under the same size on the competitor price
+ * ladder they named (samanportable.com, container office cabin, ex-GST, 2026-12-09), as the ONE
+ * fixed ex-GST price of that size: the customer pays sellPrice(basePrice) online, and the cart,
+ * checkout and Razorpay order all read it from the commerce row this size becomes.
+ *
+ * What the price does NOT change:
+ *   • `merchantEligible` stays false — no photograph of the actual MS steel unit in this size
+ *     exists yet (the family's five images show the parent build, held in merchantFeedPolicy.ts
+ *     for the same reason), so no feed row until one does;
+ *   • `contentComplete` stays false — the page is still the family boilerplate with the
+ *     dimensions substituted, so it emits no Offer node, is absent from ProductGroup.hasVariant
+ *     and the sitemap, and is noindex until size-specific copy is written. The price and Add
+ *     to Cart render on the page regardless (variantIsPurchasable), which is what the owner asked.
+ */
+function pricedContainerOfficeSize(lengthFt: number, widthFt: number, baseRupees: number): SizeVariant {
+  return {
+    ...unpricedContainerOfficeSize(lengthFt, widthFt),
+    basePricePaise: baseRupees * 100,
+    priceConfirmed: true,
+    // Sold online, so the online door-to-door window applies (same as every purchasable SKU).
+    leadTime: DELIVERY,
+    note:
+      `Owner-priced 2026-12-09 at ₹${baseRupees.toLocaleString("en-IN")} ex-GST, set a little under the ` +
+      "same size on the competitor ladder the owner named. Sold online; still excluded from the Offer " +
+      "node, the sitemap and the Merchant feed until a photograph of the actual unit in this size and " +
+      "size-specific page copy exist.",
+  };
+}
+
 export const PRODUCT_FAMILIES: ProductFamily[] = [
   {
     productGroupId: "POC-CO",
@@ -417,9 +449,11 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     categorySlug: "container-offices",
     variesBy: ["https://schema.org/size"],
     variants: [
-      unpricedContainerOfficeSize(10, 10),
-      unpricedContainerOfficeSize(20, 8),
-      unpricedContainerOfficeSize(20, 10),
+      /* Owner, 2026-12-09: the five sizes below are priced (see pricedContainerOfficeSize). The
+       * 25 ft x 14 ft size further down keeps its long-standing owner-verified price untouched. */
+      pricedContainerOfficeSize(10, 10, 138_000),
+      pricedContainerOfficeSize(20, 8, 211_000),
+      pricedContainerOfficeSize(20, 10, 240_000),
       /**
        * ── 25 ft x 14 ft — THE ONE PRICED SIZE, AND IT ALREADY HAS A PAGE ─────────────────
        *
@@ -497,8 +531,8 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
           "x 12 ft unit appears in the catalogue or site copy, so it is not indexed on instruction " +
           "alone. Returns a real 404 until confirmed.",
       }),
-      unpricedContainerOfficeSize(30, 10),
-      unpricedContainerOfficeSize(40, 10),
+      pricedContainerOfficeSize(30, 10, 345_000),
+      pricedContainerOfficeSize(40, 10, 456_000),
     ],
   },
 ];

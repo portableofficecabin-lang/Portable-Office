@@ -31,12 +31,12 @@ const quickHighlights = [
   "Pan-India transport with hydra crane unloading and fast installation",
 ];
 
-// 2026-12-04 (owner): this listing is ENQUIRY-ONLY until the outside dimensions and fittings of the
-// ₹2,83,200 offer are verified (productCommerce.ts, priceConfirmed: false). Every sentence below that
-// speaks of a price "shown above", buying online or checkout is chosen from this flag, so the page reads
-// correctly in either state and restoring the sale needs no copy hunt. While the sale is live, the price
-// of the unit is the single figure in the header above (inclusive of 18% GST) and no ranges are published
-// here, so the page, the cart and the Merchant Center feed can never disagree.
+// 2026-12-09 (owner): this listing is SOLD ONLINE again as the 20 ft × 10 ft cabin (productCommerce.ts,
+// priceConfirmed: true), after being enquiry-only from 2026-12-04. Every sentence below that speaks of a
+// price "shown above", buying online or checkout is chosen from this flag, so the page reads correctly in
+// either state. While the sale is live, the price of the unit is the single figure in the header above
+// (inclusive of 18% GST) and no ranges are published here, so the page, the cart and the Merchant Center
+// feed can never disagree.
 const sellsOnline = isPurchasable("20");
 
 /** How this cabin is bought while it is enquiry-only. States no size, fitting or price. */
@@ -141,9 +141,8 @@ const faqs = [
   {
     question: "What is included in the price shown on this page?",
     answer:
-      /* Owner review 2026-12-04: no quotation on file confirms the size or the fittings this price buys,
-         so the answer no longer lists them; the buyer confirms first. */
-      "The price shown above is inclusive of 18% GST. Transport and optional installation are added at checkout based on your delivery pincode. Call or WhatsApp us to confirm the size and fittings this price covers before you order. Premium interiors, attached toilets, and ACs are optional extras quoted separately.",
+      /* Owner, 2026-12-09: the price covers the 20 ft × 10 ft cabin built to the specifications on this page. */
+      "The price shown above is for the 20 ft × 10 ft cabin built to the specifications on this page, inclusive of 18% GST. Transport and optional installation are added at checkout based on your delivery pincode. Premium interiors, attached toilets, and ACs are optional extras quoted separately.",
   },
   {
     question: "Are these cabins suitable for hot and rainy Indian climates?",
@@ -163,15 +162,14 @@ export function MSContainerOfficeCabinContent() {
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
             MS Container Office Cabin
           </h2>
-          {/* What this listing is (its record's frame and walls), then how to buy it. Its size and fittings are
-              not confirmed by any quotation on file, so the buyer confirms them first; nothing here states them.
-              Owner rule 2026-12-04: only verified dimensions on this listing, so no size range either. */}
+          {/* What this listing is (its record's size, frame and walls), then how to buy it. Owner,
+              2026-12-09: the 20 ft × 10 ft size is the one stated; no size range is published here. */}
           <p className="text-lg leading-relaxed text-muted-foreground">
-            This listing is an MS container office cabin with a heavy-duty ISMB / ISMC frame and insulated walls{listedPrice ? `, at a fixed ${listedPrice} including GST. Call or WhatsApp us to confirm the size and fittings this price covers before you order` : ""}. The specifications below describe how we build these cabins; other sizes are made to order on quotation.
+            This listing is a 20 ft × 10 ft MS container office cabin with a heavy-duty ISMB / ISMC frame and insulated walls{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. The specifications below describe how we build these cabins; other sizes are made to order on quotation.
           </p>
           {listedPrice && (
             <p className="text-muted-foreground">
-              {DELIVERY_SENTENCES} Once the size and fittings are agreed, add the cabin to your cart, enter your PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Weighing mild steel against PUF panels? Read our{" "}
+              {DELIVERY_SENTENCES} Add the cabin to your cart, enter your PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Weighing mild steel against PUF panels? Read our{" "}
               <Link href="/guides/portable-cabin-materials-ms-vs-puf" className="font-medium text-accent hover:underline">MS vs PUF materials guide</Link>
               , or see all our{" "}
               <Link href="/products/category/container-offices" className="font-medium text-accent hover:underline">container offices</Link>
@@ -372,8 +370,8 @@ export function MSContainerOfficeCabinContent() {
           <div className="mt-4 space-y-3 text-muted-foreground">
             <p>Define the purpose first: admin office, control room, petrol bunk cabin, school office, security room, or multi-function site office.</p>
             <p>Then align the layout with headcount, climate, mobility needs, attached facilities, and budget approach.</p>
-            {/* Owner, 2026-12-04 (#426): the 10-by-15 ft example is removed; the quotation states the size. */}
-            <p>Your quotation then states the dimensions that fit your headcount, furniture and support space.</p>
+            {/* Owner, 2026-12-09: the cabin on this page is 20 ft × 10 ft; other dimensions are quoted. */}
+            <p>The cabin on this page is 20 ft × 10 ft. For another size, your quotation states the dimensions that fit your headcount, furniture and support space.</p>
           </div>
         </div>
       </section>

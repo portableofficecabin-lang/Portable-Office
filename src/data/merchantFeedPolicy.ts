@@ -78,18 +78,21 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   },
   "POC-CO-MSCO": {
     category: "image-policy",
-    reason: "only image has an embedded 'MST' logo — supply a clean photo",
-  },
-  /* POC-SC-SECAB: held for review, no longer for its image (owner, 2026-12-08, #430). No quotation,
-   * drawing or job card defines the sale package, so the page is enquiry-only (priceConfirmed: false
-   * in productCommerce.ts) and feedEligible() refuses it as well. The old reason (baked-in "SECURITY"
-   * text and a logo) described an earlier image, not the current one; a clean photo alone does not
-   * release it. */
-  "POC-SC-SECAB": {
-    category: "pending-review",
     reason:
-      "held until the exact sale configuration and matching camera photos are verified (owner, 2026-12-08). "
-      + "Then restore priceConfirmed with the verified package and lift this hold only with Merchant approval",
+      "priced 2026-12-09 as the 20 ft x 10 ft cabin (owner), but no photograph of that unit: the gallery "
+      + "is reference images and the content image carries an embedded 'MST' logo — supply a clean photo of "
+      + "the 20 ft x 10 ft unit, put it in the gallery, then remove this entry",
+  },
+  /* POC-SC-SECAB: sold online again from 2026-12-09 as the 6 ft x 6 ft MS cabin at ₹72,000 ex-GST
+   * (owner; productCommerce.ts). Held here for its IMAGES: the gallery is reference images and concept
+   * views, not photographs of that cabin. (Enquiry-only 2026-12-08 to 2026-12-09, #430, while no record
+   * defined the earlier package.) */
+  "POC-SC-SECAB": {
+    category: "image-policy",
+    reason:
+      "priced 2026-12-09 as the 6 ft x 6 ft MS cabin (owner), but no camera photograph of that cabin: the "
+      + "gallery is reference images and concept views — supply photos of the 6 ft x 6 ft unit, put them in "
+      + "the gallery, then remove this entry",
   },
   "POC-VIP-40": {
     category: "image-policy",
@@ -155,19 +158,17 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "one unconfirmed 'H 9 ft'; those are owner copy and need the owner's decision.",
   },
 
-  /* POC-WA-G1 — HELD 2026-08-18 on the fixed-configuration audit, not on images (its render is
-   * clean and representative). The listing does not describe one deliverable thing: "Configuration:
-   * Single-storey & G+1 double-storey modular blocks" and "Capacity Range: 50-500+ workers per
-   * colony", with no built-up area or overall dimension anywhere. One fixed price of ₹23,60,000
-   * cannot honestly cover a 50-worker single-storey block AND a 500-worker G+1 camp. Compare
-   * POC-LC-PREFAB, which solves exactly this by naming a "Priced Configuration" row; do the same
-   * here and it can be released. */
+  /* POC-WA-G1 — the 2026-08-18 "no single priced configuration" hold is resolved: on 2026-12-09 the
+   * owner priced ONE configuration, a 60 ft x 24 ft G+1 block (2,880 sq ft built-up) at ₹18,70,000
+   * ex-GST, stated in a "Priced Configuration" row as POC-LC-PREFAB does. What remains is the image:
+   * products.ts lists no gallery image and the page's pictures are reference renders, not a
+   * photograph of that block. */
   "POC-WA-G1": {
-    category: "pending-review",
+    category: "image-policy",
     reason:
-      "no single priced configuration — spec table offers single-storey OR G+1 for 50 to 500+ "
-      + "workers with no built-up area. State one priced configuration (as POC-LC-PREFAB does) "
-      + "before feeding a fixed price.",
+      "priced 2026-12-09 as the 60 ft x 24 ft G+1 block (owner), but no photograph of that build: the page "
+      + "shows reference renders only — supply a camera photo of the block, put it in the gallery, then "
+      + "remove this entry",
   },
 
   /* Steel Portable Cabin (added 2026-09-04). Its six renders are clean — no baked-in text, logo

@@ -12,9 +12,8 @@
  * SKU is sold online again.
  */
 const QUOTE_ONLY_DELIVERY_NOTES: Readonly<Record<string, string>> = {
-  // Owner, 2026-12-04 (#426): MS Container Office Cabin is enquiry-only until its outside
-  // dimensions and fittings are verified, so the page gives no dispatch or delivery window.
-  "POC-CO-MSCO": "Dispatch and delivery estimates are confirmed in your quotation.",
+  // Empty since 2026-12-09: MS Container Office Cabin (POC-CO-MSCO) carried a note from 2026-12-04
+  // (#426) while it was enquiry-only; it is sold online again, so it shows its real dispatch window.
 };
 
 /** The note that replaces the delivery window for `sku`, or undefined (show the normal line). */

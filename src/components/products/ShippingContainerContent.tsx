@@ -322,7 +322,7 @@ export function ShippingContainerContent() {
           <h3 className="font-display text-2xl font-semibold text-foreground mb-4">Container-based solutions by Portable Office Cabin</h3>
           <p className="text-muted-foreground leading-7 mb-6">
             Portable Office Cabin converts raw containers into offices, homes, canteens, labour accommodation, laboratories, security cabins,
-            portable toilets, and rooftop workspace units with complete electrical and plumbing fit-out.
+            <a href="/products/portable-toilet-cabin" className="underline underline-offset-2">portable toilets</a>, and rooftop workspace units with complete electrical and plumbing fit-out.
           </p>
           <div className="grid gap-4 md:grid-cols-2">
             {[
