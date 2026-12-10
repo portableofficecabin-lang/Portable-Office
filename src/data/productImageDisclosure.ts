@@ -145,13 +145,17 @@ export function getCardImageDisclosure(imageUrl: string): ImageDisclosure | unde
 }
 
 /**
- * Card images that carry their label on EVERY card showing them. The category and /products cards
- * (ProductCard) label any image with a disclosure label, but the related-product tiles and the home
- * Featured cards label only products in NO_EXACT_PRODUCT_PHOTO (whose image is kept out of the
- * JSON-LD, og:image and the cart), and the promotion-page hero and the /marketplace promotion cards
- * label nothing. The Security Cabin (id 26) keeps its image in the JSON-LD, og:image and the cart,
- * so its card image is listed here instead, and those four places show its "Illustrative image"
- * label too (owner, 2026-12-10). No other image is listed, so no other product's card changes.
+ * Card images that carry their label on every home Featured card, promotion-page hero and
+ * /marketplace promotion card showing them. The category and /products cards (ProductCard) label any
+ * image with a disclosure label, but the home Featured cards label only products in
+ * NO_EXACT_PRODUCT_PHOTO (whose image is kept out of the JSON-LD, og:image and the cart), and the
+ * promotion-page hero and the /marketplace promotion cards label nothing. The Security Cabin (id 26)
+ * keeps its image in the JSON-LD, og:image and the cart, so its card image is listed here instead,
+ * and those three places show its "Illustrative image" label too (owner, 2026-12-10).
+ *
+ * The related-product tiles on product pages do NOT use this list: the owner kept them as they are,
+ * so a Merchant product page whose related tiles show the Security Cabin is unchanged (owner,
+ * 2026-12-10). No other image is listed, so no other product's card changes.
  *
  * Matched by the public path, not by file name: src/assets/products/ holds a different picture with
  * the same file name (a render, captioned where it is used).

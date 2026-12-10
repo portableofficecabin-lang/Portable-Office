@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import { getProductBySlug, products } from "./products";
 import { getBestProductImage } from "./productImages";
@@ -14,11 +16,11 @@ import { resolveImageUrl } from "../utils/resolveImageUrl";
 
 /**
  * The Security Cabin (id 26, POC-SC-SECAB) card image is labelled "Illustrative image" (owner,
- * 2026-12-08). The category and /products cards already showed that label; the related-product
- * tiles and the home Featured cards did not (they label only products with no photograph of the unit
- * sold), and neither did the promotion-page hero or the /marketplace promotion card (no labels at
- * all). getEveryCardImageLabel() closes that gap for this one image and changes nothing for any
- * other product (owner, 2026-12-10).
+ * 2026-12-08). The category and /products cards already showed that label; the home Featured cards
+ * did not (they label only products with no photograph of the unit sold), and neither did the
+ * promotion-page hero or the /marketplace promotion card (no labels at all). getEveryCardImageLabel()
+ * closes that gap for this one image in those three places and changes nothing for any other
+ * product. The related-product tiles on product pages stay as they are (owner, 2026-12-10).
  */
 const CARD_IMAGE = "/images/products/security-cabin-residential-gate.webp";
 
@@ -32,7 +34,7 @@ describe("Security Cabin card image is labelled on every card", () => {
     expect(getEveryCardImageLabel(`https://portableofficecabin.com${CARD_IMAGE}`)).toBe(IMAGE_LABEL);
   });
 
-  it("is the image the related tiles and the Featured card show for the Security Cabin", () => {
+  it("is the image the home Featured card shows for the Security Cabin", () => {
     expect(secab.sku).toBe("POC-SC-SECAB");
     expect(secab.images[0]).toBe(CARD_IMAGE);
     expect(getBestProductImage(secab.id, secab.categorySlug, secab.images[0], secab.sku)).toBe(CARD_IMAGE);
@@ -56,13 +58,19 @@ describe("Security Cabin card image is labelled on every card", () => {
     }
     for (const p of products) {
       if (p.id === secab.id) continue;
-      // As the related tiles resolve them (ProductDetailServer): imported assets become their URL.
+      // As a card resolves them: imported assets become their URL.
       const cardImage = getBestProductImage(p.id, p.categorySlug, resolveImageUrl(p.images?.[0]) || undefined, p.sku);
       expect({ id: p.id, label: getEveryCardImageLabel(cardImage) }).toEqual({ id: p.id, label: undefined });
       for (const image of (p.images ?? []).map((i) => resolveImageUrl(i))) {
         expect({ id: p.id, image, label: getEveryCardImageLabel(image) }).toEqual({ id: p.id, image, label: undefined });
       }
     }
+  });
+
+  it("leaves the related-product tiles on product pages unlabelled (owner, 2026-12-10)", () => {
+    // A Merchant product page whose related tiles show the Security Cabin must not change.
+    const page = readFileSync(join(process.cwd(), "src/views/ProductDetailServer.tsx"), "utf8");
+    expect(page.includes("getEveryCardImageLabel")).toBe(false);
   });
 
   // The promotion-page hero and its /marketplace card both show promotion.imageUrl.
