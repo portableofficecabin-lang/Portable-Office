@@ -67,15 +67,15 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
 };
 
 /**
- * Models whose card image is a recorded photograph OF THAT MODEL (id → [file basename, source]).
- * Only these cards are shown without an image badge.
+ * Models whose card image is a VERIFIED camera photograph of that model (id → [file basename,
+ * source]): a camera original, stock record or job record ties it to the unit sold. Only these cards
+ * are shown without an image badge.
+ *
+ * Empty since 2026-12-08: the Container Site Office (id 42, POC-CSO-4010) card image was listed here as
+ * a photograph recorded by eye (PR #389), but nothing verifies it as the unit sold, so it now carries
+ * the "Reference image" badge like every other card (owner, 2026-12-08).
  */
-export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, string]>> = {
-  // Container Site Office, 40 ft × 10 ft (POC-CSO-4010): real exterior and interior photographs of the
-  // 40 × 10 ft unit, checked when it was released to the feed (PR #389, 2026-11-30); recorded as a
-  // photograph in productImageDisclosure.ts.
-  "42": ["container-site-office-main.webp", "PR #389 (2026-11-30): photographs of the 40 ft × 10 ft unit"],
-};
+export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, string]>> = {};
 
 /**
  * Sizes the records do not tie to the card's price: the card and the comparison say "Confirm size for

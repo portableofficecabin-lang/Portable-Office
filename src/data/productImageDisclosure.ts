@@ -5,11 +5,11 @@
  * into its own maps for the product-page galleries.
  *
  * Every frame was checked by eye; where each picture comes from is recorded below (owner's badge
- * rule, 2026-12-08). Nine card images have no recorded source — no camera, editing or AI metadata
- * in any committed version and no matching supplied original — so they carry the "Reference image"
- * badge; the VIP Container Office front render is one of them. One (container-site-office-main.webp)
- * was recorded as a photograph by eye when it entered the feed (PR #389) and carries no badge; it is
- * NOT called a "Product photo", which needs a verified camera image. One is a text-only notice
+ * rule, 2026-12-08). Ten card images have no verified source — no camera original, stock or job
+ * record, and no matching supplied original with AI provenance — so they carry the "Reference image"
+ * badge. They include the VIP Container Office front render and container-site-office-main.webp,
+ * recorded as a photograph by eye when it entered the feed (PR #389) and badged since 2026-12-08
+ * (owner); none is a "Product photo", which needs a verified camera image. One is a text-only notice
  * (vip-container-office-photos-to-follow.webp). One is a confirmed AI-generated image
  * (used-20ft-shipping-container-as-is-concept-three-quarter.webp), so it carries the
  * "Concept view" badge (owner, 2026-12-08).
@@ -105,8 +105,13 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Reference image of a steel portable office container",
     label: REFERENCE_IMAGE_LABEL,
   },
+  // Container Site Office, 40 ft × 10 ft (POC-CSO-4010, in the Merchant feed). Recorded as a photograph
+  // by eye when it entered the feed (PR #389), but no camera original, stock record or job record
+  // verifies it as the unit sold, so it is a "Reference image" (owner, 2026-12-08). Its URL, and so the
+  // feed image, JSON-LD and og:image, are unchanged.
   "container-site-office-main.webp": {
-    alt: "Photograph of a long white container site office with a blue base band, two doors and four windows, on open ground beside a planted gravel border",
+    alt: "Reference image of a long white container site office from the front, with a navy-blue base band, two doors and four windows, on open ground beside a planted gravel border",
+    label: REFERENCE_IMAGE_LABEL,
   },
   // Portable toilet cabins
   "portable-toilet-block-4unit-front.webp": {
