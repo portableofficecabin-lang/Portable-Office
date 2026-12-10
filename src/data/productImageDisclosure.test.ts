@@ -63,24 +63,26 @@ describe("products with no photograph of the unit sold", () => {
 });
 
 /**
- * VIP Container Office (id 41, POC-VIP-40): built in-house (owner, 2026-12-04), no photograph yet.
- * Its gallery shows the owner's own five renders (owner, 2026-12-08), with the "MODU-L" lettering
- * removed. Their source is not on record (no metadata, no original with a C2PA or IPTC record), so
- * under the badge rule (owner, 2026-12-08) each is a "Reference image", not a "Concept view". No
- * image stands for the product as its photo.
+ * VIP Container Office (id 41, POC-VIP-40): built in-house (owner, 2026-12-04). Its gallery shows the
+ * owner's own five renders (owner, 2026-12-08), with the "MODU-L" lettering removed, each badged
+ * "Reference image": their source is not on record (no metadata, no original with a C2PA or IPTC
+ * record), so under the badge rule (owner, 2026-12-08) they are not "Concept view". Since 2026-12-10
+ * (owner's image rule: a clean render is a valid product image, no camera photo required) the first
+ * render stands as the product image in og:image, the JSON-LD and the feed; the labels and alt text
+ * never call it a photograph.
  */
-describe("VIP Container Office: labelled renders, no image published as its photo", () => {
+describe("VIP Container Office: labelled renders, the first one published as its product image", () => {
   const vip = getProductBySlug("vip-container-office")!;
   const renders = ["front", "angled", "entrance", "side", "interior"].map(
     (view) => `/images/products/vip-container-office-render-${view}.webp`,
   );
   const notice = "/images/products/vip-container-office-photos-to-follow.webp";
 
-  it("is listed as having no photograph of the unit sold", () => {
+  it("is no longer listed as having no product image (owner, 2026-12-10)", () => {
     expect(vip.id).toBe("41");
     expect(vip.sku).toBe("POC-VIP-40");
-    expect(hasExactProductPhoto(vip)).toBe(false);
-    expect(hasExactProductPhoto({ id: "x", sku: "POC-VIP-40" })).toBe(false);
+    expect(hasExactProductPhoto(vip)).toBe(true);
+    expect(hasExactProductPhoto({ id: "x", sku: "POC-VIP-40" })).toBe(true);
   });
 
   it("its gallery holds the five cleaned renders, served from public/, and none of the lettered originals", () => {
@@ -111,10 +113,10 @@ describe("VIP Container Office: labelled renders, no image published as its phot
     expect(existsSync(join(process.cwd(), "public", notice))).toBe(true);
   });
 
-  it("its product page publishes no og:image / twitter:image", () => {
+  it("its product page publishes the first render as og:image", () => {
     const meta = buildProductPageMetadata(vip, "/products/vip-container-office");
-    expect(meta.openGraph && "images" in meta.openGraph).toBe(false);
-    expect(meta.twitter && "images" in meta.twitter).toBe(false);
+    const images = (meta.openGraph as { images?: { url: string }[] }).images;
+    expect(images?.[0]?.url).toBe(`https://portableofficecabin.com${renders[0]}`);
   });
 
   it("the gallery note says every image is a reference image and the unit sold may differ", () => {
