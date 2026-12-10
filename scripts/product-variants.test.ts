@@ -1182,25 +1182,27 @@ section("13. Editorial gate (contentComplete)");
       "every hasVariant entry carries its own Offer",
     );
 
-    // ── 2. the five incomplete sizes are excluded ─────────────────────────────────────
-    const INCOMPLETE = ["POC-CO-10X10", "POC-CO-20X8", "POC-CO-20X10", "POC-CO-30X10", "POC-CO-40X10"];
-    for (const sku of INCOMPLETE) {
+    // ── 2. the five priced sizes are approved too (owner, 2026-12-09 prices; 2026-12-10 image rule) ──
+    const PRICED = ["POC-CO-10X10", "POC-CO-20X8", "POC-CO-20X10", "POC-CO-30X10", "POC-CO-40X10"];
+    for (const sku of PRICED) {
       const v = family.variants.find((x) => x.sku === sku);
       check(!!v, `${sku}: exists in the family`);
-      check(!v || !variantIsContentComplete(v), `${sku}: NOT content-complete`);
+      check(!!v && variantIsContentComplete(v), `${sku}: content-complete`);
       check(
-        !(group?.hasVariant ?? []).some((h) => h.sku === sku),
-        `${sku}: absent from ProductGroup.hasVariant`,
+        (group?.hasVariant ?? []).some((h) => h.sku === sku),
+        `${sku}: present in ProductGroup.hasVariant`,
       );
       check(
-        !v || generateSizeVariantProductSchema(family, v, ["/images/products/x.webp"]) === null,
-        `${sku}: emits no Product node`,
+        !!v && generateSizeVariantProductSchema(family, v, ["/images/products/x.webp"]) !== null,
+        `${sku}: emits a Product node`,
       );
-      check(!v || !variantIsFeedEligible(family, v), `${sku}: not feed-eligible`);
+      check(!!v && !!v.mainImage && /container-office-[1-5]\.webp$/.test(v.mainImage), `${sku}: has a clean steel render as its main image`);
+      check(!!v && variantIsFeedEligible(family, v), `${sku}: feed-eligible`);
     }
+    // The 20 ft x 12 ft size stays unpublished (not confirmed as manufactured), so six of seven.
     check(
-      (group?.hasVariant ?? []).length === 1,
-      `hasVariant holds exactly the one approved size (got ${(group?.hasVariant ?? []).length})`,
+      (group?.hasVariant ?? []).length === 6,
+      `hasVariant holds the six approved sizes (got ${(group?.hasVariant ?? []).length})`,
     );
   }
 }
