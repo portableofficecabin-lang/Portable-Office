@@ -180,6 +180,18 @@ export const productImageAltText: Record<string, string> = {
     "Concept view of the security cabin from the rear, with a wide two-panel sliding window above a dark grey lower panel, under the overhanging flat roof",
   "security-cabin-roof-top-view.webp":
     "Concept view of the security cabin seen from directly above, showing its flat dark grey roof in three panels",
+  // Used 20 ft Shipping Container, As-Is Grade (id 29, POC-SC-KRMG): the door end, rear and interior
+  // views (owner, 2026-12-08). Generated with ChatGPT (gpt-image); each supplied original carries
+  // signed OpenAI C2PA content credentials, and each file carries the IPTC digital source type
+  // "trainedAlgorithmicMedia" in its XMP. Each alt says "Concept view" and names only what is visible:
+  // no size, grade or condition claim about the unit sold. The three-quarter view, the first image,
+  // is in productImageDisclosure.ts because it is also the card image.
+  "used-20ft-shipping-container-as-is-concept-door-end.webp":
+    "Concept view of the closed cargo doors of a weathered navy-blue shipping container, seen straight on, with four vertical locking bars and handles and rust along the bottom rail",
+  "used-20ft-shipping-container-as-is-concept-rear-wall.webp":
+    "Concept view of the corrugated rear end wall of a weathered navy-blue shipping container, with rust on the corner posts and along the top and bottom rails",
+  "used-20ft-shipping-container-as-is-concept-interior-doors-open.webp":
+    "Concept view of a weathered navy-blue shipping container with both cargo doors open, showing an empty interior with grey corrugated walls, a ribbed ceiling and a worn wooden floor",
   // VIP Container Office (id 41): the owner's own renders (owner, 2026-12-08), lettering removed. They
   // carry no source metadata and no original with a C2PA or IPTC record is on file, so under the
   // badge rule (owner, 2026-12-08) they are "Reference image", not "Concept view". Each alt names only
@@ -225,6 +237,12 @@ export const productImageLabels: Record<string, string> = {
   "security-cabin-front-elevation.webp": CONCEPT_VIEW_LABEL,
   "security-cabin-rear-elevation.webp": CONCEPT_VIEW_LABEL,
   "security-cabin-roof-top-view.webp": CONCEPT_VIEW_LABEL,
+  // Used 20 ft Shipping Container, As-Is Grade (id 29) door end, rear and interior views: confirmed
+  // AI-generated images (CONCEPT_VIEW_IMAGES). The three-quarter view's label comes from
+  // productImageDisclosure.ts.
+  "used-20ft-shipping-container-as-is-concept-door-end.webp": CONCEPT_VIEW_LABEL,
+  "used-20ft-shipping-container-as-is-concept-rear-wall.webp": CONCEPT_VIEW_LABEL,
+  "used-20ft-shipping-container-as-is-concept-interior-doors-open.webp": CONCEPT_VIEW_LABEL,
   // VIP Container Office (id 41): the owner's own renders, source not on record (see their alt text
   // above). The front view gets its label from productImageDisclosure.ts.
   "vip-container-office-render-angled.webp": REFERENCE_IMAGE_LABEL,

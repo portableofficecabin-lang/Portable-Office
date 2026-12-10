@@ -10,7 +10,9 @@
  * badge. They include the VIP Container Office front render and container-site-office-main.webp,
  * recorded as a photograph by eye when it entered the feed (PR #389) and badged since 2026-12-08
  * (owner); none is a "Product photo", which needs a verified camera image. One is a text-only notice
- * (vip-container-office-photos-to-follow.webp).
+ * (vip-container-office-photos-to-follow.webp). One is a confirmed AI-generated image
+ * (used-20ft-shipping-container-as-is-concept-three-quarter.webp), so it carries the
+ * "Concept view" badge (owner, 2026-12-08).
  *
  * Five of these file names exist twice in the repo with DIFFERENT pictures — public/images/products/
  * and src/assets/products/. The alt text below names only what is true of both versions, because the
@@ -54,6 +56,13 @@ export const CONCEPT_VIEW_IMAGES: Readonly<Record<string, string>> = {
   // Container Cafe & Restaurant (id 47): re-encode of a supplied original with signed OpenAI C2PA
   // content credentials (gpt-image, digital source type trainedAlgorithmicMedia, created 2026-10-17).
   "container-cafe-restaurant-front-exterior.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-10-17)",
+  // Used 20 ft Shipping Container, As-Is Grade (id 29, POC-SC-KRMG), supplied 2026-12-08 (#441):
+  // generated with ChatGPT (gpt-image); each supplied original carries signed OpenAI C2PA content
+  // credentials. Not photographs of the unit sold; POC-SC-KRMG is held out of the feed.
+  "used-20ft-shipping-container-as-is-concept-three-quarter.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-12-04)",
+  "used-20ft-shipping-container-as-is-concept-door-end.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-12-04)",
+  "used-20ft-shipping-container-as-is-concept-rear-wall.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-12-04)",
+  "used-20ft-shipping-container-as-is-concept-interior-doors-open.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-12-04)",
 };
 
 /** True when the image (by file basename) is a confirmed AI-generated concept view. */
@@ -137,6 +146,15 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
   // resolve. It carries no label because it shows no product at all.
   "vip-container-office-photos-to-follow.webp": {
     alt: "VIP Container Office: photographs of the finished unit to follow. Built in-house by Portable Office Cabin.",
+  },
+  // Used 20 ft Shipping Container, As-Is Grade (id 29, POC-SC-KRMG): card and first gallery image
+  // (owner, 2026-12-08). Generated with ChatGPT (gpt-image): the supplied original carries signed
+  // OpenAI C2PA content credentials (created 2026-12-04), and this file carries the IPTC digital
+  // source type "trainedAlgorithmicMedia" in its XMP. It is not a photograph of the unit sold, and it
+  // is never the Merchant feed image (POC-SC-KRMG is held out of the feed, merchantFeedPolicy.ts).
+  "used-20ft-shipping-container-as-is-concept-three-quarter.webp": {
+    alt: "Concept view of a weathered navy-blue used shipping container from a front corner, with closed cargo doors, steel locking bars and rust on the corner posts and lower rails",
+    label: CONCEPT_VIEW_LABEL,
   },
   // VIP Container Office (id 41) card and first gallery image: the owner's own render (owner,
   // 2026-12-08), lettering removed. Not a photograph of the unit sold, and its source is not on
