@@ -21,9 +21,10 @@ import { normalizeQuotationType, termsDbPayload, termsFromDbRow, type QuotationT
  *   - unsaved edits made in this browser are kept and saved, unless the record was saved again
  *     elsewhere meanwhile; any copy this browser stops showing is kept as a backup in this browser.
  *
- * The quotation number is the one exception to "the saved record wins": the database trigger
- * generate_quotation_number() gives a row a new number on every save (until draft PR #434 is
- * applied), while the document and the PDF keep the number the quotation was saved with.
+ * The quotation number is the one exception to "the saved record wins": before migration
+ * 20261210120000_quotation_number_keep_on_save, the database trigger generate_quotation_number()
+ * gave a row a new number on every save, while the document and the PDF keep the number the
+ * quotation was saved with. Rows last saved before that migration can still hold such a number.
  */
 
 /* ------------------------------------------------------------------------------------------------
