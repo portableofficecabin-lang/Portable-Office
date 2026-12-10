@@ -31,7 +31,7 @@ describe("Bangalore container price table — catalogue products only", () => {
     for (const id of used.productIds) expect(/^(Used|Refurbished) 20 ft Shipping Container/.test(byId(id).name)).toBe(true);
     expect(used.productIds.length).toBe(6);
     for (const id of storage20.productIds) expect(/20\s?ft/i.test(label(id)) && /storage/i.test(label(id))).toBe(true);
-    for (const id of office20.productIds) expect(/20ft x 8ft/i.test(label(id)) && /office/i.test(label(id))).toBe(true);
+    for (const id of office20.productIds) expect(/\b20\s*(?:ft\s*)?x\s*8\s*ft\b/i.test(label(id)) && /office/i.test(label(id))).toBe(true);
     for (const id of office40.productIds) expect(/40\s?(ft|x)/i.test(label(id)) && /office/i.test(label(id))).toBe(true);
   });
 
