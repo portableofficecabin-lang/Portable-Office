@@ -132,9 +132,11 @@ export const productImages: Record<string, string | StaticImageData> = {
   "28": steelPortableOfficeContainerCrane,
   "POC-SOC-SPOC": steelPortableOfficeContainerCrane,
   "steel-portable-office-container": steelPortableOfficeContainerCrane,
-  "29": "/images/products/shipping-container-kormangala-crane.webp",
-  "POC-SC-KRMG": "/images/products/shipping-container-kormangala-crane.webp",
-  "used-20ft-shipping-container-as-is-grade": "/images/products/shipping-container-kormangala-crane.webp",
+  // Used 20 ft as-is container: the first gallery image, a labelled "Concept view" (owner, 2026-12-08;
+  // products.ts id 29). The old crane file stays: seoPromotions.ts and the Bangalore promotion use it.
+  "29": "/images/products/used-20ft-shipping-container-as-is-concept-three-quarter.webp",
+  "POC-SC-KRMG": "/images/products/used-20ft-shipping-container-as-is-concept-three-quarter.webp",
+  "used-20ft-shipping-container-as-is-grade": "/images/products/used-20ft-shipping-container-as-is-concept-three-quarter.webp",
   "30": "/images/products/shipping-container-krishnagiri-storage.webp",
   "POC-SC-KRSH": "/images/products/shipping-container-krishnagiri-storage.webp",
   "refurbished-20ft-shipping-container-premium": "/images/products/shipping-container-krishnagiri-storage.webp",
