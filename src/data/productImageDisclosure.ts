@@ -125,3 +125,24 @@ export function imageFileBasename(imageUrl: string): string {
 export function getCardImageDisclosure(imageUrl: string): ImageDisclosure | undefined {
   return imageUrl ? CARD_IMAGE_DISCLOSURE[imageFileBasename(imageUrl)] : undefined;
 }
+
+/**
+ * Card images that carry their label on EVERY card showing them. The category and /products cards
+ * (ProductCard) label any image with a disclosure label, but the related-product tiles, the home
+ * Featured cards and the promotion-page hero label only products in NO_EXACT_PRODUCT_PHOTO, whose
+ * image is kept out of the JSON-LD, og:image and the cart. The Security Cabin (id 26) keeps its
+ * image in those places, so its card image is listed here instead, and those three spots show its
+ * "Illustrative image" label too (owner, 2026-12-10). No other image is listed, so no other
+ * product's card changes.
+ *
+ * Matched by the public path, not by file name: src/assets/products/ holds a different picture with
+ * the same file name (a render, captioned where it is used).
+ */
+const LABELLED_ON_EVERY_CARD = new Set<string>(["/images/products/security-cabin-residential-gate.webp"]);
+
+/** The label every card draws on this image when it is listed in LABELLED_ON_EVERY_CARD, else undefined. */
+export function getEveryCardImageLabel(imageUrl: string | null | undefined): string | undefined {
+  if (!imageUrl) return undefined;
+  const path = imageUrl.split(/[?#]/)[0].replace(/^https?:\/\/[^/]+/i, "");
+  return LABELLED_ON_EVERY_CARD.has(path) ? CARD_IMAGE_DISCLOSURE[imageFileBasename(path)]?.label : undefined;
+}

@@ -19,7 +19,13 @@ import {
   type Product,
 } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
-import { EXAMPLE_LABEL, getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import {
+  EXAMPLE_LABEL,
+  getCardImageDisclosure,
+  getEveryCardImageLabel,
+  hasExactProductPhoto,
+  isPhotoNoticeImage,
+} from "@/data/productImageDisclosure";
 import {
   getImageAltText,
   getImageCaption,
@@ -934,7 +940,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover"
                       />
-                      {!hasExactProductPhoto(related) && !isPhotoNoticeImage(relatedImageFor(related)) && (
+                      {/* Labelled for a product with no photograph of the unit sold, and for an image
+                          labelled on every card (the Security Cabin's, productImageDisclosure.ts). */}
+                      {(!hasExactProductPhoto(related) || getEveryCardImageLabel(relatedImageFor(related))) &&
+                        !isPhotoNoticeImage(relatedImageFor(related)) && (
                         <span className="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
                           {getCardImageDisclosure(relatedImageFor(related))?.label ?? EXAMPLE_LABEL}
                         </span>
