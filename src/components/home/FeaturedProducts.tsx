@@ -14,7 +14,13 @@ import { ArrowRight, Eye, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAllProductsMerged } from "@/lib/products/server";
 import { getBestProductImage } from "@/data/productImages";
-import { EXAMPLE_LABEL, getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import {
+  EXAMPLE_LABEL,
+  getCardImageDisclosure,
+  getEveryCardImageLabel,
+  hasExactProductPhoto,
+  isPhotoNoticeImage,
+} from "@/data/productImageDisclosure";
 import { getProductDetailPath } from "@/data/products";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { getCommerce, isPurchasable } from "@/data/productCommerce";
@@ -91,8 +97,10 @@ export async function FeaturedProducts() {
                 {/* No photograph of the unit sold (productImageDisclosure.ts): the card image is an
                     illustrative example or render and says so, with the image's own label when it
                     has one (e.g. "Illustrative render"). A text-only notice image shows no product,
-                    so it is not labelled as an example. */}
-                {!hasExactProductPhoto(product) &&
+                    so it is not labelled as an example. An image labelled on every card (the
+                    Security Cabin's, productImageDisclosure.ts) carries its label here too. */}
+                {(!hasExactProductPhoto(product) ||
+                  getEveryCardImageLabel(getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku))) &&
                   !isPhotoNoticeImage(getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku)) && (
                   <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
                     {getCardImageDisclosure(getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku))?.label ?? EXAMPLE_LABEL}
