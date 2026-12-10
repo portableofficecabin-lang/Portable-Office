@@ -83,7 +83,7 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   },
   "POC-CO-MSCO": {
     category: "image-policy",
-    reason: "only image has an embedded 'MST' logo — supply a clean photo",
+    reason: "only image has an embedded 'MST' logo — supply a clean image of the cabin without it",
   },
   /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-SC-SECAB (6 ft x 6 ft MS cabin,
    * clean labelled reference images), POC-VIP-40 (the owner's own five renders, lettering removed in
