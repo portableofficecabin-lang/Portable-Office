@@ -8,9 +8,9 @@ import securityCabinIndustrial from "@/assets/products/security-cabin-industrial
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { COMPANY } from "@/lib/company";
 
-// Cabin families and where each one fits. No price column: this listing is enquiry-only (owner,
-// 2026-12-08, #430), so every cabin's size, fittings and price are confirmed in the buyer's written
-// quotation, and a price range here would read as a price the page does not offer.
+// Cabin families and where each one fits. No price column: only the 6 ft × 6 ft MS cabin is sold online
+// (owner, 2026-12-09, at the single price in the buy box); every other cabin's size, fittings and price
+// are confirmed in the buyer's written quotation, and a price range here would read as a second price.
 const cabinTypeRows = [
   ["Entry-level MS cabins (4'×4')", "Gates, small sites"],
   ["Mid-range GI/FRP cabins (6'×4' – 8'×5')", "Industrial, coastal"],
@@ -31,7 +31,7 @@ const applicationAreas = [
 const faqs = [
   {
     q: "What sizes are available for portable security cabins?",
-    a: "Security cabins are made to order, from compact single-guard kiosks to multi-person cabins, to match your site. The size, fittings and price of your cabin are confirmed in your written quotation."
+    a: "Sizes range from compact single-guard kiosks to multi-person cabins. The 6 ft × 6 ft MS cabin with PUF insulation is sold online at the price shown on this page; other sizes are made to order, with the size, fittings and price confirmed in your written quotation."
   },
   {
     q: "Which material is best for security cabins — MS, GI, or FRP?",
@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     q: "What is the minimum order quantity for security cabins?",
-    a: "Single units are available for most MS, GI, FRP, and steel security cabins — your written quotation confirms the size, fittings and price of each cabin. PVC cabins may have minimum order quantity requirements (e.g., 5 units). Bulk orders of 10+ units are quoted separately by our sales team."
+    a: "Single units are available for most MS, GI, FRP, and steel security cabins — the 6 ft × 6 ft MS cabin is sold online, and your written quotation confirms the size, fittings and price of any other cabin. PVC cabins may have minimum order quantity requirements (e.g., 5 units). Bulk orders of 10+ units are quoted separately by our sales team."
   },
 ];
 
@@ -111,15 +111,15 @@ export function SecurityCabinContent() {
             <p>
               A portable security guard cabin serves as a compact shelter for guards stationed at residential gates, industrial entrances, and commercial complexes. These cabins are designed for single or two-person operations with quick deployment capabilities.
             </p>
-            <h4 className="font-semibold text-foreground">Guard-cabin sizes (made to order, confirmed in your written quotation):</h4>
+            <h4 className="font-semibold text-foreground">Guard-cabin sizes:</h4>
             <ul className="list-disc list-inside space-y-1 text-sm">
-              <li>4' × 4' × 8' (compact single-guard)</li>
-              <li>4' × 6' × 8.5' (two-person use)</li>
-              <li>6' × 6' × 8.5' (enhanced space)</li>
+              <li>4' × 4' × 8' (compact single-guard, made to order)</li>
+              <li>4' × 6' × 8.5' (two-person use, made to order)</li>
+              <li>6' × 6' (enhanced space — the MS cabin sold online on this page)</li>
               <li>Custom sizes on request</li>
             </ul>
             <p className="text-sm bg-primary/5 rounded-lg p-3 border border-primary/20">
-              <strong className="text-foreground">Pricing:</strong> This security cabin is made to order and is not sold online. Its size, fittings and price are confirmed in your written quotation, with GST, transport to your delivery location and any installation shown separately.
+              <strong className="text-foreground">Pricing:</strong> The 6 ft × 6 ft MS cabin with PUF insulation is sold online at the price shown above, inclusive of 18% GST; transport to your delivery location and optional installation are added at checkout. Other sizes, builds and fittings are priced in your written quotation.
             </p>
           </div>
           <div className="space-y-4">
@@ -454,7 +454,7 @@ export function SecurityCabinContent() {
           </table>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
-          Every security cabin on this page is made to order: its size, fittings and price are confirmed in your written quotation, with transport and optional installation quoted for your delivery location. MS steel, GI, FRP, ACP and PVC builds and custom layouts are all available.
+          The 6 ft × 6 ft MS cabin is sold online at the fixed price shown above. Every other cabin on this page is made to order: its size, fittings and price are confirmed in your written quotation, with transport and optional installation quoted for your delivery location. MS steel, GI, FRP, ACP and PVC builds and custom layouts are all available.
         </p>
         <div className="grid md:grid-cols-2 gap-6">
           <div>
@@ -472,7 +472,7 @@ export function SecurityCabinContent() {
               <li>Dispatch and installation guidance</li>
             </ol>
             <p className="mt-2 text-sm text-muted-foreground">
-              Every security cabin follows these steps: its size, fittings and price are confirmed in your written quotation before fabrication starts.
+              Every custom cabin follows these steps: its size, fittings and price are confirmed in your written quotation before fabrication starts.
             </p>
           </div>
         </div>
@@ -536,7 +536,7 @@ export function SecurityCabinContent() {
       <section className="bg-accent/10 rounded-2xl p-8 text-center">
         <h3 className="text-xl font-bold text-foreground mb-2">Ready to Order Your Security Cabin?</h3>
         <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-          Made to order with delivery across India. Call or WhatsApp us with your site and requirements, and we will confirm the size, fittings and price in a written quotation. You can also compare every model on our{" "}
+          The 6 ft × 6 ft MS cabin can be ordered online above, with delivery across India. For any other size or build, call or WhatsApp us with your site and requirements, and we will confirm the size, fittings and price in a written quotation. You can also compare every model on our{" "}
           <Link href="/products/category/security-cabins" className="font-medium text-accent hover:underline">
             security cabins
           </Link>{" "}

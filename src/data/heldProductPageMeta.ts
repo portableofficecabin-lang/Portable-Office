@@ -66,8 +66,9 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
     descriptionLead: "MS container office cabin with an ISMB / ISMC frame and insulated walls, for site offices.",
   },
   "POC-SC-SECAB": {
-    title: "Security Guard Cabin in MS Steel with PUF Insulation",
-    descriptionLead: "Portable security guard cabin in MS steel with PUF insulation, for gates and watchman posts.",
+    // Size from the record since 2026-12-09 (owner: the 6 ft x 6 ft MS cabin is the unit sold).
+    title: "Security Guard Cabin 6 ft x 6 ft, MS Steel, PUF Insulated",
+    descriptionLead: "6 ft x 6 ft portable security guard cabin in MS steel with PUF insulation, for gates and watchman posts.",
   },
   "POC-VIP-40": {
     // No size: no quotation on file confirms the record's 40 ft x 14 ft (owner review 2026-12-04). The

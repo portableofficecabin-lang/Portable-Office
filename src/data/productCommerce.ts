@@ -290,22 +290,21 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * ENQUIRY-ONLY FROM 2026-12-04 (owner): "make MSCO enquiry-only until we verify the outside
-     * dimensions and fittings of the ₹2,83,200 offer". priceConfirmed is false, so isPurchasable()
-     * and feedEligible() both refuse this SKU: the page shows "Contact us for pricing" instead of a
-     * price and Add to Cart, its JSON-LD carries no offer, and the cart and the Razorpay order route (both via
-     * computeTotals) refuse to charge for it. basePrice is kept unchanged so the sale can be restored
-     * by setting priceConfirmed back to true, together with the verified size, once the unit is checked.
+     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): the owner priced this cabin as the 20 ft x 10 ft
+     * size, a little under the same size on the competitor ladder they named (samanportable.com MS
+     * porta cabin 20x10 ft, ₹2,25,000 ex-GST): ₹2,16,000 ex-GST → ₹2,54,880 incl. 18% GST. That is
+     * the ONE price on the page, in the cart, at checkout and in the JSON-LD offer. It stays OUT of
+     * the Merchant feed (merchantFeedPolicy.ts) until a clean photograph of the actual unit exists.
      *
-     * History: the size was pinned by the owner in 2026-07 as "15ft x 10ft" at ₹2,40,000 ex-GST →
-     * ₹2,83,200 incl. GST. On 2026-12-04 no measurement, drawing or quotation on file confirmed that
-     * size, so `size` and `feedTitle` (also the page title and the JSON-LD name) no longer state it.
-     * Only verified outside dimensions go back on this listing.
+     * History: enquiry-only from 2026-12-04 to 2026-12-09 while the outside dimensions and fittings
+     * of the earlier ₹2,83,200 offer were unverified (the 2026-07 "15ft x 10ft" was never confirmed
+     * by a measurement, drawing or quotation, and is not stated anywhere). The size now stated is the
+     * owner's 2026-12-09 decision, taken from the competitor's standard size.
      */
-    id: "20", sku: "POC-CO-MSCO", basePrice: 240000, priceConfirmed: false, kind: "product", inStock: true,
+    id: "20", sku: "POC-CO-MSCO", basePrice: 216000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "MS Container Office Cabin",
-    feedTitle: "MS Container Office Cabin ISMB Frame Insulated for Site Offices | Portable Office Cabin",
-    size: "", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
+    feedTitle: "MS Container Office Cabin 20 ft x 10 ft ISMB Frame Insulated for Site Offices | Portable Office Cabin",
+    size: "20 ft × 10 ft (200 sq ft)", material: "Heavy-Duty MS ISMB / ISMC Sections", bestFor: "Site Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Container Offices",
   },
   {
@@ -354,21 +353,21 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * ENQUIRY-ONLY FROM 2026-12-08 (owner, #430): no quotation, drawing or job card on file defines the
-     * ₹3,30,400 package (the 8 ft x 8 ft rental cabin is a different model), so "if the package remains
-     * unverified, make this Security Cabin enquiry-only". priceConfirmed is false, so isPurchasable()
-     * and feedEligible() both refuse this SKU: the page shows "Contact us for pricing" with WhatsApp and
-     * Call instead of a price and Add to Cart, its JSON-LD carries no offer, and a cart line saved
-     * earlier is never charged (Cart, Checkout and the Razorpay order route all price through
-     * computeTotals, which refuses it; the buyer removes it and pays for the rest). The SKU was already
-     * held out of the Merchant feed (merchantFeedPolicy.ts), so the feed does not change. basePrice is
-     * kept so the sale can be restored by setting priceConfirmed back to true, together with the
-     * verified size and fittings on the page, once a record defines the package.
+     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): priced as the 6 ft x 6 ft MS cabin with PUF
+     * insulation, a little under the competitor's standard 6x6 ft MS security cabin the owner named
+     * (samanportable.com, ₹75,000 ex-GST): ₹72,000 ex-GST → ₹84,960 incl. 18% GST. That is the ONE
+     * price on the page, in the cart, at checkout and in the JSON-LD offer. Other sizes and builds
+     * stay quoted. It stays OUT of the Merchant feed (merchantFeedPolicy.ts) until camera photos of
+     * this cabin exist.
+     *
+     * History: enquiry-only from 2026-12-08 (#430) to 2026-12-09 because no record defined the
+     * earlier ₹3,30,400 package (the 8 ft x 8 ft rental cabin is a different model). The size and
+     * price now stated are the owner's 2026-12-09 decision.
      */
-    id: "26", sku: "POC-SC-SECAB", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
+    id: "26", sku: "POC-SC-SECAB", basePrice: 72000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Security Cabin",
-    feedTitle: "Security Guard Cabin MS Steel Insulated for Gate & Watchman Posts | Portable Office Cabin",
-    size: "Custom sizes", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
+    feedTitle: "Security Guard Cabin 6 ft x 6 ft MS Steel PUF Insulated for Gate & Watchman Posts | Portable Office Cabin",
+    size: "6 ft × 6 ft", material: "MS Steel with PUF Insulation", bestFor: "Gate & Watchman Posts",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Security Cabins",
   },
   {
@@ -590,26 +589,24 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     /**
-     * ENQUIRY-ONLY FROM 2026-12-08 (owner, PR #431): no quotation, floor plan, job card or production
-     * record states what the ₹23,60,000 offer bought, so priceConfirmed is false. isPurchasable() and
-     * feedEligible() both refuse this SKU: the page shows "Contact us for pricing" and the WhatsApp /
-     * Call enquiry buttons instead of a price, Buy Now and Add to Cart; its Product JSON-LD carries no
-     * offer; and the cart, checkout and Razorpay order route (all via computeTotals) refuse to charge
-     * for a stale cart line. The outside dimensions, room and bed capacity, fittings and installation
-     * scope (including crane and stacking of the upper floor) are confirmed in the written quotation.
-     * It also stays in FEED_EXCLUSIONS (merchantFeedPolicy.ts).
+     * SOLD ONLINE AGAIN FROM 2026-12-09 (owner): priced as ONE configuration, a 60 ft x 24 ft G+1 block
+     * (2,880 sq ft built-up), a little under the competitor's smallest labour-colony block the owner
+     * named (samanportable.com 60x24 ft G+1 at ₹675/sq ft = ₹19,44,000 ex-GST): ₹18,70,000 ex-GST →
+     * ₹22,06,600 incl. 18% GST. That is the ONE price on the page, in the cart, at checkout and in the
+     * JSON-LD offer. The room and bed layout, fittings and installation scope (crane and stacking of
+     * the upper floor) are still set out in the written quotation. "50–500 workers" and the other
+     * floor options are custom camps, quoted separately (WorkmenAccommodationContent.tsx). Stays in
+     * FEED_EXCLUSIONS (merchantFeedPolicy.ts) until a camera photograph of that build exists.
      *
-     * basePrice is kept so the sale can be restored by setting priceConfirmed back to true, but only
-     * with the verified package: outside L × W × H, floors, rooms and beds, inclusions and a camera
-     * photograph of that build. "50–500 workers" and the other floor options are custom camps, quoted
-     * separately (WorkmenAccommodationContent.tsx).
+     * History: enquiry-only from 2026-12-08 (PR #431) to 2026-12-09, because no quotation, floor plan,
+     * job card or production record stated what the earlier ₹23,60,000 offer bought.
      */
-    id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: false, kind: "product", inStock: true,
+    id: "39", sku: "POC-WA-G1", basePrice: 1870000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Workmen Accommodation",
-    feedTitle: "G+1 Prefab Workmen Accommodation, Modular Steel Frame | Portable Office Cabin",
-    size: "G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    feedTitle: "G+1 Prefab Workmen Accommodation 60 ft x 24 ft, Modular Steel Frame | Portable Office Cabin",
+    size: "60 ft × 24 ft, Ground + 1 Floor (G+1)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
-    note: "Enquiry-only from 2026-12-08 (#431). ₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became a fixed online price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
+    note: "Owner-priced 2026-12-09 as the 60 ft x 24 ft G+1 block at ₹18,70,000 ex-GST, a little under the competitor block the owner named. Enquiry-only from 2026-12-08 (#431) to 2026-12-09 while no record stated what the earlier ₹20,00,000 + GST bought.",
   },
   {
     // ₹42,00,000 ex-GST → ₹49,56,000 incl. 18% GST for the stated 80ft × 24ft G+2 configuration.
