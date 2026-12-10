@@ -37,7 +37,10 @@
 --
 -- Safe to run more than once: IF NOT EXISTS / ON CONFLICT / CREATE OR REPLACE; counters only move up.
 -- Needs 20261208170000_quotation_full_document (the document column) applied first.
--- Run it as one transaction (the LOCK below holds the table for the whole migration).
+-- It must run as one transaction: supabase db push and supabase db query run a file that way. The
+-- first block locks the table, so no other save runs until that transaction ends. The lock is taken
+-- inside the block because supabase db push refuses a top-level LOCK TABLE (SQLSTATE 25P01).
+-- The QTN-1432 correction is not part of this migration (supabase/manual/, run by hand).
 --
 -- Rollback (previous behaviour; the two new tables are read by nothing else and may stay):
 --   DROP TRIGGER IF EXISTS keep_quotation_number ON public.quotations;
@@ -52,14 +55,15 @@
 --   END;
 --   $function$;
 
--- No other save may run while the existing numbers are recorded and the function is replaced.
-LOCK TABLE public.quotations IN SHARE ROW EXCLUSIVE MODE;
-
--- Stop, changing nothing, if a number is already held by more than one quotation.
+-- No other save may run while the existing numbers are recorded and the function is replaced: the
+-- lock is held until this migration's transaction ends. Then stop, changing nothing, if a number is
+-- already held by more than one quotation.
 DO $guard$
 DECLARE
   v_shared text;
 BEGIN
+  LOCK TABLE public.quotations IN SHARE ROW EXCLUSIVE MODE;
+
   SELECT string_agg(format('%s (%s quotations)', k, n), ', ' ORDER BY k)
     INTO v_shared
     FROM (
@@ -122,11 +126,13 @@ SELECT DISTINCT ON (k) k, n, id, at
 ON CONFLICT (number_key) DO NOTHING;
 
 -- Each counter starts after the highest <PREFIX>-<digits> number recorded (1000 when there is none).
+-- [0-9], not \d: with production's ICU locale \d also matches other scripts' digits (e.g. ०-९),
+-- which would make the integer cast fail.
 INSERT INTO public.quotation_number_counters (prefix, last_value)
 SELECT p.prefix,
-       greatest(1000, coalesce(max(substring(u.quotation_number FROM '^' || p.prefix || '-(\d{1,9})$')::integer), 1000))
+       greatest(1000, coalesce(max(substring(u.quotation_number FROM '^' || p.prefix || '-([0-9]{1,9})$')::integer), 1000))
   FROM (VALUES ('QTN'), ('PI'), ('INV'), ('DC')) AS p(prefix)
-  LEFT JOIN public.quotation_numbers_used AS u ON u.quotation_number ~ ('^' || p.prefix || '-\d{1,9}$')
+  LEFT JOIN public.quotation_numbers_used AS u ON u.quotation_number ~ ('^' || p.prefix || '-[0-9]{1,9}$')
  GROUP BY p.prefix
 ON CONFLICT (prefix) DO UPDATE
    SET last_value = greatest(public.quotation_number_counters.last_value, EXCLUDED.last_value);
