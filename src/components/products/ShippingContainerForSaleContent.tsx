@@ -29,19 +29,22 @@ const highlights = [
   },
 ];
 
+/* 2026-12-04: the fixed price buys the 20 ft GP unit (commerce size "20 ft GP"), so the guide says
+   which format is this listing and which are quoted separately. The SKU code POC-SC-40HC is a legacy
+   identifier, not the size. */
 const saleTypes = [
   {
-    title: "20 ft GP (General Purpose) containers",
+    title: "20 ft GP (General Purpose) container: this listing",
     description:
       "Approximately 6.06 m long with around 33 cubic metres of internal volume. Ideal for compact storage, small site offices, equipment rooms, and secure back-of-house uses.",
   },
   {
-    title: "40 ft GP containers",
+    title: "40 ft GP containers: quoted separately",
     description:
       "At 12.19 m in length, these provide roughly 67 cubic metres of internal space for bulk storage, workshop setups, and larger office conversions.",
   },
   {
-    title: "40 ft HC (High Cube) containers",
+    title: "40 ft HC (High Cube) containers: quoted separately",
     description:
       "The additional height improves ceiling comfort for offices, container cafés, lofted layouts, and upgraded modular building projects.",
   },
@@ -313,7 +316,7 @@ export function ShippingContainerForSaleContent({ offer }: { offer?: FixedOffer 
           {offer
             ? /* Purchasable SKU: "prices are indicative and subject to final confirmation" would
                  contradict the fixed, GST-inclusive amount charged at checkout. */
-              "Specifications above are standard ISO reference figures. Transport and installation are calculated separately by delivery pincode at checkout."
+              "Specifications above are standard ISO reference figures. This listing is the 20 ft GP container; 40 ft GP and 40 ft HC are quoted separately. Transport and installation are calculated separately by delivery pincode at checkout."
             : "All prices are indicative and subject to final confirmation. Detailed quotations include specifications, delivery charges, and taxes."}
         </p>
       </section>
