@@ -88,7 +88,8 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-VIP-40 (the owner's own five renders,
    * lettering removed in #438) and POC-PC-PORTA (40 ft x 12 ft, clean "-v2" renders). Each was held
    * only for lacking a camera photograph of the unit; none of their images carries text, a logo or a
-   * watermark. (POC-SC-SECAB and POC-WA-G1 were released with them and are held again below.) */
+   * watermark. (POC-SC-SECAB and POC-WA-G1 were released with them and are held again below; POC-VIP-40
+   * and POC-PC-PORTA are held again further down, for image accuracy — #452.) */
   /* POC-SC-SECAB: fed 2026-12-10 (6c5f235c) as the 6 ft x 6 ft cabin at ₹84,960, then held again the
    * same day — not for its images but for its PACKAGE (owner, 2026-12-10: restore enquiry-only if the
    * 6 x 6 ft package, its included fittings and the price are unconfirmed; they are). The page is
@@ -100,6 +101,32 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       "held until the owner confirms in writing the exact sale package — size, included fittings and the "
       + "GST-inclusive price (owner, 2026-12-10). Then restore priceConfirmed with that package on the page "
       + "and lift this hold only with Merchant approval",
+  },
+
+  /* ── TEMPORARILY HELD AGAIN 2026-12-10: the image does not show the unit sold ──────────────────
+   * Owner's review of the nine offers fed by 6c5f235c (#452). The
+   * owner's rule stands: a clean render, AI-generated or not, is a valid feed image when it depicts
+   * the configuration being sold and the served file keeps any AI metadata it carries. These holds
+   * are about PRODUCT ACCURACY, not provenance: Google judges the feed image against the offer it
+   * advertises, and each image below shows a smaller unit than the one this SKU sells. Sizes are
+   * scaled from a 7 ft door or an 8.5 ft wall in each image. Feed-only: each page stays live,
+   * indexable and purchasable at the same price with the same images; only the Shopping offer pauses.
+   * To lift one: wire in an image of the unit sold (photograph or render), confirm it against the
+   * spec, then delete the entry. The other seven of the nine (POC-SC-SECAB, POC-WA-G1 and the five
+   * POC-CO sizes) were made enquiry-only by #453, not here. */
+  "POC-PC-PORTA": {
+    category: "image-policy",
+    reason:
+      "every image shows a glazed garden studio about 22-26 ft wide (flat roof, full-height glazing "
+      + "without grills, furnished bedroom and kitchen), not the 40 ft x 12 ft x 9 ft MS cabin sold "
+      + "(sloped PPGI roof, grilled windows). The four AI concept views on the reference-photos branch "
+      + "show a cabin about 27-28 ft long. Supply an image of a 40 ft x 12 ft unit, then remove this entry",
+  },
+  "POC-VIP-40": {
+    category: "image-policy",
+    reason:
+      "all five renders show one converted 20 ft shipping container, not the 40 ft x 14 ft x 9 ft unit "
+      + "sold. Supply an image of a 40 ft x 14 ft unit, then remove this entry",
   },
 
   /* ── Not a Shopping product ──────────────────────────────────────────────────────────────── */
