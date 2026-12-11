@@ -154,6 +154,13 @@ export const productImageAltText: Record<string, string> = {
     "Reference photo of a white and blue container office cabin with a door and three windows fitted with grilles",
   "container-office-cabin-interior-example.webp":
     "Reference photo of a container office interior with wood-grain wall panels, two ceiling fans, a tube light and sliding windows",
+  // Used 20 ft as-is container (POC-SC-KRMG, id 29), owner brief 2026-12-03: its only gallery image is a
+  // render of a navy container in a studio-like yard (in the repo since 2026-06-16, despite its file name; the
+  // crane picture is a different file, src/assets, used in the page content), not a photograph of the used unit
+  // sold. Its alt says so and it carries a visible "Illustrative image" label. It must not be the Merchant
+  // image: until a verified photograph of the unit replaces it, PR #408 is not released to Shopping.
+  "shipping-container-kormangala-crane.webp":
+    "Illustrative image of a navy blue 20 ft shipping container with its doors closed, three-quarter view, on a concrete yard",
   // Security Cabin (id 26): front, side and roof views supplied by the owner on 2026-12-08. Their
   // source files carry OpenAI (ChatGPT) content credentials, so each alt says "Illustrative render"
   // and names only what is visible: no size, material or included-fitting claims.
@@ -203,6 +210,8 @@ export const productImageLabels: Record<string, string> = {
   "container-office-3.webp": "Illustrative example",
   "container-office-4.webp": "Illustrative example",
   "container-office-5.webp": "Illustrative example",
+  // POC-SC-KRMG's main image, a render (see productImageAltText above).
+  "shipping-container-kormangala-crane.webp": "Illustrative image",
   // Security Cabin (id 26) front, side and roof views: generated images (see their alt text above).
   "security-cabin-front-elevation.webp": RENDER_LABEL,
   "security-cabin-side-elevation.webp": RENDER_LABEL,

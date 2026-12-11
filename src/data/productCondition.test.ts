@@ -59,12 +59,41 @@ describe("Per-product condition (feed + JSON-LD)", () => {
     }
   });
 
-  it("Pink and Cargo Container for Sale are submitted as used; they are the only fed items that are not new", async () => {
+  it("Pink, Cargo Container for Sale and the as-is 20 ft are submitted as used; they are the only fed items that are not new", async () => {
     const items = await feedItems();
     expect(field(items.get("POC-CSC-PINK")!, "condition")).toBe("used");
     expect(field(items.get("POC-CC-FS")!, "condition")).toBe("used");
+    expect(field(items.get("POC-SC-KRMG")!, "condition")).toBe("used");
     const notNew = [...items].filter(([, item]) => field(item, "condition") !== "new").map(([id]) => id).sort();
-    expect(notNew).toEqual(["POC-CC-FS", "POC-CSC-PINK"]);
+    expect(notNew).toEqual(["POC-CC-FS", "POC-CSC-PINK", "POC-SC-KRMG"]);
+  });
+
+  it("the as-is 20 ft is fed as one used unit with its structural warranty and the site delivery rule (owner, 2026-12-03)", async () => {
+    const items = await feedItems();
+    const item = items.get("POC-SC-KRMG")!;
+    expect(field(item, "price")).toBe("59000.00 INR");
+    expect(field(item, "title")).toBe("Used 20 ft Shipping Container As-Is Grade | Portable Office Cabin");
+    const description = field(item, "description") ?? "";
+    expect(description).toMatch(/^One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade/);
+    expect(description).toMatch(/12-month warranty from delivery/);
+    expect(description).toMatch(/crane or hydra unloading and positioning are an optional checkout line/);
+    expect(/includ\w* unloading|unloading (is )?included/i.test(description)).toBe(false);
+    const highlights = [...item.matchAll(/<g:product_highlight>([^<]*)<\/g:product_highlight>/g)].map((m) => m[1]);
+    expect(highlights.slice(0, 3)).toEqual([
+      "Size: 20 ft × 8 ft × 8 ft 6 in (standard height)",
+      "Condition: Used, as-is grade",
+      "Warranty: 12 months from delivery on the structure (frame, corner posts and rails)",
+    ]);
+    for (const h of highlights) expect({ h, ok: h.length <= 150 }).toEqual({ h, ok: true });
+    // Same delivery as every other fed container: the zone table, transport only.
+    const shipping = (x: string) => [...x.matchAll(/<g:shipping>[\s\S]*?<\/g:shipping>/g)].map((m) => m[0]).join("");
+    expect(shipping(item)).toBe(shipping(items.get("POC-CC-FS")!));
+    const p = products.find((x) => x.sku === "POC-SC-KRMG")!;
+    expect(p.features.filter((f) => /40 ft|high cube|\brent(al)?\b|AutoCAD/i.test(f))).toEqual([]);
+    const c = PRODUCT_COMMERCE.find((x) => x.sku === "POC-SC-KRMG")!;
+    expect(c.size).toBe("20 ft × 8 ft × 8 ft 6 in — used, as-is grade");
+    expect(getKeySpecs(c).find((s) => s.label === "Warranty")).toEqual({ label: "Warranty", value: "12 months, structure" });
+    expect(offerFor("POC-SC-KRMG")?.price).toBe("59000.00");
   });
 
   it("Cargo Container for Sale says what its price buys: one used, cargo-worthy 20 ft container (owner, 2026-12-03)", async () => {

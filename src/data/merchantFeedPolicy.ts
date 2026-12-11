@@ -146,7 +146,8 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   /* ── City / location landing pages ───────────────────────────────────────────────────────────
    * Each sells the same container from a location-specific URL. Feeding them would submit the
    * same unit several times over; one exact unit/config must be defined per page first. */
-  "POC-SC-KRMG": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
+  // POC-SC-KRMG released 2026-12-03 (owner): one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade, its own
+  // grade and price, with a 12-month warranty on the structure. Fed as "used" (src/data/productCondition.ts).
   "POC-SC-KRSH": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-SIPCOT": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-CHN": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
