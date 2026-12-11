@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
+import { gcrCspAdditions } from "./src/data/googleCustomerReviews";
 
 /* ── DEPLOYMENT IDENTITY ──────────────────────────────────────────────────────────────────────
  * Ties the running site to the exact Git commit it was built from. It is read back from
@@ -113,15 +114,21 @@ const supabaseWs = supabaseUrl.replace(/^https:/, "wss:");
 // modal opens blank and fails silently — the browser blocks it and nothing surfaces in the UI.
 const razorpayOrigins = "https://checkout.razorpay.com https://api.razorpay.com https://*.razorpay.com";
 
+// Google Customer Reviews' survey opt-in (order confirmation screen) loads its script from
+// apis.google.com and shows its dialog in a www.google.com frame. Both are added ONLY while the
+// programme is switched on (GCR_MERCHANT_ID in src/data/googleCustomerReviews.ts); while it is off
+// these are empty strings and the policy below is unchanged.
+const gcrCsp = gcrCspAdditions();
+
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://checkout.razorpay.com${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://checkout.razorpay.com${gcrCsp.scriptSrc}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' https: data: blob:",
   `connect-src 'self' ${supabaseUrl} ${supabaseWs} https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com ${razorpayOrigins}${isDev ? " ws: wss:" : ""}`,
-  `frame-src 'self' ${razorpayOrigins}`,
+  `frame-src 'self' ${razorpayOrigins}${gcrCsp.frameSrc}`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
