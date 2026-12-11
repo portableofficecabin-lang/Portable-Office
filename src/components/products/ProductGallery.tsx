@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
+import { CONCEPT_VIEW_LABEL } from "@/data/productImageDisclosure";
 
 interface ProductGalleryProps {
   /** Image sources (string paths or static imports). Resolved + filtered here. */
@@ -107,6 +108,18 @@ export function ProductGallery({
   // We never show a "broken image" placeholder when real images exist.
   if (images.length === 0) return null;
 
+  /* A confirmed AI-generated image ("Concept view") is captioned in small text UNDER the main frame
+   * instead of badged over the picture (owner, 2026-12-11). Its alt text still opens "Concept view
+   * of …" and the served file keeps its AI metadata; only the visible label moves. Every other
+   * label ("Illustrative render", "Illustrative example", …) keeps its on-image badge, so those
+   * galleries render exactly as before. */
+  const activeLabel = imageMeta?.[index]?.label;
+  const activeCaption = activeLabel === CONCEPT_VIEW_LABEL ? activeLabel : undefined;
+  const badgeLabel = activeCaption ? undefined : activeLabel;
+  // The caption line is reserved whenever any frame has one, so switching frames never moves the
+  // thumbnails; a gallery with no concept view gets no extra element at all.
+  const hasCaptionedFrame = imageMeta?.some((meta) => meta?.label === CONCEPT_VIEW_LABEL) ?? false;
+
   const imageTitle = productImageTitle || productImageAlt;
 
   return (
@@ -142,12 +155,18 @@ export function ProductGallery({
         })}
         {/* Bottom-left so it never collides with the Featured / availability badges (top-left).
             Tied to the selected index, so SSR prints the first image's label. */}
-        {imageMeta?.[index]?.label && (
+        {badgeLabel && (
           <span className="pointer-events-none absolute bottom-3 left-3 z-[2] rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm">
-            {imageMeta[index].label}
+            {badgeLabel}
           </span>
         )}
       </div>
+
+      {hasCaptionedFrame && (
+        <p className="mt-2 min-h-4 text-xs leading-4 text-muted-foreground">
+          {activeCaption}
+        </p>
+      )}
 
       {images.length > 1 && (
         <div className="mt-4 grid grid-cols-5 gap-2">
