@@ -203,7 +203,19 @@ export interface SizeVariant {
   mainImage?: string;
   additionalImages: string[];
 
-  /** Rows appended to the family spec table for THIS size only. Real data only. */
+  /**
+   * This size's own frame / material line, when its build record differs from the family's
+   * (`ProductFamily.material`). Read through variantMaterial(), so the size's title, description,
+   * "Frame / Material" row, commerce row and JSON-LD all name the same material. Omit it to use
+   * the family's.
+   */
+  material?: string;
+
+  /**
+   * Rows appended to the family spec table for THIS size only. Real data only. A row here
+   * REPLACES the parent product's row with the same label on this size's page (see
+   * variantAsProduct), so a size built differently never shows the parent's spec beside its own.
+   */
   specifications: KeySpec[];
   /** What ships as standard in this size. Family-level unless a size genuinely differs. */
   includedConfiguration: string[];
@@ -373,6 +385,81 @@ function unpricedContainerOfficeSize(
   };
 }
 
+/**
+ * ── 20 ft x 10 ft — specified from our own records, priced, sold online and fed ───────────────
+ *
+ * DRAFT, awaiting the owner's approval of the price AND of the protected purchase-flow change.
+ *
+ * SPECIFICATION — from our records, not from the family boilerplate:
+ *   • size, height and fittings: our 20 ft x 10 ft x 8 ft 6 in cabin quotation issued from Quotation
+ *     Pro on 2026-12-11 — 1 entrance door, 3 windows, 2 fans, 4 LED lights, 1 A/C provision;
+ *   • frame, walls, insulation, roof, inner finish, flooring, door and window construction: the
+ *     standard technical specification Quotation Pro prints on our quotations (DEFAULT_SPECS in
+ *     src/views/admin/QuotationPro.tsx).
+ * Those records describe corrugated MS sheet walls with glass wool / Hitlon insulation and an A/C
+ * PROVISION, not the 50 mm PUF / EPS / Rockwool sandwich panels and split AC of the 25 ft x 14 ft
+ * parent build. So this size carries its own material, spec rows and included list, and the
+ * parent's rows with the same labels are dropped from its page (variantAsProduct).
+ *
+ * PRICE: ₹2,40,000 ex-GST → ₹2,83,200 including 18% GST. This is the PROPOSED figure in draft PR
+ * #455 (samanportable.com "Container Office Cabin" 20 x 10 ft at ₹2,50,000 + GST, less 4 %), not
+ * an owner-approved price. Freight is the standard zone rate and installation the optional
+ * standard fee, both added at checkout from the delivery PIN code (shippingZones.ts).
+ *
+ * IMAGES: the owner-supplied white-and-blue steel container-office renders, each labelled
+ * "Illustrative example". They show the recorded layout: one door and three windows (two on the
+ * long side, one on the end wall), a sloped roof and corner lifting lugs. The interior image
+ * container-office-4.webp is left out because it shows a split AC unit fitted, and this size
+ * includes the A/C provision only.
+ */
+const CONTAINER_OFFICE_20X10: SizeVariant = {
+  ...unpricedContainerOfficeSize(20, 10),
+  heightFt: 8.5,
+  material: "Corrugated MS Steel",
+  basePricePaise: 240_000_00,
+  priceConfirmed: true,
+  // Sold online, so the online door-to-door window applies (same as every purchasable SKU).
+  leadTime: DELIVERY,
+  mainImage: "/images/products/container-office-3.webp",
+  additionalImages: [
+    "/images/products/container-office-5.webp",
+    "/images/products/container-office-2.webp",
+    "/images/products/container-office-1.webp",
+  ],
+  specifications: [
+    {
+      label: "Frame",
+      value: "Mild steel: ISMC 100 x 50 mm base frame (6 mm); 50 x 50 mm MS tube roof frame and wall stiffeners (3 mm)",
+    },
+    { label: "Wall Panels", value: "Corrugated MS sheet, 1.2 mm (18 gauge), welded; pre-laminated MDF inner boards" },
+    { label: "Insulation", value: "Glass wool (50 kg/m³ density) or Hitlon, 10–25 mm" },
+    { label: "Roof", value: "Sloped MS sheet roof, 1.2 mm (18 gauge)" },
+    { label: "Flooring", value: "1 mm PVC vinyl flooring" },
+    { label: "Doors", value: "1 lockable MS entrance door" },
+    { label: "Windows", value: "3 UPVC or aluminium sliding windows with glass and safety grills" },
+    { label: "Electrical", value: "Copper wiring with MCB board, 4 LED lights, 2 cabin fans, switches and sockets" },
+    { label: "HVAC", value: "1 split-AC provision (AC unit not included)" },
+    { label: "Finish", value: "Primer and enamel anti-rust paint" },
+  ],
+  includedConfiguration: [
+    "Mild steel frame: ISMC base channel with MS tube roof frame and stiffeners",
+    "Corrugated MS sheet walls, 1.2 mm, with glass wool / Hitlon insulation",
+    "Pre-laminated MDF inner wall boards",
+    "Sloped MS sheet roof",
+    "1 mm PVC vinyl flooring",
+    "1 lockable MS entrance door",
+    "3 sliding windows with glass and safety grills",
+    "4 LED lights and 2 cabin fans on copper wiring with an MCB board",
+    "1 split-AC provision (the AC unit is not included)",
+    "Corner lifting hooks for crane handling",
+  ],
+  merchantEligible: true,
+  contentComplete: true,
+  note:
+    "DRAFT: specified from our 2026-12-11 20 ft x 10 ft quotation and Quotation Pro's standard " +
+    "specification; PROPOSED price ₹2,40,000 ex-GST (draft #455) awaiting owner approval.",
+};
+
 export const PRODUCT_FAMILIES: ProductFamily[] = [
   {
     productGroupId: "POC-CO",
@@ -383,9 +470,9 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     material: "High-Tensile MS / Corten Steel",
     description:
       "A container office is a factory-built, fully finished steel workspace that arrives ready to " +
-      "use and can be relocated between project sites. The shell is high-tensile MS or Corten " +
-      "steel, the walls are 50 mm insulated sandwich panels, and the electrical, lighting, " +
-      "flooring and windows are fitted before it leaves the factory.",
+      "use and can be relocated between project sites. The steel frame, insulated walls, " +
+      "electrical wiring, lighting, flooring and windows are fitted before it leaves the factory, " +
+      "and each size lists its own construction and fittings.",
     /* SYNONYMS — visible copy only. Never a second family, page, group id or feed row. */
     searchAliases: [
       "site office container",
@@ -419,7 +506,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     variants: [
       unpricedContainerOfficeSize(10, 10),
       unpricedContainerOfficeSize(20, 8),
-      unpricedContainerOfficeSize(20, 10),
+      CONTAINER_OFFICE_20X10,
       /**
        * ── 25 ft x 14 ft — THE ONE PRICED SIZE, AND IT ALREADY HAS A PAGE ─────────────────
        *
@@ -815,6 +902,11 @@ export function variantName(family: ProductFamily, variant: SizeVariant): string
   return `${family.groupTitle} ${variant.sizeLabel}`;
 }
 
+/** The size's material: its own build record's line when it has one, else the family's. */
+export function variantMaterial(family: ProductFamily, variant: SizeVariant): string {
+  return variant.material ?? family.material;
+}
+
 /**
  * The Merchant Center <g:title> and the page <title>.
  * Pattern: "<group> <size> (<area> sq ft) <material> for <use case> | <brand>".
@@ -822,7 +914,7 @@ export function variantName(family: ProductFamily, variant: SizeVariant): string
  * a feed item to its landing page partly on that. Capped at 150 chars by the feed route.
  */
 export function variantFeedTitle(family: ProductFamily, variant: SizeVariant): string {
-  return `${family.groupTitle} ${variant.sizeLabelPlain} (${builtUpAreaSqFt(variant)} sq ft) ${family.material} for ${family.bestFor} | ${family.brand}`;
+  return `${family.groupTitle} ${variant.sizeLabelPlain} (${builtUpAreaSqFt(variant)} sq ft) ${variantMaterial(family, variant)} for ${family.bestFor} | ${family.brand}`;
 }
 
 /**
@@ -837,7 +929,7 @@ export function variantDescription(family: ProductFamily, variant: SizeVariant):
     `${builtUpAreaSqFt(variant)} sq ft of built-up area, ` +
     // Stated only when confirmed for this size. Never back-filled from the family standard.
     (height === undefined ? "" : `${formatFeet(height)} external height, `) +
-    `${family.material.toLowerCase()} shell.`;
+    `${variantMaterial(family, variant).toLowerCase()} shell.`;
   return `${facts} ${family.description}`;
 }
 
@@ -869,7 +961,7 @@ export function variantOwnSpecs(family: ProductFamily, variant: SizeVariant): Ke
           },
         ]
       : []),
-    { label: "Frame / Material", value: family.material },
+    { label: "Frame / Material", value: variantMaterial(family, variant) },
     { label: "Brand", value: family.brand },
     ...variant.specifications,
   ];
@@ -917,7 +1009,7 @@ export function variantCommerceRows(): ProductCommerce[] {
         h1Title: variantName(family, variant),
         feedTitle: variantFeedTitle(family, variant),
         size: variantDimensionsPlain(family, variant),
-        material: family.material,
+        material: variantMaterial(family, variant),
         bestFor: family.bestFor,
         deliveryDays: variant.leadTime,
         googleProductCategory: family.googleProductCategory,
@@ -948,6 +1040,9 @@ export function variantCommerceRows(): ProductCommerce[] {
 export function variantAsProduct(hit: VariantHit, parent: Product): Product {
   const { family, variant } = hit;
   const images = variant.mainImage ? [variant.mainImage, ...variant.additionalImages] : parent.images;
+  /* Labels this size states itself. The parent's row with the same label describes the parent's
+   * build, so it is dropped here rather than shown beside the size's own value. */
+  const ownLabels = new Set(variant.specifications.map((s) => s.label.trim().toLowerCase()));
 
   return {
     ...parent,
@@ -968,6 +1063,7 @@ export function variantAsProduct(hit: VariantHit, parent: Product): Product {
       ...variantOwnSpecs(family, variant),
       ...(parent.specifications || []).filter(
         (s) =>
+          !ownLabels.has(s.label.trim().toLowerCase()) &&
           !/^(dimensions?|sizes?|sizes available|floor area|total area|overall size|built-?up area|brand|frame|frame\s*\/\s*material)\b/i.test(
             s.label.trim(),
           ),

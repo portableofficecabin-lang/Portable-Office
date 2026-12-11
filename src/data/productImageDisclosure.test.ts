@@ -35,16 +35,24 @@ describe("products with no photograph of the unit sold", () => {
     expect((meta.twitter as { card?: string }).card).toBe("summary");
   });
 
-  it("its standard-size pages publish no og:image / twitter:image", () => {
+  it("its standard-size pages publish no og:image / twitter:image, unless the size has its own image", () => {
     const family = getFamilyBySlug("container-office")!;
     const sizes = publishedVariants(family);
     expect(sizes.length).toBeGreaterThan(0);
     for (const variant of sizes) {
       const meta = buildVariantPageMetadata(family, variant, variantAsProduct({ family, variant }, containerOffice));
       const size = variant.sizeSlug;
-      expect({ size, og: !!meta.openGraph && "images" in meta.openGraph }).toEqual({ size, og: false });
-      expect({ size, twitter: !!meta.twitter && "images" in meta.twitter }).toEqual({ size, twitter: false });
+      // A size with its own chosen main image (productFamilies.ts) publishes that image, as its feed item does.
+      const own = !!variant.mainImage;
+      expect({ size, og: !!meta.openGraph && "images" in meta.openGraph }).toEqual({ size, og: own });
+      expect({ size, twitter: !!meta.twitter && "images" in meta.twitter }).toEqual({ size, twitter: own });
+      if (own) {
+        const images = (meta.openGraph as { images?: { url: string }[] }).images;
+        expect({ size, url: images?.[0]?.url }).toEqual({ size, url: `https://portableofficecabin.com${variant.mainImage}` });
+      }
     }
+    // Today exactly one size has its own image: the 20 ft x 10 ft.
+    expect(sizes.filter((v) => !!v.mainImage).map((v) => v.sizeSlug)).toEqual(["20x10-ft"]);
   });
 
   it("a product WITH a photograph keeps its og:image unchanged", () => {
