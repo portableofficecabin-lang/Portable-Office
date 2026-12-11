@@ -36,6 +36,18 @@ export interface ShippingZone {
 export const DISPATCH_WORKING_DAYS = { min: 7, max: 15 } as const;
 
 /**
+ * The days of the week DISPATCH_WORKING_DAYS are counted on: Monday to Saturday (owner,
+ * 2026-12-04: "yes from monday to saturday"). Sent to Google as the Merchant feed's
+ * <g:shipping_handling_business_days>, in Google's documented full-name range syntax
+ * ("Monday-Friday" style). Without it Google may count handling on Monday–Friday only and show
+ * a later delivery date than the one we publish.
+ *
+ * HANDLING ONLY. The transit (road-leg) calendar is deliberately NOT set: which days the
+ * carriers deliver in each zone has not been verified yet, so Google keeps its default for transit.
+ */
+export const DISPATCH_BUSINESS_DAYS_FEED = "Monday-Saturday" as const;
+
+/**
  * Optional on-site installation. Charged only if the customer opts in at checkout.
  * GST-inclusive. Set to null to remove the option from checkout entirely.
  * The description's last sentence (foundation and civil work quoted separately) was added at the
