@@ -265,9 +265,19 @@ for (const size of SIZES) {
     const formatted = `₹${amount.toLocaleString("en-IN")}`;
     ok(html.includes(formatted), `${path}: the GST-inclusive price is rendered (${formatted})`);
     ok(html.includes("including 18% GST"), `${path}: the price is labelled GST-inclusive`);
-    ok(html.includes("Base price before GST"), `${path}: ex-GST base price shown as SECONDARY detail`);
     ok(/Add to Cart/i.test(html), `${path}: priced ⇒ Add to Cart present`);
     ok(/Buy Now/i.test(html), `${path}: priced ⇒ Buy Now present`);
+
+    /* ONE ₹ FIGURE: a priced size page is a Merchant Center landing page, so the only amount on
+     * it is its own GST-inclusive price — no ex-GST base, no GST amount, no other size's price
+     * (the ladder says "See price" for those). CLAUDE.md: no unrelated ₹ amounts on a fed page. */
+    const pricedDom = renderedMarkup(html);
+    const figures = [...new Set(pricedDom.match(/₹\s?[\d,]+/g) || [])];
+    ok(
+      figures.length === 1 && figures[0].replace(/\s/g, "") === formatted,
+      `${path}: the only ₹ figure is its own price ${formatted} (found: ${figures.join(", ") || "none"})`,
+    );
+    ok(!html.includes("Base price before GST"), `${path}: no ex-GST base figure beside the price`);
   } else {
     // Unpriced: NO rupee figure may appear anywhere in the buy area, and no cart CTA.
     ok(/Price on request/i.test(html), `${path}: unpriced ⇒ "Price on request" shown`);

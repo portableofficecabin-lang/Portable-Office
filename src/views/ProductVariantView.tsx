@@ -32,7 +32,7 @@ import {
 } from "@/data/productFamilies";
 import type { Product } from "@/data/products";
 import { DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
-import { GST_PERCENT_LABEL, formatINR, gstAmount, sellPrice } from "@/lib/pricing/gst";
+import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 import {
@@ -122,11 +122,19 @@ export function ProductVariantView({
   /* No photograph of the unit sold (productImageDisclosure.ts): the gallery still shows its labelled
    * examples, but no image is published as the product's own photo in the JSON-LD. */
   const exactPhoto = hasExactProductPhoto(parentProduct);
+  /* A size with its OWN chosen main image (productFamilies.ts) publishes that image as its own, in
+   * its Product node, as the Merchant feed does for its <g:image_link>; the family's group node
+   * still follows the parent's rule above. */
+  const sizeHasOwnImage = !!variant.mainImage;
   const groupSchema = generateProductGroupSchema(
     family,
     exactPhoto ? (parentProduct.images || []).map((i) => resolveImageUrl(i)).filter(Boolean) : [],
   );
-  const variantSchema = generateSizeVariantProductSchema(family, variant, exactPhoto ? galleryImages : []);
+  const variantSchema = generateSizeVariantProductSchema(
+    family,
+    variant,
+    exactPhoto || sizeHasOwnImage ? galleryImages : [],
+  );
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Home", url: SITE },
     { name: "Products", url: `${SITE}/products` },
@@ -252,8 +260,10 @@ export function ProductVariantView({
               {/* 4 — PRICE.
                   PURCHASABLE → the GST-INCLUSIVE figure is the PRIMARY, prominent price,
                   because that is the amount Merchant Center receives and the amount the
-                  customer is charged. The ex-GST base price is shown underneath as clearly
-                  secondary supporting detail — never the headline.
+                  customer is charged. It is the ONLY ₹ figure on the page: a purchasable size
+                  page is a Merchant Center landing page, and a second amount (the ex-GST base
+                  or the GST) can be read by Google as the item's price. The GST split is shown
+                  in the cart and at checkout, before payment, as on every fed product page.
                   UNPRICED → no number at all. Not a range, not a "starting from". */}
               {purchasable && sellingPrice !== undefined && baseExGst !== undefined ? (
                 <div className="bg-muted rounded-xl p-6 mb-6">
@@ -268,16 +278,6 @@ export function ProductVariantView({
                       including {GST_PERCENT_LABEL} GST
                     </span>
                   </div>
-                  <dl className="mt-4 space-y-1.5 border-t border-border/60 pt-3 text-sm">
-                    <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted-foreground">Base price before GST</dt>
-                      <dd className="font-medium text-foreground">{formatINR(baseExGst)}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted-foreground">GST @ {GST_PERCENT_LABEL}</dt>
-                      <dd className="font-medium text-foreground">{formatINR(gstAmount(baseExGst))}</dd>
-                    </div>
-                  </dl>
                   <p className="text-sm text-muted-foreground mt-3">
                     Transport &amp; installation are calculated from your delivery pincode at
                     checkout and shown in full before payment.

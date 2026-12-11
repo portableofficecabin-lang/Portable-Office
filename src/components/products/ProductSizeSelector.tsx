@@ -35,6 +35,11 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
  * sellPrice() — the same integer as the price block, the cart, the Offer and the feed. A
  * size the owner has not priced shows "Price on request" and NEVER a number, because a
  * figure a customer cannot pay is the misrepresentation this catalogue exists to avoid.
+ *
+ * Only the SELECTED size shows its figure. Every other priced size shows "See price" and links
+ * to its own page: each size page may be a Merchant Center landing page, and a second ₹ amount
+ * on it (another size's price) can be read by Google as this item's price (CLAUDE.md: no
+ * unrelated ₹ amounts on a fed page).
  */
 export function ProductSizeSelector({
   family,
@@ -54,7 +59,10 @@ export function ProductSizeSelector({
       return "Price on request";
     }
     const commerce = getCommerce(variant.variantId);
-    return commerce ? `${formatINR(sellPrice(commerce.basePrice))} incl. GST` : "Price on request";
+    if (!commerce) return "Price on request";
+    return variant.sizeSlug === selectedSizeSlug
+      ? `${formatINR(sellPrice(commerce.basePrice))} incl. GST`
+      : "See price";
   };
 
   return (
