@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, EXAMPLE_LABEL, RENDER_LABEL } from "./productImageDisclosure";
 import { getProductBySlug } from "./products";
-import { getImageAltText, getImageLabel, getProductGalleryNote } from "./productImageCaptions";
+import { getImageAltText, getImageLabel, getProductGalleryNote, getSizeGalleryNote } from "./productImageCaptions";
 import { getFamilyBySlug, publishedVariants, variantAsProduct } from "./productFamilies";
 import { buildProductPageMetadata } from "../lib/seo/productPageMeta";
 import { buildVariantPageMetadata } from "../lib/seo/variantPageMeta";
@@ -53,6 +53,29 @@ describe("products with no photograph of the unit sold", () => {
     }
     // Today exactly one size has its own image: the 20 ft x 10 ft.
     expect(sizes.filter((v) => !!v.mainImage).map((v) => v.sizeSlug)).toEqual(["20x10-ft"]);
+  });
+
+  it("a size's gallery note names its own build only where the owner confirmed the images show it", () => {
+    const family = getFamilyBySlug("container-office")!;
+    const sizes = publishedVariants(family);
+    // Owner, 2026-12-13: the renders show our own 20 ft x 10 ft build. No other size is confirmed.
+    expect(sizes.filter((v) => v.imagesShowThisBuild === true).map((v) => v.sizeSlug)).toEqual(["20x10-ft"]);
+    for (const variant of sizes) {
+      const confirmed = variant.imagesShowThisBuild === true;
+      const note = getSizeGalleryNote(family.slug, variant.sizeLabel, confirmed)!;
+      // Either way the images stay labelled: the note never calls them photographs of the unit.
+      expect(note).toContain("“Illustrative example”");
+      if (confirmed) {
+        expect(note).toContain(`are renders of our ${variant.sizeLabel} steel container office build, not photographs`);
+        expect(note).not.toContain(`not a ${variant.sizeLabel} unit`);
+      } else {
+        expect(note).toContain(`not a ${variant.sizeLabel} unit`);
+        expect(note).not.toContain("build, not photographs");
+      }
+    }
+    // The default (no confirmation passed) is the cautious wording.
+    expect(getSizeGalleryNote(family.slug, "20 ft × 10 ft")).toContain("not a 20 ft × 10 ft unit");
+    expect(getSizeGalleryNote("no-such-family", "20 ft × 10 ft", true)).toBeUndefined();
   });
 
   it("a product WITH a photograph keeps its og:image unchanged", () => {

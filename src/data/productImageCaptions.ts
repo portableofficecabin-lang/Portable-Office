@@ -286,14 +286,26 @@ export function getProductGalleryNote(slug: string): string | undefined {
  * slug. Those pages show the family gallery, so the parent page's note — which names the parent's
  * own size — would misstate the size on every other size page. Takes the size shown on the page.
  */
-const sizeGalleryNotes: Record<string, (sizeLabel: string) => string> = {
-  "container-office": (sizeLabel) =>
-    `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
+const sizeGalleryNotes: Record<string, (sizeLabel: string, imagesShowThisBuild: boolean) => string> = {
+  "container-office": (sizeLabel, imagesShowThisBuild) =>
+    imagesShowThisBuild
+      ? // The owner has confirmed these renders show this size's own build (SizeVariant.imagesShowThisBuild).
+        // They stay labelled as renders: confirmed as the build, never presented as photographs.
+        `Images marked “Illustrative example” are renders of our ${sizeLabel} steel container office build, not photographs. What the unit includes is set out in its specifications.`
+      : `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
 };
 
-/** The visible gallery note for one standard-size page of a family, if the family has one. */
-export function getSizeGalleryNote(familySlug: string, sizeLabel: string): string | undefined {
-  return sizeGalleryNotes[familySlug]?.(sizeLabel);
+/**
+ * The visible gallery note for one standard-size page of a family, if the family has one.
+ * `imagesShowThisBuild` is SizeVariant.imagesShowThisBuild: true only where the owner has confirmed
+ * that the size's images show that size's own build.
+ */
+export function getSizeGalleryNote(
+  familySlug: string,
+  sizeLabel: string,
+  imagesShowThisBuild = false,
+): string | undefined {
+  return sizeGalleryNotes[familySlug]?.(sizeLabel, imagesShowThisBuild);
 }
 
 /**

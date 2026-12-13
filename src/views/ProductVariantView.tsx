@@ -207,7 +207,7 @@ export function ProductVariantView({
               imageMeta={imageMeta}
               inStock={variant.availability === "in_stock"}
               purchasable={purchasable}
-              note={getSizeGalleryNote(family.slug, variant.sizeLabel)}
+              note={getSizeGalleryNote(family.slug, variant.sizeLabel, variant.imagesShowThisBuild === true)}
               fit={getProductGalleryFit(family.slug)}
             />
 

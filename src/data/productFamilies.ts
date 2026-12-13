@@ -212,6 +212,14 @@ export interface SizeVariant {
   material?: string;
 
   /**
+   * True only where the OWNER has confirmed that this size's images show this size's own build.
+   * The gallery note then says so (getSizeGalleryNote); otherwise it says the images show the
+   * family's construction, not this size. It never changes an image label: a render stays
+   * labelled as a render.
+   */
+  imagesShowThisBuild?: boolean;
+
+  /**
    * Rows appended to the family spec table for THIS size only. Real data only. A row here
    * REPLACES the parent product's row with the same label on this size's page (see
    * variantAsProduct), so a size built differently never shows the parent's spec beside its own.
@@ -388,7 +396,10 @@ function unpricedContainerOfficeSize(
 /**
  * ── 20 ft x 10 ft — specified from our own records, priced, sold online and fed ───────────────
  *
- * DRAFT, awaiting the owner's approval of the price AND of the protected purchase-flow change.
+ * DRAFT, awaiting the owner's approval of the PR AND of the protected purchase-flow change.
+ *
+ * OWNER CONFIRMED (2026-12-13): the renders below show our own 20 ft x 10 ft build; the height is
+ * 8 ft 6 in; the price is to sit a little below samanportable.com's published 20 x 10 ft price.
  *
  * SPECIFICATION — from our records, not from the family boilerplate:
  *   • size, height and fittings: our 20 ft x 10 ft x 8 ft 6 in cabin quotation issued from Quotation
@@ -401,16 +412,23 @@ function unpricedContainerOfficeSize(
  * parent build. So this size carries its own material, spec rows and included list, and the
  * parent's rows with the same labels are dropped from its page (variantAsProduct).
  *
- * PRICE: ₹2,40,000 ex-GST → ₹2,83,200 including 18% GST. This is the PROPOSED figure in draft PR
- * #455 (samanportable.com "Container Office Cabin" 20 x 10 ft at ₹2,50,000 + GST, less 4 %), not
- * an owner-approved price. Freight is the standard zone rate and installation the optional
- * standard fee, both added at checkout from the delivery PIN code (shippingZones.ts).
+ * PRICE: ₹2,40,000 ex-GST → ₹2,83,200 including 18% GST: the PROPOSED figure in draft PR #455,
+ * still awaiting the owner's approval. Benchmark, samanportable.com "Container Office Cabin",
+ * checked again on 2026-12-13 (same GST basis, prices + 18% GST):
+ *   • published 20 x 10 ft package: ₹2,50,000 + GST (₹2,95,000 incl.);
+ *   • SAMAN's own configurator priced to THIS size's records (base cabin ₹2,00,000; 3 uPVC 3 x 3 ft
+ *     windows ₹16,470; 25 mm glass wool on walls and ceiling ₹21,300; 4 LED ₹5,000; 2 fans
+ *     ₹4,400; 1 split-AC provision ₹1,250): ≈ ₹2,48,420 + GST.
+ * Ours is ₹10,000 below the package and ≈ ₹8,420 below the like-for-like build. Freight is the
+ * standard zone rate and installation the optional standard fee, both added at checkout from the
+ * delivery PIN code (shippingZones.ts); SAMAN's prices exclude both as well.
  *
  * IMAGES: the owner-supplied white-and-blue steel container-office renders, each labelled
- * "Illustrative example". They show the recorded layout: one door and three windows (two on the
- * long side, one on the end wall), a sloped roof and corner lifting lugs. The interior image
- * container-office-4.webp is left out because it shows a split AC unit fitted, and this size
- * includes the A/C provision only.
+ * "Illustrative example" (renders, not photographs). The owner confirmed on 2026-12-13 that they
+ * show our 20 ft x 10 ft build (imagesShowThisBuild). They show the recorded layout: one door and
+ * three windows (two on the long side, one on the end wall), a sloped roof and corner lifting
+ * lugs. The interior image container-office-4.webp is left out because it shows a split AC unit
+ * fitted, and this size includes the A/C provision only.
  */
 const CONTAINER_OFFICE_20X10: SizeVariant = {
   ...unpricedContainerOfficeSize(20, 10),
@@ -426,6 +444,8 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
     "/images/products/container-office-2.webp",
     "/images/products/container-office-1.webp",
   ],
+  // Owner, 2026-12-13: "20x10 yes its our built".
+  imagesShowThisBuild: true,
   specifications: [
     {
       label: "Frame",
@@ -457,7 +477,8 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
   contentComplete: true,
   note:
     "DRAFT: specified from our 2026-12-11 20 ft x 10 ft quotation and Quotation Pro's standard " +
-    "specification; PROPOSED price ₹2,40,000 ex-GST (draft #455) awaiting owner approval.",
+    "specification; build, images and 8 ft 6 in height owner-confirmed 2026-12-13; PROPOSED price " +
+    "₹2,40,000 ex-GST (draft #455, below SAMAN's ₹2,50,000) awaiting owner approval.",
 };
 
 export const PRODUCT_FAMILIES: ProductFamily[] = [

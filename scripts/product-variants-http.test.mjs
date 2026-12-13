@@ -258,6 +258,20 @@ for (const size of SIZES) {
   // The size page must render a MAIN IMAGE in the server HTML.
   ok(/<img[^>]+src="[^"]+"/i.test(html), `${path}: a main image is present in the server HTML`);
 
+  /* GALLERY NOTE: only the 20 ft x 10 ft has owner-confirmed images of its own build (owner,
+   * 2026-12-13; SizeVariant.imagesShowThisBuild). Its note says so and still calls them renders;
+   * every other size's note says the images are not that size. */
+  const sizeText = `${l} ft × ${w} ft`;
+  if (size === "20x10-ft") {
+    ok(
+      html.includes(`are renders of our ${sizeText} steel container office build, not photographs`),
+      `${path}: gallery note says the renders show our ${sizeText} build`,
+    );
+    ok(!html.includes(`not a ${sizeText} unit`), `${path}: the cautious "not a ${sizeText} unit" note is gone`);
+  } else {
+    ok(html.includes(`not a ${sizeText} unit`), `${path}: gallery note says the images are not a ${sizeText} unit`);
+  }
+
   const priced = /data-variant-price="(\d+)"/.exec(html);
   if (priced) {
     // Priced: the GST-inclusive figure must be the PROMINENT one and must agree everywhere.
