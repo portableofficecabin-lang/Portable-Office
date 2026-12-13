@@ -1869,36 +1869,56 @@ export const products: Product[] = [
     name: "Workmen Accommodation",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
-    // Owner, 2026-12-08 (#431): ENQUIRY-ONLY (productCommerce.ts). No quotation, floor plan or job card
-    // states what the listed price bought, so the dimensions, room and bed capacity, fittings and
-    // installation scope (including crane and stacking) are confirmed in the written quotation. No
-    // document supports a BIS, NBC 2016, BOCW Act or EHS/ESG claim for this build, so none is made.
+    // Owner, 2026-12-08 (#431): ENQUIRY-ONLY (productCommerce.ts). No document supports a BIS, NBC
+    // 2016, BOCW Act or EHS/ESG claim for this build, so none is made.
+    // Owner's page copy, 2026-12-13: the block is 60 × 24 ft, G+1 (1,440 sq ft gross per floor, 2,880 sq ft
+    // gross in total), upper floor for sleeping rooms, ground floor for more rooms or shared facilities.
+    // It is still supplied on enquiry: the room and bed layout, fittings, delivery and installation scope
+    // (including who arranges the crane and upper-floor stacking) are confirmed in the written quotation.
     // Worker ranges, single-storey options and turnkey camp contents are custom camps, quoted
     // separately on the page (WorkmenAccommodationContent.tsx). price/priceLabel below are the legacy
     // catalogue figure kept for the admin record; no customer-facing page shows them for this SKU.
-    description: "G+1 (two-storey) prefabricated workmen accommodation on a modular steel frame, supplied on enquiry. The dimensions, room and bed capacity, fittings and installation scope, including crane and stacking, are confirmed in your written quotation.",
-    shortDescription: "G+1 prefab workmen accommodation on a modular steel frame, supplied on enquiry. Size, capacity, fittings and installation are confirmed in your written quotation.",
+    description: "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
+    shortDescription: "60 × 24 ft G+1 modular block for sleeping rooms and shared facilities, 2,880 sq ft gross over two floors, supplied on enquiry. Room and bed layout, fittings and installation are confirmed in your written quotation.",
     specifications: [
-      { label: "Floors", value: "G+1 (ground + first floor)" },
-      { label: "Frame", value: "Modular steel frame" },
-      { label: "Dimensions", value: "Confirmed in your written quotation" },
-      { label: "Room & Bed Capacity", value: "Confirmed in your written quotation" },
-      { label: "Fittings", value: "Confirmed in your written quotation" },
+      { label: "Configuration", value: "G+1 (ground floor + one upper floor)" },
+      { label: "Outside Footprint", value: "60 × 24 ft" },
+      { label: "Gross Area per Floor", value: "1,440 sq ft" },
+      { label: "Total Gross Floor Area", value: "2,880 sq ft (usable room area depends on the final layout)" },
+      { label: "Upper Floor", value: "Sleeping rooms opening onto a covered walkway, reached by an external steel staircase" },
+      { label: "Ground Floor", value: "Additional sleeping rooms, or kitchen and dining space, a lockable store, a supervisor’s room or a first-aid room" },
+      { label: "Toilets & Bathing", value: "Can be planned in a separate block near the accommodation" },
+      { label: "Frame", value: "Factory-built steel frame" },
+      { label: "Walls & Roof", value: "Insulated sandwich panels and a sloped sheet roof" },
       { label: "Wall/Roof Panel Options", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
       { label: "Insulation Options", value: "40–60 mm PUF for hot and coastal climates" },
-      { label: "Installation", value: "Scope confirmed in your written quotation, including crane and stacking of the upper floor" },
+      { label: "Fittings", value: "Windows, doors, fans, lights and wiring fitted at the factory to the agreed specification, confirmed in your written quotation" },
+      { label: "Room & Bed Layout", value: "Confirmed in your written quotation" },
+      { label: "Installation", value: "Upper-floor modules lifted and stacked by crane on site; your written quotation confirms the delivery and installation scope, including who arranges the crane and the stacking" },
+      { label: "Relocation", value: "Can be dismantled and relocated when the project ends" },
     ],
     features: [
-      "G+1 double-storey modular accommodation for land-constrained urban sites and metro rail projects",
-      "Dimensions, room and bed capacity, fittings and installation scope (including crane and stacking) confirmed in your written quotation",
+      "60 × 24 ft G+1 block: 1,440 sq ft gross per floor, 2,880 sq ft in total, for sites with limited space",
+      "Upper-floor sleeping rooms open onto a covered walkway reached by an external steel staircase",
+      "Ground floor for more sleeping rooms, or kitchen and dining space, a store, a supervisor’s room or a first-aid room",
+      "Factory-built steel frame, insulated sandwich panels and a sloped sheet roof",
+      "Windows, doors, fans, lights and wiring fitted at the factory to the agreed specification",
+      "Room and bed layout, fittings, delivery and installation scope (including the crane and upper-floor stacking) confirmed in your written quotation",
       "40–60 mm PUF insulation options for hot Rajasthan or coastal Chennai/Mumbai climates",
-      "Relocatable: entire colonies can be moved to new project sites",
+      "Relocatable: the block can be dismantled and moved to a new project site",
       "Complete camps with dormitories, kitchens and toilet blocks quoted to your headcount and site",
       "Pan-India delivery with after-sales expansion and relocation support",
     ],
-    // Owner's image rule 2026-12-10: the clean labelled render of a G+1 block is the gallery image (added
-    // 2026-12-10, kept while the listing is enquiry-only; it is no longer in the feed).
-    images: ["/images/products/workmen-accommodation-g1-main.webp"],
+    // Owner, 2026-12-13: the images supplied with the 60 × 24 ft page copy. All three are AI-generated
+    // (C2PA in each original: Ideogram for the three-quarter view, Google for the front and room views),
+    // so each carries the "Concept view" caption and the IPTC digital source type in its own XMP
+    // (workmenAccommodation.test.ts). The earlier render (workmen-accommodation-g1-main.webp) left this
+    // gallery; the file stays, still used by the Madurai labour colony city page.
+    images: [
+      "/images/products/workmen-accommodation-60x24-g1-concept-three-quarter.webp",
+      "/images/products/workmen-accommodation-60x24-g1-concept-front.webp",
+      "/images/products/workmen-accommodation-60x24-g1-concept-room.webp",
+    ],
     price: 2000000,
     priceLabel: "Starting Price (GST & Transport Extra)",
     featured: true,
