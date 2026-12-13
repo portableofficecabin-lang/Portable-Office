@@ -148,6 +148,19 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative example of a white and blue steel container office seen from above, showing its corrugated steel roof and corner lifting lugs",
   "container-office-4.webp":
     "Illustrative example of a finished container office interior with wood-grain wall and ceiling panels, wood-look flooring, ceiling fans and roller blinds",
+  // Container Office 20 ft x 10 ft (POC-CO-20X10): the owner confirmed on 2026-12-13 that these four
+  // images are AI-generated images of our own 20 ft x 10 ft build. Each file is that size's copy of
+  // container-office-3, -5, -2 or -1 (same picture data) and carries the IPTC digital source type
+  // "trainedAlgorithmicMedia" in its XMP. Each alt says "Concept view" and names only what is visible
+  // plus the owner-confirmed size; the window material is left to the spec table.
+  "container-office-20x10-concept-three-quarter.webp":
+    "Concept view of our 20 ft × 10 ft white and blue steel container office, three-quarter view, with a steel door and two sliding windows",
+  "container-office-20x10-concept-front.webp":
+    "Concept view of our 20 ft × 10 ft white and blue steel container office seen side-on, with a steel door between two sliding windows",
+  "container-office-20x10-concept-rear.webp":
+    "Concept view of our 20 ft × 10 ft white and blue steel container office from the rear corner, with one sliding window on its long side and a corrugated end wall",
+  "container-office-20x10-concept-roof.webp":
+    "Concept view of our 20 ft × 10 ft white and blue steel container office seen from above, showing its corrugated steel roof and corner lifting lugs",
   // The first version's 4:3 crops of two of them. No longer in the gallery; the files are kept so
   // URLs already crawled (og:image, JSON-LD) resolve.
   "container-office-cabin-exterior-example.webp":
@@ -203,6 +216,11 @@ export const productImageLabels: Record<string, string> = {
   "container-office-3.webp": "Illustrative example",
   "container-office-4.webp": "Illustrative example",
   "container-office-5.webp": "Illustrative example",
+  // Container Office 20 ft x 10 ft: AI-generated, owner-confirmed 2026-12-13 (see their alt text above).
+  "container-office-20x10-concept-three-quarter.webp": CONCEPT_VIEW_LABEL,
+  "container-office-20x10-concept-front.webp": CONCEPT_VIEW_LABEL,
+  "container-office-20x10-concept-rear.webp": CONCEPT_VIEW_LABEL,
+  "container-office-20x10-concept-roof.webp": CONCEPT_VIEW_LABEL,
   // Security Cabin (id 26) front, side and roof views: generated images (see their alt text above).
   "security-cabin-front-elevation.webp": RENDER_LABEL,
   "security-cabin-side-elevation.webp": RENDER_LABEL,
@@ -289,9 +307,10 @@ export function getProductGalleryNote(slug: string): string | undefined {
 const sizeGalleryNotes: Record<string, (sizeLabel: string, imagesShowThisBuild: boolean) => string> = {
   "container-office": (sizeLabel, imagesShowThisBuild) =>
     imagesShowThisBuild
-      ? // The owner has confirmed these renders show this size's own build (SizeVariant.imagesShowThisBuild).
-        // They stay labelled as renders: confirmed as the build, never presented as photographs.
-        `Images marked “Illustrative example” are renders of our ${sizeLabel} steel container office build, not photographs. What the unit includes is set out in its specifications.`
+      ? // The owner has confirmed this size's images are AI-generated images of its own build
+        // (SizeVariant.imagesShowThisBuild; each is captioned "Concept view" and carries the AI marker
+        // in its XMP). Confirmed as the build, never presented as photographs.
+        `Images captioned “Concept view” are AI-generated images of our ${sizeLabel} steel container office build, not photographs. What the unit includes is set out in its specifications.`
       : `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
 };
 

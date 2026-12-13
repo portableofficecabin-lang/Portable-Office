@@ -259,14 +259,19 @@ for (const size of SIZES) {
   ok(/<img[^>]+src="[^"]+"/i.test(html), `${path}: a main image is present in the server HTML`);
 
   /* GALLERY NOTE: only the 20 ft x 10 ft has owner-confirmed images of its own build (owner,
-   * 2026-12-13; SizeVariant.imagesShowThisBuild). Its note says so and still calls them renders;
-   * every other size's note says the images are not that size. */
+   * 2026-12-13; SizeVariant.imagesShowThisBuild): AI-generated, captioned "Concept view". Its note
+   * says so and never calls them photographs; every other size's note says the images are not that
+   * size. */
   const sizeText = `${l} ft × ${w} ft`;
   if (size === "20x10-ft") {
     ok(
-      html.includes(`are renders of our ${sizeText} steel container office build, not photographs`),
-      `${path}: gallery note says the renders show our ${sizeText} build`,
+      html.includes(`Images captioned “Concept view” are AI-generated images of our ${sizeText} steel container office build, not photographs`),
+      `${path}: gallery note says the images are AI-generated concept views of our ${sizeText} build`,
     );
+    ok(html.includes(">Concept view</p>"), `${path}: the first image is captioned "Concept view" under the gallery`);
+    ok(html.includes("container-office-20x10-concept-three-quarter.webp"), `${path}: serves its own concept-view files`);
+    ok(html.includes("25 mm glass wool, 50 kg/m³ density, on the walls and ceiling"), `${path}: names the included insulation`);
+    ok(!/Hitlon/i.test(html), `${path}: no either/or Hitlon wording`);
     ok(!html.includes(`not a ${sizeText} unit`), `${path}: the cautious "not a ${sizeText} unit" note is gone`);
     // Owner, 2026-12-13: the page says "split AC provision", in those words.
     ok(html.includes("split AC provision"), `${path}: says "split AC provision"`);

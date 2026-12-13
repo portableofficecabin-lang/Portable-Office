@@ -1199,7 +1199,19 @@ section("13. Editorial gate (contentComplete)");
         generateSizeVariantProductSchema(family, co2010, ["/images/products/x.webp"]) !== null,
         "POC-CO-20X10: emits a Product node",
       );
-      check(co2010.mainImage === "/images/products/container-office-3.webp", "POC-CO-20X10: main image is the door-and-windows render");
+      check(
+        co2010.mainImage === "/images/products/container-office-20x10-concept-three-quarter.webp",
+        "POC-CO-20X10: main image is its own door-and-windows concept view",
+      );
+      check(
+        JSON.stringify(co2010.additionalImages) ===
+          JSON.stringify([
+            "/images/products/container-office-20x10-concept-front.webp",
+            "/images/products/container-office-20x10-concept-rear.webp",
+            "/images/products/container-office-20x10-concept-roof.webp",
+          ]),
+        "POC-CO-20X10: additional images are its own concept views (front, rear, roof)",
+      );
       check(
         ![co2010.mainImage, ...co2010.additionalImages].some((u) => /container-office-4\.webp$/.test(u ?? "")),
         "POC-CO-20X10: gallery leaves out the interior photo that shows a fitted split AC",
@@ -1238,6 +1250,21 @@ section("13. Editorial gate (contentComplete)");
       check(
         ![...specs.map((s) => s.value), ...(co2010.includedConfiguration ?? [])].some((v) => /split-AC/i.test(v)),
         `POC-CO-20X10: no hyphenated "split-AC" left`,
+      );
+      // Owner, 2026-12-13: 25 mm glass wool at 50 kg/m³ on the walls and ceiling is included. One
+      // material and one thickness: no "or", no Hitlon, no thickness range.
+      const insulation = specs.filter((s) => s.label === "Insulation");
+      check(
+        insulation.length === 1 && insulation[0].value === "25 mm glass wool, 50 kg/m³ density, on the walls and ceiling",
+        `POC-CO-20X10: insulation row is 25 mm glass wool, 50 kg/m³, walls and ceiling (got "${insulation.map((s) => s.value).join(" | ")}")`,
+      );
+      check(
+        (co2010.includedConfiguration ?? []).includes("25 mm glass wool insulation (50 kg/m³) on the walls and ceiling"),
+        "POC-CO-20X10: included list names the 25 mm glass wool insulation",
+      );
+      check(
+        ![...specs.map((s) => s.value), ...(co2010.includedConfiguration ?? [])].some((v) => /hitlon|10[–-]25 mm|glass wool \/|\bor Hitlon/i.test(v)),
+        "POC-CO-20X10: no either/or insulation wording left (Hitlon, 10–25 mm)",
       );
     }
 

@@ -212,10 +212,11 @@ export interface SizeVariant {
   material?: string;
 
   /**
-   * True only where the OWNER has confirmed that this size's images show this size's own build.
-   * The gallery note then says so (getSizeGalleryNote); otherwise it says the images show the
-   * family's construction, not this size. It never changes an image label: a render stays
-   * labelled as a render.
+   * True only where the OWNER has confirmed that this size's images are AI-generated images of this
+   * size's own build. The gallery note then says so (getSizeGalleryNote); otherwise it says the
+   * images show the family's construction, not this size. Every image of such a size must be its
+   * own file, captioned "Concept view" and carrying the IPTC "trainedAlgorithmicMedia" marker in
+   * its XMP (tested in productImageDisclosure.test.ts). Never presented as a photograph.
    */
   imagesShowThisBuild?: boolean;
 
@@ -398,8 +399,10 @@ function unpricedContainerOfficeSize(
  *
  * DRAFT, awaiting the owner's approval of the PR AND of the protected purchase-flow change.
  *
- * OWNER CONFIRMED (2026-12-13): the renders below show our own 20 ft x 10 ft build; the height is
- * 8 ft 6 in; the price is to sit a little below samanportable.com's published 20 x 10 ft price.
+ * OWNER CONFIRMED (2026-12-13): the four images below are AI-generated images of our own 20 ft x 10 ft
+ * build; the height is 8 ft 6 in; 25 mm glass wool at 50 kg/m³ is included on the walls and ceiling;
+ * one split AC provision is included and the AC unit is extra; the price is to sit a little below
+ * samanportable.com's published 20 x 10 ft price.
  *
  * SPECIFICATION — from our records, not from the family boilerplate:
  *   • size, height and fittings: our 20 ft x 10 ft x 8 ft 6 in cabin quotation issued from Quotation
@@ -407,9 +410,9 @@ function unpricedContainerOfficeSize(
  *   • frame, walls, insulation, roof, inner finish, flooring, door and window construction: the
  *     standard technical specification Quotation Pro prints on our quotations (DEFAULT_SPECS in
  *     src/views/admin/QuotationPro.tsx).
- * Those records describe corrugated MS sheet walls with glass wool / Hitlon insulation and an A/C
- * PROVISION, not the 50 mm PUF / EPS / Rockwool sandwich panels and split AC of the 25 ft x 14 ft
- * parent build. So this size carries its own material, spec rows and included list, and the
+ * Those records describe corrugated MS sheet walls with glass wool / Hitlon insulation (this build:
+ * 25 mm glass wool, 50 kg/m³, owner-confirmed) and an A/C PROVISION, not the 50 mm PUF / EPS /
+ * Rockwool sandwich panels and split AC of the 25 ft x 14 ft parent build. So this size carries its own material, spec rows and included list, and the
  * parent's rows with the same labels are dropped from its page (variantAsProduct).
  *
  * PRICE: ₹2,40,000 ex-GST → ₹2,83,200 including 18% GST: the PROPOSED figure in draft PR #455,
@@ -423,12 +426,18 @@ function unpricedContainerOfficeSize(
  * standard zone rate and installation the optional standard fee, both added at checkout from the
  * delivery PIN code (shippingZones.ts); SAMAN's prices exclude both as well.
  *
- * IMAGES: the owner-supplied white-and-blue steel container-office renders, each labelled
- * "Illustrative example" (renders, not photographs). The owner confirmed on 2026-12-13 that they
- * show our 20 ft x 10 ft build (imagesShowThisBuild). They show the recorded layout: one door and
- * three windows (two on the long side, one on the end wall), a sloped roof and corner lifting
- * lugs. The interior image container-office-4.webp is left out because it shows a split AC unit
- * fitted, and this size includes the A/C provision only.
+ * IMAGES: the owner confirmed on 2026-12-13 that these are AI-generated images of our 20 ft x 10 ft
+ * build (imagesShowThisBuild), so each is labelled "Concept view". They show the recorded layout:
+ * one door and three windows (two on the front long side, one on the rear long side), a sloped roof
+ * and corner lifting lugs. The four container-office-20x10-concept-*.webp files are this size's own
+ * copies of container-office-3, -5, -2 and -1: the same VP8 picture data byte for byte, plus an XMP
+ * block carrying the IPTC digital source type "trainedAlgorithmicMedia" (Google's AI-image marker).
+ * The served originals carried no metadata of their own (committed on 2026-08-13 already stripped,
+ * and no source file was found), so this is the marker restored, not the original content
+ * credentials. No generating tool or date is recorded: neither can be verified for these files.
+ * The parent page and the city pages keep their own files, unchanged. The interior image
+ * container-office-4.webp is left out because it shows a split AC unit fitted, and this size
+ * includes the AC provision only.
  */
 const CONTAINER_OFFICE_20X10: SizeVariant = {
   ...unpricedContainerOfficeSize(20, 10),
@@ -438,13 +447,13 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
   priceConfirmed: true,
   // Sold online, so the online door-to-door window applies (same as every purchasable SKU).
   leadTime: DELIVERY,
-  mainImage: "/images/products/container-office-3.webp",
+  mainImage: "/images/products/container-office-20x10-concept-three-quarter.webp",
   additionalImages: [
-    "/images/products/container-office-5.webp",
-    "/images/products/container-office-2.webp",
-    "/images/products/container-office-1.webp",
+    "/images/products/container-office-20x10-concept-front.webp",
+    "/images/products/container-office-20x10-concept-rear.webp",
+    "/images/products/container-office-20x10-concept-roof.webp",
   ],
-  // Owner, 2026-12-13: "20x10 yes its our built".
+  // Owner, 2026-12-13: "20x10 yes its our built"; "the four images for this build are AI-generated".
   imagesShowThisBuild: true,
   specifications: [
     {
@@ -452,7 +461,7 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
       value: "Mild steel: ISMC 100 x 50 mm base frame (6 mm); 50 x 50 mm MS tube roof frame and wall stiffeners (3 mm)",
     },
     { label: "Wall Panels", value: "Corrugated MS sheet, 1.2 mm (18 gauge), welded; pre-laminated MDF inner boards" },
-    { label: "Insulation", value: "Glass wool (50 kg/m³ density) or Hitlon, 10–25 mm" },
+    { label: "Insulation", value: "25 mm glass wool, 50 kg/m³ density, on the walls and ceiling" },
     { label: "Roof", value: "Sloped MS sheet roof, 1.2 mm (18 gauge)" },
     { label: "Flooring", value: "1 mm PVC vinyl flooring" },
     { label: "Doors", value: "1 lockable MS entrance door" },
@@ -463,7 +472,8 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
   ],
   includedConfiguration: [
     "Mild steel frame: ISMC base channel with MS tube roof frame and stiffeners",
-    "Corrugated MS sheet walls, 1.2 mm, with glass wool / Hitlon insulation",
+    "Corrugated MS sheet walls, 1.2 mm",
+    "25 mm glass wool insulation (50 kg/m³) on the walls and ceiling",
     "Pre-laminated MDF inner wall boards",
     "Sloped MS sheet roof",
     "1 mm PVC vinyl flooring",
@@ -477,7 +487,8 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
   contentComplete: true,
   note:
     "DRAFT: specified from our 2026-12-11 20 ft x 10 ft quotation and Quotation Pro's standard " +
-    "specification; build, images and 8 ft 6 in height owner-confirmed 2026-12-13; PROPOSED price " +
+    "specification; build, AI-generated images, 8 ft 6 in height, 25 mm glass wool and the AC " +
+    "provision owner-confirmed 2026-12-13; PROPOSED price " +
     "₹2,40,000 ex-GST (draft #455, below SAMAN's ₹2,50,000) awaiting owner approval.",
 };
 
