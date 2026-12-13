@@ -1,6 +1,6 @@
 # Proposed prices for unpriced products outside Merchant (SAMAN comparison, 2026-12-11)
 
-Status: **PROPOSAL ONLY.** Nothing in this file changes a price, a page, checkout or the Merchant feed. The prices take effect only after the owner approves the exact code change in section 6, which a separate commit then applies.
+Status: **PROPOSAL ONLY** (re-checked 2026-12-13, section 2a). Nothing in this file changes a price, a page, checkout or the Merchant feed. The prices take effect only after the owner approves the exact code change in section 6, which a separate commit then applies.
 
 ## 1. Rule applied (owner's standing instruction, 2026-12-11)
 
@@ -46,6 +46,42 @@ The sizes match ours one for one.
 - **Height.** SAMAN is 8.5 ft. Our size pages say the height is confirmed per size.
 - **AC.** Ours: "provision for a split AC". The parent's spec row says "Split AC sized to container volume". Both SAMAN and the proposed price assume provision only, with no AC unit included.
 - **Furniture.** SAMAN's size descriptions mention an approved desk plan. We include no furniture, and the comparison assumes none.
+
+### 2a. Re-check on 2026-12-13, like for like
+
+The owner confirmed on 2026-12-13 that the 20 × 10 ft renders show our own build and that its height is 8 ft 6 in. The owner also asked for the price to sit a little below SAMAN. SAMAN's Container Office Cabin page was read again on 2026-12-13: every published price and package is unchanged from 2026-12-11. The proposed prices in the table above are kept.
+
+**Why the sizes are not priced in proportion.** SAMAN charges less per square foot as the cabin gets bigger, and each size's package has its own door, window and partition count. The proposed prices follow the same pattern, about 4% below SAMAN at every size.
+
+| Size | SAMAN package (doors / windows / partition / seats) | SAMAN ex-GST | SAMAN per sq ft | Our proposed ex-GST | Ours per sq ft | Our proposed incl. 18% GST |
+|---|---|---:|---:|---:|---:|---:|
+| 10 × 10 ft | 1 / 3 / 0 / 4 | ₹1,43,750 | ₹1,437.50 | ₹1,38,000 | ₹1,380 | ₹1,62,840 |
+| 20 × 8 ft | 1 / 6 / 0 / 3 | ₹2,20,000 | ₹1,375 | ₹2,11,000 | ₹1,318.75 | ₹2,48,980 |
+| 20 × 10 ft | 1 / 6 / 0 / 5 | ₹2,50,000 | ₹1,250 | ₹2,40,000 | ₹1,200 | ₹2,83,200 |
+| 30 × 10 ft | 2 / 8 / 0 / 12 | ₹3,60,000 | ₹1,200 | ₹3,45,000 | ₹1,150 | ₹4,07,100 |
+| 40 × 10 ft | 3 / 10 / 1 / 15 | ₹4,75,000 | ₹1,187.50 | ₹4,56,000 | ₹1,140 | ₹5,38,080 |
+
+So our proposed 40 × 10 ft is ₹4,56,000 ex-GST (₹1,140 per sq ft), not twice the 20 × 10 ft (₹4,80,000), just as SAMAN's ₹4,75,000 is less than twice its ₹2,50,000. SAMAN's 40 × 10 ft package also carries three doors, ten windows and a manager-cabin partition, and needs trailer approach and a crane at site. Our 40 × 10 ft has no record yet for those counts, so its price stays a proposal until they are confirmed (and its freight; section 5).
+
+**20 × 10 ft built to our own record, priced on SAMAN's own configurator.** Our recorded 20 × 10 ft has 1 door, 3 windows, 2 fans, 4 LED lights and 1 split-AC provision. SAMAN's configurator, for the same size and fittings with 25 mm glass wool insulation, gives:
+
+| SAMAN configurator line | Ex-GST |
+|---|---:|
+| Base cabin 20 × 10 ft (1 steel door, sloped roof, MS frame and walls, vinyl floor, MDF lining) | ₹2,00,000 |
+| 3 uPVC sliding windows, 3 × 3 ft (₹610 per sq ft) | ₹16,470 |
+| 25 mm glass wool on walls and ceiling, about 710 sq ft at ₹30 | ₹21,300 |
+| 4 LED panel lights at ₹1,250 | ₹5,000 |
+| 2 ceiling fans at ₹2,200 | ₹4,400 |
+| 1 split-AC provision | ₹1,250 |
+| **Total** | **≈ ₹2,48,420** (≈ ₹2,93,136 incl. GST) |
+
+| 20 × 10 ft | Ex-GST | Incl. 18% GST | Ours is lower by (ex-GST) |
+|---|---:|---:|---:|
+| SAMAN published package | ₹2,50,000 | ₹2,95,000 | ₹10,000 |
+| SAMAN configurator, our spec | ≈ ₹2,48,420 | ≈ ₹2,93,136 | ≈ ₹8,420 |
+| **Ours (draft #456)** | **₹2,40,000** | **₹2,83,200** | |
+
+On every basis, ours is a little below SAMAN. Neither price includes transport, unloading, crane or installation. Our page shows one figure only, ₹2,83,200 including GST. It shows no SAMAN figure, crossed-out price or "save ₹…" line: the Merchant rules forbid a second or old price on a fed page. The comparison lives in this document and in PR #456.
 
 ## 3. Flagged: SAMAN has a comparable build, but our listing states no single size
 
@@ -101,3 +137,5 @@ Checks before the owner's merge approval:
 - the 28 Merchant offers unchanged.
 
 MSCO and WA-G1 follow the same way, once the owner confirms their size and contents.
+
+**20 × 10 ft, 2026-12-13.** Draft PR #456 takes the 20 × 10 ft further than this section. It has its own recorded specification, the owner-confirmed renders and the same ₹2,40,000 ex-GST, and it is added to the Merchant feed (29 items; the 28 live items stay byte-identical). #456 still needs the owner's approval by number and the protected-flow phrase. If #456 is approved, the 20 × 10 ft line above is not applied a second time.
