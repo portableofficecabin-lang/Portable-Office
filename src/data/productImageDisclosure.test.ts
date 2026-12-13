@@ -63,13 +63,17 @@ describe("products with no photograph of the unit sold", () => {
     expect(sizes.filter((v) => v.imagesShowThisBuild === true).map((v) => v.sizeSlug)).toEqual(["20x10-ft"]);
     for (const variant of sizes) {
       const confirmed = variant.imagesShowThisBuild === true;
-      const note = getSizeGalleryNote(family.slug, variant.sizeLabel, confirmed)!;
+      const note = getSizeGalleryNote(family.slug, variant.sizeLabel, confirmed, variant.galleryNoteAddition)!;
       // Either way the images stay labelled, and the note never calls them photographs of the unit.
       if (confirmed) {
         expect(note).toContain(
           `Images captioned “Concept view” are AI-generated images of our ${variant.sizeLabel} steel container office build, not photographs`,
         );
         expect(note).not.toContain(`not a ${variant.sizeLabel} unit`);
+        // Owner, 2026-12-13: the secondary concept views omit the safety grills, so the note says so.
+        expect(note).toBe(
+          `Images captioned “Concept view” are AI-generated images of our ${variant.sizeLabel} steel container office build, not photographs. Safety grills are included as standard. Some concept views may omit them. What the unit includes is set out in its specifications.`,
+        );
         // The note can only say "Concept view" if every image of the size is captioned so.
         for (const image of [variant.mainImage!, ...variant.additionalImages]) {
           expect({ image, label: getImageLabel(image) }).toEqual({ image, label: CONCEPT_VIEW_LABEL });
@@ -83,6 +87,9 @@ describe("products with no photograph of the unit sold", () => {
     // The default (no confirmation passed) is the cautious wording.
     expect(getSizeGalleryNote(family.slug, "20 ft × 10 ft")).toContain("not a 20 ft × 10 ft unit");
     expect(getSizeGalleryNote("no-such-family", "20 ft × 10 ft", true)).toBeUndefined();
+    // Only the 20 ft x 10 ft size carries an addition, and a blank one adds nothing.
+    expect(sizes.filter((v) => !!v.galleryNoteAddition).map((v) => v.sizeSlug)).toEqual(["20x10-ft"]);
+    expect(getSizeGalleryNote(family.slug, "20 ft × 10 ft", true, "  ")).toBe(getSizeGalleryNote(family.slug, "20 ft × 10 ft", true));
   });
 
   it("a product WITH a photograph keeps its og:image unchanged", () => {

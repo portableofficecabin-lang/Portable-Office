@@ -221,6 +221,13 @@ export interface SizeVariant {
   imagesShowThisBuild?: boolean;
 
   /**
+   * Owner-approved sentence(s) added to this size's gallery note, before its closing
+   * "specifications" sentence: e.g. a standard item that some of the size's images do not show.
+   * Read by getSizeGalleryNote. Real data only.
+   */
+  galleryNoteAddition?: string;
+
+  /**
    * Rows appended to the family spec table for THIS size only. Real data only. A row here
    * REPLACES the parent product's row with the same label on this size's page (see
    * variantAsProduct), so a size built differently never shows the parent's spec beside its own.
@@ -436,7 +443,8 @@ function unpricedContainerOfficeSize(
  * build (imagesShowThisBuild), so each is labelled "Concept view". They show the recorded layout:
  * one door and three windows (two on the front long side, one on the rear long side), a sloped roof
  * and corner lifting lugs. The four container-office-20x10-concept-*.webp files are this size's own
- * copies of container-office-3, -5, -2 and -1: the same VP8 picture data byte for byte, plus an XMP
+ * copies of container-office-3, -5, -2 and -1: the same VP8 picture data byte for byte (the
+ * three-quarter view since has its safety grills drawn in, see SAFETY GRILLS below), plus an XMP
  * block carrying the IPTC digital source type "trainedAlgorithmicMedia" (Google's AI-image marker).
  * The served originals carried no metadata of their own (committed on 2026-08-13 already stripped,
  * and no source file was found), so this is the marker restored, not the original content
@@ -444,6 +452,13 @@ function unpricedContainerOfficeSize(
  * The parent page and the city pages keep their own files, unchanged. The interior image
  * container-office-4.webp is left out because it shows a split AC unit fitted, and this size
  * includes the AC provision only.
+ * SAFETY GRILLS (owner, 2026-12-13): the main view (three-quarter) shows the safety grills on the two
+ * windows it can see; the third window is on the rear long side. The grills were drawn onto that
+ * AI-generated picture afterwards, perspective-matched to each window opening; every pixel outside
+ * the two window frames is the source picture's, unchanged (lossless VP8L; tested), and its XMP keeps
+ * the "trainedAlgorithmicMedia" marker with a description that says the grills were added. The
+ * front, rear and roof views do not show grills, so the gallery note carries the owner's sentence
+ * (galleryNoteAddition).
  */
 const CONTAINER_OFFICE_20X10: SizeVariant = {
   ...unpricedContainerOfficeSize(20, 10),
@@ -461,6 +476,8 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
   ],
   // Owner, 2026-12-13: "20x10 yes its our built"; "the four images for this build are AI-generated".
   imagesShowThisBuild: true,
+  // Owner, 2026-12-13: the secondary views omit the grills, so this note goes below the gallery.
+  galleryNoteAddition: "Safety grills are included as standard. Some concept views may omit them.",
   specifications: [
     {
       label: "Frame",

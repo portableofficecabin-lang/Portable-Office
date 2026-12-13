@@ -269,6 +269,11 @@ for (const size of SIZES) {
       `${path}: gallery note says the images are AI-generated concept views of our ${sizeText} build`,
     );
     ok(html.includes(">Concept view</p>"), `${path}: the first image is captioned "Concept view" under the gallery`);
+    // Owner, 2026-12-13: the main view shows the grills; the other views omit them, so the note says so.
+    ok(
+      html.includes("not photographs. Safety grills are included as standard. Some concept views may omit them. What the unit includes"),
+      `${path}: gallery note says safety grills are standard and some concept views may omit them`,
+    );
     ok(html.includes("container-office-20x10-concept-three-quarter.webp"), `${path}: serves its own concept-view files`);
     ok(html.includes("25 mm glass wool, 50 kg/m³ density, on the walls and ceiling"), `${path}: names the included insulation`);
     ok(!/Hitlon/i.test(html), `${path}: no either/or Hitlon wording`);

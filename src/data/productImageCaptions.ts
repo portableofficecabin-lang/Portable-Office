@@ -150,11 +150,12 @@ export const productImageAltText: Record<string, string> = {
     "Illustrative example of a finished container office interior with wood-grain wall and ceiling panels, wood-look flooring, ceiling fans and roller blinds",
   // Container Office 20 ft x 10 ft (POC-CO-20X10): the owner confirmed on 2026-12-13 that these four
   // images are AI-generated images of our own 20 ft x 10 ft build. Each file is that size's copy of
-  // container-office-3, -5, -2 or -1 (same picture data) and carries the IPTC digital source type
+  // container-office-3, -5, -2 or -1 (same picture data; the three-quarter view since has safety
+  // grills drawn on its two visible windows) and carries the IPTC digital source type
   // "trainedAlgorithmicMedia" in its XMP. Each alt says "Concept view" and names only what is visible
   // plus the owner-confirmed size; the window material is left to the spec table.
   "container-office-20x10-concept-three-quarter.webp":
-    "Concept view of our 20 ft × 10 ft white and blue steel container office, three-quarter view, with a steel door and two sliding windows",
+    "Concept view of our 20 ft × 10 ft white and blue steel container office, three-quarter view, with a steel door and two sliding windows with safety grills",
   "container-office-20x10-concept-front.webp":
     "Concept view of our 20 ft × 10 ft white and blue steel container office seen side-on, with a steel door between two sliding windows",
   "container-office-20x10-concept-rear.webp":
@@ -304,27 +305,33 @@ export function getProductGalleryNote(slug: string): string | undefined {
  * slug. Those pages show the family gallery, so the parent page's note — which names the parent's
  * own size — would misstate the size on every other size page. Takes the size shown on the page.
  */
-const sizeGalleryNotes: Record<string, (sizeLabel: string, imagesShowThisBuild: boolean) => string> = {
-  "container-office": (sizeLabel, imagesShowThisBuild) =>
+const sizeGalleryNotes: Record<
+  string,
+  (sizeLabel: string, imagesShowThisBuild: boolean, addition: string) => string
+> = {
+  "container-office": (sizeLabel, imagesShowThisBuild, addition) =>
     imagesShowThisBuild
       ? // The owner has confirmed this size's images are AI-generated images of its own build
         // (SizeVariant.imagesShowThisBuild; each is captioned "Concept view" and carries the AI marker
         // in its XMP). Confirmed as the build, never presented as photographs.
-        `Images captioned “Concept view” are AI-generated images of our ${sizeLabel} steel container office build, not photographs. What the unit includes is set out in its specifications.`
-      : `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
+        `Images captioned “Concept view” are AI-generated images of our ${sizeLabel} steel container office build, not photographs. ${addition}What the unit includes is set out in its specifications.`
+      : `Images marked “Illustrative example” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. ${addition}What the unit includes is set out in its specifications.`,
 };
 
 /**
  * The visible gallery note for one standard-size page of a family, if the family has one.
  * `imagesShowThisBuild` is SizeVariant.imagesShowThisBuild: true only where the owner has confirmed
- * that the size's images show that size's own build.
+ * that the size's images show that size's own build. `addition` is SizeVariant.galleryNoteAddition:
+ * owner-approved sentence(s) placed before the closing "specifications" sentence.
  */
 export function getSizeGalleryNote(
   familySlug: string,
   sizeLabel: string,
   imagesShowThisBuild = false,
+  addition?: string,
 ): string | undefined {
-  return sizeGalleryNotes[familySlug]?.(sizeLabel, imagesShowThisBuild);
+  const extra = addition?.trim() ? `${addition.trim()} ` : "";
+  return sizeGalleryNotes[familySlug]?.(sizeLabel, imagesShowThisBuild, extra);
 }
 
 /**
