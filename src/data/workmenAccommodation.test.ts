@@ -113,9 +113,13 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(commerce.h1Title).toBe("60 × 24 ft G+1 Workmen Accommodation");
     expect(commerce.size).toBe("60 × 24 ft, G+1 (two-storey)");
     const specs = Object.fromEntries((product.specifications ?? []).map((s) => [s.label, s.value]));
+    // The page's "Size:" line takes the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec): that must be the footprint, not the gross-area row.
+    const sizeLine = (product.specifications ?? []).find((s) => /dimension|^size|floor area|total area|sq ?ft|carpet area/i.test(s.label));
+    expect(sizeLine).toEqual({ label: "Dimensions (Outside Footprint)", value: "60 × 24 ft" });
     expect({
       configuration: specs["Configuration"],
-      footprint: specs["Outside Footprint"],
+      footprint: specs["Dimensions (Outside Footprint)"],
       perFloor: specs["Gross Area per Floor"],
       total: specs["Total Gross Floor Area"],
     }).toEqual({

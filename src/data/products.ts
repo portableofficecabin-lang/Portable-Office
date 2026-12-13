@@ -1882,7 +1882,9 @@ export const products: Product[] = [
     shortDescription: "60 × 24 ft G+1 modular block for sleeping rooms and shared facilities, 2,880 sq ft gross over two floors, supplied on enquiry. Room and bed layout, fittings and installation are confirmed in your written quotation.",
     specifications: [
       { label: "Configuration", value: "G+1 (ground floor + one upper floor)" },
-      { label: "Outside Footprint", value: "60 × 24 ft" },
+      // "Dimensions" in the label: the page's "Size:" line shows the first row whose label names
+      // dimensions, size or floor area (ProductDetailServer sizeSpec), so it shows the footprint.
+      { label: "Dimensions (Outside Footprint)", value: "60 × 24 ft" },
       { label: "Gross Area per Floor", value: "1,440 sq ft" },
       { label: "Total Gross Floor Area", value: "2,880 sq ft (usable room area depends on the final layout)" },
       { label: "Upper Floor", value: "Sleeping rooms opening onto a covered walkway, reached by an external steel staircase" },
