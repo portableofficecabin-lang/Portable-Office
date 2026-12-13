@@ -272,6 +272,8 @@ for (const size of SIZES) {
     ok(html.includes("container-office-20x10-concept-three-quarter.webp"), `${path}: serves its own concept-view files`);
     ok(html.includes("25 mm glass wool, 50 kg/m³ density, on the walls and ceiling"), `${path}: names the included insulation`);
     ok(!/Hitlon/i.test(html), `${path}: no either/or Hitlon wording`);
+    ok(html.includes("3 UPVC sliding windows, 2-track, with glass and safety grills"), `${path}: names the UPVC windows`);
+    ok(!/UPVC or aluminium|aluminium sliding/i.test(html), `${path}: no either/or window wording`);
     ok(!html.includes(`not a ${sizeText} unit`), `${path}: the cautious "not a ${sizeText} unit" note is gone`);
     // Owner, 2026-12-13: the page says "split AC provision", in those words.
     ok(html.includes("split AC provision"), `${path}: says "split AC provision"`);

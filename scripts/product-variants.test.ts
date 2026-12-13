@@ -1266,6 +1266,21 @@ section("13. Editorial gate (contentComplete)");
         ![...specs.map((s) => s.value), ...(co2010.includedConfiguration ?? [])].some((v) => /hitlon|10[–-]25 mm|glass wool \/|\bor Hitlon/i.test(v)),
         "POC-CO-20X10: no either/or insulation wording left (Hitlon, 10–25 mm)",
       );
+      // Windows: UPVC (2026-12-13). Our standard spec lists UPVC first and our calculator prices an
+      // aluminium sliding window higher, so it is not a same-price choice. One material, no "or".
+      const windows = specs.filter((s) => s.label === "Windows");
+      check(
+        windows.length === 1 && windows[0].value === "3 UPVC sliding windows, 2-track, with glass and safety grills",
+        `POC-CO-20X10: windows row is 3 UPVC sliding windows (got "${windows.map((s) => s.value).join(" | ")}")`,
+      );
+      check(
+        (co2010.includedConfiguration ?? []).includes("3 UPVC sliding windows (2-track) with glass and safety grills"),
+        "POC-CO-20X10: included list names the UPVC windows",
+      );
+      check(
+        ![...specs.map((s) => s.value), ...(co2010.includedConfiguration ?? [])].some((v) => /alumin/i.test(v)),
+        "POC-CO-20X10: no aluminium (either/or) window wording left",
+      );
     }
 
     // ── 3. the four other new sizes are still excluded ────────────────────────────────

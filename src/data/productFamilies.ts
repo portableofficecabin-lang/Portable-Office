@@ -422,6 +422,12 @@ function unpricedContainerOfficeSize(
  *   • SAMAN's own configurator priced to THIS size's records (base cabin ₹2,00,000; 3 uPVC 3 x 3 ft
  *     windows ₹16,470; 25 mm glass wool on walls and ceiling ₹21,300; 4 LED ₹5,000; 2 fans
  *     ₹4,400; 1 split AC provision ₹1,250): ≈ ₹2,48,420 + GST.
+ * WINDOWS: UPVC. Quotation Pro's standard specification lists "UPVC sliding windows / aluminium"
+ * (UPVC first, 2-track, safety grill), and the quotation gives the count only. It is not a
+ * same-price choice: our own cabin calculator (cabin-calculator/pricing.ts WINDOW_TYPES) prices a
+ * UPVC window at ₹5,500 and a sliding aluminium window at ₹9,000, with UPVC as the standard
+ * default, and the SAMAN like-for-like above is priced with UPVC windows. So this build, at this
+ * price, is the UPVC one (2026-12-13).
  * Ours is ₹10,000 below the package and ≈ ₹8,420 below the like-for-like build. Freight is the
  * standard zone rate and installation the optional standard fee, both added at checkout from the
  * delivery PIN code (shippingZones.ts); SAMAN's prices exclude both as well.
@@ -465,7 +471,7 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
     { label: "Roof", value: "Sloped MS sheet roof, 1.2 mm (18 gauge)" },
     { label: "Flooring", value: "1 mm PVC vinyl flooring" },
     { label: "Doors", value: "1 lockable MS entrance door" },
-    { label: "Windows", value: "3 UPVC or aluminium sliding windows with glass and safety grills" },
+    { label: "Windows", value: "3 UPVC sliding windows, 2-track, with glass and safety grills" },
     { label: "Electrical", value: "Copper wiring with MCB board, 4 LED lights, 2 cabin fans, switches and sockets" },
     { label: "HVAC", value: "1 split AC provision (AC unit not included)" },
     { label: "Finish", value: "Primer and enamel anti-rust paint" },
@@ -478,7 +484,7 @@ const CONTAINER_OFFICE_20X10: SizeVariant = {
     "Sloped MS sheet roof",
     "1 mm PVC vinyl flooring",
     "1 lockable MS entrance door",
-    "3 sliding windows with glass and safety grills",
+    "3 UPVC sliding windows (2-track) with glass and safety grills",
     "4 LED lights and 2 cabin fans on copper wiring with an MCB board",
     "1 split AC provision (the AC unit is not included)",
     "Corner lifting hooks for crane handling",
