@@ -268,6 +268,9 @@ for (const size of SIZES) {
       `${path}: gallery note says the renders show our ${sizeText} build`,
     );
     ok(!html.includes(`not a ${sizeText} unit`), `${path}: the cautious "not a ${sizeText} unit" note is gone`);
+    // Owner, 2026-12-13: the page says "split AC provision", in those words.
+    ok(html.includes("split AC provision"), `${path}: says "split AC provision"`);
+    ok(!/split-AC/i.test(html), `${path}: no hyphenated "split-AC"`);
   } else {
     ok(html.includes(`not a ${sizeText} unit`), `${path}: gallery note says the images are not a ${sizeText} unit`);
   }

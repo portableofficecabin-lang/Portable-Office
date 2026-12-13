@@ -1226,6 +1226,19 @@ section("13. Editorial gate (contentComplete)");
         specs.some((s) => s.label === "HVAC" && /provision/i.test(s.value) && /not included/i.test(s.value)),
         "POC-CO-20X10: AC stated as a provision, unit not included",
       );
+      // Owner, 2026-12-13: the page and the feed say "split AC provision", in those words.
+      check(
+        specs.some((s) => s.label === "HVAC" && s.value.includes("split AC provision")),
+        `POC-CO-20X10: HVAC row says "split AC provision"`,
+      );
+      check(
+        (co2010.includedConfiguration ?? []).some((line) => line.includes("split AC provision") && /not included/i.test(line)),
+        `POC-CO-20X10: included list says "split AC provision", unit not included`,
+      );
+      check(
+        ![...specs.map((s) => s.value), ...(co2010.includedConfiguration ?? [])].some((v) => /split-AC/i.test(v)),
+        `POC-CO-20X10: no hyphenated "split-AC" left`,
+      );
     }
 
     // ── 3. the four other new sizes are still excluded ────────────────────────────────
