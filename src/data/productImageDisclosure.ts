@@ -93,15 +93,10 @@ export const CARD_IMAGE_DISCLOSURE: Record<string, ImageDisclosure> = {
     alt: "Concept view of a weathered navy-blue used shipping container from a front corner, with closed cargo doors, steel locking bars and rust on the corner posts and lower rails",
     label: CONCEPT_VIEW_LABEL,
   },
-  // 60 × 24 ft G+1 Workmen Accommodation (id 39, POC-WA-G1): card and first gallery image (owner's page
-  // copy, 2026-12-13). Generated with Ideogram 4.0: the supplied original carries signed C2PA content
-  // credentials (created 2026-12-09), and this file carries the IPTC digital source type
-  // "trainedAlgorithmicMedia" in its XMP. It is not a photograph, and the alt names only what is
-  // visible (no size claim). POC-WA-G1 is enquiry-only and held out of the Merchant feed.
-  "workmen-accommodation-60x24-g1-concept-three-quarter.webp": {
-    alt: "Concept view of a two-storey prefab accommodation block from a front corner, with an upper walkway and railings along the long side and an external steel staircase at the end wall",
-    label: CONCEPT_VIEW_LABEL,
-  },
+  // (60 × 24 ft G+1 Workmen Accommodation, id 39: its card image is NOT listed here. The owner asked
+  // for no label on the images of that page (2026-12-13), and an unlabelled entry here means "a
+  // photograph". The images are AI-generated, so their alts live in productImageCaptions.ts and the
+  // card uses ProductCard's product-name alt.)
   // VIP Container Office (id 41) card and first gallery image: the owner's own render (owner,
   // 2026-12-08), lettering removed. A render, not a photograph of the unit sold, so it is labelled.
   "vip-container-office-render-front.webp": {

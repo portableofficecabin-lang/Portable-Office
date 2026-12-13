@@ -10,7 +10,7 @@ import { categoryModels, resolveCategoryLanding } from "./categoryLandings";
 import { portableCabinRangeModels } from "./portableCabinRange";
 import { getBestProductImage } from "./productImages";
 import { getImageAltText, getImageLabel, getProductGalleryNote, productImageAltText } from "./productImageCaptions";
-import { CONCEPT_VIEW_LABEL, getCardImageDisclosure, hasExactProductPhoto } from "./productImageDisclosure";
+import { getCardImageDisclosure, hasExactProductPhoto } from "./productImageDisclosure";
 import {
   WORKMEN_BLOCK_SIZES,
   footprintLabel,
@@ -37,13 +37,15 @@ import { getProductSEO } from "./productSEO";
  * Owner's page copy, 2026-12-13: the page names the block, 60 × 24 ft G+1 (1,440 sq ft gross per floor,
  * 2,880 sq ft in total), and leads with the owner's sections; the earlier sections stay below. The room
  * and bed layout, fittings, delivery and installation scope (including the crane and upper-floor
- * stacking) are confirmed in the written quotation. The gallery is the three AI images supplied with
- * the copy, each captioned "Concept view" (the owner asked for no "illustrative" wording on them).
+ * stacking) are confirmed in the written quotation. The gallery is the three AI-generated images
+ * supplied with the copy. The owner asked for no "concept" or "illustrative" text on them (2026-12-13),
+ * so they carry no visible label; each file keeps the IPTC AI source type in its XMP, and nothing calls
+ * them photographs.
  */
 const GALLERY = [
-  "/images/products/workmen-accommodation-60x24-g1-concept-three-quarter.webp",
-  "/images/products/workmen-accommodation-60x24-g1-concept-front.webp",
-  "/images/products/workmen-accommodation-60x24-g1-concept-room.webp",
+  "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
+  "/images/products/workmen-accommodation-60x24-g1-front.webp",
+  "/images/products/workmen-accommodation-60x24-g1-room.webp",
 ];
 const AI_SOURCE = 'Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"';
 const ID = "39";
@@ -281,17 +283,20 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(hasExactProductPhoto(product)).toBe(true);
   });
 
-  it("captions every gallery image Concept view, with no illustrative wording, on the gallery and the card", () => {
+  it("puts no label on its images and no concept, illustrative or photo wording in their alts or the gallery note (owner)", () => {
     for (const image of GALLERY) {
-      expect({ image, label: getImageLabel(image) }).toEqual({ image, label: CONCEPT_VIEW_LABEL });
-      expect({ image, alt: getImageAltText(image)?.startsWith("Concept view of ") }).toEqual({ image, alt: true });
-      expect({ image, illustrative: /illustrat/i.test(getImageAltText(image) ?? "") }).toEqual({ image, illustrative: false });
+      expect({ image, label: getImageLabel(image) ?? null }).toEqual({ image, label: null });
+      const alt = getImageAltText(image) ?? "";
+      expect({ image, hasAlt: alt.length > 40, banned: alt.match(/concept|illustrat|photo/i)?.[0] ?? null }).toEqual({ image, hasAlt: true, banned: null });
     }
-    expect(getCardImageDisclosure(GALLERY[0])).toEqual({ alt: getImageAltText(GALLERY[0]), label: CONCEPT_VIEW_LABEL });
+    // No card-disclosure entry (an unlabelled entry there would mean "a photograph"): the card shows no
+    // label and uses its product-name alt; the gallery alts above describe what is visible.
+    expect(getCardImageDisclosure(GALLERY[0])).toBeUndefined();
     const note = getProductGalleryNote("workmen-accommodation") ?? "";
-    expect(note).toMatch(/^Concept views, not photographs/);
-    expect(note).toMatch(/length, number of rooms, stair position and furniture of your block follow the layout confirmed in your written quotation/);
-    expect(note).not.toMatch(/illustrat/i);
+    expect(note).toBe(
+      "The images show the block’s design, not a delivered unit. The length, number of rooms, stair position and furniture of your block follow the layout confirmed in your written quotation.",
+    );
+    expect(note).not.toMatch(/concept|illustrat|photo/i);
   });
 
   it("serves every gallery file from public/ with its AI provenance (IPTC digital source type) in the XMP", () => {
@@ -304,10 +309,10 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     }
   });
 
-  it("keeps no concept view in the Merchant feed", async () => {
+  it("keeps none of these images in the Merchant feed", async () => {
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(`<g:id>${SKU}</g:id>`);
-    expect(xml).not.toContain("-60x24-g1-concept-");
+    expect(xml).not.toContain("workmen-accommodation-60x24-g1-");
   });
 
   it("keeps the earlier inline renders in the kept sections labelled as illustrative renders", () => {

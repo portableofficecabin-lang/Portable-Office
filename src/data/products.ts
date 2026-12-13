@@ -1913,13 +1913,14 @@ export const products: Product[] = [
     ],
     // Owner, 2026-12-13: the images supplied with the 60 × 24 ft page copy. All three are AI-generated
     // (C2PA in each original: Ideogram for the three-quarter view, Google for the front and room views),
-    // so each carries the "Concept view" caption and the IPTC digital source type in its own XMP
+    // so each carries the IPTC digital source type in its own XMP. The owner asked for no "concept" or
+    // "illustrative" text on them, so they carry no visible label; nothing calls them photographs
     // (workmenAccommodation.test.ts). The earlier render (workmen-accommodation-g1-main.webp) left this
     // gallery; the file stays, still used by the Madurai labour colony city page.
     images: [
-      "/images/products/workmen-accommodation-60x24-g1-concept-three-quarter.webp",
-      "/images/products/workmen-accommodation-60x24-g1-concept-front.webp",
-      "/images/products/workmen-accommodation-60x24-g1-concept-room.webp",
+      "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
+      "/images/products/workmen-accommodation-60x24-g1-front.webp",
+      "/images/products/workmen-accommodation-60x24-g1-room.webp",
     ],
     price: 2000000,
     priceLabel: "Starting Price (GST & Transport Extra)",
