@@ -629,11 +629,15 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * id, sku, basePrice, priceConfirmed (still false) and kind are unchanged, so it stays enquiry-only
      * and out of the feed. The room and bed layout, fittings, delivery and installation scope (crane
      * and upper-floor stacking) are still confirmed in the written quotation.
+     *
+     * Owner's 80 × 24 ft copy, 2026-12-13: the page also lists an 80 × 24 ft G+1 block (3,840 sq ft
+     * gross), and the owner chose to name both sizes in the H1, the page <title> and the size chip.
+     * Display text only, as above: nothing here changes purchasability, the JSON-LD offer or the feed.
      */
     id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "60 × 24 ft G+1 Workmen Accommodation",
-    feedTitle: "60 × 24 ft G+1 Workmen Accommodation | Portable Office Cabin",
-    size: "60 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    h1Title: "G+1 Workmen Accommodation: 60 × 24 ft and 80 × 24 ft",
+    feedTitle: "G+1 Workmen Accommodation: 60 × 24 ft and 80 × 24 ft | Portable Office Cabin",
+    size: "60 × 24 ft or 80 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
     note: "Enquiry-only from 2026-12-08 (#431). ₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became a fixed online price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
   },

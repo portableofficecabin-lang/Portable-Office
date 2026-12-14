@@ -9,13 +9,20 @@ import workmenSite from "@/assets/products/workmen-accommodation-site.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
 import {
+  BLOCK_80X24_SECTION_IMAGES,
   WORKMEN_BLOCK_SIZES,
   footprintLabel,
   formatSqFt,
   grossAreaPerFloorSqFt,
   totalGrossAreaSqFt,
+  workmenBlockSize,
 } from "@/data/workmenAccommodationSizes";
+import { getImageAltText } from "@/data/productImageCaptions";
 import Link from "next/link";
+
+/** The two blocks the page lists; the 80 × 24 ft section's figures are computed from them. */
+const BLOCK_60 = workmenBlockSize("60x24-g1");
+const BLOCK_80 = workmenBlockSize("80x24-g1");
 
 /** One cell of the size table: a table cell from `sm` up, a labelled row of its own on phones. */
 const SizeCell = ({ label, children, numeric = false }: { label: string; children: ReactNode; numeric?: boolean }) => (
@@ -35,6 +42,10 @@ const SizeCell = ({ label, children, numeric = false }: { label: string; childre
  * said the dimensions come with the quotation. The room and bed layout, fittings, delivery and
  * installation scope (including the crane and upper-floor stacking) are still confirmed in the
  * written quotation. src/data/workmenAccommodation.test.ts guards this.
+ *
+ * Owner's 80 × 24 ft copy, 2026-12-13: the 80 × 24 ft G+1 block is the second row of the size table
+ * and has its own section below the 60 × 24 ft one, with its own images (no visible label, owner);
+ * its two FAQs follow the 60 × 24 ft ones in the same FAQ list.
  */
 export const WorkmenAccommodationContent = () => {
   const keyFeatures = [
@@ -99,7 +110,10 @@ export const WorkmenAccommodationContent = () => {
     "Kolkata, Jaipur, Surat",
   ];
 
-  /** The owner's two FAQs (2026-12-13) first, then the page's earlier FAQs. */
+  /**
+   * The owner's two 60 × 24 ft FAQs (2026-12-13) first, then the owner's two 80 × 24 ft FAQs (same day;
+   * their figures are computed from the size table), then the page's earlier FAQs.
+   */
   const faqs: { q: string; a: ReactNode }[] = [
     { q: "Can both floors be used for sleeping rooms?", a: "Yes. If your site already has a kitchen, dining area and storage, both floors can be planned as dormitories. We’ll confirm the room and bed layout in your quotation." },
     {
@@ -109,6 +123,27 @@ export const WorkmenAccommodationContent = () => {
           Choose the 60 × 24 ft G+1 when you need one two-storey building for a single crew. For a larger project that needs a three-storey block, see our{" "}
           <Link href="/products/labour-colony" className="font-medium text-accent hover:underline">Prefabricated Labour Colony</Link>{" "}
           page.
+        </>
+      ),
+    },
+    {
+      q: "When should I choose one 80 ft block instead of two 60 ft blocks?",
+      a: (
+        <>
+          Choose one 80 ft block if you want rooms and shared facilities in a single building and{" "}
+          <strong className="font-semibold text-foreground">{formatSqFt(totalGrossAreaSqFt(BLOCK_80))}</strong> of gross floor area meets your needs. Two 60 ft G+1 blocks give you{" "}
+          <strong className="font-semibold text-foreground">{formatSqFt(2 * totalGrossAreaSqFt(BLOCK_60))}</strong> in total, with a combined building footprint of{" "}
+          <strong className="font-semibold text-foreground">{formatSqFt(2 * grossAreaPerFloorSqFt(BLOCK_60))}</strong> before allowing for access and space between the blocks.
+        </>
+      ),
+    },
+    {
+      q: "Can I add a third floor later?",
+      a: (
+        <>
+          The 80 × 24 ft G+1 is designed as a two-storey block. If you need three floors, specify that at the quotation stage and see our{" "}
+          <Link href="/products/labour-colony" className="font-medium text-accent hover:underline">Prefabricated Labour Colony</Link>{" "}
+          page for the separately engineered 80 × 24 ft G+2 option.
         </>
       ),
     },
@@ -201,7 +236,83 @@ export const WorkmenAccommodationContent = () => {
         </Link>
       </section>
 
-      {/* FAQ: the owner's two questions first, then the page's earlier ones (owner, 2026-12-13). */}
+      {/* ── Owner's 80 × 24 ft copy, 2026-12-13: "Add this section below the 60 × 24 ft option" ──────────
+          Its size row is in the table above (the owner chose that table's columns; the "best suited for"
+          line is here instead) and its two FAQs are in the FAQ list just below, after the 60 × 24 ft ones.
+          The images are AI-generated and carry no visible label (owner); their alts are in
+          productImageCaptions.ts. */}
+      <section id="workmen-accommodation-80x24-g1" aria-labelledby="workmen-accommodation-80x24-g1-heading">
+        <h2 id="workmen-accommodation-80x24-g1-heading" className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">
+          80 × 24 ft G+1 Workmen Accommodation
+        </h2>
+        <div className="space-y-4 text-muted-foreground">
+          <p>
+            The 80 × 24 ft G+1 is our larger two-storey workmen accommodation block. It adds{" "}
+            <strong className="font-semibold text-foreground">
+              {formatSqFt(grossAreaPerFloorSqFt(BLOCK_80) - grossAreaPerFloorSqFt(BLOCK_60))} of gross area per floor
+            </strong>{" "}
+            compared with the 60 × 24 ft option. The extra length gives you more flexibility to keep sleeping rooms, dining and storage in one building.
+          </p>
+          <p>
+            <strong className="font-semibold text-foreground">Best suited for:</strong> a larger crew or a ground-floor layout that combines sleeping rooms with dining, storage and other shared facilities.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4 mt-6">
+          {BLOCK_80X24_SECTION_IMAGES.map((src) => (
+            <OptimizedImage
+              key={src}
+              src={src}
+              alt={getImageAltText(src) ?? ""}
+              className="rounded-xl"
+              aspectRatio="4/3"
+              sizes="(max-width: 640px) 100vw, 50vw"
+            />
+          ))}
+        </div>
+
+        <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
+          Floor layout
+        </h3>
+        <ul className="space-y-3 text-muted-foreground">
+          {[
+            ["Upper floor:", "Sleeping rooms open onto a covered walkway with external steel stair access. Staircase locations and the number of stairs are confirmed for the final layout."],
+            ["Ground floor:", "Use it for additional sleeping rooms, a kitchen and dining area, a store and a supervisor’s room, or a combination of these."],
+          ].map(([lead, text]) => (
+            <li key={lead} className="flex items-start gap-3">
+              <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                <strong className="font-semibold text-foreground">{lead}</strong> {text}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
+          Construction and installation
+        </h3>
+        <p className="text-muted-foreground">
+          The modules are factory-built with a steel frame, insulated sandwich panels and a sloped sheet roof. Windows, doors, fans, lights and wiring are fitted in line with the agreed specification. A crane places and stacks the upper-floor modules on site. The modules retain their lifting lugs for future relocation.
+        </p>
+
+        <div className="bg-muted/30 rounded-2xl p-6 sm:p-10 mt-8">
+          <h3 className="font-display font-semibold text-foreground text-lg mb-4">
+            Request a layout and quotation
+          </h3>
+          <p className="text-muted-foreground mb-6">
+            <strong className="font-semibold text-foreground">Share your peak workforce headcount, available plot dimensions and required facilities.</strong>{" "}
+            We’ll help you choose between the 60 × 24 ft and 80 × 24 ft G+1 blocks. Your written quotation will confirm the room and bed layout, fittings, delivery and installation scope, including who arranges the crane and stacking.
+          </p>
+          <Link
+            href="/contact"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
+          >
+            Request a Layout &amp; Quotation <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* FAQ: the owner's questions first (two for the 60 × 24 ft block, then two for the 80 × 24 ft
+          block), then the page's earlier ones (owner, 2026-12-13). */}
       <section id="faq">
         <h2 className="text-2xl font-display font-bold text-foreground mb-6">
           Frequently asked questions
@@ -229,10 +340,10 @@ export const WorkmenAccommodationContent = () => {
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-4 text-muted-foreground">
             {/* What this page lists (#415's opening paragraph, reworded for enquiry-only in #431 and for
-                the owner's 60 × 24 ft block on 2026-12-13): no price, and the room and bed layout,
-                fittings and installation are set by the written quotation. */}
+                the owner's 60 × 24 ft and 80 × 24 ft blocks on 2026-12-13): no price, and the room and bed
+                layout, fittings and installation are set by the written quotation. */}
             <p>
-              This page lists a 60 × 24 ft G+1 (two-storey) workmen accommodation block built on a steel frame, supplied on enquiry. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
+              This page lists 60 × 24 ft and 80 × 24 ft G+1 (two-storey) workmen accommodation blocks built on a steel frame, supplied on enquiry. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
               <Link href="/products/category/g1-workmen-accommodation" className="font-medium text-accent hover:underline">G+1 workmen accommodation</Link>{" "}
               and{" "}
               <Link href="/products/category/labour-colony" className="font-medium text-accent hover:underline">labour colony</Link>{" "}

@@ -1875,18 +1875,20 @@ export const products: Product[] = [
     // gross in total), upper floor for sleeping rooms, ground floor for more rooms or shared facilities.
     // It is still supplied on enquiry: the room and bed layout, fittings, delivery and installation scope
     // (including who arranges the crane and upper-floor stacking) are confirmed in the written quotation.
+    // Owner's 80 × 24 ft copy, 2026-12-13: the page also lists an 80 × 24 ft G+1 block (1,920 sq ft gross
+    // per floor, 3,840 sq ft in total), so the size rows below name both blocks.
     // Worker ranges, single-storey options and turnkey camp contents are custom camps, quoted
     // separately on the page (WorkmenAccommodationContent.tsx). price/priceLabel below are the legacy
     // catalogue figure kept for the admin record; no customer-facing page shows them for this SKU.
     description: "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
-    shortDescription: "60 × 24 ft G+1 modular block for sleeping rooms and shared facilities, 2,880 sq ft gross over two floors, supplied on enquiry. Room and bed layout, fittings and installation are confirmed in your written quotation.",
+    shortDescription: "60 × 24 ft or 80 × 24 ft G+1 modular block for sleeping rooms and shared facilities, 2,880 or 3,840 sq ft gross over two floors, supplied on enquiry. Room and bed layout, fittings and installation are confirmed in your written quotation.",
     specifications: [
       { label: "Configuration", value: "G+1 (ground floor + one upper floor)" },
       // "Dimensions" in the label: the page's "Size:" line shows the first row whose label names
       // dimensions, size or floor area (ProductDetailServer sizeSpec), so it shows the footprint.
-      { label: "Dimensions (Outside Footprint)", value: "60 × 24 ft" },
-      { label: "Gross Area per Floor", value: "1,440 sq ft" },
-      { label: "Total Gross Floor Area", value: "2,880 sq ft (usable room area depends on the final layout)" },
+      { label: "Dimensions (Outside Footprint)", value: "60 × 24 ft or 80 × 24 ft" },
+      { label: "Gross Area per Floor", value: "1,440 sq ft (60 × 24 ft) or 1,920 sq ft (80 × 24 ft)" },
+      { label: "Total Gross Floor Area", value: "2,880 sq ft (60 × 24 ft) or 3,840 sq ft (80 × 24 ft); usable room area depends on the final layout" },
       { label: "Upper Floor", value: "Sleeping rooms opening onto a covered walkway, reached by an external steel staircase" },
       { label: "Ground Floor", value: "Additional sleeping rooms, or kitchen and dining space, a lockable store, a supervisor’s room or a first-aid room" },
       { label: "Toilets & Bathing", value: "Can be planned in a separate block near the accommodation" },
@@ -1901,6 +1903,7 @@ export const products: Product[] = [
     ],
     features: [
       "60 × 24 ft G+1 block: 1,440 sq ft gross per floor, 2,880 sq ft in total, for sites with limited space",
+      "80 × 24 ft G+1 block: 1,920 sq ft gross per floor, 3,840 sq ft in total, to keep sleeping rooms, dining and storage in one building",
       "Upper-floor sleeping rooms open onto a covered walkway reached by an external steel staircase",
       "Ground floor for more sleeping rooms, or kitchen and dining space, a store, a supervisor’s room or a first-aid room",
       "Factory-built steel frame, insulated sandwich panels and a sloped sheet roof",
