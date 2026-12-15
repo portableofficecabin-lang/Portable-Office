@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Layout } from "@/components/layout/Layout";
 import { JsonLd } from "@/components/JsonLd";
-import { generateFAQSchema } from "@/lib/seo/structured-data";
+import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/structured-data";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Phone, MessageCircle, ChevronRight, CheckCircle, Clock, Shield, IndianRupee, Wrench, Building2, Users, Factory, Truck, HardHat } from "lucide-react";
@@ -72,7 +72,18 @@ const articleStructuredData = {
 export default function LabourShedPrefabricatedStructures() {
   return (
     <Layout>
-      <JsonLd data={[faqStructuredData, articleStructuredData]} />
+      <JsonLd
+        data={[
+          faqStructuredData,
+          articleStructuredData,
+          /* SEO-6: BreadcrumbList for the visible Home › Blog › Labour Shed Prefabricated Structures trail below. */
+          generateBreadcrumbSchema([
+            { name: "Home", url: "https://portableofficecabin.com" },
+            { name: "Blog", url: "https://portableofficecabin.com/blog" },
+            { name: "Labour Shed Prefabricated Structures", url: "https://portableofficecabin.com/blog/labour-shed-prefabricated-structures" },
+          ]),
+        ]}
+      />
 
       {/* Breadcrumb */}
       <div className="bg-secondary py-3">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Layout } from "@/components/layout/Layout";
 import { JsonLd } from "@/components/JsonLd";
-import { generateFAQSchema } from "@/lib/seo/structured-data";
+import { generateBreadcrumbSchema, generateFAQSchema } from "@/lib/seo/structured-data";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Phone, MessageCircle, ChevronRight, CheckCircle, Building2, Factory, Zap, MapPin, Users, Shield, Wrench, Thermometer, Home, Layers, Truck, HardHat, IndianRupee, Clock, Star, Hammer, Leaf } from "lucide-react";
 import { COMPANY } from "@/lib/company";
@@ -77,7 +77,18 @@ const faqStructuredData = generateFAQSchema(FAQS);
 export default function PortableCabinManufacturersBangalore() {
   return (
     <Layout>
-      <JsonLd data={[articleStructuredData, faqStructuredData]} />
+      <JsonLd
+        data={[
+          articleStructuredData,
+          faqStructuredData,
+          /* SEO-6: BreadcrumbList for the visible Home › Blog › Choosing a Portable Cabin Supplier trail below. */
+          generateBreadcrumbSchema([
+            { name: "Home", url: "https://portableofficecabin.com" },
+            { name: "Blog", url: "https://portableofficecabin.com/blog" },
+            { name: "Choosing a Portable Cabin Supplier", url: "https://portableofficecabin.com/blog/portable-cabin-manufacturers-in-bangalore" },
+          ]),
+        ]}
+      />
 
       {/* Breadcrumb */}
       <div className="bg-muted/30 border-b border-border/40">
