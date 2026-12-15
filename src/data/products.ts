@@ -1250,7 +1250,7 @@ export const products: Product[] = [
     ],
     features: [
       "A G+1 colony for 100–300 workers needs far less time on site than traditional construction",
-      "Fire-retardant panels (BS 476 Class 1) with concealed FRLS wiring",
+      "Fire-retardant panel options with concealed FRLS wiring",
       "Cross-ventilation with MS grill windows, mosquito nets, and AC provisions",
       "Complete colony packages: dormitories, canteens, toilets, first-aid centres, security cabins",
       "Compliant with BOCW Act and NBC 2016",
