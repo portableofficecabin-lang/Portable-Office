@@ -8,7 +8,7 @@ import {
 const faqs = [
   {
     question: "How long will my portable cabin last and what maintenance is needed?",
-    answer: "Our portable cabins are built to last 15–25 years with proper care. Maintenance is minimal — periodic cleaning, checking seals and joints, and ensuring drainage systems are clear. We provide a detailed maintenance guide with every delivery and our after-sales team is always a phone call away.",
+    answer: "Service life depends on the build, the site and care. Maintenance is minimal — periodic cleaning, checking seals and joints, and ensuring drainage systems are clear. We provide a detailed maintenance guide with every delivery and our after-sales team is always a phone call away.",
   },
   {
     question: "Can they withstand the Indian weather — monsoons, heatwaves?",

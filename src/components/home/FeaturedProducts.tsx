@@ -14,6 +14,13 @@ import { ArrowRight, Eye, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAllProductsMerged } from "@/lib/products/server";
 import { getBestProductImage } from "@/data/productImages";
+import {
+  getEveryCardImageLabel,
+  getImageSourceLabel,
+  hasExactProductPhoto,
+  isPhotoNoticeImage,
+} from "@/data/productImageDisclosure";
+import { getImageBadge } from "@/data/productImageCaptions";
 import { getProductDetailPath } from "@/data/products";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { getCommerce, isPurchasable } from "@/data/productCommerce";
@@ -87,11 +94,35 @@ export async function FeaturedProducts() {
                   </div>
                 )}
 
-                {/* Product Name on Image */}
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <h3 className="font-display font-bold text-lg text-white drop-shadow-lg line-clamp-2">
+                {/* The card image carries the badge its product gallery shows (getImageBadge:
+                    "Reference image", or "Concept view" for a confirmed AI-generated image); an image
+                    labelled on every card (the Security Cabin's, productImageDisclosure.ts) carries
+                    its label here too, and a product with no photograph of the unit sold
+                    (productImageDisclosure.ts) badges any other image. A text-only notice image shows
+                    no product, so it carries no badge. */}
+                {(() => {
+                  const cardImage = getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
+                  const badge = isPhotoNoticeImage(cardImage)
+                    ? undefined
+                    : (getImageBadge(cardImage) ??
+                      getEveryCardImageLabel(cardImage) ??
+                      (!hasExactProductPhoto(product) ? getImageSourceLabel(cardImage) : undefined));
+                  return badge ? (
+                    <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
+                      {badge}
+                    </span>
+                  ) : null;
+                })()}
+
+                {/* Product Name on Image — a visual label only. The card's ONE heading is the <h3>
+                    below; this used to be a second <h3> with the same text, so every product name
+                    appeared twice in the heading outline (and was read twice by screen readers).
+                    Same classes on a <p>: font-display is set explicitly and preflight zeroes both
+                    elements' margins, so it renders identically. */}
+                <div className="absolute bottom-0 left-0 right-0 p-4" aria-hidden="true">
+                  <p className="font-display font-bold text-lg text-white drop-shadow-lg line-clamp-2">
                     {product.name}
-                  </h3>
+                  </p>
                 </div>
 
                 {/* Hover overlay */}

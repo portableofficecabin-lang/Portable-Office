@@ -109,18 +109,15 @@ export interface SizeVariant {
    * steel structures with no MPN and no GTIN, so this is deliberately undefined for every
    * variant today.
    *
-   * ── THE RULE IS ABOUT THE FEED, NOT THE PAGE ────────────────────────────────────────
-   * An earlier version of this comment read "Do NOT set it to the SKU", full stop, which
-   * contradicted productGroupSchema.ts — that file emits `mpn: variant.mpn ?? variant.sku`.
-   * Both are right, because they are talking about different places:
-   *
+   * ── DO NOT SET IT TO THE SKU — IN THE FEED OR ON THE PAGE ──────────────────────────
    *   • MERCHANT FEED — emits NO <g:mpn> and declares <g:identifier_exists>no</g:identifier_exists>.
    *     Submitting an internal SKU as an MPN there would contradict that declaration and
    *     weaken product matching. Never add one unless a real MPN exists, in which case
    *     identifier_exists must go.
-   *   • PAGE JSON-LD — falls back to the SKU, which is the convention every other product
-   *     page already follows (see `mpn: sku` in lib/seo/structured-data.ts). schema.org
-   *     makes no identifier-existence declaration to contradict.
+   *   • PAGE JSON-LD — emits `mpn` ONLY from this field. It used to fall back to the SKU,
+   *     which told Google the page has a manufacturer part number while the feed said it has
+   *     none; the SKU is the website's own code (quotations and invoices carry only HSN/SAC),
+   *     so the fallback was removed (2026-12-04). See src/data/productIdentifiers.ts.
    *
    * Set this field only when a genuine manufacturer part number exists; it is never
    * fabricated in either place.
@@ -198,15 +195,43 @@ export interface SizeVariant {
   leadTime: string;
 
   /**
-   * Variant-specific photography. EMPTY until a real photograph of THIS size exists —
-   * the family gallery is used instead and the variant is held out of the feed by
-   * `merchantEligible: false`, because Google judges the feed image against the landing
-   * page and a family photo captioned as one exact size is a misrepresentation.
+   * Variant-specific images. EMPTY while no image of THIS size exists — the family gallery is
+   * used instead and the variant is held out of the feed by `merchantEligible: false`, because
+   * Google judges the feed image against the landing page. A clean render of the kind of unit
+   * sold qualifies; a camera photograph is not required (owner, 2026-12-10).
    */
   mainImage?: string;
   additionalImages: string[];
 
-  /** Rows appended to the family spec table for THIS size only. Real data only. */
+  /**
+   * This size's own frame / material line, when its build record differs from the family's
+   * (`ProductFamily.material`). Read through variantMaterial(), so the size's title, description,
+   * "Frame / Material" row, commerce row and JSON-LD all name the same material. Omit it to use
+   * the family's.
+   */
+  material?: string;
+
+  /**
+   * True only where the OWNER has confirmed that this size's images are AI-generated images of this
+   * size's own build. The gallery note then says so (getSizeGalleryNote); otherwise it says the
+   * images show the family's construction, not this size. Every image of such a size must be its
+   * own file, captioned "Concept view" and carrying the IPTC "trainedAlgorithmicMedia" marker in
+   * its XMP (tested in productImageDisclosure.test.ts). Never presented as a photograph.
+   */
+  imagesShowThisBuild?: boolean;
+
+  /**
+   * Owner-approved sentence(s) added to this size's gallery note, before its closing
+   * "specifications" sentence: e.g. a standard item that some of the size's images do not show.
+   * Read by getSizeGalleryNote. Real data only.
+   */
+  galleryNoteAddition?: string;
+
+  /**
+   * Rows appended to the family spec table for THIS size only. Real data only. A row here
+   * REPLACES the parent product's row with the same label on this size's page (see
+   * variantAsProduct), so a size built differently never shows the parent's spec beside its own.
+   */
   specifications: KeySpec[];
   /** What ships as standard in this size. Family-level unless a size genuinely differs. */
   includedConfiguration: string[];
@@ -376,6 +401,120 @@ function unpricedContainerOfficeSize(
   };
 }
 
+/**
+ * ── 20 ft x 10 ft — specified from our own records, priced, sold online and fed ───────────────
+ *
+ * DRAFT, awaiting the owner's approval of the PR AND of the protected purchase-flow change.
+ *
+ * OWNER CONFIRMED (2026-12-13): the four images below are AI-generated images of our own 20 ft x 10 ft
+ * build; the height is 8 ft 6 in; 25 mm glass wool at 50 kg/m³ is included on the walls and ceiling;
+ * one split AC provision is included and the AC unit is extra; the price is to sit a little below
+ * samanportable.com's published 20 x 10 ft price.
+ *
+ * SPECIFICATION — from our records, not from the family boilerplate:
+ *   • size, height and fittings: our 20 ft x 10 ft x 8 ft 6 in cabin quotation issued from Quotation
+ *     Pro on 2026-12-11 — 1 entrance door, 3 windows, 2 fans, 4 LED lights, 1 A/C provision;
+ *   • frame, walls, insulation, roof, inner finish, flooring, door and window construction: the
+ *     standard technical specification Quotation Pro prints on our quotations (DEFAULT_SPECS in
+ *     src/views/admin/QuotationPro.tsx).
+ * Those records describe corrugated MS sheet walls with glass wool / Hitlon insulation (this build:
+ * 25 mm glass wool, 50 kg/m³, owner-confirmed) and an A/C PROVISION, not the 50 mm PUF / EPS /
+ * Rockwool sandwich panels and split AC of the 25 ft x 14 ft parent build. So this size carries its own material, spec rows and included list, and the
+ * parent's rows with the same labels are dropped from its page (variantAsProduct).
+ *
+ * PRICE: ₹2,40,000 ex-GST → ₹2,83,200 including 18% GST: the PROPOSED figure in draft PR #455,
+ * still awaiting the owner's approval. Benchmark, samanportable.com "Container Office Cabin",
+ * checked again on 2026-12-13 (same GST basis, prices + 18% GST):
+ *   • published 20 x 10 ft package: ₹2,50,000 + GST (₹2,95,000 incl.);
+ *   • SAMAN's own configurator priced to THIS size's records (base cabin ₹2,00,000; 3 uPVC 3 x 3 ft
+ *     windows ₹16,470; 25 mm glass wool on walls and ceiling ₹21,300; 4 LED ₹5,000; 2 fans
+ *     ₹4,400; 1 split AC provision ₹1,250): ≈ ₹2,48,420 + GST.
+ * WINDOWS: UPVC. Quotation Pro's standard specification lists "UPVC sliding windows / aluminium"
+ * (UPVC first, 2-track, safety grill), and the quotation gives the count only. It is not a
+ * same-price choice: our own cabin calculator (cabin-calculator/pricing.ts WINDOW_TYPES) prices a
+ * UPVC window at ₹5,500 and a sliding aluminium window at ₹9,000, with UPVC as the standard
+ * default, and the SAMAN like-for-like above is priced with UPVC windows. So this build, at this
+ * price, is the UPVC one (2026-12-13).
+ * Ours is ₹10,000 below the package and ≈ ₹8,420 below the like-for-like build. Freight is the
+ * standard zone rate and installation the optional standard fee, both added at checkout from the
+ * delivery PIN code (shippingZones.ts); SAMAN's prices exclude both as well.
+ *
+ * IMAGES: the owner confirmed on 2026-12-13 that these are AI-generated images of our 20 ft x 10 ft
+ * build (imagesShowThisBuild), so each is labelled "Concept view". They show the recorded layout:
+ * one door and three windows (two on the front long side, one on the rear long side), a sloped roof
+ * and corner lifting lugs. The four container-office-20x10-concept-*.webp files are this size's own
+ * copies of container-office-3, -5, -2 and -1: the same VP8 picture data byte for byte (the
+ * three-quarter view since has its safety grills drawn in, see SAFETY GRILLS below), plus an XMP
+ * block carrying the IPTC digital source type "trainedAlgorithmicMedia" (Google's AI-image marker).
+ * The served originals carried no metadata of their own (committed on 2026-08-13 already stripped,
+ * and no source file was found), so this is the marker restored, not the original content
+ * credentials. No generating tool or date is recorded: neither can be verified for these files.
+ * The parent page and the city pages keep their own files, unchanged. The interior image
+ * container-office-4.webp is left out because it shows a split AC unit fitted, and this size
+ * includes the AC provision only.
+ * SAFETY GRILLS (owner, 2026-12-13): the main view (three-quarter) shows the safety grills on the two
+ * windows it can see; the third window is on the rear long side. The grills were drawn onto that
+ * AI-generated picture afterwards, perspective-matched to each window opening; every pixel outside
+ * the two window frames is the source picture's, unchanged (lossless VP8L; tested), and its XMP keeps
+ * the "trainedAlgorithmicMedia" marker with a description that says the grills were added. The
+ * front, rear and roof views do not show grills, so the gallery note carries the owner's sentence
+ * (galleryNoteAddition).
+ */
+const CONTAINER_OFFICE_20X10: SizeVariant = {
+  ...unpricedContainerOfficeSize(20, 10),
+  heightFt: 8.5,
+  material: "Corrugated MS Steel",
+  basePricePaise: 240_000_00,
+  priceConfirmed: true,
+  // Sold online, so the online door-to-door window applies (same as every purchasable SKU).
+  leadTime: DELIVERY,
+  mainImage: "/images/products/container-office-20x10-concept-three-quarter.webp",
+  additionalImages: [
+    "/images/products/container-office-20x10-concept-front.webp",
+    "/images/products/container-office-20x10-concept-rear.webp",
+    "/images/products/container-office-20x10-concept-roof.webp",
+  ],
+  // Owner, 2026-12-13: "20x10 yes its our built"; "the four images for this build are AI-generated".
+  imagesShowThisBuild: true,
+  // Owner, 2026-12-13: the secondary views omit the grills, so this note goes below the gallery.
+  galleryNoteAddition: "Safety grills are included as standard. Some concept views may omit them.",
+  specifications: [
+    {
+      label: "Frame",
+      value: "Mild steel: ISMC 100 x 50 mm base frame (6 mm); 50 x 50 mm MS tube roof frame and wall stiffeners (3 mm)",
+    },
+    { label: "Wall Panels", value: "Corrugated MS sheet, 1.2 mm (18 gauge), welded; pre-laminated MDF inner boards" },
+    { label: "Insulation", value: "25 mm glass wool, 50 kg/m³ density, on the walls and ceiling" },
+    { label: "Roof", value: "Sloped MS sheet roof, 1.2 mm (18 gauge)" },
+    { label: "Flooring", value: "1 mm PVC vinyl flooring" },
+    { label: "Doors", value: "1 lockable MS entrance door" },
+    { label: "Windows", value: "3 UPVC sliding windows, 2-track, with glass and safety grills" },
+    { label: "Electrical", value: "Copper wiring with MCB board, 4 LED lights, 2 cabin fans, switches and sockets" },
+    { label: "HVAC", value: "1 split AC provision (AC unit not included)" },
+    { label: "Finish", value: "Primer and enamel anti-rust paint" },
+  ],
+  includedConfiguration: [
+    "Mild steel frame: ISMC base channel with MS tube roof frame and stiffeners",
+    "Corrugated MS sheet walls, 1.2 mm",
+    "25 mm glass wool insulation (50 kg/m³) on the walls and ceiling",
+    "Pre-laminated MDF inner wall boards",
+    "Sloped MS sheet roof",
+    "1 mm PVC vinyl flooring",
+    "1 lockable MS entrance door",
+    "3 UPVC sliding windows (2-track) with glass and safety grills",
+    "4 LED lights and 2 cabin fans on copper wiring with an MCB board",
+    "1 split AC provision (the AC unit is not included)",
+    "Corner lifting hooks for crane handling",
+  ],
+  merchantEligible: true,
+  contentComplete: true,
+  note:
+    "DRAFT: specified from our 2026-12-11 20 ft x 10 ft quotation and Quotation Pro's standard " +
+    "specification; build, AI-generated images, 8 ft 6 in height, 25 mm glass wool and the AC " +
+    "provision owner-confirmed 2026-12-13; PROPOSED price " +
+    "₹2,40,000 ex-GST (draft #455, below SAMAN's ₹2,50,000) awaiting owner approval.",
+};
+
 export const PRODUCT_FAMILIES: ProductFamily[] = [
   {
     productGroupId: "POC-CO",
@@ -386,9 +525,9 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     material: "High-Tensile MS / Corten Steel",
     description:
       "A container office is a factory-built, fully finished steel workspace that arrives ready to " +
-      "use and can be relocated between project sites. The shell is high-tensile MS or Corten " +
-      "steel, the walls are 50 mm insulated sandwich panels, and the electrical, lighting, " +
-      "flooring and windows are fitted before it leaves the factory.",
+      "use and can be relocated between project sites. The steel frame, insulated walls, " +
+      "electrical wiring, lighting, flooring and windows are fitted before it leaves the factory, " +
+      "and each size lists its own construction and fittings.",
     /* SYNONYMS — visible copy only. Never a second family, page, group id or feed row. */
     searchAliases: [
       "site office container",
@@ -422,7 +561,7 @@ export const PRODUCT_FAMILIES: ProductFamily[] = [
     variants: [
       unpricedContainerOfficeSize(10, 10),
       unpricedContainerOfficeSize(20, 8),
-      unpricedContainerOfficeSize(20, 10),
+      CONTAINER_OFFICE_20X10,
       /**
        * ── 25 ft x 14 ft — THE ONE PRICED SIZE, AND IT ALREADY HAS A PAGE ─────────────────
        *
@@ -818,6 +957,11 @@ export function variantName(family: ProductFamily, variant: SizeVariant): string
   return `${family.groupTitle} ${variant.sizeLabel}`;
 }
 
+/** The size's material: its own build record's line when it has one, else the family's. */
+export function variantMaterial(family: ProductFamily, variant: SizeVariant): string {
+  return variant.material ?? family.material;
+}
+
 /**
  * The Merchant Center <g:title> and the page <title>.
  * Pattern: "<group> <size> (<area> sq ft) <material> for <use case> | <brand>".
@@ -825,7 +969,7 @@ export function variantName(family: ProductFamily, variant: SizeVariant): string
  * a feed item to its landing page partly on that. Capped at 150 chars by the feed route.
  */
 export function variantFeedTitle(family: ProductFamily, variant: SizeVariant): string {
-  return `${family.groupTitle} ${variant.sizeLabelPlain} (${builtUpAreaSqFt(variant)} sq ft) ${family.material} for ${family.bestFor} | ${family.brand}`;
+  return `${family.groupTitle} ${variant.sizeLabelPlain} (${builtUpAreaSqFt(variant)} sq ft) ${variantMaterial(family, variant)} for ${family.bestFor} | ${family.brand}`;
 }
 
 /**
@@ -840,7 +984,7 @@ export function variantDescription(family: ProductFamily, variant: SizeVariant):
     `${builtUpAreaSqFt(variant)} sq ft of built-up area, ` +
     // Stated only when confirmed for this size. Never back-filled from the family standard.
     (height === undefined ? "" : `${formatFeet(height)} external height, `) +
-    `${family.material.toLowerCase()} shell.`;
+    `${variantMaterial(family, variant).toLowerCase()} shell.`;
   return `${facts} ${family.description}`;
 }
 
@@ -872,7 +1016,7 @@ export function variantOwnSpecs(family: ProductFamily, variant: SizeVariant): Ke
           },
         ]
       : []),
-    { label: "Frame / Material", value: family.material },
+    { label: "Frame / Material", value: variantMaterial(family, variant) },
     { label: "Brand", value: family.brand },
     ...variant.specifications,
   ];
@@ -920,7 +1064,7 @@ export function variantCommerceRows(): ProductCommerce[] {
         h1Title: variantName(family, variant),
         feedTitle: variantFeedTitle(family, variant),
         size: variantDimensionsPlain(family, variant),
-        material: family.material,
+        material: variantMaterial(family, variant),
         bestFor: family.bestFor,
         deliveryDays: variant.leadTime,
         googleProductCategory: family.googleProductCategory,
@@ -951,6 +1095,9 @@ export function variantCommerceRows(): ProductCommerce[] {
 export function variantAsProduct(hit: VariantHit, parent: Product): Product {
   const { family, variant } = hit;
   const images = variant.mainImage ? [variant.mainImage, ...variant.additionalImages] : parent.images;
+  /* Labels this size states itself. The parent's row with the same label describes the parent's
+   * build, so it is dropped here rather than shown beside the size's own value. */
+  const ownLabels = new Set(variant.specifications.map((s) => s.label.trim().toLowerCase()));
 
   return {
     ...parent,
@@ -971,6 +1118,7 @@ export function variantAsProduct(hit: VariantHit, parent: Product): Product {
       ...variantOwnSpecs(family, variant),
       ...(parent.specifications || []).filter(
         (s) =>
+          !ownLabels.has(s.label.trim().toLowerCase()) &&
           !/^(dimensions?|sizes?|sizes available|floor area|total area|overall size|built-?up area|brand|frame|frame\s*\/\s*material)\b/i.test(
             s.label.trim(),
           ),

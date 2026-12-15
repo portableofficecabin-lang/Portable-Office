@@ -2,6 +2,8 @@ import { Building2, CheckCircle2, Wrench, ShieldCheck, Truck, Users, Factory, Gr
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
+import { FREE_DELIVERY_LINE, INSTALLATION_OPTIONAL_LINE, OTHER_ZONES_LINE } from "@/data/deliveryCopy";
+import { INSTALLATION_SCOPE } from "@/data/shippingZones";
 import Link from "next/link";
 
 /** The warranty FAQ answer links to /warranty (MetalPortableCabinContent pattern). */
@@ -39,7 +41,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
             { icon: Zap, title: "Ready to Use", desc: "Complete electrical and interior fit-out upon delivery" },
             { icon: Truck, title: "Movable", desc: "Relocate between project locations using standard transport" },
             { icon: Settings, title: "Fully Customizable", desc: "Layouts, finishes, and branding tailored to you" },
-            { icon: IndianRupee, title: "Cost-Effective", desc: "60-70% lower setup time vs. brick-and-mortar" },
+            { icon: IndianRupee, title: "Cost-Effective", desc: "Far shorter setup time than brick-and-mortar" },
           ].map((item) => (
             <div key={item.title} className="bg-accent/5 border border-accent/15 rounded-xl p-5 text-center hover:border-accent/30 transition-colors">
               <item.icon className="h-8 w-8 text-accent mx-auto mb-3" />
@@ -418,8 +420,9 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
           <p className="text-muted-foreground leading-relaxed mb-6">
             This configuration is sold at one fixed, GST-inclusive price — shown below — so there is
             no per-square-foot estimate to interpret. As a manufacturer engaged in this field for
-            years, we emphasize transparent pricing, with site-specific items such as transport and
-            installation quoted separately.
+            years, we emphasize transparent pricing: transport is charged by delivery zone and shown
+            at checkout before you pay, on-site installation is an optional line you can add at
+            checkout, and only site work such as foundations is quoted separately.
           </p>
         ) : (
           <p className="text-muted-foreground leading-relaxed mb-6">
@@ -493,14 +496,30 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
             </div>
           </div>
           <div>
-            <h3 className="font-semibold text-foreground text-lg mb-4">Additional Costs (Quoted Separately)</h3>
+            {/* Purchasable SKU: transport and crane/hydra unloading are NOT quoted — checkout charges
+                transport by PIN-code zone and sells crane/hydra placement inside the optional
+                installation line (shippingZones.ts). The lines come from deliveryCopy.ts, so this list
+                cannot drift from checkout; only site work stays "quoted separately". */}
+            <h3 className="font-semibold text-foreground text-lg mb-4">
+              {offer ? "Delivery, Installation and Site Work" : "Additional Costs (Quoted Separately)"}
+            </h3>
             <div className="space-y-2">
-              {[
-                "Transport from manufacturing yard to project site",
-                "Crane charges for unloading and placement",
-                "Foundation preparation if site requires leveling",
-                "Electrical connection from site supply to container",
-              ].map((item, idx) => (
+              {(offer
+                ? [
+                    FREE_DELIVERY_LINE,
+                    OTHER_ZONES_LINE,
+                    INSTALLATION_OPTIONAL_LINE,
+                    ...INSTALLATION_SCOPE.filter((s) => s.title.startsWith("Crane")).map((s) => `${s.title}: ${s.text}`),
+                    "Quoted separately: foundation preparation if the site requires levelling",
+                    "Quoted separately: electrical connection from the site supply to the container",
+                  ]
+                : [
+                    "Transport from manufacturing yard to project site",
+                    "Crane charges for unloading and placement",
+                    "Foundation preparation if site requires leveling",
+                    "Electrical connection from site supply to container",
+                  ]
+              ).map((item, idx) => (
                 <div key={idx} className="flex items-start gap-2">
                   <IndianRupee className="h-4 w-4 text-accent shrink-0 mt-0.5" />
                   <span className="text-muted-foreground text-sm">{item}</span>
@@ -750,7 +769,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
           {[
             {
               q: "How long does an office container last with regular maintenance in Indian conditions?",
-              a: "With proper maintenance—annual touch-up painting, AC servicing, and electrical checks—a quality container office lasts 15-20 years. Units deployed in coastal areas benefit from additional anti-corrosion treatment every 3-4 years.",
+              a: "Service life depends on the build, the site and maintenance: annual touch-up painting, AC servicing, and electrical checks. Units deployed in coastal areas benefit from additional anti-corrosion treatment every 3-4 years.",
             },
             {
               q: "Can a container office be stacked to create G+1 structures?",
@@ -774,7 +793,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
             },
             {
               q: "Are second hand containers as reliable as new ones?",
-              a: "Cargo-worthy used containers offer excellent value when properly refurbished. We inspect, repair, and treat used containers to match new-unit durability. The cost savings (20-30% lower) make them attractive for budget-conscious projects without compromising quality.",
+              a: "Cargo-worthy used containers offer excellent value when properly refurbished. We inspect, repair, and treat used containers to match new-unit durability. The lower cost makes them attractive for budget-conscious projects without compromising quality.",
             },
             {
               q: "Can furniture be included in the container office package?",

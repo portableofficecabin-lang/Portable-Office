@@ -5,6 +5,7 @@ import {
   variantDimensionsPlain,
   variantFeedTitle,
   variantIsPurchasable,
+  variantMaterial,
   variantPath,
   type ProductFamily,
   type SizeVariant,
@@ -15,6 +16,7 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { primaryImageFor } from "@/lib/seo/productPageMeta";
 import { variantIsSearchEligible } from "@/data/productFamilies";
+import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 
 /**
  * SERVER-SIDE METADATA for one standard size — /products/<family>/<size>.
@@ -74,7 +76,7 @@ export function variantPageDescription(family: ProductFamily, variant: SizeVaria
   const priced =
     variantIsPurchasable(family, variant) && isOutrightSale(variant.variantId) && commerce;
 
-  const head = `${variant.sizeLabelPlain} ${family.groupTitle} — ${dims}, ${area} sq ft built-up area, ${family.material}.`;
+  const head = `${variant.sizeLabelPlain} ${family.groupTitle} — ${dims}, ${area} sq ft built-up area, ${variantMaterial(family, variant)}.`;
 
   const tail = priced
     ? `${formatINR(sellPrice(commerce.basePrice))} including 18% GST. Delivery ${variant.leadTime}. Buy online with UPI, cards or net banking.`
@@ -106,7 +108,13 @@ export function buildVariantPageMetadata(
     ].join(", "),
     // SELF-REFERENCING canonical on the size URL. Never the parent.
     path: variantPath(family, variant),
-    image: primaryImageFor(variantProduct),
+    // No photograph of the family's unit (productImageDisclosure.ts, keyed by the parent product):
+    // no social image at all — unless this size has its own chosen main image (productFamilies.ts),
+    // which is then its og:image, as it is its feed <g:image_link>.
+    image:
+      hasExactProductPhoto({ id: family.parentProductId }) || variant.mainImage
+        ? primaryImageFor(variantProduct)
+        : null,
     imageAlt: `${family.groupTitle} — ${family.categoryName} by ${family.brand}`,
     ogType: "website",
     /* A standard size is withheld from search until it is search-eligible: a confirmed price

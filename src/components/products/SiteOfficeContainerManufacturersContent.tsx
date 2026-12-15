@@ -65,7 +65,6 @@ const technicalSpecs = [
   ["Flooring", "MS base frame with cement board / marine plywood and vinyl, laminate, or tile finish"],
   ["Roof design", "Leak-proof insulated roof with self-draining slope and flashing details"],
   ["Electrical", "IS-marked copper wiring, MCB DB, LED lights, fan points, AC provision, earthing"],
-  ["Lifespan", "Typically 10–20 years with proper maintenance and corrosion protection"],
 ];
 
 const fitOutOptions = [
@@ -140,7 +139,7 @@ export function SiteOfficeContainerManufacturersContent() {
           <p className="text-base leading-7 text-muted-foreground">
             Portable Office Cabin manufactures turnkey site office containers in India for project managers, EPC contractors, developers, industrial clients, and institutional buyers who need secure, relocatable, and professional workspace infrastructure.
           </p>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
               <div className="text-sm text-muted-foreground">Popular sizes</div>
               <div className="mt-2 font-display text-2xl font-bold text-foreground">10 ft–40 ft</div>
@@ -148,10 +147,6 @@ export function SiteOfficeContainerManufacturersContent() {
             <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
               <div className="text-sm text-muted-foreground">Deployment speed</div>
               <div className="mt-2 font-display text-2xl font-bold text-foreground">Far less time on site</div>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <div className="text-sm text-muted-foreground">Typical lifespan</div>
-              <div className="mt-2 font-display text-2xl font-bold text-foreground">10–20 years</div>
             </div>
           </div>
         </div>
@@ -321,7 +316,7 @@ export function SiteOfficeContainerManufacturersContent() {
               Buying pays off for multi-year projects, custom specifications, branding-heavy setups, and repeated redeployment across sites — the container remains a company asset with resale value after every project. Prefer renting for a short-duration project instead? See our <Link href="/rental-service" className="font-medium text-accent underline-offset-4 hover:underline">rental service</Link>.
             </p>
             <p>
-              If your team is comparing options, also explore our <Link href="/products/construction-site-portable-office" className="font-medium text-accent underline-offset-4 hover:underline">Construction Site Portable Office</Link> and <Link href="/products/container-office" className="font-medium text-accent underline-offset-4 hover:underline">Container Office</Link> pages.
+              If your team is comparing options, also explore our <Link href="/products/construction-site-portable-office" className="font-medium text-accent underline-offset-4 hover:underline">Construction Site Portable Office</Link> and <Link href="/products/container-office" className="font-medium text-accent underline-offset-4 hover:underline">Container Office</Link> pages, or compare every model and price on our <Link href="/products/category/site-office-containers" className="font-medium text-accent underline-offset-4 hover:underline">site office containers</Link> page.
             </p>
             <p>
               For complete site infrastructure, we can also combine office cabins with labour accommodation, sanitation blocks, security cabins, and rooftop sheds under one modular delivery plan.

@@ -6,7 +6,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 
 export const metadata = buildPageMetadata({
-  title: "About Our Company & Tamil Nadu Factory",
+  // 2026-11-30: ≤ 60 characters with the layout's " | Portable Office Cabin" suffix (was 62).
+  title: "About Us & Our Tamil Nadu Factory",
   description:
     "Learn about Portable Office Cabin — our Tamil Nadu factory near Hosur, ~40 km from Bangalore, build process, quality standards and modular building expertise.",
   path: "/about-us",

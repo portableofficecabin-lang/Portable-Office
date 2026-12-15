@@ -31,12 +31,13 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 /* ── "STEEL PORTABLE CABIN": HISTORY AND THE CURRENT SPLIT ───────────────────────────────────
  * On 2026-09-04 /products/steel-portable-cabin was 301'd here (same material, same price) and this
  * page absorbed the phrase as a secondary keyword. On 2026-09-05 the owner RESTORED the steel page
- * as its own live product (id 46, POC-PC-STEEL); that redirect no longer exists. Since 2026-10-10
- * the two pages are differentiated by WHAT THEY SELL rather than by material: the steel page is the
- * standard 20 ft × 10 ft build sold as listed, this page is the same construction made to the
- * buyer's own size. The section and FAQ below say exactly that — the old "the same cabin" wording
- * told Google two indexable URLs were one product. The six owner-supplied renders stay here as
- * editorial figures.
+ * as its own live product (id 46, POC-PC-STEEL). From 2026-10-10 to 2026-12-08 the two pages were
+ * differentiated by what they sold. On 2026-12-04 the owner confirmed they are the SAME product, and
+ * on 2026-12-08 asked for the steel URL to be folded in here: /products/steel-portable-cabin 301s to
+ * this page (src/data/redirectedProducts.ts; the id 46 record is kept for carts and orders). So the
+ * section and FAQ below say it is the same cabin, listed once, without naming a size: this page's
+ * specifications are unchanged by the fold. The six owner-supplied renders stay here as editorial
+ * figures.
  *
  * The figures deliberately do NOT go into products.ts `images[]`: that array drives the gallery,
  * the OG image and the Merchant feed's <g:image_link> for a LIVE offer (POC-PC-MSPC). Changing
@@ -56,7 +57,6 @@ function Figure({ src, alt, caption }: { src: string; alt: string; caption: stri
 const advantages = [
   "Speed: Ready-to-use cabins arrive at your site, eliminating months of construction time",
   "Portability: Relocate the same cabin multiple times across project sites",
-  "Durability: 15–20+ year lifespan with basic maintenance",
   "Customisation: Interior layouts, finishes and services tailored to your requirements",
   "Cost efficiency: Lower capital expenditure compared to permanent structures",
 ];
@@ -99,7 +99,7 @@ const keyFeatures = [
     icon: Wrench,
     title: "Durability and lifespan",
     description:
-      "A well-maintained mild steel portable cabin typically delivers 15–20+ years of service and tolerates repeated relocation without structural compromise.",
+      "A well-maintained mild steel portable cabin tolerates repeated relocation without structural compromise.",
   },
   {
     icon: Blend,
@@ -188,7 +188,7 @@ const faqs = [
   },
   {
     q: "How long does an MS portable cabin last?",
-    a: "With quality fabrication and periodic repainting, most MS portable cabins deliver 15–20+ years of service, even when shifted between multiple sites over their lifespan.",
+    a: "Service life depends on fabrication quality and periodic repainting, and the cabins can be shifted between multiple sites.",
   },
   {
     q: "What sizes are commonly available?",
@@ -206,13 +206,11 @@ const faqs = [
     q: "What information is needed for an accurate quote?",
     a: "You should share required size, quantity, usage type, occupancy, site location, timeline, duration of use, and any special needs like attached toilets, premium finishes, or extra insulation.",
   },
-  /* Kept from the period when the steel page redirected here. That page is live again
-   * (2026-09-05), so the answer now sends the buyer to the right listing instead of claiming two
-   * indexable URLs are one product. This array is rendered on the page AND emitted as the FAQPage
-   * schema, so the two always agree. */
+  /* Since 2026-12-08 the steel URL 301s here (one product, one listing). This array is rendered on
+   * the page AND emitted as the FAQPage schema, so the two always agree. */
   {
     q: "Is a steel portable cabin the same as an MS portable cabin?",
-    a: "MS stands for mild steel, so the two share the same welded frame and insulated panel system. On this site they are two different listings: the Steel Portable Cabin is our standard 20 ft × 10 ft build, sold as listed, while the MS Portable Cabin is the same construction built to your own size and layout.",
+    a: "Yes. MS stands for mild steel, so a steel portable cabin and an MS portable cabin are the same: a welded mild steel frame with an insulated panel system. We list it once, on this page.",
   },
   {
     q: "Does a steel cabin get hot inside?",
@@ -244,13 +242,13 @@ export function MSPortableCabinContent() {
         </div>
         <div className="space-y-4">
           <h2 className="font-display text-3xl font-bold text-foreground sm:text-4xl">
-            MS Portable Cabins: Complete Guide to Mild Steel Portable Cabins in India (2024–2025)
+            MS Portable Cabins: Complete Guide to Mild Steel Portable Cabins in India
           </h2>
           <p className="text-lg leading-relaxed text-muted-foreground">
             The Indian construction and infrastructure sector adopted MS portable cabins because they solve a real problem fast: creating durable offices, accommodation, security points, classrooms, and sanitation blocks without waiting months for conventional construction.
           </p>
           <p className="leading-relaxed text-muted-foreground">
-            Portable Office Cabin, established in 2014, manufactures and supplies MS portable cabins, container offices, and prefab buildings for both B2B and B2C requirements across India. This guide explains what an MS portable cabin is, typical sizes, major applications, and how MS compares with GI, FRP, and shipping container conversions.
+            Portable Office Cabin manufactures and supplies MS portable cabins, container offices, and prefab buildings for both B2B and B2C requirements across India. This guide explains what an MS portable cabin is, typical sizes, major applications, and how MS compares with GI, FRP, and shipping container conversions.
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -263,31 +261,25 @@ export function MSPortableCabinContent() {
         </div>
       </section>
 
-      {/* Answers the first question a visitor arriving on "steel portable cabin" has — and, since
-          the steel page is a live product again (2026-09-05), tells them which of the two listings
-          they want. The sizes quoted are the two commerce records' own `size` fields. */}
+      {/* Answers the first question a visitor arriving on "steel portable cabin" has, including
+          everyone the old /products/steel-portable-cabin URL now 301s here (2026-12-08). It names
+          no size: this page's specifications are unchanged by the fold. */}
       <section className="space-y-6 rounded-3xl border border-border bg-secondary p-6 md:p-8">
         <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-          Steel Portable Cabin or MS Portable Cabin — Which Page Do You Need?
+          Steel Portable Cabin or MS Portable Cabin — Is There a Difference?
         </h2>
         <p className="leading-relaxed text-muted-foreground">
-          If you searched for a <strong className="font-semibold text-foreground">steel portable
-          cabin</strong>, both pages describe the same construction: MS stands for mild steel, so
-          each is a welded mild steel frame carrying insulated steel wall and roof panels, built
-          complete in the factory and delivered ready to use. What differs is what each page sells.
-          The{" "}
-          <Link href="/products/steel-portable-cabin" className="font-medium text-accent underline-offset-4 hover:underline">
-            Steel Portable Cabin
-          </Link>{" "}
-          is our standard 20 ft × 10 ft build, priced and ready to order as listed. This MS
-          Portable Cabin page is the same construction made to your own size and layout.
+          No. If you searched for a <strong className="font-semibold text-foreground">steel portable
+          cabin</strong>, this is the page: MS stands for mild steel, so a steel portable cabin and an
+          MS portable cabin are the same construction — a welded mild steel frame carrying insulated
+          steel wall and roof panels, built complete in the factory and delivered ready to use. We
+          list it once, here; the old Steel Portable Cabin page now opens this one.
         </p>
         <p className="leading-relaxed text-muted-foreground">
-          If the ready-made 20 × 10 ft unit suits your site, order it from the Steel Portable Cabin
-          page. If you need a different footprint, a partition layout or an attached toilet, stay
-          here and tell us the size. The wall-system choice — plain insulated MS sheet, galvanised
-          sheet for coastal humidity, or PUF sandwich panel for rooms that are air-conditioned all
-          day — applies to both and is compared further down the page.
+          If you need a particular footprint, a partition layout or an attached toilet, tell us the
+          size. The wall-system choice — plain insulated MS sheet, galvanised sheet for coastal
+          humidity, or PUF sandwich panel for rooms that are air-conditioned all day — is compared
+          further down the page.
         </p>
         <Figure
           src="/images/products/steel-portable-cabin/steel-portable-cabin-front.webp"
@@ -403,7 +395,7 @@ export function MSPortableCabinContent() {
           <div className="rounded-2xl bg-card p-5">
             <h3 className="mb-2 font-semibold text-foreground">MS vs GI</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              MS cabins are usually 15–20% more economical than GI versions for similar layouts. GI performs better in coastal and high-humidity conditions, while MS remains the practical value choice for most inland projects. Our{" "}
+              MS cabins usually cost less than GI versions for similar layouts. GI performs better in coastal and high-humidity conditions, while MS remains the practical value choice for most inland projects. Our{" "}
               <Link href="/products/metal-portable-cabin" className="font-medium text-accent underline-offset-4 hover:underline">
                 guide to choosing the metal
               </Link>{" "}

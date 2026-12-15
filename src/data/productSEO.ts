@@ -32,7 +32,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * record of what this page is meant to rank for. */
   "45": {
     title: "Individual House Construction Cost & Specification | Portable Office Cabin",
-    description: "What individual house construction includes and what sets the cost per sq ft — RCC frame, masonry, finishes, G+1 to G+5, and the specification your rate is quoted against.",
+    description: "What individual house construction includes and what sets the cost per sq ft: RCC frame, masonry, finishes, G+1 to G+5, and the specification you are quoted on.",
     keywords: "individual house construction cost, house construction cost per sq ft, house construction specification, what is included in house construction, G+1 house construction cost, G+2 house construction cost, 40x30 house construction cost, RCC house construction specification, house construction materials list",
   },
   // Executive Portable Cabin 20ft
@@ -115,7 +115,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "46": {
     title: "Steel Portable Cabin Manufacturer in India | Portable Office Cabin",
     h1: "Steel Portable Cabin",
-    description: `Factory-built steel portable cabins from 8×10 ft to 40×10 ft. Welded MS frame, insulated walls, ready electricals. ISO 9001 maker, pan-India delivery in ${DOOR_TO_DOOR}.`,
+    description: `Factory-built steel portable cabins from 8×10 ft to 40×10 ft. Welded MS frame, insulated walls, ready electricals. Pan-India delivery in ${DOOR_TO_DOOR}.`,
     keywords: "steel portable cabin, steel portable cabin manufacturer India, steel cabin price, portable steel office cabin, insulated steel cabin, steel site office cabin, steel security cabin, steel bunkhouse, portable cabin manufacturer India, relocatable steel cabin",
   },
   /* Portable Shop Cabin (id 48). `title` mirrors productCommerce "48".feedTitle, which is what
@@ -145,7 +145,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * carry a second figure. */
   "13": {
     title: "Prefabricated Portable Cabin — Factory-Built, Delivered Ready | Portable Office Cabin",
-    description: `See how a prefabricated portable cabin is built, checked and delivered in ${DOOR_TO_DOOR}. Sizes from 8x8 to 40x10 ft, from an ISO 9001 factory, pan-India.`,
+    description: `See how a prefabricated portable cabin is built, checked and delivered in ${DOOR_TO_DOOR}. Sizes from 8x8 to 40x10 ft, from our factory near Hosur, pan-India.`,
     keywords: "prefabricated portable cabin, how prefabricated cabins are made, prefab cabin manufacturing process, factory built portable cabin, prefabricated cabin India, modular cabin fabrication, prefab site office cabin, prefabricated cabin delivery time",
   },
   // New & Used Shipping Container for Sale in India
@@ -189,7 +189,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // MS Container Office Cabin — INTENT: Mild-steel material variant (heavy-duty)
   "20": {
     title: "MS Container Office Cabin | Portable Office Cabin",
-    description: "Heavy-duty MS (mild steel) container office cabin with ISMB frame, 40–60mm insulation & corrugated cladding. Built for monsoons & repeat relocation. Buy online.",
+    description: "Heavy-duty MS (mild steel) container office cabin with ISMB frame, insulated walls & corrugated cladding. Size, fittings & price confirmed in a written quote.",
     keywords: "MS container office cabin, mild steel container office, heavy duty container office cabin, ISMB frame office cabin, corrugated steel office cabin India, MS office cabin price",
   },
   // Office Portable Cabin
@@ -201,14 +201,14 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Prefabricated Labour Hutments & Staff Accommodation
   "22": {
     title: "Prefab Labour Hutments & Staff Housing",
-    description: "Prefabricated labour hutments & staff accommodation in India. Modular G+1/G+2 colonies for 50–500 workers. 20–30% cheaper than RCC. Call us today!",
+    description: "Prefabricated labour hutments & staff accommodation in India. Modular G+1/G+2 colonies for 50–500 workers. Call us today!",
     keywords: "prefabricated labour hutments, staff accommodation, labour colony, worker housing India, prefab labour camp, modular staff quarters, construction worker accommodation, BOCW compliant housing",
   },
   // Prefab Porta Cabin
   "23": {
     title: "Prefab Porta Cabin – Types, Pricing & Guide",
-    description: "Prefab porta cabin for India 2026 — MS frame, PUF sandwich panels, bolted assembly, relocatable. 40–60% cheaper than RCC. Price incl. GST, buy online.",
-    keywords: "prefab porta cabin, porta cabin price India, portable cabin types, prefab cabin manufacturer, modular porta cabin, site office porta cabin, prefab porta cabin 2026, porta cabin sizes India",
+    description: "Prefab porta cabin for India — MS frame, PUF sandwich panels, bolted assembly, relocatable. Price incl. GST, buy online.",
+    keywords: "prefab porta cabin, porta cabin price India, portable cabin types, prefab cabin manufacturer, modular porta cabin, site office porta cabin, porta cabin sizes India",
   },
   // Labor Hutments
   "24": {
@@ -219,25 +219,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Cabin Portable
   "25": {
     title: "Cabin Portable – Offices, Sites & Solutions",
-    description: "Guide to portable cabin solutions in India — site offices, worker accommodation, security cabins, toilets & containers. 40–60% cheaper than RCC. Call us today!",
+    description: "Guide to portable cabin solutions in India — site offices, worker accommodation, security cabins, toilets & containers. Call us today!",
     keywords: "cabin portable, portable cabin India, portable office cabin, site office cabin, container office, security cabin, portable toilet, labour accommodation cabin, prefab cabin",
   },
   // Security Cabin
   "26": {
     title: "Portable Security Guard Cabin | Portable Office Cabin",
-    description: "Portable security & guard cabin in MS steel with PUF insulation. Police, toll & gate booths with pan-India dispatch in 7–15 working days. Price incl. GST, buy online.",
+    description: "MS steel security & guard cabin with PUF insulation for gate & watchman posts, made to order. Size, fittings & price confirmed in your written quotation.",
     keywords: "security cabin, portable security cabin, security guard cabin, watchman cabin, GI security cabin, FRP security cabin, MS security cabin, steel security cabin, portable guard cabin, gate security cabin, toll booth cabin, police booth cabin, security cabin price, security cabin manufacturer India",
   },
   // Cabins in Office
   "27": {
     title: "Office Cabins – Modular Workspaces | Portable Office Cabin",
-    description: "Modern modular office cabins — glass partitions, acoustic booths, meeting pods & executive suites. 30–40 dB sound cut. Get a quote!",
+    description: "Modern modular office cabins — glass partitions, acoustic booths, meeting pods & executive suites. Get a quote!",
     keywords: "cabins in office, office cabin, modular office cabin, glass office partition, acoustic office booth, phone booth office, meeting pod, prefab office cabin, office cabin price India, modular workspace",
   },
   // Steel Portable Office Container — INTENT: Portability + ISMC/RHS structural steel + stackable G+1
   "28": {
     title: "Steel Office Container 10–40ft | Portable Office Cabin",
-    description: "Portable steel office container with ISMC/RHS frame, stackable G+1 & G+2 setups, PUF insulation & 10–25 year design life. Price incl. GST, buy online.",
+    description: "Portable steel office container with ISMC/RHS frame, stackable G+1 & G+2 setups, PUF insulation. Price incl. GST, buy online.",
     keywords: "portable steel office container, stackable container office, ISMC steel container office, G+1 container office, 10ft portable office container, RHS steel office container India",
   },
   /* Used 20 ft Shipping Container, As-Is Grade (id 29). REFOCUSED 2026-11-15 (owner decision): the
@@ -270,7 +270,10 @@ const productSEOMap: Record<string, ProductSEOData> = {
   },
   "34": {
     title: "Shipping Container in Peenya | Portable Office Cabin",
-    description: "Shipping containers in Peenya, Bengaluru for sale or rent — storage, offices, security cabins & modular solutions. Request a free quote.",
+    // 2026-12-08 (owner, option B in PR #432): the page sells one used, cargo-worthy 20 ft container
+    // online (as Cargo Container for Sale), so the description no longer offers rent or a quote. No
+    // figure here: the price appears on the page, read from the commerce catalogue.
+    description: "Used, cargo-worthy 20 ft shipping container for factories in Peenya, Bengaluru. Buy online at a fixed price incl. GST; delivery to your PIN shown at checkout.",
     keywords: "shipping container Peenya, container office Peenya Industrial Area, shipping container Bengaluru, container storage Tumkur Road, portable office Peenya, container Peenya 2nd Stage, modular container Bengaluru, used shipping container Peenya",
   },
   "35": {
@@ -294,10 +297,18 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "20ft & 40ft cargo shipping containers in Bangalore & across India. ISO-certified new & used units for storage, freight & office use. Contact us for pricing.",
     keywords: "cargo shipping container for sale Bangalore, buy cargo container India, 20ft shipping container price Bangalore, 40ft cargo container India, ISO shipping container Bangalore, used cargo container for sale, shipping container price India, cargo container manufacturer Bangalore",
   },
+  /* Workmen Accommodation (id 39). `description` is what the Product JSON-LD and (for this quote-only
+   * SKU) the meta description read, so it is the same text as the visible description in
+   * products.ts (owner, 2026-12-08, #431: enquiry-only; no worker range, price or camp contents;
+   * owner's page copy 2026-12-13: the 60 × 24 ft G+1 block; owner's 80 × 24 ft copy 2026-12-13: the
+   * 80 × 24 ft G+1 block on the same page). The keywords leave "labour colony" and "labour hutments" to
+   * the pages that own them, and the 80 × 24 ft keyword says G+1, because the Labour Colony page (id 40)
+   * sells the 80 × 24 ft G+2 block (no keyword cannibalisation, owner rule 2026-11-05). Owner's
+   * three-size brief, 2026-12-14: the 100 × 24 ft G+1 block joins the page (title and keyword). */
   "39": {
-    title: "Workmen Accommodation – Prefab Labour Colonies",
-    description: "Prefab workmen accommodation for 50–500 workers — G+1 modular colonies with dormitories, kitchens & sanitary blocks. 20–40% cheaper than RCC. Get a free quote!",
-    keywords: "workmen accommodation, prefab labour colony, worker housing India, labour camp, prefab dormitory, G+1 worker accommodation, construction site housing, labour hutments, portable camp India",
+    title: "G+1 Workmen Accommodation: 60, 80 and 100 × 24 ft",
+    description: "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
+    keywords: "60 x 24 ft workmen accommodation, 80 x 24 ft G+1 workmen accommodation, 100 x 24 ft G+1 workmen accommodation, G+1 workmen accommodation, two-storey workmen accommodation, workmen accommodation block, worker housing India, modular dormitory building, construction site accommodation",
   },
   "40": {
     title: "Labour Colony – Prefab Worker Accommodation",
@@ -308,8 +319,8 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "41": {
     title: "VIP Container Office — Luxury Portable Office Cabin India",
     h1: "VIP Container Office",
-    description: "Premium VIP container office for sale & rent in India. Fully furnished, AC, insulated, glass façade & executive interiors. Get a free quote from Portable Office Cabin.",
-    keywords: "VIP container office, luxury container office, VIP portable office cabin, executive container office, premium office container, VIP container office price, furnished container office, modern container office, VIP office cabin India",
+    description: "Premium VIP container office for sale in India, built in-house. Split AC fitted and included in the price, insulated, glass façade & executive interiors; executive furniture is a paid add-on. Get a free quote from Portable Office Cabin.",
+    keywords: "VIP container office, luxury container office, VIP portable office cabin, executive container office, premium office container, VIP container office price, modern container office, VIP office cabin India",
   },
   "42": {
     title: "Container Site Office 40x10 ft — 15 Workstations | Portable Office Cabin",
@@ -340,7 +351,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "47": {
     title: "Container Cafe and Restaurant",
     h1: "Container Cafe and Restaurant",
-    description: "Open your cafe faster with a custom container cafe or restaurant. Kiosks, dine-in cafes and stacked designs, with kitchen layout, insulation and branding options, as specified in the quotation.",
+    description: "Custom shipping container cafes and restaurants: kiosks, dine-in cafes and stacked designs, with kitchen layout, insulation and branding to your quotation.",
     keywords: "container cafe, container restaurant, shipping container cafe, container cafe design, container cafe manufacturer, container cafe price, 20 ft container cafe, 40 ft container cafe, container kitchen, container coffee kiosk, modular restaurant",
   },
 };

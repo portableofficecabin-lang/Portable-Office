@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
-import { allChildParams } from "@/data/productChildPages";
+import { allChildParams, allGuidePages } from "@/data/productChildPages";
 import { publishedFamilies, publishedVariants, variantPath } from "@/data/productFamilies";
-import { seoPromotions } from "@/data/seoPromotions";
+import { seoPromotions, getPromotionSlug } from "@/data/seoPromotions";
+import { inPromotionBatch1 } from "@/data/promotionBatch1";
 import { CITY_PAGES } from "@/data/cityPages";
 import { products, getProductSlug, getProductDetailPath, categories } from "@/data/products";
+import { withoutRedirectedProducts } from "@/data/redirectedProducts";
 import { createStaticClient } from "@/lib/supabase/static";
 import { variantIsSearchEligible } from "@/data/productFamilies";
+import { cityLastModified } from "@/lib/seo/cityLastmod";
 
 const SITE_URL = "https://portableofficecabin.com";
 
@@ -19,16 +22,17 @@ const SITE_URL = "https://portableofficecabin.com";
  * sitemap's lastmod wholesale.
  *
  * lastmod means "when the content last MEANINGFULLY changed". Where this codebase actually knows
- * that — blog posts and products both carry `updated_at` in Supabase — it is emitted. Where it
- * does not (static pages, category and promotion landing pages built from source files), the
- * field is OMITTED. Omitting is explicitly fine and is what Google recommends over guessing;
+ * that — blog posts and products both carry `updated_at` in Supabase, and city pages have a
+ * git-derived manifest (src/data/sitemapLastmod.json, guarded by a content hash) — it is emitted.
+ * Where it does not (static pages, category and promotion landing pages built from shared source
+ * files and templates), the field is OMITTED. Omitting is explicitly fine and is what Google recommends over guessing;
  * build time would be a lie of a different kind, marking every page as changed on every deploy.
  */
 function entry(
   path: string,
   priority: number,
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "weekly",
-  lastModified?: Date,
+  lastModified?: Date | string,
 ): MetadataRoute.Sitemap[number] {
   return {
     url: `${SITE_URL}${path}`,
@@ -76,8 +80,13 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
     "weekly",
     new Date("2026-09-06"),
   ),
-  // SEO child pages under each main product (registry-driven — src/data/productChildPages.ts)
+  // SEO child pages under each main product (registry-driven — src/data/productChildPages.ts).
+  // Guides that moved to /guides (src/data/guideMoves.ts) are excluded by allChildParams() and
+  // listed below at their new URL instead, so no retired URL stays in the sitemap.
   ...allChildParams().map(({ slug, child }) => entry(`/products/${slug}/${child}`, 0.7, "monthly")),
+  // Guides section (D5, 2026-11): the /guides index and each guide.
+  entry("/guides", 0.6, "monthly"),
+  ...allGuidePages().map(({ guideSlug }) => entry(`/guides/${guideSlug}`, 0.7, "monthly")),
   /* STANDARD SIZE VARIANT pages — one per published size of every published product family
    * (src/data/productFamilies.ts). Each is a distinct, self-canonical, indexable landing
    * page, so every one must be listed here: a variant URL that is crawlable and canonical
@@ -109,8 +118,10 @@ const STATIC_PAGES: MetadataRoute.Sitemap = [
   entry("/contact", 0.7, "monthly"),
   entry("/gallery", 0.7, "monthly"),
   entry("/cities-we-serve", 0.6, "monthly"),
-  // City / area landing pages (data-driven from src/data/cityPages.ts)
-  ...CITY_PAGES.map((c) => entry(`/cities-we-serve/${c.slug}`, 0.6, "monthly")),
+  // City / area landing pages (data-driven from src/data/cityPages.ts). lastmod = the merge into main
+  // that last changed the page's own copy (git-derived manifest, `npm run seo:lastmod`); omitted for a
+  // page edited or added since the manifest was generated — see src/lib/seo/cityLastmod.ts.
+  ...CITY_PAGES.map((c) => entry(`/cities-we-serve/${c.slug}`, 0.6, "monthly", cityLastModified(c))),
   entry("/book-appointment", 0.6, "monthly"),
   entry("/faq", 0.5, "monthly"),
   entry("/careers", 0.4, "monthly"),
@@ -194,11 +205,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   // Built from source files — no per-page modification signal exists, so no lastmod.
-  const promotionPages: MetadataRoute.Sitemap = seoPromotions.map((promo) => ({
-    url: promo.canonicalUrl,
-    changeFrequency: "monthly",
-    priority: 0.75,
-  }));
+  // Batch 1 of the page-by-page review (owner, 30 Nov 2026; src/data/promotionBatch1.ts) is left
+  // out of the sitemaps. Filtered here, at the source, so /sitemap.xml and /sitemaps/promotions.xml
+  // (both built from these entries) agree. The pages themselves stay live, linked and self-canonical.
+  const promotionPages: MetadataRoute.Sitemap = seoPromotions
+    .filter((promo) => !inPromotionBatch1(getPromotionSlug(promo.keyword, promo.location)))
+    .map((promo) => ({
+      url: promo.canonicalUrl,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    }));
 
   // Both DB round-trips at once; each degrades independently if Supabase is unreachable.
   const [productLastMods, blogPages] = await Promise.all([getProductLastMods(), getBlogEntries()]);
@@ -207,7 +223,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // (flipped products emit ONLY their short slug, never the legacy long slug that now
   // redirects) AND the `parentSlug` nesting (product children emit ONLY the nested
   // /products/<parent>/<child> canonical, never the flat slug that 308-redirects there).
-  const productPages: MetadataRoute.Sitemap = products.map((product) => {
+  // A product whose URL 301s to another product page (src/data/redirectedProducts.ts) is left
+  // out: its record stays in the catalogue for carts and orders, but its URL is a redirect.
+  const productPages: MetadataRoute.Sitemap = withoutRedirectedProducts(products).map((product) => {
     const lastModified = productLastMods.get(getProductSlug(product));
     return {
       url: `${SITE_URL}${getProductDetailPath(product)}`,

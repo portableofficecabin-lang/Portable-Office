@@ -13,9 +13,14 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
+import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 
 /** Single source of truth for the on-page price — matches the buy box, cart and Razorpay. */
 const chennaiPrice = formatINR(sellPrice(getCommerce("32")!.basePrice));
+
+// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
+const deliveryLine = locationContainerDeliveryLine("32");
 
 const highlights = [
   { icon: Anchor, title: "Chennai Port Proximity", description: "Containers supplied from yards near Chennai Port, Ennore, and Kattupalli" },
@@ -72,7 +77,7 @@ const techSpecs = [
 const faqs = [
   { q: "What sizes of shipping containers are available in Chennai?", a: "We supply 10 ft, 20 ft, 40 ft GP and 40 ft HC containers. Custom sizes can be fabricated. The most common lengths are 20 ft and 40 ft, designed for transporting goods over long distances." },
   { q: "How much does a used shipping container cost in Chennai?", a: `Our shipping container is priced at ${chennaiPrice} including GST — one fixed price you can order online with secure checkout. One-trip containers offer near-new condition; contact us for current grade availability.` },
-  { q: "Can containers withstand Chennai's coastal climate?", a: "Absolutely. Our containers use ISO-grade Corten steel with corrosion resistance suited to Chennai's coastal salinity. We apply marine-grade epoxy coatings (120 microns DFT) and recommend 1–2m roof overhangs for monsoon protection." },
+  { q: "Can containers withstand Chennai's coastal climate?", a: "Absolutely. Our containers use Corten (weathering) steel with corrosion resistance suited to Chennai's coastal salinity. We apply marine-grade epoxy coatings (120 microns DFT) and recommend 1–2m roof overhangs for monsoon protection." },
   { q: "How quickly can you deliver containers in Chennai?", a: "The standard container bought online is dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Fitted container offices and container homes with full interiors follow the timeline in your written quotation." },
   { q: "Do I need approvals for container structures in Chennai?", a: "Temporary structure permits (valid 1–3 years, renewable) may be required. Setback requirements are typically 3–5m. We guide clients on CMDA bylaws and Chennai Corporation documentation." },
   { q: "Can you convert containers into homes and cafés?", a: "Yes. We design container homes with partitioned bedrooms, pantry, attached toilets, and large sliding glass windows. Container cafés include SS counters, kitchen zoning, and exhaust hoods." },
@@ -87,8 +92,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden col-span-2 lg:col-span-2">
           <OptimizedImage
             src={resolveImageUrl(chennaiPort)}
-            alt="Aerial view of Chennai Port with rows of 20 ft and 40 ft shipping containers and gantry cranes at India's eastern maritime gateway by Portable Office Cabin"
-            title="Shipping containers at Chennai Port — India's eastern gateway served by Portable Office Cabin"
+            alt="Reference image of a container port from above, with rows of stacked shipping containers, gantry cranes and trucks on the quay"
+            title="Reference image: container port with stacked containers and gantry cranes"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="16/9"
@@ -97,8 +102,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(chennaiOffice)}
-            alt="White 20 ft container office with glass facade and split AC at construction site near Sriperumbudur Chennai by Portable Office Cabin"
-            title="Container office at Chennai construction site — turnkey modular workspace by Portable Office Cabin"
+            alt="Reference image of a white container office with a glass front and a split AC unit, on a construction site"
+            title="Reference image: white container office with a glass front"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="16/9"
@@ -107,8 +112,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(chennaiYard)}
-            alt="Blue 20 ft Corten steel shipping container at Chennai storage yard ready for sale by Portable Office Cabin"
-            title="Used shipping container for sale in Chennai — 20 ft Corten steel unit by Portable Office Cabin"
+            alt="Reference image of a blue shipping container with its cargo doors closed, in front of stacked containers"
+            title="Reference image: blue shipping container in a container yard"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -117,8 +122,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(chennaiWet)}
-            alt="Blue 40 ft shipping container on wet yard surface with lock rods for monsoon-resistant storage in Chennai by Portable Office Cabin"
-            title="Weather-resistant 40 ft container in Chennai — monsoon-grade storage by Portable Office Cabin"
+            alt="Reference image of a blue shipping container with its cargo doors closed, standing on a wet yard surface"
+            title="Reference image: blue shipping container on a wet yard"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -127,8 +132,8 @@ export function ShippingContainerChennaiContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(chennaiDock)}
-            alt="Dark blue 20 ft ISO shipping container at dock with gantry cranes near Ennore Kattupalli Chennai by Portable Office Cabin"
-            title="ISO container near Chennai Ennore port — cargo-worthy unit by Portable Office Cabin"
+            alt="Reference image of a blue shipping container with its cargo doors closed, at a port with gantry cranes behind"
+            title="Reference image: blue shipping container at a port"
             productName="Shipping Container in Chennai"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -136,13 +141,18 @@ export function ShippingContainerChennaiContent() {
         </div>
       </div>
 
-      {/* Introduction */}
+      {/* Introduction — what this page sells, where it delivers, and how to buy it. */}
       <section>
         <h2 className="font-display text-2xl font-bold text-foreground mb-4">
-          Shipping Containers in Chennai — Sales & Modular Conversions
+          Used 20 ft Wind &amp; Water Tight Container for Chennai
         </h2>
         <p className="text-muted-foreground mb-4">
-          Chennai's position as India's eastern maritime gateway has driven remarkable demand for shipping containers across the region. With Chennai Port achieving a record 1.83 million TEUs by early 2026 and industrial belts like Sriperumbudur and Oragadam expanding rapidly, businesses need reliable storage solutions and modular construction options. IT parks along OMR, construction projects near Ennore, and logistics hubs around Kattupalli all require standardized metal containers for diverse applications.
+          The container on this page is a used 20 ft × 8 ft shipping container graded wind &amp; water tight (WWT): Corten steel, with its door seals intact, for dry storage. It costs a fixed {chennaiPrice} including GST. Around Chennai Port, Ennore and Kattupalli it serves as a lock-up for cargo, spares and equipment; on OMR and ECR projects it keeps tools and materials secure on site.
+        </p>
+        <p className="text-muted-foreground mb-4">
+          {deliveryLine} Add the container to your cart, type the delivery PIN code at checkout to see that charge and the optional {INSTALLATION.label.toLowerCase()}, then pay online by UPI, card or net banking. Bought online, it is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. Fitted offices, homes and cafés are built to order and quoted in writing: for a finished office in the city, see our{" "}
+          <Link href="/cities-we-serve/container-office-in-chennai" className="text-accent hover:underline">container office in Chennai</Link>. Every container we sell is listed under{" "}
+          <Link href="/products/category/cargo-storage-shipping-containers" className="text-accent hover:underline">cargo storage and shipping containers</Link>.
         </p>
         <p className="text-muted-foreground mb-4">
           Portable Office Cabin supplies shipping containers for storage, offices, and modular buildings across Chennai. We serve both B2B clients — project developers, manufacturers, logistics firms — and B2C customers seeking container homes or farm houses. Our coverage extends to Ennore, Kattupalli, and surrounding industrial zones with quick delivery and turnkey solutions.
@@ -266,7 +276,7 @@ export function ShippingContainerChennaiContent() {
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: "70–80% faster", desc: "Installation vs. brick construction" },
+            { label: "Faster installation", desc: "Than brick construction" },
             { label: "Full relocatability", desc: "Move via crane to new site" },
             { label: "Lower material waste", desc: "Reuse existing steel containers" },
             { label: "Premium finishes", desc: "Double-glazed low-E glass, SS sinks" },

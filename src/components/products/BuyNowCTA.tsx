@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { ShoppingCart, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
-import { isPurchasable } from "@/data/productCommerce";
+import { isPurchasable, offerProductIdFor } from "@/data/productCommerce";
 
 /**
  * Direct-purchase CTA pair for the closing band of long-form product content.
@@ -31,7 +31,10 @@ export function BuyNowCTA({
   const { addToCart } = useCart();
   const router = useRouter();
 
-  if (!productId || !isPurchasable(productId)) return null;
+  // A location page that sells another product's offer buys that product (offerProductIdFor);
+  // every other id is unchanged.
+  const offerId = productId ? offerProductIdFor(productId) : undefined;
+  if (!offerId || !isPurchasable(offerId)) return null;
 
   return (
     <div className="flex flex-wrap gap-3">
@@ -39,7 +42,7 @@ export function BuyNowCTA({
         variant="accent"
         size="lg"
         onClick={async () => {
-          await addToCart(productId);
+          await addToCart(offerId);
           router.push("/cart");
         }}
       >
@@ -49,7 +52,7 @@ export function BuyNowCTA({
       <Button
         variant={tone === "dark" ? "outline-light" : "outline"}
         size="lg"
-        onClick={() => addToCart(productId)}
+        onClick={() => addToCart(offerId)}
       >
         <ShoppingCart className="mr-2 h-5 w-5" />
         Add to Cart

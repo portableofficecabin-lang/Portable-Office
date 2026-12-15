@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { products, categories, getProductDetailPath, getProductSlug } from "@/data/products";
+import { renamedProductSlug } from "@/data/productSlugRenames";
+import { redirectedProductTarget, withoutRedirectedProducts } from "@/data/redirectedProducts";
 
 /**
  * ── LEGACY WORDPRESS PRODUCT URLS → 301 ───────────────────────────────────────────────────────
@@ -37,18 +39,33 @@ function overlap(request: Set<string>, candidate: string): number {
   return hit / Math.max(request.size, c.size);
 }
 
+/** Products with a live page of their own — a product whose URL 301s to another product page
+ *  (src/data/redirectedProducts.ts) is never a destination, so no hit takes two hops. */
+const liveProducts = withoutRedirectedProducts(products);
+
 function bestDestination(rawSlug: string): string {
   const wanted = norm(rawSlug);
 
+  // 0. A product folded into another product's page goes straight to that page.
+  const folded = redirectedProductTarget(wanted);
+  const foldedProduct = folded ? liveProducts.find((p) => getProductSlug(p) === folded) : undefined;
+  if (foldedProduct) return getProductDetailPath(foldedProduct);
+
   // 1. Exact live slug — the common case for a same-name migration.
-  const exact = products.find((p) => getProductSlug(p) === wanted);
+  const exact = liveProducts.find((p) => getProductSlug(p) === wanted);
   if (exact) return getProductDetailPath(exact);
+
+  // 1b. A slug the catalogue RETIRED (src/data/productSlugRenames.ts) goes straight to the
+  //     renamed page — never through token matching, which could pick a sibling grade.
+  const renamed = renamedProductSlug(wanted);
+  const renamedProduct = renamed ? products.find((p) => getProductSlug(p) === renamed) : undefined;
+  if (renamedProduct) return getProductDetailPath(renamedProduct);
 
   // 2. Best token-overlap product. The 0.34 floor keeps genuinely unrelated slugs (an old blog
   //    permalink, a spam probe) from being "matched" onto an arbitrary product.
   const req = tokens(wanted);
   let best: { path: string; score: number } | null = null;
-  for (const p of products) {
+  for (const p of liveProducts) {
     const score = Math.max(overlap(req, getProductSlug(p)), overlap(req, p.name));
     if (!best || score > best.score) best = { path: getProductDetailPath(p), score };
   }

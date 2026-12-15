@@ -9,6 +9,10 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME, fixedPriceText } from "@/data/productBuyingFacts";
+
+/** The listed price of this page's unit (undefined if it ever stops being purchasable). */
+const listedPrice = fixedPriceText("10");
 
 export function ContainerOfficeGenericContent() {
   return (
@@ -16,15 +20,24 @@ export function ContainerOfficeGenericContent() {
       {/* Intro Section */}
       <section>
         <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
-          Container Office: Modern Workspace Solutions by Portable Office Cabin
+          Container Office 25 ft × 14 ft in High-Tensile MS Steel
         </h2>
+        {/* What this page sells: the owner-pinned 25 ft x 14 ft size and the material from its commerce record,
+            then how to buy it. Height and fittings are not stated here: the record's 9 ft height conflicts with
+            the family's 8.5 ft, and no quotation on file confirms the fittings included at this price. */}
         <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">
           <p>
-            The way businesses approach workspace infrastructure has shifted dramatically. Traditional brick-and-mortar construction no longer fits the timeline or budget requirements of fast-moving projects. Enter the container office—a solution that delivers functional, professional workspaces in a fraction of the time and cost of conventional buildings.
+            The container office sold on this page measures 25 ft × 14 ft and is built in high-tensile MS / Corten steel{listedPrice ? `, at a fixed ${listedPrice} including GST` : ""}. Project teams use it as a site office, a meeting room or a supervisor&apos;s cabin, and move it to the next site when the work ends.
           </p>
-          <p>
-            Across India, from metro construction sites in Mumbai to logistics parks in Gujarat, container offices have become the preferred choice for organizations that need to move fast without compromising on quality. At Portable Office Cabin, we've designed, manufactured, and installed hundreds of these modular workspaces for clients who understand that time is money.
-          </p>
+          {listedPrice && (
+            <p>
+              {DELIVERY_SENTENCES} To order, add it to your cart, give the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Need a smaller cabin? Compare the{" "}
+              <Link href="/products/ms-container-office-cabin" className="font-medium text-accent hover:underline">MS container office cabin</Link>{" "}
+              and the rest of our{" "}
+              <Link href="/products/category/container-offices" className="font-medium text-accent hover:underline">container offices</Link>
+              .
+            </p>
+          )}
         </div>
       </section>
 
@@ -74,7 +87,7 @@ export function ContainerOfficeGenericContent() {
             {
               icon: DollarSign,
               title: "Cost Savings vs Traditional Construction",
-              desc: "Container offices typically prove 20–30% more economical while delivering comparable functionality. Savings come from reduced material costs, minimal foundation requirements, and significantly lower labour expenses due to factory-based fabrication.",
+              desc: "Container offices are often more economical while delivering comparable functionality. Savings come from reduced material costs, minimal foundation requirements, and significantly lower labour expenses due to factory-based fabrication.",
             },
             {
               icon: Clock,
@@ -133,7 +146,7 @@ export function ContainerOfficeGenericContent() {
             },
             {
               title: "Multi-Container Stacked Office Complex",
-              desc: "A G+1 container office block we completed for an industrial park in Gujarat in 2022 featured an external staircase, balcony access, and interconnected upper and lower floors—delivering 640+ square feet of usable office space with minimal ground footprint.",
+              desc: "A G+1 container office block can combine an external staircase, balcony access, and interconnected upper and lower floors, giving more usable office space on a minimal ground footprint.",
             },
             {
               title: "Glass Façade Container Office",
@@ -316,7 +329,7 @@ export function ContainerOfficeGenericContent() {
             {
               icon: HardHat,
               title: "Construction & Infrastructure",
-              desc: "Site offices for road, metro, bridge, and power projects requiring rapid deployment, durability, and eventual relocation. In 2021, we delivered a 40 ft site office for a highway contractor in Rajasthan that served three different project locations over two years.",
+              desc: "Site offices for road, metro, bridge, and power projects requiring rapid deployment, durability, and eventual relocation.",
             },
             {
               icon: Factory,
@@ -423,7 +436,7 @@ export function ContainerOfficeGenericContent() {
             <AccordionTrigger className="text-lg font-semibold">Container Sizes</AccordionTrigger>
             <AccordionContent>
               <p className="text-muted-foreground">
-                Container sizes follow standard dimensions—20' x 8' and 40' x 8' being most common—with custom widths available using fabricated frames for specific requirements. Average internal clear height ranges from 8–8.5 ft, providing comfortable workspace proportions for standard office activities.
+                Container sizes follow standard dimensions—20' x 8' and 40' x 8' being most common—with custom widths available using fabricated frames for specific requirements.
               </p>
             </AccordionContent>
           </AccordionItem>

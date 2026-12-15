@@ -11,32 +11,31 @@ import prefabLabourColonyAerial from "@/assets/blog/prefab-labour-colony-aerial-
 import modularLabourCamp from "@/assets/blog/modular-labour-accommodation-camp.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
-/* SEO-6 (2026-11-22): ONE list feeds both the visible FAQ section and the FAQPage JSON-LD. The JSON-LD
-   carried shorter, differently worded answers and a different fifth question ("…for a labour shed
-   project?"), so markup and page disagreed. The visible text is kept unchanged and is now also the
-   markup, as Google's FAQ guidelines require. */
-const FAQS = [
+/** One list renders the visible FAQ and the FAQPage JSON-LD, so the two cannot drift apart. */
+const FAQS: { question: string; answer: string }[] = [
   {
     question: "How many workers can be accommodated in a typical prefabricated labour shed?",
-    answer: "Capacity scales modularly based on project requirements. Individual dormitory rooms commonly house 8–12 workers depending on layout and bed configuration. These standardized rooms combine to create colonies accommodating 50, 100, 300, or even 1,000+ workers through repeated dormitory blocks. Portable Office Cabin designs colonies based on detailed headcount briefs from clients."
+    answer: "Capacity scales modularly based on project requirements. Individual dormitory rooms commonly house 8–12 workers depending on layout and bed configuration. These standardized rooms combine to create colonies accommodating 50, 100 or 300 workers through repeated dormitory blocks. Portable Office Cabin designs colonies based on detailed headcount briefs from clients.",
   },
   {
     question: "What is the usual lifespan of a prefab labour shed structure?",
-    answer: "Steel-frame prefabricated labour sheds with quality panels can serve 8–15 years or more with proper maintenance. Regular painting protects exterior surfaces. Sealant checks prevent water infiltration. Actual service life varies depending on environment—coastal areas accelerate corrosion, while projects typically use structures for 2–5 years before relocating."
+    answer: "Service life depends on the panels, the site and maintenance. Regular painting protects exterior surfaces. Sealant checks prevent water infiltration. Actual service life varies depending on environment—coastal areas accelerate corrosion.",
   },
   {
     question: "Do prefabricated labour sheds require building approvals or permissions?",
-    answer: "Approval requirements vary by jurisdiction. Many municipalities require layout drawings, fire-safety clearances, and documentation demonstrating compliance with basic welfare provisions. Portable Office Cabin supplies standard drawings and technical details to support clients in obtaining necessary permissions."
+    answer: "Approval requirements vary by jurisdiction. Many municipalities require layout drawings, fire-safety clearances, and documentation demonstrating compliance with basic welfare provisions. Portable Office Cabin supplies standard drawings and technical details to support clients in obtaining necessary permissions.",
   },
   {
     question: "Can prefab labour sheds include amenities like kitchens, canteens, and first‑aid rooms?",
-    answer: "Absolutely. Labour colonies readily integrate specialized prefab units for comprehensive site facilities. Kitchen blocks include cooking equipment provisions, exhaust ventilation, and fire suppression. Dining halls provide covered space with proper seating. First-aid rooms feature wash basins, examination areas, and power points for medical equipment."
+    answer: "Absolutely. Labour colonies readily integrate specialized prefab units for comprehensive site facilities. Kitchen blocks include cooking equipment provisions, exhaust ventilation, and fire suppression. Dining halls provide covered space with proper seating. First-aid rooms feature wash basins, examination areas, and power points for medical equipment.",
   },
   {
     question: "What information is needed to get a quotation?",
-    answer: "Accurate quotations require: worker headcount and breakdown by category, usage period in months/years, site details (location, access, plot size), specification level (basic/standard/premium), required facilities (dormitories, toilets, kitchen, dining, offices, first-aid), and target timeline. Portable Office Cabin then develops a concept layout with per-square-foot rates."
-  }
+    answer: "Accurate quotations require: worker headcount and breakdown by category, usage period in months/years, site details (location, access, plot size), specification level (basic/standard/premium), required facilities (dormitories, toilets, kitchen, dining, offices, first-aid), and target timeline. Portable Office Cabin then develops a concept layout with per-square-foot rates.",
+  },
 ];
+
+const faqStructuredData = generateFAQSchema(FAQS);
 
 const articleStructuredData = {
   "@context": "https://schema.org",
@@ -75,7 +74,7 @@ export default function LabourShedPrefabricatedStructures() {
     <Layout>
       <JsonLd
         data={[
-          generateFAQSchema(FAQS),
+          faqStructuredData,
           articleStructuredData,
           /* SEO-6: BreadcrumbList for the visible Home › Blog › Labour Shed Prefabricated Structures trail below. */
           generateBreadcrumbSchema([
@@ -128,7 +127,7 @@ export default function LabourShedPrefabricatedStructures() {
                 "Prefabricated labour sheds are factory-made, quickly installed worker accommodations widely used on Indian construction and infrastructure projects since around 2010.",
                 "Portable Office Cabin designs and manufactures complete prefab labour colonies—including sleeping blocks, toilets, canteens, and first-aid rooms—whose installation time depends on capacity and site readiness.",
                 "Contractors benefit from faster deployment than traditional brick structures, predictable per-square-foot pricing, reusability across multiple sites, and built-in compliance with basic welfare norms and IS codes.",
-                "Labour sheds are constructed using durable PUF/EPS insulated panels and galvanized steel frames, engineered for Indian climates ranging from 45°C heat to heavy monsoon rains, with 8–15+ years of service life.",
+                "Labour sheds are constructed using durable PUF/EPS insulated panels and galvanized steel frames, engineered for Indian climates ranging from 45°C heat to heavy monsoon rains.",
                 "Portable Office Cabin serves both B2B clients and government tenders across India, offering comprehensive prefab building solutions including labour accommodation, site offices, container toilets, and complete modular building projects."
               ].map((item, i) => (
                 <li key={i} className="flex gap-3 text-muted-foreground">
@@ -160,7 +159,7 @@ export default function LabourShedPrefabricatedStructures() {
               </p>
               <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-6">
                 <p className="text-muted-foreground leading-relaxed">
-                  <Link href="/" className="text-accent font-bold hover:underline">Portable Office Cabin</Link> is a trusted manufacturer and supplier of high-quality portable cabins, container offices, and prefab modular structures in India. The company delivers modern, durable, and cost-effective workspace solutions designed to meet the evolving needs of construction sites, industrial projects, commercial developments, and institutional facilities. With a strong focus on quality materials, smart design, and timely delivery, Portable Office Cabin helps businesses create functional spaces quickly and efficiently.
+                  <Link href="/" className="text-accent font-bold hover:underline">Portable Office Cabin</Link> manufactures and supplies high-quality portable cabins, container offices, and prefab modular structures in India. The company delivers modern, durable, and cost-effective workspace solutions designed to meet the evolving needs of construction sites, industrial projects, commercial developments, and institutional facilities. With a strong focus on quality materials, smart design, and timely delivery, Portable Office Cabin helps businesses create functional spaces quickly and efficiently.
                 </p>
               </div>
               <p className="text-muted-foreground leading-relaxed italic bg-secondary/50 p-4 rounded-lg border-l-4 border-accent">
@@ -187,6 +186,11 @@ export default function LabourShedPrefabricatedStructures() {
               <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">What Are Prefabricated Labour Sheds?</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Prefabricated labour sheds represent a fundamental shift in how worker accommodation is constructed. Rather than building structures brick-by-brick on site, these modular buildings are manufactured off site in a controlled environment, then transported and assembled on site using bolted connections and standardized components.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                For ready models, see our{" "}
+                <Link href="/products/labor-hutments" className="text-accent font-medium hover:underline">labour hutments</Link> and{" "}
+                <Link href="/products/labour-colony" className="text-accent font-medium hover:underline">prefab labour colony</Link> pages.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 The core elements of any prefabricated shed include steel frames that form the structural skeleton, insulated wall panels providing thermal comfort and durability, roof panels engineered for weather resistance, plus doors, windows, and internal partitions. All these prefabricated components are precision-manufactured in a factory setting before being shipped to the project location.
@@ -423,7 +427,7 @@ export default function LabourShedPrefabricatedStructures() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                 {[
-                  { icon: Users, title: "Experience Since 2010s", desc: "Diverse portfolio across construction, industrial, and government projects." },
+                  { icon: Users, title: "Built for Site Work", desc: "Labour sheds, site offices and stores for construction and industrial projects." },
                   { icon: Factory, title: "End-to-End Capability", desc: "In-house design, manufacturing, logistics, installation, and after-sales support." },
                   { icon: Shield, title: "Quality & Sustainability", desc: "Durable steel structures, recyclable materials, waste reduction through precise manufacturing." },
                   { icon: Truck, title: "Versatile Product Range", desc: "Portable cabins, security rooms, PEB structures, canteens, container homes, toilets — all from one source." }

@@ -6,13 +6,11 @@ import {
   hasGenuineSalePrice,
   isOutrightSale,
 } from "@/data/productCommerce";
+import { schemaOrgConditionFor } from "@/data/productCondition";
+import { isOwnManufacture } from "@/data/productIdentifiers";
 import { priceForFeed, sellPrice } from "@/lib/pricing/gst";
-import {
-  DISPATCH_WORKING_DAYS,
-  FALLBACK_ZONE_ID,
-  SHIPPING_ZONES,
-  type ShippingZone,
-} from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, SHIPPING_ZONES } from "@/data/shippingZones";
+import { ZONE_POSTAL_RANGES } from "@/data/shippingPostalRanges";
 
 export const SITE_URL = "https://portableofficecabin.com";
 
@@ -27,7 +25,7 @@ export const seoData = {
   home: {
     title: "Portable Office Cabin Manufacturer Serving Bangalore | India",
     description:
-      "Leading portable office cabin manufacturer serving Bangalore from our Hosur factory. Container offices, site cabins & prefab structures. 7–15 working-day dispatch. Call now!",
+      "Portable office cabin manufacturer serving Bangalore from our Hosur factory. Container offices, site cabins & prefab structures. 7–15 working-day dispatch. Call now!",
     keywords:
       "portable office cabin manufacturer Bangalore, container office, site cabin, prefab structure, porta cabin India",
   },
@@ -41,7 +39,7 @@ export const seoData = {
   about: {
     title: "About Us | Portable Office Cabin Manufacturer",
     description:
-      "Portable Office Cabin: 15+ years building portable cabins & prefab solutions across India. 500+ projects delivered.",
+      "Portable Office Cabin builds portable cabins & prefab solutions at its own Tamil Nadu factory near Hosur and delivers across India.",
     keywords:
       "portable cabin manufacturer, prefab company India, modular building supplier, portable office manufacturer, about portable cabin company",
   },
@@ -134,87 +132,16 @@ function todayISO(): string {
  *  partitions the whole Indian pincode space (1xxxxx–8xxxxx) exactly once, so every postal
  *  code carries precisely the rate the customer will actually be charged. Zone 1's ₹0 is
  *  genuinely free and stays ₹0; nothing else claims free delivery.
+ *
+ *  The partition itself lives in src/data/shippingPostalRanges.ts (moved there unchanged on
+ *  2026-12-04) so the Merchant feed emits exactly the same ranges as this JSON-LD.
  * ──────────────────────────────────────────────────────────────────────────────────────── */
-
-/** Indian pincodes begin 1–8. 0xxxxx and 9xxxxx are not allocated, so we never claim them. */
-const PIN_FIRST_DIGIT_MIN = 1;
-const PIN_FIRST_DIGIT_MAX = 8;
-const PIN_LENGTH = 6;
-
-interface PostalRange {
-  begin: string;
-  end: string;
-}
-
-/** The bucket width we partition on = the longest prefix in the table (3 today). */
-const ZONE_PREFIX_LEN = SHIPPING_ZONES.reduce(
-  (max, z) => z.pincodePrefixes.reduce((m, p) => Math.max(m, p.length), max),
-  1,
-);
-
-/** Same longest-prefix-wins rule as resolveShippingZone(), applied to a pincode bucket. */
-function zoneForBucket(bucket: string): ShippingZone | undefined {
-  let best: ShippingZone | undefined;
-  let bestLength = -1;
-  for (const zone of SHIPPING_ZONES) {
-    for (const prefix of zone.pincodePrefixes) {
-      if (bucket.startsWith(prefix) && prefix.length > bestLength) {
-        best = zone;
-        bestLength = prefix.length;
-      }
-    }
-  }
-  return best ?? SHIPPING_ZONES.find((z) => z.id === FALLBACK_ZONE_ID);
-}
-
-/**
- * zoneId -> the contiguous, mutually exclusive pincode ranges that zone really covers.
- * Computed once at module load, straight from SHIPPING_ZONES, so an owner edit to the freight
- * table flows into the JSON-LD with no second place to update.
- */
-const ZONE_POSTAL_RANGES: Map<string, PostalRange[]> = (() => {
-  const ranges = new Map<string, PostalRange[]>();
-  // A prefix longer than the bucket width would make the partition unsound. Bail out rather
-  // than emit a rate we cannot prove — omitting shippingDetails is always safe (Merchant
-  // Center's account-level shipping settings then carry it), a wrong rate never is.
-  if (ZONE_PREFIX_LEN > 3) return ranges;
-
-  const pad = PIN_LENGTH - ZONE_PREFIX_LEN;
-  const first = PIN_FIRST_DIGIT_MIN * 10 ** (ZONE_PREFIX_LEN - 1);
-  const last = (PIN_FIRST_DIGIT_MAX + 1) * 10 ** (ZONE_PREFIX_LEN - 1) - 1;
-
-  let runZoneId: string | undefined;
-  let runStart = "";
-  let runEnd = "";
-
-  const flush = () => {
-    if (!runZoneId) return;
-    const list = ranges.get(runZoneId) ?? [];
-    list.push({ begin: runStart + "0".repeat(pad), end: runEnd + "9".repeat(pad) });
-    ranges.set(runZoneId, list);
-  };
-
-  for (let n = first; n <= last; n++) {
-    const bucket = String(n).padStart(ZONE_PREFIX_LEN, "0");
-    const zoneId = zoneForBucket(bucket)?.id;
-    if (zoneId && zoneId === runZoneId) {
-      runEnd = bucket; // extend the current run
-      continue;
-    }
-    flush();
-    runZoneId = zoneId;
-    runStart = bucket;
-    runEnd = bucket;
-  }
-  flush();
-
-  return ranges;
-})();
 
 /**
  * One OfferShippingDetails per zone. handlingTime is the manufacturing/dispatch lead time
- * (DISPATCH_WORKING_DAYS, the 7–15 working days published across the site); transitTime is
- * the zone's own road leg. Together they reconstruct the "7–21 Working Days" the page shows.
+ * (DISPATCH_WORKING_DAYS, the working days published across the site; the number lives only in
+ * shippingZones.ts); transitTime is the zone's own road leg. Together they reconstruct the
+ * total working days the page shows.
  *
  * Installation is NOT folded in — it is a separate optional line item at checkout, not freight.
  */
@@ -262,9 +189,10 @@ export function shippingDetailsForAllZones() {
 /**
  * RETURNS. This mirrors /refund-policy EXACTLY and must keep doing so.
  *
- * That page states: every unit is custom-built to order, so "we do not accept returns" once
- * the product has been manufactured and delivered; an order may be cancelled within 48 hours
- * of confirmation for a full refund only if manufacturing has not started.
+ * That page states: "we do not accept returns" of a delivered unit, new or used — new units are
+ * manufactured to order, and a used container is sold as an individual unit in its stated
+ * condition; an order may be cancelled within 48 hours of confirmation for a full refund only
+ * if manufacturing has not started.
  *
  * A cancellation window is NOT a return window, so the correct category is
  * MerchantReturnNotPermitted. Claiming a 30-day return here would look better in Shopping and
@@ -391,7 +319,8 @@ export function generateProductStructuredData(product: {
             availability: commerce.inStock
               ? "https://schema.org/InStock"
               : "https://schema.org/BackOrder",
-            itemCondition: "https://schema.org/NewCondition",
+            // Same per-SKU value as the feed's <g:condition> (src/data/productCondition.ts).
+            itemCondition: schemaOrgConditionFor(commerce.sku),
             // Both ends of the validity window. validFrom answers Google's "Missing field
             // 'validFrom'" notice — without it the offer declares an expiry but no start.
             validFrom: todayISO(),
@@ -407,8 +336,13 @@ export function generateProductStructuredData(product: {
         }
       : {};
 
-  // No GTINs exist for these products, so identity is brand + mpn, and mpn is the SKU.
+  /* Identity is the SKU alone. No GTIN exists, and no manufacturer part number is assigned (our
+   * quotations and invoices carry only HSN/SAC codes), so NO `mpn` is emitted: the SKU is the
+   * website's own code, not a manufacturer part number, and the Merchant feed says the same
+   * thing with identifier_exists = no. Brand and manufacturer are stated only for products we
+   * build ourselves; a resold second-hand container states neither. See productIdentifiers.ts. */
   const sku = commerce?.sku || product.sku || "POC-GENERIC";
+  const ownManufacture = isOwnManufacture(sku);
 
   // Absolute — the catalog hands us bundler-hashed paths like /_next/static/media/….webp,
   // which a crawler cannot resolve. Deduped so a hero passed twice isn't emitted twice.
@@ -464,11 +398,14 @@ export function generateProductStructuredData(product: {
       }
     : {};
 
-  // For a fed SKU the schema name MUST be the feed title: it is what <g:title> sends and what
-  // the page <title> renders, and Google matches the feed item to its landing page on it.
-  // Quote-only SKUs (and callers with no commerce object) keep the caller's name — they are
-  // never fed, so there is nothing to match.
-  const name = purchasable && commerce ? commerce.feedTitle : product.name;
+  // PROTECTED-FLOW CHANGE S1 (draft, needs "I approve changing the protected Merchant purchase
+  // flow." before merge): the Product name is the caller's name — for a product page, the visible
+  // H1 (commerce.h1Title, passed in by ProductDetailServer). It used to be the Merchant feedTitle
+  // ("… for Site Offices | Portable Office Cabin"), which appears nowhere on the page and carries the
+  // site name. Structured data must describe what the page shows; Merchant Center matches a landing
+  // page to its feed item by URL and offer (price, availability), which are unchanged. The feed's
+  // <g:title> still sends feedTitle (app/api/merchant-feed/route.ts is untouched).
+  const name = product.name;
 
   /* GOOGLE'S HARD REQUIREMENT: a Product node must carry at least one of offers, review or
    * aggregateRating, or the whole item is reported invalid and drops out of rich results
@@ -485,7 +422,7 @@ export function generateProductStructuredData(product: {
    *
    * So when the node would carry neither, we emit schema.org Service instead. That is the
    * accurate type for an unpriced, quote-only offering — Service does not require offers, and
-   * it keeps the description, image, category, brand and provider. sku/mpn/isVariantOf are
+   * it keeps the description, image, category, brand and provider. sku/isVariantOf are
    * dropped because they are Product-only and meaningless without a sellable unit. */
   const isRichResultEligible =
     Object.keys(offerBlock).length > 0 || Object.keys(reviewBlock).length > 0;
@@ -516,16 +453,19 @@ export function generateProductStructuredData(product: {
     url: productUrl,
     ...(images.length > 0 ? { image: images } : {}),
     sku,
-    mpn: sku,
-    brand: {
-      "@type": "Brand",
-      name: BRAND,
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: BRAND,
-      url: SITE_URL,
-    },
+    ...(ownManufacture
+      ? {
+          brand: {
+            "@type": "Brand",
+            name: BRAND,
+          },
+          manufacturer: {
+            "@type": "Organization",
+            name: BRAND,
+            url: SITE_URL,
+          },
+        }
+      : {}),
     /* This product is also one standard size of a family — state the size and bind the node
      * to the family's ProductGroup by its stable @id. See `sizeVariantOf` above. */
     ...(product.sizeVariantOf
@@ -577,16 +517,10 @@ export const organizationStructuredData = {
   "@type": "Organization",
   name: "Portable Office Cabin",
   description:
-    "Leading manufacturer of portable cabins, container offices, and prefab solutions in India",
+    "Manufacturer of portable cabins, container offices and prefab structures in India",
   url: "https://portableofficecabin.com",
   logo: "https://portableofficecabin.com/logo.jpeg",
   taxID: "33FVKPK6238Q1ZT",
-  hasCertification: {
-    "@type": "Certification",
-    name: "ISO 9001:2015",
-    about: "Quality Management System",
-    certificationIdentification: "QT-99968/0726",
-  },
   identifier: {
     "@type": "PropertyValue",
     propertyID: "Udyam Registration Number",
@@ -637,12 +571,6 @@ export const localBusinessStructuredData = {
   priceRange: "₹₹₹",
   image: "https://portableofficecabin.com/logo.jpeg",
   taxID: "33FVKPK6238Q1ZT",
-  hasCertification: {
-    "@type": "Certification",
-    name: "ISO 9001:2015",
-    about: "Quality Management System",
-    certificationIdentification: "QT-99968/0726",
-  },
   identifier: {
     "@type": "PropertyValue",
     propertyID: "Udyam Registration Number",
@@ -751,7 +679,7 @@ export const serviceAreaStructuredData = {
     },
   ],
   description:
-    "Pan-India portable cabin, container office, prefab home, and modular building manufacturing with delivery and installation support across Bangalore, Chennai, Hyderabad, Mumbai, Pune, Delhi NCR, Ahmedabad, Kolkata, and 500+ cities.",
+    "Pan-India portable cabin, container office, prefab home, and modular building manufacturing with delivery and installation support across Bangalore, Chennai, Hyderabad, Mumbai, Pune, Delhi NCR, Ahmedabad and Kolkata.",
 };
 
 export function generatePromotionStructuredData(content: {

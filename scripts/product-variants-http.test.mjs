@@ -63,9 +63,9 @@ const CASE_VARIANT_SIZES = ["20X10-FT", "20x10-FT"];
 const EXISTING_ROUTES = [
   "/products/container-office",
   "/products/portable-cabin",
-  "/products/portable-cabin/price-and-cost-guide",
-  "/products/portable-cabin/sizes-and-dimensions",
-  "/products/portable-cabin/materials-ms-vs-puf",
+  "/guides/portable-cabin-price-and-cost",
+  "/guides/portable-cabin-sizes-and-dimensions",
+  "/products/portable-cabin/insulation-and-cooling",
   "/products/category/container-offices",
   "/products/ms-container-office-cabin",
   "/products/vip-container-office",
@@ -258,6 +258,35 @@ for (const size of SIZES) {
   // The size page must render a MAIN IMAGE in the server HTML.
   ok(/<img[^>]+src="[^"]+"/i.test(html), `${path}: a main image is present in the server HTML`);
 
+  /* GALLERY NOTE: only the 20 ft x 10 ft has owner-confirmed images of its own build (owner,
+   * 2026-12-13; SizeVariant.imagesShowThisBuild): AI-generated, captioned "Concept view". Its note
+   * says so and never calls them photographs; every other size's note says the images are not that
+   * size. */
+  const sizeText = `${l} ft × ${w} ft`;
+  if (size === "20x10-ft") {
+    ok(
+      html.includes(`Images captioned “Concept view” are AI-generated images of our ${sizeText} steel container office build, not photographs`),
+      `${path}: gallery note says the images are AI-generated concept views of our ${sizeText} build`,
+    );
+    ok(html.includes(">Concept view</p>"), `${path}: the first image is captioned "Concept view" under the gallery`);
+    // Owner, 2026-12-13: the main view shows the grills; the other views omit them, so the note says so.
+    ok(
+      html.includes("not photographs. Safety grills are included as standard. Some concept views may omit them. What the unit includes"),
+      `${path}: gallery note says safety grills are standard and some concept views may omit them`,
+    );
+    ok(html.includes("container-office-20x10-concept-three-quarter.webp"), `${path}: serves its own concept-view files`);
+    ok(html.includes("25 mm glass wool, 50 kg/m³ density, on the walls and ceiling"), `${path}: names the included insulation`);
+    ok(!/Hitlon/i.test(html), `${path}: no either/or Hitlon wording`);
+    ok(html.includes("3 UPVC sliding windows, 2-track, with glass and safety grills"), `${path}: names the UPVC windows`);
+    ok(!/UPVC or aluminium|aluminium sliding/i.test(html), `${path}: no either/or window wording`);
+    ok(!html.includes(`not a ${sizeText} unit`), `${path}: the cautious "not a ${sizeText} unit" note is gone`);
+    // Owner, 2026-12-13: the page says "split AC provision", in those words.
+    ok(html.includes("split AC provision"), `${path}: says "split AC provision"`);
+    ok(!/split-AC/i.test(html), `${path}: no hyphenated "split-AC"`);
+  } else {
+    ok(html.includes(`not a ${sizeText} unit`), `${path}: gallery note says the images are not a ${sizeText} unit`);
+  }
+
   const priced = /data-variant-price="(\d+)"/.exec(html);
   if (priced) {
     // Priced: the GST-inclusive figure must be the PROMINENT one and must agree everywhere.
@@ -265,9 +294,19 @@ for (const size of SIZES) {
     const formatted = `₹${amount.toLocaleString("en-IN")}`;
     ok(html.includes(formatted), `${path}: the GST-inclusive price is rendered (${formatted})`);
     ok(html.includes("including 18% GST"), `${path}: the price is labelled GST-inclusive`);
-    ok(html.includes("Base price before GST"), `${path}: ex-GST base price shown as SECONDARY detail`);
     ok(/Add to Cart/i.test(html), `${path}: priced ⇒ Add to Cart present`);
     ok(/Buy Now/i.test(html), `${path}: priced ⇒ Buy Now present`);
+
+    /* ONE ₹ FIGURE: a priced size page is a Merchant Center landing page, so the only amount on
+     * it is its own GST-inclusive price — no ex-GST base, no GST amount, no other size's price
+     * (the ladder says "See price" for those). CLAUDE.md: no unrelated ₹ amounts on a fed page. */
+    const pricedDom = renderedMarkup(html);
+    const figures = [...new Set(pricedDom.match(/₹\s?[\d,]+/g) || [])];
+    ok(
+      figures.length === 1 && figures[0].replace(/\s/g, "") === formatted,
+      `${path}: the only ₹ figure is its own price ${formatted} (found: ${figures.join(", ") || "none"})`,
+    );
+    ok(!html.includes("Base price before GST"), `${path}: no ex-GST base figure beside the price`);
   } else {
     // Unpriced: NO rupee figure may appear anywhere in the buy area, and no cart CTA.
     ok(/Price on request/i.test(html), `${path}: unpriced ⇒ "Price on request" shown`);
@@ -578,7 +617,7 @@ section("18. Sitemap");
   );
   ok(!xml.includes(`/products/${FAMILY}/25x14-ft`), "the parent-served size's redirect URL is not in the sitemap");
   ok(!xml.includes(`/products/${FAMILY}/20x12-ft`), "the UNPUBLISHED 20x12 size is not in the sitemap");
-  ok(xml.includes("/products/portable-cabin/price-and-cost-guide"), "sitemap still lists the existing guides");
+  ok(xml.includes("/guides/portable-cabin-price-and-cost"), "sitemap still lists the existing guides");
 }
 
 /* ══════════════════════════════════════════════════════════════════════════════════════

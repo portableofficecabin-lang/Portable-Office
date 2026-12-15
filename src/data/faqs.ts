@@ -49,7 +49,7 @@ export const faqCategories: FaqCategory[] = [
       },
       {
         q: "Are your cabins suitable for permanent use?",
-        a: "Yes, many of our structures — especially prefab homes and luxury villas — are built to last for decades. With proper maintenance, they perform just as well as conventional buildings, often at a fraction of the cost and construction time.",
+        a: "Yes, many of our structures — especially prefab homes and luxury villas — are suitable for permanent use. With proper maintenance, they perform just as well as conventional buildings, often at a fraction of the cost and construction time.",
       },
     ],
   },

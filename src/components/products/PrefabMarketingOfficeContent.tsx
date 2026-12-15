@@ -66,7 +66,8 @@ export const PREFAB_MARKETING_OFFICE_FAQS: { question: string; answer: string }[
   {
     question: "How does payment work?",
     answer:
-      "Advance on order confirmation, balance against delivery and assembly milestones. Rentals are monthly against a refundable deposit.",
+      // Online orders are paid in full at checkout (refund-policy §2); the advance applies only to a quoted layout.
+      "An online order is paid in full at checkout: the price on this page, the transport charge for your PIN code, and any optional charge you choose there. A layout built to your own plan is quoted separately — advance on order confirmation, balance against delivery and assembly milestones. Rentals are monthly against a refundable deposit.",
   },
 ];
 

@@ -21,7 +21,7 @@ const overviewStats = (offer?: FixedOffer) => [
     icon: BadgeIndianRupee,
     title: offer ? "Fixed pricing" : "2025–2026 pricing",
     description: offer
-      ? "This unit sells at a fixed, GST-inclusive price. Other sizes, grades, and yard locations are quoted individually."
+      ? "The unit priced on this page is one used, cargo-worthy 20 ft container at a fixed, GST-inclusive price. Other sizes, grades, and yard locations are quoted individually."
       : "Used cargo-worthy units start around ₹1,25,000 for 20 ft and scale by size, grade, and yard location.",
   },
   {
@@ -208,14 +208,14 @@ export function CargoContainerForSaleContent({ offer }: { offer?: FixedOffer }) 
 
       <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="rounded-3xl border border-border bg-card p-8">
-          <h3 className="mb-5 font-display text-2xl font-bold text-foreground">Quick overview: cargo containers for sale in 2026</h3>
+          <h3 className="mb-5 font-display text-2xl font-bold text-foreground">Quick overview: cargo containers for sale</h3>
           <div className="space-y-4 text-muted-foreground">
             <p>We commonly stock 10 ft fabricated containers, 20 ft GP, 30 ft custom units, 40 ft GP, and 40 ft high cube containers, with reefer options available on request.</p>
             {/* Purchasable page: the same sizing argument without the ex-yard ₹ figures that
                 would sit beside the fixed checkout price. */}
             <p>
               {offer
-                ? "Typical ex-yard cargo-worthy commercials scale with size across 20 ft, 40 ft GP, and 40 ft HC units — this page's unit sells at the fixed price shown in the pricing section."
+                ? "Typical ex-yard cargo-worthy commercials scale with size across 20 ft, 40 ft GP, and 40 ft HC units — this page's unit, one used, cargo-worthy 20 ft container, sells at the fixed price shown in the pricing section."
                 : "Typical 2025–2026 ex-yard cargo-worthy price ranges start from approximately ₹1,25,000 for 20 ft, ₹2,45,000 for 40 ft GP, and ₹2,70,000 for 40 ft HC units."}
             </p>
             <p>Final commercials vary based on age, condition grade, and pickup location such as Nhava Sheva, Mundra, Chennai, or inland cities.</p>

@@ -203,8 +203,8 @@ export function ContainerCafeRestaurantContent() {
 
       <RenderFigure
         src="/images/products/container-cafe-restaurant/container-cafe-restaurant-front-exterior.webp"
-        alt="Illustrative render of a two-storey container cafe concept with a glass-fronted upper container on steel columns"
-        caption="Illustrative render, not a completed project: a two-storey concept with a glass-fronted dining container on steel columns above a ground-floor cafe. Stacked designs are confirmed only after a structural check."
+        alt="Concept view of a two-storey container cafe from the front: a blue upper container with a long glazed dining room on steel columns, a yellow ground-floor container cafe, an outside staircase and a lawn with benches"
+        caption="Concept view, not a completed project: a two-storey concept with a glass-fronted dining container on steel columns above a ground-floor cafe. Stacked designs are confirmed only after a structural check."
       />
 
       {/* ------------------------------------------------ sizes ---------------------------- */}
@@ -259,8 +259,8 @@ export function ContainerCafeRestaurantContent() {
 
       <RenderFigure
         src="/images/products/container-cafe-restaurant/container-cafe-restaurant-kitchen.webp"
-        alt="Illustrative render of a container kitchen with stainless steel counters, exhaust hood and a garden-facing window"
-        caption="Illustrative render, not a completed project: a container kitchen with stainless steel counters, an exhaust hood, a sink and space for appliances."
+        alt="Reference image of a container kitchen with stainless steel counters, exhaust hood and a garden-facing window"
+        caption="Reference image, not a completed project: a container kitchen with stainless steel counters, an exhaust hood, a sink and space for appliances."
       />
 
       {/* ------------------------------------------------ heat ----------------------------- */}
@@ -305,8 +305,8 @@ export function ContainerCafeRestaurantContent() {
 
       <RenderFigure
         src="/images/products/container-cafe-restaurant/container-cafe-restaurant-aerial.webp"
-        alt="Illustrative render of a stacked container cafe concept seen from above, with a lawn and outdoor seating"
-        caption="Illustrative render, not a completed project: the stacked concept from above, with a deck, outdoor seating and a lawn."
+        alt="Reference image of a stacked container cafe concept seen from above, with a lawn and outdoor seating"
+        caption="Reference image, not a completed project: the stacked concept from above, with a deck, outdoor seating and a lawn."
       />
 
       {/* ------------------------------------------------ vs a shop ------------------------ */}
@@ -368,8 +368,8 @@ export function ContainerCafeRestaurantContent() {
 
       <RenderFigure
         src="/images/products/container-cafe-restaurant/container-cafe-restaurant-dining-interior.webp"
-        alt="Illustrative render of the upper-floor dining room in a container restaurant concept, with full-height glazing"
-        caption="Illustrative render, not a completed project: the upper-floor dining room of the two-storey concept, with full-height glazing on the garden side."
+        alt="Reference image of the upper-floor dining room in a container restaurant concept, with full-height glazing"
+        caption="Reference image, not a completed project: the upper-floor dining room of the two-storey concept, with full-height glazing on the garden side."
       />
 
       {/* ------------------------------------------------ price ---------------------------- */}
