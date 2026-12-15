@@ -146,7 +146,18 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   /* ── City / location landing pages ───────────────────────────────────────────────────────────
    * Each sells the same container from a location-specific URL. Feeding them would submit the
    * same unit several times over; one exact unit/config must be defined per page first. */
-  "POC-SC-KRMG": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
+  /* POC-SC-KRMG: defined 2026-12-03 (owner, PR #408) as one used 20 ft × 8 ft × 8 ft 6 in container in as-is
+   * grade, its own grade and price, with a 12-month warranty on the structure. Still held: a used single unit's
+   * listing must show that unit (the owner's unit-photo rule; the 2026-12-10 image rule above covers new-build
+   * products), and its gallery is the four AI concept views of #441, which are website only. Owner, 2026-12-15:
+   * keep it out of the feed until a verified photo of the unit is its first gallery image, then remove this entry
+   * (it is fed as "used", src/data/productCondition.ts). */
+  "POC-SC-KRMG": {
+    category: "pending-review",
+    reason:
+      "used single unit: the listing must show this unit, but its only images are AI concept views (#441, website "
+      + "only). Make a verified photo of the unit the first gallery image, then remove this entry",
+  },
   "POC-SC-KRSH": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-SIPCOT": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-CHN": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
