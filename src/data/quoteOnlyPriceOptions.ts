@@ -3,10 +3,12 @@
  *
  * A quote-only product page normally shows "Contact us for pricing" where a purchasable product shows
  * its price (ProductDetailServer.tsx). For a SKU listed here, that block instead shows the owner's
- * comparison table: one row per option the owner has priced (configuration, gross area per floor, total
+ * comparison table: one row per option the owner lists (configuration, gross area per floor, total
  * gross floor area, GST-inclusive base building price), the owner's note directly below the table, and
- * what the base package includes, stated once. Each option's own section further down the page shows
- * its price again, with the note directly below it, and the button that asks for a site quote.
+ * what the base package includes, stated once. Each priced option's own section further down the page
+ * shows its price again, with the note directly below it, and the button that asks for a site quote. An
+ * option the owner lists without a price shows "Request a Site Quote" in the price column instead,
+ * linking to its own section, which holds that button.
  *
  * DISPLAY ONLY. Nothing here makes the product purchasable: no Add to Cart, no cart or checkout line,
  * no JSON-LD offer and no Merchant feed item. Those still follow the commerce record
@@ -27,8 +29,11 @@ export interface QuoteOnlyPriceOption {
   floors: number;
   /** The floor configuration as the page words it, e.g. "G+1". */
   floorsLabel: string;
-  /** Base building price before GST, in rupees. */
-  basePrice: number;
+  /**
+   * Base building price before GST, in rupees. Left out for an option the owner lists without a price:
+   * its row shows "Request a Site Quote" in the price column and its section shows no price.
+   */
+  basePrice?: number;
   /** The id of the option's own section on the product page; its table row links there. */
   sectionId?: string;
 }
@@ -39,6 +44,8 @@ export interface QuoteOnlyPriceOptions {
   priceNote: string;
   /** What the base building price includes (stated once, below the table). */
   includes: string;
+  /** The items `includes` introduces, listed below it (QuoteOnlyBasePackage.tsx). */
+  includedItems?: readonly string[];
   /** What is quoted item by item, outside the base price. */
   quotedSeparately: string;
   /** How the table's floor areas are measured. */
@@ -62,9 +69,18 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
    * for G+1 units is unconfirmed (owner, 2026-12-10), which is why freight, crane unloading and stacking
    * are quoted by site. Each row links to its size section (WorkmenAccommodationContent.tsx), which
    * holds that size's "Request a Site Quote" button.
+   *
+   * Owner's 40 × 24 ft copy, 2026-12-15: the 40 × 24 ft G+1 sleeping block is the first row, "before the
+   * 60 × 24 ft option", with no price: "Show Request a Site Quote in the price column for this size."
+   *
+   * Owner's follow-up to the size selector, 2026-12-15 (relayed by the 40 × 24 ft session): "The listed
+   * base prices for the 60 × 24 ft, 80 × 24 ft and 100 × 24 ft blocks include the following.", followed
+   * by the same eight items as before (steel frame, insulated panels, roof, doors, windows, fans, lights
+   * and wiring), now as a list; the prices are unchanged.
    */
   "POC-WA-G1": {
     options: [
+      { id: "40x24-g1", lengthFt: 40, widthFt: 24, floors: 2, floorsLabel: "G+1", sectionId: "workmen-accommodation-40x24-g1" },
       { id: "60x24-g1", lengthFt: 60, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 1_878_000, sectionId: "workmen-accommodation-60x24-g1" },
       { id: "80x24-g1", lengthFt: 80, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 2_504_000, sectionId: "workmen-accommodation-80x24-g1" },
       { id: "100x24-g1", lengthFt: 100, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 3_232_898, sectionId: "workmen-accommodation-100x24-g1" },
@@ -72,7 +88,8 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
     priceNote:
       "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.",
     includes:
-      "The base package for each size includes the steel frame, insulated panels, roof, doors, windows, fans, lights and wiring.",
+      "The listed base prices for the 60 × 24 ft, 80 × 24 ft and 100 × 24 ft blocks include the following.",
+    includedItems: ["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"],
     quotedSeparately: "Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.",
     areaNote: "Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.",
   },
