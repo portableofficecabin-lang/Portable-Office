@@ -2,12 +2,15 @@
  * Block sizes in the comparison table on /products/workmen-accommodation (Workmen Accommodation, id 39,
  * POC-WA-G1), from the owner's page copy of 2026-12-13: the 60 × 24 ft G+1 block, then the 80 × 24 ft
  * G+1 block (owner's 80 × 24 ft copy, 2026-12-13; its "best suited for" line is in that block's own
- * section on the page), then the 100 × 24 ft G+1 block (owner's three-size brief, 2026-12-14).
+ * section on the page), then the 100 × 24 ft G+1 block (owner's three-size brief, 2026-12-14). The
+ * owner's 40 × 24 ft copy (2026-12-15) adds the 40 × 24 ft G+1 sleeping block as the first row, "before
+ * the 60 × 24 ft option" (its "best suited for" line is in its own section, like the 80 × 24 ft one).
  *
  * Gross areas are computed from the outside footprint and the number of floors, so the table can
  * never disagree with the footprint it states. The listing is enquiry-only. Each block's base building
  * price is display-only and lives in quoteOnlyPriceOptions.ts under the same id, never here and never
- * in the commerce record (owner, 2026-12-13/14: prices in the page content only).
+ * in the commerce record (owner, 2026-12-13/14: prices in the page content only). The 40 × 24 ft block
+ * has no price: its row shows "Request a Site Quote" instead (owner, 2026-12-15).
  */
 export interface WorkmenBlockSize {
   /** Stable key, e.g. "60x24-g1". */
@@ -22,6 +25,7 @@ export interface WorkmenBlockSize {
 }
 
 export const WORKMEN_BLOCK_SIZES: readonly WorkmenBlockSize[] = [
+  { id: "40x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 40, widthFt: 24, floors: 2 },
   { id: "60x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 60, widthFt: 24, floors: 2 },
   { id: "80x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 80, widthFt: 24, floors: 2 },
   { id: "100x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 100, widthFt: 24, floors: 2 },
@@ -33,6 +37,24 @@ export const workmenBlockSize = (id: string): WorkmenBlockSize => {
   if (!size) throw new Error(`Unknown workmen block size: ${id}`);
   return size;
 };
+
+/**
+ * The images in the 40 × 24 ft G+1 section of the page (owner's 40 × 24 ft copy, 2026-12-15), exterior
+ * views first and the sleeping room last. They sit in that section, which the owner's copy places before
+ * the 60 × 24 ft option; the product gallery keeps the 60 × 24 ft images. All five are treated as
+ * AI-generated: the files the owner supplied carry no metadata, no original was found, and they show one
+ * rendered scene in the same style as the 60, 80 and 100 × 24 ft sets. Each served file carries the IPTC
+ * digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as the other sizes: no visible
+ * label (owner), alts in productImageCaptions.ts name only what is visible and never call them
+ * photographs. Originals and provenance: private, image-provenance/wa-g1-40x24-2026-12-15/.
+ */
+export const BLOCK_40X24_SECTION_IMAGES: readonly string[] = [
+  "/images/products/workmen-accommodation-40x24-g1-three-quarter.webp",
+  "/images/products/workmen-accommodation-40x24-g1-front.webp",
+  "/images/products/workmen-accommodation-40x24-g1-front-elevated.webp",
+  "/images/products/workmen-accommodation-40x24-g1-rear.webp",
+  "/images/products/workmen-accommodation-40x24-g1-room.webp",
+];
 
 /**
  * The images in the 80 × 24 ft G+1 section of the page (owner, 2026-12-13), in the owner's order.
