@@ -627,11 +627,17 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * a size and price set a little under a competitor's block with no record of what it includes, and
      * fed from 2026-12-10 (6c5f235c). Restored to enquiry-only on 2026-12-10 (owner: make the seven
      * offers priced by 1d13bc77 enquiry-only and take them out of the feed until confirmed).
+     *
+     * Owner's page copy, 2026-12-13: the page now names the block, 60 × 24 ft G+1 (2,880 sq ft gross), so
+     * h1Title, feedTitle (the page <title> while the SKU is held) and size say so. Display text only:
+     * id, sku, basePrice, priceConfirmed (still false) and kind are unchanged, so it stays enquiry-only
+     * and out of the feed. The room and bed layout, fittings, delivery and installation scope (crane
+     * and upper-floor stacking) are still confirmed in the written quotation.
      */
     id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "Workmen Accommodation",
-    feedTitle: "G+1 Prefab Workmen Accommodation, Modular Steel Frame | Portable Office Cabin",
-    size: "G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    h1Title: "60 × 24 ft G+1 Workmen Accommodation",
+    feedTitle: "60 × 24 ft G+1 Workmen Accommodation | Portable Office Cabin",
+    size: "60 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
     note: "Enquiry-only from 2026-12-08 (#431). ₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became a fixed online price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
   },

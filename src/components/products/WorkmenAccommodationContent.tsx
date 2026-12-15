@@ -1,19 +1,40 @@
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Building2, Clock, Shield, Users, Wrench, Leaf, MapPin, CheckCircle2, Home, Truck, MessageCircle, Phone } from "lucide-react";
+import type { ReactNode } from "react";
+import { Building2, Clock, Shield, Users, Wrench, Leaf, MapPin, CheckCircle2, ChevronRight, Home, Truck, MessageCircle, Phone } from "lucide-react";
 import workmenMain from "@/assets/products/workmen-accommodation-main.webp";
 import workmenDouble from "@/assets/products/workmen-accommodation-double-storey.webp";
 import workmenModular from "@/assets/products/workmen-accommodation-modular.webp";
 import workmenSite from "@/assets/products/workmen-accommodation-site.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
+import {
+  WORKMEN_BLOCK_SIZES,
+  footprintLabel,
+  formatSqFt,
+  grossAreaPerFloorSqFt,
+  totalGrossAreaSqFt,
+} from "@/data/workmenAccommodationSizes";
 import Link from "next/link";
 
+/** One cell of the size table: a table cell from `sm` up, a labelled row of its own on phones. */
+const SizeCell = ({ label, children, numeric = false }: { label: string; children: ReactNode; numeric?: boolean }) => (
+  <td className={`flex justify-between gap-4 px-4 py-2 sm:table-cell sm:px-6 sm:py-4 ${numeric ? "sm:text-right" : ""}`}>
+    <span className="font-medium text-foreground sm:hidden">{label}</span>
+    <span className="text-right text-muted-foreground">{children}</span>
+  </td>
+);
+
 /**
- * Workmen Accommodation (id 39, POC-WA-G1) is ENQUIRY-ONLY (owner, 2026-12-08, #431): no record states
- * what the former online price bought, so this page names no price and has no cart buttons. The
- * dimensions, room and bed capacity, fittings and installation scope (including crane and stacking)
- * are confirmed in the written quotation. src/data/workmenAccommodation.test.ts guards this.
+ * Workmen Accommodation (id 39, POC-WA-G1) is ENQUIRY-ONLY (owner, 2026-12-08, #431): this page names
+ * no price and has no cart buttons.
+ *
+ * Owner's page copy, 2026-12-13: the page leads with the 60 × 24 ft G+1 block (size and floor area,
+ * floor layout, construction and installation, the layout-and-quotation request and the owner's FAQs,
+ * merged first into the FAQ list). The earlier sections follow, kept as they were except where they
+ * said the dimensions come with the quotation. The room and bed layout, fittings, delivery and
+ * installation scope (including the crane and upper-floor stacking) are still confirmed in the
+ * written quotation. src/data/workmenAccommodation.test.ts guards this.
  */
 export const WorkmenAccommodationContent = () => {
   const keyFeatures = [
@@ -78,7 +99,19 @@ export const WorkmenAccommodationContent = () => {
     "Kolkata, Jaipur, Surat",
   ];
 
-  const faqs = [
+  /** The owner's two FAQs (2026-12-13) first, then the page's earlier FAQs. */
+  const faqs: { q: string; a: ReactNode }[] = [
+    { q: "Can both floors be used for sleeping rooms?", a: "Yes. If your site already has a kitchen, dining area and storage, both floors can be planned as dormitories. We’ll confirm the room and bed layout in your quotation." },
+    {
+      q: "When should I choose the 80 × 24 ft G+2 block?",
+      a: (
+        <>
+          Choose the 60 × 24 ft G+1 when you need one two-storey building for a single crew. For a larger project that needs a three-storey block, see our{" "}
+          <Link href="/products/labour-colony" className="font-medium text-accent hover:underline">Prefabricated Labour Colony</Link>{" "}
+          page.
+        </>
+      ),
+    },
     { q: "How quickly can a workmen accommodation camp be installed?", a: "A prefabricated labour camp needs far less time on site than conventional RCC or brick structures; installation time depends on the camp's size, layout and site readiness, and your written quotation sets out the programme and whether foundations, crane hire, stacking of the upper floor, structure erection, utility connections and furnishings are included." },
     { q: "What is the capacity range for prefab labour colonies?", a: "Custom camps range from 50-bed single-storey setups for small projects to 500+ bed double-storey modular colonies for large infrastructure, metro rail, and refinery projects, and are quoted separately. Capacity depends on land availability and layout design. For the G+1 accommodation on this page, the room and bed capacity is confirmed in your written quotation." },
     { q: "Can workmen accommodation be relocated to another project site?", a: "Yes. Prefabricated and container-based accommodation is designed for disassembly, transport, and reinstallation. This eliminates demolition waste and preserves your capital investment across multiple projects." },
@@ -91,6 +124,103 @@ export const WorkmenAccommodationContent = () => {
 
   return (
     <div className="space-y-16">
+      {/* ── Owner's page copy, 2026-12-13: the 60 × 24 ft G+1 block ───────────────────────────── */}
+      <section id="size-and-floor-area">
+        <h2 className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">
+          Size and floor area
+        </h2>
+        <div className="bg-card rounded-xl shadow-card overflow-hidden">
+          <table className="w-full text-left">
+            <thead className="hidden sm:table-header-group">
+              <tr className="bg-primary text-primary-foreground">
+                <th scope="col" className="px-6 py-3 font-semibold">Configuration</th>
+                <th scope="col" className="px-6 py-3 font-semibold">Outside footprint</th>
+                <th scope="col" className="px-6 py-3 font-semibold text-right">Gross area per floor</th>
+                <th scope="col" className="px-6 py-3 font-semibold text-right">Total gross floor area</th>
+              </tr>
+            </thead>
+            <tbody>
+              {WORKMEN_BLOCK_SIZES.map((size, i) => (
+                <tr key={size.id} className={`block py-2 sm:table-row sm:py-0 ${i % 2 === 0 ? "bg-muted/30" : "bg-card"}`}>
+                  <SizeCell label="Configuration">{size.configuration}</SizeCell>
+                  <SizeCell label="Outside footprint">{footprintLabel(size)}</SizeCell>
+                  <SizeCell label="Gross area per floor" numeric>{formatSqFt(grossAreaPerFloorSqFt(size))}</SizeCell>
+                  <SizeCell label="Total gross floor area" numeric>{formatSqFt(totalGrossAreaSqFt(size))}</SizeCell>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-muted-foreground mt-3">
+          Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.
+        </p>
+      </section>
+
+      <section id="floor-layout">
+        <h2 className="text-2xl font-display font-bold text-foreground mb-6">
+          Floor layout
+        </h2>
+        <ul className="space-y-3 text-muted-foreground">
+          {[
+            ["Upper floor:", "Sleeping rooms open onto a covered walkway accessed by an external steel staircase."],
+            ["Ground floor:", "Choose additional sleeping rooms or allocate space for a kitchen and dining area, a lockable store, a supervisor’s room or a first-aid room."],
+            ["Toilets and bathing facilities:", "These can be planned in a separate block near the accommodation."],
+          ].map(([lead, text]) => (
+            <li key={lead} className="flex items-start gap-3">
+              <CheckCircle2 className="h-5 w-5 text-accent shrink-0 mt-0.5" aria-hidden="true" />
+              <span>
+                <strong className="font-semibold text-foreground">{lead}</strong> {text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="construction-and-installation">
+        <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+          Construction and installation
+        </h2>
+        <p className="text-muted-foreground">
+          The modules are factory-built with a steel frame, insulated sandwich panels and a sloped sheet roof. Windows, doors, fans, lights and wiring are fitted at the factory according to the agreed specification. The upper-floor modules are lifted and stacked by crane on site. The modular design allows the block to be dismantled and relocated when the project ends.
+        </p>
+      </section>
+
+      <section id="request-layout-quotation" className="bg-muted/30 rounded-2xl p-6 sm:p-10">
+        <h2 className="text-2xl font-display font-bold text-foreground mb-4">
+          Request a layout and quotation
+        </h2>
+        <p className="text-muted-foreground mb-6">
+          <strong className="font-semibold text-foreground">Share your peak workforce headcount and available plot dimensions.</strong>{" "}
+          We’ll suggest a floor layout based on how much space you need for sleeping rooms and shared facilities. Your written quotation will confirm the room and bed layout, fittings, delivery and installation scope, including who arranges the crane and upper-floor stacking.
+        </p>
+        <Link
+          href="/contact"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
+        >
+          Request a Layout &amp; Quotation <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
+      </section>
+
+      {/* FAQ: the owner's two questions first, then the page's earlier ones (owner, 2026-12-13). */}
+      <section id="faq">
+        <h2 className="text-2xl font-display font-bold text-foreground mb-6">
+          Frequently asked questions
+        </h2>
+        <Accordion type="single" collapsible className="space-y-3">
+          {faqs.map((faq, i) => (
+            <AccordionItem key={i} value={`faq-${i}`} className="bg-card rounded-xl shadow-card border border-border px-6">
+              <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent">
+                {faq.q}
+              </AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">
+                {faq.a}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
+
+      {/* ── The page's earlier sections ─────────────────────────────────────────────────────── */}
       {/* Introduction */}
       <section>
         <h2 className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">
@@ -98,10 +228,11 @@ export const WorkmenAccommodationContent = () => {
         </h2>
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-4 text-muted-foreground">
-            {/* What this page lists (#415's opening paragraph, reworded for enquiry-only in #431): no
-                price, and the package is set by the written quotation. */}
+            {/* What this page lists (#415's opening paragraph, reworded for enquiry-only in #431 and for
+                the owner's 60 × 24 ft block on 2026-12-13): no price, and the room and bed layout,
+                fittings and installation are set by the written quotation. */}
             <p>
-              This page lists G+1 (two-storey) workmen accommodation built on a modular steel frame, supplied on enquiry. The dimensions, room and bed capacity, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
+              This page lists a 60 × 24 ft G+1 (two-storey) workmen accommodation block built on a steel frame, supplied on enquiry. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
               <Link href="/products/category/g1-workmen-accommodation" className="font-medium text-accent hover:underline">G+1 workmen accommodation</Link>{" "}
               and{" "}
               <Link href="/products/category/labour-colony" className="font-medium text-accent hover:underline">labour colony</Link>{" "}
@@ -428,24 +559,7 @@ export const WorkmenAccommodationContent = () => {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section>
-        <h2 className="text-2xl font-display font-bold text-foreground mb-6">
-          Frequently Asked Questions
-        </h2>
-        <Accordion type="single" collapsible className="space-y-3">
-          {faqs.map((faq, i) => (
-            <AccordionItem key={i} value={`faq-${i}`} className="bg-card rounded-xl shadow-card border border-border px-6">
-              <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent">
-                {faq.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">
-                {faq.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
+      {/* The FAQ section moved up, after the owner's sections, with the owner's questions merged in first. */}
 
       {/* CTA */}
       <section className="bg-primary rounded-2xl p-8 sm:p-12 text-center">
@@ -453,7 +567,7 @@ export const WorkmenAccommodationContent = () => {
           Request a Quotation for Workmen Accommodation
         </h2>
         <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-6">
-          Send us your project address, estimated workforce by category, land availability and planned camp lifespan on WhatsApp or by phone. Your written quotation confirms the dimensions, room and bed capacity, fittings and installation scope, including crane and stacking of the upper floor.
+          Send us your project address, estimated workforce by category, land availability and planned camp lifespan on WhatsApp or by phone. Your written quotation confirms the room and bed layout, fittings and installation scope, including crane and stacking of the upper floor.
         </p>
         <div className="flex flex-col items-center sm:flex-row gap-4 justify-center">
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border-2 border-accent text-accent font-semibold px-6 py-3 rounded-full hover:bg-accent/10 transition-colors">
