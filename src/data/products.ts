@@ -1499,8 +1499,9 @@ export const products: Product[] = [
     // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
     shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–15 working days when bought online.",
     // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; 12-month warranty on the
-    // structure; delivery per the site rule. The description and the first spec rows become the feed's
-    // description, highlights and details. (The old feature list described the Koramangala service range.)
+    // structure; delivery per the site rule. Once the SKU is fed (held until a verified photo of the unit,
+    // merchantFeedPolicy.ts), the description and the first spec rows become the feed's description,
+    // highlights and details. (The old feature list described the Koramangala service range.)
     description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. The price includes GST. Transport is charged by delivery PIN code at checkout; crane or hydra unloading and positioning are an optional checkout line, otherwise arranged by the buyer. Fitted offices, cafés, homes and other conversions are quoted separately.",
     specifications: [
       { label: "Size", value: "20 ft × 8 ft × 8 ft 6 in (standard height)" },

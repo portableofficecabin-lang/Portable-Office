@@ -765,7 +765,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   // Aug 2026: purchasable on-site (owner confirmed each city's stored price when directing
   // sitewide Buy Now). Feed-blocked until one exact unit is defined per page: feeding six prices
   // for one item is exactly the conflicting-offer mismatch that gets a Merchant account suspended.
-  // POC-SC-KRMG is defined (owner, 2026-12-03) and fed; the other five stay held.
+  // POC-SC-KRMG's unit is defined (owner, 2026-12-03) but stays held until a verified photo of that unit
+  // is in its gallery (owner, 2026-12-15; merchantFeedPolicy.ts). The other five stay held.
   {
     id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: true, kind: "product", inStock: true,
     // Aug 2026 owner GMC correction: the six city SKUs were near-identical "Shipping Container
@@ -776,9 +777,10 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // correction as POC-SC-KRSH below). The city page /cities-we-serve/shipping-container-koramangala
     // now owns "shipping container in Koramangala"; this title (= the page <title>, 65 chars) names the
     // unit.
-    // 2026-12-03 owner: FED as one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade (its own grade and
-    // price, so not the same offer as the other five), with a 12-month warranty on the structure. Delivery is
-    // the site rule: the zone charge is transport only; crane/hydra unloading is the optional installation line.
+    // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade (its own grade and price,
+    // so not the same offer as the other five), with a 12-month warranty on the structure. Delivery is the
+    // site rule: the zone charge is transport only; crane/hydra unloading is the optional installation line.
+    // Held from the feed until a verified photo of the unit is in its gallery (owner, 2026-12-15).
     h1Title: "Used 20 ft Shipping Container (As-Is Grade)",
     feedTitle: "Used 20 ft Shipping Container As-Is Grade | Portable Office Cabin",
     size: "20 ft × 8 ft × 8 ft 6 in — used, as-is grade", material: "Corten Steel", bestFor: "Storage & Offices",

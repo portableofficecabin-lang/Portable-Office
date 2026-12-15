@@ -10,7 +10,9 @@ import { PRODUCT_COMMERCE } from "./productCommerce";
 import { products } from "./products";
 import { CATEGORY_LANDING_SLUGS } from "./categoryLandings";
 import { getProductImageById } from "./productImages";
-import { getImageAltText, getImageLabel } from "./productImageCaptions";
+import { getImageLabel } from "./productImageCaptions";
+import { CONCEPT_VIEW_LABEL } from "./productImageDisclosure";
+import { feedExclusionFor } from "./merchantFeedPolicy";
 
 const text = (l: InclusionLine) => (typeof l === "string" ? l : l.text);
 const idOf = (sku: string) => PRODUCT_COMMERCE.find((c) => c.sku === sku)!.id;
@@ -77,7 +79,7 @@ describe("What's included at this price (owner brief, 2026-12-03)", () => {
     }
   });
 
-  it("KRMG: the section matches the listing the feed and checkout sell (owner, 2026-12-03)", () => {
+  it("KRMG: the section matches the listing checkout sells (owner, 2026-12-03)", () => {
     const id = idOf("POC-SC-KRMG");
     const e = PRODUCT_INCLUSIONS[id];
     const p = products.find((x) => x.id === id)!;
@@ -98,12 +100,14 @@ describe("What's included at this price (owner brief, 2026-12-03)", () => {
 });
 
 describe("KRMG images (owner brief, 2026-12-03)", () => {
-  it("its main image, a render, is labelled \"Illustrative image\" on the product page, in the label and the alt", () => {
-    // No verified photograph of the used unit exists yet (the images supplied on 2026-12-03 could not be
-    // verified). When one replaces this render, update this test with the photo and its feed image.
-    const img = getProductImageById("29", "POC-SC-KRMG");
-    expect(img).toBe("/images/products/shipping-container-kormangala-crane.webp");
-    expect(getImageLabel(img!)).toBe("Illustrative image");
-    expect(getImageAltText(img!)).toMatch(/^Illustrative image of /);
+  it("stays out of the Merchant feed while every gallery image is an AI concept view (owner, 2026-12-15)", () => {
+    // No verified photo of the used unit exists yet; the gallery is #441's four concept views (website only,
+    // see krmgConceptGallery.test.ts). When a verified photo becomes the first image, remove the feed hold
+    // in merchantFeedPolicy.ts and update this test, krmgConceptGallery.test.ts and productCondition.test.ts.
+    const p = products.find((x) => x.sku === "POC-SC-KRMG")!;
+    expect(p.images.length).toBeGreaterThan(0);
+    expect(p.images.map((i) => (typeof i === "string" ? i : i.src)).filter((i) => !i.includes("-as-is-concept-"))).toEqual([]);
+    expect(getImageLabel(getProductImageById("29", "POC-SC-KRMG")!)).toBe(CONCEPT_VIEW_LABEL);
+    expect(feedExclusionFor("POC-SC-KRMG")?.category).toBe("pending-review");
   });
 });
