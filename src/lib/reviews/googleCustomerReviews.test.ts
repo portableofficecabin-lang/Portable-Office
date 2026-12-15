@@ -98,7 +98,8 @@ describe("estimatedDeliveryDate: the latest date of the window checkout showed",
 
   it("per zone, uses deliveryEstimate(zone).max — the same upper bound checkout prints", () => {
     const max = Object.fromEntries(SHIPPING_ZONES.map((z) => [z.id, deliveryEstimate(z).max]));
-    expect(max).toEqual({ "zone-1": 17, "zone-2": 19, "zone-3": 20, "zone-4": 25 });
+    // Dispatch 7–10 working days (owner, 2026-12-15, #107 Q6; was 7–15) + each zone's transit max.
+    expect(max).toEqual({ "zone-1": 12, "zone-2": 14, "zone-3": 15, "zone-4": 20 });
     for (const zone of SHIPPING_ZONES) {
       const payload = buildGcrOptIn({ orderNumber: "POC-1", email: "a@b.in", deliveryWorkingDaysMax: deliveryEstimate(zone).max, orderedAt: FRI_10_IST }, TEST_MERCHANT_ID);
       expect(payload?.estimated_delivery_date).toBe(estimatedDeliveryDate(FRI_10_IST, deliveryEstimate(zone).max));

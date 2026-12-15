@@ -1,6 +1,6 @@
 import { DELIVERY_WORKING_DAYS } from "@/data/shippingZones";
 
-/** Door-to-door window (dispatch + zone transit), the same 8–25 the Delivery chip shows. Was a hand-typed 7–21. */
+/** Door-to-door window (dispatch + zone transit), the same 8–20 the Delivery chip shows. Was a hand-typed 7–21. */
 const DOOR_TO_DOOR = `${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} working days`;
 
 // Unique, professionally written meta data for each product page
@@ -86,7 +86,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Container Office — INTENT: Buy single standard unit (transactional)
   "10": {
     title: "Container Office for Sale in India | Portable Office Cabin",
-    description: "Ready-to-deploy container offices in India — 20ft & 40ft units. Insulated, relocatable, 7–15 working-day dispatch. PAN-India shipping. Call or WhatsApp us.",
+    description: "Ready-to-deploy container offices in India — 20ft & 40ft units. Insulated, relocatable, 7–10 working-day dispatch. PAN-India shipping. Call or WhatsApp us.",
     keywords: "container office for sale India, buy container office, 20ft container office price, 40ft container office price, ready container office, container office delivery India",
   },
   // Porta Cabin
@@ -263,12 +263,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
   },
   "32": {
     title: "Shipping Container in Chennai | Portable Office Cabin",
-    description: "Shipping containers in Chennai for sale, rent or conversion — storage, offices, homes & cafés. 7–15 working-day dispatch. Request a free quote.",
+    description: "Shipping containers in Chennai for sale, rent or conversion — storage, offices, homes & cafés. 7–10 working-day dispatch. Request a free quote.",
     keywords: "shipping container Chennai, container office Chennai, used shipping container Chennai, container rental Chennai, container home ECR, shipping container Ennore, container café OMR, modular container Sriperumbudur",
   },
   "33": {
     title: "Shipping Container in Narsapura | Portable Office Cabin",
-    description: "Shipping containers in Narsapura Industrial Area for sale or rent — storage, offices & labour colonies for KIADB plots. 7–15 working-day dispatch.",
+    description: "Shipping containers in Narsapura Industrial Area for sale or rent — storage, offices & labour colonies for KIADB plots. 7–10 working-day dispatch.",
     keywords: "shipping container Narsapura, container office KIADB, shipping container Narsapura Industrial Area, container storage Kolar, portable office Narsapura, container Vemgal, container Malur, modular container Hoskote",
   },
   "34": {
