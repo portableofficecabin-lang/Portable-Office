@@ -81,16 +81,18 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     });
   });
 
-  it("the 8 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
+  it("the 7 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
     // Every id maps to the SKU named beside it.
     for (const [id, sku] of Object.entries(CONFIRM_CONFIGURATION)) {
       expect({ id, sku: products.find((p) => p.id === id)?.sku }).toEqual({ id, sku });
     }
     const flagged = models.filter((m) => m.confirmConfiguration).map((m) => m.sku).sort();
     expect(flagged).toEqual([
-      "POC-LH-STAFF", "POC-LH-WORKER", "POC-PC-CABPORT", "POC-PC-OFFICE", "POC-PC-PPCB", "POC-PC-PREFAB",
+      "POC-LH-STAFF", "POC-LH-WORKER", "POC-PC-CABPORT", "POC-PC-OFFICE", "POC-PC-PREFAB",
       "POC-SOC-MFR", "POC-SOC-SPOC",
     ]);
+    // Prefab Porta Cabin (POC-PC-PPCB) left the list with #421: its size is the stated
+    // 20 × 20 ft (400 sq ft) configuration, not "Custom sizes".
     // Construction Site Portable Office left the list 2026-12-08 (#435): its size is now the stated
     // 20 ft x 8 ft x 8.5 ft build, not "Custom sizes".
     // Security Cabin (#430) and Workmen Accommodation (#431) are enquiry-only again from 2026-12-10
