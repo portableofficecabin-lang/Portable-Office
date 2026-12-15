@@ -7,7 +7,7 @@ import { products, getProductDetailPath } from "./products";
 import { feedEligible, getCommerce, isOutrightSale, isPurchasable } from "./productCommerce";
 import { feedExclusionFor } from "./merchantFeedPolicy";
 import { getImageAltText, getImageLabel, getProductGalleryNote } from "./productImageCaptions";
-import { REFERENCE_IMAGE_LABEL } from "./productImageDisclosure";
+import { REFERENCE_IMAGE_LABEL, visibleImageLabel } from "./productImageDisclosure";
 import { portableCabinRangeModels, VERIFIED_MODEL_PHOTOS } from "./portableCabinRange";
 import { getProductSEO } from "./productSEO";
 import { PRODUCT_PAGE_TITLES } from "./productPageTitles";
@@ -153,7 +153,10 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     const card = portableCabinRangeModels(products).find((m) => m.sku === SKU)!;
     expect(card.imageLabel).toBe(REFERENCE_IMAGE_LABEL);
     expect(card.imageAlt).toBe("Reference image for the Security Cabin: a security cabin with cream-framed glazed upper walls, a half-glazed door, dark grey lower panels and a flat overhanging roof");
-    // The two pictures in the page content keep their own captions: "Reference image" (no recorded source).
-    expect(content.split("<figcaption className=\"mt-2 text-xs text-muted-foreground\">Reference image</figcaption>").length - 1).toBe(2);
+    // The two pictures in the page content keep their "Reference image" captions in the code, shown only
+    // while image labels are on (off since the owner's 2026-12-15 request): no visible label today.
+    expect(content.split("<figcaption className=\"mt-2 text-xs text-muted-foreground\">{REFERENCE_IMAGE_LABEL}</figcaption>").length - 1).toBe(2);
+    expect(content.split("{visibleImageLabel(REFERENCE_IMAGE_LABEL) && (").length - 1).toBe(2);
+    expect(visibleImageLabel(card.imageLabel)).toBeUndefined();
   });
 });

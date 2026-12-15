@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
-import { CONCEPT_VIEW_LABEL } from "@/data/productImageDisclosure";
+import { CONCEPT_VIEW_LABEL, visibleImageCaption, visibleImageLabel } from "@/data/productImageDisclosure";
 
 interface ProductGalleryProps {
   /** Image sources (string paths or static imports). Resolved + filtered here. */
@@ -112,13 +112,16 @@ export function ProductGallery({
    * instead of badged over the picture (owner, 2026-12-11). Its alt text still opens "Concept view
    * of …" and the served file keeps its AI metadata; only the visible label moves. Every other
    * label ("Reference image", …) keeps its on-image badge, so those
-   * galleries render exactly as before. */
-  const activeLabel = imageMeta?.[index]?.label;
+   * galleries render exactly as before. While labels are off (SHOW_IMAGE_LABELS, owner 2026-12-15)
+   * there is no badge, no caption line and no label wording in the note. */
+  const activeLabel = visibleImageLabel(imageMeta?.[index]?.label);
   const activeCaption = activeLabel === CONCEPT_VIEW_LABEL ? activeLabel : undefined;
   const badgeLabel = activeCaption ? undefined : activeLabel;
   // The caption line is reserved whenever any frame has one, so switching frames never moves the
   // thumbnails; a gallery with no concept view gets no extra element at all.
-  const hasCaptionedFrame = imageMeta?.some((meta) => meta?.label === CONCEPT_VIEW_LABEL) ?? false;
+  const hasCaptionedFrame =
+    imageMeta?.some((meta) => visibleImageLabel(meta?.label) === CONCEPT_VIEW_LABEL) ?? false;
+  const shownNote = visibleImageCaption(note);
 
   const imageTitle = productImageTitle || productImageAlt;
 
@@ -191,7 +194,8 @@ export function ProductGallery({
               <Image
                 src={src}
                 alt={imageMeta?.[i]?.alt || `${productImageAlt} – view ${i + 1}`}
-                title={imageMeta?.[i]?.title || `${imageTitle} – view ${i + 1}`}
+                /* The hover tooltip loses any label wording while image labels are off; alt is unchanged. */
+                title={visibleImageCaption(imageMeta?.[i]?.title || `${imageTitle} – view ${i + 1}`)}
                 fill
                 sizes="(max-width: 768px) 20vw, 110px"
                 className={fit === "contain" ? "object-contain" : "object-cover"}
@@ -201,7 +205,7 @@ export function ProductGallery({
         </div>
       )}
 
-      {note && <p className="mt-3 text-sm text-muted-foreground italic">{note}</p>}
+      {shownNote && <p className="mt-3 text-sm text-muted-foreground italic">{shownNote}</p>}
 
       <div className="absolute top-4 left-4 z-[2] flex gap-2">
         {featured && (
