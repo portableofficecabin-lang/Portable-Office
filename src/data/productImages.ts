@@ -192,9 +192,10 @@ export const productImages: Record<string, string | StaticImageData> = {
   "38": "/images/products/cargo-shipping-container-main.webp",
   "POC-SC-CARGO": "/images/products/cargo-shipping-container-main.webp",
   "cargo-shipping-container": "/images/products/cargo-shipping-container-main.webp",
-  "39": "/images/products/workmen-accommodation-g1-main.webp",
-  "POC-WA-G1": "/images/products/workmen-accommodation-g1-main.webp",
-  "workmen-accommodation": "/images/products/workmen-accommodation-g1-main.webp",
+  // 60 × 24 ft G+1 Workmen Accommodation: the first gallery image, AI-generated (owner, 2026-12-13).
+  "39": "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
+  "POC-WA-G1": "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
+  "workmen-accommodation": "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
   "40": "/images/products/labour-colony-aerial-main.png",
   "POC-LC-PREFAB": "/images/products/labour-colony-aerial-main.png",
   "labour-colony": "/images/products/labour-colony-aerial-main.png",
