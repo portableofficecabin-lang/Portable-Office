@@ -21,9 +21,17 @@ This applies to every PR that adds or edits a city page: `src/data/cityPages.ts`
 ## After the deploy
 7. **The page.** It returns `200`, has a canonical pointing to itself, is `index, follow`, and its title, H1 and links are as intended. Every page it links answers `200` without a redirect.
 8. **The whole site.** Every sitemap URL returns `200`, and only the intended pages changed (diff the full inventory against a snapshot taken before the merge). The Merchant feed is byte-identical unless the PR was meant to change it.
-9. **Sitemap dates (`<lastmod>`).** Do this after **every** release that edits `src/data/cityPages.ts`.
+9. **Sitemap dates (`<lastmod>`).** These are automatic since issue #471: there is no follow-up PR to open.
 
-   City-page dates come from `src/data/sitemapLastmod.json`. The sitemap **withholds** a page's date once that page's content no longer matches the file. That is deliberate (no stale dates), but it means every edited or new page ships **without** a date until the file is regenerated.
+   `next build` dates every city page from git history: the merge into main that last changed the page's own copy (`scripts/seo/sitemap-lastmod.ts --build`, run by `next.config.ts`). A release that edits or adds city pages is therefore dated by its own build. The deploy log shows one line, `city lastmod: 179/179 city pages dated from git history at <sha> …`.
+
+   After the deploy, the **City lastmod check** workflow reads the live `/sitemaps/cities.xml`:
+   - If a live city page has no `<lastmod>`, it opens or updates the issue "City pages missing sitemap lastmod".
+   - Once every page is dated, it closes that issue.
+
+   Check that run. `npm run seo:lastmod:live` runs the same check, but only once no deploy is in progress.
+
+   **Only if it reports undated pages:** the build had no usable git history and fell back to the committed `src/data/sitemapLastmod.json`. The causes are a shallow clone, no release repo clone, or git missing; the deploy line `city lastmod: git history not used (…)` names the one that applied. The sitemap **withholds** a page's date once that page's content no longer matches that file. That is deliberate (no stale dates), but such a build ships every edited or new page without a date. Fix the cause and redeploy, or refresh the fallback:
 
    1. On a new branch from the updated `origin/main` (a full clone, not shallow), run `npm run seo:lastmod`.
    2. If `src/data/sitemapLastmod.json` changed, open a small PR containing only that file. In its description, show:

@@ -41,6 +41,7 @@
     "seo:gsc-report": "node --import tsx --import ./scripts/asset-stub-register.mjs scripts/seo/gsc-report.ts",
     "seo:lastmod": "node --import tsx --import ./scripts/asset-stub-register.mjs scripts/seo/sitemap-lastmod.ts",
     "seo:lastmod:check": "node --import tsx --import ./scripts/asset-stub-register.mjs scripts/seo/lastmod-check.ts",
+    "seo:lastmod:live": "node --import tsx --import ./scripts/asset-stub-register.mjs scripts/seo/lastmod-live-check.ts",
     "admin:reset-password": "node scripts/reset-admin-password.mjs",
     "animation:live": "tsx scripts/animation-live-check.ts"
   },
