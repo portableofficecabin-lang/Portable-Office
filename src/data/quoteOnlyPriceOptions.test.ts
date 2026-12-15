@@ -1,0 +1,163 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
+import { products, getProductDetailPath } from "./products";
+import { feedEligible, getCommerce, isPurchasable } from "./productCommerce";
+import { feedExclusionFor } from "./merchantFeedPolicy";
+import { computeTotals } from "@/lib/pricing/orderTotals";
+import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { generateProductStructuredData } from "@/lib/seo/structured-data";
+import {
+  optionAreaPerFloorSqFt,
+  optionGrossAreaSqFt,
+  optionLabel,
+  quoteOnlyPriceOptions,
+  skusWithQuoteOnlyPriceOptions,
+} from "./quoteOnlyPriceOptions";
+import { WORKMEN_BLOCK_SIZES } from "./workmenAccommodationSizes";
+
+/**
+ * Price options on a quote-only product page (quoteOnlyPriceOptions.ts).
+ *
+ * Owner, 2026-12-13 and 2026-12-14, Workmen Accommodation (POC-WA-G1, id 39): show the 60, 80 and
+ * 100 × 24 ft G+1 sizes with their approved GST-inclusive base prices; the owner's note goes directly
+ * below each price; "Request a Site Quote" for each size; keep all three out of the Merchant feed while
+ * the site-specific charges still need a quotation. The prices are display only: the product stays
+ * quote-only, with no cart, no JSON-LD offer and no feed item.
+ */
+const SKU = "POC-WA-G1";
+const ID = "39";
+const NOTE =
+  "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.";
+
+describe("quote-only price options", () => {
+  it("are set for Workmen Accommodation only", () => {
+    expect(skusWithQuoteOnlyPriceOptions()).toEqual([SKU]);
+  });
+
+  it("show the three owner-approved options with their GST-inclusive base prices", () => {
+    const o = quoteOnlyPriceOptions(SKU, false)!;
+    expect(
+      o.options.map((x) => ({
+        id: x.id,
+        label: optionLabel(x),
+        sqFt: optionGrossAreaSqFt(x),
+        exGst: x.basePrice,
+        shown: formatINR(sellPrice(x.basePrice)),
+      })),
+    ).toEqual([
+      { id: "60x24-g1", label: "60 × 24 ft G+1", sqFt: 2880, exGst: 1_878_000, shown: "₹22,16,040" },
+      { id: "80x24-g1", label: "80 × 24 ft G+1", sqFt: 3840, exGst: 2_504_000, shown: "₹29,54,720" },
+      { id: "100x24-g1", label: "100 × 24 ft G+1", sqFt: 4800, exGst: 3_232_898, shown: "₹38,14,820" },
+    ]);
+    // ₹38,14,820 is not a whole-rupee multiple of 1.18: 3,232,898 is the only whole-rupee base that the
+    // site's GST rounding turns into exactly the owner's figure, and its neighbours do not.
+    expect([3_232_897, 3_232_898, 3_232_899].map((b) => formatINR(sellPrice(b)))).toEqual(["₹38,14,818", "₹38,14,820", "₹38,14,821"]);
+  });
+
+  it("match the page's size table row for row (same keys, footprints and floors, same order)", () => {
+    const o = quoteOnlyPriceOptions(SKU, false)!;
+    expect(o.options.map(({ id, lengthFt, widthFt, floors }) => ({ id, lengthFt, widthFt, floors }))).toEqual(
+      WORKMEN_BLOCK_SIZES.map(({ id, lengthFt, widthFt, floors }) => ({ id, lengthFt, widthFt, floors })),
+    );
+    expect(o.options.every((x) => x.floorsLabel === `G+${x.floors - 1}`)).toBe(true);
+  });
+
+  it("carry the owner's note, base package, separately quoted items, area note and section links", () => {
+    const o = quoteOnlyPriceOptions(SKU, false)!;
+    expect(o.priceNote).toBe(NOTE);
+    expect(o.includes).toBe(
+      "The base package for each size includes the steel frame, insulated panels, roof, doors, windows, fans, lights and wiring.",
+    );
+    expect(o.quotedSeparately).toBe("Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.");
+    expect(o.areaNote).toBe("Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.");
+    expect(o.options.map((x) => ({ id: x.id, perFloor: optionAreaPerFloorSqFt(x) }))).toEqual([
+      { id: "60x24-g1", perFloor: 1440 },
+      { id: "80x24-g1", perFloor: 1920 },
+      { id: "100x24-g1", perFloor: 2400 },
+    ]);
+    // Each table row links to its size section, which holds that size's "Request a Site Quote" button.
+    const page = readFileSync(join(process.cwd(), "src/components/products/WorkmenAccommodationContent.tsx"), "utf8");
+    for (const x of o.options) {
+      expect({ id: x.id, sectionId: x.sectionId }).toEqual({ id: x.id, sectionId: `workmen-accommodation-${x.id}` });
+      expect({ id: x.id, sectionOnPage: page.includes(`<section id="${x.sectionId}"`) }).toEqual({ id: x.id, sectionOnPage: true });
+    }
+  });
+
+  it("never apply to a purchasable product", () => {
+    expect(quoteOnlyPriceOptions(SKU, true)).toBeUndefined();
+    expect(quoteOnlyPriceOptions(undefined, false)).toBeUndefined();
+    for (const sku of skusWithQuoteOnlyPriceOptions()) {
+      const commerce = getCommerce(products.find((p) => getCommerce(p.id)?.sku === sku)!.id)!;
+      expect({ sku, priceConfirmed: commerce.priceConfirmed, purchasable: isPurchasable(commerce.id) }).toEqual({
+        sku,
+        priceConfirmed: false,
+        purchasable: false,
+      });
+    }
+  });
+
+  it("leave Workmen Accommodation out of the cart, the JSON-LD offer and the Merchant feed", async () => {
+    const commerce = getCommerce(ID)!;
+    expect(commerce.sku).toBe(SKU);
+    expect(isPurchasable(ID)).toBe(false);
+    expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(false);
+    expect(feedExclusionFor(SKU)).toBeDefined();
+    // Cart, checkout and the Razorpay order route all price through computeTotals: a stale line is refused.
+    const totals = computeTotals({ items: [{ productId: ID, quantity: 1 }], pincode: "560058" });
+    expect({ lines: totals.lines, skipped: totals.skipped.map((s) => s.productId), payable: totals.payable }).toEqual({
+      lines: [],
+      skipped: [ID],
+      payable: false,
+    });
+
+    const product = products.find((p) => p.id === ID)!;
+    const ld = generateProductStructuredData({
+      id: ID,
+      name: commerce.h1Title,
+      description: product.description,
+      sku: product.sku,
+      slug: getProductDetailPath(product).replace(/^\/products\//, ""),
+      category: product.category,
+    }) as Record<string, unknown>;
+    expect(ld.offers).toBeUndefined();
+    const text = JSON.stringify(ld);
+    for (const option of quoteOnlyPriceOptions(SKU, false)!.options) {
+      expect(text).not.toContain(String(option.basePrice));
+      expect(text).not.toContain(String(sellPrice(option.basePrice)));
+    }
+
+    const xml = await merchantFeedGET().text();
+    expect(xml).not.toContain(`<g:id>${SKU}</g:id>`);
+    expect(xml).not.toMatch(/2216040|2954720|3814820|1878000|2504000|3232898/);
+  });
+
+  it("render in the product view only on the quote-only branch, ahead of the indicative and contact blocks", () => {
+    const src = readFileSync(join(process.cwd(), "src/views/ProductDetailServer.tsx"), "utf8");
+    expect(src).toContain("const priceOptions = quoteOnlyPriceOptions(commerce?.sku, buyable);");
+    const fixed = src.indexOf("{buyable && buyPrice !== undefined ? (");
+    const options = src.indexOf(") : priceOptions ? (");
+    const indicative = src.indexOf(") : commerce?.showIndicativePrice ? (");
+    expect(fixed).toBeGreaterThan(-1);
+    expect(fixed < options && options < indicative).toBe(true);
+    // Owner, 2026-12-14: the comparison table, in the owner's four columns, one row per option, with the
+    // price in its last column; the owner's note directly below the table; the base package stated once.
+    const block = src.slice(options, indicative);
+    const headers = [...block.matchAll(/<th scope="col"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1]);
+    expect(headers).toEqual(["Configuration", "Gross area per floor", "Total gross floor area", "Base price including GST"]);
+    expect(block).toContain("priceOptions.options.map((option) => (");
+    expect(block).toContain('<th scope="row"');
+    expect(block).toContain("formatINR(sellPrice(option.basePrice))");
+    expect(block).toMatch(/<\/table>\s*<p[^>]*>\{priceOptions\.priceNote\}<\/p>/);
+    expect(block.match(/\{priceOptions\.includes\}/g)?.length).toBe(1);
+    // Phones get one stacked row per option (label/value pairs), not a table wider than the screen.
+    expect(block).toContain('<thead className="hidden sm:table-header-group">');
+    expect(block).toContain("sm:table-row");
+    // No buy path and no button here: each size's "Request a Site Quote" is in its own section.
+    expect(block).not.toMatch(/addToCart|useCart|BuyNowCTA|<Button|<Link|href="\/contact"/);
+    // Each row's configuration links to that size's section on the same page.
+    expect(block).toContain("href={`#${option.sectionId}`}");
+  });
+});

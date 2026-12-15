@@ -629,11 +629,21 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * id, sku, basePrice, priceConfirmed (still false) and kind are unchanged, so it stays enquiry-only
      * and out of the feed. The room and bed layout, fittings, delivery and installation scope (crane
      * and upper-floor stacking) are still confirmed in the written quotation.
+     *
+     * Owner's 80 × 24 ft copy, 2026-12-13: the page also lists an 80 × 24 ft G+1 block (3,840 sq ft
+     * gross), and the owner chose to name both sizes in the H1, the page <title> and the size chip.
+     * Display text only, as above: nothing here changes purchasability, the JSON-LD offer or the feed.
+     *
+     * Owner's three-size brief, 2026-12-14: 60, 80 and 100 × 24 ft G+1 on one page, H1 "G+1 Workmen
+     * Accommodation" (the <title> and size chip name the three sizes). The page shows each size's
+     * GST-inclusive base building price as display-only content (quoteOnlyPriceOptions.ts); basePrice
+     * and priceConfirmed here are unchanged, so the SKU stays enquiry-only, with no cart, no JSON-LD offer
+     * and no feed item ("Show prices in the visible page content only").
      */
     id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "60 × 24 ft G+1 Workmen Accommodation",
-    feedTitle: "60 × 24 ft G+1 Workmen Accommodation | Portable Office Cabin",
-    size: "60 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    h1Title: "G+1 Workmen Accommodation",
+    feedTitle: "G+1 Workmen Accommodation: 60, 80 and 100 × 24 ft | Portable Office Cabin",
+    size: "60 × 24 ft, 80 × 24 ft or 100 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
     note: "Enquiry-only from 2026-12-08 (#431). ₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became a fixed online price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
   },
