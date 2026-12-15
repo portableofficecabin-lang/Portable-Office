@@ -19,7 +19,12 @@ import {
   type Product,
 } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
-import { getImageSourceLabel, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import {
+  getImageSourceLabel,
+  hasExactProductPhoto,
+  isPhotoNoticeImage,
+  visibleImageLabel,
+} from "@/data/productImageDisclosure";
 import {
   getImageAltText,
   getImageBadge,
@@ -1025,9 +1030,11 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover"
                       />
-                      {tileBadge && (
+                      {/* The pill shows only while image labels are on (SHOW_IMAGE_LABELS, off since the
+                          owner's 2026-12-15 request); tileBadge still picks the tile's alt text above. */}
+                      {visibleImageLabel(tileBadge) && (
                         <span className="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                          {tileBadge}
+                          {visibleImageLabel(tileBadge)}
                         </span>
                       )}
                     </div>

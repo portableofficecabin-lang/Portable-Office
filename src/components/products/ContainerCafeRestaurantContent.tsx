@@ -6,6 +6,7 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { JsonLd } from "@/components/JsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
+import { visibleImageCaption } from "@/data/productImageDisclosure";
 import { generateFAQSchema } from "@/lib/seo/structured-data";
 import { COMPANY, formatAddress } from "@/lib/company";
 
@@ -147,9 +148,11 @@ function SectionHeading({ id, icon: Icon, children }: { id: string; icon: React.
   );
 }
 
-/** A render with a visible caption. Every image on this page is AI-generated, and the caption
- *  begins by saying so — the gallery note alone is not enough once the reader has scrolled. */
+/** A render with a visible caption. While image labels are off (SHOW_IMAGE_LABELS, owner 2026-12-15)
+ *  the caption's opening "Concept view / Reference image, not a completed project:" is dropped and
+ *  the description is kept (visibleImageCaption). */
 function RenderFigure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+  const shownCaption = visibleImageCaption(caption);
   return (
     <figure className="my-8">
       <div className="overflow-hidden rounded-2xl border border-border/60">
@@ -162,7 +165,7 @@ function RenderFigure({ src, alt, caption }: { src: string; alt: string; caption
           className="w-full"
         />
       </div>
-      <figcaption className="mt-2.5 text-sm text-muted-foreground italic">{caption}</figcaption>
+      {shownCaption && <figcaption className="mt-2.5 text-sm text-muted-foreground italic">{shownCaption}</figcaption>}
     </figure>
   );
 }
