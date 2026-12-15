@@ -56,6 +56,6 @@ EOF
 ## Known gaps (not covered by these checks)
 
 - **The anonymous purchase-flow browser regression** in CLAUDE.md (320 px and 1440 px, guest cart, checkout hydration, PIN code transport, payment button) still has to be run by hand when Cart, Checkout, pricing or product identity change. It needs a real browser and a payment sandbox.
-- `npm run variants:http` currently **fails on `main`** (60 of 427 assertions). It still expects the container-office size pages (`/products/container-office/<size>`) to be indexable, priced variants. They are now unpriced and `noindex`, so the test must be brought in line with that product decision before it can become a check.
+- `npm run variants:http -- --base <origin>` needs a running build, so it is not a PR check. Since issue #90 it reads the search gate (`variantIsSearchEligible` in `src/data/productFamilies.ts`) and expects a withheld size (no confirmed price or unapproved page) to be `noindex, follow`, without its own Product node and absent from `hasVariant` and the sitemap. Run it against a build of the same commit as the checkout.
 - The Merchant URL audit and the live-site probes run against production, so they belong after deployment, not in PR checks.
 - GitHub Actions minutes: one PR run costs about 15–20 runner-minutes. That is free for public repositories and counts against the plan's monthly allowance for private ones.
