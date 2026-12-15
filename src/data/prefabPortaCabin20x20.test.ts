@@ -8,7 +8,7 @@ import { sellPrice } from "../lib/pricing/gst";
 import { INSTALLATION, INSTALLATION_NOT_COVERED } from "./shippingZones";
 import { productPageTitleFor } from "./productPageTitles";
 import { getProductSEO } from "./productSEO";
-import { getImageAltText, getProductGalleryNote } from "./productImageCaptions";
+import { getImageAltText, getImageBadge, getProductGalleryNote } from "./productImageCaptions";
 import { primaryImageFor, buildProductPageMetadata } from "../lib/seo/productPageMeta";
 import { generateProductStructuredData } from "../lib/seo/structured-data";
 
@@ -102,10 +102,13 @@ describe("Prefab Porta Cabin 20 × 20 ft listing (POC-PC-PPCB)", () => {
     expect(content.includes('alt="Illustration of the 20 × 20 ft Prefab Porta Cabin: two joined modules')).toBe(true);
   });
 
-  it("uses the two-module illustration as the one lead image on the page, og:image and JSON-LD, captioned as an illustration", () => {
+  it("uses the two-module illustration as the one lead image on the page, og:image and JSON-LD, with no visible text under or on it", () => {
     expect(product.images).toEqual([IMAGE_PATH]);
     expect(primaryImageFor(product)).toBe(IMAGE_PATH);
-    expect(getProductGalleryNote("prefab-porta-cabin")).toBe("Illustration of the 20 × 20 ft Prefab Porta Cabin.");
+    // Owner, 2026-12-15: no text below the cabin image: no gallery note and no on-image badge
+    // ("Concept view" / "Reference image"). Only the hidden alt text describes it.
+    expect(getProductGalleryNote("prefab-porta-cabin")).toBeUndefined();
+    expect(getImageBadge(IMAGE_PATH)).toBeUndefined();
     expect(getImageAltText(IMAGE_PATH)).toMatch(/^Illustration of the 20 × 20 ft Prefab Porta Cabin: /);
 
     const meta = buildProductPageMetadata(product, getProductDetailPath(product));

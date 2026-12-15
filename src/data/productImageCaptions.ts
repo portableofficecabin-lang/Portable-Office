@@ -337,8 +337,8 @@ export const productImageLabels: Record<string, string> = {
  * gallery needs a disclosure the alt text alone cannot carry — e.g. that every image is a render.
  */
 export const productGalleryNotes: Record<string, string> = {
-  // Prefab Porta Cabin (id 23): the owner's caption for its one gallery image, 2026-12-04.
-  "prefab-porta-cabin": "Illustration of the 20 × 20 ft Prefab Porta Cabin.",
+  // Prefab Porta Cabin (id 23): deliberately NO gallery note. Owner, 2026-12-15: no text below the
+  // cabin image (no caption, no "Concept view" or "Reference image"). Its alt text stays descriptive.
   "portable-shop-cabin":
     "All images on this page are reference images of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
   // Workmen Accommodation: the gallery is the three AI-generated images supplied with the owner's 60 × 24 ft
