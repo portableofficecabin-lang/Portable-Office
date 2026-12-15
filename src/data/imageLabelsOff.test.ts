@@ -87,6 +87,28 @@ describe("image labels are off (owner, 2026-12-15)", () => {
     }
   });
 
+  it("city pages: no footer disclaimer calls the images concept views or reference images", () => {
+    // Owner, 2026-12-15: the footer sentence saying the images are "concept views and reference
+    // images" went from all 127 pages that had it; wording about the pictured configuration stayed.
+    const pages = cityPagesModule.CITY_PAGES;
+    expect(pages.length).toBeGreaterThan(170);
+    for (const p of pages) {
+      expect({ slug: p.slug, label: LABEL_WORDS.test(p.disclaimer ?? "") }).toEqual({ slug: p.slug, label: false });
+    }
+    const kept: Array<[string, string]> = [
+      ["portable-cabin-in-jigani", "the solar panels, furniture and landscaping shown are not included unless listed in the quotation"],
+      ["container-office-in-bagalkot", "the doors, windows, wall, ceiling and floor finishes supplied follow the approved specification and quotation"],
+      ["shipping-container-frazer-town", "the window shown is a modification, not a feature of a standard cargo container"],
+      ["portable-cabin-kaggadasapura", "the roof deck and staircase they show are design options, not standard items"],
+      ["portable-shop-indiranagar", "do not show the apparel, gallery or grooming layouts described"],
+      ["shipping-container-ramamurthy-nagar", "the glazing, lining, lights and air conditioner they show are not part of a plain storage container"],
+    ];
+    for (const [slug, phrase] of kept) {
+      const disclaimer = pages.find((p) => p.slug === slug)?.disclaimer ?? "";
+      expect({ slug, kept: disclaimer.includes(phrase) }).toEqual({ slug, kept: true });
+    }
+  });
+
   it("product gallery notes: no label wording, and what-is-included facts stay", () => {
     for (const [slug, note] of Object.entries(productGalleryNotes)) {
       const shown = visibleImageCaption(note) ?? "";
