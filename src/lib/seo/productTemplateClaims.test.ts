@@ -52,9 +52,12 @@ describe("the template's Material row (owner, 2026-12-15)", () => {
       expect(row).toBe(commerce?.material.trim());
       expect(namesUnverifiedGrade(row)).toBe(false);
     }
-    // Reviewed 2026-12-15. Each names a grade nothing on record verifies: "Corten (ASTM A588) / MS
-    // (IS 2062)", "Corten Steel — 350 MPa Yield" and "High-Tensile MS / Corten Steel".
-    expect(omitted.sort()).toEqual(["POC-CC-GUIDE", "POC-CO-GEN", "POC-SC-NRSP"]);
+    // Reviewed 2026-12-15. Each named a grade nothing on record verifies: "Corten (ASTM A588) / MS
+    // (IS 2062)", "Corten Steel — 350 MPa Yield" and "High-Tensile MS / Corten Steel". Only these
+    // may lose the row. Once one of their materials is documented without a grade, its row shows
+    // again (the #107 claims PR does that for POC-CC-GUIDE), so this checks a subset.
+    const REVIEWED_OMISSIONS = ["POC-CC-GUIDE", "POC-CO-GEN", "POC-SC-NRSP"];
+    expect(omitted.filter((sku) => !REVIEWED_OMISSIONS.includes(sku))).toEqual([]);
   });
 
   it("omits the row for a standard number, grade label, yield strength, or a missing material", () => {

@@ -38,7 +38,9 @@ export function LabourHutmentsStaffAccommodationContent() {
     // BOCW Act / NBC 2016 compliance and test certificates that no record supports. Replaced with the
     // product's own documented specification (products.ts id 22 specifications).
     { q: "What are your labour hutments built from?", a: "A modular steel frame with 3–5mm sections, clad in 40–60mm PUF/EPS insulated sandwich panels (0.4–0.5mm PPGI), for an ambient range of -5°C to 50°C. They are built as G, G+1 and G+2 dormitory and staff blocks, for 8–24 persons per module in a bunk bed layout." },
-    { q: "Do you offer multi-storey labour accommodation?", a: "Yes, we offer G+1 and G+2 configurations that maximise space on land-scarce urban sites. Multi-storey units use heavy-duty steel framing designed for Zone V earthquake compliance." },
+    // 2026-12-15: "designed for Zone V earthquake compliance" removed. No record supports it; the
+    // page's other Zone V lines are removed in the #107 claims PR.
+    { q: "Do you offer multi-storey labour accommodation?", a: "Yes, we offer G+1 and G+2 configurations that maximise space on land-scarce urban sites. Multi-storey units use heavy-duty steel framing." },
     { q: "What is the design life of prefab labour hutments?", a: "Design life depends on specification and maintenance. The steel keeps a salvage value at end of life, panels can be individually replaced without full disassembly, and repainting is recommended every 3–5 years." },
     { q: "Can you supply integrated colony packages with canteen and toilets?", a: "Absolutely. We supply complete colony packages including dormitory blocks, staff quarters, prefab canteens (50–200 pax), first-aid centres, portable toilets, and security cabins — all from one location for uniform quality." },
     { q: "What insulation options are available for extreme climates?", a: "Panel thickness ranges from 40–80mm based on climate zone. PUF/EPS core with density 32–40 kg/m³ provides thermal conductivity of 0.022–0.028 W/mK, keeping interiors comfortable from -5°C to 50°C ambient temperatures." },
