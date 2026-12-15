@@ -43,6 +43,70 @@ export const REFERENCE_IMAGE_LABEL = "Reference image";
 export const PRODUCT_PHOTO_LABEL = "Product photo";
 
 /**
+ * VISIBLE IMAGE LABELS ARE OFF (owner, 2026-12-15: "i dont want any label below the picture").
+ * No "Concept view" / "Reference image" badge, pill, caption label or label sentence is shown on or
+ * under any picture. Nothing behind the labels is deleted: CONCEPT_VIEW_IMAGES still records each
+ * AI-generated image, every website file keeps its IPTC / C2PA marker, and alt text is unchanged.
+ * Setting this to true brings every label back. Read it only through visibleImageLabel() and
+ * visibleImageCaption().
+ */
+export const SHOW_IMAGE_LABELS: boolean = false;
+
+/** A badge as shown on or beside a picture: the label, or undefined while labels are off. */
+export function visibleImageLabel(label: string | null | undefined): string | undefined {
+  return SHOW_IMAGE_LABELS && label ? label : undefined;
+}
+
+/*
+ * How a caption loses its label (visibleImageCaption), one sentence at a time:
+ *   LEADING_LABEL ..... "Concept view: X", "Reference image — X", "Concept view of the X",
+ *                       "Concept view, not a completed project: X", "Concept view only: X" → "X"
+ *   INLINE_LABEL ...... "Overhead concept view", "Rear reference image" → "Overhead view", "Rear view"
+ *   SHOWN_IN_LABEL .... ", shown in a concept view" → removed
+ *   MARKED_LABEL ...... "Images marked “Reference image” show …" → "The images show …"
+ *   PROVENANCE ........ a sentence that only says where the picture came from ("not photographed in
+ *                       BTM Layout", "also used on our JP Nagar page") → removed
+ * Every other word is kept, so tips and what-is-included notes stay under the picture.
+ */
+const LEADING_LABEL =
+  /^(?:(?:concept views?|reference images?|reference photos?)(?:\s+only)?|(?:exterior |concept )?renders? for illustration(?: only)?|concept render for illustration only)(?:,?\s+not a completed project)?(?:\s*[:;,.—–-]\s*|\s+(?:of\s+)?)/i;
+const INLINE_LABEL = /\b(concept view|reference image)(s?)\b/gi;
+/** "Top-down render", "office layout render", "concept render" → "… view" (a render named as such is a label too). */
+const INLINE_RENDER = /\b(?:concept )?render\b(?!ed|ing)(?! on\b| of\b)/gi;
+const SHOWN_IN_LABEL = /,?\s+shown in an? (?:concept view|reference image)\b/gi;
+/** Gallery-note wording that names the label: "Images marked “Reference image” show …" → "The images show …". */
+const MARKED_LABEL = /\b(?:the )?images (?:marked|captioned) [“"‘'](?:concept view|reference image)[”"’']\s*/gi;
+const PROVENANCE =
+  /\bnot (?:a |any )?photograph|\bnot photographed\b|\bnot taken (?:in|at|on)\b|\bnot (?:a|any) (?:unit|container)(?: we have)? (?:delivered|photographed|fitted)|\bnot a delivered unit\b|\bdoes not show (?:a|any) (?:customer|delivered)|\bshared with our\b|\balso used on our\b|\bsupplied for this page\b|\bfrom our catalogue\b|^renders? of\b.*\bfor illustration\b/i;
+
+function capitalise(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/**
+ * A caption as shown under a picture. While labels are off, the label words are taken out (see the
+ * table above) and the rest is kept; undefined when nothing is left, so no empty caption renders.
+ */
+export function visibleImageCaption(caption: string | null | undefined): string | undefined {
+  if (!caption?.trim()) return undefined;
+  if (SHOW_IMAGE_LABELS) return caption;
+  const sentences = caption
+    .trim()
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9“"‘'(])/)
+    .map((sentence) => {
+      let s = sentence.replace(MARKED_LABEL, "The images ").replace(SHOWN_IN_LABEL, "").trim();
+      if (/^(?:concept views?|reference images?|reference photos?)\.?$/i.test(s)) return "";
+      s = s.replace(LEADING_LABEL, "").trim();
+      s = s.replace(INLINE_LABEL, (_m, _label: string, plural: string) => `view${plural}`);
+      s = s.replace(INLINE_RENDER, "view");
+      return s;
+    })
+    .filter((s) => s && !/^[.;:,—–-]*$/.test(s) && !PROVENANCE.test(s))
+    .map(capitalise);
+  return sentences.length ? sentences.join(" ") : undefined;
+}
+
+/**
  * The confirmed AI-generated images on the product pages (file basename → evidence). Matched by
  * pixels to the supplied original; the originals and their content credentials are kept in the
  * owner's private image-provenance records, never in this public repo.

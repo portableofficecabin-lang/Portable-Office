@@ -12,6 +12,7 @@ import { ArrowRight, GitCompareArrows, X } from "lucide-react";
 
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { MAX_COMPARE, RANGE_GROUPS, type RangeGroupId, type RangeModel } from "@/data/portableCabinRange";
+import { visibleImageLabel } from "@/data/productImageDisclosure";
 
 const inr = (n: number): string => `₹${n.toLocaleString("en-IN")}`;
 const groupLabel = (id: RangeGroupId) => RANGE_GROUPS.find((g) => g.id === id)?.label ?? id;
@@ -209,9 +210,10 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
                   prefetch={i < 3}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                {m.imageLabel && (
+                {/* No pill while image labels are off (SHOW_IMAGE_LABELS, owner 2026-12-15). */}
+                {visibleImageLabel(m.imageLabel) && (
                   <span className="absolute bottom-3 left-3 z-10 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-medium text-white" data-image-label>
-                    {m.imageLabel}
+                    {visibleImageLabel(m.imageLabel)}
                   </span>
                 )}
               </div>

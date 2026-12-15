@@ -10,7 +10,7 @@ import { COMPANY } from "@/lib/company";
 import { promotionBreadcrumbs } from "@/lib/seo/promotionBreadcrumbs";
 import { PromotionBuyerFacts } from "@/components/promotions/PromotionBuyerFacts";
 import type { PromotionBuyerFactsData } from "@/data/promotionBuyerFacts";
-import { getEveryCardImageLabel } from "@/data/productImageDisclosure";
+import { getEveryCardImageLabel, visibleImageLabel } from "@/data/productImageDisclosure";
 
 interface SEOPromotionPageProps {
   content: SEOContent;
@@ -87,9 +87,9 @@ export function SEOPromotionPage({ content, buyerFacts }: SEOPromotionPageProps)
                   priority
                 />
                 {/* The Security Cabin's card image is labelled wherever it is shown (productImageDisclosure.ts). */}
-                {getEveryCardImageLabel(content.imageUrl) && (
+                {visibleImageLabel(getEveryCardImageLabel(content.imageUrl)) && (
                   <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                    {getEveryCardImageLabel(content.imageUrl)}
+                    {visibleImageLabel(getEveryCardImageLabel(content.imageUrl))}
                   </span>
                 )}
               </div>
