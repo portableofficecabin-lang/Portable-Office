@@ -148,16 +148,29 @@ describe("quote-only price options", () => {
     const indicative = src.indexOf(") : commerce?.showIndicativePrice ? (");
     expect(fixed).toBeGreaterThan(-1);
     expect(fixed < options && options < indicative).toBe(true);
+    // The price box's options branch: the shared table, then the base package, stated once.
+    const box = src.slice(options, indicative);
+    expect(box).toContain("<QuoteOnlyPriceOptionsTable priceOptions={priceOptions} />");
+    expect(box.match(/\{priceOptions\.includes\}/g)?.length).toBe(1);
+    expect(box.indexOf("<QuoteOnlyPriceOptionsTable")).toBeLessThan(box.indexOf("{priceOptions.includes}"));
+    // Owner's selector brief, 2026-12-15: on the Workmen Accommodation page (the only SKU with price
+    // options today) the size selector replaces the gallery and this price box, and the same table is
+    // the "Compare sizes" block under it. Both only while the SKU has price options (never purchasable).
+    expect(src).toMatch(/\{workmenSizeViews && priceOptions \? \(\s*<WorkmenSizeSelector/);
+    expect(src).toMatch(/\{priceBox\}/);
+    const compare = src.slice(src.indexOf('<section id="compare-sizes"'), src.indexOf("</section>", src.indexOf('<section id="compare-sizes"')));
+    expect(compare).toContain("Compare sizes");
+    expect(compare).toContain("<QuoteOnlyPriceOptionsTable priceOptions={priceOptions} />");
+    expect(src).toContain("{workmenSizeViews && priceOptions && (");
     // Owner, 2026-12-14: the comparison table, in the owner's four columns, one row per option, with the
-    // price in its last column; the owner's note directly below the table; the base package stated once.
-    const block = src.slice(options, indicative);
+    // price in its last column; the owner's note directly below the table (QuoteOnlyPriceOptionsTable.tsx).
+    const block = readFileSync(join(process.cwd(), "src/components/products/QuoteOnlyPriceOptionsTable.tsx"), "utf8");
     const headers = [...block.matchAll(/<th scope="col"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1]);
     expect(headers).toEqual(["Configuration", "Gross area per floor", "Total gross floor area", "Base price including GST"]);
     expect(block).toContain("priceOptions.options.map((option) => (");
     expect(block).toContain('<th scope="row"');
     expect(block).toContain("formatINR(sellPrice(option.basePrice))");
     expect(block).toMatch(/<\/table>\s*<p[^>]*>\{priceOptions\.priceNote\}<\/p>/);
-    expect(block.match(/\{priceOptions\.includes\}/g)?.length).toBe(1);
     // Phones get one stacked row per option (label/value pairs), not a table wider than the screen.
     expect(block).toContain('<thead className="hidden sm:table-header-group">');
     expect(block).toContain("sm:table-row");

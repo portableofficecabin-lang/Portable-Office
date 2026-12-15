@@ -239,8 +239,8 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
   });
 
   it("leads its content with the owner's sections, in order, and keeps the earlier sections below", () => {
-    // Owner, 2026-12-14: the comparison table near the top (in the price box beside the gallery, tested
-    // below), then the 60, 80 and 100 × 24 ft sections in that order (the 60 × 24 ft section keeps its
+    // Owner, 2026-12-14: the comparison table near the top (since 2026-12-15 the "Compare sizes" block under
+    // the size selector, tested below), then the 60, 80 and 100 × 24 ft sections in that order (the 60 × 24 ft section keeps its
     // floor layout, construction and request parts), then the FAQ. The content no longer has a size table
     // of its own, so the sizes are tabled once.
     expect(pageSource).not.toContain('id="size-and-floor-area"');
@@ -343,10 +343,11 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(sizePrice).toContain("Base price including GST");
     // A size without a price shows nothing here: never a ₹0 or "₹NaN".
     expect(sizePrice).toContain("if (!PRICE_OPTIONS || !option || option.basePrice === undefined) return null;");
-    // The comparison table is the price box at the top of the page (ProductDetailServer.tsx): the owner's
-    // four columns, one row per size in page order with the owner's figures, the note directly below
-    // it (quoteOnlyPriceOptions.test.ts checks the markup). The 40 × 24 ft row has no price: its price
-    // column says "Request a Site Quote" (null below).
+    // The comparison table (QuoteOnlyPriceOptionsTable.tsx; since the owner's selector brief of 2026-12-15
+    // the "Compare sizes" block under the size selector): the owner's four columns, one row per size in
+    // page order with the owner's figures, the note directly below it (quoteOnlyPriceOptions.test.ts checks
+    // where it renders). The 40 × 24 ft row has no price: its price column says "Request a Site Quote"
+    // (null below).
     expect(
       options.options.map((o) => ({
         configuration: optionLabel(o),
@@ -360,9 +361,8 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       { configuration: "80 × 24 ft G+1", perFloor: "1,920 sq ft", total: "3,840 sq ft", price: "₹29,54,720" },
       { configuration: "100 × 24 ft G+1", perFloor: "2,400 sq ft", total: "4,800 sq ft", price: "₹38,14,820" },
     ]);
-    const view = readFileSync(join(process.cwd(), "src/views/ProductDetailServer.tsx"), "utf8");
-    const box = view.slice(view.indexOf(") : priceOptions ? ("), view.indexOf(") : commerce?.showIndicativePrice ? ("));
-    expect([...box.matchAll(/<th scope="col"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1])).toEqual([
+    const table = readFileSync(join(process.cwd(), "src/components/products/QuoteOnlyPriceOptionsTable.tsx"), "utf8");
+    expect([...table.matchAll(/<th scope="col"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1])).toEqual([
       "Configuration",
       "Gross area per floor",
       "Total gross floor area",
@@ -370,12 +370,17 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     ]);
     // Owner, 2026-12-15: "Show Request a Site Quote in the price column for this size." A row without a
     // price shows that link (to its own section, which holds the button) instead of a ₹ figure.
-    expect(box).toContain("value: option.basePrice === undefined ? undefined : formatINR(sellPrice(option.basePrice)),");
-    expect(box).toMatch(
+    expect(table).toContain("value: option.basePrice === undefined ? undefined : formatINR(sellPrice(option.basePrice)),");
+    expect(table).toMatch(
       /href=\{`#\$\{option\.sectionId\}`\}\s*aria-label=\{`Request a Site Quote for the \$\{optionLabel\(option\)\}`\}[\s\S]{0,400}>\s*Request a Site Quote\s*<\/a>/,
     );
-    // The base package is stated once on the page: in the price box, not in the content.
-    expect(box.match(/\{priceOptions\.includes\}/g)?.length).toBe(1);
+    // The base package is stated once on the page: in the size selector beside the gallery (the price
+    // box that also states it is not rendered on this page), not in the content or the table.
+    const view = readFileSync(join(process.cwd(), "src/views/ProductDetailServer.tsx"), "utf8");
+    const selector = readFileSync(join(process.cwd(), "src/components/products/WorkmenSizeSelector.tsx"), "utf8");
+    expect(view).toContain("includes={priceOptions.includes}");
+    expect(selector.match(/\{includes\}/g)?.length).toBe(1);
+    expect(table).not.toMatch(/\.includes\}|includes\}/);
     expect(pageSource).not.toMatch(/\.includes\}|insulated panels, roof, doors, windows, fans, lights and wiring/);
     // The prices apply only while the SKU is not purchasable (one fixed price if it ever is).
     expect(pageSource).toContain("const PRICE_OPTIONS = quoteOnlyPriceOptions(getCommerce(WORKMEN_ID)?.sku, isPurchasable(WORKMEN_ID));");

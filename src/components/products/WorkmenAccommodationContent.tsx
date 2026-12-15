@@ -32,9 +32,9 @@ const BLOCK_100 = workmenBlockSize("100x24-g1");
 
 /**
  * The owner's base building prices (quoteOnlyPriceOptions.ts, display only). They apply only while
- * Workmen Accommodation (id 39) is not purchasable, the same rule as the comparison table in the price
- * box at the top of the page, so if it is ever sold online again its page shows that one checkout price
- * and none of these.
+ * Workmen Accommodation (id 39) is not purchasable, the same rule as the size selector and the
+ * comparison table at the top of the page, so if it is ever sold online again its page shows that one
+ * checkout price and none of these.
  */
 const WORKMEN_ID = "39";
 const PRICE_OPTIONS = quoteOnlyPriceOptions(getCommerce(WORKMEN_ID)?.sku, isPurchasable(WORKMEN_ID));
@@ -70,8 +70,8 @@ const SiteQuoteButton = ({ blockId }: { blockId: string }) => (
 /**
  * Workmen Accommodation (id 39, POC-WA-G1) is ENQUIRY-ONLY (owner, 2026-12-08, #431): it has no cart
  * buttons, no JSON-LD offer and no Merchant feed item. Since the owner's briefs of 2026-12-13/14 the page
- * shows each size's GST-inclusive base building price (the comparison table in the price box at the top
- * of the page, ProductDetailServer.tsx, and each size section below), always followed by the owner's
+ * shows each size's GST-inclusive base building price (the size selector and the "Compare sizes" table at
+ * the top of the page, ProductDetailServer.tsx, and each size section below), always followed by the owner's
  * note that freight, crane unloading and on-site stacking are quoted by site. Those prices are display
  * only (quoteOnlyPriceOptions.ts).
  *
@@ -98,6 +98,12 @@ const SiteQuoteButton = ({ blockId }: { blockId: string }) => (
  * 40 × 24 ft G+1 sleeping block is the first row of the comparison table, with "Request a Site Quote" in
  * its price column (no price), and the first size section here, with its own images (no visible label),
  * no price, and its own "Request a Site Quote" button; its two FAQs lead the FAQ list.
+ *
+ * Owner's selector brief, 2026-12-15: the top of the page is a size selector (WorkmenSizeSelector.tsx):
+ * the gallery on the left, one card per size, the selected size's dimensions, floor area, price and
+ * "Request a Site Quote" on the right (the cards above the image on mobile). The comparison table moved
+ * from the price box beside the gallery to a "Compare sizes" block under the selector, unchanged. The
+ * size sections here are unchanged.
  */
 export const WorkmenAccommodationContent = () => {
   const keyFeatures = [
@@ -232,9 +238,10 @@ export const WorkmenAccommodationContent = () => {
 
   return (
     <div className="space-y-16">
-      {/* The owner's comparison table (2026-12-14) is in the price box at the top of the page
-          (ProductDetailServer.tsx, from quoteOnlyPriceOptions.ts), with its note, the base package and
-          the gross-area note; each of its rows links to the size section below. */}
+      {/* The owner's comparison table (2026-12-14) is the "Compare sizes" block under the size selector
+          at the top of the page (ProductDetailServer.tsx, from quoteOnlyPriceOptions.ts), with its note;
+          the selector states the base package and the gross-area note. Each of its rows links to the
+          size section below. */}
 
       {/* ── Owner's 40 × 24 ft copy, 2026-12-15: "Add the row and section before the 60 × 24 ft option".
           The owner's copy as written; the figures are computed from the size table. Its row in the
