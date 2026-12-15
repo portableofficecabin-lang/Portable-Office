@@ -6,6 +6,7 @@ import { getBestProductImage } from "@/data/productImages";
 import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 import { getCommerce, isPurchasable, priceUnitSuffix, type ProductCommerce } from "@/data/productCommerce";
 import { productPageTitleFor } from "@/data/productPageTitles";
+import { heldProductPageMetaFor } from "@/data/heldProductPageMeta";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -55,6 +56,24 @@ function truncateOnWordBoundary(text: string, max: number): string {
   return `${body.replace(/[\s.,;:–-]+$/u, "")}…`;
 }
 
+/** The price line every purchasable SKU's meta description ends with — price, delivery window, CTA. */
+function commercePriceTail(commerce: ProductCommerce): string {
+  return `${formatINR(sellPrice(commerce.basePrice))}${priceUnitSuffix(commerce.id)} (incl. GST). Delivery ${commerce.deliveryDays}. Buy online with UPI, cards or net banking.`;
+}
+
+/**
+ * The meta description of a purchasable SKU that is HELD OUT of the Merchant feed and has a
+ * hand-written lead in heldProductPageMeta.ts: that lead, then the same price line as above (read
+ * from the commerce record, never typed). If the full line overruns 160 characters, the CTA is
+ * shortened to "Buy online.", then dropped — the price and the delivery window are never dropped
+ * (heldProductPageMeta.test.ts fails if a lead is too long to keep them).
+ */
+function buildHeldDescription(commerce: ProductCommerce, lead: string): string {
+  const price = `${formatINR(sellPrice(commerce.basePrice))}${priceUnitSuffix(commerce.id)} (incl. GST). Delivery ${commerce.deliveryDays}.`;
+  const variants = [`${lead} ${commercePriceTail(commerce)}`, `${lead} ${price} Buy online.`, `${lead} ${price}`];
+  return variants.find((v) => v.length <= META_DESCRIPTION_MAX) ?? variants[variants.length - 1];
+}
+
 /**
  * The meta description of a PURCHASABLE SKU — assembled from real catalog data only.
  *
@@ -67,7 +86,7 @@ function truncateOnWordBoundary(text: string, max: number): string {
  * material first (longest, and it is repeated in the on-page spec grid), then size.
  */
 function buildCommerceDescription(commerce: ProductCommerce): string {
-  const tail = `${formatINR(sellPrice(commerce.basePrice))}${priceUnitSuffix(commerce.id)} (incl. GST). Delivery ${commerce.deliveryDays}. Buy online with UPI, cards or net banking.`;
+  const tail = commercePriceTail(commerce);
 
   // Lead with what the unit is FOR (commerce.bestFor), so the purchasable SKUs no longer share one
   // description shape ("Name. Size. Price…") — e.g. "Porta Cabin for Offices & Accommodation.
@@ -114,14 +133,19 @@ export function buildProductPageMetadata(product: Product, path: string): Metada
   // The <title>: a Merchant-fed SKU uses its own website title (≤ 60 characters, owner decision
   // 2026-11-30, src/data/productPageTitles.ts), kept SEPARATE from the Google Shopping title. The
   // feed's <g:title> and the Product JSON-LD name still read `feedTitle` and are unchanged.
+  // A SKU held OUT of the feed may have its own website title (src/data/heldProductPageMeta.ts,
+  // owner brief 2026-12-04); a fed SKU never does, so the Merchant rules above are unaffected.
   // Any other SKU keeps its feed title, and a product with no commerce row falls back to the SEO title.
-  const title = productPageTitleFor(commerce?.sku) || commerce?.feedTitle || seo.title || product.name;
+  const held = heldProductPageMetaFor(commerce?.sku);
+  const title = productPageTitleFor(commerce?.sku) || held?.title || commerce?.feedTitle || seo.title || product.name;
 
   // Purchasable → a price-bearing description. Quote-only SKUs (custom/rental/service/guide/
   // location, or priceConfirmed:false) keep the existing description and mention NO price.
   const description =
     commerce && isPurchasable(product.id)
-      ? buildCommerceDescription(commerce)
+      ? held
+        ? buildHeldDescription(commerce, held.descriptionLead)
+        : buildCommerceDescription(commerce)
       : seo.description || product.shortDescription;
 
   return buildPageMetadata({

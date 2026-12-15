@@ -196,7 +196,7 @@ export function SteelPortableOfficeContainerContent() {
             </div>
           ))}
         </div>
-        <p className="text-muted-foreground mt-6">We extend the same technology to container homes, labour colonies, prefab canteens, container cafés, portable toilets, and rooftop offices — providing complete site infrastructure solutions.</p>
+        <p className="text-muted-foreground mt-6">We extend the same technology to container homes, labour colonies, prefab canteens, container cafés, <a href="/products/portable-toilet-cabin" className="underline underline-offset-2">portable toilets</a>, and rooftop offices — providing complete site infrastructure solutions.</p>
       </section>
 
       {/* Specialized Solutions */}

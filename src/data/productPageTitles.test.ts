@@ -3,6 +3,7 @@ import { describe, it, expect } from "vitest";
 import { PRODUCT_PAGE_TITLES, productPageTitleFor } from "./productPageTitles";
 import { PRODUCT_COMMERCE, feedEligible } from "./productCommerce";
 import { feedExclusionFor } from "./merchantFeedPolicy";
+import { heldProductPageMetaFor } from "./heldProductPageMeta";
 import { products, getProductDetailPath } from "./products";
 import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 
@@ -24,32 +25,25 @@ const productFor = (sku: string) => {
 describe("product page titles separate from Shopping titles", () => {
   const entries = Object.entries(PRODUCT_PAGE_TITLES);
 
-  /**
-   * The ONE exception (owner, 2026-12-02): Porta Cabin is temporarily held out of the feed until
-   * verified photos of the 40 ft x 12 ft unit exist (merchantFeedPolicy.ts), and keeps its website
-   * title meanwhile so the page does not change. Only this SKU, only while it is held: when the
-   * hold is lifted the SKU is fed again and the exception must be deleted (the test below fails
-   * until it is).
-   */
-  const TEMPORARILY_HELD_WITH_TITLE = new Set(["POC-PC-PORTA"]);
-
-  it("only feed-eligible SKUs get a separate website title", () => {
+  // Two SKUs fed on 2026-12-10 (6c5f235c) are held again by the owner's review of those nine
+  // offers, because their images show a smaller unit than the one sold. The hold is TEMPORARY and
+  // feed-only, so each keeps its website title and the page does not change while it lasts (the
+  // same exception the Porta Cabin had from 2026-12-02 to 2026-12-10). No other held SKU may have one.
+  const TEMPORARILY_HELD_KEEP_TITLE = ["POC-PC-PORTA", "POC-VIP-40"];
+  it("only feed-eligible SKUs get a separate website title, apart from the two temporary holds", () => {
     expect(entries.length).toBeGreaterThan(0);
     for (const [sku] of entries) {
-      if (TEMPORARILY_HELD_WITH_TITLE.has(sku)) continue;
+      if (TEMPORARILY_HELD_KEEP_TITLE.includes(sku)) continue;
       expect({ sku, fed: fedSkus.has(sku) }).toEqual({ sku, fed: true });
     }
-  });
-
-  it("the temporary title exception covers only Porta Cabin, and only while it is held", () => {
-    expect([...TEMPORARILY_HELD_WITH_TITLE]).toEqual(["POC-PC-PORTA"]);
-    for (const sku of TEMPORARILY_HELD_WITH_TITLE) {
-      // Still a feed-eligible commerce SKU (fixed price, purchasable) …
-      expect({ sku, eligible: feedEligible().some((c) => c.sku === sku) }).toEqual({ sku, eligible: true });
-      // … held back by the policy file — once the hold is removed, delete the exception.
-      expect({ sku, held: !!feedExclusionFor(sku) }).toEqual({ sku, held: true });
-      expect({ sku, hasTitle: !!PRODUCT_PAGE_TITLES[sku] }).toEqual({ sku, hasTitle: true });
+    for (const sku of TEMPORARILY_HELD_KEEP_TITLE) {
+      expect({ sku, held: !!feedExclusionFor(sku), hasTitle: !!PRODUCT_PAGE_TITLES[sku] }).toEqual({ sku, held: true, hasTitle: true });
     }
+    // Workmen Accommodation was fed for part of 2026-12-10 and is held again (enquiry-only, as under #431);
+    // its page title is its feed title, as it was then.
+    expect({ held: !!feedExclusionFor("POC-WA-G1"), hasTitle: !!PRODUCT_PAGE_TITLES["POC-WA-G1"] }).toEqual({ held: true, hasTitle: false });
+    // Security Cabin was fed for part of 2026-12-10 and is held again (enquiry-only, package unconfirmed).
+    expect({ held: !!feedExclusionFor("POC-SC-SECAB"), hasTitle: !!PRODUCT_PAGE_TITLES["POC-SC-SECAB"] }).toEqual({ held: true, hasTitle: false });
   });
 
   it("every website title is ≤ 60 characters, has no brand suffix and differs from the feed title", () => {
@@ -83,7 +77,11 @@ describe("product page titles separate from Shopping titles", () => {
   });
 
   it("a product with a commerce row but no listed SKU keeps its feed title as the page title", () => {
-    const unlisted = PRODUCT_COMMERCE.filter((c) => !PRODUCT_PAGE_TITLES[c.sku] && c.feedTitle.trim().length > 0);
+    // Held-out SKUs with their own website title (heldProductPageMeta.ts, 2026-12-04) are covered by
+    // heldProductPageMeta.test.ts.
+    const unlisted = PRODUCT_COMMERCE.filter(
+      (c) => !PRODUCT_PAGE_TITLES[c.sku] && !heldProductPageMetaFor(c.sku)?.title && c.feedTitle.trim().length > 0,
+    );
     expect(unlisted.length).toBeGreaterThan(0);
     for (const c of unlisted) {
       const product = products.find((p) => p.id === c.id);

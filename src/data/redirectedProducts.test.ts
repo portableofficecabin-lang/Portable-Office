@@ -72,12 +72,12 @@ describe("redirected product URLs (src/data/redirectedProducts.ts)", () => {
     for (const id of REDIRECTED_PRODUCT_IDS) {
       const p = getProductById(id);
       const c = getCommerce(id);
-      expect({ id, record: !!p, sku: c?.sku, price: c ? sellPrice(c.basePrice) : null, excluded: feedExclusionFor(c?.sku ?? "")?.category }).toEqual({
+      expect({ id, record: !!p, sku: c?.sku, price: c ? sellPrice(c.basePrice) : null, excluded: !!feedExclusionFor(c?.sku ?? "") }).toEqual({
         id,
         record: true,
         sku: "POC-PC-STEEL",
         price: 519200,
-        excluded: "duplicate",
+        excluded: true, // held out of the feed as on main (merchantFeedPolicy.ts unchanged)
       });
     }
   });

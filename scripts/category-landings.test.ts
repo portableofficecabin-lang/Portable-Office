@@ -34,7 +34,7 @@ import {
   type ResolvedCategoryLanding,
 } from "../src/data/categoryLandings";
 import { categories, getProductDetailPath, products } from "../src/data/products";
-import { getCommerce, isPurchasable, isRentalPrice } from "../src/data/productCommerce";
+import { getCommerce, isPurchasable, isRentalPrice, offerProductIdFor } from "../src/data/productCommerce";
 import { allChildParams, allGuidePages } from "../src/data/productChildPages";
 import { CITY_PAGES, cityPageBySlug, type CityPage } from "../src/data/cityPages";
 import { seoPromotions } from "../src/data/seoPromotions";
@@ -85,14 +85,17 @@ for (const slug of CATEGORY_LANDING_SLUGS) {
 section("2. Model prices are the commerce catalogue's own figures");
 for (const [slug, landing] of resolved) {
   for (const m of landing.models) {
-    const c = getCommerce(m.id);
+    // The money is the offer the row's page sells: the product itself, or, for a location page that
+    // sells another product's offer (offerProductIdFor: Peenya → Cargo Container for Sale), that one.
+    const offerId = offerProductIdFor(m.id);
+    const c = getCommerce(offerId);
     if (m.priceLabel === undefined) {
-      check(!isPurchasable(m.id), `${slug}/${m.id}: no price shown only when not purchasable`);
+      check(!isPurchasable(offerId), `${slug}/${m.id}: no price shown only when not purchasable`);
       continue;
     }
-    check(isPurchasable(m.id) && !!c, `${slug}/${m.id}: price shown only for a purchasable SKU`);
+    check(isPurchasable(offerId) && !!c, `${slug}/${m.id}: price shown only for a purchasable SKU`);
     if (!c) continue;
-    const expected = `${formatINR(sellPrice(c.basePrice))}${isRentalPrice(m.id) ? " / month" : ""}`;
+    const expected = `${formatINR(sellPrice(c.basePrice))}${isRentalPrice(offerId) ? " / month" : ""}`;
     check(m.priceLabel === expected, `${slug}/${m.id}: "${m.priceLabel}" === "${expected}"`);
     check(m.path === getProductDetailPath(products.find((p) => p.id === m.id)!), `${slug}/${m.id}: links the canonical path`);
   }

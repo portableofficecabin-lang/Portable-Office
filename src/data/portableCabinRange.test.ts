@@ -33,7 +33,7 @@ const RANGE_CATEGORIES = [
 
 describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () => {
   it("shows the 22 models of the five groups on the current catalogue", () => {
-    // 23 until 2026-12-04: Steel Portable Cabin had its own card; its URL now 301s to MS Portable Cabin.
+    // 23 until 2026-12-08: Steel Portable Cabin had its own card; its URL now 301s to MS Portable Cabin.
     expect(models.length).toBe(22);
     expect(Object.fromEntries(RANGE_GROUPS.map((g) => [g.label, models.filter((m) => m.group === g.id).length]))).toEqual({
       "Office & Site": 12,
@@ -64,24 +64,24 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     expect(groupOf("POC-PT-4UT")).toBe("toilets");
   });
 
-  it("MS Portable Cabin is the one card for the Steel / MS cabin: 20 × 10 × 8.5 ft at ₹5,19,200 (the same product, owner 2026-12-04)", () => {
+  it("MS Portable Cabin is the one card for the Steel / MS cabin: ₹5,19,200 with Confirm size for this price; no Steel card", () => {
     const pick = (sku: string) => {
       const m = models.find((x) => x.sku === sku)!;
       return { name: m.name, href: m.href, price: m.price, size: m.size, confirmConfiguration: m.confirmConfiguration };
     };
-    // The Steel URL 301s to the MS page, so it has no card and no card links to it.
+    // The Steel URL 301s to the MS page (2026-12-08), so it has no card and no card links to it.
     expect(models.find((m) => m.sku === "POC-PC-STEEL")).toBeUndefined();
     expect(models.filter((m) => m.href === "/products/steel-portable-cabin")).toEqual([]);
     expect(pick("POC-PC-MSPC")).toEqual({
       name: "MS Portable Cabin",
       href: "/products/ms-portable-cabin",
       price: 519200,
-      size: "20 ft × 10 ft × 8.5 ft (200 sq ft)",
+      size: null, // "Confirm size for this price"
       confirmConfiguration: false,
     });
   });
 
-  it("the 11 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
+  it("the 8 other fixed-price models with a size range or Custom sizes keep the size and say Confirm configuration for this price", () => {
     // Every id maps to the SKU named beside it.
     for (const [id, sku] of Object.entries(CONFIRM_CONFIGURATION)) {
       expect({ id, sku: products.find((p) => p.id === id)?.sku }).toEqual({ id, sku });
@@ -89,14 +89,23 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     const flagged = models.filter((m) => m.confirmConfiguration).map((m) => m.sku).sort();
     expect(flagged).toEqual([
       "POC-LH-STAFF", "POC-LH-WORKER", "POC-PC-CABPORT", "POC-PC-OFFICE", "POC-PC-PPCB", "POC-PC-PREFAB",
-      "POC-SC-SECAB", "POC-SOC-CSPO", "POC-SOC-MFR", "POC-SOC-SPOC", "POC-WA-G1",
+      "POC-SOC-MFR", "POC-SOC-SPOC",
     ]);
+    // Construction Site Portable Office left the list 2026-12-08 (#435): its size is now the stated
+    // 20 ft x 8 ft x 8.5 ft build, not "Custom sizes".
+    // Security Cabin (#430) and Workmen Accommodation (#431) are enquiry-only again from 2026-12-10
+    // (sold online from 2026-12-09 at sizes and prices no record confirms): listed in
+    // CONFIRM_CONFIGURATION but priced on quotation, so not flagged.
+    const secab = models.find((m) => m.sku === "POC-SC-SECAB")!;
+    expect({ price: secab.price, confirmConfiguration: secab.confirmConfiguration }).toEqual({ price: null, confirmConfiguration: false });
+    const waG1 = models.find((m) => m.sku === "POC-WA-G1")!;
+    expect({ price: waG1.price, confirmConfiguration: waG1.confirmConfiguration }).toEqual({ price: null, confirmConfiguration: false });
     for (const m of models.filter((x) => x.confirmConfiguration)) {
       // The size stays visible (the commerce text), and the price is still the fixed GST-inclusive price.
       expect({ sku: m.sku, size: m.size, fixed: m.price !== null }).toEqual({ sku: m.sku, size: getCommerce(m.id)!.size, fixed: true });
     }
     // The rule behind the list: a fixed price beside "Custom sizes" or a range. A new model like that
-    // fails here until it is added to CONFIRM_CONFIGURATION (or UNCONFIRMED_SIZE).
+    // fails here until it is added to CONFIRM_CONFIGURATION (or UNCONFIRMED_SIZE, as the MS cabin is).
     const openSize = (size: string) => /custom sizes/i.test(size) || /\bto\b|–/.test(size);
     const byRule = models
       .filter((m) => m.price !== null && !(m.id in UNCONFIRMED_SIZE) && openSize(getCommerce(m.id)!.size))
@@ -111,7 +120,8 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       const expected = isOutrightSale(m.id) ? sellPrice(c.basePrice) : null;
       expect({ sku: m.sku, price: m.price }).toEqual({ sku: m.sku, price: expected });
     }
-    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-CCR-CUSTOM"]);
+    // Security Cabin and Workmen Accommodation are enquiry-only again from 2026-12-10 (package unconfirmed).
+    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM", "POC-WA-G1"]);
   });
 
   it("names, sizes and builds come from the commerce record, and each card links to the model's existing page", () => {
@@ -139,19 +149,16 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     }
   });
 
-  it("MS and Steel state the same priced build: the owner confirmed they are the same product (2026-12-04)", () => {
+  it("MS card says Confirm size for this price: its records do not name the size ₹5,19,200 buys", () => {
     const ms = products.find((p) => p.sku === "POC-PC-MSPC")!;
     const steel = products.find((p) => p.sku === "POC-PC-STEEL")!;
-    expect(Object.keys(UNCONFIRMED_SIZE)).toEqual([]);
-    expect(models.filter((m) => m.size === null).map((m) => m.sku)).toEqual([]);
-    // Same price, same size, same build, and the same "Priced Configuration" spec row on both records.
-    expect(sellPrice(getCommerce(ms.id)!.basePrice)).toBe(sellPrice(getCommerce(steel.id)!.basePrice));
-    expect(getCommerce(ms.id)!.size).toBe("20 ft × 10 ft × 8.5 ft (200 sq ft)");
-    expect(getCommerce(ms.id)!.size).toBe(getCommerce(steel.id)!.size);
-    expect(getCommerce(ms.id)!.material).toBe(getCommerce(steel.id)!.material);
-    const priced = (p: typeof ms) => p.specifications.find((s) => s.label === "Priced Configuration")?.value;
-    expect(priced(ms)).toBe("20 ft × 10 ft × 8.5 ft — 200 sq ft");
-    expect(priced(ms)).toBe(priced(steel));
+    expect(Object.keys(UNCONFIRMED_SIZE)).toEqual([ms.id]);
+    expect(models.filter((m) => m.size === null).map((m) => m.sku)).toEqual(["POC-PC-MSPC"]);
+    // The evidence: the MS record names no size; only the Steel record names one for the same price.
+    expect(getCommerce(ms.id)!.size).toBe("Custom sizes");
+    expect(getCommerce(steel.id)!.size).toBe("20 ft × 10 ft × 8.5 ft (200 sq ft)");
+    expect(steel.specifications.find((s) => s.label === "Priced Configuration")?.value).toBe("20 ft × 10 ft × 8.5 ft — 200 sq ft");
+    expect(ms.specifications.some((s) => s.label === "Priced Configuration")).toBe(false);
   });
 
   it("reuses an existing catalogue image for every card", () => {

@@ -3,23 +3,26 @@
  *
  * Steel Portable Cabin (id 46, POC-PC-STEEL, /products/steel-portable-cabin) → MS Portable Cabin
  * (id 11, POC-PC-MSPC, /products/ms-portable-cabin). The owner confirmed on 2026-12-04 that the two
- * are the same product: the standard 20 ft × 10 ft × 8.5 ft build at ₹5,19,200 incl. GST. MS
- * Portable Cabin is the one Google Shopping offer and keeps its submitted id (POC-PC-MSPC), so its
- * page is the one URL kept; the Steel URL 301s to it.
+ * are the same product, at the same ₹5,19,200 incl. GST, and on 2026-12-08 asked for the Steel URLs to
+ * 301 to MS Portable Cabin. MS Portable Cabin is the one Google Shopping offer and keeps its
+ * submitted id (POC-PC-MSPC), so its page is the one URL kept; the Steel URL 301s to it.
+ * This fold changes links only: the MS page's specifications and price box stay as they are (its
+ * record names no size for that price, so it says "Confirm size for this price"). Naming the build
+ * the price buys is separate work (#412).
  *
  * History, so nobody reads this as a first attempt: the same 301 shipped on 2026-09-04 (a1aef9d1,
  * which also deleted id 46) and the owner reversed it on 2026-09-05 (2c6d1929: "restore the
- * product and remove the conflicting redirect"). This time the owner's brief of 2026-12-04 asks for
- * the redirect again, and the catalogue record is KEPT (see below).
+ * product and remove the conflicting redirect"). This time the owner's briefs of 2026-12-04 and
+ * 2026-12-08 ask for the redirect again, and the catalogue record is KEPT (see below).
  *
  * WHAT DOES NOT CHANGE
  *   • The static id 46 record (products.ts), its commerce row (productCommerce.ts) and its feed
- *     exclusion (merchantFeedPolicy.ts, category "duplicate"). Cart lines, checkout, the Razorpay
+ *     exclusion (merchantFeedPolicy.ts, unchanged). Cart lines, checkout, the Razorpay
  *     order route and order history resolve products through getProductById() / getCommerce() on
  *     the static catalogue, so a guest cart that already holds the Steel cabin keeps its name,
  *     price and payability. Nothing in the protected purchase flow reads this file.
  *   • The admin panel (src/views/admin/Products.tsx reads the static catalogue directly).
- *   • The MS Portable Cabin offer: id, SKU, price, availability and feed item.
+ *   • The MS Portable Cabin offer: id, SKU, price, availability, feed item and page specifications.
  *
  * WHERE THIS LIST IS USED
  *   • next.config.ts — the one-hop 301 from the old URL and from its .html form, listed before the

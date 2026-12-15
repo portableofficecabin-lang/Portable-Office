@@ -35,6 +35,7 @@ import {
   variantDescription,
   variantHeightFt,
   variantIsSearchEligible,
+  variantMaterial,
   variantName,
   variantPath,
   variantSchemaAvailability,
@@ -232,7 +233,7 @@ export function generateSizeVariantProductSchema(
     ...(variant.mpn ? { mpn: variant.mpn } : {}),
     brand: { "@type": "Brand", name: family.brand },
     manufacturer: { "@type": "Organization", name: family.brand, url: SITE_URL },
-    material: family.material,
+    material: variantMaterial(family, variant),
     category: family.categoryName,
     // The variant axis, stated exactly as <g:size> submits it.
     size: variant.sizeLabelPlain,

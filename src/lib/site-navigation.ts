@@ -167,16 +167,15 @@ export const categoryServiceLinks: CategoryServiceLink[] = [
    * Splicing it here is what puts it in BOTH menus (desktop ProductMegaMenu and the mobile
    * drawer both render megaMenuColumns) with the nested styling already defined for them.
    *
-   * Since 2026-12-04 the owner has confirmed that Steel Portable Cabin and MS Portable Cabin are
-   * the same product, and /products/steel-portable-cabin 301s to /products/ms-portable-cabin
-   * (src/data/redirectedProducts.ts). The entry keeps its place and its "steel" wording, the term
-   * buyers search for, but now links straight to the one page that sells the cabin, so no menu
-   * link points at a redirect. */
+   * Since 2026-12-08 /products/steel-portable-cabin 301s to /products/ms-portable-cabin (the owner
+   * confirmed on 2026-12-04 that the two are the same product; src/data/redirectedProducts.ts). The
+   * entry keeps its place and its "steel" wording, the term buyers search for, but links straight
+   * to the one page that sells the cabin, so no menu link points at a redirect. */
   {
     parentSlug: "portable-cabins",
     name: "Steel (MS) Portable Cabin",
     href: "/products/ms-portable-cabin",
-    description: "Standard 20 × 10 ft insulated mild steel cabin, ready to order online.",
+    description: "Steel cabins for offices, accommodation and site facilities.",
   },
   /* Metal Portable Cabin — the "choose your metal" hub (owner request, 2026-09-05). Added AFTER
    * the Steel entry so that entry keeps the position it already had. Unlike everything else in

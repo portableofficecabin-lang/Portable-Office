@@ -81,10 +81,12 @@ export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, st
  * this price" instead of the commerce `size` text (id → why). Owner display rule, 2026-12-04.
  */
 export const UNCONFIRMED_SIZE: Readonly<Record<string, string>> = {
-  // Empty since 2026-12-04. The MS Portable Cabin (id 11) was listed here while its record said
-  // "Custom sizes". The owner then confirmed that MS and Steel Portable Cabin are the same product,
-  // and the MS record now states the priced 20 ft × 10 ft × 8.5 ft build (productCommerce.ts id 11),
-  // so its card shows that size. The display path stays for any future model whose size is open.
+  // MS Portable Cabin (POC-PC-MSPC, ₹5,19,200 incl. GST): its commerce size is "Custom sizes", its spec
+  // rows and feed item list four "popular sizes" (8x20, 10x20, 10x30, 40x10 ft), and its page FAQ
+  // (MSPortableCabinContent.tsx, 2026-10-10) calls it "the same construction built to your own size"
+  // while it sells one fixed price. The Steel Portable Cabin (id 46) at the same price is the standard
+  // 20 ft × 10 ft × 8.5 ft build and keeps its own card with that size.
+  "11": "MS record gives Custom sizes and four popular sizes, not the size ₹5,19,200 buys",
 };
 
 /**
@@ -100,11 +102,18 @@ export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
   "25": "POC-PC-CABPORT", // Custom sizes
   "19": "POC-SOC-MFR", // Custom sizes
   "21": "POC-PC-OFFICE", // Custom sizes
-  "15": "POC-SOC-CSPO", // Custom sizes
+  // "15" POC-SOC-CSPO left this list 2026-12-08: the owner confirmed it is the 20 ft x 8 ft x 8.5 ft
+  // Standard Site Office Container build, so its card now shows that size at the same price.
+  // Enquiry-only again from 2026-12-10 (sold online as 6 ft x 6 ft from 2026-12-09 to 2026-12-10): its
+  // card shows "Request a quote" and no price, so this entry has no effect while it stays quote-only.
+  // Kept so a restored online sale is flagged again until the confirmed package is stated.
   "26": "POC-SC-SECAB", // Custom sizes
   "24": "POC-LH-WORKER", // Custom sizes
   "22": "POC-LH-STAFF", // Custom sizes
-  "39": "POC-WA-G1", // G+1, 50–500 workers
+  // Enquiry-only since 2026-12-08 (#431; restored 2026-12-10): its card shows "Request a quote" and no price, so this entry
+  // has no effect while it stays quote-only. Kept so a restored online sale is flagged again until the
+  // verified package (rooms, beds, size) is stated.
+  "39": "POC-WA-G1",
 };
 
 /**
@@ -172,7 +181,7 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       image,
       imageAlt: isVerifiedPhoto
         ? (disclosureAlt ?? `Photograph of the ${name}`)
-        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example) of /, "")}` : ""}`,
+        : `Illustrative example for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^Illustrative (render|example|image) of /, "")}` : ""}`,
       imageLabel: isVerifiedPhoto ? undefined : EXAMPLE_LABEL,
     });
   }
