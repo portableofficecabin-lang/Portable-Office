@@ -91,7 +91,10 @@ describe("Standalone Sleeping Cabin (POC-SSC): a dedicated, enquiry-only page", 
     const seo = getProductSEO(ID, product.name);
     expect(c.h1Title).toBe("Standalone Sleeping Cabin for 4–8 People");
     expect(seo.h1).toBe(c.h1Title);
-    expect(c.feedTitle).toBe(`${seo.title} | Portable Office Cabin`);
+    // The rendered <title> is the commerce title: no brand suffix, within the site inventory's 65 characters.
+    expect(c.feedTitle).toBe(seo.title);
+    expect(seo.title).toBe("Standalone Sleeping Cabin: 20 × 10 ft and 30 × 10 ft");
+    expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(product.description).toBe(INTRO);
     expect(seo.description).toBe(INTRO);
   });

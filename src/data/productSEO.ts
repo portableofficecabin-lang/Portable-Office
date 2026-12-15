@@ -362,7 +362,8 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
    * page targets "sleeping cabin"; the keywords leave "bunkhouse", "labour hutments" and "workmen
    * accommodation" to the pages that own them (no keyword cannibalisation, owner rule 2026-11-05).
-   * `title` + " | Portable Office Cabin" must stay byte-identical to productCommerce "49".feedTitle. */
+   * `title` must stay byte-identical to productCommerce "49".feedTitle, which is what renders (no brand
+   * suffix, 52 characters). */
   "49": {
     title: "Standalone Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
     h1: "Standalone Sleeping Cabin for 4–8 People",
