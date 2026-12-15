@@ -2,12 +2,11 @@
 
 This records the owner's answers to the open questions in `issue-107-claims-approval.md`, and exactly what the branch `claims/issue-107-owner-decisions` changes to apply them. Nothing here is live until the owner approves the pull request by number.
 
-## 1. Check before approving: two dispatch instructions disagree
+## 1. Dispatch window: confirmed as 7–10 working days
 
 - **#107 decision Q6 (this release):** "The approved dispatch window is 7–10 working days, Monday to Saturday. Replace the previous 7–15 working-day dispatch wording with 'Dispatched within 7–10 working days.'"
-- **The claims-copy brief of the same day** (branch `claims/steel-grade-bocw-nbc-copy`), item 4: "Keep '7–15 working days' and the existing Monday–Saturday schedule."
-
-Please confirm which one stands. The dispatch change is its own commit, the first on this branch, so it can be dropped without touching the other decisions.
+- **The claims-copy brief of the same day** (branch `claims/steel-grade-bocw-nbc-copy`), item 4, had said: "Keep '7–15 working days' and the existing Monday–Saturday schedule."
+- **Owner's answer, 15 December 2026:** 7–10 working days stands. The claims-copy branch changes no dispatch wording, so it is not affected.
 
 ## 2. The decisions
 
@@ -116,7 +115,7 @@ Once you choose, the losing values are removed. If they are the feed's, that cha
 
 ## 7. Every copy change
 
-Generated from the diff against main `e4926bcd`: `[-removed-]` and `{+added+}`. Line numbers are those on this branch.
+Generated from the diff against main `077a5bb5`: `[-removed-]` and `{+added+}`. Line numbers are those on this branch.
 
 | Where | Change ([-removed-] {+added+}) |
 |---|---|
@@ -275,7 +274,7 @@ Generated from the diff against main `e4926bcd`: `[-removed-]` and `{+added+}`. 
 | `data/shippingZones.ts:39` | …port const DISPATCH_WORKING_DAYS = { min: 7, max: [-15-]{+10+} } as const; |
 | `lib/seo/structured-data.ts:28` | …ntainer offices, site cabins & prefab structures. [-7–15-]{+7–10+} working-day dispatch. Call now!", |
 | `views/CustomProductPolicy.tsx:116` | …dard products bought online are dispatched within [-<strong>7–15-]{+<strong>7–10+} working days</strong> of order confirma… |
-| `views/ProductDetailServer.tsx:828` | …e real dispatch lead time (DISPATCH_WORKING_DAYS, [-7–15-]{+7–10+} working days), |
+| `views/ProductDetailServer.tsx:727` | …e real dispatch lead time (DISPATCH_WORKING_DAYS, [-7–15-]{+7–10+} working days), |
 | `views/ShippingDelivery.tsx:124` | …S.min} – {DISPATCH_WORKING_DAYS.max} working days {+(Monday to Saturday)+} after order confirmation and payment. L… |
 | `views/blog/PortableCabinManufacturersBangalore.tsx:365` | …andard cabins bought online are dispatched within [-7–15-]{+7–10+} working days, then 1–2 working days in… |
 | `views/blog/PortableCabinManufacturersBangalore.tsx:472` | …acked by our Bangalore office in Electronic City. [-With over a decade of experience,-]{+Established in December 2023,+} we deliver customized, high-quality por… |
