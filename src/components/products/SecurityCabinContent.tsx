@@ -6,6 +6,7 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 import securityCabinResidential from "@/assets/products/security-cabin-residential-gate.webp";
 import securityCabinIndustrial from "@/assets/products/security-cabin-industrial-gate.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
+import { REFERENCE_IMAGE_LABEL, visibleImageLabel } from "@/data/productImageDisclosure";
 import { COMPANY } from "@/lib/company";
 
 // Cabin families and where each one fits. No price column: this listing is enquiry-only (owner,
@@ -98,7 +99,10 @@ export function SecurityCabinContent() {
               aspectRatio="16/10"
               productName="Security Cabin"
             />
-            <figcaption className="mt-2 text-xs text-muted-foreground">Reference image</figcaption>
+            {/* Shown only while image labels are on (SHOW_IMAGE_LABELS, off since owner 2026-12-15). */}
+            {visibleImageLabel(REFERENCE_IMAGE_LABEL) && (
+              <figcaption className="mt-2 text-xs text-muted-foreground">{REFERENCE_IMAGE_LABEL}</figcaption>
+            )}
           </figure>
         </div>
       </section>
@@ -219,7 +223,9 @@ export function SecurityCabinContent() {
               aspectRatio="16/10"
               productName="GI Security Cabin"
             />
-            <figcaption className="mt-2 text-xs text-muted-foreground">Reference image</figcaption>
+            {visibleImageLabel(REFERENCE_IMAGE_LABEL) && (
+              <figcaption className="mt-2 text-xs text-muted-foreground">{REFERENCE_IMAGE_LABEL}</figcaption>
+            )}
           </figure>
         </div>
       </section>

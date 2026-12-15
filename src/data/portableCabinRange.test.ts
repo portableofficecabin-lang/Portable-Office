@@ -8,6 +8,7 @@ import {
   RANGE_GROUPS,
   UNCONFIRMED_CONSTRUCTION,
   UNCONFIRMED_SIZE,
+  UNBADGED_MODEL_IMAGES,
   VERIFIED_MODEL_PHOTOS,
   portableCabinRangeModels,
   rangeGroupOf,
@@ -171,25 +172,36 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     }
   });
 
-  it("badges every image Concept view or Reference image unless it is a recorded photograph of that model", () => {
-    for (const [id, [file, source]] of Object.entries(VERIFIED_MODEL_PHOTOS)) {
+  it("badges every image Concept view or Reference image unless it is a recorded photograph of that model or the owner asked for no badge", () => {
+    for (const [id, [file, source]] of Object.entries({ ...VERIFIED_MODEL_PHOTOS, ...UNBADGED_MODEL_IMAGES })) {
       const m = models.find((x) => x.id === id)!;
       expect(source.length).toBeGreaterThan(10);
       // A stale entry (the card image changed) would silently unlabel a different picture.
       expect({ id, card: imageFileBasename(m.image) }).toEqual({ id, card: file });
     }
+    for (const id of Object.keys(UNBADGED_MODEL_IMAGES)) expect(id in VERIFIED_MODEL_PHOTOS).toBe(false);
     for (const m of models) {
       const verified = m.id in VERIFIED_MODEL_PHOTOS;
-      expect({ sku: m.sku, label: m.imageLabel }).toEqual({ sku: m.sku, label: verified ? undefined : getImageSourceLabel(m.image) });
-      if (!verified) {
+      const unbadged = m.id in UNBADGED_MODEL_IMAGES;
+      expect({ sku: m.sku, label: m.imageLabel }).toEqual({
+        sku: m.sku,
+        label: verified || unbadged ? undefined : getImageSourceLabel(m.image),
+      });
+      if (unbadged) {
+        // No badge, and the alt claims nothing either: it names the model, never "Photograph of".
+        expect(m.imageAlt.startsWith(m.name)).toBe(true);
+        expect(m.imageAlt).not.toMatch(/Concept view|Reference image|Photograph|Illustrative/);
+      } else if (!verified) {
         expect([CONCEPT_VIEW_LABEL, REFERENCE_IMAGE_LABEL]).toContain(m.imageLabel);
         expect(m.imageAlt.startsWith(`${m.imageLabel} for the `)).toBe(true);
         expect(m.imageAlt).not.toMatch(/Illustrative/);
       }
     }
     // No card image is a verified photograph yet (owner, 2026-12-08): every card is badged, including
-    // the Container Site Office (POC-CSO-4010) as a "Reference image".
-    expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual([]);
+    // the Container Site Office (POC-CSO-4010) as a "Reference image" — except the Prefab Porta Cabin,
+    // whose image the owner asked to show with no text on it (2026-12-15).
+    expect(Object.keys(UNBADGED_MODEL_IMAGES)).toEqual(["23"]);
+    expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual(["POC-PC-PPCB"]);
     expect(models.find((m) => m.sku === "POC-CSO-4010")?.imageLabel).toBe(REFERENCE_IMAGE_LABEL);
   });
 

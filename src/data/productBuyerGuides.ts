@@ -26,6 +26,9 @@ import {
  * single source), a year, a completed-project or customer claim, a certification, or a performance
  * number not in the catalogue. src/data/productBuyerGuides.test.ts enforces all of these.
  *
+ * OWNER-WRITTEN COPY — a guide may instead carry the owner's own page copy word for word (the 40ft
+ * Bunkhouse, owner 2026-12-15). Its entry says so in its comment; the same never-list applies.
+ *
  * Rendered by src/components/products/ProductBuyerGuide.tsx (server component; FAQ answers are in
  * the HTML via <details>, no FAQPage markup — Merchant landing pages carry no new FAQPage schema,
  * per the October 2026 audit decision A7).
@@ -39,10 +42,23 @@ export interface GuideLink {
 /** A paragraph, or a paragraph with one inline link: `${before} <a>${link.label}</a>${after}`. */
 export type GuideParagraph = string | { before: string; link: GuideLink; after: string };
 
+/** A list item, or one with a bold lead-in: `<strong>${lead}</strong> ${text}`. */
+export type GuideBullet = string | { lead: string; text: string };
+
+/** A small table: one header row, then rows with one cell per column. */
+export interface GuideTable {
+  columns: string[];
+  rows: string[][];
+}
+
 export interface GuideSection {
   heading: string;
+  /** 3 renders the heading as an h3, a sub-section of the h2 section before it. Default 2. */
+  level?: 2 | 3;
+  /** Rendered first, before any bullets and paragraphs. */
+  table?: GuideTable;
   paragraphs?: GuideParagraph[];
-  bullets?: string[];
+  bullets?: GuideBullet[];
 }
 
 export interface GuideFaq {
@@ -50,12 +66,26 @@ export interface GuideFaq {
   answer: string;
 }
 
+/**
+ * A page image shown in its own section after the FAQs, never in the product gallery: the gallery
+ * is also the Product JSON-LD image list and the Merchant feed's image source, so images here change
+ * neither. Its alt text is recorded in productImageAltText (productImageCaptions.ts).
+ */
+export interface GuideImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
 export interface ProductBuyerGuide {
   /** Static catalogue id (the commerce identity key) of the ONE product this guide renders on. */
   productId: string;
   sections: GuideSection[];
   faqHeading: string;
+  /** Heading level of the FAQ heading, as for a section. Default 2. */
+  faqHeadingLevel?: 2 | 3;
   faqs: GuideFaq[];
+  images?: { heading: string; level?: 2 | 3; files: readonly GuideImage[] };
   quote: { heading: string; text: string };
 }
 
@@ -178,107 +208,84 @@ export const PRODUCT_BUYER_GUIDES: ProductBuyerGuide[] = [
   },
 
   /* ── Portable Cabin 40ft Bunkhouse — id 7 / POC-PC-40BH ────────────────────────────────────
-   * Sources: specifications (40ft x 10ft x 9.5ft; 8-12 persons; 6 double bunks; attached bathroom
-   * with shower; pantry area; 2 x 1.5 ton split AC), features (fire extinguisher and smoke
-   * detector; locker per person; common sitting area; emergency exit on both ends), commerce (MS
-   * Frame with Insulated Panels; Worker Accommodation 8–12). "Meets worker welfare requirements" is
-   * deliberately NOT repeated: no compliance document backs it. Siblings: /products/labour-colony
-   * (50–500 workers). */
+   * OWNER-WRITTEN COPY (owner, 2026-12-15), word for word: the size-table row, the "40 ft Bunkhouse"
+   * section with its two sub-sections, and the two FAQs. The owner's instruction: "Replace only the
+   * surrounding prose and FAQs. Keep the existing product title, displayed price, images, published
+   * specifications, structured data and Merchant feed unchanged." The owner left out, on purpose, a
+   * same-day occupancy promise and the unverified lockers, fire equipment, exit layout and unloading
+   * method claims, so none of them belongs here. Every figure matches the catalogue record
+   * (40ft x 10ft x 9.5ft; 8-12 persons; 6 double bunks; attached bathroom with shower; pantry area;
+   * 2 x 1.5 ton split AC). The product's Key Features list (products.ts) is unchanged (owner,
+   * 2026-12-15: "Leave unchanged").
+   *
+   * Images (owner, 2026-12-15): four AI-generated views in their own section after the FAQs, NOT in
+   * the gallery, so the gallery, the Product JSON-LD images and the Merchant feed image stay as they
+   * are. All four are ChatGPT (gpt-image) originals with signed C2PA content credentials, created
+   * 2026-12-15; each served file keeps the IPTC digital source type "trainedAlgorithmicMedia" in its
+   * XMP. The owner chose no visible label on them; their alts (productImageAltText) name only what is
+   * visible and never call them photographs, and the sleeping-area alt does not mention the lockers
+   * or ceiling fans the image shows. Originals and provenance: private,
+   * image-provenance/bunkhouse-40ft-2026-12-15/. */
   {
     productId: "7",
     sections: [
       {
-        heading: "A self-contained bunkhouse for a crew of 8 to 12",
+        heading: "40 ft Bunkhouse",
+        table: {
+          columns: ["Cabin size", "Sleeping capacity", "Best suited for"],
+          rows: [
+            [
+              "40 × 10 × 9.5 ft · Single unit",
+              "8 to 12 people · Six double bunks",
+              "A crew that needs sleeping space, an attached bathroom with shower and a pantry in one finished cabin.",
+            ],
+          ],
+        },
         paragraphs: [
-          "The Portable Cabin 40ft Bunkhouse is a 40 ft × 10 ft × 9.5 ft sleeping cabin for a small crew. Six double bunks sleep up to 12 people, each person gets a locker, and there is a common sitting area, a pantry area and an attached bathroom with a shower. Because the bathroom is inside the cabin, a small team at a remote site does not need a separate toilet block.",
-          `It is built at our factory in ${factoryRegion} on an MS frame with insulated wall panels, and the listed specification includes two 1.5-ton split ACs.`,
-          {
-            before: "Housing 50 or more workers? A",
-            link: { href: "/products/labour-colony", label: "prefabricated labour colony" },
-            after: " with G+1 or G+2 blocks, kitchens and sanitation suits a larger workforce better than several bunkhouses.",
-          },
+          "The 40 ft Bunkhouse gives your crew sleeping space, a bathroom and a pantry in one self-contained cabin. It arrives as a single fitted unit, ready to use once it is positioned and connected to water, drainage and power. It suits survey crews, maintenance teams and the first crew mobilising to a new site.",
         ],
       },
       {
-        heading: "Layout and safety fittings",
+        heading: "Inside the cabin",
+        level: 3,
         bullets: [
-          "Six double bunks for up to 12 occupants, with a locker for each person.",
-          "A common sitting area and a pantry area for tea and simple meals.",
-          "An attached bathroom with a shower.",
-          "Two 1.5-ton split ACs for the sleeping area.",
-          "A fire extinguisher and a smoke detector.",
-          "Emergency exits at both ends of the cabin.",
+          { lead: "Sleeping area:", text: "Six double bunks for 8 to 12 people." },
+          { lead: "Bathroom:", text: "Attached bathroom with a shower." },
+          { lead: "Pantry:", text: "In-cabin space for preparing refreshments." },
+          { lead: "Air conditioning:", text: "Two fitted 1.5-ton split ACs." },
         ],
       },
       {
-        heading: "Who a 40 ft bunkhouse suits",
-        bullets: [
-          "Small project crews at remote sites where rented rooms are too far away.",
-          "Quarry, mining and plant-maintenance teams working shifts on site.",
-          "Solar, wind and transmission-line crews that move from location to location.",
-          "Security staff and drivers who need quarters next to the site they guard.",
-        ],
-      },
-      {
-        heading: "What your site needs before the bunkhouse arrives",
-        bullets: [
-          "A level base along the full 40 ft length, so the doors, bunks and bathroom fittings sit true. " + foundationNotCovered,
-          "Road and gate access for a trailer long enough to carry a 40 ft cabin, and room for the crane or hydra that unloads it.",
-          "A water supply line to the bathroom and pantry inlet, and a septic tank or soak pit arranged for the bathroom outlet.",
-          "A power supply that can carry the lights, sockets and both split ACs.",
-        ],
-      },
-      {
-        heading: "Delivery and handover",
+        heading: "Delivery and site preparation",
+        level: 3,
         paragraphs: [
-          `The bunkhouse is dispatched within ${dispatch} of order confirmation and reaches most sites in ${doorToDoor}, depending on the PIN code; checkout shows the transport charge before you pay.`,
-          "With the optional installation added at checkout, our team levels the base, positions the cabin and hands it over, with crane or hydra charges included for a standard single-unit placement.",
-        ],
-      },
-      {
-        heading: "Keeping a bunkhouse in good shape",
-        bullets: [
-          "Clean the AC filters regularly — with 12 people using the room they clog faster than in an office cabin.",
-          "Keep the bathroom ventilated and check the sealant around the shower and fittings, so moisture cannot reach the floor.",
-          "Check the fire extinguisher's pressure gauge and test the smoke detector as part of a routine site safety walk.",
-          "Keep both emergency exits clear of beds, bags and stores at all times.",
-        ],
-        paragraphs: [
-          {
-            before: "Structural, electrical, leakage and paint-and-finish cover is set out on our",
-            link: warrantyLink,
-            after: ".",
-          },
+          "The Bunkhouse is delivered as one finished cabin on a trailer. Prepare a firm, level placement area and allow access for the delivery vehicle and unloading equipment. Have water, drainage and a suitable power supply ready before use.",
+          "The displayed price is for the cabin as specified. Confirm transport and placement arrangements for your site before ordering.",
         ],
       },
     ],
-    faqHeading: "40ft Bunkhouse: questions buyers ask",
+    faqHeading: "Frequently asked questions",
+    faqHeadingLevel: 3,
     faqs: [
       {
-        question: "How many people can sleep in the 40ft bunkhouse?",
-        answer: "Up to 12. It has six double bunks, a locker for each person and a common sitting area.",
+        question: "What does the site need before the Bunkhouse arrives?",
+        answer: "A firm, level placement area, clear access for the delivery vehicle and unloading equipment, and suitable water, drainage and power connections. Share your site access details so the placement and connection requirements can be confirmed before delivery.",
       },
       {
-        question: "Does the bunkhouse have its own bathroom?",
-        answer: "Yes. There is an attached bathroom with a shower inside the cabin, plus a pantry area.",
-      },
-      {
-        question: "Are the air conditioners included?",
-        answer: "The listed specification includes two 1.5-ton split ACs. Make sure the site power supply can carry them.",
-      },
-      {
-        question: "What water and drainage connections does it need?",
-        answer: "A water supply line to the bathroom and pantry inlet, and a septic tank or soak pit for the bathroom outlet. These site connections are arranged locally.",
-      },
-      {
-        question: "How long does delivery take?",
-        answer: `Dispatch is within ${dispatch} of order confirmation; door-to-door delivery takes ${doorToDoor} depending on your PIN code.`,
-      },
-      {
-        question: "Can the bunkhouse move with the crew to the next site?",
-        answer: "Yes. It is a single 40 ft cabin that can be lifted, transported on a trailer and set down at the next site.",
+        question: "Can I use two Bunkhouses at the same site?",
+        answer: "Yes. Each cabin has its own bathroom and pantry, so two units can be placed side by side and used independently. Confirm the spacing, vehicle access and utility connections when planning the layout.",
       },
     ],
+    images: {
+      heading: "Exterior and interior views",
+      level: 3,
+      files: [
+        { src: "/images/products/portable-cabin-40ft-bunkhouse-view-angled.webp", width: 1600, height: 819 },
+        { src: "/images/products/portable-cabin-40ft-bunkhouse-view-long-side.webp", width: 1600, height: 819 },
+        { src: "/images/products/portable-cabin-40ft-bunkhouse-view-sleeping-area.webp", width: 1600, height: 819 },
+        { src: "/images/products/portable-cabin-40ft-bunkhouse-view-roof.webp", width: 1600, height: 533 },
+      ],
+    },
     quote: {
       heading: "Planning accommodation for a bigger crew?",
       text: "Tell us the headcount, the site location and how long the crew will stay, and we will suggest bunkhouses or a labour colony layout and quote it.",
