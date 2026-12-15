@@ -1,0 +1,109 @@
+/**
+ * OWNER-SET PRICE OPTIONS FOR A QUOTE-ONLY PRODUCT.
+ *
+ * A quote-only product page normally shows "Contact us for pricing" where a purchasable product shows
+ * its price (ProductDetailServer.tsx). For a SKU listed here, that block instead shows the owner's
+ * comparison table: one row per option the owner has priced (configuration, gross area per floor, total
+ * gross floor area, GST-inclusive base building price), the owner's note directly below the table, and
+ * what the base package includes, stated once. Each option's own section further down the page shows
+ * its price again, with the note directly below it, and the button that asks for a site quote.
+ *
+ * DISPLAY ONLY. Nothing here makes the product purchasable: no Add to Cart, no cart or checkout line,
+ * no JSON-LD offer and no Merchant feed item. Those still follow the commerce record
+ * (productCommerce.ts: priceConfirmed false), which this file does not touch. Keyed by SKU, the stable
+ * commerce identity, and applied ONLY while the SKU is not purchasable, so a purchasable SKU always
+ * shows its one fixed price.
+ *
+ * Prices are ex-GST rupees, like ProductCommerce.basePrice; the page shows sellPrice(basePrice), the
+ * same GST arithmetic as every other price on the site.
+ */
+export interface QuoteOnlyPriceOption {
+  /** Stable key, e.g. "60x24-g1" (the same key as WORKMEN_BLOCK_SIZES in workmenAccommodationSizes.ts). */
+  id: string;
+  /** Outside length and width, in feet. */
+  lengthFt: number;
+  widthFt: number;
+  /** Floors including the ground floor (G+1 = 2). */
+  floors: number;
+  /** The floor configuration as the page words it, e.g. "G+1". */
+  floorsLabel: string;
+  /** Base building price before GST, in rupees. */
+  basePrice: number;
+  /** The id of the option's own section on the product page; its table row links there. */
+  sectionId?: string;
+}
+
+export interface QuoteOnlyPriceOptions {
+  options: readonly QuoteOnlyPriceOption[];
+  /** Shown directly below the comparison table, and directly below each price in its own section. */
+  priceNote: string;
+  /** What the base building price includes (stated once, below the table). */
+  includes: string;
+  /** What is quoted item by item, outside the base price. */
+  quotedSeparately: string;
+  /** How the table's floor areas are measured. */
+  areaNote?: string;
+}
+
+const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> = {
+  /*
+   * Workmen Accommodation (id 39). Owner, 2026-12-13 (60 and 80 ft) and 2026-12-14 (three sizes on one
+   * page): show each size's approved GST-inclusive base building price, followed immediately by the
+   * owner's note; state once what the base package includes; beds, lockers, kitchen equipment and
+   * separate toilet blocks are quoted separately; "Request a Site Quote" for each size. "Keep all three
+   * G+1 options enquiry-only. Show prices in the visible page content only. Leave Add to Cart, checkout,
+   * payments, structured Offer data and the Merchant feed unchanged."
+   *
+   * Prices: the owner's approved GST-inclusive base building prices, 60 x 24 ft G+1 ₹22,16,040,
+   * 80 x 24 ft G+1 ₹29,54,720 and 100 x 24 ft G+1 ₹38,14,820, stored ex-GST like every basePrice. The
+   * first two are whole rupees ex-GST (₹18,78,000 and ₹25,04,000); ₹38,14,820 is not a whole-rupee
+   * multiple of 1.18, so the 100 ft base is ₹32,32,898, the only whole-rupee base that sellPrice()
+   * rounds to exactly ₹38,14,820 (quoteOnlyPriceOptions.test.ts checks every displayed figure). Freight
+   * for G+1 units is unconfirmed (owner, 2026-12-10), which is why freight, crane unloading and stacking
+   * are quoted by site. Each row links to its size section (WorkmenAccommodationContent.tsx), which
+   * holds that size's "Request a Site Quote" button.
+   */
+  "POC-WA-G1": {
+    options: [
+      { id: "60x24-g1", lengthFt: 60, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 1_878_000, sectionId: "workmen-accommodation-60x24-g1" },
+      { id: "80x24-g1", lengthFt: 80, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 2_504_000, sectionId: "workmen-accommodation-80x24-g1" },
+      { id: "100x24-g1", lengthFt: 100, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 3_232_898, sectionId: "workmen-accommodation-100x24-g1" },
+    ],
+    priceNote:
+      "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.",
+    includes:
+      "The base package for each size includes the steel frame, insulated panels, roof, doors, windows, fans, lights and wiring.",
+    quotedSeparately: "Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.",
+    areaNote: "Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.",
+  },
+};
+
+/** The price options shown for `sku`, or undefined (show the normal quote-only block). */
+export function quoteOnlyPriceOptions(sku: string | undefined, purchasable: boolean): QuoteOnlyPriceOptions | undefined {
+  if (!sku || purchasable) return undefined;
+  return QUOTE_ONLY_PRICE_OPTIONS[sku];
+}
+
+/** One option by its stable key, or undefined. */
+export function quoteOnlyPriceOption(
+  priceOptions: QuoteOnlyPriceOptions | undefined,
+  id: string,
+): QuoteOnlyPriceOption | undefined {
+  return priceOptions?.options.find((option) => option.id === id);
+}
+
+/** The SKUs with price options (for tests). */
+export function skusWithQuoteOnlyPriceOptions(): string[] {
+  return Object.keys(QUOTE_ONLY_PRICE_OPTIONS);
+}
+
+/** "60 × 24 ft G+1" */
+export const optionLabel = (option: QuoteOnlyPriceOption): string =>
+  `${option.lengthFt} × ${option.widthFt} ft ${option.floorsLabel}`;
+
+/** Gross area of one floor (the outside footprint), in sq ft. */
+export const optionAreaPerFloorSqFt = (option: QuoteOnlyPriceOption): number => option.lengthFt * option.widthFt;
+
+/** Gross floor area of all floors together, in sq ft. */
+export const optionGrossAreaSqFt = (option: QuoteOnlyPriceOption): number =>
+  optionAreaPerFloorSqFt(option) * option.floors;

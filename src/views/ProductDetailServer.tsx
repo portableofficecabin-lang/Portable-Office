@@ -19,11 +19,11 @@ import {
   type Product,
 } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
-import { EXAMPLE_LABEL, getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import { getImageSourceLabel, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
 import {
   getImageAltText,
+  getImageBadge,
   getImageCaption,
-  getImageLabel,
   getProductGalleryFit,
   getProductGalleryNote,
 } from "@/data/productImageCaptions";
@@ -40,11 +40,13 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateProductStructuredData, generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 import { getProductH1, getProductSEO } from "@/data/productSEO";
 import { ProductDeliveryInstallation } from "@/components/products/ProductDeliveryInstallation";
+import { WhatsIncludedAtThisPrice } from "@/components/products/WhatsIncludedAtThisPrice";
 import { ConstructionSitePortableOfficeContent } from "@/components/products/ConstructionSitePortableOfficeContent";
 import { SiteOfficeContainerManufacturersContent } from "@/components/products/SiteOfficeContainerManufacturersContent";
 import { ContainerOfficeContent } from "@/components/products/ContainerOfficeContent";
 import { MSContainerOfficeCabinContent } from "@/components/products/MSContainerOfficeCabinContent";
 import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
+import { optionAreaPerFloorSqFt, optionGrossAreaSqFt, optionLabel, quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { ContainerOfficeGenericContent } from "@/components/products/ContainerOfficeGenericContent";
 import { FreshInsightSection } from "@/components/products/FreshInsightSection";
 import { ProductGuidesSection } from "@/components/products/ProductGuidesSection";
@@ -177,6 +179,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const offerCommerce = offerProduct ? getCommerce(offerProductId) : commerce;
   const buyable = offerProduct ? isPurchasable(offerProductId) : purchasable;
   const buyPrice = offerProduct && offerCommerce ? sellPrice(offerCommerce.basePrice) : sellingPrice;
+  /** Set only for a quote-only SKU whose owner-set options are listed with prices (quoteOnlyPriceOptions.ts). */
+  const priceOptions = quoteOnlyPriceOptions(commerce?.sku, buyable);
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -389,11 +393,13 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
       title: `${imageTitle} – view ${i + 1}`,
     };
   });
-  /* An image listed in productImageLabels (e.g. an illustrative example, not a photo of the unit
-   * sold) also carries a visible on-image label. The key is only added when there is one, so every
-   * other gallery receives exactly what it did before. */
+  /* An image recorded as a reference image or a concept view (not a photo of the unit sold) also
+   * carries a visible on-image label: the same badge the related-product tiles and home cards show
+   * (getImageBadge: its productImageLabels entry, its card disclosure, a confirmed AI-generated
+   * image, or an alt that opens "Reference image of"). The key is only added when there is one, so
+   * every other gallery receives exactly what it did before. */
   const labelledImageMeta = imageMeta.map((meta, i) => {
-    const label = getImageLabel(galleryImages[i]);
+    const label = getImageBadge(galleryImages[i]);
     return label ? { ...meta, label } : meta;
   });
 
@@ -655,6 +661,74 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                     </p>
                   )}
                 </div>
+              ) : priceOptions ? (
+                /* QUOTE-ONLY, with owner-set price options (quoteOnlyPriceOptions.ts): the owner's
+                   comparison table (configuration, gross area per floor, total gross floor area, base
+                   price including GST), the owner's note directly below it, and what the base package
+                   includes, stated once. Each row links to that option's own section further down,
+                   which repeats its price with the same note and holds its "Request a Site Quote"
+                   button. On phones each row stacks as label/value pairs, so nothing scrolls sideways.
+                   Display only: there is no Add to Cart, the JSON-LD carries no offer and the product
+                   stays out of the Merchant feed, because freight, unloading and stacking still need a
+                   quotation for the site. */
+                <div className="bg-muted rounded-xl p-4 sm:p-6 mb-6" data-price-options={commerce?.sku}>
+                  <table className="w-full text-left text-sm">
+                    <thead className="hidden sm:table-header-group">
+                      <tr className="border-b border-border">
+                        <th scope="col" className="py-2 pr-3 align-bottom font-semibold text-foreground">Configuration</th>
+                        <th scope="col" className="py-2 px-3 align-bottom text-right font-semibold text-foreground">Gross area per floor</th>
+                        <th scope="col" className="py-2 px-3 align-bottom text-right font-semibold text-foreground">Total gross floor area</th>
+                        <th scope="col" className="py-2 pl-3 align-bottom text-right font-semibold text-foreground">Base price including GST</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {priceOptions.options.map((option) => (
+                        <tr
+                          key={option.id}
+                          className="block border-b border-border/60 py-3 last:border-b-0 sm:table-row sm:py-0"
+                          data-price-option={option.id}
+                        >
+                          <th scope="row" className="block pb-1 font-semibold text-foreground sm:table-cell sm:py-3 sm:pr-3 xl:whitespace-nowrap">
+                            {option.sectionId ? (
+                              <a href={`#${option.sectionId}`} className="text-accent hover:underline">
+                                {optionLabel(option)}
+                              </a>
+                            ) : (
+                              optionLabel(option)
+                            )}
+                          </th>
+                          {[
+                            { label: "Gross area per floor", value: `${optionAreaPerFloorSqFt(option).toLocaleString("en-IN")} sq ft`, price: false },
+                            { label: "Total gross floor area", value: `${optionGrossAreaSqFt(option).toLocaleString("en-IN")} sq ft`, price: false },
+                            { label: "Base price including GST", value: formatINR(sellPrice(option.basePrice)), price: true },
+                          ].map((cell) => (
+                            <td
+                              key={cell.label}
+                              className="flex items-baseline justify-between gap-4 py-0.5 sm:table-cell sm:px-3 sm:py-3 sm:text-right sm:last:pr-0"
+                            >
+                              <span className="text-muted-foreground sm:hidden">{cell.label}</span>
+                              <span
+                                className={
+                                  cell.price
+                                    ? "whitespace-nowrap font-display text-lg font-bold text-foreground"
+                                    : "whitespace-nowrap text-muted-foreground"
+                                }
+                              >
+                                {cell.value}
+                              </span>
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="text-sm text-muted-foreground mt-3">{priceOptions.priceNote}</p>
+                  <div className="mt-4 border-t border-border/60 pt-4 space-y-1 text-sm">
+                    <p className="text-foreground">{priceOptions.includes}</p>
+                    <p className="text-muted-foreground">{priceOptions.quotedSeparately}</p>
+                    {priceOptions.areaNote && <p className="text-muted-foreground">{priceOptions.areaNote}</p>}
+                  </div>
+                </div>
               ) : commerce?.showIndicativePrice ? (
                 /* QUOTE-ONLY, but the owner has supplied an indicative project price.
                    The figure is shown as a clearly-labelled "starting from" with GST
@@ -810,6 +884,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {/* Delivery and installation terms in the HTML, from the checkout constants (deliveryCopy.ts).
               Renders only for PRODUCT_DELIVERY_SECTION_IDS (the 4-unit toilet block). */}
           <ProductDeliveryInstallation productId={product.id} />
+          {/* "What's included at this price" + a separate section for other sizes, grades and packages.
+              Renders only for products with a verified entry in src/data/productInclusions.ts. */}
+          <WhatsIncludedAtThisPrice productId={product.id} />
 
           {/* Category-specific content (server-rendered) */}
           {/* No general toilet guide on portable-toilet PRODUCT pages (owner, 30 Nov 2026): PortableToiletContent is
@@ -920,7 +997,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 </Button>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {relatedRail.map((related) => (
+                {relatedRail.map((related) => {
+                  const tileImage = relatedImageFor(related);
+                  /* The tile badges its image as the product's own gallery does (getImageBadge); a
+                   * product with no exact photo badges any other image too. A badged tile image with
+                   * recorded alt text ("Concept view of …", "Reference image of …") uses it, so the
+                   * alt says what the badge says; any other tile keeps the generic alt. */
+                  const tileBadge =
+                    getImageBadge(tileImage) ??
+                    (!hasExactProductPhoto(related) && !isPhotoNoticeImage(tileImage)
+                      ? getImageSourceLabel(tileImage)
+                      : undefined);
+                  return (
                   <Link
                     key={related.id}
                     href={getProductDetailPath(related)}
@@ -928,15 +1016,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   >
                     <div className="relative aspect-video bg-muted">
                       <Image
-                        src={relatedImageFor(related)}
-                        alt={`${getCommerce(related.id)?.h1Title || related.name} — ${related.category} by Portable Office Cabin`}
+                        src={tileImage}
+                        alt={
+                          (tileBadge && getImageAltText(tileImage)) ||
+                          `${getCommerce(related.id)?.h1Title || related.name} — ${related.category} by Portable Office Cabin`
+                        }
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover"
                       />
-                      {!hasExactProductPhoto(related) && !isPhotoNoticeImage(relatedImageFor(related)) && (
+                      {tileBadge && (
                         <span className="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                          {getCardImageDisclosure(relatedImageFor(related))?.label ?? EXAMPLE_LABEL}
+                          {tileBadge}
                         </span>
                       )}
                     </div>
@@ -953,7 +1044,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       </p>
                     </div>
                   </Link>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}

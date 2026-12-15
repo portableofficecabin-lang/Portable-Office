@@ -1,9 +1,13 @@
 /**
- * Block sizes in the "Size and floor area" table on /products/workmen-accommodation (Workmen
- * Accommodation, id 39, POC-WA-G1), from the owner's page copy of 2026-12-13.
+ * Block sizes in the comparison table on /products/workmen-accommodation (Workmen Accommodation, id 39,
+ * POC-WA-G1), from the owner's page copy of 2026-12-13: the 60 × 24 ft G+1 block, then the 80 × 24 ft
+ * G+1 block (owner's 80 × 24 ft copy, 2026-12-13; its "best suited for" line is in that block's own
+ * section on the page), then the 100 × 24 ft G+1 block (owner's three-size brief, 2026-12-14).
  *
  * Gross areas are computed from the outside footprint and the number of floors, so the table can
- * never disagree with the footprint it states. The listing is enquiry-only: no price belongs here.
+ * never disagree with the footprint it states. The listing is enquiry-only. Each block's base building
+ * price is display-only and lives in quoteOnlyPriceOptions.ts under the same id, never here and never
+ * in the commerce record (owner, 2026-12-13/14: prices in the page content only).
  */
 export interface WorkmenBlockSize {
   /** Stable key, e.g. "60x24-g1". */
@@ -19,9 +23,59 @@ export interface WorkmenBlockSize {
 
 export const WORKMEN_BLOCK_SIZES: readonly WorkmenBlockSize[] = [
   { id: "60x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 60, widthFt: 24, floors: 2 },
+  { id: "80x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 80, widthFt: 24, floors: 2 },
+  { id: "100x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 100, widthFt: 24, floors: 2 },
+];
+
+/** A block by its stable key. Throws on an unknown key, so a renamed row cannot drop silently. */
+export const workmenBlockSize = (id: string): WorkmenBlockSize => {
+  const size = WORKMEN_BLOCK_SIZES.find((s) => s.id === id);
+  if (!size) throw new Error(`Unknown workmen block size: ${id}`);
+  return size;
+};
+
+/**
+ * The images in the 80 × 24 ft G+1 section of the page (owner, 2026-12-13), in the owner's order.
+ * They sit in that section, which the owner's copy places below the 60 × 24 ft option; the product
+ * gallery keeps the 60 × 24 ft images. All four are AI-generated (signed C2PA in each original: three
+ * Seedream 5.0 Pro via BytePlus ModelArk, one Ideogram V_4_0), so each served file keeps the IPTC
+ * digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked for no "concept" text on
+ * them: they carry no visible label, and their alts (productImageCaptions.ts) name only what is
+ * visible and never call them photographs. Originals and provenance: private,
+ * image-provenance/wa-g1-80x24-2026-12-13/.
+ */
+export const BLOCK_80X24_SECTION_IMAGES: readonly string[] = [
+  "/images/products/workmen-accommodation-80x24-g1-front.webp",
+  "/images/products/workmen-accommodation-80x24-g1-three-quarter.webp",
+  "/images/products/workmen-accommodation-80x24-g1-front-full-length.webp",
+  "/images/products/workmen-accommodation-80x24-g1-dormitory.webp",
+];
+
+/**
+ * The images in the 100 × 24 ft G+1 section of the page (owner's three-size brief, 2026-12-14), the
+ * owner's front view first ("use the supplied 100 ft front view as a representative image"; no
+ * dimensioned floor plan was supplied). They sit in that section, below the 80 × 24 ft one; the product
+ * gallery keeps the 60 × 24 ft images. All four are treated as AI-generated: the end view has signed C2PA
+ * (Ideogram V_4_0); the front, aerial and corridor files the owner supplied carry no metadata and no
+ * original was found, and they show the same building and scene. Each served file carries the IPTC
+ * digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as the 60 × 24 ft and 80 × 24 ft
+ * images: no visible label (owner), alts in productImageCaptions.ts name only what is visible and never
+ * call them photographs. Originals and provenance: private, image-provenance/wa-g1-100x24-2026-12-14/.
+ */
+export const BLOCK_100X24_SECTION_IMAGES: readonly string[] = [
+  "/images/products/workmen-accommodation-100x24-g1-front.webp",
+  "/images/products/workmen-accommodation-100x24-g1-aerial.webp",
+  "/images/products/workmen-accommodation-100x24-g1-end.webp",
+  "/images/products/workmen-accommodation-100x24-g1-corridor.webp",
 ];
 
 const SQ_FT = new Intl.NumberFormat("en-IN");
+
+/** "G+1" for a block of two floors. */
+export const floorsLabel = (size: WorkmenBlockSize): string => `G+${size.floors - 1}`;
+
+/** "60 × 24 ft G+1": the configuration as the owner's comparison table words it. */
+export const blockLabel = (size: WorkmenBlockSize): string => `${footprintLabel(size)} ${floorsLabel(size)}`;
 
 /** "60 × 24 ft" */
 export const footprintLabel = (size: WorkmenBlockSize): string => `${size.lengthFt} × ${size.widthFt} ft`;

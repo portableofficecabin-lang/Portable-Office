@@ -633,11 +633,21 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * id, sku, basePrice, priceConfirmed (still false) and kind are unchanged, so it stays enquiry-only
      * and out of the feed. The room and bed layout, fittings, delivery and installation scope (crane
      * and upper-floor stacking) are still confirmed in the written quotation.
+     *
+     * Owner's 80 × 24 ft copy, 2026-12-13: the page also lists an 80 × 24 ft G+1 block (3,840 sq ft
+     * gross), and the owner chose to name both sizes in the H1, the page <title> and the size chip.
+     * Display text only, as above: nothing here changes purchasability, the JSON-LD offer or the feed.
+     *
+     * Owner's three-size brief, 2026-12-14: 60, 80 and 100 × 24 ft G+1 on one page, H1 "G+1 Workmen
+     * Accommodation" (the <title> and size chip name the three sizes). The page shows each size's
+     * GST-inclusive base building price as display-only content (quoteOnlyPriceOptions.ts); basePrice
+     * and priceConfirmed here are unchanged, so the SKU stays enquiry-only, with no cart, no JSON-LD offer
+     * and no feed item ("Show prices in the visible page content only").
      */
     id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "60 × 24 ft G+1 Workmen Accommodation",
-    feedTitle: "60 × 24 ft G+1 Workmen Accommodation | Portable Office Cabin",
-    size: "60 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    h1Title: "G+1 Workmen Accommodation",
+    feedTitle: "G+1 Workmen Accommodation: 60, 80 and 100 × 24 ft | Portable Office Cabin",
+    size: "60 × 24 ft, 80 × 24 ft or 100 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
     note: "Enquiry-only from 2026-12-08 (#431). ₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became a fixed online price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
   },
@@ -767,8 +777,10 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
 
   // ═════════ LOCATION LANDING PAGES — the SAME container at six different prices ═════════
   // Aug 2026: purchasable on-site (owner confirmed each city's stored price when directing
-  // sitewide Buy Now). PERMANENTLY feed-blocked: feeding six prices for one item is exactly
-  // the conflicting-offer mismatch that gets a Merchant account suspended.
+  // sitewide Buy Now). Feed-blocked until one exact unit is defined per page: feeding six prices
+  // for one item is exactly the conflicting-offer mismatch that gets a Merchant account suspended.
+  // POC-SC-KRMG's unit is defined (owner, 2026-12-03) but stays held until a verified photo of that unit
+  // is in its gallery (owner, 2026-12-15; merchantFeedPolicy.ts). The other five stay held.
   {
     id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: true, kind: "product", inStock: true,
     // Aug 2026 owner GMC correction: the six city SKUs were near-identical "Shipping Container
@@ -778,11 +790,16 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // 2026-11-15 owner decision: "Koramangala Bangalore Delivery" dropped from the title (the same
     // correction as POC-SC-KRSH below). The city page /cities-we-serve/shipping-container-koramangala
     // now owns "shipping container in Koramangala"; this title (= the page <title>, 65 chars) names the
-    // unit. The SKU stays feed-blocked (merchantFeedPolicy), so the feed itself is unchanged.
+    // unit.
+    // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade (its own grade and price,
+    // so not the same offer as the other five), with a 12-month warranty on the structure. Delivery is the
+    // site rule: the zone charge is transport only; crane/hydra unloading is the optional installation line.
+    // Held from the feed until a verified photo of the unit is in its gallery (owner, 2026-12-15).
     h1Title: "Used 20 ft Shipping Container (As-Is Grade)",
     feedTitle: "Used 20 ft Shipping Container As-Is Grade | Portable Office Cabin",
-    size: "20 ft × 8 ft — used, as-is grade", material: "Corten Steel", bestFor: "Storage & Offices",
+    size: "20 ft × 8 ft × 8 ft 6 in — used, as-is grade", material: "Corten Steel", bestFor: "Storage & Offices",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
+    extraSpecs: [{ label: "Warranty", value: "12 months, structure" }],
   },
   {
     id: "30", sku: "POC-SC-KRSH", basePrice: 150000, priceConfirmed: true, kind: "product", inStock: true,

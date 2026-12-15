@@ -6,7 +6,7 @@ import { getProductBySlug, products } from "./products";
 import { getBestProductImage } from "./productImages";
 import {
   CARD_IMAGE_DISCLOSURE,
-  IMAGE_LABEL,
+  REFERENCE_IMAGE_LABEL,
   getEveryCardImageLabel,
   hasExactProductPhoto,
 } from "./productImageDisclosure";
@@ -15,8 +15,8 @@ import { primaryImageFor } from "../lib/seo/productPageMeta";
 import { resolveImageUrl } from "../utils/resolveImageUrl";
 
 /**
- * The Security Cabin (id 26, POC-SC-SECAB) card image is labelled "Illustrative image" (owner,
- * 2026-12-08). The category and /products cards already showed that label; the home Featured cards
+ * The Security Cabin (id 26, POC-SC-SECAB) card image is badged "Reference image" (owner,
+ * 2026-12-08: its source is unverified). The category and /products cards already showed that label; the home Featured cards
  * did not (they label only products with no photograph of the unit sold), and neither did the
  * promotion-page hero or the /marketplace promotion card (no labels at all). getEveryCardImageLabel()
  * closes that gap for this one image in those three places and changes nothing for any other
@@ -27,18 +27,18 @@ const CARD_IMAGE = "/images/products/security-cabin-residential-gate.webp";
 describe("Security Cabin card image is labelled on every card", () => {
   const secab = getProductBySlug("security-cabin")!;
 
-  it("labels the Security Cabin card image 'Illustrative image', however the URL is written", () => {
-    expect(IMAGE_LABEL).toBe("Illustrative image");
-    expect(getEveryCardImageLabel(CARD_IMAGE)).toBe(IMAGE_LABEL);
-    expect(getEveryCardImageLabel(`${CARD_IMAGE}?v=2`)).toBe(IMAGE_LABEL);
-    expect(getEveryCardImageLabel(`https://portableofficecabin.com${CARD_IMAGE}`)).toBe(IMAGE_LABEL);
+  it("labels the Security Cabin card image 'Reference image', however the URL is written", () => {
+    expect(REFERENCE_IMAGE_LABEL).toBe("Reference image");
+    expect(getEveryCardImageLabel(CARD_IMAGE)).toBe(REFERENCE_IMAGE_LABEL);
+    expect(getEveryCardImageLabel(`${CARD_IMAGE}?v=2`)).toBe(REFERENCE_IMAGE_LABEL);
+    expect(getEveryCardImageLabel(`https://portableofficecabin.com${CARD_IMAGE}`)).toBe(REFERENCE_IMAGE_LABEL);
   });
 
   it("is the image the home Featured card shows for the Security Cabin", () => {
     expect(secab.sku).toBe("POC-SC-SECAB");
     expect(secab.images[0]).toBe(CARD_IMAGE);
     expect(getBestProductImage(secab.id, secab.categorySlug, secab.images[0], secab.sku)).toBe(CARD_IMAGE);
-    expect(getEveryCardImageLabel(getBestProductImage(secab.id, secab.categorySlug, secab.images[0], secab.sku))).toBe(IMAGE_LABEL);
+    expect(getEveryCardImageLabel(getBestProductImage(secab.id, secab.categorySlug, secab.images[0], secab.sku))).toBe(REFERENCE_IMAGE_LABEL);
   });
 
   it("keeps the Security Cabin's image in its markup, og:image and cart (labels only)", () => {
@@ -78,7 +78,7 @@ describe("Security Cabin card image is labelled on every card", () => {
     const withCard = seoPromotions.filter((p) => p.imageUrl === CARD_IMAGE);
     expect(withCard.length).toBeGreaterThan(0);
     for (const p of seoPromotions) {
-      const expected = p.imageUrl === CARD_IMAGE ? IMAGE_LABEL : undefined;
+      const expected = p.imageUrl === CARD_IMAGE ? REFERENCE_IMAGE_LABEL : undefined;
       expect({ page: p.canonicalUrl, label: getEveryCardImageLabel(p.imageUrl) }).toEqual({ page: p.canonicalUrl, label: expected });
     }
   });

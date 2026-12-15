@@ -680,7 +680,7 @@ export const products: Product[] = [
     // 2026-12-01 owner decision: the previous five renders showed a dark timber/composite-clad
     // garden module, not an MS steel container office. These owner-supplied steel container-office
     // images show the right construction but a standard container body, not the 25 × 14 ft unit,
-    // so each is labelled "Illustrative example" with a gallery note (productImageCaptions.ts) and
+    // so each is labelled "Reference image" with a gallery note (productImageCaptions.ts) and
     // shown whole (productGalleryFit "contain"), as on the MS Container Office Cabin page. They are
     // not grounds for releasing POC-CO-GEN to the Merchant feed (merchantFeedPolicy.ts): that still
     // needs a photograph of an actual 25 × 14 ft unit.
@@ -1177,7 +1177,7 @@ export const products: Product[] = [
     // The owner's five images (2026-10-19), uncropped: the exterior with the door first, the
     // interior second, then the other exterior views and the roof. The original "MST" render was
     // removed from the gallery on the owner's instruction (it still illustrates the content section).
-    // 2026-12-03 (owner): real photographs, shown as reference photos — "Reference photo" alts and one
+    // 2026-12-03 (owner): shown as reference images (no camera original on record) — "Reference image" alts and one
     // gallery note that the cabin shown may differ in size and layout from the cabin quoted
     // (productImageCaptions.ts); displayed whole (productGalleryFit "contain"). The first image is
     // also the JSON-LD, OG and product-card image. This SKU stays OUT of the Merchant feed
@@ -1428,13 +1428,13 @@ export const products: Product[] = [
       "Pan-India delivery; dispatched within 7–15 working days",
     ],
     /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
-     * The front, side and roof views were supplied by the owner on 2026-12-08; their source files
-     * carry OpenAI (ChatGPT) content credentials, so each is labelled "Illustrative render" and its
+     * The front, rear and roof views were supplied by the owner on 2026-12-08; their source files
+     * carry OpenAI (ChatGPT) content credentials, so each is labelled "Concept view" and its
      * alt text says so (productImageCaptions.ts). */
     images: [
       "/images/products/security-cabin-residential-gate.webp",
       "/images/products/security-cabin-front-elevation.webp",
-      "/images/products/security-cabin-side-elevation.webp",
+      "/images/products/security-cabin-rear-elevation.webp",
       "/images/products/security-cabin-roof-top-view.webp",
     ],
     price: 72000,
@@ -1525,25 +1525,27 @@ export const products: Product[] = [
     // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
     // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
     shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–15 working days when bought online.",
-    description: "Portable Office Cabin sells this used 20 ft Corten steel shipping container in as-is grade online at one fixed price, GST included, for storage and offices. Fitted offices, cafés, homes and other conversions are quoted separately to your specification. Our Bangalore office and our Tamil Nadu factory near Hosur handle dispatch and after-sales support.",
+    // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; 12-month warranty on the
+    // structure; delivery per the site rule. Once the SKU is fed (held until a verified photo of the unit,
+    // merchantFeedPolicy.ts), the description and the first spec rows become the feed's description,
+    // highlights and details. (The old feature list described the Koramangala service range.)
+    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. The price includes GST. Transport is charged by delivery PIN code at checkout; crane or hydra unloading and positioning are an optional checkout line, otherwise arranged by the buyer. Fitted offices, cafés, homes and other conversions are quoted separately.",
     specifications: [
-      { label: "Size", value: "20 ft" },
-      { label: "Grade", value: "As-is" },
+      { label: "Size", value: "20 ft × 8 ft × 8 ft 6 in (standard height)" },
+      { label: "Condition", value: "Used, as-is grade" },
+      { label: "Warranty", value: "12 months from delivery on the structure (frame, corner posts and rails)" },
       { label: "Material", value: "Corten steel" },
+      { label: "Delivery", value: "Transport charged by PIN code at checkout; crane or hydra unloading is an optional checkout line" },
       { label: "Dispatch Time", value: "7–15 working days (bought online); custom builds per written quotation" },
     ],
     features: [
-      "20 ft and 40 ft ISO containers — standard and high cube",
-      "Container offices with modular workstations for 4–12 people",
-      "Container cafés with serving counters, seating for 20–30, and branding exteriors",
-      "Container homes with bedroom, kitchenette, toilet, and balcony cutouts",
-      "Rooftop structures after RCC load checks — offices, gyms, studios",
-      "Labour accommodation with bunk layouts for 8–12 per unit",
-      "Security guard cabins, portable toilets, prefab canteens",
+      "One used 20 ft × 8 ft × 8 ft 6 in Corten steel container in as-is grade, sold in its current condition",
+      "12-month warranty from delivery on the structure: frame, corner posts and rails",
+      "Price includes GST: the amount shown is what you pay for the container at checkout",
+      "Transport charged by delivery PIN code and shown at checkout before you pay",
+      "Crane or hydra unloading and positioning: the optional installation line at checkout; without it, the buyer arranges unloading",
       "Dispatched within 7–15 working days when bought online",
-      "Available to rent or purchase with full customization",
-      "AutoCAD drawings (1:50 scale) for BBMP/BDA approvals",
-      "90% container reuse — minimal debris vs brick-and-mortar",
+      "Fitted offices, cafés, homes and other conversions are quoted separately",
     ],
     /* 2026-12-08 owner decision: the gallery is the four images supplied for #408, in this order:
      * three-quarter exterior, door end, rear, interior. They were generated with ChatGPT (gpt-image);
@@ -1905,18 +1907,22 @@ export const products: Product[] = [
     // gross in total), upper floor for sleeping rooms, ground floor for more rooms or shared facilities.
     // It is still supplied on enquiry: the room and bed layout, fittings, delivery and installation scope
     // (including who arranges the crane and upper-floor stacking) are confirmed in the written quotation.
+    // Owner's 80 × 24 ft copy, 2026-12-13: the page also lists an 80 × 24 ft G+1 block (1,920 sq ft gross
+    // per floor, 3,840 sq ft in total), so the size rows below name both blocks. Owner's three-size brief,
+    // 2026-12-14: and a 100 × 24 ft G+1 block (2,400 sq ft gross per floor, 4,800 sq ft in total). The
+    // base building prices are page content only (quoteOnlyPriceOptions.ts), never in this record.
     // Worker ranges, single-storey options and turnkey camp contents are custom camps, quoted
     // separately on the page (WorkmenAccommodationContent.tsx). price/priceLabel below are the legacy
     // catalogue figure kept for the admin record; no customer-facing page shows them for this SKU.
     description: "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
-    shortDescription: "60 × 24 ft G+1 modular block for sleeping rooms and shared facilities, 2,880 sq ft gross over two floors, supplied on enquiry. Room and bed layout, fittings and installation are confirmed in your written quotation.",
+    shortDescription: "60 × 24 ft, 80 × 24 ft or 100 × 24 ft G+1 modular block for sleeping rooms and shared facilities, 2,880, 3,840 or 4,800 sq ft gross over two floors, supplied on enquiry. Room and bed layout, fittings and installation are confirmed in your written quotation.",
     specifications: [
       { label: "Configuration", value: "G+1 (ground floor + one upper floor)" },
       // "Dimensions" in the label: the page's "Size:" line shows the first row whose label names
       // dimensions, size or floor area (ProductDetailServer sizeSpec), so it shows the footprint.
-      { label: "Dimensions (Outside Footprint)", value: "60 × 24 ft" },
-      { label: "Gross Area per Floor", value: "1,440 sq ft" },
-      { label: "Total Gross Floor Area", value: "2,880 sq ft (usable room area depends on the final layout)" },
+      { label: "Dimensions (Outside Footprint)", value: "60 × 24 ft, 80 × 24 ft or 100 × 24 ft" },
+      { label: "Gross Area per Floor", value: "1,440 sq ft (60 × 24 ft), 1,920 sq ft (80 × 24 ft) or 2,400 sq ft (100 × 24 ft)" },
+      { label: "Total Gross Floor Area", value: "2,880 sq ft (60 × 24 ft), 3,840 sq ft (80 × 24 ft) or 4,800 sq ft (100 × 24 ft); usable room area depends on the final layout" },
       { label: "Upper Floor", value: "Sleeping rooms opening onto a covered walkway, reached by an external steel staircase" },
       { label: "Ground Floor", value: "Additional sleeping rooms, or kitchen and dining space, a lockable store, a supervisor’s room or a first-aid room" },
       { label: "Toilets & Bathing", value: "Can be planned in a separate block near the accommodation" },
@@ -1931,6 +1937,8 @@ export const products: Product[] = [
     ],
     features: [
       "60 × 24 ft G+1 block: 1,440 sq ft gross per floor, 2,880 sq ft in total, for sites with limited space",
+      "80 × 24 ft G+1 block: 1,920 sq ft gross per floor, 3,840 sq ft in total, to keep sleeping rooms, dining and storage in one building",
+      "100 × 24 ft G+1 block: 2,400 sq ft gross per floor, 4,800 sq ft in total, to bring sleeping rooms, dining and site support into one building",
       "Upper-floor sleeping rooms open onto a covered walkway reached by an external steel staircase",
       "Ground floor for more sleeping rooms, or kitchen and dining space, a store, a supervisor’s room or a first-aid room",
       "Factory-built steel frame, insulated sandwich panels and a sloped sheet roof",
@@ -2039,9 +2047,10 @@ export const products: Product[] = [
     ],
     // No photograph of this product exists yet (owner, 2026-12-04). The gallery shows the owner's
     // own five renders (owner, 2026-12-08: "it was our product"), with the "MODU-L" lettering an
-    // earlier edit had put on them removed and nothing else changed. Each is labelled "Illustrative
-    // render" (productImageDisclosure.ts / productImageCaptions.ts), and the gallery note says the
-    // unit sold may differ. The lettered originals stay in public/images/products/
+    // earlier edit had put on them removed and nothing else changed. Each is labelled "Reference
+    // image" (badge rule, owner 2026-12-08: no original with a C2PA or IPTC record is on file;
+    // productImageDisclosure.ts / productImageCaptions.ts), and the gallery note says the unit sold
+    // may differ. The lettered originals stay in public/images/products/
     // vip-container-office/, unused. productImageDisclosure.ts still lists id 41, so no image is
     // published as this product's photo (JSON-LD, og:image, cart thumbnail) until original camera
     // photographs of a finished 40 x 14 ft unit are supplied.

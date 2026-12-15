@@ -54,8 +54,8 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
         <div className="grid gap-5 md:grid-cols-2">
           <OptimizedImage
             src={resolveImageUrl(siteOfficeHero)}
-            alt="Illustrative render of a white site office cabin being lifted by a crane on a building site"
-            title="Illustrative render: site office cabin lifted by crane"
+            alt="Reference image of a white site office cabin being lifted by a crane on a building site"
+            title="Reference image: site office cabin lifted by crane"
             productName="Construction Site Portable Office"
             aspectRatio="16/10"
             className="rounded-3xl border border-border"
@@ -63,8 +63,8 @@ export function ConstructionSitePortableOfficeContent({ offer }: { offer?: Fixed
           />
           <OptimizedImage
             src={resolveImageUrl(siteOfficeCabin)}
-            alt="Illustrative render of a white cabin marked “Site Office” on a construction site, with engineers in safety vests walking to it"
-            title="Illustrative render: site office cabin on a construction site"
+            alt="Reference image of a white cabin marked “Site Office” on a construction site, with engineers in safety vests walking to it"
+            title="Reference image: site office cabin on a construction site"
             productName="Construction Site Portable Office"
             aspectRatio="16/10"
             className="rounded-3xl border border-border"
