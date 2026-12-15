@@ -13,6 +13,7 @@ import { getImageAltText, getImageLabel, getProductGalleryNote, productImageAltT
 import { getCardImageDisclosure, hasExactProductPhoto } from "./productImageDisclosure";
 import {
   BLOCK_100X24_SECTION_IMAGES,
+  BLOCK_40X24_SECTION_IMAGES,
   BLOCK_80X24_SECTION_IMAGES,
   WORKMEN_BLOCK_SIZES,
   blockLabel,
@@ -58,6 +59,12 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
  * each showing its GST-inclusive base building price followed immediately by the owner's note and a
  * "Request a Site Quote" button. The prices are page content only (quoteOnlyPriceOptions.ts): the SKU
  * stays enquiry-only, with no cart, no JSON-LD offer and no Merchant feed item.
+ *
+ * Owner's 40 × 24 ft copy, 2026-12-15: the 40 × 24 ft G+1 sleeping block (960 sq ft gross per floor,
+ * 1,920 sq ft in total) is added "before the 60 × 24 ft option": the first comparison-table row, with
+ * "Request a Site Quote" in its price column (no price), and the first size section, with five images
+ * treated as AI-generated (same rule: no visible label, XMP AI source type) and its own button. Its two
+ * FAQs lead the FAQ list.
  */
 const GALLERY = [
   "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
@@ -73,8 +80,12 @@ const UNSUPPORTED_FIGURE = /\d+\s*(?:[-–]\s*\d+\s*)?%\s*(?:cost|saving|lower|c
 const WORKER_RANGE = /50\s*(?:[-–]|to)\s*500/;
 /** Wording that offers an online purchase or a price the buyer could pay. */
 const SALE_WORDING = /buy (?:it |the [^.]* )?online|order online|add to cart|buy now|secure payment|fixed (?:online |GST-inclusive )?price|before you order/i;
-/** The owner's three sizes, in page order, and their approved GST-inclusive base prices (2026-12-13/14). */
-const SIZES = [
+/**
+ * The owner's four sizes, in page order, and their approved GST-inclusive base prices (2026-12-13/14);
+ * the 40 × 24 ft block has none: "Show Request a Site Quote in the price column for this size" (2026-12-15).
+ */
+const SIZES: { id: string; label: string; price: string | null }[] = [
+  { id: "40x24-g1", label: "40 × 24 ft G+1", price: null },
   { id: "60x24-g1", label: "60 × 24 ft G+1", price: "₹22,16,040" },
   { id: "80x24-g1", label: "80 × 24 ft G+1", price: "₹29,54,720" },
   { id: "100x24-g1", label: "100 × 24 ft G+1", price: "₹38,14,820" },
@@ -147,17 +158,18 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(text).not.toMatch(/"price"|InStock|"priceCurrency"|2360000|2000000|2216040|2954720|3814820|1878000|2504000|3232898/);
   });
 
-  it("states the owner's 60, 80 and 100 × 24 ft G+1 blocks in its name, title, size chip, specifications and size table", () => {
-    // Owner, 2026-12-14: H1 "G+1 Workmen Accommodation"; the <title> and size chip name the three sizes.
+  it("states the owner's 40, 60, 80 and 100 × 24 ft G+1 blocks in its name, title, size chip, specifications and size table", () => {
+    // Owner, 2026-12-14: H1 "G+1 Workmen Accommodation"; the <title> and size chip name the sizes (four
+    // since the owner's 40 × 24 ft copy, 2026-12-15).
     expect(commerce.h1Title).toBe("G+1 Workmen Accommodation");
-    expect(commerce.feedTitle).toBe("G+1 Workmen Accommodation: 60, 80 and 100 × 24 ft | Portable Office Cabin");
+    expect(commerce.feedTitle).toBe("G+1 Workmen Accommodation: 40, 60, 80 and 100 × 24 ft | Portable Office Cabin");
     expect(titleText(meta().title)).toBe(commerce.feedTitle);
-    expect(commerce.size).toBe("60 × 24 ft, 80 × 24 ft or 100 × 24 ft, G+1 (two-storey)");
+    expect(commerce.size).toBe("40 × 24 ft, 60 × 24 ft, 80 × 24 ft or 100 × 24 ft, G+1 (two-storey)");
     const specs = Object.fromEntries((product.specifications ?? []).map((s) => [s.label, s.value]));
     // The page's "Size:" line takes the first row whose label names dimensions, size or floor area
     // (ProductDetailServer sizeSpec): that must be the footprint, not the gross-area row.
     const sizeLine = (product.specifications ?? []).find((s) => /dimension|^size|floor area|total area|sq ?ft|carpet area/i.test(s.label));
-    expect(sizeLine).toEqual({ label: "Dimensions (Outside Footprint)", value: "60 × 24 ft, 80 × 24 ft or 100 × 24 ft" });
+    expect(sizeLine).toEqual({ label: "Dimensions (Outside Footprint)", value: "40 × 24 ft, 60 × 24 ft, 80 × 24 ft or 100 × 24 ft" });
     expect({
       configuration: specs["Configuration"],
       footprint: specs["Dimensions (Outside Footprint)"],
@@ -165,12 +177,12 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       total: specs["Total Gross Floor Area"],
     }).toEqual({
       configuration: "G+1 (ground floor + one upper floor)",
-      footprint: "60 × 24 ft, 80 × 24 ft or 100 × 24 ft",
-      perFloor: "1,440 sq ft (60 × 24 ft), 1,920 sq ft (80 × 24 ft) or 2,400 sq ft (100 × 24 ft)",
-      total: "2,880 sq ft (60 × 24 ft), 3,840 sq ft (80 × 24 ft) or 4,800 sq ft (100 × 24 ft); usable room area depends on the final layout",
+      footprint: "40 × 24 ft, 60 × 24 ft, 80 × 24 ft or 100 × 24 ft",
+      perFloor: "960 sq ft (40 × 24 ft), 1,440 sq ft (60 × 24 ft), 1,920 sq ft (80 × 24 ft) or 2,400 sq ft (100 × 24 ft)",
+      total: "1,920 sq ft (40 × 24 ft), 2,880 sq ft (60 × 24 ft), 3,840 sq ft (80 × 24 ft) or 4,800 sq ft (100 × 24 ft); usable room area depends on the final layout",
     });
-    // The size table is computed from the footprint, so it agrees with the specifications: three rows,
-    // 60 × 24 ft first, labelled as in the owner's comparison table ("60 × 24 ft G+1").
+    // The size table is computed from the footprint, so it agrees with the specifications: four rows,
+    // 40 × 24 ft first, labelled as in the owner's comparison table ("40 × 24 ft G+1").
     const rows = WORKMEN_BLOCK_SIZES.map((block) => ({
       id: block.id,
       configuration: block.configuration,
@@ -180,6 +192,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       total: formatSqFt(totalGrossAreaSqFt(block)),
     }));
     expect(rows).toEqual([
+      { id: "40x24-g1", configuration: specs["Configuration"], label: "40 × 24 ft G+1", footprint: "40 × 24 ft", perFloor: "960 sq ft", total: "1,920 sq ft" },
       { id: "60x24-g1", configuration: specs["Configuration"], label: "60 × 24 ft G+1", footprint: "60 × 24 ft", perFloor: "1,440 sq ft", total: "2,880 sq ft" },
       { id: "80x24-g1", configuration: specs["Configuration"], label: "80 × 24 ft G+1", footprint: "80 × 24 ft", perFloor: "1,920 sq ft", total: "3,840 sq ft" },
       { id: "100x24-g1", configuration: specs["Configuration"], label: "100 × 24 ft G+1", footprint: "100 × 24 ft", perFloor: "2,400 sq ft", total: "4,800 sq ft" },
@@ -232,7 +245,9 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     // of its own, so the sizes are tabled once.
     expect(pageSource).not.toContain('id="size-and-floor-area"');
     expect(pageSource).not.toMatch(/<table[^>]*>[\s\S]{0,600}Gross area per floor/);
+    // Owner, 2026-12-15: the 40 × 24 ft section goes "before the 60 × 24 ft option".
     const ids = [
+      "workmen-accommodation-40x24-g1",
       "workmen-accommodation-60x24-g1",
       "floor-layout",
       "construction-and-installation",
@@ -256,10 +271,12 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     ]) {
       expect({ heading, kept: pageSource.includes(heading) }).toEqual({ heading, kept: true });
     }
-    // One FAQ list: the owner's two questions for each of the 60, 80 and 100 × 24 ft blocks, then the
+    // One FAQ list: the owner's two questions for each of the 40, 60, 80 and 100 × 24 ft blocks, then the
     // eight earlier ones.
     const q = (text: string) => pageSource.indexOf(`q: "${text}"`);
     const order = [
+      "Which option should I choose if I need a kitchen or store in the same building?",
+      "Can I add this block to an existing site?",
       "Can both floors be used for sleeping rooms?",
       "When should I choose the 80 × 24 ft G+2 block?",
       "When should I choose one 80 ft block instead of two 60 ft blocks?",
@@ -270,7 +287,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     ].map(q);
     expect(order.every((p) => p > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(pageSource.match(/\bq: "/g)?.length).toBe(14);
+    expect(pageSource.match(/\bq: "/g)?.length).toBe(16);
     expect(pageSource.match(/<Accordion /g)?.length).toBe(1);
   });
 
@@ -282,10 +299,14 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       expect({ id, found: section.length > 0 }).toEqual({ id, found: true });
       const buttons = [...section.matchAll(/<SiteQuoteButton blockId="([^"]+)" \/>/g)].map((m) => m[1]);
       expect({ id, buttons }).toEqual({ id, buttons: [id] });
-      // Each section asks for what the brief lists, starting with the delivery PIN code.
+      // Each section asks for what the brief lists, including the delivery PIN code (the 40 × 24 ft
+      // section in the owner's own words of 2026-12-15).
       expect({
         id,
-        asksForPin: /Share your delivery PIN code, peak (?:workforce )?headcount, (?:available )?plot dimensions(?:,| and) required facilities/.test(section),
+        asksForPin:
+          id === "40x24-g1"
+            ? section.includes("Share your crew headcount, available plot dimensions and delivery PIN code.")
+            : /Share your delivery PIN code, peak (?:workforce )?headcount, (?:available )?plot dimensions(?:,| and) required facilities/.test(section),
         heading: section.includes("Request a site quote"),
       }).toEqual({ id, asksForPin: true, heading: true });
     }
@@ -302,30 +323,39 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     );
   });
 
-  it("shows each size's approved base price, followed immediately by the owner's note, in its section and the comparison table", () => {
+  it("shows each priced size's approved base price, followed immediately by the owner's note, in its section and the comparison table", () => {
     const options = quoteOnlyPriceOptions(SKU, isPurchasable(ID))!;
     expect(options.priceNote).toBe(PRICE_NOTE);
-    expect(options.options.map((o) => ({ id: o.id, price: formatINR(sellPrice(o.basePrice)) }))).toEqual(
+    const shown = (basePrice: number | undefined) => (basePrice === undefined ? null : formatINR(sellPrice(basePrice)));
+    expect(options.options.map((o) => ({ id: o.id, price: shown(o.basePrice) }))).toEqual(
       SIZES.map(({ id, price }) => ({ id, price })),
     );
-    // Each size section renders its own price block (the price, then the note, nothing between).
-    for (const { id } of SIZES) {
-      expect({ id, prices: sizeSection(id).match(/<SizePrice blockId="[^"]+" \/>/g) ?? [] }).toEqual({ id, prices: [`<SizePrice blockId="${id}" />`] });
+    // Each priced size section renders its own price block (the price, then the note, nothing between);
+    // the 40 × 24 ft section, quoted by site, renders none (owner, 2026-12-15).
+    for (const { id, price } of SIZES) {
+      expect({ id, prices: sizeSection(id).match(/<SizePrice blockId="[^"]+" \/>/g) ?? [] }).toEqual({
+        id,
+        prices: price === null ? [] : [`<SizePrice blockId="${id}" />`],
+      });
     }
     const sizePrice = pageSource.slice(pageSource.indexOf("const SizePrice"), pageSource.indexOf("const SiteQuoteButton"));
     expect(sizePrice).toMatch(/\{formatINR\(sellPrice\(option\.basePrice\)\)\}<\/div>\s*<p[^>]*>\{PRICE_OPTIONS\.priceNote\}<\/p>/);
     expect(sizePrice).toContain("Base price including GST");
+    // A size without a price shows nothing here: never a ₹0 or "₹NaN".
+    expect(sizePrice).toContain("if (!PRICE_OPTIONS || !option || option.basePrice === undefined) return null;");
     // The comparison table is the price box at the top of the page (ProductDetailServer.tsx): the owner's
     // four columns, one row per size in page order with the owner's figures, the note directly below
-    // it (quoteOnlyPriceOptions.test.ts checks the markup).
+    // it (quoteOnlyPriceOptions.test.ts checks the markup). The 40 × 24 ft row has no price: its price
+    // column says "Request a Site Quote" (null below).
     expect(
       options.options.map((o) => ({
         configuration: optionLabel(o),
         perFloor: `${optionAreaPerFloorSqFt(o).toLocaleString("en-IN")} sq ft`,
         total: `${optionGrossAreaSqFt(o).toLocaleString("en-IN")} sq ft`,
-        price: formatINR(sellPrice(o.basePrice)),
+        price: shown(o.basePrice),
       })),
     ).toEqual([
+      { configuration: "40 × 24 ft G+1", perFloor: "960 sq ft", total: "1,920 sq ft", price: null },
       { configuration: "60 × 24 ft G+1", perFloor: "1,440 sq ft", total: "2,880 sq ft", price: "₹22,16,040" },
       { configuration: "80 × 24 ft G+1", perFloor: "1,920 sq ft", total: "3,840 sq ft", price: "₹29,54,720" },
       { configuration: "100 × 24 ft G+1", perFloor: "2,400 sq ft", total: "4,800 sq ft", price: "₹38,14,820" },
@@ -338,6 +368,12 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       "Total gross floor area",
       "Base price including GST",
     ]);
+    // Owner, 2026-12-15: "Show Request a Site Quote in the price column for this size." A row without a
+    // price shows that link (to its own section, which holds the button) instead of a ₹ figure.
+    expect(box).toContain("value: option.basePrice === undefined ? undefined : formatINR(sellPrice(option.basePrice)),");
+    expect(box).toMatch(
+      /href=\{`#\$\{option\.sectionId\}`\}\s*aria-label=\{`Request a Site Quote for the \$\{optionLabel\(option\)\}`\}[\s\S]{0,400}>\s*Request a Site Quote\s*<\/a>/,
+    );
     // The base package is stated once on the page: in the price box, not in the content.
     expect(box.match(/\{priceOptions\.includes\}/g)?.length).toBe(1);
     expect(pageSource).not.toMatch(/\.includes\}|insulated panels, roof, doors, windows, fans, lights and wiring/);
@@ -357,6 +393,70 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     // The owner's draft link (/products/prefabricated-labour-colony) is not a page on this site.
     expect(products.some((p) => getProductDetailPath(p) === "/products/prefabricated-labour-colony")).toBe(false);
     expect(pageSource).not.toContain("/products/prefabricated-labour-colony");
+  });
+
+  it("shows the owner's 40 × 24 ft G+1 copy in its own section, before the 60 × 24 ft one, with figures computed from the size table", () => {
+    const section = sizeSection("40x24-g1");
+    expect(section).toContain("40 × 24 ft G+1 Workmen Accommodation");
+    expect(pageSource.indexOf('<section id="workmen-accommodation-40x24-g1"')).toBeLessThan(pageSource.indexOf('<section id="workmen-accommodation-60x24-g1"'));
+    // The owner's text, as written (the "best suited for" line comes from the owner's table row).
+    for (const text of [
+      "The 40 × 24 ft G+1 is our compact two-storey sleeping block. Both floors are dedicated to sleeping rooms, giving you",
+      "It suits sites that already have a canteen, washrooms and a site office, or projects that need additional rooms as a new crew arrives.",
+      "a compact, sleeping-only block for sites with existing dining, toilets and bathing facilities.",
+      "Floor layout and fittings",
+      "Sleeping rooms open onto covered walkways. An external steel staircase at one end gives direct access to the upper floor. Rooms are fitted at the factory with mesh-screened windows, lockable doors, fans, lights and sockets. Workers use the site’s existing toilets and bathing facilities or a separate washroom block nearby.",
+      "Construction and installation",
+      "The block is factory-built in sections using a modular steel frame, insulated sandwich panels and a sloped sheet roof. The modules are placed on a prepared base, with the upper floor stacked by crane. If the project changes, the modular sections can be dismantled and relocated.",
+      "Request a site quote",
+      "Share your crew headcount, available plot dimensions and delivery PIN code.",
+      "We’ll check how the block fits alongside your existing facilities. Your written quotation will confirm the room and bed layout, fittings, freight, crane and installation scope.",
+    ]) {
+      expect({ text, inSection: section.includes(text) }).toEqual({ text, inSection: true });
+    }
+    expect(section).toContain('<SiteQuoteButton blockId="40x24-g1" />');
+    expect(section).toContain("BLOCK_40X24_SECTION_IMAGES.map");
+    // No price for this size: no price block and no ₹ figure in its section (owner, 2026-12-15).
+    expect(section).not.toMatch(/<SizePrice|₹|sellPrice/);
+    // 1,920 sq ft of gross floor area on a 960 sq ft footprint, computed from the 40 × 24 ft G+1 row.
+    const b40 = workmenBlockSize("40x24-g1");
+    expect([formatSqFt(totalGrossAreaSqFt(b40)), formatSqFt(grossAreaPerFloorSqFt(b40))]).toEqual(["1,920 sq ft", "960 sq ft"]);
+    expect(section).toContain("{formatSqFt(totalGrossAreaSqFt(BLOCK_40))} of gross floor area</strong> on a");
+    expect(section).toContain("{formatSqFt(grossAreaPerFloorSqFt(BLOCK_40))} building footprint</strong>");
+    // The owner's two 40 ft FAQs, as written; the 60 × 24 ft G+1 is named in bold, as in the owner's copy.
+    const kitchenFaq = pageSource.slice(pageSource.indexOf('q: "Which option should I choose if I need a kitchen or store in the same building?"'));
+    expect(kitchenFaq.slice(0, 500)).toContain(
+      'Choose the <strong className="font-semibold text-foreground">60 × 24 ft G+1</strong> if you want sleeping rooms, dining and storage under one roof. The 40 ft block is designed around sleeping rooms on both floors.',
+    );
+    expect(pageSource).toContain(
+      'a: "Yes. It can serve an additional crew using your existing shared facilities. We’ll review the proposed location, prepared base, power connection and crane access when planning the installation."',
+    );
+  });
+
+  it("shows the five 40 × 24 ft images in that section only, an exterior view first, unlabelled, with AI provenance in each file", () => {
+    expect(BLOCK_40X24_SECTION_IMAGES).toEqual([
+      "/images/products/workmen-accommodation-40x24-g1-three-quarter.webp",
+      "/images/products/workmen-accommodation-40x24-g1-front.webp",
+      "/images/products/workmen-accommodation-40x24-g1-front-elevated.webp",
+      "/images/products/workmen-accommodation-40x24-g1-rear.webp",
+      "/images/products/workmen-accommodation-40x24-g1-room.webp",
+    ]);
+    for (const image of BLOCK_40X24_SECTION_IMAGES) {
+      expect({ image, inGallery: product.images.includes(image) }).toEqual({ image, inGallery: false });
+      expect({ image, label: getImageLabel(image) ?? null, card: getCardImageDisclosure(image) ?? null }).toEqual({ image, label: null, card: null });
+      expect(image).not.toMatch(/concept/i);
+      const alt = getImageAltText(image) ?? "";
+      expect({ image, hasAlt: alt.length > 40, banned: alt.match(/concept|illustrat|photo|40\s*×\s*24/i)?.[0] ?? null }).toEqual({ image, hasAlt: true, banned: null });
+      const file = join(process.cwd(), "public", image);
+      expect({ image, exists: existsSync(file) }).toEqual({ image, exists: true });
+      const bytes = readFileSync(file);
+      expect({ image, webp: bytes.toString("ascii", 0, 4) + bytes.toString("ascii", 8, 12) }).toEqual({ image, webp: "RIFFWEBP" });
+      expect({ image, aiSource: bytes.toString("latin1").includes(AI_SOURCE), concept: /concept/i.test(bytes.toString("latin1")) }).toEqual({
+        image,
+        aiSource: true,
+        concept: false,
+      });
+    }
   });
 
   it("shows the owner's 80 × 24 ft G+1 copy in its own section, with figures computed from the size table", () => {
@@ -597,6 +697,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
   it("keeps none of these images in the Merchant feed", async () => {
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(`<g:id>${SKU}</g:id>`);
+    expect(xml).not.toContain("workmen-accommodation-40x24-g1-");
     expect(xml).not.toContain("workmen-accommodation-60x24-g1-");
     expect(xml).not.toContain("workmen-accommodation-80x24-g1-");
     expect(xml).not.toContain("workmen-accommodation-100x24-g1-");
@@ -624,6 +725,6 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(intro).toContain("G+1 Workmen Accommodation is supplied on enquiry: the room and bed layout, fittings and installation are confirmed in a written quotation.");
     expect(intro).not.toMatch(/Both listings are|dimensions, capacity/);
     const faq = landing.faqs.map((f) => f.answer).join(" ");
-    expect(faq).toContain("G+1 Workmen Accommodation is listed as 60 × 24 ft, 80 × 24 ft or 100 × 24 ft, G+1 (two-storey), supplied on enquiry");
+    expect(faq).toContain("G+1 Workmen Accommodation is listed as 40 × 24 ft, 60 × 24 ft, 80 × 24 ft or 100 × 24 ft, G+1 (two-storey), supplied on enquiry");
   });
 });
