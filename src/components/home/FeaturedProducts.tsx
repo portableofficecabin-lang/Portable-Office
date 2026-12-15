@@ -14,7 +14,12 @@ import { ArrowRight, Eye, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAllProductsMerged } from "@/lib/products/server";
 import { getBestProductImage } from "@/data/productImages";
-import { getImageSourceLabel, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
+import {
+  getEveryCardImageLabel,
+  getImageSourceLabel,
+  hasExactProductPhoto,
+  isPhotoNoticeImage,
+} from "@/data/productImageDisclosure";
 import { getImageBadge } from "@/data/productImageCaptions";
 import { getProductDetailPath } from "@/data/products";
 import { OptimizedImage } from "@/components/OptimizedImage";
@@ -90,16 +95,18 @@ export async function FeaturedProducts() {
                 )}
 
                 {/* The card image carries the badge its product gallery shows (getImageBadge:
-                    "Reference image", or "Concept view" for a confirmed AI-generated image); a product
-                    with no photograph of the unit sold (productImageDisclosure.ts) badges any other
-                    image too. A text-only notice image shows no product, so it carries no badge. */}
+                    "Reference image", or "Concept view" for a confirmed AI-generated image); an image
+                    labelled on every card (the Security Cabin's, productImageDisclosure.ts) carries
+                    its label here too, and a product with no photograph of the unit sold
+                    (productImageDisclosure.ts) badges any other image. A text-only notice image shows
+                    no product, so it carries no badge. */}
                 {(() => {
                   const cardImage = getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
-                  const badge =
-                    getImageBadge(cardImage) ??
-                    (!hasExactProductPhoto(product) && !isPhotoNoticeImage(cardImage)
-                      ? getImageSourceLabel(cardImage)
-                      : undefined);
+                  const badge = isPhotoNoticeImage(cardImage)
+                    ? undefined
+                    : (getImageBadge(cardImage) ??
+                      getEveryCardImageLabel(cardImage) ??
+                      (!hasExactProductPhoto(product) ? getImageSourceLabel(cardImage) : undefined));
                   return badge ? (
                     <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
                       {badge}

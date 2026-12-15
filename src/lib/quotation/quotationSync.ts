@@ -21,9 +21,16 @@ import { normalizeQuotationType, termsDbPayload, termsFromDbRow, type QuotationT
  *   - unsaved edits made in this browser are kept and saved, unless the record was saved again
  *     elsewhere meanwhile; any copy this browser stops showing is kept as a backup in this browser.
  *
- * The quotation number is the one exception to "the saved record wins": the database trigger
- * generate_quotation_number() gives a row a new number on every save (until draft PR #434 is
- * applied), while the document and the PDF keep the number the quotation was saved with.
+ * Quotation numbers are given by the database (migration 20261210150000_quotation_number_server_assign):
+ * a quotation is saved without a number the first time (and after a change of document type), the
+ * save returns the number it got, and the row and its document keep that number from then on. Every
+ * number a quotation has held is recorded, and a number held by another quotation is refused
+ * (SQLSTATE 23505, isNumberInUseError). The number shown and printed is the document's; the database
+ * writes the row's number into the document. Before that migration the trigger gave a row a new
+ * number on every save while the document kept the number it was saved with, so a row last saved
+ * then can still hold another number than its document: the number is not taken from the column.
+ * A number counts as confirmed by the server (numberConfirmed) only when the row or its document
+ * holds it, as read or saved by this browser: only then is it printed.
  */
 
 /* ------------------------------------------------------------------------------------------------
@@ -449,8 +456,28 @@ export interface SyncState {
   pending?: boolean;
   /** This browser made the save that `base` refers to. */
   savedHere?: boolean;
+  /** The numbers the server holds for this quotation (its row's and its document's), as last read or saved here. */
+  numbers?: string[];
 }
 export type SyncStates = Record<string, SyncState>;
+
+/** The numbers a saved record holds: its row's and its stored document's (normally the same one). */
+export function serverNumbers(row: Pick<QuotationRow, "quotation_number" | "document">): string[] {
+  const doc = row.document;
+  const docNumber = doc && typeof doc === "object" && !Array.isArray(doc) ? (doc as { quotation_number?: unknown }).quotation_number : undefined;
+  return [...new Set([text(row.quotation_number).trim(), text(docNumber).trim()].filter((n) => n !== ""))];
+}
+
+/** True when the server holds this quotation's number (as last read or saved here): only then is it printed. */
+export function numberConfirmed(q: Pick<SyncQuotation, "quotation_number">, state: SyncState | undefined): boolean {
+  const n = text(q.quotation_number).trim();
+  return n !== "" && !!state?.numbers?.includes(n);
+}
+
+/** A save refused because another quotation holds (or held) the number: SQLSTATE 23505 from the database. */
+export function isNumberInUseError(error: unknown): boolean {
+  return !!error && typeof error === "object" && (error as { code?: unknown }).code === "23505";
+}
 
 export interface SyncCandidate<Q> {
   id: string;
@@ -513,6 +540,7 @@ export function reconcileQuotations<Q extends SyncQuotation>(
     const state = states[row.id] || {};
     const updatedAt = row.updated_at ?? null;
     const doc = savedDocument(row, opts.template);
+    const numbers = serverNumbers(row);
 
     // 1. Edits saved in this browser whose save has not reached the server.
     if (mine && state.pending) {
@@ -520,7 +548,7 @@ export function reconcileQuotations<Q extends SyncQuotation>(
       if (unchangedElsewhere) {
         out.list.push(mine);
         out.push.push(mine);
-        out.states[row.id] = state;
+        out.states[row.id] = { ...state, numbers };
         continue;
       }
       out.overtaken.push(mine.quotation_number);
@@ -534,7 +562,7 @@ export function reconcileQuotations<Q extends SyncQuotation>(
         out.kept.push({ quotation: mine, reason: "This browser's earlier copy, replaced by the full version saved on the server" });
       }
       out.list.push(shown);
-      out.states[row.id] = { base: updatedAt };
+      out.states[row.id] = { base: updatedAt, numbers };
       continue;
     }
 
@@ -544,7 +572,7 @@ export function reconcileQuotations<Q extends SyncQuotation>(
       // The latest save came from this browser while the database could not hold the details yet.
       out.list.push(mine);
       out.storeDocument.push({ quotation: mine, updated_at: updatedAt as string });
-      out.states[row.id] = state;
+      out.states[row.id] = { ...state, numbers };
       continue;
     }
     const details = mine && !state.pending ? detailsOnlyInCopy(mine) : [];
@@ -562,7 +590,7 @@ export function reconcileQuotations<Q extends SyncQuotation>(
         upload: shown,
         updated_at: updatedAt,
       });
-      out.states[row.id] = { base: updatedAt };
+      out.states[row.id] = { base: updatedAt, numbers };
       continue;
     }
     // No details beyond the record here: open the saved record.
@@ -571,7 +599,7 @@ export function reconcileQuotations<Q extends SyncQuotation>(
     if (mine && !state.pending) shown = { ...shown, quotation_number: mine.quotation_number || shown.quotation_number };
     shown = matchStoredTotals(shown, row, opts.totalOf);
     out.list.push(shown);
-    out.states[row.id] = { base: updatedAt };
+    out.states[row.id] = { base: updatedAt, numbers };
   }
 
   // 4. Quotations only in this browser: shown, and saved to the server (as before).

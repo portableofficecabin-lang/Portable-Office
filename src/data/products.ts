@@ -1150,19 +1150,19 @@ export const products: Product[] = [
     description: "Purpose-built MS container office cabin for Indian projects with insulated walls, office-ready electricals, strong mild steel construction, and quick relocation for site offices, industrial blocks, schools, and petrol bunks.",
     shortDescription: "Purpose-built mild steel office cabin for fast deployment and repeat relocation",
     specifications: [
-      // Owner, 2026-12-09: priced as the 20 ft x 10 ft size (productCommerce.ts). The generic "Popular
-      // Sizes" list (10x10 to 10x40 ft) stays out: one size, one price.
-      { label: "Size", value: "20 ft × 10 ft (200 sq ft built-up)" },
+      // Owner, 2026-12-04 (#426), restored 2026-12-10: the generic "Popular Sizes" list (10x10 to 10x40 ft)
+      // is replaced while this listing is enquiry-only: no size is stated until the actual build is confirmed.
+      { label: "Sizes", value: "Dimensions confirmed in your quotation." },
       { label: "Frame", value: "Heavy-duty MS sections using ISMB / ISMC profiles" },
       { label: "Walls", value: "MS or GI corrugated sheets with 40–60 mm insulation" },
       { label: "Roof", value: "Sloped double-skin roof with waterproof coating" },
       { label: "Flooring", value: "MS chequered base with 18 mm marine plywood and vinyl finish" },
       { label: "Electrical", value: "Concealed copper wiring, MCB board, LED lights, sockets, AC points" },
       { label: "Openings", value: "Powder-coated steel or aluminium windows with safety grills" },
-      // Owner, 2026-12-09: the 20 ft x 10 ft cabin built to the rows above is the unit sold at the
-      // listed price. Other sizes and layouts are quoted; the 15ft x 10ft once pinned in 2026-07 was
-      // never confirmed and is not stated anywhere.
-      { label: "Configuration", value: "20 ft × 10 ft cabin built to the specifications above, at the listed price; other sizes and layouts quoted separately" },
+      // Owner, 2026-12-04 (#426), restored 2026-12-10: enquiry-only until the actual build, fittings and
+      // selling price are confirmed (productCommerce.ts). Neither the 15ft x 10ft pinned in 2026-07 nor the
+      // 20 ft x 10 ft stated on 2026-12-10 is confirmed for this cabin, so no size is stated here.
+      { label: "Configuration", value: "Size and fittings confirmed in your written quotation" },
     ],
     features: [
       // Owner, 2026-12-04 (#426): no fittings are stated as included until they are verified.
@@ -1189,7 +1189,7 @@ export const products: Product[] = [
       "/images/products/ms-container-office-cabin/container-office-cabin-exterior-long-side-example.webp",
       "/images/products/ms-container-office-cabin/container-office-cabin-roof-aerial-example.webp",
     ],
-    price: 216000,
+    price: 240000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
     inStock: true,
@@ -1365,17 +1365,23 @@ export const products: Product[] = [
     name: "Security Cabin",
     category: "Security Cabins",
     categorySlug: "security-cabins",
-    /* Owner, 2026-12-09: SOLD ONLINE as the 6 ft × 6 ft MS cabin with PUF insulation at the fixed price
-     * in productCommerce.ts (₹72,000 ex-GST, ₹84,960 incl. GST). The fitting options and the other
-     * builds below stay quoted separately. Enquiry-only from 2026-12-08 (#430) to 2026-12-09, while no
-     * record defined the earlier ₹3,30,400 package (the 8 ft × 8 ft rental cabin is a different model). */
-    description: "Portable security guard cabin in MS steel with PUF insulation, for gate and watchman posts. The 6 ft × 6 ft cabin is sold online at the price shown, inclusive of 18% GST; transport and optional installation are added at checkout. Other sizes, fittings, GI, FRP, ACP and PVC builds, custom layouts and branding are quoted separately.",
-    shortDescription: "6 ft × 6 ft MS steel security guard cabin with PUF insulation for gate & watchman posts, sold online at a fixed price; other sizes and builds quoted separately",
+    /* ENQUIRY-ONLY (owner, 2026-12-08, #430; restored 2026-12-10). No quotation, drawing, job card or
+     * written owner confirmation defines a sale package: not the earlier ₹3,30,400 one (the 8 ft × 8 ft
+     * rental cabin is a different model, owner 2026-12-04), and not the 6 ft × 6 ft cabin at ₹72,000
+     * ex-GST that 1d13bc77 sold online from 2026-12-09, a size and price taken from a competitor's
+     * standard cabin with no record of what it includes. So this listing is not sold online
+     * (productCommerce.ts, priceConfirmed false) and states no size, no included fittings and no price:
+     * all three are confirmed in the buyer's written quotation. It states only its record's material,
+     * and lists every other build and fitting as an option. `price` below keeps the 2026-12-09 figure
+     * as a record only (nothing shows it while priceConfirmed is false). Only verified dimensions and
+     * fittings come back here, with the online price, once a record defines them. */
+    description: "Portable security guard cabin in MS steel with PUF insulation, for gate and watchman posts. Made to order: its size, fittings and price are confirmed in your written quotation. Call or WhatsApp us with your site, the number of guards and the fittings you need. GI, FRP, ACP and PVC builds, custom layouts and branding are also available.",
+    shortDescription: "MS steel security guard cabin with PUF insulation for gate & watchman posts; size, fittings and price confirmed in your written quotation",
     specifications: [
       { label: "Material", value: "MS steel with PUF insulation" },
-      { label: "Size", value: "6 ft × 6 ft" },
-      { label: "Fittings", value: "Standard cabin as listed; the fitting options below are quoted separately" },
-      { label: "Price", value: "Fixed price shown on this page, inclusive of 18% GST" },
+      { label: "Size", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
+      { label: "Price", value: "Confirmed in your written quotation" },
       { label: "Flooring Options", value: "18mm plywood with FRP or vinyl coating" },
       { label: "Window Options", value: "Powder-coated aluminium or UPVC sliding, with grill" },
       { label: "Electrical Options", value: "MCB protection, LED lighting, AC provision" },
@@ -1384,7 +1390,7 @@ export const products: Product[] = [
     ],
     features: [
       "MS steel security guard cabin with PUF insulation",
-      "6 ft × 6 ft cabin sold online at a fixed price; other sizes and builds quoted separately",
+      "Made to order: size, fittings and price confirmed in your written quotation",
       "Fitting options: writing counter, sliding windows, plywood floor with FRP or vinyl coating, MCB electrics, LED lighting and AC provision",
       "Custom options: branding and corporate colours, other layouts, GI, FRP, ACP and PVC builds",
       "Police booth, toll booth and container office variants",
@@ -1863,39 +1869,38 @@ export const products: Product[] = [
     name: "Workmen Accommodation",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
-    // Owner, 2026-12-09: SOLD ONLINE as ONE priced configuration, a 60 ft × 24 ft G+1 block (2,880 sq ft
-    // built-up), at the fixed price in productCommerce.ts (₹18,70,000 ex-GST, ₹22,06,600 incl. GST). The
-    // room and bed layout, fittings and installation scope (including crane and stacking) are still set
-    // out in the written quotation. No document supports a BIS, NBC 2016, BOCW Act or EHS/ESG claim for
-    // this build, so none is made. Worker ranges, single-storey options and turnkey camp contents are
-    // custom camps, quoted separately on the page (WorkmenAccommodationContent.tsx). Enquiry-only from
-    // 2026-12-08 (#431) to 2026-12-09, while no record stated what the earlier price bought.
-    description: "G+1 (two-storey) prefabricated workmen accommodation block, 60 ft × 24 ft (2,880 sq ft built-up), on a modular steel frame, sold online at a fixed price. The room and bed layout, fittings and installation scope, including crane and stacking, are set out in your written quotation.",
-    shortDescription: "60 ft × 24 ft G+1 prefab workmen accommodation block on a modular steel frame, sold online at a fixed price. Room and bed layout, fittings and installation are set out in your written quotation.",
+    // Owner, 2026-12-08 (#431): ENQUIRY-ONLY (productCommerce.ts). No quotation, floor plan or job card
+    // states what the listed price bought, so the dimensions, room and bed capacity, fittings and
+    // installation scope (including crane and stacking) are confirmed in the written quotation. No
+    // document supports a BIS, NBC 2016, BOCW Act or EHS/ESG claim for this build, so none is made.
+    // Worker ranges, single-storey options and turnkey camp contents are custom camps, quoted
+    // separately on the page (WorkmenAccommodationContent.tsx). price/priceLabel below are the legacy
+    // catalogue figure kept for the admin record; no customer-facing page shows them for this SKU.
+    description: "G+1 (two-storey) prefabricated workmen accommodation on a modular steel frame, supplied on enquiry. The dimensions, room and bed capacity, fittings and installation scope, including crane and stacking, are confirmed in your written quotation.",
+    shortDescription: "G+1 prefab workmen accommodation on a modular steel frame, supplied on enquiry. Size, capacity, fittings and installation are confirmed in your written quotation.",
     specifications: [
-      // First row on purpose: this is the configuration the price on the page covers.
-      { label: "Priced Configuration", value: "60 ft × 24 ft, Ground + 1 Floor (G+1) — 2,880 sq ft built-up" },
       { label: "Floors", value: "G+1 (ground + first floor)" },
       { label: "Frame", value: "Modular steel frame" },
-      { label: "Dimensions", value: "60 ft × 24 ft (2,880 sq ft built-up)" },
-      { label: "Room & Bed Capacity", value: "Layout and bed count set out in your written quotation" },
-      { label: "Fittings", value: "Set out in your written quotation" },
+      { label: "Dimensions", value: "Confirmed in your written quotation" },
+      { label: "Room & Bed Capacity", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
       { label: "Wall/Roof Panel Options", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
       { label: "Insulation Options", value: "40–60 mm PUF for hot and coastal climates" },
       { label: "Installation", value: "Scope confirmed in your written quotation, including crane and stacking of the upper floor" },
     ],
     features: [
       "G+1 double-storey modular accommodation for land-constrained urban sites and metro rail projects",
-      "60 ft × 24 ft G+1 block sold online at a fixed price; room and bed layout, fittings and installation scope (including crane and stacking) set out in your written quotation",
+      "Dimensions, room and bed capacity, fittings and installation scope (including crane and stacking) confirmed in your written quotation",
       "40–60 mm PUF insulation options for hot Rajasthan or coastal Chennai/Mumbai climates",
       "Relocatable: entire colonies can be moved to new project sites",
       "Complete camps with dormitories, kitchens and toilet blocks quoted to your headcount and site",
       "Pan-India delivery with after-sales expansion and relocation support",
     ],
-    // Owner's image rule 2026-12-10: the clean labelled render of a G+1 block is the gallery and feed image.
+    // Owner's image rule 2026-12-10: the clean labelled render of a G+1 block is the gallery image (added
+    // 2026-12-10, kept while the listing is enquiry-only; it is no longer in the feed).
     images: ["/images/products/workmen-accommodation-g1-main.webp"],
-    price: 1870000,
-    priceLabel: "Basic Price (GST, Transport & Installation Extra)",
+    price: 2000000,
+    priceLabel: "Starting Price (GST & Transport Extra)",
     featured: true,
     inStock: true,
   },

@@ -54,6 +54,7 @@ import {
   variantIsFeedEligible,
   variantIsContentComplete,
   variantIsPurchasable,
+  variantMaterial,
   variantPath,
   type ProductFamily,
   type SizeVariant,
@@ -513,7 +514,7 @@ for (const family of publishedFamilies()) {
     // The SKU is the website's own code, never a manufacturer part number (productIdentifiers.ts).
     check(node.mpn === variant.mpn, `${variant.sku}: mpn only when a genuine one exists (never the SKU)`);
     check(node.size === variant.sizeLabelPlain, `${variant.sku}: size states the selected size`);
-    check(node.material === family.material, `${variant.sku}: material present`);
+    check(node.material === variantMaterial(family, variant), `${variant.sku}: material is the size's own (variantMaterial)`);
     check(node.itemCondition === "https://schema.org/NewCondition", `${variant.sku}: condition is New`);
     check(!!isVariantOf, `${variant.sku}: has isVariantOf`);
     check(
@@ -1182,27 +1183,125 @@ section("13. Editorial gate (contentComplete)");
       "every hasVariant entry carries its own Offer",
     );
 
-    // ── 2. the five priced sizes are approved too (owner, 2026-12-09 prices; 2026-12-10 image rule) ──
-    const PRICED = ["POC-CO-10X10", "POC-CO-20X8", "POC-CO-20X10", "POC-CO-30X10", "POC-CO-40X10"];
-    for (const sku of PRICED) {
+    // ── 2. 20 ft x 10 ft: specified from our records, priced, approved and fed ───────────
+    const co2010 = family.variants.find((x) => x.sku === "POC-CO-20X10");
+    check(!!co2010, "POC-CO-20X10: exists in the family");
+    if (co2010) {
+      check(variantIsPurchasable(family, co2010), "POC-CO-20X10: purchasable");
+      check(variantBaseRupees(co2010) === 240_000, "POC-CO-20X10: ₹2,40,000 ex-GST");
+      check(variantIsContentComplete(co2010), "POC-CO-20X10: content-complete");
+      check(variantHeightFt(family, co2010) === 8.5, "POC-CO-20X10: height 8 ft 6 in from its quotation");
+      check(
+        (group?.hasVariant ?? []).some((h) => h.sku === "POC-CO-20X10"),
+        "POC-CO-20X10: present in ProductGroup.hasVariant",
+      );
+      check(
+        generateSizeVariantProductSchema(family, co2010, ["/images/products/x.webp"]) !== null,
+        "POC-CO-20X10: emits a Product node",
+      );
+      check(
+        co2010.mainImage === "/images/products/container-office-20x10-concept-three-quarter.webp",
+        "POC-CO-20X10: main image is its own door-and-windows concept view",
+      );
+      check(
+        JSON.stringify(co2010.additionalImages) ===
+          JSON.stringify([
+            "/images/products/container-office-20x10-concept-front.webp",
+            "/images/products/container-office-20x10-concept-rear.webp",
+            "/images/products/container-office-20x10-concept-roof.webp",
+          ]),
+        "POC-CO-20X10: additional images are its own concept views (front, rear, roof)",
+      );
+      check(
+        ![co2010.mainImage, ...co2010.additionalImages].some((u) => /container-office-4\.webp$/.test(u ?? "")),
+        "POC-CO-20X10: gallery leaves out the interior photo that shows a fitted split AC",
+      );
+      check(variantIsFeedEligible(family, co2010), "POC-CO-20X10: feed-eligible");
+      check(
+        variantFeedTitle(family, co2010) ===
+          "Container Office Cabin 20 ft x 10 ft (200 sq ft) Corrugated MS Steel for Project Site Offices | Portable Office Cabin",
+        `POC-CO-20X10: feed title names its own material (got "${variantFeedTitle(family, co2010)}")`,
+      );
+      // Its own rows replace the parent's same-label rows; nothing of the 25 x 14 build leaks in.
+      const parent = products.find((p) => p.id === family.parentProductId);
+      const specs = parent ? variantAsProduct({ family, variant: co2010 }, parent).specifications ?? [] : [];
+      check(specs.length > 0, "POC-CO-20X10: spec table builds");
+      for (const label of ["Wall Panels", "Flooring", "Electrical", "HVAC", "Windows"]) {
+        const rows = specs.filter((s) => s.label === label);
+        check(rows.length === 1, `POC-CO-20X10: exactly one "${label}" row (got ${rows.length})`);
+      }
+      check(
+        !specs.some((s) => /PUF|EPS|Rockwool|sandwich|Corten|Split AC sized/i.test(s.value)),
+        "POC-CO-20X10: no parent-build claim (PUF / EPS / Rockwool / Corten / split AC) in its spec table",
+      );
+      check(
+        specs.some((s) => s.label === "HVAC" && /provision/i.test(s.value) && /not included/i.test(s.value)),
+        "POC-CO-20X10: AC stated as a provision, unit not included",
+      );
+      // Owner, 2026-12-13: the page and the feed say "split AC provision", in those words.
+      check(
+        specs.some((s) => s.label === "HVAC" && s.value.includes("split AC provision")),
+        `POC-CO-20X10: HVAC row says "split AC provision"`,
+      );
+      check(
+        (co2010.includedConfiguration ?? []).some((line) => line.includes("split AC provision") && /not included/i.test(line)),
+        `POC-CO-20X10: included list says "split AC provision", unit not included`,
+      );
+      check(
+        ![...specs.map((s) => s.value), ...(co2010.includedConfiguration ?? [])].some((v) => /split-AC/i.test(v)),
+        `POC-CO-20X10: no hyphenated "split-AC" left`,
+      );
+      // Owner, 2026-12-13: 25 mm glass wool at 50 kg/m³ on the walls and ceiling is included. One
+      // material and one thickness: no "or", no Hitlon, no thickness range.
+      const insulation = specs.filter((s) => s.label === "Insulation");
+      check(
+        insulation.length === 1 && insulation[0].value === "25 mm glass wool, 50 kg/m³ density, on the walls and ceiling",
+        `POC-CO-20X10: insulation row is 25 mm glass wool, 50 kg/m³, walls and ceiling (got "${insulation.map((s) => s.value).join(" | ")}")`,
+      );
+      check(
+        (co2010.includedConfiguration ?? []).includes("25 mm glass wool insulation (50 kg/m³) on the walls and ceiling"),
+        "POC-CO-20X10: included list names the 25 mm glass wool insulation",
+      );
+      check(
+        ![...specs.map((s) => s.value), ...(co2010.includedConfiguration ?? [])].some((v) => /hitlon|10[–-]25 mm|glass wool \/|\bor Hitlon/i.test(v)),
+        "POC-CO-20X10: no either/or insulation wording left (Hitlon, 10–25 mm)",
+      );
+      // Windows: UPVC (2026-12-13). Our standard spec lists UPVC first and our calculator prices an
+      // aluminium sliding window higher, so it is not a same-price choice. One material, no "or".
+      const windows = specs.filter((s) => s.label === "Windows");
+      check(
+        windows.length === 1 && windows[0].value === "3 UPVC sliding windows, 2-track, with glass and safety grills",
+        `POC-CO-20X10: windows row is 3 UPVC sliding windows (got "${windows.map((s) => s.value).join(" | ")}")`,
+      );
+      check(
+        (co2010.includedConfiguration ?? []).includes("3 UPVC sliding windows (2-track) with glass and safety grills"),
+        "POC-CO-20X10: included list names the UPVC windows",
+      );
+      check(
+        ![...specs.map((s) => s.value), ...(co2010.includedConfiguration ?? [])].some((v) => /alumin/i.test(v)),
+        "POC-CO-20X10: no aluminium (either/or) window wording left",
+      );
+    }
+
+    // ── 3. the four other new sizes are still excluded ────────────────────────────────
+    const INCOMPLETE = ["POC-CO-10X10", "POC-CO-20X8", "POC-CO-30X10", "POC-CO-40X10"];
+    for (const sku of INCOMPLETE) {
       const v = family.variants.find((x) => x.sku === sku);
       check(!!v, `${sku}: exists in the family`);
-      check(!!v && variantIsContentComplete(v), `${sku}: content-complete`);
+      check(!v || !variantIsContentComplete(v), `${sku}: NOT content-complete`);
       check(
-        (group?.hasVariant ?? []).some((h) => h.sku === sku),
-        `${sku}: present in ProductGroup.hasVariant`,
+        !(group?.hasVariant ?? []).some((h) => h.sku === sku),
+        `${sku}: absent from ProductGroup.hasVariant`,
       );
       check(
-        !!v && generateSizeVariantProductSchema(family, v, ["/images/products/x.webp"]) !== null,
-        `${sku}: emits a Product node`,
+        !v || generateSizeVariantProductSchema(family, v, ["/images/products/x.webp"]) === null,
+        `${sku}: emits no Product node`,
       );
-      check(!!v && !!v.mainImage && /container-office-[1-5]\.webp$/.test(v.mainImage), `${sku}: has a clean steel render as its main image`);
-      check(!!v && variantIsFeedEligible(family, v), `${sku}: feed-eligible`);
+      check(!v || !variantIsFeedEligible(family, v), `${sku}: not feed-eligible`);
     }
-    // The 20 ft x 12 ft size stays unpublished (not confirmed as manufactured), so six of seven.
     check(
-      (group?.hasVariant ?? []).length === 6,
-      `hasVariant holds the six approved sizes (got ${(group?.hasVariant ?? []).length})`,
+      (group?.hasVariant ?? []).length === 2,
+      `hasVariant holds exactly the two approved sizes, 25 x 14 and 20 x 10 (got ${(group?.hasVariant ?? []).length})`,
     );
   }
 }

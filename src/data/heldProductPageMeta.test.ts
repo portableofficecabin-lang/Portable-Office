@@ -86,7 +86,8 @@ describe("held-out product pages: website title and meta description", () => {
   it("states no size or fitting for the SKUs whose size and inclusions no quotation confirms (owner review 2026-12-04)", () => {
     const sizeOrFitting = /\d+\s*(ft|feet|')|\bAC\b|air[- ]condition|furnish|furniture/i;
     // POC-VIP-40 left this list on 2026-12-10 (fed again); its page title is in productPageTitles.ts.
-    for (const sku of ["POC-CO-MSCO"]) {
+    // POC-SC-SECAB is back on it from 2026-12-10 (enquiry-only again, package unconfirmed).
+    for (const sku of ["POC-CO-MSCO", "POC-SC-SECAB"]) {
       const entry = HELD_PRODUCT_PAGE_META[sku];
       expect(entry).toBeDefined();
       for (const text of [entry.title ?? "", entry.descriptionLead]) {

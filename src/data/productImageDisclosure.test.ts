@@ -3,9 +3,15 @@ import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage, REFERENCE_IMAGE_LABEL } from "./productImageDisclosure";
+import {
+  getCardImageDisclosure,
+  hasExactProductPhoto,
+  isPhotoNoticeImage,
+  CONCEPT_VIEW_LABEL,
+  REFERENCE_IMAGE_LABEL,
+} from "./productImageDisclosure";
 import { getProductBySlug } from "./products";
-import { getImageAltText, getImageLabel, getProductGalleryNote } from "./productImageCaptions";
+import { getImageAltText, getImageLabel, getProductGalleryNote, getSizeGalleryNote } from "./productImageCaptions";
 import { getFamilyBySlug, publishedVariants, variantAsProduct } from "./productFamilies";
 import { buildProductPageMetadata } from "../lib/seo/productPageMeta";
 import { buildVariantPageMetadata } from "../lib/seo/variantPageMeta";
@@ -35,16 +41,61 @@ describe("products with no photograph of the unit sold", () => {
     expect((meta.twitter as { card?: string }).card).toBe("summary");
   });
 
-  it("its standard-size pages publish no og:image / twitter:image", () => {
+  it("its standard-size pages publish no og:image / twitter:image, unless the size has its own image", () => {
     const family = getFamilyBySlug("container-office")!;
     const sizes = publishedVariants(family);
     expect(sizes.length).toBeGreaterThan(0);
     for (const variant of sizes) {
       const meta = buildVariantPageMetadata(family, variant, variantAsProduct({ family, variant }, containerOffice));
       const size = variant.sizeSlug;
-      expect({ size, og: !!meta.openGraph && "images" in meta.openGraph }).toEqual({ size, og: false });
-      expect({ size, twitter: !!meta.twitter && "images" in meta.twitter }).toEqual({ size, twitter: false });
+      // A size with its own chosen main image (productFamilies.ts) publishes that image, as its feed item does.
+      const own = !!variant.mainImage;
+      expect({ size, og: !!meta.openGraph && "images" in meta.openGraph }).toEqual({ size, og: own });
+      expect({ size, twitter: !!meta.twitter && "images" in meta.twitter }).toEqual({ size, twitter: own });
+      if (own) {
+        const images = (meta.openGraph as { images?: { url: string }[] }).images;
+        expect({ size, url: images?.[0]?.url }).toEqual({ size, url: `https://portableofficecabin.com${variant.mainImage}` });
+      }
     }
+    // Today exactly one size has its own image: the 20 ft x 10 ft.
+    expect(sizes.filter((v) => !!v.mainImage).map((v) => v.sizeSlug)).toEqual(["20x10-ft"]);
+  });
+
+  it("a size's gallery note names its own build only where the owner confirmed the images show it", () => {
+    const family = getFamilyBySlug("container-office")!;
+    const sizes = publishedVariants(family);
+    // Owner, 2026-12-13: the four images are AI-generated images of our own 20 ft x 10 ft build. No
+    // other size is confirmed.
+    expect(sizes.filter((v) => v.imagesShowThisBuild === true).map((v) => v.sizeSlug)).toEqual(["20x10-ft"]);
+    for (const variant of sizes) {
+      const confirmed = variant.imagesShowThisBuild === true;
+      const note = getSizeGalleryNote(family.slug, variant.sizeLabel, confirmed, variant.galleryNoteAddition)!;
+      // Either way the images stay labelled, and the note never calls them photographs of the unit.
+      if (confirmed) {
+        expect(note).toContain(
+          `Images captioned “Concept view” are AI-generated images of our ${variant.sizeLabel} steel container office build, not photographs`,
+        );
+        expect(note).not.toContain(`not a ${variant.sizeLabel} unit`);
+        // Owner, 2026-12-13: the secondary concept views omit the safety grills, so the note says so.
+        expect(note).toBe(
+          `Images captioned “Concept view” are AI-generated images of our ${variant.sizeLabel} steel container office build, not photographs. Safety grills are included as standard. Some concept views may omit them. What the unit includes is set out in its specifications.`,
+        );
+        // The note can only say "Concept view" if every image of the size is captioned so.
+        for (const image of [variant.mainImage!, ...variant.additionalImages]) {
+          expect({ image, label: getImageLabel(image) }).toEqual({ image, label: CONCEPT_VIEW_LABEL });
+        }
+      } else {
+        expect(note).toContain("“Reference image”");
+        expect(note).toContain(`not a ${variant.sizeLabel} unit`);
+        expect(note).not.toContain("not photographs");
+      }
+    }
+    // The default (no confirmation passed) is the cautious wording.
+    expect(getSizeGalleryNote(family.slug, "20 ft × 10 ft")).toContain("not a 20 ft × 10 ft unit");
+    expect(getSizeGalleryNote("no-such-family", "20 ft × 10 ft", true)).toBeUndefined();
+    // Only the 20 ft x 10 ft size carries an addition, and a blank one adds nothing.
+    expect(sizes.filter((v) => !!v.galleryNoteAddition).map((v) => v.sizeSlug)).toEqual(["20x10-ft"]);
+    expect(getSizeGalleryNote(family.slug, "20 ft × 10 ft", true, "  ")).toBe(getSizeGalleryNote(family.slug, "20 ft × 10 ft", true));
   });
 
   it("a product WITH a photograph keeps its og:image unchanged", () => {

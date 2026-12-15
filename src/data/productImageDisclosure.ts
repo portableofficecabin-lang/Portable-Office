@@ -63,6 +63,13 @@ export const CONCEPT_VIEW_IMAGES: Readonly<Record<string, string>> = {
   "used-20ft-shipping-container-as-is-concept-door-end.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-12-04)",
   "used-20ft-shipping-container-as-is-concept-rear-wall.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-12-04)",
   "used-20ft-shipping-container-as-is-concept-interior-doors-open.webp": "OpenAI C2PA content credentials on the supplied original (created 2026-12-04)",
+  // Container Office 20 ft x 10 ft (POC-CO-20X10, #456): the owner confirmed in writing on 2026-12-13
+  // that these four are AI-generated images of our own 20 ft x 10 ft build; each website file carries
+  // the IPTC digital source type "trainedAlgorithmicMedia" in its XMP.
+  "container-office-20x10-concept-three-quarter.webp": "Owner's written confirmation of AI generation (2026-12-13); IPTC trainedAlgorithmicMedia in the file's XMP",
+  "container-office-20x10-concept-front.webp": "Owner's written confirmation of AI generation (2026-12-13); IPTC trainedAlgorithmicMedia in the file's XMP",
+  "container-office-20x10-concept-rear.webp": "Owner's written confirmation of AI generation (2026-12-13); IPTC trainedAlgorithmicMedia in the file's XMP",
+  "container-office-20x10-concept-roof.webp": "Owner's written confirmation of AI generation (2026-12-13); IPTC trainedAlgorithmicMedia in the file's XMP",
 };
 
 /** True when the image (by file basename) is a confirmed AI-generated concept view. */
@@ -187,8 +194,8 @@ export function isPhotoNoticeImage(imageUrl: string | null | undefined): boolean
  * MS steel container office sold; it leaves when a clean image of the right kind of unit is wired in.
  * POC-VIP-40 (id 41) LEFT this list on 2026-12-10: the owner withdrew the camera-photo requirement
  * ("i also use the ai images without logo or water mark"), and its five renders, lettering removed in
- * #438, are clean images of the unit sold. They stay labelled "Illustrative render"; nothing calls
- * them photographs.
+ * #438, are clean images of the unit sold. They stay badged "Reference image"; nothing calls them
+ * photographs.
  */
 const NO_EXACT_PRODUCT_PHOTO = new Set<string>(["10", "POC-CO-GEN"]);
 
@@ -209,4 +216,29 @@ export function imageFileBasename(imageUrl: string): string {
 /** The disclosure for a card image, by file basename, if one is recorded. */
 export function getCardImageDisclosure(imageUrl: string): ImageDisclosure | undefined {
   return imageUrl ? CARD_IMAGE_DISCLOSURE[imageFileBasename(imageUrl)] : undefined;
+}
+
+/**
+ * Card images that carry their label on every home Featured card, promotion-page hero and
+ * /marketplace promotion card showing them. The category and /products cards (ProductCard) and the
+ * home Featured cards (getImageBadge, productImageCaptions.ts) badge any image with a recorded label,
+ * but the promotion-page hero and the /marketplace promotion cards label nothing. The Security Cabin
+ * (id 26) keeps its image in the JSON-LD, og:image and the cart, so its card image is listed here,
+ * and those places show its "Reference image" label too (owner, 2026-12-10; badge name from
+ * 2026-12-08).
+ *
+ * The related-product tiles on product pages do NOT use this list: the owner kept them as they are,
+ * so a Merchant product page whose related tiles show the Security Cabin is unchanged (owner,
+ * 2026-12-10). No other image is listed, so no other product's card changes.
+ *
+ * Matched by the public path, not by file name: src/assets/products/ holds a different picture with
+ * the same file name (a render, captioned where it is used).
+ */
+const LABELLED_ON_EVERY_CARD = new Set<string>(["/images/products/security-cabin-residential-gate.webp"]);
+
+/** The label every card draws on this image when it is listed in LABELLED_ON_EVERY_CARD, else undefined. */
+export function getEveryCardImageLabel(imageUrl: string | null | undefined): string | undefined {
+  if (!imageUrl) return undefined;
+  const path = imageUrl.split(/[?#]/)[0].replace(/^https?:\/\/[^/]+/i, "");
+  return LABELLED_ON_EVERY_CARD.has(path) ? CARD_IMAGE_DISCLOSURE[imageFileBasename(path)]?.label : undefined;
 }

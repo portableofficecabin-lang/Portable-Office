@@ -163,6 +163,21 @@ export const productImageAltText: Record<string, string> = {
     "Reference image of a white and blue steel container office seen from above, showing its corrugated steel roof and corner lifting lugs",
   "container-office-4.webp":
     "Reference image of a finished container office interior with wood-grain wall and ceiling panels, wood-look flooring, ceiling fans and roller blinds",
+  // Container Office 20 ft x 10 ft (POC-CO-20X10): the owner confirmed on 2026-12-13 that these four
+  // images are AI-generated images of our own 20 ft x 10 ft build (CONCEPT_VIEW_IMAGES,
+  // productImageDisclosure.ts). Each file is that size's copy of container-office-3, -5, -2 or -1
+  // (same picture data; the three-quarter view since has safety grills drawn on its two visible
+  // windows) and carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Each alt
+  // says "Concept view" and names only what is visible plus the owner-confirmed size; the window
+  // material is left to the spec table.
+  "container-office-20x10-concept-three-quarter.webp":
+    "Concept view of our 20 ft × 10 ft white and blue steel container office, three-quarter view, with a steel door and two sliding windows with safety grills",
+  "container-office-20x10-concept-front.webp":
+    "Concept view of our 20 ft × 10 ft white and blue steel container office seen side-on, with a steel door between two sliding windows",
+  "container-office-20x10-concept-rear.webp":
+    "Concept view of our 20 ft × 10 ft white and blue steel container office from the rear corner, with one sliding window on its long side and a corrugated end wall",
+  "container-office-20x10-concept-roof.webp":
+    "Concept view of our 20 ft × 10 ft white and blue steel container office seen from above, showing its corrugated steel roof and corner lifting lugs",
   // The first version's 4:3 crops of two of them. No longer in the gallery; the files are kept so
   // URLs already crawled (og:image, JSON-LD) resolve.
   "container-office-cabin-exterior-example.webp":
@@ -232,6 +247,12 @@ export const productImageLabels: Record<string, string> = {
   "container-office-3.webp": REFERENCE_IMAGE_LABEL,
   "container-office-4.webp": REFERENCE_IMAGE_LABEL,
   "container-office-5.webp": REFERENCE_IMAGE_LABEL,
+  // Container Office 20 ft x 10 ft: AI-generated, owner-confirmed 2026-12-13 (see their alt text above
+  // and CONCEPT_VIEW_IMAGES in productImageDisclosure.ts).
+  "container-office-20x10-concept-three-quarter.webp": CONCEPT_VIEW_LABEL,
+  "container-office-20x10-concept-front.webp": CONCEPT_VIEW_LABEL,
+  "container-office-20x10-concept-rear.webp": CONCEPT_VIEW_LABEL,
+  "container-office-20x10-concept-roof.webp": CONCEPT_VIEW_LABEL,
   // Security Cabin (id 26) front, rear and roof views: confirmed AI-generated images (see their alt
   // text above and CONCEPT_VIEW_IMAGES in productImageDisclosure.ts).
   "security-cabin-front-elevation.webp": CONCEPT_VIEW_LABEL,
@@ -276,7 +297,7 @@ export const productGalleryNotes: Record<string, string> = {
   "container-cafe-restaurant":
     "The images on this page are concept views and reference images of container cafe designs, not photographs of a completed project.",
   "ms-container-office-cabin":
-    "Reference images. The cabin shown may differ in size, layout and finish from the 20 ft × 10 ft unit sold on this page; what the unit includes is set out in its specifications.",
+    "Reference photos. The cabin shown may differ in size and layout from the cabin we quote for you; its outside dimensions and fittings are confirmed in your written quotation.",
   "container-office":
     "Images marked “Reference image” show our steel container office construction, not the 25 ft × 14 ft unit sold on this page, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.",
   // Location shipping containers (ids 30–34), 2026-12-04 (#414): every image on these pages is a
@@ -300,7 +321,7 @@ export const productGalleryNotes: Record<string, string> = {
   // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
   // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
   "security-cabin":
-    "The cabin shown may differ in size, windows, fittings and finish from the 6 ft × 6 ft unit sold on this page; what the unit includes is set out in its specifications.",
+    "Your cabin’s size, windows, fittings and finish are confirmed in your written quotation.",
   // The images show a wood-finish door, grilled windows and office furniture; the priced build has
   // an MS flush door and aluminium sliding windows (see its specifications) and no furniture.
   "steel-portable-cabin":
@@ -326,14 +347,33 @@ export function getProductGalleryNote(slug: string): string | undefined {
  * slug. Those pages show the family gallery, so the parent page's note — which names the parent's
  * own size — would misstate the size on every other size page. Takes the size shown on the page.
  */
-const sizeGalleryNotes: Record<string, (sizeLabel: string) => string> = {
-  "container-office": (sizeLabel) =>
-    `Images marked “Reference image” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. What the unit includes is set out in its specifications.`,
+const sizeGalleryNotes: Record<
+  string,
+  (sizeLabel: string, imagesShowThisBuild: boolean, addition: string) => string
+> = {
+  "container-office": (sizeLabel, imagesShowThisBuild, addition) =>
+    imagesShowThisBuild
+      ? // The owner has confirmed this size's images are AI-generated images of its own build
+        // (SizeVariant.imagesShowThisBuild; each is captioned "Concept view" and carries the AI marker
+        // in its XMP). Confirmed as the build, never presented as photographs.
+        `Images captioned “Concept view” are AI-generated images of our ${sizeLabel} steel container office build, not photographs. ${addition}What the unit includes is set out in its specifications.`
+      : `Images marked “Reference image” show our steel container office construction, not a ${sizeLabel} unit, and may differ from it in size, layout and finish. ${addition}What the unit includes is set out in its specifications.`,
 };
 
-/** The visible gallery note for one standard-size page of a family, if the family has one. */
-export function getSizeGalleryNote(familySlug: string, sizeLabel: string): string | undefined {
-  return sizeGalleryNotes[familySlug]?.(sizeLabel);
+/**
+ * The visible gallery note for one standard-size page of a family, if the family has one.
+ * `imagesShowThisBuild` is SizeVariant.imagesShowThisBuild: true only where the owner has confirmed
+ * that the size's images show that size's own build. `addition` is SizeVariant.galleryNoteAddition:
+ * owner-approved sentence(s) placed before the closing "specifications" sentence.
+ */
+export function getSizeGalleryNote(
+  familySlug: string,
+  sizeLabel: string,
+  imagesShowThisBuild = false,
+  addition?: string,
+): string | undefined {
+  const extra = addition?.trim() ? `${addition.trim()} ` : "";
+  return sizeGalleryNotes[familySlug]?.(sizeLabel, imagesShowThisBuild, extra);
 }
 
 /**

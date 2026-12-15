@@ -10,11 +10,10 @@ import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
 import Link from "next/link";
 
 /**
- * Workmen Accommodation (id 39, POC-WA-G1) is SOLD ONLINE again from 2026-12-09 (owner) as one priced
- * configuration, a 60 ft × 24 ft G+1 block; the price and the cart buttons come from the buy box above
- * this content, so this page names no ₹ figure itself. The room and bed layout, fittings and
- * installation scope (including crane and stacking) are still set out in the written quotation.
- * Enquiry-only from 2026-12-08 (#431) to 2026-12-09. src/data/workmenAccommodation.test.ts guards this.
+ * Workmen Accommodation (id 39, POC-WA-G1) is ENQUIRY-ONLY (owner, 2026-12-08, #431): no record states
+ * what the former online price bought, so this page names no price and has no cart buttons. The
+ * dimensions, room and bed capacity, fittings and installation scope (including crane and stacking)
+ * are confirmed in the written quotation. src/data/workmenAccommodation.test.ts guards this.
  */
 export const WorkmenAccommodationContent = () => {
   const keyFeatures = [
@@ -99,10 +98,10 @@ export const WorkmenAccommodationContent = () => {
         </h2>
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-4 text-muted-foreground">
-            {/* What this page lists (#415's opening paragraph; priced configuration from 2026-12-09): the
-                figure itself is in the buy box, and the layout and scope are set by the written quotation. */}
+            {/* What this page lists (#415's opening paragraph, reworded for enquiry-only in #431): no
+                price, and the package is set by the written quotation. */}
             <p>
-              This page lists a 60 ft × 24 ft (2,880 sq ft built-up) G+1 (two-storey) workmen accommodation block built on a modular steel frame, at the fixed price shown above, inclusive of 18% GST. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are set out in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
+              This page lists G+1 (two-storey) workmen accommodation built on a modular steel frame, supplied on enquiry. The dimensions, room and bed capacity, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
               <Link href="/products/category/g1-workmen-accommodation" className="font-medium text-accent hover:underline">G+1 workmen accommodation</Link>{" "}
               and{" "}
               <Link href="/products/category/labour-colony" className="font-medium text-accent hover:underline">labour colony</Link>{" "}
@@ -454,7 +453,7 @@ export const WorkmenAccommodationContent = () => {
           Request a Quotation for Workmen Accommodation
         </h2>
         <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-6">
-          Send us your project address, estimated workforce by category, land availability and planned camp lifespan on WhatsApp or by phone. For the 60 ft × 24 ft G+1 block sold on this page, your written quotation sets out the room and bed layout, fittings and installation scope, including crane and stacking of the upper floor; any larger camp is quoted in full.
+          Send us your project address, estimated workforce by category, land availability and planned camp lifespan on WhatsApp or by phone. Your written quotation confirms the dimensions, room and bed capacity, fittings and installation scope, including crane and stacking of the upper floor.
         </p>
         <div className="flex flex-col items-center sm:flex-row gap-4 justify-center">
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 border-2 border-accent text-accent font-semibold px-6 py-3 rounded-full hover:bg-accent/10 transition-colors">

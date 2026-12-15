@@ -4,12 +4,15 @@ import {
   addBackups,
   applySavedRecord,
   detailsOnlyInCopy,
+  isNumberInUseError,
   matchStoredTotals,
+  numberConfirmed,
   quotationDocument,
   quotationFromColumns,
   quotationItemRows,
   quotationUserColumns,
   reconcileQuotations,
+  serverNumbers,
   type QuotationItemRow,
   type QuotationRow,
   type RemoteQuotation,
@@ -347,5 +350,56 @@ describe("backups", () => {
     const c = addBackups(b, [{ quotation: { ...q, notes: "different" }, reason: "r2" }], "2026-12-08T12:00:00Z");
     expect(c.map((x) => x.reason)).toEqual(["r2", "r1"]);
     expect(addBackups(c, [{ quotation: { ...q, notes: "third" }, reason: "r3" }], "2026-12-08T13:00:00Z", 2).map((x) => x.reason)).toEqual(["r3", "r2"]);
+  });
+});
+
+/* ---------- numbers given by the server (migration 20261210150000) ---------- */
+describe("quotation numbers confirmed by the server", () => {
+  it("serverNumbers: the row's and the document's number, trimmed, once each", () => {
+    const q = fullSale();
+    expect(serverNumbers(saved(q).row)).toEqual(["QTN-1425"]);
+    expect(serverNumbers(saved(q, { number: "QTN-1436" }).row)).toEqual(["QTN-1436", "QTN-1425"]);
+    expect(serverNumbers({ quotation_number: " PI-1001 ", document: null })).toEqual(["PI-1001"]);
+    expect(serverNumbers({ quotation_number: "", document: { quotation_number: "" } })).toEqual([]);
+  });
+
+  it("numberConfirmed: only a number the server holds for this document", () => {
+    const q = fullSale();
+    expect(numberConfirmed(q, { numbers: ["QTN-1425"] })).toBe(true);
+    expect(numberConfirmed({ quotation_number: " QTN-1425 " }, { numbers: ["QTN-1425"] })).toBe(true);
+    expect(numberConfirmed(q, { numbers: ["QTN-1436"] })).toBe(false);
+    expect(numberConfirmed(q, { base: "2026-12-08T11:00:00Z" })).toBe(false);
+    expect(numberConfirmed(q, undefined)).toBe(false);
+    expect(numberConfirmed({ quotation_number: "" }, { numbers: [""] })).toBe(false);
+  });
+
+  it("reconcile records the numbers each saved record holds; a quotation only in this browser has none", () => {
+    const a = fullSale();
+    const b = { ...fullSale(), id: "22222222-2222-4222-8222-222222222222", quotation_number: "" };
+    const moved = { ...fullSale(), id: "33333333-3333-4333-8333-333333333333", quotation_number: "QTN-1432" };
+    const r = reconcileQuotations([b], [saved(a), saved(moved, { number: "QTN-1437" })], {}, opts());
+    expect(r.states[a.id].numbers).toEqual(["QTN-1425"]);
+    expect(r.states[moved.id].numbers).toEqual(["QTN-1437", "QTN-1432"]);
+    expect(r.list.find((x) => x.id === moved.id)?.quotation_number).toBe("QTN-1432");
+    expect(numberConfirmed(r.list.find((x) => x.id === moved.id)!, r.states[moved.id])).toBe(true);
+    expect(r.states[b.id].numbers).toBeUndefined();
+    expect(r.push.map((x) => x.id)).toContain(b.id);
+  });
+
+  it("a pending edit keeps its state and gets the record's numbers; an older record without a document too", () => {
+    const q = fullSale();
+    const rec = saved(q);
+    const pending = reconcileQuotations([{ ...q, notes: "edited here" }], [rec], { [q.id]: { base: rec.row.updated_at, pending: true } }, opts());
+    expect(pending.states[q.id]).toEqual({ base: rec.row.updated_at, pending: true, numbers: ["QTN-1425"] });
+    const legacy = saved({ ...q, quotation_number: "QTN-1436" }, { document: false });
+    const other = reconcileQuotations([], [legacy], {}, opts());
+    expect(other.states[q.id].numbers).toEqual(["QTN-1436"]);
+  });
+
+  it("isNumberInUseError: the database's 23505 (number held by another document)", () => {
+    expect(isNumberInUseError({ code: "23505", message: "Number QTN-1438 is already used by another document." })).toBe(true);
+    expect(isNumberInUseError({ code: "PGRST204", message: "schema cache" })).toBe(false);
+    expect(isNumberInUseError(new Error("Failed to fetch"))).toBe(false);
+    expect(isNumberInUseError(null)).toBe(false);
   });
 });
