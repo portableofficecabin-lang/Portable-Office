@@ -103,6 +103,21 @@ export const productImageAltText: Record<string, string> = {
     "The full length of a two-storey prefab accommodation block seen from the front, with six rooms on each floor, an upper walkway with green steel railings and an external steel staircase at the left end",
   "workmen-accommodation-80x24-g1-dormitory.webp":
     "Dormitory inside a prefab accommodation block, with a row of single steel beds under sliding windows, panelled walls and an exposed steel roof frame with hanging lamps",
+  // 100 × 24 ft G+1 section of the same page (owner's three-size brief, 2026-12-14; images listed in
+  // workmenAccommodationSizes.ts BLOCK_100X24_SECTION_IMAGES). Treated as AI-generated: the end view has
+  // signed C2PA (Ideogram V_4_0, created 2026-12-09); the front, aerial and corridor files supplied by the
+  // owner carry no metadata, no original was found, and they show the same building and scene. Each
+  // served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as
+  // the 60 × 24 ft and 80 × 24 ft images: no label, no card entry, each alt names only what is visible
+  // (no size claim) and never calls it a photograph.
+  "workmen-accommodation-100x24-g1-front.webp":
+    "Two-storey prefab accommodation block seen from a front corner, with white insulated wall panels, windows on both floors, an upper walkway with dark steel railings along the long side and an external steel staircase at the right end",
+  "workmen-accommodation-100x24-g1-aerial.webp":
+    "Two-storey prefab accommodation block seen from above a front corner, with a dark sheet roof, white wall panels, windows on both floors, an upper walkway with steel railings along the long side and an external steel staircase at the right end",
+  "workmen-accommodation-100x24-g1-end.webp":
+    "Two-storey prefab accommodation block seen from the end wall, with an external steel staircase rising along the end to an upper walkway with steel railings on the long side",
+  "workmen-accommodation-100x24-g1-corridor.webp":
+    "Upper-floor corridor inside a prefab accommodation block, with sliding windows on the left and open sleeping rooms with steel bunk beds on the right",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",

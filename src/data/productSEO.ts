@@ -303,11 +303,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * owner's page copy 2026-12-13: the 60 × 24 ft G+1 block; owner's 80 × 24 ft copy 2026-12-13: the
    * 80 × 24 ft G+1 block on the same page). The keywords leave "labour colony" and "labour hutments" to
    * the pages that own them, and the 80 × 24 ft keyword says G+1, because the Labour Colony page (id 40)
-   * sells the 80 × 24 ft G+2 block (no keyword cannibalisation, owner rule 2026-11-05). */
+   * sells the 80 × 24 ft G+2 block (no keyword cannibalisation, owner rule 2026-11-05). Owner's
+   * three-size brief, 2026-12-14: the 100 × 24 ft G+1 block joins the page (title and keyword). */
   "39": {
-    title: "G+1 Workmen Accommodation: 60 × 24 ft and 80 × 24 ft",
+    title: "G+1 Workmen Accommodation: 60, 80 and 100 × 24 ft",
     description: "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
-    keywords: "60 x 24 ft workmen accommodation, 80 x 24 ft G+1 workmen accommodation, G+1 workmen accommodation, two-storey workmen accommodation, workmen accommodation block, worker housing India, modular dormitory building, construction site accommodation",
+    keywords: "60 x 24 ft workmen accommodation, 80 x 24 ft G+1 workmen accommodation, 100 x 24 ft G+1 workmen accommodation, G+1 workmen accommodation, two-storey workmen accommodation, workmen accommodation block, worker housing India, modular dormitory building, construction site accommodation",
   },
   "40": {
     title: "Labour Colony – Prefab Worker Accommodation",
