@@ -43,6 +43,7 @@ import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { COMPANY } from "@/lib/company";
 import { generateBreadcrumbSchema, generateFAQSchema, generatePromotionStructuredData } from "@/lib/seo/structured-data";
+import { visibleImageCaption } from "@/data/productImageDisclosure";
 
 export const revalidate = 3600; // 1 hour, same as the cities index
 
@@ -269,9 +270,9 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
           style={narrow ? { maxWidth: img.width } : undefined}
           loading="lazy"
         />
-        {img.caption && (
+        {visibleImageCaption(img.caption) && (
           <figcaption className="border-t px-4 py-2.5 text-center text-sm leading-relaxed text-muted-foreground">
-            {img.caption}
+            {visibleImageCaption(img.caption)}
           </figcaption>
         )}
       </figure>
@@ -463,9 +464,9 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
             style={heroNarrow ? { maxWidth: page.heroImage.width } : undefined}
           />
           {/* Optional visible caption, e.g. marking a render as a design option. Unset = no element. */}
-          {page.heroImage.caption && (
+          {visibleImageCaption(page.heroImage.caption) && (
             <figcaption className="border-t px-4 py-2.5 text-center text-sm leading-relaxed text-muted-foreground">
-              {page.heroImage.caption}
+              {visibleImageCaption(page.heroImage.caption)}
             </figcaption>
           )}
         </figure>
@@ -563,16 +564,22 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
                 className={`object-cover object-center${mc("transition-transform duration-1000 ease-out group-hover:scale-105")}`}
                 loading="lazy"
               />
-              <div
-                aria-hidden
-                className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 via-black/45 to-transparent"
-              />
+              {visibleImageCaption(page.featureImage.caption) && (
+                <div
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 via-black/45 to-transparent"
+                />
+              )}
             </div>
-            <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-              <p className="max-w-xl text-sm leading-relaxed text-white/95 sm:text-base">
-                {page.featureImage.caption}
-              </p>
-            </figcaption>
+            {/* With image labels off (owner 2026-12-15) the caption loses its label words; a caption
+                that was only a label leaves no figcaption and no scrim. */}
+            {visibleImageCaption(page.featureImage.caption) && (
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+                <p className="max-w-xl text-sm leading-relaxed text-white/95 sm:text-base">
+                  {visibleImageCaption(page.featureImage.caption)}
+                </p>
+              </figcaption>
+            )}
           </figure>
         )}
 
@@ -620,9 +627,11 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
                             className="h-auto w-full"
                             loading="lazy"
                           />
-                          <figcaption className="border-t px-4 py-2.5 text-sm leading-relaxed text-muted-foreground">
-                            {img.caption}
-                          </figcaption>
+                          {visibleImageCaption(img.caption) && (
+                            <figcaption className="border-t px-4 py-2.5 text-sm leading-relaxed text-muted-foreground">
+                              {visibleImageCaption(img.caption)}
+                            </figcaption>
+                          )}
                         </figure>
                       );
                     })}
@@ -679,9 +688,9 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
                   loading="lazy"
                 />
                 {/* Optional visible caption, e.g. marking a render as illustrative. Unset = no element. */}
-                {g.caption && (
+                {visibleImageCaption(g.caption) && (
                   <figcaption className="border-t px-3 py-2 text-sm leading-relaxed text-muted-foreground">
-                    {g.caption}
+                    {visibleImageCaption(g.caption)}
                   </figcaption>
                 )}
               </figure>
@@ -729,9 +738,9 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
                   loading="lazy"
                 />
                 {/* Optional visible caption, e.g. marking a render as illustrative. Unset = no element. */}
-                {page.interiorImage.caption && (
+                {visibleImageCaption(page.interiorImage.caption) && (
                   <figcaption className="border-t px-4 py-2.5 text-center text-sm leading-relaxed text-muted-foreground">
-                    {page.interiorImage.caption}
+                    {visibleImageCaption(page.interiorImage.caption)}
                   </figcaption>
                 )}
               </figure>
