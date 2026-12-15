@@ -743,7 +743,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     id: "36", sku: "POC-CC-GUIDE", basePrice: 280000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Cargo Containers",
     feedTitle: "Cargo Container Corten & Mild Steel for Freight & Storage | Portable Office Cabin",
-    size: "20ft / 40ft / 40ft HC", material: "Corten (ASTM A588) / MS (IS 2062)", bestFor: "Freight & Storage",
+    size: "20ft / 40ft / 40ft HC", material: "Corten Steel / Mild Steel", bestFor: "Freight & Storage",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {

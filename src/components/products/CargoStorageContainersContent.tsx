@@ -286,7 +286,7 @@ export function CargoStorageContainersContent() {
         <div className="grid md:grid-cols-2 gap-8 mb-8">
           <OptimizedImage
             src={resolveImageUrl(cargoStorageISO)}
-            alt="ISO certified cargo storage container ready for conversion at Portable Office Cabin yard Bengaluru"
+            alt="Cargo storage container ready for conversion at Portable Office Cabin yard Bengaluru"
             className="rounded-xl"
             aspectRatio="square"
           />

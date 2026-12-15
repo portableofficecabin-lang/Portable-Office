@@ -94,9 +94,9 @@ describe("redirected product URLs (src/data/redirectedProducts.ts)", () => {
     }
   });
 
-  it("the legacy /product/<old> route goes straight to the target page", () => {
+  it("the legacy /product/<old> route goes straight to the target page", async () => {
     for (const [from, to] of Object.entries(REDIRECTED_PRODUCT_SLUGS)) {
-      const res = legacyProductRoute(new Request(`https://portableofficecabin.com/product/${from}`), { params: { slug: [from] } });
+      const res = await legacyProductRoute(new Request(`https://portableofficecabin.com/product/${from}`), { params: Promise.resolve({ slug: [from] }) });
       expect({ from, status: res.status, location: res.headers.get("location") }).toEqual({
         from,
         status: 301,

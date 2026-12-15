@@ -69,9 +69,9 @@ describe("D4 product URL renames", () => {
     }
   });
 
-  it("the legacy /product/<old> route goes straight to the renamed page", () => {
+  it("the legacy /product/<old> route goes straight to the renamed page", async () => {
     for (const r of PRODUCT_SLUG_RENAMES) {
-      const res = legacyProductRoute(new Request(`https://portableofficecabin.com/product/${r.from}`), { params: { slug: [r.from] } });
+      const res = await legacyProductRoute(new Request(`https://portableofficecabin.com/product/${r.from}`), { params: Promise.resolve({ slug: [r.from] }) });
       expect({ from: r.from, status: res.status, location: res.headers.get("location") }).toEqual({
         from: r.from,
         status: 301,

@@ -129,7 +129,7 @@ export function LabourHutmentsStaffAccommodationContent() {
             {
               icon: Shield,
               title: "Structural System",
-              desc: "Heavy-duty modular steel framing (3–5mm sections). 40–50mm PUF/EPS insulated panels providing thermal insulation from -5°C to 50°C. GI/PPGI roofing with weather resistant specifications.",
+              desc: "Heavy-duty modular steel framing (3–5mm sections). 40–60mm PUF/EPS insulated panels providing thermal insulation from -5°C to 50°C. GI/PPGI roofing with weather resistant specifications.",
             },
             {
               icon: Settings,
@@ -139,7 +139,7 @@ export function LabourHutmentsStaffAccommodationContent() {
             {
               icon: Zap,
               title: "Safety & Comfort",
-              desc: "Fire-retardant panel options (BS 476 Class 1). Concealed FRLS wiring in PVC conduits. Cross-ventilation with MS grill windows and mosquito nets. Provisions for air coolers or split ACs in staff blocks.",
+              desc: "Fire-retardant panel options. Concealed FRLS wiring in PVC conduits. Cross-ventilation with MS grill windows and mosquito nets. Provisions for air coolers or split ACs in staff blocks.",
             },
           ].map((feature) => (
             <div key={feature.title} className="bg-card rounded-xl p-6 shadow-card border border-border">
@@ -211,7 +211,7 @@ export function LabourHutmentsStaffAccommodationContent() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li className="flex items-start gap-2"><Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />Non-slip chequered plate flooring</li>
               <li className="flex items-start gap-2"><Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />Glow-in-the-dark emergency signage</li>
-              <li className="flex items-start gap-2"><Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />Fire extinguishers, smoke detectors, Zone V earthquake compliant</li>
+              <li className="flex items-start gap-2"><Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />Fire extinguishers and smoke detectors</li>
             </ul>
           </div>
         </div>

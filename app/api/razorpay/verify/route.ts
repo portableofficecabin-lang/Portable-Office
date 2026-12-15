@@ -119,7 +119,7 @@ export async function POST(request: Request) {
   });
 
   if (!genuine) {
-    console.error(`[razorpay/verify] SIGNATURE MISMATCH for order ${orderId} (user ${user.id})`);
+    console.error(`[razorpay/verify] SIGNATURE MISMATCH for order ${orderId} (user ${user?.id ?? "guest"})`);
     return NextResponse.json({ error: "Payment could not be verified." }, { status: 400 });
   }
 

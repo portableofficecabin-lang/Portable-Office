@@ -67,7 +67,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
           {[
-            { icon: Calendar, title: "Dispatch Window", desc: "Dispatched within 7–15 working days of order confirmation" },
+            { icon: Calendar, title: "Dispatch Window", desc: "Dispatched within 7–10 working days of order confirmation" },
             { icon: ArrowRightLeft, title: "Easy Relocation", desc: "Minimal disassembly between project sites" },
             /* Purchasable SKU: "per sq ft pricing" is a rate-based framing that contradicts the
                fixed checkout price — the offer branch keeps the argument, drops the rate model. */
@@ -103,7 +103,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
               <tr className="bg-muted/30">
                 <td className="px-6 py-3 text-sm text-foreground">Container office</td>
                 <td className="px-6 py-3 text-sm text-muted-foreground">20-40 m²</td>
-                <td className="px-6 py-3 text-sm text-accent font-semibold">Dispatched within 7–15 working days</td>
+                <td className="px-6 py-3 text-sm text-accent font-semibold">Dispatched within 7–10 working days</td>
               </tr>
               <tr>
                 <td className="px-6 py-3 text-sm text-foreground">Conventional construction</td>
@@ -149,7 +149,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
           {[
             "Corten steel shell for corrosion resistance",
             "MS framing for internal structure",
-            "Insulation options: PUF (40-50mm) or rockwool for fire resistance",
+            "Insulation options: PUF, or rockwool for fire resistance",
             "Marine-grade plywood flooring",
             "External PU paint suitable for coastal regions like Chennai and Mumbai",
           ].map((item, idx) => (
@@ -253,7 +253,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
             </h3>
             <div className="space-y-2">
               {[
-                "Wall and roof insulation: 40-50mm PUF or rockwool panels for noise and heat reduction in 40+°C Indian summers",
+                "Wall and roof insulation: PUF or rockwool panels for noise and heat reduction in 40+°C Indian summers",
                 "Doors: Secure main door with industrial lock, optional glazed door for executive versions",
                 "Windows: Powder-coated aluminum windows with safety grills and mosquito mesh",
               ].map((item, idx) => (
@@ -547,7 +547,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
         <div className="grid sm:grid-cols-3 gap-4 mb-8">
           {[
             { step: "1", title: "Design Finalization", desc: "Layout approval and specification confirmation" },
-            { step: "2", title: "Fabrication & Fit-Out", desc: "Standard units bought online are dispatched within 7–15 working days; custom fit-outs follow your written quotation" },
+            { step: "2", title: "Fabrication & Fit-Out", desc: "Standard units bought online are dispatched within 7–10 working days; custom fit-outs follow your written quotation" },
             { step: "3", title: "Transport & Placement", desc: "1–10 working days in transit by delivery zone; placement depends on site access" },
           ].map((item) => (
             <div key={item.step} className="bg-accent/5 border border-accent/15 rounded-xl p-5 text-center">
@@ -781,7 +781,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
             },
             {
               q: "How is temperature controlled inside during peak summer?",
-              a: "We install 40-50mm PUF insulation on walls and roof, reducing heat transfer significantly. Combined with appropriately sized AC (1.5 ton for 20 ft, 2 ton for 40 ft), interior temperatures remain comfortable even when external temperatures exceed 45°C.",
+              a: "Walls and roof are insulated, reducing heat transfer significantly. Combined with appropriately sized AC (1.5 ton for 20 ft, 2 ton for 40 ft), interior temperatures remain comfortable even when external temperatures exceed 45°C.",
             },
             {
               q: "Can we move the container after one project to another city?",

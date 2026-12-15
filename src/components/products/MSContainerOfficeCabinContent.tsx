@@ -130,7 +130,7 @@ const faqs = [
   {
     question: "How fast can an MS container office cabin be delivered?",
     answer: sellsOnline
-      ? "Standard sizes bought online are dispatched within 7–15 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Larger custom layouts or multi-cabin complexes follow the timeline in your written quotation."
+      ? "Standard sizes bought online are dispatched within 7–10 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Larger custom layouts or multi-cabin complexes follow the timeline in your written quotation."
       : "The dispatch date is confirmed in your written quotation, together with the size, fittings and price. Larger custom layouts or multi-cabin complexes follow the timeline in that quotation.",
   },
   {
@@ -350,7 +350,7 @@ export function MSContainerOfficeCabinContent() {
           <div className="space-y-3">
             {[
               sellsOnline
-                ? "Standard sizes bought online dispatched within 7–15 working days"
+                ? "Standard sizes bought online dispatched within 7–10 working days"
                 : "Dispatch date confirmed in your written quotation",
               "Flatbed truck transport with hydra crane unloading at site",
               "Level ground or PCC support blocks recommended before arrival",

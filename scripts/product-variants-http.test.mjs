@@ -4,8 +4,14 @@
  *
  * Run against a running build:
  *     npm run build && npm start
- *     node scripts/product-variants-http.test.mjs --base http://localhost:3000
+ *     npm run variants:http -- --base http://localhost:3000
  * (defaults to https://portableofficecabin.com)
+ *
+ * The npm script loads tsx, because the expectations come from the SEARCH GATE in
+ * src/data/productFamilies.ts (variantIsSearchEligible): a size is indexable, in the sitemap,
+ * in ProductGroup.hasVariant and carries its own Product node ONLY while that gate is open.
+ * The gate is read from this checkout, so test a build of the SAME commit (for production,
+ * a checkout of the commit /api/build-info reports).
  *
  * This is the half that scripts/product-variants.test.ts cannot prove: that the RAW SERVER
  * HTML — the first HTTP response, before any JavaScript runs — actually contains everything
@@ -134,7 +140,36 @@ function renderedMarkup(html) {
   return html.replace(/<script[\s\S]*?<\/script>/gi, "");
 }
 
-console.log(`Product size variants — live HTTP test against ${BASE}\n`);
+/**
+ * THE SEARCH GATE — which sizes may appear in search, read from the data the site renders
+ * from, never re-typed here. A WITHHELD size (no owner-confirmed price, or its page not yet
+ * approved as complete) is by design: `noindex, follow`, self-canonical, no Product node of
+ * its own, absent from ProductGroup.hasVariant and absent from the sitemap. An ELIGIBLE size
+ * is the opposite on every one of those. Asserting "indexable" for every published size was
+ * the stale expectation of issue #90 (60 false failures).
+ */
+let SEARCH_ELIGIBLE;
+try {
+  const families = await import("../src/data/productFamilies.ts");
+  const family = families.getFamilyBySlug(FAMILY);
+  if (!family) throw new Error(`no product family "${FAMILY}" in src/data/productFamilies.ts`);
+  SEARCH_ELIGIBLE = new Set(
+    family.variants.filter((v) => families.variantIsSearchEligible(family, v)).map((v) => v.sizeSlug),
+  );
+} catch (err) {
+  console.error(
+    `Cannot read the search gate from src/data/productFamilies.ts (${err.message}).\n` +
+      "Run through the npm script, which loads tsx:  npm run variants:http -- --base <origin>",
+  );
+  process.exit(2);
+}
+const isSearchEligible = (sizeSlug) => SEARCH_ELIGIBLE.has(sizeSlug);
+
+console.log(`Product size variants — live HTTP test against ${BASE}`);
+console.log(
+  `Search gate (src/data/productFamilies.ts): eligible ${[...SEARCH_ELIGIBLE].join(", ") || "none"}; ` +
+    `withheld ${SIZES.filter((s) => !isSearchEligible(s)).join(", ") || "none"}\n`,
+);
 
 /* ══════════════════════════════════════════════════════════════════════════════════════
  * 1-2. Every published size is 200. Every invalid size is a REAL 404.
@@ -203,7 +238,16 @@ for (const size of SIZES) {
     (pages[size].html.match(/rel="canonical"/gi) || []).length === 1,
     `${path}: exactly ONE canonical tag`,
   );
-  ok(!robotsOf(pages[size].html).includes("noindex"), `${path}: not noindex`);
+  const robots = robotsOf(pages[size].html);
+  if (isSearchEligible(size)) {
+    ok(!robots.includes("noindex"), `${path}: search-eligible ⇒ not noindex (got "${robots}")`);
+  } else {
+    // Withheld: kept out of the index, but `follow` so it still passes equity to its family.
+    ok(
+      /\bnoindex\b/.test(robots) && /\bfollow\b/.test(robots) && !/\bnofollow\b/.test(robots),
+      `${path}: withheld ⇒ noindex, follow (got "${robots}")`,
+    );
+  }
 }
 {
   const parent = await get(`/products/${FAMILY}`);
@@ -259,20 +303,26 @@ for (const size of SIZES) {
   ok(/<img[^>]+src="[^"]+"/i.test(html), `${path}: a main image is present in the server HTML`);
 
   /* GALLERY NOTE: only the 20 ft x 10 ft has owner-confirmed images of its own build (owner,
-   * 2026-12-13; SizeVariant.imagesShowThisBuild): AI-generated, captioned "Concept view". Its note
-   * says so and never calls them photographs; every other size's note says the images are not that
-   * size. */
+   * 2026-12-13; SizeVariant.imagesShowThisBuild). Every other size's note says the images are not
+   * that size.
+   * No image labels (owner, 2026-12-15, #462: "i dont want any label below the picture"): no
+   * picture carries a "Concept view" caption, and visibleImageCaption() drops the label sentence
+   * from the note before it is shown. The data payload in the <script> blocks still holds the
+   * unfiltered note, so these checks read renderedMarkup(), what a visitor sees; on the raw HTML
+   * a label check would pass on text nobody is shown. */
   const sizeText = `${l} ft × ${w} ft`;
+  const shown = renderedMarkup(html);
+  const shownText = shown.replace(/<[^>]+>/g, " ");
   if (size === "20x10-ft") {
+    ok(!shown.includes(">Concept view</p>"), `${path}: no "Concept view" caption under the gallery`);
     ok(
-      html.includes(`Images captioned “Concept view” are AI-generated images of our ${sizeText} steel container office build, not photographs`),
-      `${path}: gallery note says the images are AI-generated concept views of our ${sizeText} build`,
+      !/Images captioned|Concept view|AI-generated|not photographs/i.test(shownText),
+      `${path}: the visible page carries no image-label wording`,
     );
-    ok(html.includes(">Concept view</p>"), `${path}: the first image is captioned "Concept view" under the gallery`);
     // Owner, 2026-12-13: the main view shows the grills; the other views omit them, so the note says so.
     ok(
-      html.includes("not photographs. Safety grills are included as standard. Some concept views may omit them. What the unit includes"),
-      `${path}: gallery note says safety grills are standard and some concept views may omit them`,
+      shown.includes("Safety grills are included as standard. Some views may omit them. What the unit includes"),
+      `${path}: gallery note says safety grills are standard and some views may omit them`,
     );
     ok(html.includes("container-office-20x10-concept-three-quarter.webp"), `${path}: serves its own concept-view files`);
     ok(html.includes("25 mm glass wool, 50 kg/m³ density, on the walls and ceiling"), `${path}: names the included insulation`);
@@ -284,7 +334,7 @@ for (const size of SIZES) {
     ok(html.includes("split AC provision"), `${path}: says "split AC provision"`);
     ok(!/split-AC/i.test(html), `${path}: no hyphenated "split-AC"`);
   } else {
-    ok(html.includes(`not a ${sizeText} unit`), `${path}: gallery note says the images are not a ${sizeText} unit`);
+    ok(shown.includes(`not a ${sizeText} unit`), `${path}: gallery note says the images are not a ${sizeText} unit`);
   }
 
   const priced = /data-variant-price="(\d+)"/.exec(html);
@@ -448,8 +498,13 @@ for (const size of SIZES) {
   const groups = nodes.filter((n) => n["@type"] === "ProductGroup");
   const productNodes = nodes.filter((n) => n["@type"] === "Product");
 
+  const eligible = isSearchEligible(size);
   ok(groups.length === 1, `${path}: exactly ONE ProductGroup node (got ${groups.length})`);
-  ok(productNodes.length === 1, `${path}: exactly ONE Product node — no conflicting duplicate`);
+  if (eligible) {
+    ok(productNodes.length === 1, `${path}: exactly ONE Product node — no conflicting duplicate`);
+  } else {
+    ok(productNodes.length === 0, `${path}: withheld ⇒ NO Product node of its own (got ${productNodes.length})`);
+  }
   ok(groups[0]?.productGroupID === "POC-CO", `${path}: productGroupID is the family's stable id`);
   ok(
     Array.isArray(groups[0]?.variesBy) && groups[0].variesBy.includes("https://schema.org/size"),
@@ -457,26 +512,28 @@ for (const size of SIZES) {
   );
 
   const product = productNodes[0] ?? {};
-  ok(product.size === plain, `${path}: Product.size is the SELECTED size (got ${product.size})`);
-  ok(product.sku === `POC-CO-${l}X${w}`, `${path}: Product.sku is the variant SKU`);
-  ok(product.url?.endsWith(path), `${path}: Product.url is the variant canonical`);
-  ok(
-    product.isVariantOf?.["@id"] === groups[0]?.["@id"],
-    `${path}: isVariantOf points at the ProductGroup @id on this very page`,
-  );
+  if (eligible) {
+    ok(product.size === plain, `${path}: Product.size is the SELECTED size (got ${product.size})`);
+    ok(product.sku === `POC-CO-${l}X${w}`, `${path}: Product.sku is the variant SKU`);
+    ok(product.url?.endsWith(path), `${path}: Product.url is the variant canonical`);
+    ok(
+      product.isVariantOf?.["@id"] === groups[0]?.["@id"],
+      `${path}: isVariantOf points at the ProductGroup @id on this very page`,
+    );
+  }
   ok(!product.aggregateRating, `${path}: no fabricated aggregateRating`);
   ok(!product.review, `${path}: no fabricated reviews`);
   ok(!product.gtin && !product.gtin13, `${path}: no fabricated GTIN`);
   ok(!Array.isArray(product.offers), `${path}: no AggregateOffer / offer array on a size page`);
 
   const visible = /data-variant-price="(\d+)"/.exec(html)?.[1];
-  if (visible) {
+  if (visible && eligible) {
     ok(product.offers?.price === `${Number(visible).toFixed(2)}`, `${path}: JSON-LD price == visible price`);
     ok(product.offers?.priceCurrency === "INR", `${path}: priceCurrency INR`);
     ok(product.offers?.url?.endsWith(path), `${path}: offer URL == the selected size URL`);
     ok(!!product.offers?.availability, `${path}: offer availability stated`);
   } else {
-    ok(!product.offers, `${path}: unpriced ⇒ NO Offer in the JSON-LD`);
+    ok(!product.offers, `${path}: unpriced or withheld ⇒ NO Offer in the JSON-LD`);
   }
 
   const crumbs = nodes.find((n) => n["@type"] === "BreadcrumbList");
@@ -486,8 +543,9 @@ for (const size of SIZES) {
     `${path}: breadcrumb ends on the selected size`,
   );
 
-  /* CRAWLABLE SIBLING REFERENCES — the group must point at every other size's canonical URL,
-   * absolute, so a crawler landing on any one page can reach the whole ladder. */
+  /* CRAWLABLE SIBLING REFERENCES — the group must point at every SEARCH-ELIGIBLE size's
+   * canonical URL, absolute, so a crawler landing on any one page can reach the whole indexable
+   * ladder — and at no withheld size, which would hand Google a noindexed variant. */
   const hasVariant = groups[0]?.hasVariant ?? [];
   ok(hasVariant.length > 0, `${path}: ProductGroup.hasVariant references the other sizes`);
   ok(
@@ -495,16 +553,14 @@ for (const size of SIZES) {
     `${path}: every hasVariant reference is an absolute URL`,
   );
   for (const sibling of SIZES) {
-    ok(
-      hasVariant.some((v) => v.url?.endsWith(`/products/${FAMILY}/${sibling}`)),
-      `${path}: hasVariant references ${sibling}`,
-    );
+    const referenced = hasVariant.some((v) => v.url?.endsWith(`/products/${FAMILY}/${sibling}`));
+    if (isSearchEligible(sibling)) ok(referenced, `${path}: hasVariant references ${sibling}`);
+    else ok(!referenced, `${path}: hasVariant does NOT reference the withheld ${sibling}`);
   }
-  for (const { target } of PARENT_RENDERED) {
-    ok(
-      hasVariant.some((v) => v.url?.endsWith(target)),
-      `${path}: hasVariant references the parent-served size at ${target}`,
-    );
+  for (const { slug, target } of PARENT_RENDERED) {
+    const referenced = hasVariant.some((v) => v.url?.endsWith(target));
+    if (isSearchEligible(slug)) ok(referenced, `${path}: hasVariant references the parent-served size at ${target}`);
+    else ok(!referenced, `${path}: hasVariant does NOT reference the withheld parent-served size at ${target}`);
   }
   ok(
     !hasVariant.some((v) => v.url?.includes("20x12")),
@@ -607,7 +663,8 @@ section("18. Sitemap");
   for (const size of SIZES) {
     const url = `https://portableofficecabin.com/products/${FAMILY}/${size}`;
     const count = xml.split(url).length - 1;
-    ok(count >= 1, `sitemap lists ${size}`);
+    if (isSearchEligible(size)) ok(count >= 1, `sitemap lists ${size}`);
+    else ok(count === 0, `sitemap omits the withheld ${size} (found ${count})`);
   }
   const parentLoc = `<loc>https://portableofficecabin.com/products/${FAMILY}</loc>`;
   ok(xml.includes(parentLoc), "sitemap still lists the family parent");
