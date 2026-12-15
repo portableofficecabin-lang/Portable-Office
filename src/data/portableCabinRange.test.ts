@@ -33,15 +33,16 @@ const RANGE_CATEGORIES = [
 ];
 
 describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () => {
-  it("shows the 22 models of the five groups on the current catalogue", () => {
+  it("shows the 23 models of the five groups on the current catalogue", () => {
     // 23 until 2026-12-08: Steel Portable Cabin had its own card; its URL now 301s to MS Portable Cabin.
-    expect(models.length).toBe(22);
+    // 22 until 2026-12-15: the Compact Workforce Site package (enquiry only) joined Worker Accommodation.
+    expect(models.length).toBe(23);
     expect(Object.fromEntries(RANGE_GROUPS.map((g) => [g.label, models.filter((m) => m.group === g.id).length]))).toEqual({
       "Office & Site": 12,
       Security: 2,
       Shops: 2,
       Toilets: 1,
-      "Worker Accommodation": 5,
+      "Worker Accommodation": 6,
     });
   });
 
@@ -58,7 +59,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     const groupOf = (sku: string) => models.find((m) => m.sku === sku)?.group;
     expect(groupOf("POC-PSC-1010")).toBe("shops");
     expect(groupOf("POC-CCR-CUSTOM")).toBe("shops");
-    for (const sku of ["POC-PC-40BH", "POC-LH-STAFF", "POC-LH-WORKER", "POC-WA-G1", "POC-LC-PREFAB"]) {
+    for (const sku of ["POC-PC-40BH", "POC-LH-STAFF", "POC-LH-WORKER", "POC-WA-G1", "POC-LC-PREFAB", "POC-CWS"]) {
       expect({ sku, group: groupOf(sku) }).toEqual({ sku, group: "worker-accommodation" });
     }
     expect(groupOf("POC-SC-6GD")).toBe("security");
@@ -124,7 +125,8 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       expect({ sku: m.sku, price: m.price }).toEqual({ sku: m.sku, price: expected });
     }
     // Security Cabin and Workmen Accommodation are enquiry-only again from 2026-12-10 (package unconfirmed).
-    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM", "POC-WA-G1"]);
+    // The Compact Workforce Site package is enquiry-only from its launch (owner, 2026-12-15).
+    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM", "POC-CWS", "POC-WA-G1"]);
   });
 
   it("names, sizes and builds come from the commerce record, and each card links to the model's existing page", () => {

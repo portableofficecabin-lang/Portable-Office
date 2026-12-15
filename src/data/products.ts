@@ -2301,6 +2301,67 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * COMPACT WORKFORCE SITE (owner's page copy and images, 2026-12-15). A package of three
+     * prefabricated buildings planned around one site layout: a 60 × 24 ft G+1 sleeping block from the
+     * Workmen Accommodation range (id 39), a 30 × 10 ft dining unit and a 24 × 12 ft washroom unit.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
+     * JSON-LD offer, no Merchant feed item). The owner approved showing ONE GST-inclusive base package
+     * price as page content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under G+1
+     * Workmen Accommodation with the sleeping block it is built around, so it also joins Worker
+     * Accommodation in the portable cabin range (portableCabinRange.ts). Id 50, not 49: 49 is the
+     * Standalone Sleeping Cabin on its own unmerged branch. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "50",
+    sku: "POC-CWS",
+    name: "Compact Workforce Site",
+    slug: "compact-workforce-site",
+    category: "G+1 Workmen Accommodation",
+    categorySlug: "g1-workmen-accommodation",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "Bring sleeping rooms, dining and washrooms together in three prefabricated buildings planned around one site layout. The package suits projects setting up accommodation for their first crew, with the building positions, pedestrian routes and utility connections planned before delivery.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 60 × 24 ft G+1 sleeping block, a 30 × 10 ft dining unit and a 24 × 12 ft washroom unit, planned around one site layout and supplied on enquiry.",
+    // Only what the owner's copy states. "Dimensions" in the first label: the page's "Size:" line shows
+    // the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "60 × 24 ft G+1 sleeping block, 30 × 10 ft dining unit and 24 × 12 ft washroom unit" },
+      { label: "Buildings", value: "Three prefabricated buildings planned around one site layout" },
+      { label: "G+1 Sleeping Block", value: "Two-storey accommodation from the Workmen Accommodation range" },
+      { label: "Dining Unit", value: "Separate dining space with a serving hatch, wash points and a floor drain" },
+      { label: "Washroom Unit", value: "WCs, bathing points and urinals with internal plumbing and grouped connection points" },
+      { label: "Site Area", value: "Around 6,000 sq ft of level ground for initial planning; the final footprint depends on the plot shape, access and space needed between buildings" },
+      { label: "Site Layout", value: "Supplied with your quotation: the three building footprints, staircase position, pedestrian route, utility connection points and unloading side" },
+      { label: "Included in the Base Package", value: "The three buildings, including their specified internal wiring, plumbing and fittings" },
+      { label: "Quoted Separately", value: "Foundations, water tanks, septic or sewer connections, external water, drainage and power connections, kitchen appliances, loose furniture, transport, unloading and installation" },
+    ],
+    features: [
+      "Three prefabricated buildings planned around one site layout",
+      "60 × 24 ft G+1 sleeping block from the Workmen Accommodation range",
+      "30 × 10 ft dining unit with a serving hatch, wash points and a floor drain",
+      "24 × 12 ft washroom unit with WCs, bathing points and urinals",
+      "A pedestrian path connects the sleeping block’s staircase to the washroom and dining units",
+      "Site layout supplied with your quotation, so your team can coordinate bases and external services before delivery",
+      "The layout can allow for a second sleeping block if your workforce grows",
+    ],
+    // The owner's three views in the owner's numbering (2026-12-15): aerial (named in the owner's copy),
+    // the sleeping block's rear wall, and a ground-level view of all three buildings. All three are
+    // AI-generated (ChatGPT gpt-image, signed C2PA in each original); each served file carries the IPTC
+    // digital source type in its XMP. No visible label, caption or gallery note (owner: "All 3, no
+    // note"); alts in productImageCaptions.ts. They are wider than 4:3, so the gallery shows them whole
+    // ("contain", productGalleryFit).
+    images: [
+      "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
+      "/images/products/compact-workforce-site/compact-workforce-site-sleeping-block-rear.webp",
+      "/images/products/compact-workforce-site/compact-workforce-site-front.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
