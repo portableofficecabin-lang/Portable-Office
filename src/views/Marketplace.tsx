@@ -6,7 +6,7 @@ import { Layout } from "@/components/layout/Layout";
 import { PageHero } from "@/components/layout/PageHero";
 import { ArrowRight, MapPin } from "lucide-react";
 import { seoPromotions } from "@/data/seoPromotions";
-import { getEveryCardImageLabel } from "@/data/productImageDisclosure";
+import { getEveryCardImageLabel, visibleImageLabel } from "@/data/productImageDisclosure";
 
 export function MarketplacePage() {
   return (
@@ -59,9 +59,9 @@ export function MarketplacePage() {
                     </span>
                   </div>
                   {/* The Security Cabin's card image is labelled wherever it is shown (productImageDisclosure.ts). */}
-                  {getEveryCardImageLabel(promo.imageUrl) && (
+                  {visibleImageLabel(getEveryCardImageLabel(promo.imageUrl)) && (
                     <span className="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                      {getEveryCardImageLabel(promo.imageUrl)}
+                      {visibleImageLabel(getEveryCardImageLabel(promo.imageUrl))}
                     </span>
                   )}
                 </div>

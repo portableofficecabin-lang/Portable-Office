@@ -11,7 +11,7 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { useCart } from "@/contexts/CartContext";
 import { COMPANY } from "@/lib/company";
-import { getCardImageDisclosure } from "@/data/productImageDisclosure";
+import { getCardImageDisclosure, visibleImageLabel } from "@/data/productImageDisclosure";
 
 interface ProductCardProps {
   product: Product;
@@ -34,6 +34,8 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
   // Accurate alt text and, for an image that is not a photograph of the unit, a visible "Reference
   // image" or "Concept view" badge (productImageDisclosure.ts).
   const imageDisclosure = getCardImageDisclosure(productImage);
+  // The visible badge (none while image labels are off, owner 2026-12-15); the alt text is unchanged.
+  const imageLabel = visibleImageLabel(imageDisclosure?.label);
 
   // Same commerce catalog, same isPurchasable() gate as the product page and the JSON-LD, so
   // the card price is the identical GST-inclusive integer the product page shows. Quote-only
@@ -92,9 +94,9 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
               {purchasable ? "Available to Order" : "Made to Order"}
             </span>
           )}
-          {imageDisclosure?.label && (
+          {imageLabel && (
             <span className="relative z-10 ml-auto rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-              {imageDisclosure.label}
+              {imageLabel}
             </span>
           )}
         </div>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { generateGeoAlt, generateImageTitle } from "@/utils/imageGeoTagging";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
+import { visibleImageCaption } from "@/data/productImageDisclosure";
 
 interface OptimizedImageProps {
   /** A URL, or a static import (StaticImageData), whose width/height enable next/image on auto-height slots. */
@@ -77,7 +78,9 @@ export function OptimizedImage({
   const resolvedSrc = resolveImageUrl(src);
   // Auto geo-tag alt and title for image SEO
   const geoAlt = geoTag ? generateGeoAlt(alt) : alt;
-  const imgTitle = title || (geoTag ? generateImageTitle(alt, productName) : undefined);
+  // The title is the hover tooltip ON the picture, so it drops any "Concept view" / "Reference image"
+  // wording while image labels are off (owner 2026-12-15); the alt text is not changed.
+  const imgTitle = visibleImageCaption(title || (geoTag ? generateImageTitle(alt, productName) : undefined));
 
   // Two-stage graceful degradation so a real, existing file is NEVER shown as
   // "Image unavailable":

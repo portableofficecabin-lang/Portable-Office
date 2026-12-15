@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { getProductBuyerGuide } from "./productBuyerGuides";
+import { REFERENCE_IMAGE_LABEL, visibleImageLabel } from "./productImageDisclosure";
 
 /**
  * Security cabins (Search Console phase, 2026-11-27): both model pages point to the category, which
@@ -17,14 +18,19 @@ describe("security cabin pages", () => {
     expect(content).toMatch(/href="\/products\/category\/security-cabins"[^>]*>\s*security cabins\s*<\/Link>/);
   });
 
-  it("its content images are captioned as reference images with no location claim", () => {
+  it("its content images keep reference-image alts with no location claim; no caption while image labels are off", () => {
     const alts = [...content.matchAll(/alt="([^"]+)"/g)].map((m) => m[1]);
     expect(alts.length).toBe(2);
     for (const alt of alts) {
       expect(alt.startsWith("Reference image of ")).toBe(true);
       expect(/Bangalore|India/.test(alt)).toBe(false);
     }
-    expect((content.match(/<figcaption[^>]*>Reference image<\/figcaption>/g) ?? []).length).toBe(2);
+    // Both "Reference image" captions stay in the code behind the image-label switch, which has been
+    // off since the owner's 2026-12-15 request ("i dont want any label below the picture").
+    const gated = /visibleImageLabel\(REFERENCE_IMAGE_LABEL\) && \(\s*<figcaption[^>]*>\{REFERENCE_IMAGE_LABEL\}<\/figcaption>/g;
+    expect((content.match(gated) ?? []).length).toBe(2);
+    expect(content).not.toMatch(/<figcaption[^>]*>Reference image<\/figcaption>/);
+    expect(visibleImageLabel(REFERENCE_IMAGE_LABEL)).toBeUndefined();
     expect(content).not.toMatch(/Illustrative/);
   });
 
