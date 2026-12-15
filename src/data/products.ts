@@ -2311,6 +2311,68 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * STANDALONE SLEEPING CABIN (owner's page copy and images, 2026-12-15). A single-room sleeping
+     * cabin in two sizes, 20 × 10 ft (4–6 people) and 30 × 10 ft (6–8 people) with optional bunks.
+     * ENQUIRY-ONLY: the owner chose "Request a Site Quote" to start with, so productCommerce.ts has
+     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved
+     * showing both GST-inclusive base prices as page content only (quoteOnlyPriceOptions.ts); no price is
+     * stored here. Filed under Portable Cabins like the 40ft Bunkhouse and the Labour Hutments, and
+     * grouped with them under Worker Accommodation in the portable cabin range (portableCabinRange.ts).
+     * Appended last, so every existing product keeps its position in the array.
+     */
+    id: "49",
+    sku: "POC-SSC",
+    name: "Standalone Sleeping Cabin",
+    slug: "standalone-sleeping-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A single-room, insulated sleeping cabin for small crews at construction sites, farms, pumping stations and other project locations. Choose the 20 × 10 ft model for 4–6 people or the 30 × 10 ft model for 6–8 people. Bunk and locker layouts can be quoted to suit your crew.",
+    shortDescription:
+      "A single-room, insulated sleeping cabin in two sizes: 20 × 10 ft for 4–6 people or 30 × 10 ft for 6–8 people with optional bunks, supplied on enquiry. Bunks and lockers are quoted separately.",
+    // Only what the owner's copy states. "Dimensions" in the first label: the page's "Size:" line shows
+    // the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "20 × 10 ft or 30 × 10 ft" },
+      { label: "Floor Area", value: "200 sq ft (20 × 10 ft) or 300 sq ft (30 × 10 ft)" },
+      { label: "Sleeps with Optional Bunks", value: "4–6 people (20 × 10 ft) or 6–8 people (30 × 10 ft)" },
+      { label: "Layout", value: "One sleeping room; bunk and locker layouts are quoted to suit your crew" },
+      { label: "Frame", value: "MS frame" },
+      { label: "Walls", value: "Insulated sandwich panels" },
+      { label: "Roof", value: "Sloped sheet roof" },
+      { label: "Floor", value: "Cement board with a vinyl finish" },
+      { label: "Door", value: "Lockable steel door" },
+      { label: "Windows", value: "Mesh-screened windows" },
+      { label: "Electrical", value: "Fan, LED lights, sockets and an MCB distribution board" },
+      { label: "Bunks & Lockers", value: "Optional and quoted separately; they can be fitted at the factory" },
+      { label: "Toilet", value: "Not included: use existing site washrooms or request a separate portable toilet cabin" },
+      { label: "Delivery & Placement", value: "Transport, unloading, placement and any base preparation are confirmed separately for your site" },
+    ],
+    features: [
+      "20 × 10 ft model for 4–6 people or 30 × 10 ft model for 6–8 people with optional bunks",
+      "A single sleeping room for small crews at construction sites, farms, pumping stations and other project locations",
+      "MS frame, insulated sandwich-panel walls, a sloped sheet roof and a cement-board floor with a vinyl finish",
+      "Lockable steel door, mesh-screened windows, a fan, LED lights, sockets and an MCB distribution board as standard",
+      "The 30 × 10 ft cabin adds a third bay for another bunk or a small table",
+      "Bunks and lockers are quoted separately and can be fitted at the factory",
+      "Transport, unloading, placement and any base preparation are confirmed for your site",
+    ],
+    // The owner's image order (2026-12-15): front corner, full side, bunk-and-locker interior. The owner's
+    // fourth view (floor plans) was not supplied. All three are AI-generated (ChatGPT gpt-image, signed
+    // C2PA in each original); each served file carries the IPTC digital source type in its XMP. Shown one
+    // at a time with alt text and no visible caption or label (owner); alts in productImageCaptions.ts.
+    // The images are 2:1, so the gallery shows them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
+      "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-side.webp",
+      "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-interior.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

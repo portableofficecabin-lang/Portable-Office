@@ -111,6 +111,11 @@ export const productImages: Record<string, string | StaticImageData> = {
   "47": "/images/products/container-cafe-restaurant/container-cafe-restaurant-kitchen.webp",
   "POC-CCR-CUSTOM": "/images/products/container-cafe-restaurant/container-cafe-restaurant-kitchen.webp",
   "container-cafe-restaurant": "/images/products/container-cafe-restaurant/container-cafe-restaurant-kitchen.webp",
+  // Standalone Sleeping Cabin — the front-corner view. Must stay identical to products.ts images[0]
+  // so the card, the product page and the OG image all show the same primary view. Never fed.
+  "49": "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
+  "POC-SSC": "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
+  "standalone-sleeping-cabin": "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",

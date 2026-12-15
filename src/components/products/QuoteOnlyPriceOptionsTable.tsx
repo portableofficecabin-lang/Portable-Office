@@ -1,10 +1,12 @@
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import {
+  isSingleStorey,
   optionAreaPerFloorSqFt,
   optionGrossAreaSqFt,
   optionLabel,
   type QuoteOnlyPriceOptions,
 } from "@/data/quoteOnlyPriceOptions";
+import { SingleStoreyPriceOptionsTable } from "@/components/products/SingleStoreyPriceOptionsTable";
 
 /**
  * The owner's comparison table for a quote-only product with owner-set price options
@@ -22,8 +24,12 @@ import {
  *     selector brief, 2026-12-15), where the selector shows the selected size's price beside the gallery.
  *
  * Display only: no Add to Cart, no button, no JSON-LD offer, no Merchant feed item.
+ *
+ * A product whose options are all single-storey (the Standalone Sleeping Cabin) gets the single-storey
+ * form instead (SingleStoreyPriceOptionsTable.tsx); the markup below is unchanged for the G+1 options.
  */
 export function QuoteOnlyPriceOptionsTable({ priceOptions }: { priceOptions: QuoteOnlyPriceOptions }) {
+  if (isSingleStorey(priceOptions)) return <SingleStoreyPriceOptionsTable priceOptions={priceOptions} />;
   return (
     <>
       <table className="w-full text-left text-sm">

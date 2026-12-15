@@ -55,6 +55,8 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner decision (2026-10-20): the Portable Cabins line ("Construction site offices, security
   // cabins…") misdescribed the shop cabin.
   "portable-shop-cabin": "Retail shops, kiosks and ticket counters",
+  // Owner's page copy (2026-12-15): the Portable Cabins line would misdescribe a sleeping cabin.
+  "standalone-sleeping-cabin": "Sleeping rooms for small crews at construction sites, farms, pumping stations and other project locations",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */

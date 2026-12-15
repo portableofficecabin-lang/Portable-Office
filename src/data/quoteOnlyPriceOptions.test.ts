@@ -36,8 +36,9 @@ const NOTE =
   "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.";
 
 describe("quote-only price options", () => {
-  it("are set for Workmen Accommodation only", () => {
-    expect(skusWithQuoteOnlyPriceOptions()).toEqual([SKU]);
+  it("are set for Workmen Accommodation and the Standalone Sleeping Cabin only", () => {
+    // The Standalone Sleeping Cabin's options: owner's page copy, 2026-12-15 (standaloneSleepingCabin.test.ts).
+    expect(skusWithQuoteOnlyPriceOptions()).toEqual([SKU, "POC-SSC"]);
   });
 
   it("show the owner's options: the 40 × 24 ft without a price, then three with their approved GST-inclusive base prices", () => {
