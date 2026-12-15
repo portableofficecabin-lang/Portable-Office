@@ -97,23 +97,23 @@ const PREPARE = [
 const VIEWS: { src: string; alt: string; caption: string }[] = [
   {
     src: "/images/products/portable-shop-cabin/portable-shop-cabin-front-three-quarter.webp",
-    alt: "Illustrative render of a 10 ft × 10 ft portable shop cabin with a glazed display front, a lockable entrance door and a glazed side",
-    caption: "Illustrative render — the glazed display front and lockable entrance door.",
+    alt: "Reference image of a 10 ft × 10 ft portable shop cabin with a glazed display front, a lockable entrance door and a glazed side",
+    caption: "Reference image — the glazed display front and lockable entrance door.",
   },
   {
     src: "/images/products/portable-shop-cabin/portable-shop-cabin-glazed-side.webp",
-    alt: "Illustrative render of the portable shop cabin's glazed side, with display shelving visible inside",
-    caption: "Illustrative render — the glazed side. Shelves and stock are shown for illustration and are not in the price.",
+    alt: "Reference image of the portable shop cabin's glazed side, with display shelving visible inside",
+    caption: "Reference image — the glazed side. Shelves and stock are shown for illustration and are not in the price.",
   },
   {
     src: "/images/products/portable-shop-cabin/portable-shop-cabin-overhead.webp",
-    alt: "Illustrative render of the portable shop cabin from above, showing the roof, glazed front and entrance door",
-    caption: "Illustrative render — the cabin from above, showing the roof and entrance.",
+    alt: "Reference image of the portable shop cabin from above, showing the roof, glazed front and entrance door",
+    caption: "Reference image — the cabin from above, showing the roof and entrance.",
   },
   {
     src: "/images/products/portable-shop-cabin/portable-shop-cabin-rear-wall.webp",
-    alt: "Illustrative render of the portable shop cabin's solid rear wall, standing on corner blocks",
-    caption: "Illustrative render — the solid rear wall, standing on corner blocks.",
+    alt: "Reference image of the portable shop cabin's solid rear wall, standing on corner blocks",
+    caption: "Reference image — the solid rear wall, standing on corner blocks.",
   },
 ];
 

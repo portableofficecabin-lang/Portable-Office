@@ -7,7 +7,7 @@ import { getProductBuyerGuide } from "./productBuyerGuides";
 /**
  * Security cabins (Search Console phase, 2026-11-27): both model pages point to the category, which
  * owns "security cabin(s)"; /products/security-cabin gains a WhatsApp action; its two content images
- * are generated illustrations and say so, without a location claim.
+ * have no recorded source, so each is captioned "Reference image", without a location claim.
  */
 const content = readFileSync(join(process.cwd(), "src/components/products/SecurityCabinContent.tsx"), "utf8");
 
@@ -17,14 +17,15 @@ describe("security cabin pages", () => {
     expect(content).toMatch(/href="\/products\/category\/security-cabins"[^>]*>\s*security cabins\s*<\/Link>/);
   });
 
-  it("its content images are captioned as illustrations with no location claim", () => {
+  it("its content images are captioned as reference images with no location claim", () => {
     const alts = [...content.matchAll(/alt="([^"]+)"/g)].map((m) => m[1]);
     expect(alts.length).toBe(2);
     for (const alt of alts) {
-      expect(alt.startsWith("Illustrative render")).toBe(true);
+      expect(alt.startsWith("Reference image of ")).toBe(true);
       expect(/Bangalore|India/.test(alt)).toBe(false);
     }
-    expect((content.match(/<figcaption[^>]*>Illustrative render<\/figcaption>/g) ?? []).length).toBe(2);
+    expect((content.match(/<figcaption[^>]*>Reference image<\/figcaption>/g) ?? []).length).toBe(2);
+    expect(content).not.toMatch(/Illustrative/);
   });
 
   it("the Guard Security Cabin guide links the category", () => {

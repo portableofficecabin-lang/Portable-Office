@@ -16,7 +16,7 @@ interface ProductGalleryProps {
   /** Per-image alt/title, aligned by index with galleryImages. Overrides the
    *  generic alt/title for that image when present (per-image descriptive SEO).
    *  `label` is an optional short visible tag printed on the image while it is shown
-   *  (e.g. "Illustrative example"); unset = no element. */
+   *  (e.g. "Reference image" or "Concept view"); unset = no element. */
   imageMeta?: { alt: string; title: string; label?: string }[];
   featured?: boolean;
   inStock?: boolean;
@@ -111,7 +111,7 @@ export function ProductGallery({
   /* A confirmed AI-generated image ("Concept view") is captioned in small text UNDER the main frame
    * instead of badged over the picture (owner, 2026-12-11). Its alt text still opens "Concept view
    * of …" and the served file keeps its AI metadata; only the visible label moves. Every other
-   * label ("Illustrative render", "Illustrative example", …) keeps its on-image badge, so those
+   * label ("Reference image", …) keeps its on-image badge, so those
    * galleries render exactly as before. */
   const activeLabel = imageMeta?.[index]?.label;
   const activeCaption = activeLabel === CONCEPT_VIEW_LABEL ? activeLabel : undefined;

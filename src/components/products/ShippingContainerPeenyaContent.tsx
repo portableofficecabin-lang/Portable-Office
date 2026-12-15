@@ -123,14 +123,14 @@ export function ShippingContainerPeenyaContent() {
       <section className="grid md:grid-cols-2 gap-6">
         <OptimizedImage
           src={peenyaIndustrial}
-          alt="Illustrative example of a weathered grey shipping container standing in front of a warehouse loading dock"
-          title="Illustrative example: grey shipping container at a warehouse loading dock"
+          alt="Reference image of a weathered grey shipping container standing in front of a warehouse loading dock"
+          title="Reference image: grey shipping container at a warehouse loading dock"
           className="w-full rounded-xl shadow-lg"
         />
         <OptimizedImage
           src={peenyaYard}
-          alt="Illustrative example of a dark blue shipping container with its cargo doors closed, in a port yard under red cranes"
-          title="Illustrative example: dark blue shipping container in a port yard"
+          alt="Reference image of a dark blue shipping container with its cargo doors closed, in a port yard under red cranes"
+          title="Reference image: dark blue shipping container in a port yard"
           className="w-full rounded-xl shadow-lg"
         />
       </section>
@@ -199,8 +199,8 @@ export function ShippingContainerPeenyaContent() {
           </div>
           <OptimizedImage
             src={peenyaStorage}
-            alt="Illustrative example of a blue shipping container with its cargo doors closed, in front of stacked containers"
-            title="Illustrative example: blue shipping container in front of stacked containers"
+            alt="Reference image of a blue shipping container with its cargo doors closed, in front of stacked containers"
+            title="Reference image: blue shipping container in front of stacked containers"
             className="w-full rounded-xl shadow-lg"
           />
         </div>
@@ -278,8 +278,8 @@ export function ShippingContainerPeenyaContent() {
           </div>
           <OptimizedImage
             src={peenyaPort}
-            alt="Illustrative example of an orange shipping container with blank side panels, at a port quay"
-            title="Illustrative example: orange shipping container at a port quay"
+            alt="Reference image of an orange shipping container with blank side panels, at a port quay"
+            title="Reference image: orange shipping container at a port quay"
             className="w-full rounded-xl shadow-lg"
           />
         </div>
@@ -306,8 +306,8 @@ export function ShippingContainerPeenyaContent() {
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <OptimizedImage
             src={peenyaOffice}
-            alt="Illustrative example of a light blue shipping container with its cargo doors closed, in a port yard"
-            title="Illustrative example: light blue shipping container in a port yard"
+            alt="Reference image of a light blue shipping container with its cargo doors closed, in a port yard"
+            title="Reference image: light blue shipping container in a port yard"
             className="w-full rounded-xl shadow-lg"
           />
           <div className="prose prose-lg max-w-none text-muted-foreground space-y-4">

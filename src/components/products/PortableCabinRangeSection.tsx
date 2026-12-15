@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 
 import type { Product } from "@/data/products";
 import { portableCabinRangeModels } from "@/data/portableCabinRange";
-import { EXAMPLE_LABEL } from "@/data/productImageDisclosure";
+import { CONCEPT_VIEW_LABEL, REFERENCE_IMAGE_LABEL } from "@/data/productImageDisclosure";
 import { PortableCabinRange } from "@/components/products/PortableCabinRange";
 
 const linkClass =
@@ -26,8 +26,9 @@ export function PortableCabinRangeSection({ products }: { products: Product[] })
         Every model below shows its GST-inclusive price, the same figure you will see on its product page, in
         the cart and at checkout, or &ldquo;Request a quote&rdquo; where it is built to your brief. Transport and
         optional installation are calculated at checkout from your delivery PIN code. Images marked
-        &ldquo;{EXAMPLE_LABEL}&rdquo; are renders or show a different configuration, not the unit sold. Open a
-        model for its full specification table and gallery.
+        &ldquo;{CONCEPT_VIEW_LABEL}&rdquo; are AI-generated, and images marked &ldquo;{REFERENCE_IMAGE_LABEL}&rdquo;
+        have an unverified source or show a different configuration: neither is a verified photograph of
+        the unit sold. Open a model for its full specification table and gallery.
       </p>
 
       <PortableCabinRange models={models} />

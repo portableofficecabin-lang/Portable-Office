@@ -602,12 +602,14 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(xml).not.toContain("workmen-accommodation-100x24-g1-");
   });
 
-  it("keeps the earlier inline renders in the kept sections labelled as illustrative renders", () => {
+  // Badge rule (owner, 2026-12-08): no source file or AI record is on file for the earlier renders, so
+  // they are "Reference image" (not "Concept view", and no longer "Illustrative render").
+  it("keeps the earlier inline renders in the kept sections labelled as reference images", () => {
     // The previous gallery image is no longer in this gallery; its file and alt stay for the Madurai page.
-    expect(productImageAltText["workmen-accommodation-g1-main.webp"]).toMatch(/^Illustrative render of /);
+    expect(productImageAltText["workmen-accommodation-g1-main.webp"]).toMatch(/^Reference image of /);
     const alts = [...pageSource.matchAll(/alt="([^"]+)"/g)].map((x) => x[1]);
     expect(alts.length).toBe(4);
-    for (const alt of alts) expect(alt).toMatch(/^Illustrative render of /);
+    for (const alt of alts) expect(alt).toMatch(/^Reference image of /);
   });
 
   it("is listed without a price on the G+1 category page and the cabin range, and the category copy says so", () => {

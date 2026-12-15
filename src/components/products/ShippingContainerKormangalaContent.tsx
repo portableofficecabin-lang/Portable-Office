@@ -56,7 +56,7 @@ export function ShippingContainerKormangalaContent() {
           />
         </div>
         <figcaption className="text-sm text-muted-foreground">
-          Illustrative images of container delivery and conversions. Conversions are quoted separately from this unit.
+          Reference images of container delivery and conversions. Conversions are quoted separately from this unit.
         </figcaption>
       </figure>
 

@@ -76,8 +76,8 @@ export function ShippingContainerSIPCOTContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(sipcotYard)}
-            alt="Illustrative example of a dark blue shipping container with its cargo doors closed, resting on timber blocks"
-            title="Illustrative example: dark blue shipping container on timber blocks"
+            alt="Reference image of a dark blue shipping container with its cargo doors closed, resting on timber blocks"
+            title="Reference image: dark blue shipping container on timber blocks"
             productName="Shipping Container in SIPCOT"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -86,8 +86,8 @@ export function ShippingContainerSIPCOTContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(sipcotPort)}
-            alt="Illustrative example of a blue shipping container with its cargo doors closed, in a port yard with cranes behind"
-            title="Illustrative example: blue shipping container in a port yard"
+            alt="Reference image of a blue shipping container with its cargo doors closed, in a port yard with cranes behind"
+            title="Reference image: blue shipping container in a port yard"
             productName="Shipping Container in SIPCOT"
             className="w-full h-auto"
             aspectRatio="4/3"
@@ -96,8 +96,8 @@ export function ShippingContainerSIPCOTContent() {
         <div className="rounded-xl overflow-hidden">
           <OptimizedImage
             src={resolveImageUrl(sipcotOpen)}
-            alt="Illustrative example of a blue shipping container with its end open, showing a white-painted empty interior"
-            title="Illustrative example: blue shipping container with its end open"
+            alt="Reference image of a blue shipping container with its end open, showing a white-painted empty interior"
+            title="Reference image: blue shipping container with its end open"
             productName="Shipping Container in SIPCOT"
             className="w-full h-auto"
             aspectRatio="4/3"
