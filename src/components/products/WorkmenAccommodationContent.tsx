@@ -10,6 +10,7 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
 import {
   BLOCK_100X24_SECTION_IMAGES,
+  BLOCK_40X24_SECTION_IMAGES,
   BLOCK_80X24_SECTION_IMAGES,
   blockLabel,
   formatSqFt,
@@ -23,7 +24,8 @@ import { quoteOnlyPriceOption, quoteOnlyPriceOptions } from "@/data/quoteOnlyPri
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import Link from "next/link";
 
-/** The three blocks the page lists; each section's figures are computed from them. */
+/** The four blocks the page lists; each section's figures are computed from them. */
+const BLOCK_40 = workmenBlockSize("40x24-g1");
 const BLOCK_60 = workmenBlockSize("60x24-g1");
 const BLOCK_80 = workmenBlockSize("80x24-g1");
 const BLOCK_100 = workmenBlockSize("100x24-g1");
@@ -37,10 +39,13 @@ const BLOCK_100 = workmenBlockSize("100x24-g1");
 const WORKMEN_ID = "39";
 const PRICE_OPTIONS = quoteOnlyPriceOptions(getCommerce(WORKMEN_ID)?.sku, isPurchasable(WORKMEN_ID));
 
-/** A size's GST-inclusive base building price, followed immediately by the owner's note. */
+/**
+ * A size's GST-inclusive base building price, followed immediately by the owner's note. Nothing for a
+ * size listed without a price (the 40 × 24 ft block: "Request a Site Quote" instead, owner 2026-12-15).
+ */
 const SizePrice = ({ blockId }: { blockId: string }) => {
   const option = quoteOnlyPriceOption(PRICE_OPTIONS, blockId);
-  if (!PRICE_OPTIONS || !option) return null;
+  if (!PRICE_OPTIONS || !option || option.basePrice === undefined) return null;
   return (
     <div className="bg-muted rounded-xl p-5 sm:p-6 mt-6" data-size-price={blockId}>
       <div className="text-sm font-medium text-muted-foreground">Base price including GST</div>
@@ -88,6 +93,11 @@ const SiteQuoteButton = ({ blockId }: { blockId: string }) => (
  * and 100 × 24 ft sections in that order, each with its price, the owner's note and a
  * "Request a Site Quote" button; the 100 × 24 ft copy and two FAQs as the owner wrote them; the
  * Labour Colony product page (80 × 24 ft G+2) linked once.
+ *
+ * Owner's 40 × 24 ft copy, 2026-12-15: "Add the row and section before the 60 × 24 ft option". The
+ * 40 × 24 ft G+1 sleeping block is the first row of the comparison table, with "Request a Site Quote" in
+ * its price column (no price), and the first size section here, with its own images (no visible label),
+ * no price, and its own "Request a Site Quote" button; its two FAQs lead the FAQ list.
  */
 export const WorkmenAccommodationContent = () => {
   const keyFeatures = [
@@ -153,12 +163,25 @@ export const WorkmenAccommodationContent = () => {
   ];
 
   /**
-   * The owner's two 60 × 24 ft FAQs (2026-12-13) first, then the owner's two 80 × 24 ft FAQs (same day;
-   * their figures are computed from the size table), then the owner's two 100 × 24 ft FAQs (2026-12-14),
-   * then the page's earlier FAQs. The Labour Colony product page is linked once, from the G+2 FAQ
-   * (owner, 2026-12-14: "Link to it once for buyers who need three storeys").
+   * The owner's two 40 × 24 ft FAQs (2026-12-15) first, as its section leads the sizes, then the owner's
+   * two 60 × 24 ft FAQs (2026-12-13), then the owner's two 80 × 24 ft FAQs (same day; their figures are
+   * computed from the size table), then the owner's two 100 × 24 ft FAQs (2026-12-14), then the page's
+   * earlier FAQs. The Labour Colony product page is linked once, from the G+2 FAQ (owner, 2026-12-14:
+   * "Link to it once for buyers who need three storeys").
    */
   const faqs: { q: string; a: ReactNode }[] = [
+    {
+      q: "Which option should I choose if I need a kitchen or store in the same building?",
+      a: (
+        <>
+          Choose the <strong className="font-semibold text-foreground">60 × 24 ft G+1</strong> if you want sleeping rooms, dining and storage under one roof. The 40 ft block is designed around sleeping rooms on both floors.
+        </>
+      ),
+    },
+    {
+      q: "Can I add this block to an existing site?",
+      a: "Yes. It can serve an additional crew using your existing shared facilities. We’ll review the proposed location, prepared base, power connection and crane access when planning the installation.",
+    },
     { q: "Can both floors be used for sleeping rooms?", a: "Yes. If your site already has a kitchen, dining area and storage, both floors can be planned as dormitories. We’ll confirm the room and bed layout in your quotation." },
     {
       q: "When should I choose the 80 × 24 ft G+2 block?",
@@ -212,6 +235,67 @@ export const WorkmenAccommodationContent = () => {
       {/* The owner's comparison table (2026-12-14) is in the price box at the top of the page
           (ProductDetailServer.tsx, from quoteOnlyPriceOptions.ts), with its note, the base package and
           the gross-area note; each of its rows links to the size section below. */}
+
+      {/* ── Owner's 40 × 24 ft copy, 2026-12-15: "Add the row and section before the 60 × 24 ft option".
+          The owner's copy as written; the figures are computed from the size table. Its row in the
+          comparison table shows "Request a Site Quote" in the price column (owner), so this section shows
+          no price. Its "best suited for" line, from the owner's table row, is here, as for the 80 × 24 ft
+          block, and its two FAQs lead the FAQ list below. The images are treated as AI-generated and carry
+          no visible label (owner); their alts are in productImageCaptions.ts. ── */}
+      <section id="workmen-accommodation-40x24-g1" aria-labelledby="workmen-accommodation-40x24-g1-heading">
+        <h2 id="workmen-accommodation-40x24-g1-heading" className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">
+          40 × 24 ft G+1 Workmen Accommodation
+        </h2>
+        <div className="space-y-4 text-muted-foreground">
+          <p>
+            The 40 × 24 ft G+1 is our compact two-storey sleeping block. Both floors are dedicated to sleeping rooms, giving you{" "}
+            <strong className="font-semibold text-foreground">{formatSqFt(totalGrossAreaSqFt(BLOCK_40))} of gross floor area</strong> on a{" "}
+            <strong className="font-semibold text-foreground">{formatSqFt(grossAreaPerFloorSqFt(BLOCK_40))} building footprint</strong>. It suits sites that already have a canteen, washrooms and a site office, or projects that need additional rooms as a new crew arrives.
+          </p>
+          <p>
+            <strong className="font-semibold text-foreground">Best suited for:</strong> a compact, sleeping-only block for sites with existing dining, toilets and bathing facilities.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4 mt-6">
+          {/* 3:2, as supplied (a 4:3 crop would cut the staircase from the front views). The first
+              exterior view spans both columns, then two rows of two. */}
+          {BLOCK_40X24_SECTION_IMAGES.map((src, i) => (
+            <OptimizedImage
+              key={src}
+              src={src}
+              alt={getImageAltText(src) ?? ""}
+              className={i === 0 ? "rounded-xl sm:col-span-2" : "rounded-xl"}
+              aspectRatio="3/2"
+              sizes={i === 0 ? "(max-width: 1280px) 100vw, 1280px" : "(max-width: 640px) 100vw, 50vw"}
+            />
+          ))}
+        </div>
+
+        <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
+          Floor layout and fittings
+        </h3>
+        <p className="text-muted-foreground">
+          Sleeping rooms open onto covered walkways. An external steel staircase at one end gives direct access to the upper floor. Rooms are fitted at the factory with mesh-screened windows, lockable doors, fans, lights and sockets. Workers use the site’s existing toilets and bathing facilities or a separate washroom block nearby.
+        </p>
+
+        <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
+          Construction and installation
+        </h3>
+        <p className="text-muted-foreground">
+          The block is factory-built in sections using a modular steel frame, insulated sandwich panels and a sloped sheet roof. The modules are placed on a prepared base, with the upper floor stacked by crane. If the project changes, the modular sections can be dismantled and relocated.
+        </p>
+
+        <div className="bg-muted/30 rounded-2xl p-6 sm:p-10 mt-8">
+          <h3 className="font-display font-semibold text-foreground text-lg mb-4">
+            Request a site quote
+          </h3>
+          <p className="text-muted-foreground mb-6">
+            <strong className="font-semibold text-foreground">Share your crew headcount, available plot dimensions and delivery PIN code.</strong>{" "}
+            We’ll check how the block fits alongside your existing facilities. Your written quotation will confirm the room and bed layout, fittings, freight, crane and installation scope.
+          </p>
+          <SiteQuoteButton blockId="40x24-g1" />
+        </div>
+      </section>
 
       {/* ── Owner's page copy, 2026-12-13: the 60 × 24 ft G+1 block (its images are the product
           gallery at the top of the page); the 2026-12-14 brief presents it as the compact block. ── */}
@@ -407,8 +491,8 @@ export const WorkmenAccommodationContent = () => {
         </div>
       </section>
 
-      {/* FAQ: the owner's questions first (two each for the 60, 80 and 100 × 24 ft blocks), then the
-          page's earlier ones (owner, 2026-12-13/14). */}
+      {/* FAQ: the owner's questions first (two each for the 40, 60, 80 and 100 × 24 ft blocks), then the
+          page's earlier ones (owner, 2026-12-13/14/15). */}
       <section id="faq">
         <h2 className="text-2xl font-display font-bold text-foreground mb-6">
           Frequently asked questions
@@ -436,11 +520,12 @@ export const WorkmenAccommodationContent = () => {
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-4 text-muted-foreground">
             {/* What this page lists (#415's opening paragraph, reworded for enquiry-only in #431, for the
-                owner's 60 × 24 ft and 80 × 24 ft blocks on 2026-12-13 and for the 100 × 24 ft block on
-                2026-12-14). The base building prices are in the comparison table and each size section
-                above; the room and bed layout, fittings and installation are set by the written quotation. */}
+                owner's 60 × 24 ft and 80 × 24 ft blocks on 2026-12-13, for the 100 × 24 ft block on
+                2026-12-14 and for the 40 × 24 ft block on 2026-12-15). The base building prices are in the
+                comparison table and the priced size sections above (the 40 × 24 ft block is quoted by
+                site); the room and bed layout, fittings and installation are set by the written quotation. */}
             <p>
-              This page lists 60 × 24 ft, 80 × 24 ft and 100 × 24 ft G+1 (two-storey) workmen accommodation blocks built on a steel frame, supplied on enquiry. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
+              This page lists 40 × 24 ft, 60 × 24 ft, 80 × 24 ft and 100 × 24 ft G+1 (two-storey) workmen accommodation blocks built on a steel frame, supplied on enquiry. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
               <Link href="/products/category/g1-workmen-accommodation" className="font-medium text-accent hover:underline">G+1 workmen accommodation</Link>{" "}
               and{" "}
               <Link href="/products/category/labour-colony" className="font-medium text-accent hover:underline">labour colony</Link>{" "}

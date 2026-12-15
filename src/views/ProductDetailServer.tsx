@@ -667,7 +667,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                    price including GST), the owner's note directly below it, and what the base package
                    includes, stated once. Each row links to that option's own section further down,
                    which repeats its price with the same note and holds its "Request a Site Quote"
-                   button. On phones each row stacks as label/value pairs, so nothing scrolls sideways.
+                   button; an option without a price shows "Request a Site Quote" in the price column.
+                   On phones each row stacks as label/value pairs, so nothing scrolls sideways.
                    Display only: there is no Add to Cart, the JSON-LD carries no offer and the product
                    stays out of the Merchant feed, because freight, unloading and stacking still need a
                    quotation for the site. */
@@ -700,22 +701,42 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                           {[
                             { label: "Gross area per floor", value: `${optionAreaPerFloorSqFt(option).toLocaleString("en-IN")} sq ft`, price: false },
                             { label: "Total gross floor area", value: `${optionGrossAreaSqFt(option).toLocaleString("en-IN")} sq ft`, price: false },
-                            { label: "Base price including GST", value: formatINR(sellPrice(option.basePrice)), price: true },
+                            {
+                              label: "Base price including GST",
+                              value: option.basePrice === undefined ? undefined : formatINR(sellPrice(option.basePrice)),
+                              price: true,
+                            },
                           ].map((cell) => (
                             <td
                               key={cell.label}
                               className="flex items-baseline justify-between gap-4 py-0.5 sm:table-cell sm:px-3 sm:py-3 sm:text-right sm:last:pr-0"
                             >
                               <span className="text-muted-foreground sm:hidden">{cell.label}</span>
-                              <span
-                                className={
-                                  cell.price
-                                    ? "whitespace-nowrap font-display text-lg font-bold text-foreground"
-                                    : "whitespace-nowrap text-muted-foreground"
-                                }
-                              >
-                                {cell.value}
-                              </span>
+                              {cell.value !== undefined ? (
+                                <span
+                                  className={
+                                    cell.price
+                                      ? "whitespace-nowrap font-display text-lg font-bold text-foreground"
+                                      : "whitespace-nowrap text-muted-foreground"
+                                  }
+                                >
+                                  {cell.value}
+                                </span>
+                              ) : option.sectionId ? (
+                                /* An option listed without a price (owner, 2026-12-15: the 40 × 24 ft
+                                   G+1 block): "Request a Site Quote" in the price column, linking to the
+                                   option's own section, which holds its "Request a Site Quote" button. */
+                                <a
+                                  href={`#${option.sectionId}`}
+                                  aria-label={`Request a Site Quote for the ${optionLabel(option)}`}
+                                  data-site-quote-row={option.id}
+                                  className="text-right font-semibold text-accent hover:underline"
+                                >
+                                  Request a Site Quote
+                                </a>
+                              ) : (
+                                <span className="text-right font-semibold text-foreground">Request a Site Quote</span>
+                              )}
                             </td>
                           ))}
                         </tr>
