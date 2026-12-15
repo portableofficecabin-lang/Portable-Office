@@ -18731,6 +18731,12 @@ export const CITY_PAGES: CityPage[] = [
    *
    * Images: five owner-dropped 1200×896 webp yard photographs of a grey dry container, copied
    * byte-for-byte to clean slug names; alt text describes the actual photographs.
+   * Side view (issue #105, 2026-12-15): the first file showed a legible container-number-style
+   * marking ("Z000 900010 C661") on a background box. It now uses a byte-for-byte copy of the
+   * corrected render already live in the 20ft Storage Container gallery (#102:
+   * 20ft-storage-container-corten-steel-side-elevation.webp; only the marking's glyph pixels were
+   * painted out), under a NEW name so no cached copy of the old file is served. Alt text, caption
+   * and dimensions are unchanged; the other four images show no legible number, plate or logo.
    *
    * Opts into the CSS-only motion pass (`motion: true`) and the call / WhatsApp CTA buttons.
    * ────────────────────────────────────────────────────────────────────────────────────── */
@@ -18756,7 +18762,7 @@ export const CITY_PAGES: CityPage[] = [
       caption: "Reference image",
     },
     featureImage: {
-      src: "/images/cities/shipping-container-in-athipattu/shipping-container-in-athipattu-side-view.webp",
+      src: "/images/cities/shipping-container-in-athipattu/shipping-container-in-athipattu-side-elevation.webp",
       alt: "Long side of the grey dry shipping container: corrugated steel wall between the corner posts, with forklift pockets in the base rail",
       width: 1200,
       height: 896,
