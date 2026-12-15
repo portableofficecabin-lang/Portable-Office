@@ -27,6 +27,8 @@
  * VERIFIED_MODEL_PHOTOS, whose card image is a recorded photograph of that model: "Concept view" for
  * a confirmed AI-generated image, otherwise "Reference image" (productImageDisclosure.ts, owner's
  * badge rule 2026-12-08). Images of a different or unconfirmed configuration are always badged.
+ * The one other exception is UNBADGED_MODEL_IMAGES: a card image the owner has asked to show with
+ * no badge at all (Prefab Porta Cabin, 2026-12-15).
  */
 import type { Product } from "@/data/products";
 import { getProductDetailPath } from "@/data/products";
@@ -76,6 +78,18 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
  * the "Reference image" badge like every other card (owner, 2026-12-08).
  */
 export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, string]>> = {};
+
+/**
+ * Models whose card image the owner has asked to show WITHOUT an image badge (id → [file basename,
+ * owner's instruction]). Unlike VERIFIED_MODEL_PHOTOS this claims nothing about the image: no
+ * "Photograph of" alt and no badge of any kind; the alt simply names the model. Keyed to the file,
+ * so if the card image ever changes, the new picture is badged again until the owner reviews it.
+ */
+export const UNBADGED_MODEL_IMAGES: Readonly<Record<string, readonly [string, string]>> = {
+  // Prefab Porta Cabin (POC-PC-PPCB). Owner, 2026-12-15: "i dont want any text below my cabin like
+  // concept view or reference image its the image of the cabin thats it".
+  "23": ["prefab-porta-cabin-exterior.webp", "owner 2026-12-15: the image of the cabin, shown with no badge"],
+};
 
 /**
  * Sizes the records do not tie to the card's price: the card and the comparison say "Confirm size for
@@ -144,7 +158,10 @@ export interface RangeModel {
   href: string;
   image: string;
   imageAlt: string;
-  /** "Concept view" or "Reference image", or undefined for a recorded photograph of the model. */
+  /**
+   * "Concept view" or "Reference image"; undefined for a recorded photograph of the model or for a
+   * card image the owner asked to show unbadged (UNBADGED_MODEL_IMAGES).
+   */
   imageLabel?: string;
 }
 
@@ -164,8 +181,13 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
     const image = getBestProductImage(p.id, p.categorySlug, p.images?.[0], p.sku);
     const verified = VERIFIED_MODEL_PHOTOS[p.id];
     const isVerifiedPhoto = !!verified && imageFileBasename(image) === verified[0];
+    const unbadged = UNBADGED_MODEL_IMAGES[p.id];
+    const isUnbadged = !isVerifiedPhoto && !!unbadged && imageFileBasename(image) === unbadged[0];
     const name = c.h1Title || p.name;
     const disclosureAlt = getCardImageDisclosure(image)?.alt;
+    const altDetail = disclosureAlt
+      ? `: ${disclosureAlt.replace(/^(Concept view|Reference image|Illustrative (render|example|image)) of /, "")}`
+      : "";
     const sourceLabel = getImageSourceLabel(image);
     const price = isOutrightSale(p.id) ? sellPrice(c.basePrice) : null;
     models.push({
@@ -182,8 +204,10 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       image,
       imageAlt: isVerifiedPhoto
         ? (disclosureAlt ?? `Photograph of the ${name}`)
-        : `${sourceLabel} for the ${name}${disclosureAlt ? `: ${disclosureAlt.replace(/^(Concept view|Reference image|Illustrative (render|example|image)) of /, "")}` : ""}`,
-      imageLabel: isVerifiedPhoto ? undefined : sourceLabel,
+        : isUnbadged
+          ? `${name}${altDetail}`
+          : `${sourceLabel} for the ${name}${altDetail}`,
+      imageLabel: isVerifiedPhoto || isUnbadged ? undefined : sourceLabel,
     });
   }
   return models.sort(
