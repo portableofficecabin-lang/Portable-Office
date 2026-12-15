@@ -83,8 +83,14 @@ function bestDestination(rawSlug: string): string {
   return "/products";
 }
 
-export function GET(request: Request, { params }: { params: { slug: string[] } }): Response {
-  const raw = (params.slug ?? []).join("-");
+// Next 15 passes route-handler `params` as a Promise (as app/sitemaps/[file]/route.ts awaits it);
+// the synchronous shape type-checked only through Next's temporary sync-access shim (issue #89).
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ slug: string[] }> },
+): Promise<Response> {
+  const { slug } = await params;
+  const raw = (slug ?? []).join("-");
   const destination = new URL(bestDestination(raw), "https://portableofficecabin.com");
   return NextResponse.redirect(destination, 301);
 }
