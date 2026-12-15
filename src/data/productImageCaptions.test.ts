@@ -96,12 +96,15 @@ describe("product image registry", () => {
     for (const [file, d] of Object.entries(CARD_IMAGE_DISCLOSURE)) {
       if (d.label) expect({ file, badge: getImageBadge(file) }).toEqual({ file, badge: productImageLabels[file] ?? d.label });
     }
-    // An image whose recorded alt discloses it as a reference image is badged so; an alt that does
-    // not (e.g. the unbadged container-site-office-main.webp) gives no badge.
+    // An image whose recorded alt discloses it as a reference image is badged so.
     for (const [file, alt] of Object.entries(productImageAltText)) {
       if (alt.startsWith("Reference image of ")) expect({ file, badge: getImageBadge(file) }).toEqual({ file, badge: REFERENCE_IMAGE_LABEL });
     }
-    expect(getImageBadge("container-site-office-main.webp")).toBe(undefined);
+    // POC-CSO-4010 (owner, 2026-12-08): every gallery image is a "Reference image", the main one too.
+    for (const file of ["main", "side", "side-angle", "rear", "interior"].map((v) => `container-site-office-${v}.webp`)) {
+      expect({ file, badge: getImageBadge(`/images/products/${file}`) }).toEqual({ file, badge: REFERENCE_IMAGE_LABEL });
+    }
+    expect(getImageBadge("standard-photo-without-a-record.webp")).toBe(undefined);
     expect(getImageBadge("vip-container-office-photos-to-follow.webp")).toBe(undefined);
     expect(getImageBadge("")).toBe(undefined);
   });
