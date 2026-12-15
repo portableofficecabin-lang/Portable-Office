@@ -8,7 +8,8 @@ import { resolveCatalogueRows } from "./bangaloreContainerPrices";
  * configuration it names, with their own fixed GST-inclusive price, resolved at render — the same rule
  * as the Bangalore promotion's price table (#343). Only products whose catalogue size matches the row:
  *  - 20 × 10 ft portable cabin: 1 "Executive Portable Cabin 20ft" (20 × 10 × 9.5 ft),
- *    46 "Steel Portable Cabin" (20 × 10 × 8.5 ft);
+ *    11 "MS Portable Cabin" (20 × 10 × 8.5 ft; until 2026-12-04 this row named 46 "Steel Portable
+ *    Cabin", the same product, whose URL now 301s to the MS page — src/data/redirectedProducts.ts);
  *  - 20 × 8 ft site office container: 2 "Standard Site Office Container" (20 × 8 × 8.5 ft);
  *  - 40 ft container office: 42 "Container Site Office" (40 × 10 ft), 41 "VIP Container Office" (40 ft),
  *    3 "Modern Container Office" (40 × 8 × 9.5 ft) — the same three as the Bangalore promotion;
@@ -17,7 +18,7 @@ import { resolveCatalogueRows } from "./bangaloreContainerPrices";
  * "Custom sizes" listings are deliberately left out: one price cannot stand for every size.
  */
 export const BENGALURU_GUIDE_ROWS: readonly { type: string; productIds: readonly string[] }[] = [
-  { type: "20 × 10 ft portable cabin", productIds: ["1", "46"] },
+  { type: "20 × 10 ft portable cabin", productIds: ["1", "11"] },
   { type: "20 × 8 ft site office container", productIds: ["2"] },
   { type: "40 ft container office", productIds: ["42", "41", "3"] },
   { type: "20 × 10 ft guard / security cabin", productIds: ["6"] },
