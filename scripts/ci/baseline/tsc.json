@@ -1,8 +1,6 @@
 {
   "tool": "tsc",
   "note": "Pre-existing errors tolerated by scripts/ci/ratchet.mjs. Counts may only go DOWN; see the header of ratchet.mjs.",
-  "total": 1,
-  "errors": {
-    "app/api/razorpay/verify/route.ts|TS18047": 1
-  }
+  "total": 0,
+  "errors": {}
 }
