@@ -44,6 +44,8 @@ export interface QuoteOnlyPriceOptions {
   priceNote: string;
   /** What the base building price includes (stated once, below the table). */
   includes: string;
+  /** The items `includes` introduces, listed below it (QuoteOnlyBasePackage.tsx). */
+  includedItems?: readonly string[];
   /** What is quoted item by item, outside the base price. */
   quotedSeparately: string;
   /** How the table's floor areas are measured. */
@@ -70,6 +72,11 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
    *
    * Owner's 40 × 24 ft copy, 2026-12-15: the 40 × 24 ft G+1 sleeping block is the first row, "before the
    * 60 × 24 ft option", with no price: "Show Request a Site Quote in the price column for this size."
+   *
+   * Owner's follow-up to the size selector, 2026-12-15 (relayed by the 40 × 24 ft session): "The listed
+   * base prices for the 60 × 24 ft, 80 × 24 ft and 100 × 24 ft blocks include the following.", followed
+   * by the same eight items as before (steel frame, insulated panels, roof, doors, windows, fans, lights
+   * and wiring), now as a list; the prices are unchanged.
    */
   "POC-WA-G1": {
     options: [
@@ -81,7 +88,8 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
     priceNote:
       "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.",
     includes:
-      "The base package for each size includes the steel frame, insulated panels, roof, doors, windows, fans, lights and wiring.",
+      "The listed base prices for the 60 × 24 ft, 80 × 24 ft and 100 × 24 ft blocks include the following.",
+    includedItems: ["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"],
     quotedSeparately: "Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.",
     areaNote: "Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.",
   },
