@@ -167,6 +167,18 @@ export const productImageAltText: Record<string, string> = {
     "Sleeping area inside a prefab bunkhouse cabin, with double steel bunks along one wall, grilled sliding windows and doors along the other and a pitched panelled ceiling",
   "portable-cabin-40ft-bunkhouse-view-roof.webp":
     "Top-down view of a long prefab cabin's pitched roof in blue-grey profiled sheet, standing on a gravel yard",
+  // Compact Workforce Site (id 50, POC-CWS): the gallery, in the owner's numbering (2026-12-15). All three
+  // are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each served
+  // file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked for
+  // no visible label and chose no gallery note ("All 3, no note"), so they are not in CONCEPT_VIEW_IMAGES
+  // and have no CARD_IMAGE_DISCLOSURE entry. The aerial alt is the owner's, word for word; the other two
+  // name only what is visible. No alt states a size or calls the view a photograph.
+  "compact-workforce-site-aerial.webp":
+    "Aerial view of a two-storey sleeping block, a separate dining unit and a washroom unit linked by a paved pedestrian path",
+  "compact-workforce-site-sleeping-block-rear.webp":
+    "Rear wall of a two-storey prefabricated sleeping block, with grey wall panels in a dark steel frame, six grilled windows on each floor and an external steel staircase at one end; a single-storey unit stands beyond each end",
+  "compact-workforce-site-front.webp":
+    "Ground-level view of a glazed dining unit with tables inside, a two-storey sleeping block with an upper-floor walkway behind it and a washroom unit with louvred vents, linked by a paved path",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -472,6 +484,8 @@ export function getSizeGalleryNote(
 export const productGalleryFit: Record<string, "contain"> = {
   "ms-container-office-cabin": "contain",
   "container-office": "contain",
+  // The owner's three views are 16:9 and 2:1; "cover" would trim the buildings' ends in the 4:3 frame.
+  "compact-workforce-site": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
