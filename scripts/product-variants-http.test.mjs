@@ -303,20 +303,26 @@ for (const size of SIZES) {
   ok(/<img[^>]+src="[^"]+"/i.test(html), `${path}: a main image is present in the server HTML`);
 
   /* GALLERY NOTE: only the 20 ft x 10 ft has owner-confirmed images of its own build (owner,
-   * 2026-12-13; SizeVariant.imagesShowThisBuild): AI-generated, captioned "Concept view". Its note
-   * says so and never calls them photographs; every other size's note says the images are not that
-   * size. */
+   * 2026-12-13; SizeVariant.imagesShowThisBuild). Every other size's note says the images are not
+   * that size.
+   * No image labels (owner, 2026-12-15, #462: "i dont want any label below the picture"): no
+   * picture carries a "Concept view" caption, and visibleImageCaption() drops the label sentence
+   * from the note before it is shown. The data payload in the <script> blocks still holds the
+   * unfiltered note, so these checks read renderedMarkup(), what a visitor sees; on the raw HTML
+   * a label check would pass on text nobody is shown. */
   const sizeText = `${l} ft × ${w} ft`;
+  const shown = renderedMarkup(html);
+  const shownText = shown.replace(/<[^>]+>/g, " ");
   if (size === "20x10-ft") {
+    ok(!shown.includes(">Concept view</p>"), `${path}: no "Concept view" caption under the gallery`);
     ok(
-      html.includes(`Images captioned “Concept view” are AI-generated images of our ${sizeText} steel container office build, not photographs`),
-      `${path}: gallery note says the images are AI-generated concept views of our ${sizeText} build`,
+      !/Images captioned|Concept view|AI-generated|not photographs/i.test(shownText),
+      `${path}: the visible page carries no image-label wording`,
     );
-    ok(html.includes(">Concept view</p>"), `${path}: the first image is captioned "Concept view" under the gallery`);
     // Owner, 2026-12-13: the main view shows the grills; the other views omit them, so the note says so.
     ok(
-      html.includes("not photographs. Safety grills are included as standard. Some concept views may omit them. What the unit includes"),
-      `${path}: gallery note says safety grills are standard and some concept views may omit them`,
+      shown.includes("Safety grills are included as standard. Some views may omit them. What the unit includes"),
+      `${path}: gallery note says safety grills are standard and some views may omit them`,
     );
     ok(html.includes("container-office-20x10-concept-three-quarter.webp"), `${path}: serves its own concept-view files`);
     ok(html.includes("25 mm glass wool, 50 kg/m³ density, on the walls and ceiling"), `${path}: names the included insulation`);
@@ -328,7 +334,7 @@ for (const size of SIZES) {
     ok(html.includes("split AC provision"), `${path}: says "split AC provision"`);
     ok(!/split-AC/i.test(html), `${path}: no hyphenated "split-AC"`);
   } else {
-    ok(html.includes(`not a ${sizeText} unit`), `${path}: gallery note says the images are not a ${sizeText} unit`);
+    ok(shown.includes(`not a ${sizeText} unit`), `${path}: gallery note says the images are not a ${sizeText} unit`);
   }
 
   const priced = /data-variant-price="(\d+)"/.exec(html);
