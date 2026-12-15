@@ -10,6 +10,7 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { JsonLd } from "@/components/JsonLd";
 import { generateFAQSchema } from "@/lib/seo/structured-data";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME, fixedPriceText } from "@/data/productBuyingFacts";
 
 // Rich, non-duplicative marketing content for the VIP Container Office PRODUCT page.
 // The product template (ProductDetailServer) already renders the image gallery,
@@ -40,10 +41,13 @@ export const VIP_FAQS: { question: string; answer: string }[] = [
     answer:
       "A VIP container office is a premium, fully finished portable office cabin with high-grade insulation, modern interiors, air conditioning, large glass windows, and optional executive furniture — built for client meetings, sales lounges, and leadership offices.",
   },
+  /* Owner answers 2026-12-04: split AC is included in the listed price; executive furniture is an optional
+     add-on. No quotation on file confirms the size the price buys, so the answer does not state it and the
+     buyer confirms it first. */
   {
     question: "How much does the VIP container office on this page cost?",
     answer:
-      "The standard 40×14×9 ft VIP container office is sold at the single price shown at the top of this page, inclusive of 18% GST. Transport and optional installation are calculated at checkout from your delivery pincode. Different sizes, finishes, and furnishing packages are quoted separately.",
+      "The VIP container office on this page is sold at the single price shown at the top of this page, inclusive of 18% GST, with split air conditioning included. Transport and optional installation are calculated at checkout from your delivery pincode. Call or WhatsApp us to confirm the size that price covers before you order; executive furniture is an optional add-on, and other sizes and finishes are quoted separately.",
   },
   {
     question: "Is the VIP container office air-conditioned?",
@@ -130,6 +134,9 @@ const WHY_US = [
   "End-to-end service — design, delivery, installation, and support handled for you",
 ];
 
+/** The listed price of this page's unit (undefined if it ever stops being purchasable). */
+const listedPrice = fixedPriceText("41");
+
 export function VipContainerOfficeContent() {
   return (
     <div className="space-y-16">
@@ -139,6 +146,19 @@ export function VipContainerOfficeContent() {
       <section>
         <SectionHeading id="what-is" icon={Sparkles}>What Is a VIP Container Office?</SectionHeading>
         <div className="space-y-4 text-muted-foreground leading-relaxed max-w-3xl">
+          {/* What this page sells (its record's frame and panels), then how to buy it. Owner answers 2026-12-04:
+              split AC is included in the listed price and executive furniture is an optional add-on. The size is
+              not confirmed by any quotation on file, so the buyer confirms it first; nothing here states it. */}
+          <p>
+            The VIP container office on this page is an executive site office on a heavy-gauge, corrosion-resistant steel frame with insulated PUF or rockwool sandwich panels{listedPrice ? `, at a fixed ${listedPrice} including GST, with split air conditioning included; executive furniture is an optional add-on. Call or WhatsApp us to confirm the size this price covers before you order` : ""}. The specifications below describe the finish we build these offices to.
+          </p>
+          {listedPrice && (
+            <p>
+              {DELIVERY_SENTENCES} Once the size is agreed, add it to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you need it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Compare it with our 25 ft × 14 ft{" "}
+              <Link href="/products/container-office" className="font-medium text-accent hover:underline">container office</Link>
+              .
+            </p>
+          )}
           <p>
             A <strong className="text-foreground">VIP container office</strong> is a premium grade of portable office cabin built on a durable steel frame and finished to executive standards. Unlike a basic site cabin meant only for shelter and storage, a VIP container office is engineered for comfort and presentation — high-grade insulation, modern interiors, climate control, and large glass windows that flood the space with natural light.
           </p>

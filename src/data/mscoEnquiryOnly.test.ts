@@ -11,11 +11,12 @@ import { computeTotals } from "@/lib/pricing/orderTotals";
 import { quoteOnlyDeliveryNote, skusWithQuoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 
 /**
- * MS Container Office Cabin (id "20", POC-CO-MSCO) is ENQUIRY-ONLY (owner, 2026-12-04) until the
- * outside dimensions and fittings of the ₹2,83,200 offer are verified against a measurement, drawing
- * or quotation. Until then nothing may sell it online, put it in the Merchant feed, or state the
- * unverified "15 × 10 ft" size. Restoring the sale means changing this test on purpose, together with
- * the verified size.
+ * MS Container Office Cabin (id "20", POC-CO-MSCO) is ENQUIRY-ONLY (owner, 2026-12-04, #426; restored
+ * 2026-12-10). The owner's condition: "Restore online sale for MSCO later only after I confirm the actual
+ * build, fittings and selling price." Until then nothing may sell it online, put it in the Merchant feed,
+ * or state a size: neither the 2026-07 "15 × 10 ft" nor the 2026-12-10 "20 ft × 10 ft" (₹2,54,880) is
+ * confirmed for this cabin. Restoring the sale means changing this test on purpose, together with the
+ * confirmed build, fittings and price.
  */
 const ID = "20";
 const SKU = "POC-CO-MSCO";
@@ -75,8 +76,28 @@ describe("MSCO is enquiry-only until its size and fittings are verified", () => 
     expect(note).not.toMatch(ANY_DIMENSION);
 
     const description = seo().description;
-    expect(description).not.toMatch(UNVERIFIED_SIZE);
-    expect(description).not.toMatch(/buy online|order online|add to cart/i);
+    expect(description).not.toMatch(ANY_DIMENSION);
+    expect(description).not.toMatch(/buy online|order online|add to cart|fixed price/i);
+  });
+
+  it("states neither the 2026-12-10 size nor its price anywhere the online sale had put them", () => {
+    // 1d13bc77 sold this cabin as "20 ft × 10 ft" at ₹2,16,000 ex-GST (₹2,54,880); the owner reversed it.
+    const product = products.find((p) => String(p.id) === ID)!;
+    expect(product.price).toBe(240000); // the #426 record, never shown while priceConfirmed is false
+    const PRICE_2026_12_10 = /2,?54,?880|2,?16,?000|254880|216000/;
+    const SIZE_2026_12_10 = /\b20\s*(?:ft|feet|′|')?\s*[x×]\s*10\b/i;
+    const texts = [
+      getCommerce(ID)!.feedTitle, getCommerce(ID)!.size, seo().title, seo().description,
+      product.description, product.shortDescription ?? "", getProductGalleryNote(SLUG) ?? "",
+      ...product.specifications.map((s) => `${s.label}: ${s.value}`), ...(product.features ?? []),
+    ];
+    for (const t of texts) {
+      expect(t).not.toMatch(PRICE_2026_12_10);
+      expect(t).not.toMatch(SIZE_2026_12_10);
+    }
+    const source = readFileSync("src/components/products/MSContainerOfficeCabinContent.tsx", "utf8");
+    expect(source).not.toMatch(PRICE_2026_12_10);
+    expect(source).not.toMatch(/20 ft × 10 ft (cabin|unit)|cabin on this page is 20/i);
   });
 
   it("states no size list and no included fittings in its specifications, features or page highlights (#426 revision)", () => {

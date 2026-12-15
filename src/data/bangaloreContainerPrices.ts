@@ -1,5 +1,5 @@
 import { products, getProductDetailPath } from "@/data/products";
-import { getCommerce, isPurchasable } from "@/data/productCommerce";
+import { getCommerce, isPurchasable, offerProductIdFor } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 
 /**
@@ -36,7 +36,9 @@ export interface BangaloreContainerItem {
 }
 
 /** Rows resolved against the live catalogue. A product that is missing or no longer purchasable is
- *  dropped (never shown with a stale price); a row left with no products is dropped too. */
+ *  dropped (never shown with a stale price); a row left with no products is dropped too. A location
+ *  page that sells another product's offer (offerProductIdFor: Peenya → Cargo Container for Sale)
+ *  keeps its own name and link and shows that product's price, the one its buy box charges. */
 export function bangaloreContainerRows(): { type: string; items: BangaloreContainerItem[] }[] {
   return resolveCatalogueRows(BANGALORE_CONTAINER_ROWS);
 }
@@ -50,8 +52,9 @@ export function resolveCatalogueRows(
     type: row.type,
     items: row.productIds.flatMap((id) => {
       const product = products.find((p) => String(p.id) === id);
-      const commerce = getCommerce(id);
-      if (!product || !commerce || !isPurchasable(id)) return [];
+      const offerId = offerProductIdFor(id);
+      const commerce = getCommerce(offerId);
+      if (!product || !commerce || !isPurchasable(offerId)) return [];
       return [{ id, name: product.name, href: getProductDetailPath(product), price: formatINR(sellPrice(commerce.basePrice)) }];
     }),
   })).filter((row) => row.items.length > 0);

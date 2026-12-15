@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
+import { gcrCspAdditions } from "./src/data/googleCustomerReviews";
 
 /* ── DEPLOYMENT IDENTITY ──────────────────────────────────────────────────────────────────────
  * Ties the running site to the exact Git commit it was built from. It is read back from
@@ -113,15 +114,21 @@ const supabaseWs = supabaseUrl.replace(/^https:/, "wss:");
 // modal opens blank and fails silently — the browser blocks it and nothing surfaces in the UI.
 const razorpayOrigins = "https://checkout.razorpay.com https://api.razorpay.com https://*.razorpay.com";
 
+// Google Customer Reviews' survey opt-in (order confirmation screen) loads its script from
+// apis.google.com and shows its dialog in a www.google.com frame. Both are added ONLY while the
+// programme is switched on (GCR_MERCHANT_ID in src/data/googleCustomerReviews.ts); while it is off
+// these are empty strings and the policy below is unchanged.
+const gcrCsp = gcrCspAdditions();
+
 const cspDirectives = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://checkout.razorpay.com${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://checkout.razorpay.com${gcrCsp.scriptSrc}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' https: data: blob:",
   `connect-src 'self' ${supabaseUrl} ${supabaseWs} https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com ${razorpayOrigins}${isDev ? " ws: wss:" : ""}`,
-  `frame-src 'self' ${razorpayOrigins}`,
+  `frame-src 'self' ${razorpayOrigins}${gcrCsp.frameSrc}`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
@@ -318,6 +325,14 @@ const nextConfig: NextConfig = {
       { source: "/products/shipping-container-in-narsapura-industrial.html", destination: "/products/refurbished-20ft-shipping-container", statusCode: 301 },
       { source: "/products/shipping-container-in-peenya-industrial", destination: "/products/used-20ft-shipping-container-cargo-worthy", statusCode: 301 },
       { source: "/products/shipping-container-in-peenya-industrial.html", destination: "/products/used-20ft-shipping-container-cargo-worthy", statusCode: 301 },
+      // ── One product sold from two URLs (src/data/redirectedProducts.ts) ────
+      // Steel Portable Cabin and MS Portable Cabin are the same product (owner, 2026-12-04); MS
+      // Portable Cabin keeps the Google Shopping offer (POC-PC-MSPC) and is the one page kept. ONE hop
+      // from the old URL and its `.html` form, above the generic `.html` rule for the same reason as
+      // the renames. The id 46 catalogue record stays (cart / checkout / order history read it);
+      // src/data/redirectedProducts.test.ts checks these rules against that file.
+      { source: "/products/steel-portable-cabin", destination: "/products/ms-portable-cabin", statusCode: 301 },
+      { source: "/products/steel-portable-cabin.html", destination: "/products/ms-portable-cabin", statusCode: 301 },
       // ── Legacy .html → clean extensionless URLs ───────────────────────────
       // Product `.html` URLs 301 to the clean form (the page's rel=canonical,
       // sitemap, internal links and JSON-LD all use the clean form).

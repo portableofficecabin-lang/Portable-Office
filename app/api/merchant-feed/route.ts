@@ -6,7 +6,8 @@ import {
 } from "@/data/productFamilies";
 import { feedEligible, hasGenuineSalePrice, isPurchasable, BRAND, type ProductCommerce } from "@/data/productCommerce";
 import { sellPrice, priceForFeed } from "@/lib/pricing/gst";
-import { SHIPPING_ZONES, DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
+import { SHIPPING_ZONES, DISPATCH_WORKING_DAYS, DISPATCH_BUSINESS_DAYS_FEED } from "@/data/shippingZones";
+import { ZONE_POSTAL_RANGES } from "@/data/shippingPostalRanges";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { getBestProductImage } from "@/data/productImages";
 import { excludedSkus, feedExclusionFor, feedImageDropsFor } from "@/data/merchantFeedPolicy";
@@ -328,26 +329,26 @@ function galleryImagesFor(product: Product): string[] {
 }
 
 /**
- * The real zone freight table, as <g:shipping> elements — one per zone PER PINCODE PREFIX.
+ * The real zone freight table, as <g:shipping> elements — one per zone PER PIN-CODE RANGE.
  *
- * ── WHY EACH ZONE IS SCOPED BY <g:postal_code> ───────────────────────────────────────────────
- * Merchant Center charges the LOWEST-PRICED <g:shipping> entry that matches the shopper's
- * address. If every entry carried only <g:country>IN</g:country> with no geographic scope, then
- * all four zones would match every Indian shopper, Google would pick the cheapest — Zone 1's
- * 0 INR — and the listing would advertise FREE DELIVERY ACROSS ALL OF INDIA. That is exactly the
- * false free-shipping claim that contributed to the account's suspension, and it would be back
- * even though the zone table itself is correct.
+ * ── WHY EACH ZONE IS SCOPED BY <g:postal_code>, AND WHY THE RANGES NEVER OVERLAP ─────────────
+ * If every entry carried only <g:country>IN</g:country> with no geographic scope, all four zones
+ * would match every Indian shopper with four different prices, and the listing could advertise
+ * Zone 1's FREE DELIVERY ACROSS ALL OF INDIA — exactly the false free-shipping claim that
+ * contributed to the account's suspension.
  *
- * So each zone is emitted scoped to its own pincode prefixes ("560" → <g:postal_code>560*</...>).
- * Zone 4 is the nationwide fallback and has no prefixes, so it is emitted country-wide.
- *
- * Because the zone rates rise with distance while the prefixes get more specific
- * (Zone 1 "560" = 0 < Zone 2 "56" = 18,000 < Zone 4 = 45,000), Google's cheapest-match rule lands
- * on the same zone that resolveShippingZone() picks at checkout by longest-prefix. The feed and
- * the checkout therefore quote the SAME freight for any given pincode:
- *   • 560001 (Bengaluru) → matches Zone 1, 2 and 4 → cheapest = 0 INR        ✓ free, genuinely
- *   • 570001 (Mysuru)    → matches Zone 2 and 4    → cheapest = 18,000 INR   ✓
- *   • 110001 (Delhi)     → matches Zone 4 only     → 45,000 INR              ✓ not free
+ * Until 2026-12-04 each zone was emitted as its own overlapping prefixes ("560*" free, "56*"
+ * ₹18,000, Zone 4 country-wide), relying on Google charging the cheapest matching entry. Google's
+ * shipping help does not document that rule; it says "don't submit 2 different prices for the
+ * same region". So each zone is now emitted as the MUTUALLY EXCLUSIVE PIN ranges from
+ * shippingPostalRanges.ts — the same partition the Product JSON-LD already publishes, derived
+ * from resolveShippingZone()'s longest-prefix rule. Every PIN code 100000–899999 falls in exactly
+ * one entry, at exactly the freight computeTotals() charges at checkout:
+ *   • 560001 (Bengaluru) → 560000-560999 only → 0 INR       ✓ free, genuinely
+ *   • 561001             → 561000-561999 only → 18,000 INR  ✓ (561 is Zone 2, not Zone 1)
+ *   • 570001 (Mysuru)    → 564000-634999 only → 18,000 INR  ✓
+ *   • 110001 (Delhi)     → 100000-499999 only → 45,000 INR  ✓ not free
+ * The rates themselves are unchanged: they still come only from SHIPPING_ZONES.
  *
  * ── WHY TRANSIT TIME LIVES IN HERE AND HANDLING TIME LIVES IN BOTH PLACES ────────────────────
  * Google's product data spec exposes min/max_handling_time and min/max_transit_time BOTH as
@@ -369,30 +370,34 @@ function galleryImagesFor(product: Product): string[] {
  *
  * Both are counted by Google in business days, which is exactly what DISPATCH_WORKING_DAYS and the
  * zone transit windows already are — so the numbers pass through untouched, with no invented
- * calendar-day conversion.
+ * calendar-day conversion. Which days count for HANDLING is stated per item with
+ * <g:shipping_handling_business_days> (DISPATCH_BUSINESS_DAYS_FEED, Monday–Saturday). The transit
+ * calendar is not set until the carriers' delivery days per zone are verified.
  */
 function shippingElements(): string {
   const out: string[] = [];
 
   for (const zone of SHIPPING_ZONES) {
-    const element = (postalCode?: string) => `      <g:shipping>
-        <g:country>IN</g:country>${postalCode ? `\n        <g:postal_code>${xmlEscape(postalCode)}</g:postal_code>` : ""}
+    const ranges = ZONE_POSTAL_RANGES.get(zone.id) ?? [];
+    for (const range of ranges) {
+      out.push(`      <g:shipping>
+        <g:country>IN</g:country>
+        <g:postal_code>${xmlEscape(`${range.begin}-${range.end}`)}</g:postal_code>
         <g:service>${xmlEscape(zone.name)}</g:service>
         <g:price>${priceForFeed(zone.rate)} INR</g:price>
         <g:min_handling_time>${DISPATCH_WORKING_DAYS.min}</g:min_handling_time>
         <g:max_handling_time>${DISPATCH_WORKING_DAYS.max}</g:max_handling_time>
         <g:min_transit_time>${zone.transitDaysMin}</g:min_transit_time>
         <g:max_transit_time>${zone.transitDaysMax}</g:max_transit_time>
-      </g:shipping>`;
+      </g:shipping>`);
+    }
+  }
 
-    if (zone.pincodePrefixes.length === 0) {
-      // The fallback zone: applies anywhere in India that no tighter prefix claims.
-      out.push(element());
-      continue;
-    }
-    for (const prefix of zone.pincodePrefixes) {
-      out.push(element(`${prefix}*`));
-    }
+  // The partition is empty only if shippingZones.ts gains a prefix longer than 3 digits
+  // (shippingPostalRanges.test.ts fails first). Never fall back to overlapping or country-wide
+  // entries: a feed without a provable rate must fail loudly, not publish a wrong one.
+  if (out.length === 0) {
+    throw new Error("merchant-feed: no mutually exclusive PIN ranges could be derived from SHIPPING_ZONES");
   }
 
   return out.join("\n");
@@ -597,6 +602,7 @@ ${grouping}      <g:product_type>${xmlEscape(commerce.productType)}</g:product_t
       <g:google_product_category>${xmlEscape(commerce.googleProductCategory)}</g:google_product_category>
 ${specAttributes(product, variantHit)}      <g:min_handling_time>${DISPATCH_WORKING_DAYS.min}</g:min_handling_time>
       <g:max_handling_time>${DISPATCH_WORKING_DAYS.max}</g:max_handling_time>
+      <g:shipping_handling_business_days>${DISPATCH_BUSINESS_DAYS_FEED}</g:shipping_handling_business_days>
 ${shippingElements()}
     </item>`;
 }

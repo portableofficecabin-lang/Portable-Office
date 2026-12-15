@@ -201,13 +201,13 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Prefabricated Labour Hutments & Staff Accommodation
   "22": {
     title: "Prefab Labour Hutments & Staff Housing",
-    description: "Prefabricated labour hutments & staff accommodation in India. Modular G+1/G+2 colonies for 50–500 workers. 20–30% cheaper than RCC. Call us today!",
+    description: "Prefabricated labour hutments & staff accommodation in India. Modular G+1/G+2 colonies for 50–500 workers. Call us today!",
     keywords: "prefabricated labour hutments, staff accommodation, labour colony, worker housing India, prefab labour camp, modular staff quarters, construction worker accommodation, BOCW compliant housing",
   },
   // Prefab Porta Cabin
   "23": {
     title: "Prefab Porta Cabin – Types, Pricing & Guide",
-    description: "Prefab porta cabin for India — MS frame, PUF sandwich panels, bolted assembly, relocatable. 40–60% cheaper than RCC. Price incl. GST, buy online.",
+    description: "Prefab porta cabin for India — MS frame, PUF sandwich panels, bolted assembly, relocatable. Price incl. GST, buy online.",
     keywords: "prefab porta cabin, porta cabin price India, portable cabin types, prefab cabin manufacturer, modular porta cabin, site office porta cabin, porta cabin sizes India",
   },
   // Labor Hutments
@@ -219,7 +219,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Cabin Portable
   "25": {
     title: "Cabin Portable – Offices, Sites & Solutions",
-    description: "Guide to portable cabin solutions in India — site offices, worker accommodation, security cabins, toilets & containers. 40–60% cheaper than RCC. Call us today!",
+    description: "Guide to portable cabin solutions in India — site offices, worker accommodation, security cabins, toilets & containers. Call us today!",
     keywords: "cabin portable, portable cabin India, portable office cabin, site office cabin, container office, security cabin, portable toilet, labour accommodation cabin, prefab cabin",
   },
   // Security Cabin
@@ -270,7 +270,10 @@ const productSEOMap: Record<string, ProductSEOData> = {
   },
   "34": {
     title: "Shipping Container in Peenya | Portable Office Cabin",
-    description: "Shipping containers in Peenya, Bengaluru for sale or rent — storage, offices, security cabins & modular solutions. Request a free quote.",
+    // 2026-12-08 (owner, option B in PR #432): the page sells one used, cargo-worthy 20 ft container
+    // online (as Cargo Container for Sale), so the description no longer offers rent or a quote. No
+    // figure here: the price appears on the page, read from the commerce catalogue.
+    description: "Used, cargo-worthy 20 ft shipping container for factories in Peenya, Bengaluru. Buy online at a fixed price incl. GST; delivery to your PIN shown at checkout.",
     keywords: "shipping container Peenya, container office Peenya Industrial Area, shipping container Bengaluru, container storage Tumkur Road, portable office Peenya, container Peenya 2nd Stage, modular container Bengaluru, used shipping container Peenya",
   },
   "35": {
@@ -294,10 +297,15 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "20ft & 40ft cargo shipping containers in Bangalore & across India. ISO-certified new & used units for storage, freight & office use. Contact us for pricing.",
     keywords: "cargo shipping container for sale Bangalore, buy cargo container India, 20ft shipping container price Bangalore, 40ft cargo container India, ISO shipping container Bangalore, used cargo container for sale, shipping container price India, cargo container manufacturer Bangalore",
   },
+  /* Workmen Accommodation (id 39). `description` is what the Product JSON-LD and (for this quote-only
+   * SKU) the meta description read, so it is the same text as the visible description in
+   * products.ts (owner, 2026-12-08, #431: enquiry-only; no worker range, price or camp contents;
+   * owner's page copy 2026-12-13: the 60 × 24 ft G+1 block). The keywords leave "labour colony" and
+   * "labour hutments" to the pages that own them (no keyword cannibalisation, owner rule 2026-11-05). */
   "39": {
-    title: "Workmen Accommodation – Prefab Labour Colonies",
-    description: "Prefab workmen accommodation for 50–500 workers — G+1 modular colonies with dormitories, kitchens & sanitary blocks. 20–40% cheaper than RCC. Get a free quote!",
-    keywords: "workmen accommodation, prefab labour colony, worker housing India, labour camp, prefab dormitory, G+1 worker accommodation, construction site housing, labour hutments, portable camp India",
+    title: "60 × 24 ft G+1 Workmen Accommodation",
+    description: "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
+    keywords: "60 x 24 ft workmen accommodation, G+1 workmen accommodation, two-storey workmen accommodation, workmen accommodation block, worker housing India, modular dormitory building, construction site accommodation",
   },
   "40": {
     title: "Labour Colony – Prefab Worker Accommodation",

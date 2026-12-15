@@ -30,7 +30,7 @@
  */
 
 import { getProductDetailPath, type Category, type Product } from "@/data/products";
-import { getCommerce, isOutrightSale, isPurchasable, priceUnitSuffix, isRentalPrice } from "@/data/productCommerce";
+import { getCommerce, isOutrightSale, isPurchasable, offerProductIdFor, priceUnitSuffix, isRentalPrice } from "@/data/productCommerce";
 import { cityPageBySlug } from "@/data/cityPages";
 import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES, type ShippingZone } from "@/data/shippingZones";
 import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
@@ -515,6 +515,23 @@ function priceFaq(f: CategoryFacts, noun: string): Faq {
   };
 }
 
+/** The two container buying guides (POC-CSC-GUIDE, POC-CC-GUIDE): listed, but with no online price. */
+const BUYING_GUIDE_IDS: ReadonlySet<string> = new Set(["35", "36"]);
+
+/**
+ * Names the buying-guide rows, which show "Price on request" in the comparison table (owner review
+ * 2026-12-08: a guide has no single price, so neither sells online). Empty when none is listed or when
+ * a guide is ever sold online again, so the sentence follows isPurchasable() through priceLabel.
+ */
+function guideSentence(f: CategoryFacts): string {
+  const guides = f.models.filter((m) => BUYING_GUIDE_IDS.has(m.id) && m.priceLabel === undefined);
+  if (guides.length === 0) return "";
+  const names = guides.map((m) => m.name).join(" and ");
+  return guides.length === 1
+    ? ` ${names} is a buying guide with no single price: it compares sizes and grades, and links to the priced listings.`
+    : ` ${names} are buying guides with no single price: they compare sizes and grades, and link to the priced listings.`;
+}
+
 const LANDING_COPY: Record<string, CategoryLandingCopy> = {
   "site-office-containers": {
     heading: "Site Office Containers: Compare Before You Order",
@@ -836,6 +853,7 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
         (f.rental
           ? ` The rental listing is priced per month (${f.rental.priceLabel}) and is booked online as the first month's rent.`
           : "") +
+        guideSentence(f) +
         " Containers converted into offices, homes or cafés are priced by quotation.",
     ],
     applicationsHeading: "What the containers are used for",
@@ -941,17 +959,39 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
     metaDescription: () =>
       "Multi-storey workmen accommodation and labour colony blocks in modular steel. Compare priced " +
       "configurations or send your headcount for a site layout.",
-    intro: (f) => [
-      "When a project has to house a large workforce on limited land, building upwards is the " +
-        "practical answer. The accommodation in this category is modular steel construction designed " +
-        "for multi-storey blocks, with dormitories, toilets, kitchens and dining space planned as one " +
-        "colony rather than as scattered single cabins.",
-      `${f.modelCount === 2 ? "Both listings are" : `The ${countWord(f.modelCount, "listing")} are`} priced ` +
-        `for the configuration shown in the Size column and can be bought online at that fixed price, ` +
-        `which includes ${f.gst} GST. Most colonies are planned around the site, because headcount, ` +
-        "land shape and the toilet and kitchen requirement change the layout, so larger or different " +
-        "configurations are quoted in writing after we review your plan.",
-    ],
+    intro: (f) => {
+      // Only listings that can actually be bought online are described as sold at a fixed price.
+      // Workmen Accommodation (POC-WA-G1) is enquiry-only from 2026-12-08 (#431), so it is named as
+      // quoted; the sentence follows isPurchasable() through CategoryModel.priceLabel.
+      const online = f.models.filter((m) => m.priceLabel !== undefined && !m.rental);
+      const quoted = f.models.filter((m) => m.priceLabel === undefined);
+      const onlineSentence =
+        online.length === 0
+          ? ""
+          : `${
+              online.length === f.modelCount
+                ? f.modelCount === 2 ? "Both listings are" : `The ${countWord(f.modelCount, "listing")} are`
+                : `${online.map((m) => m.name).join(" and ")} ${online.length === 1 ? "is" : "are"}`
+            } priced for the configuration shown in the Size column and can be bought online at that ` +
+            `fixed price, which includes ${f.gst} GST. `;
+      const quotedSentence =
+        quoted.length === 0
+          ? ""
+          : `${quoted.map((m) => m.name).join(" and ")} ${quoted.length === 1 ? "is" : "are"} supplied on ` +
+            // The size is in the name and the Size column (owner's 60 × 24 ft page copy, 2026-12-13).
+            "enquiry: the room and bed layout, fittings and installation are confirmed in a written quotation. ";
+      return [
+        "When a project has to house a large workforce on limited land, building upwards is the " +
+          "practical answer. The accommodation in this category is modular steel construction designed " +
+          "for multi-storey blocks, with dormitories, toilets, kitchens and dining space planned as one " +
+          "colony rather than as scattered single cabins.",
+        onlineSentence +
+          quotedSentence +
+          "Most colonies are planned around the site, because headcount, land shape and the toilet and " +
+          "kitchen requirement change the layout, so larger or different configurations are quoted in " +
+          "writing after we review your plan.",
+      ];
+    },
     applicationsHeading: "Where workmen accommodation is used",
     applications: [
       {
@@ -1001,9 +1041,12 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
       {
         question: "What is the difference between the listings in this category?",
         answer:
-          "They are priced for different configurations: " +
-          f.models.map((m) => `${m.name} is listed as ${m.size}`).join("; ") +
-          ". Each product page sets out what its configuration includes.",
+          "They are different configurations: " +
+          f.models
+            .map((m) => `${m.name} is listed as ${m.size}${m.priceLabel === undefined ? ", supplied on enquiry" : ""}`)
+            .join("; ") +
+          ". Each product page sets out what its configuration includes; for a listing supplied on enquiry, " +
+          "your written quotation confirms it.",
       },
       {
         question: "How many workers can a colony house?",
@@ -1022,7 +1065,8 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
       {
         question: "Are toilets and kitchens included?",
         answer:
-          "Each product page states what its priced configuration includes. Additional toilet blocks, " +
+          "Each priced product page states what its configuration includes; for a listing supplied on " +
+          "enquiry, the written quotation does. Additional toilet blocks, " +
           "kitchens or dining halls are added to the colony layout and quoted in writing.",
       },
       priceFaq(f, "workmen accommodation"),
@@ -1151,8 +1195,12 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
       const c = getCommerce(p.id);
       const size = c?.size || p.specifications?.find((s) => /^(dimensions?|size)/i.test(s.label))?.value || "—";
       const areaSpec = p.specifications?.find((s) => AREA_SPEC.test(s.label.trim()))?.value;
-      const purchasable = isPurchasable(p.id) && !!c;
-      const price = purchasable ? sellPrice(c.basePrice) : undefined;
+      // The money is the offer the page sells: the product itself, or, for a location page that
+      // sells another product's offer (offerProductIdFor), that product's price.
+      const offerId = offerProductIdFor(p.id);
+      const offer = getCommerce(offerId);
+      const purchasable = isPurchasable(offerId) && !!offer;
+      const price = purchasable ? sellPrice(offer.basePrice) : undefined;
       return {
         id: p.id,
         name: c?.h1Title || p.name,
@@ -1162,8 +1210,8 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
         construction: c?.material || "—",
         bestFor: c?.bestFor || "—",
         priceInr: price,
-        priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(p.id)}` : undefined,
-        rental: isRentalPrice(p.id),
+        priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(offerId)}` : undefined,
+        rental: isRentalPrice(offerId),
       };
     });
   const rank = (m: CategoryModel) => (m.priceInr === undefined ? 2 : m.rental ? 1 : 0);
@@ -1210,7 +1258,7 @@ function facts(slug: string, categoryName: string, products: Product[]): Categor
     categoryName,
     models,
     modelCount: models.length,
-    outrightCount: models.filter((m) => isOutrightSale(m.id)).length,
+    outrightCount: models.filter((m) => isOutrightSale(offerProductIdFor(m.id))).length,
     rental: models.find((m) => m.rental && m.priceLabel),
     dispatch: `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`,
     installation: formatINR(INSTALLATION.rate),

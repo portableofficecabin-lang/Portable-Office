@@ -2,9 +2,7 @@ import { Package, Shield, Truck, Factory, Wrench, CheckCircle, Building2, Thermo
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { COMPANY } from "@/lib/company";
-import { BuyNowCTA } from "@/components/products/BuyNowCTA";
-import { getCommerce } from "@/data/productCommerce";
-import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import Link from "next/link";
 import cargoStoragePort from "@/assets/products/cargo-storage-containers-port.webp";
 import cargoStorageInspection from "@/assets/products/cargo-storage-containers-inspection.webp";
 import cargoStorage20ft from "@/assets/products/cargo-storage-containers-20ft.webp";
@@ -12,7 +10,18 @@ import cargoStorage40ft from "@/assets/products/cargo-storage-containers-40ft.we
 import cargoStorageISO from "@/assets/products/cargo-storage-containers-iso.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
-const cargoContainerPrice = formatINR(sellPrice(getCommerce("35")!.basePrice));
+/**
+ * This is a buying GUIDE (POC-CSC-GUIDE), not one unit: it has no online price and no cart buttons
+ * (owner review 2026-12-08; priceConfirmed false in productCommerce.ts). Buyers are pointed to the
+ * containers we sell online, each on its own page at one fixed GST-inclusive price. No ₹ figure is
+ * printed here, so this page can never disagree with those pages.
+ */
+const CATEGORY_HREF = "/products/category/cargo-storage-shipping-containers";
+const pricedContainers = [
+  { href: "/products/cargo-shipping-container", name: "Cargo Shipping Container", note: "new 20 ft × 8 ft" },
+  { href: "/products/cargo-container-for-sale", name: "Cargo Container for Sale", note: "used, cargo-worthy 20 ft" },
+  { href: "/products/20ft-40ft-storage-container-corten-steel", name: "20ft Storage Container", note: "20 ft Corten steel storage" },
+] as const;
 
 const containerTypes = [
   { icon: Package, title: "General Purpose (Dry)", desc: "Fully enclosed double-door steel box with EPDM seals. Handles 90% of global non-perishable trade. Excellent for on-site storage of tools, cement, electronics, and textiles." },
@@ -39,7 +48,7 @@ const gradeTable = [
 ];
 
 const faqs = [
-  { q: "What is the price of a cargo storage container from Portable Office Cabin?", a: `Our cargo storage container is available to buy online at a fixed, GST-inclusive price of ${cargoContainerPrice} — the same price shown on the product page, in the cart, and at checkout. Custom configurations, specialized units, and full conversions are available on request.` },
+  { q: "What is the price of a cargo storage container from Portable Office Cabin?", a: "This page is a buying guide, so it has no single price. Each container we sell online has its own product page with one fixed, GST-inclusive price — the same price in the cart and at checkout — and our Cargo Storage & Shipping Containers page compares them by size and condition. 40 ft, high cube and specialized units, and full conversions, are quoted on request." },
   { q: "What is the difference between cargo-worthy and wind & water-tight containers?", a: "Cargo-worthy (CW) containers have valid CSC approval for continued sea transport with minor wear acceptable. Wind & water-tight (WWT) units may have minor dents but are suitable for static storage — they keep weather out but aren't certified for shipping." },
   { q: "Can cargo containers be converted into offices or homes?", a: "Yes. Portable Office Cabin converts GP and HC containers into fully equipped offices, homes, cafés, and labour colonies using frame-preserving cuts, welding reinforcements per IS 800, PUF insulation panels, and comprehensive electrical and plumbing fit-outs." },
   { q: "What steel types are used in cargo storage containers?", a: "Three main types: Corten (weathering) steel (ASTM A588, 355 MPa yield, self-passivating) is the industry standard. Mild steel (IS 2062 Grade B, 250 MPa) costs less but needs protective coatings. Stainless steel (AISI 304/316L) is used for food and pharmaceutical applications." },
@@ -241,11 +250,19 @@ export function CargoStorageContainersContent() {
 
       {/* Pricing */}
       <section>
-        <h2 className="text-2xl font-bold text-foreground mb-6">Cargo Storage Container Price: Fixed and GST-Inclusive</h2>
-        <p className="text-muted-foreground mb-6">
-          Our cargo storage container is available to buy online at a fixed, GST-inclusive price of{" "}
-          <span className="font-semibold text-foreground">{cargoContainerPrice}</span> — the same price shown in the buy box, the cart, and at checkout. No quotation round-trips: add it to your cart, confirm delivery details, and pay securely online.
+        <h2 className="text-2xl font-bold text-foreground mb-6">Cargo Storage Container Prices</h2>
+        <p className="text-muted-foreground mb-4">
+          This page is a buying guide, so it has no single price. Each container we sell online has its own page with one fixed, GST-inclusive price — the same price in the cart and at checkout — and the{" "}
+          <Link href={CATEGORY_HREF} className="font-medium text-accent hover:underline">Cargo Storage &amp; Shipping Containers</Link>{" "}
+          page compares them side by side with size and condition. For example:
         </p>
+        <ul className="list-disc pl-6 space-y-1 text-muted-foreground mb-6">
+          {pricedContainers.map((c) => (
+            <li key={c.href}>
+              <Link href={c.href} className="font-medium text-accent hover:underline">{c.name}</Link> ({c.note})
+            </li>
+          ))}
+        </ul>
 
         <div className="bg-muted/50 p-6 rounded-xl">
           <h4 className="font-semibold text-foreground mb-2">What Shapes the Cost of Custom Configurations</h4>
@@ -421,10 +438,15 @@ export function CargoStorageContainersContent() {
 
       {/* CTA */}
       <section className="bg-accent/10 border border-accent/20 rounded-2xl p-8 text-center">
-        <h2 className="text-2xl font-bold text-foreground mb-3">Buy Your Cargo Storage Container Online</h2>
-        <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">Order at the fixed GST-inclusive price with secure online payment and PAN-India delivery, backed by 500+ completed projects. Prefer to discuss conversions, specialized units, or complete prefab solutions first? Our team is one message away.</p>
+        <h2 className="text-2xl font-bold text-foreground mb-3">Choose Your Cargo Storage Container</h2>
+        <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">Compare the containers we sell online at fixed GST-inclusive prices, with secure online payment and PAN-India delivery. For 40 ft, high cube or specialized units, conversions or complete prefab solutions, message or call us for a written quotation.</p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
-          <BuyNowCTA productId="35" />
+          <Link
+            href={CATEGORY_HREF}
+            className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-3 rounded-lg font-semibold hover:bg-accent/90 transition-colors"
+          >
+            Compare priced containers <ArrowRight className="h-4 w-4" />
+          </Link>
           <a
             href={`${COMPANY.whatsapp.url}?text=${encodeURIComponent("Hi, I'm interested in cargo storage containers")}`}
             target="_blank"

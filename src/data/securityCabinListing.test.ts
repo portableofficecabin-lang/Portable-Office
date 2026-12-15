@@ -10,16 +10,22 @@ import { getImageAltText, getImageLabel, getProductGalleryNote } from "./product
 import { EXAMPLE_LABEL, IMAGE_LABEL } from "./productImageDisclosure";
 import { portableCabinRangeModels, VERIFIED_MODEL_PHOTOS } from "./portableCabinRange";
 import { getProductSEO } from "./productSEO";
+import { PRODUCT_PAGE_TITLES } from "./productPageTitles";
+import { HELD_PRODUCT_PAGE_META } from "./heldProductPageMeta";
 import { computeTotals } from "@/lib/pricing/orderTotals";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
 
 /**
- * Security Cabin (id 26, POC-SC-SECAB) is ENQUIRY-ONLY (owner, 2026-12-08, #430). No quotation,
- * drawing or job card on file defines the ₹3,30,400 package (the 8 ft × 8 ft rental cabin is a
- * different model), so the listing is not sold online and tells the buyer that the size, fittings
- * and price are confirmed in their written quotation. It states only its record's material, lists
- * other builds and fittings as options, and says its images are illustrative renders.
- * Restoring the online sale means changing this test on purpose, with the verified package.
+ * Security Cabin (id 26, POC-SC-SECAB) is ENQUIRY-ONLY (owner, 2026-12-08, #430; restored
+ * 2026-12-10). No quotation, drawing, job card or written owner confirmation defines a sale package:
+ * not the earlier ₹3,30,400 one (the 8 ft × 8 ft rental cabin is a different model), and not the
+ * 6 ft × 6 ft cabin at ₹84,960 incl. GST sold online from 2026-12-09 (1d13bc77) and fed from
+ * 2026-12-10 (6c5f235c), whose size and price came from a competitor's standard cabin and whose
+ * fittings no record states. So the listing is not sold online, is not in the Merchant feed, and
+ * tells the buyer that the size, fittings and price are confirmed in their written quotation. It
+ * states only its record's material, lists other builds and fittings as options, and says its
+ * images are illustrative. Restoring the online sale means changing this test on purpose, with the
+ * package the owner confirms in writing.
  */
 const ID = "26";
 const SKU = "POC-SC-SECAB";
@@ -38,8 +44,12 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     expect(secab.sku).toBe(SKU);
     expect(c.sku).toBe(SKU);
     expect(c.kind).toBe("product");
-    // Kept unchanged so the sale can be restored by one flag, with the verified package.
-    expect(c.basePrice).toBe(280000);
+    // The 2026-12-09 figure is kept so the sale can be restored by one flag, with the confirmed package.
+    expect(c.basePrice).toBe(72000);
+    // No size is stated while the package is unconfirmed (the commerce size and feed title are
+    // also the page title and the JSON-LD name when sold).
+    expect(c.size).toBe("Custom sizes");
+    expect(c.feedTitle).not.toMatch(ANY_DIMENSION);
     expect(c.material.toLowerCase()).toBe("ms steel with puf insulation");
     expect(secab.specifications.find((s) => s.label === "Material")?.value).toBe("MS steel with PUF insulation");
   });
@@ -49,12 +59,20 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     expect(isPurchasable(ID)).toBe(false);
     expect(isOutrightSale(ID)).toBe(false);
     expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(false);
-    // The explicit feed hold stays as a second layer, held until the exact sale configuration and
-    // matching camera photos are verified (owner, 2026-12-08): not merely until a clean photo arrives.
+    // The explicit feed hold is the second layer: held for its PACKAGE, not its images, until the
+    // owner confirms the size, included fittings and price in writing (owner, 2026-12-10).
     expect(feedExclusionFor(SKU)?.category).toBe("pending-review");
-    expect(feedExclusionFor(SKU)?.reason).toMatch(/exact sale configuration and matching camera photos are verified/);
+    expect(feedExclusionFor(SKU)?.reason).toMatch(/owner confirms in writing the exact sale package — size, included fittings and the GST-inclusive price/);
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(SKU);
+    expect(xml).not.toContain("/products/security-cabin<");
+  });
+
+  it("its website title and meta are the held-page ones, with no size", () => {
+    expect(PRODUCT_PAGE_TITLES[SKU]).toBeUndefined();
+    const held = HELD_PRODUCT_PAGE_META[SKU];
+    expect(held?.title).toBe("Security Guard Cabin in MS Steel with PUF Insulation");
+    expect(`${held?.title} ${held?.descriptionLead}`).not.toMatch(ANY_DIMENSION);
   });
 
   it("its structured data carries no offer, price or availability (a Service node, as on every unpriced quote-only page)", () => {
@@ -68,7 +86,7 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
     // With no offer and no reviews the builder emits schema.org Service, not a Product node.
     expect(ld["@type"]).toBe("Service");
     expect(ld.offers).toBeUndefined();
-    expect(JSON.stringify(ld)).not.toMatch(/"price"|"availability"|330400|280000/);
+    expect(JSON.stringify(ld)).not.toMatch(/"price"|"availability"|330400|280000|72000|84960/);
   });
 
   it("a cart line saved before the change is never charged, and the rest of the order stays payable once it is removed", () => {
@@ -109,7 +127,7 @@ describe("Security Cabin listing (POC-SC-SECAB) is enquiry-only", () => {
   });
 
   it("claims no unconfirmed inclusion", () => {
-    expect(listingText).not.toMatch(/powder-coated exterior|forklift pockets|40–60\s*mm|included fittings/i);
+    expect(listingText).not.toMatch(/powder-coated exterior|forklift pockets|40–60\s*mm|included fittings|standard cabin as listed/i);
     expect(secab.features.some((f) => /^Custom options:/.test(f))).toBe(true);
   });
 

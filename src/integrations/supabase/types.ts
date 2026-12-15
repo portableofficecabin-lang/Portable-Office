@@ -2368,6 +2368,8 @@ export type Database = {
       }
       quotations: {
         Row: {
+          advance_paid: number
+          balance_due: number | null
           client_address: string | null
           client_company: string | null
           client_email: string | null
@@ -2375,6 +2377,7 @@ export type Database = {
           client_phone: string | null
           created_at: string
           created_by: string | null
+          document: Json | null
           gst_amount: number | null
           gst_percent: number | null
           id: string
@@ -2393,6 +2396,8 @@ export type Database = {
           validity_days: number | null
         }
         Insert: {
+          advance_paid?: number
+          balance_due?: number | null
           client_address?: string | null
           client_company?: string | null
           client_email?: string | null
@@ -2400,6 +2405,7 @@ export type Database = {
           client_phone?: string | null
           created_at?: string
           created_by?: string | null
+          document?: Json | null
           gst_amount?: number | null
           gst_percent?: number | null
           id?: string
@@ -2418,6 +2424,8 @@ export type Database = {
           validity_days?: number | null
         }
         Update: {
+          advance_paid?: number
+          balance_due?: number | null
           client_address?: string | null
           client_company?: string | null
           client_email?: string | null
@@ -2425,6 +2433,7 @@ export type Database = {
           client_phone?: string | null
           created_at?: string
           created_by?: string | null
+          document?: Json | null
           gst_amount?: number | null
           gst_percent?: number | null
           id?: string

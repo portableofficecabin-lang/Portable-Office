@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products, getProductById, getProductDetailPath } from "./products";
-import { PRODUCT_COMMERCE, getKeySpecs, isOutrightSale } from "./productCommerce";
+import { PRODUCT_COMMERCE, getKeySpecs, isOutrightSale, offerProductIdFor } from "./productCommerce";
 import { variantCommerceRows } from "./productFamilies";
 import { PRODUCT_CONDITIONS, conditionFor, schemaOrgConditionFor } from "./productCondition";
 import { generateProductStructuredData } from "../lib/seo/structured-data";
@@ -42,7 +42,13 @@ describe("Per-product condition (feed + JSON-LD)", () => {
     for (const sku of Object.keys(PRODUCT_CONDITIONS)) {
       const c = PRODUCT_COMMERCE.find((x) => x.sku === sku);
       expect({ sku, known: !!c }).toEqual({ sku, known: true });
-      expect({ sku, outright: isOutrightSale(c!.id) }).toEqual({ sku, outright: true });
+      // A location page that sells another product's offer (Peenya → POC-CC-FS, offerProductIdFor)
+      // may stay listed: the offer it sells must be an outright sale in the SAME condition, so the
+      // page never states a condition the unit actually bought does not have. For every other SKU
+      // offerProductIdFor is the SKU itself, so this is the original check.
+      const offer = PRODUCT_COMMERCE.find((x) => x.id === offerProductIdFor(c!.id))!;
+      expect({ sku, outright: isOutrightSale(offer.id) }).toEqual({ sku, outright: true });
+      expect({ sku, condition: conditionFor(offer.sku) }).toEqual({ sku, condition: conditionFor(sku) });
       expect({ sku, variant: variantSkus.has(sku) }).toEqual({ sku, variant: false });
     }
   });
