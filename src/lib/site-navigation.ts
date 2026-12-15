@@ -167,12 +167,14 @@ export const categoryServiceLinks: CategoryServiceLink[] = [
    * Splicing it here is what puts it in BOTH menus (desktop ProductMegaMenu and the mobile
    * drawer both render megaMenuColumns) with the nested styling already defined for them.
    *
-   * The href is the product's own canonical path — getProductDetailPath(id 46) resolves to
-   * exactly this, and next.config.ts no longer redirects it. */
+   * Since 2026-12-08 /products/steel-portable-cabin 301s to /products/ms-portable-cabin (the owner
+   * confirmed on 2026-12-04 that the two are the same product; src/data/redirectedProducts.ts). The
+   * entry keeps its place and its "steel" wording, the term buyers search for, but links straight
+   * to the one page that sells the cabin, so no menu link points at a redirect. */
   {
     parentSlug: "portable-cabins",
-    name: "Steel Portable Cabin",
-    href: "/products/steel-portable-cabin",
+    name: "Steel (MS) Portable Cabin",
+    href: "/products/ms-portable-cabin",
     description: "Steel cabins for offices, accommodation and site facilities.",
   },
   /* Metal Portable Cabin — the "choose your metal" hub (owner request, 2026-09-05). Added AFTER
@@ -277,9 +279,9 @@ export const megaMenuColumns: MegaMenuColumn[] = megaMenuGroups.map((group) => (
 export const megaMenuFeatured: NavLinkItem[] = [
   { name: "View All Products", href: "/products", description: "The complete range, with specs and prices" },
   { name: "Cabins on Rent", href: "/rental-service", description: "Monthly rental with delivery and installation" },
-  { name: "Marketplace", href: "/marketplace", description: "Ready stock available for immediate dispatch" },
+  { name: "Marketplace", href: "/marketplace", description: "Location deals on cabins and containers across India" },
   { name: "Shop Portable Cabins", href: "/products/category/portable-cabins", description: "Fixed-price cabins, ready to order online" },
-  { name: "Offers & Promotions", href: "/promotions", description: "Current deals on ready-stock units" },
+  { name: "Offers & Promotions", href: "/promotions", description: "Location-wise deals across Indian cities" },
 ];
 
 /* ------------------------------------------------------------------ *
@@ -424,22 +426,22 @@ export const topBarTrustItems = [
  * can never drift from the certificate or print a stale number. `srLabel` is the plain
  * name of the field for assistive tech and the revealed popover heading.
  */
-export const topBarVerifications = [
+/** One click-to-reveal badge. `showFrom: "lg"` keeps a long label hidden below lg (VerifiedBadges). */
+type TopBarVerification = {
+  readonly id: string;
+  readonly label: string;
+  readonly srLabel: string;
+  readonly value: string;
+  readonly showFrom?: "lg";
+};
+
+export const topBarVerifications: readonly TopBarVerification[] = [
   { id: "gst", label: "GST Verified", srLabel: "GSTIN", value: COMPANY.gstin },
   // "Registered", not "Verified": Udyam is a REGISTRATION, and this is the approved wording.
   { id: "msme", label: "MSME Registered", srLabel: "Udyam / MSME", value: COMPANY.udyam },
-  // Same wording as the footer's registrationBadges, so the certification is stated
-  // identically everywhere. By far the longest label, so it is the first to drop when
-  // space is tight: `showFrom: "lg"` keeps it hidden below lg (see VerifiedBadges) the
-  // same way the third trust statement on the left drops below lg.
-  {
-    id: "iso",
-    label: "ISO 9001:2015 Certified Company",
-    srLabel: "ISO 9001:2015",
-    value: `QMS · Cert. No. ${COMPANY.isoCertificate}`,
-    showFrom: "lg",
-  },
-] as const;
+  // The "ISO 9001:2015 Certified Company" badge was removed (draft, owner evidence pending): no
+  // certificate copy, certification body, scope or validity is on record (claims inventory E1 in docs/claims/sitewide-claims-2026-11-26.md).
+];
 
 /**
  * The geo line in the slim strip under the header (LocationStrip.tsx) — SERVER-RENDERED on
@@ -458,16 +460,15 @@ export const locationStripText =
   "Portable Cabin Manufacturer Serving Bangalore • Karnataka & Tamil Nadu";
 
 export const footerTrustItems = [
-  { label: "ISO 9001:2015 Certified", icon: "badge" },
+  { label: "MSME Registered", icon: "badge" },
   { label: "GST Invoice", icon: "receipt" },
   { label: "PAN India Delivery", icon: "truck" },
   { label: "In-house Manufacturing", icon: "factory" },
 ] as const;
 
-/** Wording preserved from the previous footer, including the "Company" and "QMS"
- *  qualifiers, so the certification is stated exactly as it was. */
+/** Statutory registrations in the footer bottom bar, from COMPANY. The ISO 9001:2015 row was
+ *  removed (draft, owner evidence pending; claims inventory E1 in docs/claims/sitewide-claims-2026-11-26.md). */
 export const registrationBadges = [
-  { label: "ISO 9001:2015 Certified Company", value: `QMS · Cert. No. ${COMPANY.isoCertificate}` },
   { label: "GSTIN", value: COMPANY.gstin },
   { label: "MSME / Udyam", value: COMPANY.udyam },
 ] as const;

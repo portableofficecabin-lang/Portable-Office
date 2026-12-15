@@ -3,7 +3,6 @@ import { Check, ChevronRight, Ruler, Truck } from "lucide-react";
 
 import { Layout } from "@/components/layout/Layout";
 import { JsonLd } from "@/components/JsonLd";
-import { IsoCertificationBadge } from "@/components/IsoCertificationBadge";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { ProductActions } from "@/components/products/ProductActions";
 import { ProductKeySpecs } from "@/components/products/ProductKeySpecs";
@@ -11,7 +10,14 @@ import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
 import { RelatedProductFamilies } from "@/components/products/RelatedProductFamilies";
 import { getProductApplication } from "@/data/productApplications";
 import { getBestProductImage } from "@/data/productImages";
-import { getImageCaption } from "@/data/productImageCaptions";
+import {
+  getImageAltText,
+  getImageCaption,
+  getImageLabel,
+  getProductGalleryFit,
+  getSizeGalleryNote,
+} from "@/data/productImageCaptions";
+import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 import { getCommerce, isOutrightSale } from "@/data/productCommerce";
 import {
   builtUpAreaSqFt,
@@ -26,7 +32,7 @@ import {
 } from "@/data/productFamilies";
 import type { Product } from "@/data/products";
 import { DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
-import { GST_PERCENT_LABEL, formatINR, gstAmount, sellPrice } from "@/lib/pricing/gst";
+import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 import {
@@ -113,11 +119,22 @@ export function ProductVariantView({
    * isVariantOf + its Offer, plus the breadcrumb. Rendered into the initial HTML — never
    * injected after hydration. There is exactly ONE Product node on this page: the generic
    * product schema is deliberately NOT rendered here, so nothing can conflict with it. */
+  /* No photograph of the unit sold (productImageDisclosure.ts): the gallery still shows its labelled
+   * examples, but no image is published as the product's own photo in the JSON-LD. */
+  const exactPhoto = hasExactProductPhoto(parentProduct);
+  /* A size with its OWN chosen main image (productFamilies.ts) publishes that image as its own, in
+   * its Product node, as the Merchant feed does for its <g:image_link>; the family's group node
+   * still follows the parent's rule above. */
+  const sizeHasOwnImage = !!variant.mainImage;
   const groupSchema = generateProductGroupSchema(
     family,
-    (parentProduct.images || []).map((i) => resolveImageUrl(i)).filter(Boolean),
+    exactPhoto ? (parentProduct.images || []).map((i) => resolveImageUrl(i)).filter(Boolean) : [],
   );
-  const variantSchema = generateSizeVariantProductSchema(family, variant, galleryImages);
+  const variantSchema = generateSizeVariantProductSchema(
+    family,
+    variant,
+    exactPhoto || sizeHasOwnImage ? galleryImages : [],
+  );
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Home", url: SITE },
     { name: "Products", url: `${SITE}/products` },
@@ -133,12 +150,17 @@ export function ProductVariantView({
   const imageTitle = `${family.groupTitle} | ${family.categoryName} — Portable Office Cabin`;
   const imageMeta = galleryImages.map((img, i) => {
     const caption = getImageCaption(img);
-    return caption
+    const meta = caption
       ? {
           alt: `${family.groupTitle} — ${caption} | ${family.categoryName} by Portable Office Cabin`,
           title: `${family.groupTitle} — ${caption} | Portable Office Cabin`,
         }
       : { alt: `${imageAlt} – view ${i + 1}`, title: `${imageTitle} – view ${i + 1}` };
+    /* As on the parent page (ProductDetailServer): an image recorded as an illustrative example
+     * says so in its alt text and carries the visible on-image label. */
+    const exampleAlt = getImageAltText(img);
+    const label = getImageLabel(img);
+    return { ...meta, ...(exampleAlt ? { alt: exampleAlt } : {}), ...(label ? { label } : {}) };
   });
 
   return (
@@ -185,6 +207,13 @@ export function ProductVariantView({
               imageMeta={imageMeta}
               inStock={variant.availability === "in_stock"}
               purchasable={purchasable}
+              note={getSizeGalleryNote(
+                family.slug,
+                variant.sizeLabel,
+                variant.imagesShowThisBuild === true,
+                variant.galleryNoteAddition,
+              )}
+              fit={getProductGalleryFit(family.slug)}
             />
 
             <div>
@@ -220,7 +249,7 @@ export function ProductVariantView({
                 </span>
               </div>
 
-              <IsoCertificationBadge className="mb-5" />
+              {/* ISO 9001:2015 badge not shown while the owner's certificate is pending (see ProductDetailServer). */}
 
               <p className="text-lg text-muted-foreground mb-6">
                 {variantDescription(family, variant)}
@@ -236,8 +265,10 @@ export function ProductVariantView({
               {/* 4 — PRICE.
                   PURCHASABLE → the GST-INCLUSIVE figure is the PRIMARY, prominent price,
                   because that is the amount Merchant Center receives and the amount the
-                  customer is charged. The ex-GST base price is shown underneath as clearly
-                  secondary supporting detail — never the headline.
+                  customer is charged. It is the ONLY ₹ figure on the page: a purchasable size
+                  page is a Merchant Center landing page, and a second amount (the ex-GST base
+                  or the GST) can be read by Google as the item's price. The GST split is shown
+                  in the cart and at checkout, before payment, as on every fed product page.
                   UNPRICED → no number at all. Not a range, not a "starting from". */}
               {purchasable && sellingPrice !== undefined && baseExGst !== undefined ? (
                 <div className="bg-muted rounded-xl p-6 mb-6">
@@ -252,16 +283,6 @@ export function ProductVariantView({
                       including {GST_PERCENT_LABEL} GST
                     </span>
                   </div>
-                  <dl className="mt-4 space-y-1.5 border-t border-border/60 pt-3 text-sm">
-                    <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted-foreground">Base price before GST</dt>
-                      <dd className="font-medium text-foreground">{formatINR(baseExGst)}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-4">
-                      <dt className="text-muted-foreground">GST @ {GST_PERCENT_LABEL}</dt>
-                      <dd className="font-medium text-foreground">{formatINR(gstAmount(baseExGst))}</dd>
-                    </div>
-                  </dl>
                   <p className="text-sm text-muted-foreground mt-3">
                     Transport &amp; installation are calculated from your delivery pincode at
                     checkout and shown in full before payment.

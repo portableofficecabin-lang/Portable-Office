@@ -4,6 +4,9 @@ import { TechnicalSpecsPreset } from "./TechnicalSpecsPreset";
 import { FixedPriceCallout, type FixedOffer } from "./FixedPriceCallout";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
+import Link from "next/link";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME } from "@/data/productBuyingFacts";
+import { formatINR } from "@/lib/pricing/gst";
 
 /**
  * `offer` is present when the CURRENT product page is purchasable (passed in by
@@ -20,14 +23,25 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
       <section>
         <div className="flex items-center gap-3 mb-6">
           <div className="h-1 w-12 bg-accent rounded-full" />
-          <span className="text-accent font-semibold uppercase tracking-wider text-sm">COMPLETE GUIDE 2025</span>
+          <span className="text-accent font-semibold uppercase tracking-wider text-sm">COMPLETE GUIDE</span>
         </div>
         <h2 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-6">
-          Porta Cabin: Portable Cabins, Container Offices & Modular Buildings
+          Porta Cabin 40 ft × 12 ft for Offices and Accommodation
         </h2>
+        {/* What this page sells: the owner-confirmed 40 ft x 12 ft model and window grills, and the frame from its
+            commerce record, then how to buy it. Other fittings are left to the specification table. */}
         <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-          If you're looking for a fast, cost-effective way to set up offices, accommodation, or utility spaces at your project site, a porta cabin might be exactly what you need. A modular cabin is a prefabricated, customizable, and easy-to-assemble structure made with steel frameworks and insulated panels, offering versatility for site offices, accommodations, and infrastructure with features like quick installation, durability, and compliance with safety standards.
+          The porta cabin on this page is 40 ft × 12 ft, on an MS steel frame of ISMC, RHS and SHS sections, with window grills fitted as standard.{offer ?` It costs a fixed ${formatINR(offer.sellPriceInr)} including GST.` : ""} It is used as a project office, a staff room or accommodation at plants, campuses and building sites.
         </p>
+        {offer && (
+          <p className="text-muted-foreground leading-relaxed mb-6">
+            {DELIVERY_SENTENCES} Add the cabin to your cart, enter the site&apos;s PIN code at checkout, choose {INSTALLATION_NAME} if you want our team to place it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WINDOW_TEXT}. Before it arrives, read our{" "}
+            <Link href="/guides/portable-cabin-installation-and-site-preparation" className="font-medium text-accent hover:underline">installation and site preparation guide</Link>
+            ; other sizes are in our{" "}
+            <Link href="/products/category/portable-cabins" className="font-medium text-accent hover:underline">portable cabins</Link>{" "}
+            range.
+          </p>
+        )}
         <p className="text-muted-foreground leading-relaxed mb-8">
           This guide covers everything from pricing and specifications to installation timelines and industry applications across India.
         </p>
@@ -36,9 +50,9 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { icon: Truck, title: "Optional Installation", desc: "Added at checkout" },
-            { icon: IndianRupee, title: "Cost-Effective", desc: "30–40% cheaper than traditional" },
+            { icon: IndianRupee, title: "Cost-Effective", desc: "Usually no RCC foundation or long civil works — the base depends on cabin size and site" },
             { icon: Building2, title: "Reusable & Relocatable", desc: "Move across multiple project sites" },
-            { icon: Leaf, title: "Eco-Friendly", desc: "70–80% less construction waste" },
+            { icon: Leaf, title: "Eco-Friendly", desc: "Less construction waste than brick-and-mortar" },
           ].map((benefit) => (
             <div key={benefit.title} className="bg-accent/5 border border-accent/15 rounded-xl p-5 text-center hover:border-accent/30 transition-colors">
               <benefit.icon className="h-8 w-8 text-accent mx-auto mb-3" />
@@ -58,7 +72,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         <p className="text-muted-foreground leading-relaxed mb-6">
           A porta cabin is a steel-framed, insulated, factory-manufactured modular structure designed for quick assembly, easy transportation, and reuse across multiple sites. These prefabricated units arrive ready to use, eliminating the lengthy timelines associated with traditional construction.
         </p>
-        <h3 className="font-display text-lg font-semibold text-foreground mb-4">Key Uses in 2025:</h3>
+        <h3 className="font-display text-lg font-semibold text-foreground mb-4">Key Uses:</h3>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
           {[
             "Construction site offices and project management rooms",
@@ -122,7 +136,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         </h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
-            A porta cabin is a portable, prefabricated building constructed using MS steel structural frames and insulated sandwich panels made from PUF (Polyurethane Foam), EPS (Expanded Polystyrene), or Rockwool materials. These modular cabins are engineered for durability, typically offering 15–25 years of service life when fabricated with quality materials and maintained properly in Indian conditions.
+            A porta cabin is a portable, prefabricated building constructed using MS steel structural frames and insulated sandwich panels made from PUF (Polyurethane Foam), EPS (Expanded Polystyrene), or Rockwool materials. These modular cabins are engineered for durability when fabricated with quality materials and maintained properly in Indian conditions.
           </p>
           <p>
             Unlike conventional brick-and-mortar structures, porta cabins are manufactured in controlled factory environments where precision engineering ensures consistent quality. The completed units are then transported to site by truck and lifted into position using cranes or hydra equipment. Smaller modules can be placed using simpler manual methods.
@@ -165,7 +179,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
           Advantages of Porta Cabins Over Traditional Construction
         </h2>
         <p className="text-muted-foreground mb-8 leading-relaxed">
-          When compared to conventional brick-and-mortar construction, porta cabins deliver significant advantages in cost, speed, and flexibility. Industry data suggests porta cabins are typically 30–40% cheaper and 60–70% faster to deploy than traditional buildings for comparable use cases in 2025 India.
+          When compared to conventional brick-and-mortar construction, porta cabins deliver significant advantages in cost, speed, and flexibility: usually no RCC foundation or long civil works (level ground or a prepared PCC/RCC base, depending on cabin size and permanence), units that arrive factory-built and ready to use, and a structure that moves to the next site instead of being demolished.
         </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -197,7 +211,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
             {
               icon: Leaf,
               title: "Sustainability Benefits",
-              desc: "Recyclable steel frames, 70–80% less construction waste, reduced on-site dust and noise. Components can be refurbished or recycled at end of life.",
+              desc: "Recyclable steel frames, less construction waste, reduced on-site dust and noise. Components can be refurbished or recycled at end of life.",
             },
             {
               icon: Settings,
@@ -290,8 +304,10 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         </div>
       </section>
 
-      {/* Technical Specifications */}
-      <TechnicalSpecsPreset />
+      {/* Technical Specifications. Porta Cabin passes its own intro: the preset's default sentence
+          claims "follows BIS/NBC guidelines", which nothing on file supports (owner's Shopping brief,
+          30 Nov — keep only verified details). The other page using the preset is unchanged. */}
+      <TechnicalSpecsPreset description="Below is our standard premium build preset for structural design, fabrication, insulation and safety:" />
 
 
       {/* Applications */}
@@ -301,7 +317,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
           Applications Across Industries & Use Cases
         </h2>
         <p className="text-muted-foreground mb-8 leading-relaxed">
-          Indian sectors including construction, infrastructure, education, healthcare, manufacturing, oil & gas, mining, retail, and hospitality are widely adopting porta cabins in 2025 for their speed, cost efficiency, and functionality advantages.
+          Indian sectors including construction, infrastructure, education, healthcare, manufacturing, oil & gas, mining, retail, and hospitality are widely adopting porta cabins for their speed, cost efficiency, and functionality advantages.
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -496,7 +512,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
           Durability, Maintenance & Sustainability
         </h2>
         <p className="text-muted-foreground mb-8 leading-relaxed">
-          With quality materials and proper care, porta cabins deliver 15–25 years of dependable service life in Indian conditions. Regular maintenance extends lifespan and maintains appearance standards.
+          Regular maintenance extends lifespan and maintains appearance standards.
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -515,7 +531,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
             },
             {
               title: "Sustainability Advantages",
-              desc: "Lower embodied carbon vs repeated brick construction. 70–80% less construction waste. Steel frames fully recyclable. Cabins can be upgraded and repurposed throughout lifespan.",
+              desc: "Lower embodied carbon vs repeated brick construction. Less construction waste. Steel frames fully recyclable. Cabins can be upgraded and repurposed throughout lifespan.",
             },
           ].map((item) => (
             <div key={item.title} className="bg-card border border-border rounded-xl p-6">
@@ -558,7 +574,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
       <section className="bg-accent/5 border border-accent/20 rounded-2xl p-8">
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-6 flex items-center gap-3">
           <TrendingUp className="h-7 w-7 text-accent" />
-          Future of Porta Cabins: Trends & Innovations for 2025 and Beyond
+          Future of Porta Cabins: Trends & Innovations
         </h2>
         <div className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
@@ -581,9 +597,9 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
-            { title: "Design Capability", desc: "In-house CAD layouts, 3D visualizations, and BIS/NBC compliance. Every design accounts for specific site conditions." },
+            { title: "Design Capability", desc: "In-house CAD layouts and 3D visualizations. Every design accounts for specific site conditions." },
             { title: "Comprehensive Range", desc: "From small security cabins to multi-storey container offices, labour colonies, portable toilets, prefab classrooms, and PEB-backed warehouses." },
-            { title: "Quality & Safety", desc: "Certified steel, branded panels, strict welding checks, safe electrical practices, and fire-safety considerations in all layouts." },
+            { title: "Quality & Safety", desc: "Steel frames, branded panels, strict welding checks, safe electrical practices, and fire-safety considerations in all layouts." },
             { title: "Customisation & Branding", desc: "Corporate colours, logo applications, glass façades, luxury finishes, and plug-and-play HVAC and IT infrastructure." },
             { title: "Delivery Capability", desc: "Experience with construction firms, institutions, industrial clients, and government departments. Scalable production capacity." },
             { title: "After-Sales Support", desc: "Installation supervision, relocation needs, repairs, modifications, and expansion planning. Relationship extends beyond delivery." },
@@ -599,7 +615,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
       {/* FAQs */}
       <section>
         <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-6">
-          FAQs on Porta Cabins (2025)
+          FAQs on Porta Cabins
         </h2>
         <p className="text-muted-foreground mb-6 leading-relaxed">
           Common questions from project managers, purchase teams, and individual buyers evaluating porta cabins in India.
@@ -612,7 +628,7 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
             },
             {
               q: "How long does a porta cabin last?",
-              a: "With proper fabrication and maintenance, porta cabins typically last 15–25 years. Factors influencing lifespan include installation location, usage intensity, climate exposure, and adherence to recommended maintenance schedules.",
+              a: "Service life depends on fabrication and maintenance. Factors influencing it include installation location, usage intensity, climate exposure, and adherence to recommended maintenance schedules.",
             },
             {
               q: "What sizes are available?",

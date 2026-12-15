@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 import { getAllProductsMerged } from "@/lib/products/server";
 import { PortableCabinContent } from "@/components/products/PortableCabinContent";
-import { PortableCabinModelsTable } from "@/components/products/PortableCabinModelsTable";
+import { PortableCabinRangeSection } from "@/components/products/PortableCabinRangeSection";
 import { ProductGuidesSection } from "@/components/products/ProductGuidesSection";
 
 /**
@@ -28,8 +28,10 @@ import { ProductGuidesSection } from "@/components/products/ProductGuidesSection
  * link here, and until 2026-10-10 nothing on the home page, /products or the category page did.
  * Inbound links now come from the home-page hub (InternalLinkingHub), the category intro
  * (PortableCabinsCategoryContent), every Portable Cabins product page (PortableCabinGuideLinks)
- * and the guide children. This page links DOWN to every purchasable model
- * (PortableCabinModelsTable) and to the guides (ProductGuidesSection).
+ * and the guide children. This page links DOWN to every model in the range (PortableCabinRangeSection:
+ * photo cards in five groups with filters and a three-model comparison, owner brief 2026-12-03; it
+ * took the place of the text-only PortableCabinModelsTable, whose file is kept) and to the guides
+ * (ProductGuidesSection).
  *
  * Breadcrumb goes THROUGH the category — visible trail and BreadcrumbList agree — exactly as on
  * every product page and on the metal hub. It used to skip the category.
@@ -38,23 +40,24 @@ import { ProductGuidesSection } from "@/components/products/ProductGuidesSection
 const SITE = "https://portableofficecabin.com";
 const PATH = "/products/portable-cabin";
 const CATEGORY_PATH = "/products/category/portable-cabins";
-/* The root layout appends " | Portable Office Cabin" once. */
+/* Rendered as an ABSOLUTE title (2026-11-30, owner brief: product titles ≤ 60 characters, search term
+   first, no " | Portable Office Cabin" suffix). With the suffix it rendered 69 characters. */
 const TITLE = "Portable Cabin Sizes, Specifications & Prices";
 /* Mirrored by PortableCabinGuideLinks (HUB_LABEL) as the anchor text pointing here — change both. */
 const H1 = "Portable Cabin: Sizes, Specifications & Prices";
 const DESCRIPTION =
-  "Portable cabin sizes, MS, GI and PUF-panel builds, insulation, layouts and fixed GST-inclusive prices for every model. Compare and order online across India.";
-/* Visible intro under the H1. Every claim is backed by the catalogue: standard and custom sizes,
-   MS / hot-dip galvanised / PUF-panel builds and a fixed GST-inclusive price exist on the models
-   listed in the table directly below. */
+  "Portable cabin sizes, MS, GI and PUF-panel builds, insulation, layouts and fixed GST-inclusive prices. Compare models and order online across India.";
+/* Visible intro under the H1. Every claim is backed by the catalogue: the five types, standard and
+   custom sizes, MS / hot-dip galvanised / PUF-panel builds and the GST-inclusive prices (or "Request a
+   quote" for a model built to brief) are on the model cards directly below. */
 const INTRO =
-  "Every portable cabin we make, in one place: standard and custom sizes, the mild steel, galvanised and PUF-panel builds, insulation and layout options, and the fixed GST-inclusive price of each model. Pick a model below for its full specification, or read the guides further down the page.";
+  "Every portable cabin we make, in one place: office and site cabins, security cabins, shops, toilet blocks and worker accommodation, with their sizes, mild steel, galvanised and PUF-panel builds and GST-inclusive prices. Filter by type, compare up to three models, or read the guides further down the page.";
 const IMAGE = `${SITE}/images/products/portable-cabin.webp`;
 
 export const revalidate = 1800; // 30 minutes
 
 export const metadata: Metadata = buildPageMetadata({
-  title: TITLE,
+  absoluteTitle: TITLE,
   description: DESCRIPTION,
   keywords:
     "portable cabin, portable cabin sizes, portable cabin specifications, portable cabin price, portable cabin price India, prefab portable cabin, MS portable cabin, PUF portable cabin, site office cabin",
@@ -126,8 +129,9 @@ export default async function PortableCabinPage() {
             <p className="text-lg text-muted-foreground">{INTRO}</p>
           </div>
 
-          {/* The products this hub is the overview for — live names, sizes, builds and prices. */}
-          <PortableCabinModelsTable products={products} />
+          {/* The products this hub is the overview for: photo cards with live names, sizes, builds and
+              prices, five type filters and a three-model comparison. */}
+          <PortableCabinRangeSection products={products} />
 
           <div className="mt-16">
             <PortableCabinContent />

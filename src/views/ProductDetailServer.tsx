@@ -4,7 +4,6 @@ import { Check, ChevronRight, Truck, Ruler } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/JsonLd";
-import { IsoCertificationBadge } from "@/components/IsoCertificationBadge";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { ProductActions } from "@/components/products/ProductActions";
 import { ProductKeySpecs } from "@/components/products/ProductKeySpecs";
@@ -13,12 +12,14 @@ import type { ProductReview } from "@/components/products/ProductReviews";
 import { ProductRatingSummary } from "@/components/products/ProductRatingSummary";
 import type { RatingSummary } from "@/lib/reviews/summary";
 import {
+  getProductById,
   getProductBySlug,
   getProductDetailPath,
   getProductSlug,
   type Product,
 } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
+import { EXAMPLE_LABEL, getCardImageDisclosure, hasExactProductPhoto, isPhotoNoticeImage } from "@/data/productImageDisclosure";
 import {
   getImageAltText,
   getImageCaption,
@@ -27,20 +28,23 @@ import {
   getProductGalleryNote,
 } from "@/data/productImageCaptions";
 import { getProductApplication } from "@/data/productApplications";
-import { getCommerce, hasGenuineSalePrice, isPurchasable } from "@/data/productCommerce";
-import { getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
+import { getCommerce, hasGenuineSalePrice, isPurchasable, offerProductIdFor } from "@/data/productCommerce";
+import { brandRowLabel } from "@/data/productIdentifiers";
+import { builtUpAreaSqFt, getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
 import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
-import { generateProductGroupSchema, productGroupNodeId } from "@/lib/seo/productGroupSchema";
+import { generateProductGroupSchema, productGroupNodeId, variantUrl } from "@/lib/seo/productGroupSchema";
+import { linkParentProductToGroup } from "@/lib/seo/parentVariantNode";
 import { DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
 import { GST_PERCENT_LABEL, formatINR, gstAmount, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateProductStructuredData, generateBreadcrumbSchema } from "@/lib/seo/structured-data";
 import { getProductH1, getProductSEO } from "@/data/productSEO";
-import { PortableToiletContent } from "@/components/products/PortableToiletContent";
+import { ProductDeliveryInstallation } from "@/components/products/ProductDeliveryInstallation";
 import { ConstructionSitePortableOfficeContent } from "@/components/products/ConstructionSitePortableOfficeContent";
 import { SiteOfficeContainerManufacturersContent } from "@/components/products/SiteOfficeContainerManufacturersContent";
 import { ContainerOfficeContent } from "@/components/products/ContainerOfficeContent";
 import { MSContainerOfficeCabinContent } from "@/components/products/MSContainerOfficeCabinContent";
+import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 import { ContainerOfficeGenericContent } from "@/components/products/ContainerOfficeGenericContent";
 import { FreshInsightSection } from "@/components/products/FreshInsightSection";
 import { ProductGuidesSection } from "@/components/products/ProductGuidesSection";
@@ -82,6 +86,9 @@ import { MarketingOfficeContent } from "@/components/products/MarketingOfficeCon
 import { PrefabMarketingOfficeContent } from "@/components/products/PrefabMarketingOfficeContent";
 import { ConstructionIndividualBuildingContent } from "@/components/products/ConstructionIndividualBuildingContent";
 import { ContainerCafeRestaurantContent } from "@/components/products/ContainerCafeRestaurantContent";
+import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
+import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
+import { ProductEnquirySizes } from "@/components/products/ProductEnquirySizes";
 
 const SITE = "https://portableofficecabin.com";
 
@@ -155,8 +162,21 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   // Add to Cart CTA and the JSON-LD `offers` block, so the three can never disagree.
   const commerce = getCommerce(product.id);
   const purchasable = isPurchasable(product.id);
+  /** Set only for a quote-only SKU that states no delivery window (quoteOnlyDeliveryNotes.ts). */
+  const deliveryNote = quoteOnlyDeliveryNote(commerce?.sku, purchasable);
   const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
 
+  // The offer this page SELLS. It is the product itself, except on a location page that sells
+  // another product's offer (offerProductIdFor: the Peenya page sells Cargo Container for Sale).
+  // There the price, the buy buttons, the SKU label and the dispatch line are that product's, so
+  // the cart, checkout and Razorpay charge exactly what its own page shows. The H1, copy, spec
+  // chips and JSON-LD stay this page's own (a location page's JSON-LD carries no offer). For every
+  // other product `buyable` and `buyPrice` are exactly `purchasable` and `sellingPrice`.
+  const offerProductId = offerProductIdFor(product.id);
+  const offerProduct = offerProductId !== product.id ? getProductById(offerProductId) : undefined;
+  const offerCommerce = offerProduct ? getCommerce(offerProductId) : commerce;
+  const buyable = offerProduct ? isPurchasable(offerProductId) : purchasable;
+  const buyPrice = offerProduct && offerCommerce ? sellPrice(offerCommerce.basePrice) : sellingPrice;
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -186,15 +206,15 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const isBuiltToBrief = commerce?.kind === "custom";
 
   /**
-   * Handed to the long-form category content (ContainerOfficeContent, PortableToiletContent,
+   * Handed to the long-form category content (ContainerOfficeContent,
    * PortaCabinContent). When set, those components suppress every generic ₹ range / per-sq-ft
    * claim and show THIS figure instead — so the content section can never publish a number that
    * contradicts the buy box, the cart, the JSON-LD or the Merchant feed. Quote-only pages get
    * `undefined` and keep their indicative ranges, where no chargeable price exists to contradict.
    */
   const contentOffer =
-    purchasable && commerce && sellingPrice !== undefined
-      ? { productId: product.id, sellPriceInr: sellingPrice, name: commerce.h1Title }
+    buyable && commerce && buyPrice !== undefined
+      ? { productId: offerProductId, sellPriceInr: buyPrice, name: commerce.h1Title }
       : undefined;
 
   // The <h1> is the commerce catalog's short, clean product name. getProductH1() still drives
@@ -210,12 +230,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   // in India, a misleading advertisement under the CPA). The saving is COMPUTED from the two
   // real numbers; no promotional copy is asserted.
   const compareAtPrice =
-    commerce && hasGenuineSalePrice(commerce) && commerce.compareAtBasePrice !== undefined
-      ? sellPrice(commerce.compareAtBasePrice)
+    offerCommerce && hasGenuineSalePrice(offerCommerce) && offerCommerce.compareAtBasePrice !== undefined
+      ? sellPrice(offerCommerce.compareAtBasePrice)
       : undefined;
   const savePercent =
-    compareAtPrice !== undefined && sellingPrice !== undefined && compareAtPrice > sellingPrice
-      ? Math.round(((compareAtPrice - sellingPrice) / compareAtPrice) * 100)
+    compareAtPrice !== undefined && buyPrice !== undefined && compareAtPrice > buyPrice
+      ? Math.round(((compareAtPrice - buyPrice) / compareAtPrice) * 100)
       : undefined;
 
   /**
@@ -251,6 +271,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
         }
       : undefined;
 
+  /* No photograph of the unit sold (productImageDisclosure.ts): the gallery still shows its labelled
+   * examples, but no image is published as this product's own photo in the JSON-LD. */
+  const markupImages = hasExactProductPhoto(product) ? galleryImages : [];
+
   const structuredData = generateProductStructuredData({
     ...(sizeVariantOf ? { sizeVariantOf } : {}),
     // `id` lets the schema helper read the same commerce catalog and apply the same
@@ -259,7 +283,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     // IDENTICAL to the visible <h1> below (and to what the Merchant feed must send).
     name: pageH1,
     description: productSEO.description,
-    images: galleryImages,
+    images: markupImages,
     sku: product.sku,
     // The slug AS IT SITS UNDER /products/ (the schema helper composes `/products/${slug}`):
     // nested "parent/child" for a product child, so url and offers.url equal the canonical
@@ -283,16 +307,37 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     { name: pageH1, url: productCanonicalUrl },
   ]);
 
-  const productGroupSchema = family ? generateProductGroupSchema(family, galleryImages) : undefined;
+  const productGroupSchema = family ? generateProductGroupSchema(family, markupImages) : undefined;
+
+  /* PROTECTED (Product JSON-LD): the size this parent page sells (rendersAtParent, POC-CO-GEN) is ONE
+     entity. The page's Product node takes that size's @id and the group's hasVariant entry becomes a
+     bare reference to it, instead of a second full Product node with the same SKU. No offer, price,
+     image, name or URL changes. See src/lib/seo/parentVariantNode.ts. */
+  const { product: pageProductNode, group: pageGroupNode } = linkParentProductToGroup(
+    structuredData,
+    productGroupSchema,
+    family && parentRenderedVariant ? `${variantUrl(family, parentRenderedVariant)}#product` : undefined,
+  );
 
   const cs = product.categorySlug;
+
+  /* The shared site-office guide (SiteOfficeContainerContent) renders on the static site-office
+     products that have no content component of their own: today the 20 ft × 8 ft Standard Site
+     Office Container (id 2) and the 40 ft × 10 ft Container Site Office (id 42). Each of those two
+     also gets its own section under its Specifications table (SiteOfficeOwnSection), which mentions
+     the guide only while the guide is still on the page. Where the guide belongs is decided from
+     Search Console data (owner, 27 Nov 2026). */
+  const rendersSharedSiteOfficeGuide =
+    isStaticProduct &&
+    cs === "site-office-containers" &&
+    !["construction-site-portable-office", "site-office-container-manufacturers", "steel-portable-office-container"].includes(slug);
 
   /**
    * TRUE for a product whose build specification the owner has not yet confirmed — today only
    * the Portable Shop Cabin (id 48): its wall, roof and floor materials and its warranty are still
    * "[confirm …]" in the owner's copy (2026-10-18). Two generic template claims would otherwise
    * state an unconfirmed specification for it, so both are withheld on this page only:
-   *   · the "Steel Grade" row (MS CR / CRCA sheet — IS 513 & IS 2062 · Corten · ISO-Grade);
+   *   · the "Steel Grade" row (MS CR / CRCA sheet — IS 513 & IS 2062 · Corten);
    *   · the Warranty tab of the Shipping & Delivery modal — the policy's structural term depends
    *     on the cabin's material, so no term can be shown as applying to it.
    * Every other product is unchanged. Remove the slug once the owner confirms the build.
@@ -381,7 +426,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           used by OptimizedImage's stage-2 fallback, i.e. when the optimizer has already
           failed — which is not a path worth preloading for. */}
       <Layout>
-        <JsonLd data={productGroupSchema ? [structuredData, breadcrumb, productGroupSchema] : [structuredData, breadcrumb]} />
+        <JsonLd data={pageGroupNode ? [pageProductNode, breadcrumb, pageGroupNode] : [pageProductNode, breadcrumb]} />
 
       {/* Breadcrumb */}
       <section className="bg-muted/50 py-4 border-b border-border">
@@ -428,7 +473,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               imageMeta={labelledImageMeta}
               featured={product.featured}
               inStock={product.inStock}
-              purchasable={purchasable}
+              purchasable={buyable}
               note={getProductGalleryNote(slug)}
               fit={getProductGalleryFit(slug)}
             />
@@ -447,7 +492,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   {product.category.toUpperCase()}
                 </Link>
                 <span className="text-xs text-muted-foreground font-mono bg-muted px-3 py-1 rounded-full">
-                  SKU: {product.sku}
+                  SKU: {offerProduct && offerCommerce ? offerCommerce.sku : product.sku}
                 </span>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl font-bold text-foreground mb-4">
@@ -477,13 +522,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   <div className="flex items-center gap-1.5 text-muted-foreground">
                     <Truck className="h-4 w-4 text-accent" />
                     <span className="font-medium text-foreground">Pan-India Delivery</span>
+                    {/* No window for a quote-only SKU with a delivery note (quoteOnlyDeliveryNotes.ts):
+                        its estimate comes with the quotation, as the buy box says. */}
+                    {!deliveryNote && (
                     <span>{`· Dispatch ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days + ${TRANSIT_WORKING_DAYS.min}–${TRANSIT_WORKING_DAYS.max} working days transit`}</span>
+                    )}
                   </div>
                 )}
               </div>
 
-              {/* ISO 9001:2015 certification — premium trust badge (all product pages) */}
-              <IsoCertificationBadge className="mb-5" />
+              {/* The ISO 9001:2015 badge (IsoCertificationBadge) is not shown while the owner's
+                  certificate is pending: no certifying body, scope or validity is on record
+                  (claims inventory E1). The component is kept so it can be restored. */}
               {/^\s*</.test(product.description || "") ? (
                 <div
                   className="prose prose-sm sm:prose-base max-w-none text-muted-foreground mb-6 prose-headings:text-foreground prose-strong:text-foreground prose-a:text-accent"
@@ -495,11 +545,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 </p>
               )}
 
-              {/* Brand, Steel Grade & Certification — shown on all product pages */}
+              {/* Brand, Application & Steel Grade — shown on all product pages. A resold second-hand
+                  unit we did not build says "Sold by" instead of "Brand" (productIdentifiers.ts). */}
               <div className="border border-border/60 rounded-xl p-4 mb-6 bg-card/50">
                 <dl className="space-y-3 text-sm">
                   <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
-                    <dt className="font-semibold text-foreground sm:w-32 shrink-0">Brand</dt>
+                    <dt className="font-semibold text-foreground sm:w-32 shrink-0">{brandRowLabel(commerce?.sku ?? product.sku)}</dt>
                     <dd className="text-muted-foreground">Portable Office Cabin</dd>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 border-t border-border/40 pt-3">
@@ -522,7 +573,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                     <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 border-t border-border/40 pt-3">
                       <dt className="font-semibold text-foreground sm:w-32 shrink-0">Steel Grade</dt>
                       <dd className="text-muted-foreground">
-                        MS CR Sheet / CRCA Sheet — IS 513 &amp; IS 2062 · Corten · ISO-Grade
+                        MS CR Sheet / CRCA Sheet — IS 513 &amp; IS 2062 · Corten
                       </dd>
                     </div>
                   )}
@@ -555,7 +606,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   contradicts it is exactly the landing-page mismatch GMC disapproves for.
                   Quote-only → no number at all. Showing an unconfirmed figure as if it were
                   payable is the misrepresentation we are here to remove. */}
-              {purchasable && sellingPrice !== undefined ? (
+              {buyable && buyPrice !== undefined ? (
                 <div className="bg-muted rounded-xl p-6 mb-6">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     {/* Renders for NO SKU today — compareAtBasePrice is deliberately unset
@@ -566,7 +617,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       </span>
                     )}
                     <span className="font-display text-4xl font-bold text-foreground">
-                      {formatINR(sellingPrice)}
+                      {formatINR(buyPrice)}
                     </span>
                     {savePercent !== undefined && savePercent > 0 && (
                       <span className="text-sm font-semibold text-accent bg-accent/10 px-2.5 py-1 rounded-full">
@@ -576,12 +627,33 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   </div>
                   {/* The price above is the final, all-in figure for the item. */}
                   <div className="text-sm text-muted-foreground mt-1">Inclusive of all taxes</div>
+                  {/* A family's parent page sells ONE size (rendersAtParent): name that configuration
+                      beside the price, from the size's own definition (length x width), so the price
+                      can never read as covering the other sizes in the selector above. Today this is
+                      only the Container Office Cabin's 25 ft x 14 ft unit (350 sq ft). */}
+                  {parentRenderedVariant && (
+                    <p className="text-sm font-medium text-foreground mt-2">
+                      {`Price for one ${parentRenderedVariant.sizeLabel} unit (${builtUpAreaSqFt(parentRenderedVariant)} sq ft)`}
+                    </p>
+                  )}
                   {/* Required disclosure and genuinely true: freight is distance-based per
                       src/data/shippingZones.ts and installation is a separate optional line. */}
                   <p className="text-sm text-muted-foreground mt-3">
                     Transport &amp; installation charges calculated at checkout based on delivery
                     pincode.
                   </p>
+                  {/* A location page selling another product's offer says so, because the cart
+                      and checkout show that product's name. */}
+                  {offerProduct && offerCommerce && (
+                    <p className="text-sm text-muted-foreground mt-3">
+                      Bought online as our{" "}
+                      <Link href={getProductDetailPath(offerProduct)} className="text-accent hover:underline">
+                        {offerCommerce.h1Title}
+                      </Link>{" "}
+                      listing (SKU {offerCommerce.sku}): the same item at the same price. Your cart
+                      and checkout show it under that name.
+                    </p>
+                  )}
                 </div>
               ) : commerce?.showIndicativePrice ? (
                 /* QUOTE-ONLY, but the owner has supplied an indicative project price.
@@ -667,21 +739,30 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                   this order?"). Do NOT let the price or the availability enum drift from the markup. */}
               {commerce && (
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-sm">
+                  {/* A quote-only SKU listed in quoteOnlyDeliveryNotes.ts states no window at all
+                      (owner, 2026-12-04: MS Container Office Cabin, #426); every other SKU is unchanged. */}
+                  {deliveryNote ? (
+                    <span className="flex items-start gap-1.5 text-muted-foreground">
+                      <Truck className="h-4 w-4 shrink-0 mt-0.5 text-accent" />
+                      <span>{deliveryNote}</span>
+                    </span>
+                  ) : (
                   <span className="flex items-center gap-1.5 text-muted-foreground">
                     <Truck className="h-4 w-4 text-accent" />
                     <span className="font-medium text-foreground">
-                      {purchasable ? "Dispatch:" : "Delivery:"}
+                      {buyable ? "Dispatch:" : "Delivery:"}
                     </span>{" "}
-                    {purchasable
+                    {buyable
                       ? `Within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`
                       : commerce.deliveryDays}
                   </span>
+                  )}
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground">
                     <span
                       className={`h-2 w-2 rounded-full ${commerce.inStock ? "bg-green-500" : "bg-amber-500"}`}
                       aria-hidden="true"
                     />
-                    {purchasable ? "Available to Order" : "Made to Order"}
+                    {buyable ? "Available to Order" : "Made to Order"}
                   </span>
                 </div>
               )}
@@ -720,8 +801,20 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
             </div>
           </div>
 
+          {/* Site-office pair: the product's OWN section, directly under its Specifications table.
+              Renders nothing for any product without an entry in src/data/siteOfficeOwnSections.ts. */}
+          <SiteOfficeOwnSection productId={product.id} sharedGuideBelow={rendersSharedSiteOfficeGuide} />
+          {/* Sizes sold apart from the priced configuration in the table above (enquiry only, no ₹).
+              Renders only for products listed in src/data/productEnquirySizes.ts. */}
+          <ProductEnquirySizes productId={product.id} />
+          {/* Delivery and installation terms in the HTML, from the checkout constants (deliveryCopy.ts).
+              Renders only for PRODUCT_DELIVERY_SECTION_IDS (the 4-unit toilet block). */}
+          <ProductDeliveryInstallation productId={product.id} />
+
           {/* Category-specific content (server-rendered) */}
-          {isStaticProduct && cs === "portable-toilet-cabins" && <div className="mt-16"><PortableToiletContent offer={contentOffer} /></div>}
+          {/* No general toilet guide on portable-toilet PRODUCT pages (owner, 30 Nov 2026): PortableToiletContent is
+              the main content of the /products/portable-toilet-cabin types page (#358) and stays there only. Rendering
+              it here too made the 4-unit block page ~86% the same text as that page. */}
           {cs === "portable-cabins" && slug === "porta-cabin" && <div className="mt-16"><PortaCabinContent offer={contentOffer} /></div>}
           {cs === "portable-cabins" && slug === "ms-portable-cabin" && <div className="mt-16"><MSPortableCabinContent /></div>}
           {cs === "portable-cabins" && slug === "steel-portable-cabin" && <div className="mt-16"><SteelPortableCabinContent /></div>}
@@ -735,7 +828,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {cs === "site-office-containers" && slug === "construction-site-portable-office" && <div className="mt-16"><ConstructionSitePortableOfficeContent offer={contentOffer} /></div>}
           {cs === "site-office-containers" && slug === "site-office-container-manufacturers" && <div className="mt-16"><SiteOfficeContainerManufacturersContent /></div>}
           {cs === "site-office-containers" && slug === "steel-portable-office-container" && <div className="mt-16"><SteelPortableOfficeContainerContent /></div>}
-          {isStaticProduct && cs === "site-office-containers" && !["construction-site-portable-office","site-office-container-manufacturers","steel-portable-office-container"].includes(slug) && <div className="mt-16"><SiteOfficeContainerContent offer={contentOffer} /></div>}
+          {rendersSharedSiteOfficeGuide && <div className="mt-16"><SiteOfficeContainerContent offer={contentOffer} /></div>}
           {cs === "container-offices" && slug === "container-office" && <div className="mt-16"><ContainerOfficeGenericContent /></div>}
           {cs === "container-offices" && slug === "ms-container-office-cabin" && <div className="mt-16"><MSContainerOfficeCabinContent /></div>}
           {cs === "container-offices" && slug === "cabins-in-office" && <div className="mt-16"><CabinsInOfficeContent /></div>}
@@ -757,12 +850,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {cs === "cargo-storage-shipping-containers" && slug === "used-shipping-container-for-sale" && <div className="mt-16"><UsedShippingContainerForSaleContent offer={contentOffer} /></div>}
           {cs === "cargo-storage-shipping-containers" && slug === "cargo-container-for-sale" && <div className="mt-16"><CargoContainerForSaleContent offer={contentOffer} /></div>}
           {cs === "cargo-storage-shipping-containers" && slug === "shipping-container-rental" && <div className="mt-16"><ShippingContainerRentalContent /></div>}
-          {cs === "cargo-storage-shipping-containers" && slug === "shipping-container-in-kormangala" && <div className="mt-16"><ShippingContainerKormangalaContent /></div>}
-          {cs === "cargo-storage-shipping-containers" && slug === "shipping-container-in-krishnagiri" && <div className="mt-16"><ShippingContainerKrishnagiriContent /></div>}
-          {cs === "cargo-storage-shipping-containers" && slug === "shipping-container-in-sipcot" && <div className="mt-16"><ShippingContainerSIPCOTContent /></div>}
-          {cs === "cargo-storage-shipping-containers" && slug === "shipping-container-in-chennai" && <div className="mt-16"><ShippingContainerChennaiContent /></div>}
-          {cs === "cargo-storage-shipping-containers" && slug === "shipping-container-in-narsapura-industrial" && <div className="mt-16"><ShippingContainerNarsapuraContent /></div>}
-          {cs === "cargo-storage-shipping-containers" && slug === "shipping-container-in-peenya-industrial" && <div className="mt-16"><ShippingContainerPeenyaContent /></div>}
+          {cs === "cargo-storage-shipping-containers" && slug === "used-20ft-shipping-container-as-is-grade" && <div className="mt-16"><ShippingContainerKormangalaContent /></div>}
+          {cs === "cargo-storage-shipping-containers" && slug === "refurbished-20ft-shipping-container-premium" && <div className="mt-16"><ShippingContainerKrishnagiriContent /></div>}
+          {cs === "cargo-storage-shipping-containers" && slug === "refurbished-20ft-shipping-container-industrial" && <div className="mt-16"><ShippingContainerSIPCOTContent /></div>}
+          {cs === "cargo-storage-shipping-containers" && slug === "used-20ft-shipping-container-wind-water-tight" && <div className="mt-16"><ShippingContainerChennaiContent /></div>}
+          {cs === "cargo-storage-shipping-containers" && slug === "refurbished-20ft-shipping-container" && <div className="mt-16"><ShippingContainerNarsapuraContent /></div>}
+          {cs === "cargo-storage-shipping-containers" && slug === "used-20ft-shipping-container-cargo-worthy" && <div className="mt-16"><ShippingContainerPeenyaContent /></div>}
           {cs === "cargo-storage-shipping-containers" && slug === "cargo-storage-containers" && <div className="mt-16"><CargoStorageContainersContent /></div>}
           {cs === "cargo-storage-shipping-containers" && slug === "cargo-containers" && <div className="mt-16"><CargoContainersContent /></div>}
           {cs === "cargo-storage-shipping-containers" && slug === "cargo-storage-containers-pink" && <div className="mt-16"><CargoStorageContainersPinkContent offer={contentOffer} /></div>}
@@ -770,6 +863,11 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {cs === "g1-workmen-accommodation" && slug === "workmen-accommodation" && <div className="mt-16"><WorkmenAccommodationContent /></div>}
           {cs === "g1-workmen-accommodation" && slug === "labour-colony" && <div className="mt-16"><LabourColonyContent /></div>}
           {cs === "security-cabins" && slug === "security-cabin" && <div className="mt-16"><SecurityCabinContent /></div>}
+
+          {/* Buyer guide for the catalogue products that have no *Content component of their own
+              (Guard Security Cabin, 40ft Bunkhouse, Luxury Prefab Villa, 20ft Storage Container).
+              Keyed by the static catalogue id; renders nothing for every other product. */}
+          <ProductBuyerGuide productId={product.id} />
 
           {/* PORTABLE CABINS — hub + guide cross-links, server-rendered on every product in the
               category. This REPLACES the former fallback that rendered the hub's entire long-form
@@ -836,6 +934,11 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover"
                       />
+                      {!hasExactProductPhoto(related) && !isPhotoNoticeImage(relatedImageFor(related)) && (
+                        <span className="absolute top-3 right-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
+                          {getCardImageDisclosure(relatedImageFor(related))?.label ?? EXAMPLE_LABEL}
+                        </span>
+                      )}
                     </div>
                     <div className="p-4">
                       <span className="block text-[11px] font-medium uppercase tracking-wider text-accent">

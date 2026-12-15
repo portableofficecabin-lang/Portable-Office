@@ -9,10 +9,10 @@ import {
   FileText, Plus, Trash2, Download, Printer, Eye, Save, ArrowLeft,
   Building2, Hash, IndianRupee, Wrench, Banknote, FileEdit,
   CheckCircle2, Clock, FileCheck2, TrendingUp, Sparkles, Loader2, Package,
-  Users, BookmarkPlus, Truck, X, Check, ChevronsUpDown, ArrowUp, ArrowDown,
+  Users, BookmarkPlus, Truck, X, Check, ChevronsUpDown, ArrowUp, ArrowDown, UploadCloud,
 } from "lucide-react";
 import jsPDF from "jspdf";
-import { addLegalFooter } from "@/lib/pdfFooter";
+import { addLegalFooter, legalFooterTop } from "@/lib/pdfFooter";
 import QRCode from "qrcode";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,19 @@ import { toast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { imageToPngDataUrl } from "@/lib/pdf/imageToPng";
+import {
+  DEFAULT_RENTAL_TERMS, DEFAULT_SALE_TERMS, QUOTATION_OPTIONAL_COLUMN_GROUPS, drawTermsBox,
+  normalizeQuotationType, optionalColumnsToDrop, parseTermPoints, rentalTermsOf, selectedTerms,
+  termsDbPayload, termsHeading, type QuotationType,
+} from "@/lib/quotation/quotationTerms";
+import {
+  addBackups, isNumberInUseError, numberConfirmed, quotationDocument, quotationItemRows, quotationUserColumns,
+  reconcileQuotations,
+  type Backup, type KeptCopy, type QuotationItemRow, type QuotationRow, type RemoteQuotation,
+  type SyncCandidate, type SyncState, type SyncStates,
+} from "@/lib/quotation/quotationSync";
+import type { Json, TablesInsert } from "@/integrations/supabase/types";
+import { QuotationSyncDialog } from "@/components/admin/QuotationSyncDialog";
 import logoImg from "@/assets/logo.webp";
 
 /* ==================== TYPES ==================== */
@@ -169,7 +182,13 @@ interface Quotation {
   // "(Portable Office Cabin)" sits on its OWN line below the owner name instead of
   // on the same line. Default false (same line).
   company_below_owner?: boolean;
+  // Terms & Conditions — two independent editable sets; only the one matching quotation_type is
+  // printed (see src/lib/quotation/quotationTerms.ts). `terms` is the Sales set: quotations saved
+  // before the Sale/Rental split have only this field and open as Sale with their saved terms.
+  // quotation_type undefined = "sale"; rental_terms undefined = not filled in yet (defaults on first use).
+  quotation_type?: QuotationType;
   terms: string[];
+  rental_terms?: string[];
   bank: BankDetails;
   status: "draft" | "pending" | "approved" | "rejected";
   subject?: string;
@@ -186,9 +205,9 @@ const COMPANY = {
   phone: "9019910931 / 9731897976",
   website: "portableofficecabin.com",
   gst: "33FVKPK6238Q1ZT",
-  iso: "ISO 9001:2015 Certified Company",
-  iso_scope: "Quality Management System",
-  iso_cert: "QT-99968/0726",
+  // The ISO certification line (and its scope / certificate-number fields) was removed from the
+  // quotation header on the owner's instruction: no certificate copy, certification body, scope or
+  // validity is on record (claims inventory E1, docs/claims/sitewide-claims-2026-11-26.md).
   email: "sales@portableofficecabin.com / portableofficecabin@gmail.com",
   upi_id: "shaikhkalam63-5@okaxis",
   upi_name: "PORTABLE OFFICE CABIN",
@@ -216,15 +235,6 @@ const SPEC_CATEGORIES = [
   "Painting / Finish",
   "Transportation",
   "Installation",
-];
-
-const DEFAULT_TERMS = [
-  "GST extra as applicable",
-  "Transportation extra unless specified",
-  "Delivery timeline depends on advance payment",
-  "Work starts after work order / advance",
-  "Quotation validity: 7 days",
-  "Additional work will be charged extra",
 ];
 
 const DEFAULT_SPECS: SpecRow[] = [
@@ -404,113 +414,150 @@ const saveAll = (list: Quotation[]) => localStorage.setItem(STORAGE_KEY, JSON.st
 const sortQuotations = (items: Quotation[]) =>
   [...items].sort((a, b) => new Date(b.created_at || b.date).getTime() - new Date(a.created_at || a.date).getTime());
 
-const mergeQuotations = (local: Quotation[], remote: Quotation[]) => {
-  const map = new Map<string, Quotation>();
-  remote.forEach((q) => map.set(q.id, q));
-  local.forEach((q) => map.set(q.id, q));
-  return sortQuotations(Array.from(map.values()));
+/* ---------- Sync with the saved records (src/lib/quotation/quotationSync.ts) ---------- */
+// Per quotation: the server version this browser's copy matches, and saves that did not reach it.
+const SYNC_KEY = "poc_quotations_sync_v1";
+// Copies this browser stopped showing. Never deleted automatically; listed in "Sync from this browser".
+const BACKUP_KEY = "poc_quotations_backup_v1";
+
+function readJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+const loadSyncStates = () => readJson<SyncStates>(SYNC_KEY, {});
+const saveSyncStates = (states: SyncStates) => {
+  try { localStorage.setItem(SYNC_KEY, JSON.stringify(states)); } catch { /* storage full: only sync hints are lost */ }
+};
+const setSyncState = (id: string, patch: SyncState | null) => {
+  const states = loadSyncStates();
+  if (patch === null) delete states[id];
+  else states[id] = { ...states[id], ...patch };
+  saveSyncStates(states);
+};
+const loadBackups = () => readJson<Backup<Quotation>[]>(BACKUP_KEY, []);
+const keepBackups = (kept: readonly KeptCopy<Quotation>[]): Backup<Quotation>[] => {
+  const next = addBackups(loadBackups(), kept, new Date().toISOString());
+  // localStorage is small: when it is full, keep the newest copies rather than none.
+  for (let max = next.length; max > 0; max = Math.floor(max / 2)) {
+    try {
+      localStorage.setItem(BACKUP_KEY, JSON.stringify(next.slice(0, max)));
+      return next.slice(0, max);
+    } catch { /* try fewer */ }
+  }
+  return loadBackups();
 };
 
-const mapDbQuotation = (row: any, items: any[] = []): Quotation => ({
-  ...blankQuotation(),
-  id: row.id,
-  quotation_number: row.quotation_number || "QTN-1001",
-  date: (row.created_at || new Date().toISOString()).split("T")[0],
-  doc_type: "quotation",
-  client_name: row.client_name || "",
-  client_company: row.client_company || "",
-  client_address: row.client_address || "",
-  contact_number: row.client_phone || "",
-  client_email: row.client_email || "",
-  subject: row.subject || "",
-  gst_percent: Number(row.gst_percent ?? 18),
-  advance_paid_value: Number(row.advance_paid ?? 0),
-  advance_paid_type: "amount",
-  terms: row.terms ? String(row.terms).split("\n").filter(Boolean) : [...DEFAULT_TERMS],
-  notes: row.notes || "",
-  status: (row.status || "draft") as Quotation["status"],
-  created_at: row.created_at || new Date().toISOString(),
-  items: items.length
-    ? items.map((it, i) => ({
-        ...emptyItem(),
-        id: it.id || uid(),
-        product_name: it.description || `Item ${i + 1}`,
-        description_points: it.description || "",
-        quantity: Number(it.quantity ?? 1),
-        unit: it.unit || "Nos",
-        unit_rate: Number(it.unit_price ?? 0),
-      }))
-    : [emptyItem()],
-});
-
-const loadRemoteQuotations = async (): Promise<Quotation[]> => {
+const loadRemoteQuotations = async (): Promise<{ records: RemoteQuotation[]; documentColumn: boolean }> => {
   const { data: rows, error } = await supabase
     .from("quotations")
     .select("*")
     .order("created_at", { ascending: false });
 
   if (error) throw error;
-  const ids = (rows || []).map((q: any) => q.id);
+  const list: QuotationRow[] = rows || [];
+  const ids = list.map((q) => q.id);
   const { data: itemRows, error: itemError } = ids.length
     ? await supabase.from("quotation_items").select("*").in("quotation_id", ids).order("sort_order", { ascending: true })
     : { data: [], error: null };
 
   if (itemError) throw itemError;
-  return (rows || []).map((row: any) => mapDbQuotation(row, (itemRows || []).filter((it: any) => it.quotation_id === row.id)));
+  const items: QuotationItemRow[] = itemRows || [];
+  return {
+    records: list.map((row) => ({ row, items: items.filter((it) => it.quotation_id === row.id) })),
+    // The column exists once migration 20261208170000_quotation_full_document has been applied.
+    documentColumn: list.length > 0 && "document" in list[0],
+  };
 };
 
-const saveRemoteQuotation = async (q: Quotation) => {
+/**
+ * Saves a quotation: the summary columns and item lines other screens read (unchanged), plus the
+ * complete quotation in `document`, so every computer opens exactly what was saved.
+ * A quotation without a number gets one from the database (migration 20261210150000): the number
+ * the record holds after the save is returned, and that is the number to show and print.
+ */
+const saveRemoteQuotation = async (q: Quotation): Promise<{ updatedAt: string | null; documentStored: boolean; quotationNumber: string | null }> => {
   const totals = calcTotals(q);
   const { data: auth } = await supabase.auth.getUser();
-  const payload = {
+  const payload: TablesInsert<"quotations"> = {
     id: q.id,
     quotation_number: q.quotation_number,
-    client_name: q.client_name || "Customer",
-    client_company: q.client_company || null,
-    client_address: q.client_address || null,
-    client_phone: q.contact_number || null,
-    client_email: q.client_email || null,
-    subject: q.subject || null,
+    // client name / company / address / phone / e-mail, subject, notes, status, GST %, validity
+    ...quotationUserColumns(q),
     subtotal: totals.subtotal,
     gst_amount: totals.gst,
     total_amount: totals.total,
     advance_paid: totals.advancePaid,
     balance_due: totals.balanceDue,
-    gst_percent: q.gst_percent || 18,
-    validity_days: parseInt(q.validity || "15", 10) || 15,
-    terms: (q.terms || []).join("\n"),
-    notes: q.notes || null,
-    status: q.status || "draft",
+    // terms (printed set, newline-separated) + quotation_type + sale_terms + rental_terms
+    ...termsDbPayload(q),
+    // Everything else as well: item description lines, ship-to, GSTIN / PAN, discounts, specs …
+    document: quotationDocument(q) as unknown as Json,
     updated_at: new Date().toISOString(),
     ...(auth.user?.id ? { created_by: auth.user.id } : {}),
   };
 
-  let { error } = await supabase.from("quotations").upsert(payload as any, { onConflict: "id" });
-  // advance_paid / balance_due require the 20260630 migration. If the database
-  // hasn't been migrated yet, PostgREST rejects the whole upsert (PGRST204:
-  // "Could not find the 'advance_paid' column ... in the schema cache"). Retry
-  // without those two columns so the quotation still syncs — the advance stays in
-  // localStorage and will persist to the DB automatically once the migration runs.
-  if (error && (error.code === "PGRST204" || /schema cache|advance_paid|balance_due/i.test(error.message || ""))) {
-    const { advance_paid, balance_due, ...legacyPayload } = payload as Record<string, unknown>;
-    ({ error } = await supabase.from("quotations").upsert(legacyPayload as any, { onConflict: "id" }));
+  let { data, error } = await supabase.from("quotations").upsert(payload, { onConflict: "id" }).select("updated_at,quotation_number");
+  // Some columns need a later migration: advance_paid / balance_due (20260630),
+  // quotation_type / sale_terms / rental_terms (20261204) and document (20261208170000). If the
+  // database hasn't been migrated yet, PostgREST rejects the whole upsert (PGRST204: "Could not find
+  // the 'advance_paid' column ... in the schema cache"). Retry without the missing column(s) so the
+  // quotation still syncs — the full quotation stays in localStorage and those fields persist to the
+  // DB automatically once the migration runs. When the error names a column, only that column's
+  // migration group is dropped; an unnamed schema error drops every optional column (the old behaviour).
+  let body: Record<string, unknown> = payload;
+  for (let attempt = 0; error && attempt < QUOTATION_OPTIONAL_COLUMN_GROUPS.length; attempt++) {
+    const drop = optionalColumnsToDrop(Object.keys(body), error);
+    if (drop.length === 0) break;
+    body = Object.fromEntries(Object.entries(body).filter(([k]) => !drop.includes(k)));
+    ({ data, error } = await supabase.from("quotations").upsert(body as TablesInsert<"quotations">, { onConflict: "id" }).select("updated_at,quotation_number"));
   }
   if (error) throw error;
+  const documentStored = "document" in body;
+  const updatedAt = data?.[0]?.updated_at ?? null;
+  const quotationNumber = data?.[0]?.quotation_number?.trim() || null;
 
   await supabase.from("quotation_items").delete().eq("quotation_id", q.id);
-  const lineItems = (q.items || []).map((it, i) => ({
-    quotation_id: q.id,
-    description: it.product_name || it.description_points || `Item ${i + 1}`,
-    quantity: it.quantity || 1,
-    unit: it.unit || "Nos",
-    unit_price: it.unit_rate || 0,
-    total_price: itemAmount(it),
-    sort_order: i,
-  }));
+  const lineItems = quotationItemRows(q);
   if (lineItems.length) {
-    const { error: itemError } = await supabase.from("quotation_items").insert(lineItems as any);
+    const { error: itemError } = await supabase.from("quotation_items").insert(lineItems);
     if (itemError) throw itemError;
   }
+  return { updatedAt, documentStored, quotationNumber };
+};
+
+/**
+ * "Sync from this browser": stores the complete quotation on a record saved before full details were
+ * stored. Writes `document` only (no saved value changes), and only while the record still has no
+ * document and is the version this browser read. Returns the record's new updated_at and its number
+ * (the database writes the record's number into the document), or null when nothing was stored
+ * because the record changed in the meantime.
+ */
+const storeFullDetails = async (q: Quotation, updatedAt: string | null): Promise<{ updatedAt: string; quotationNumber: string | null } | null> => {
+  let query = supabase
+    .from("quotations")
+    .update({ document: quotationDocument(q) as unknown as Json })
+    .eq("id", q.id)
+    .is("document", null);
+  if (updatedAt) query = query.eq("updated_at", updatedAt);
+  const { data, error } = await query.select("updated_at,quotation_number");
+  if (error) throw error;
+  const row = data?.[0];
+  return row?.updated_at ? { updatedAt: row.updated_at, quotationNumber: row.quotation_number?.trim() || null } : null;
+};
+
+/** Writes the number the server gave a quotation into this browser's copy. Returns the new list, or null when nothing changed. */
+const storeServerNumber = (id: string, number: string): Quotation[] | null => {
+  const all = loadAll();
+  const idx = all.findIndex((x) => x.id === id);
+  if (idx < 0 || all[idx].quotation_number === number) return null;
+  all[idx] = { ...all[idx], quotation_number: number };
+  const sorted = sortQuotations(all);
+  saveAll(sorted);
+  return sorted;
 };
 
 /* ---------- SAVED CLIENTS ---------- */
@@ -598,19 +645,16 @@ const gstModeForQuotation = (q: Quotation): Quotation["gst_mode"] => {
 };
 const withAutoGstMode = (q: Quotation): Quotation => ({ ...q, gst_mode: gstModeForQuotation(q) });
 
-const newDocNumber = (docType: Quotation["doc_type"] = "quotation") => {
-  const prefix = DOC_PREFIX[docType];
-  const list = loadAll();
-  const max = list.reduce((m, q) => {
-    if (!q.quotation_number?.startsWith(prefix + "-")) return m;
-    const n = parseInt(q.quotation_number.replace(/\D/g, "") || "0", 10);
-    return Math.max(m, n);
-  }, 1000);
-  return `${prefix}-${max + 1}`;
+// Numbers are given by the database when a document is first saved, and when its document type changes
+// (saveRemoteQuotation, migration 20261210150000): two computers can never get the same number. Until
+// then a document has no number, and it cannot be printed.
+const numberOnSaveLabel = (docType: Quotation["doc_type"]) => `${DOC_PREFIX[docType]}-… (given when saved)`;
+const DOC_LABEL: Record<Quotation["doc_type"], string> = {
+  quotation: "quotation",
+  proforma: "proforma invoice",
+  invoice: "invoice",
+  challan: "delivery challan",
 };
-
-// Backward-compat alias
-const newQuotationNumber = () => newDocNumber("quotation");
 
 const emptyItem = (hsn = "9406"): ProductItem => ({
   id: uid(),
@@ -638,7 +682,7 @@ const emptySpec = (cat = "General Details"): SpecRow => ({
 
 const blankQuotation = (): Quotation => ({
   id: uid(),
-  quotation_number: newQuotationNumber(),
+  quotation_number: "",
   date: today(),
   po_number: "",
   po_date: "",
@@ -695,7 +739,9 @@ const blankQuotation = (): Quotation => ({
   include_gst: true,
   proprietor_first: false,
   company_below_owner: false,
-  terms: [...DEFAULT_TERMS],
+  quotation_type: "sale",
+  terms: [...DEFAULT_SALE_TERMS],
+  rental_terms: [...DEFAULT_RENTAL_TERMS],
   bank: {
     account_holder: "PORTABLE OFFICE CABIN",
     bank_name: "Axis Bank",
@@ -859,36 +905,97 @@ export default function QuotationPro() {
   const [search, setSearch] = useState("");
   const [periodFilter, setPeriodFilter] = useState<"all" | "today" | "week" | "month" | "year">("all");
   const [docTypeFilter, setDocTypeFilter] = useState<"all" | "quotation" | "proforma" | "invoice" | "challan">("all");
+  // Sync with the saved records (src/lib/quotation/quotationSync.ts).
+  const [syncCandidates, setSyncCandidates] = useState<SyncCandidate<Quotation>[]>([]);
+  const [withoutDocument, setWithoutDocument] = useState<ReadonlySet<string>>(() => new Set());
+  const [documentColumn, setDocumentColumn] = useState(false);
+  const [backups, setBackups] = useState<Backup<Quotation>[]>([]);
+  const [savedTotals, setSavedTotals] = useState<Record<string, number>>({});
+  const [syncOpen, setSyncOpen] = useState(false);
+  // The quotation as it was opened in the editor / preview: Preview saves only when it has changed since.
+  const [openedAs, setOpenedAs] = useState("");
+  const markOpened = (q: Quotation) => setOpenedAs(JSON.stringify(q));
+  // The number the server gave a quotation is its number here too: list, editor and preview.
+  const adoptServerNumber = useCallback((id: string, number: string | null) => {
+    if (!number) return;
+    const updated = storeServerNumber(id, number);
+    if (updated) setList(updated);
+    setCurrent((cur) => (cur && cur.id === id && cur.quotation_number !== number ? { ...cur, quotation_number: number } : cur));
+  }, []);
+
+  // Every computer opens what was last saved; see reconcileQuotations() for the rules.
+  const loadFromServer = useCallback(async () => {
+    const local = loadAll();
+    const { records, documentColumn: hasDocumentColumn } = await loadRemoteQuotations();
+    const plan = reconcileQuotations(local, records, loadSyncStates(), {
+      template: blankQuotation(),
+      makeItem: () => emptyItem(),
+      totalOf: (q) => calcTotals(q).total,
+      documentColumn: hasDocumentColumn,
+    });
+    if (plan.kept.length > 0) setBackups(keepBackups(plan.kept));
+    // A quotation saved here while this was loading is newer than what was read: keep it.
+    const readAtStart = new Map(local.map((q) => [q.id, JSON.stringify(q)]));
+    const savedMeanwhile = loadAll().filter((q) => readAtStart.get(q.id) !== JSON.stringify(q));
+    const meanwhileIds = new Set(savedMeanwhile.map((q) => q.id));
+    const shown = sortQuotations([...plan.list.filter((q) => !meanwhileIds.has(q.id)), ...savedMeanwhile]);
+    saveAll(shown);
+    setList(shown);
+    const statesNow = loadSyncStates();
+    saveSyncStates({ ...plan.states, ...Object.fromEntries([...meanwhileIds].filter((id) => statesNow[id]).map((id) => [id, statesNow[id]])) });
+    setSyncCandidates(plan.candidates.filter((c) => !meanwhileIds.has(c.id)));
+    setWithoutDocument(new Set(plan.withoutDocument));
+    setDocumentColumn(hasDocumentColumn);
+    setSavedTotals(Object.fromEntries(records.map(({ row }) => [row.id, Number(row.total_amount ?? Number.NaN)])));
+    if (plan.overtaken.length > 0) {
+      toast({
+        title: "Changed on another computer",
+        description: `${plan.overtaken.join(", ")}: saved again elsewhere before this browser's changes reached the server. This browser's version is kept under "Sync from this browser".`,
+      });
+    }
+
+    // Push quotations the server does not have yet, and saves that did not reach it, so they're visible everywhere.
+    const toPush = plan.push.filter((q) => !meanwhileIds.has(q.id));
+    if (toPush.length > 0) {
+      const results = await Promise.allSettled(
+        toPush.map(async (q) => {
+          setSyncState(q.id, { pending: true });
+          const saved = await saveRemoteQuotation(q);
+          setSyncState(q.id, { base: saved.updatedAt, pending: false, savedHere: true, numbers: saved.quotationNumber ? [saved.quotationNumber] : [] });
+          adoptServerNumber(q.id, saved.quotationNumber);
+        }),
+      );
+      const synced = results.filter((r) => r.status === "fulfilled").length;
+      const failed = results.length - synced;
+      if (synced > 0) toast({ title: `Synced ${synced} local quotation${synced > 1 ? "s" : ""} to backend` });
+      if (failed > 0) {
+        const firstErr = results.find((r) => r.status === "rejected") as PromiseRejectedResult | undefined;
+        toast({ title: `${failed} quotation${failed > 1 ? "s" : ""} could not sync`, description: firstErr?.reason?.message || "Unknown error", variant: "destructive" });
+      }
+    }
+
+    // Saved from this browser before the database could hold full details: store them now.
+    for (const { quotation, updated_at } of plan.storeDocument) {
+      try {
+        const at = await storeFullDetails(quotation, updated_at);
+        if (at) {
+          setSyncState(quotation.id, { base: at.updatedAt, savedHere: true, numbers: at.quotationNumber ? [at.quotationNumber] : [] });
+          adoptServerNumber(quotation.id, at.quotationNumber);
+          setWithoutDocument((prev) => new Set([...prev].filter((id) => id !== quotation.id)));
+        }
+      } catch (error) {
+        console.error(`Could not store the full details of ${quotation.quotation_number}`, error);
+      }
+    }
+  }, [adoptServerNumber]);
 
   useEffect(() => {
-    const local = loadAll();
-    setList(sortQuotations(local));
+    setList(sortQuotations(loadAll()));
+    setBackups(loadBackups());
 
     (async () => {
       try {
-        const remote = await loadRemoteQuotations();
-        const remoteIds = new Set(remote.map((r) => r.id));
-        // Push any local-only quotations up to the backend so they're visible everywhere
-        const localOnly = local.filter((q) => !remoteIds.has(q.id));
-        if (localOnly.length > 0) {
-          const results = await Promise.allSettled(localOnly.map((q) => saveRemoteQuotation(q)));
-          const synced = results.filter((r) => r.status === "fulfilled").length;
-          const failed = results.length - synced;
-          if (synced > 0) toast({ title: `Synced ${synced} local quotation${synced > 1 ? "s" : ""} to backend` });
-          if (failed > 0) {
-            const firstErr = results.find((r) => r.status === "rejected") as PromiseRejectedResult | undefined;
-            toast({ title: `${failed} quotation${failed > 1 ? "s" : ""} could not sync`, description: firstErr?.reason?.message || "Unknown error", variant: "destructive" });
-          }
-          // Reload remote after sync
-          const refreshed = await loadRemoteQuotations();
-          const merged = mergeQuotations(local, refreshed);
-          saveAll(merged);
-          setList(merged);
-        } else {
-          const merged = mergeQuotations(local, remote);
-          saveAll(merged);
-          setList(merged);
-        }
+        await loadFromServer();
       } catch (error: any) {
         console.error("Failed to load saved quotations from backend (using local cache)", error);
         // The local cache was already loaded + shown above, so nothing is lost. When the
@@ -907,7 +1014,7 @@ export default function QuotationPro() {
         }
       }
     })();
-  }, []);
+  }, [loadFromServer]);
 
   const refresh = () => setList(sortQuotations(loadAll()));
 
@@ -948,15 +1055,21 @@ export default function QuotationPro() {
   }, [filteredList]);
 
   const openNew = () => {
-    setCurrent(blankQuotation());
+    const next = blankQuotation();
+    setCurrent(next);
+    markOpened(next);
     setView("form");
   };
   const openEdit = (q: Quotation) => {
-    setCurrent(withAutoGstMode(q));
+    const next = withAutoGstMode(q);
+    setCurrent(next);
+    markOpened(next);
     setView("form");
   };
   const openPreview = (q: Quotation) => {
-    setCurrent(withAutoGstMode(q));
+    const next = withAutoGstMode(q);
+    setCurrent(next);
+    markOpened(next);
     setView("preview");
   };
   const remove = async (id: string) => {
@@ -964,27 +1077,130 @@ export default function QuotationPro() {
     const next = list.filter((q) => q.id !== id);
     saveAll(next);
     setList(next);
+    setSyncState(id, null);
+    setSyncCandidates((prev) => prev.filter((c) => c.id !== id));
     const { error } = await supabase.from("quotations").delete().eq("id", id);
     if (error) toast({ title: "Local quotation deleted", description: error.message, variant: "destructive" });
     else toast({ title: "Quotation deleted" });
   };
-  const persist = async (q: Quotation) => {
-    const nextQuotation = withAutoGstMode(q);
+  // A quotation as this browser keeps it (list + localStorage).
+  const storeLocally = (q: Quotation) => {
     const all = loadAll();
-    const idx = all.findIndex((x) => x.id === nextQuotation.id);
-    if (idx >= 0) all[idx] = nextQuotation;
-    else all.unshift(nextQuotation);
+    const idx = all.findIndex((x) => x.id === q.id);
+    if (idx >= 0) all[idx] = q;
+    else all.unshift(q);
     const sorted = sortQuotations(all);
     saveAll(sorted);
     setList(sorted);
+  };
+  /**
+   * Saves here and on the server. Returns the quotation as saved, with the number the server holds
+   * (a new document gets its number now), or null when the server did not take the save:
+   * numberInUse when another document holds the number.
+   */
+  const persist = async (q: Quotation): Promise<{ saved: Quotation | null; numberInUse: boolean }> => {
+    const nextQuotation = withAutoGstMode(q);
+    storeLocally(nextQuotation);
+    // Until the server confirms, this browser's version counts as unsaved there (kept and retried on reload).
+    setSyncState(nextQuotation.id, { pending: true });
     try {
-      await saveRemoteQuotation(nextQuotation);
-      toast({ title: "Quotation saved" });
+      const saved = await saveRemoteQuotation(nextQuotation);
+      const number = saved.quotationNumber || nextQuotation.quotation_number;
+      const confirmed: Quotation = { ...nextQuotation, quotation_number: number };
+      setSyncState(nextQuotation.id, { base: saved.updatedAt, pending: false, savedHere: true, numbers: number ? [number] : [] });
+      if (confirmed.quotation_number !== nextQuotation.quotation_number) storeLocally(confirmed);
+      const savedTitle = `${number || "Quotation"} saved`;
+      if (saved.documentStored) {
+        setWithoutDocument((prev) => (prev.has(nextQuotation.id) ? new Set([...prev].filter((id) => id !== nextQuotation.id)) : prev));
+        setSyncCandidates((prev) => prev.filter((c) => c.id !== nextQuotation.id));
+        toast({ title: savedTitle });
+      } else {
+        toast({
+          title: savedTitle,
+          description: "Its item descriptions and other full details reach other computers after the database update for full quotation details.",
+        });
+      }
+      return { saved: confirmed, numberInUse: false };
     } catch (error: any) {
       console.error("Failed to save quotation", error);
-      toast({ title: "Saved only on this browser", description: error.message, variant: "destructive" });
+      if (isNumberInUseError(error)) {
+        const typed = nextQuotation.quotation_number.trim();
+        toast({
+          title: `${typed || "This number"} is already used by another document`,
+          description: "Not saved. Enter a different number, or clear the number field: a new document then gets the next automatic number, a saved one keeps its own.",
+          variant: "destructive",
+        });
+        return { saved: null, numberInUse: true };
+      }
+      toast({
+        title: "Saved only on this browser",
+        description: `${error.message}${nextQuotation.quotation_number.trim() ? "" : " It gets its number when it reaches the server; it cannot be printed until then."}`,
+        variant: "destructive",
+      });
+      return { saved: null, numberInUse: false };
     }
   };
+  // Saves in progress (Save / Preview & PDF / Convert): their buttons wait.
+  const [saving, setSaving] = useState(false);
+
+  // "Sync from this browser": store this browser's details on the selected older records.
+  const uploadFromThisBrowser = async (ids: string[]) => {
+    let stored = 0;
+    let changedElsewhere = 0;
+    let failed = 0;
+    for (const c of syncCandidates.filter((x) => ids.includes(x.id))) {
+      try {
+        const at = await storeFullDetails(c.upload, c.updated_at);
+        if (at) {
+          stored++;
+          setSyncState(c.id, { base: at.updatedAt, numbers: at.quotationNumber ? [at.quotationNumber] : [] });
+          adoptServerNumber(c.id, at.quotationNumber);
+        } else {
+          changedElsewhere++;
+        }
+      } catch (error) {
+        failed++;
+        console.error(`Could not upload the details of ${c.quotation_number}`, error);
+      }
+    }
+    const notes = [
+      changedElsewhere > 0 ? `${changedElsewhere} changed on the server meanwhile and ${changedElsewhere === 1 ? "was" : "were"} left as saved — reopen Quotation Pro and try again` : "",
+      failed > 0 ? `${failed} could not be uploaded` : "",
+    ].filter(Boolean);
+    toast({
+      title: `Uploaded the details of ${stored} quotation${stored === 1 ? "" : "s"}`,
+      description: notes.length > 0 ? notes.join(". ") + "." : "They now open the same on every computer.",
+      variant: failed > 0 ? "destructive" : undefined,
+    });
+    try {
+      await loadFromServer();
+    } catch (error) {
+      console.error("Failed to reload quotations after the upload", error);
+    }
+    setSyncOpen(false);
+  };
+  const openBackup = (b: Backup<Quotation>) => {
+    setSyncOpen(false);
+    const next = withAutoGstMode(b.quotation);
+    setCurrent(next);
+    markOpened(next);
+    setView("form");
+  };
+  // Opened on a computer that does not hold the details of a record saved before they were stored.
+  const isLegacyHere = (id: string) => withoutDocument.has(id) && !syncCandidates.some((c) => c.id === id);
+  const showLegacyNotice = !!current && isLegacyHere(current.id);
+  // Saving such a record here would make this computer's copy (descriptions, addresses and other details
+  // missing, defaults in their place) the saved quotation, and "Sync from this browser" on the computer
+  // that holds the details would no longer apply. Only on an explicit confirmation.
+  // (Before the database could hold full details a save here never blocked that sync: no question then.)
+  const confirmLegacySave = (q: Quotation) =>
+    !documentColumn ||
+    !isLegacyHere(q.id) ||
+    window.confirm(
+      `${q.quotation_number} was saved before full quotation details were stored, and this computer does not have its item descriptions, addresses or other details.\n\n` +
+        `Saving here makes this computer's version the saved quotation. The computer it was created on can then no longer add its details with "Sync from this browser".\n\n` +
+        `Save anyway?`,
+    );
 
   return (
     <div className="space-y-6">
@@ -1039,6 +1255,32 @@ export default function QuotationPro() {
                 </div>
               </div>
             </div>
+
+            {/* Details saved only on this browser (records saved before full details were stored) */}
+            {(syncCandidates.length > 0 || backups.length > 0) && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-amber-950">
+                <p className="text-sm min-w-0">
+                  {syncCandidates.length > 0 ? (
+                    <>
+                      <span className="font-semibold">
+                        {syncCandidates.length} saved quotation{syncCandidates.length === 1 ? " has" : "s have"} details only on this browser
+                      </span>{" "}
+                      (item descriptions, ship-to, GST details …). Upload them so {syncCandidates.length === 1 ? "it opens" : "they open"} the same on every computer.
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-semibold">
+                        {backups.length} earlier quotation cop{backups.length === 1 ? "y is" : "ies are"} kept on this browser.
+                      </span>{" "}
+                      Open {backups.length === 1 ? "it" : "them"} to review.
+                    </>
+                  )}
+                </p>
+                <Button variant="outline" onClick={() => setSyncOpen(true)} className="gap-2 bg-white shrink-0">
+                  <UploadCloud className="h-4 w-4" /> Sync from this browser
+                </Button>
+              </div>
+            )}
 
             {/* Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1145,7 +1387,7 @@ export default function QuotationPro() {
                           const dt = typeMap[q.doc_type || "quotation"];
                           return (
                             <tr key={q.id} className="border-b last:border-0 hover:bg-muted/40 transition-colors group">
-                              <td className="py-4 px-3 font-bold text-primary font-mono text-xs">{q.quotation_number}</td>
+                              <td className="py-4 px-3 font-bold text-primary font-mono text-xs">{q.quotation_number || <span className="font-sans font-normal text-muted-foreground">Not numbered yet</span>}</td>
                               <td className="py-4 px-3">
                                 <span className={cn("inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-semibold border", dt.color)}>
                                   <span>{dt.emoji}</span>{dt.label}
@@ -1185,12 +1427,43 @@ export default function QuotationPro() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
           >
+            {showLegacyNotice && <LegacyRecordNotice />}
             <QuotationForm
               quotation={current}
               onChange={setCurrent}
               onBack={() => setView("dashboard")}
-              onSave={(q) => { persist(q); setView("dashboard"); }}
-              onPreview={(q) => { const next = withAutoGstMode(q); persist(next); setCurrent(next); setView("preview"); }}
+              saving={saving}
+              onSave={async (q) => {
+                if (saving || !confirmLegacySave(q)) return;
+                setSaving(true);
+                try {
+                  const { numberInUse } = await persist(q);
+                  // A number another document holds: stay in the editor to change it.
+                  if (!numberInUse) setView("dashboard");
+                } finally {
+                  setSaving(false);
+                }
+              }}
+              onPreview={async (q) => {
+                if (saving) return;
+                const next = withAutoGstMode(q);
+                let shown = next;
+                // Opening the preview saves edits made in the editor; a quotation only being viewed is not re-saved.
+                // The preview shows the number the server gave (a new document gets it with this save).
+                if (JSON.stringify(next) !== openedAs && confirmLegacySave(next)) {
+                  setSaving(true);
+                  try {
+                    const { saved, numberInUse } = await persist(next);
+                    if (numberInUse) return;
+                    if (saved) shown = saved;
+                    markOpened(shown);
+                  } finally {
+                    setSaving(false);
+                  }
+                }
+                setCurrent(shown);
+                setView("preview");
+              }}
             />
           </motion.div>
         )}
@@ -1202,24 +1475,62 @@ export default function QuotationPro() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
           >
+            {showLegacyNotice && <LegacyRecordNotice />}
             <QuotationPreview
               quotation={current}
+              numberConfirmed={numberConfirmed(current, loadSyncStates()[current.id])}
+              saving={saving}
               onBack={() => setView("dashboard")}
               onEdit={() => setView("form")}
-              onConvert={(type) => {
+              onConvert={async (type) => {
+                if (saving || !confirmLegacySave(current)) return;
+                // Another document type: saved without a number, the server gives the next one of that type.
                 const updated: Quotation = withAutoGstMode(
                   type === current.doc_type
                     ? current
-                    : { ...current, doc_type: type, quotation_number: newDocNumber(type) }
+                    : { ...current, doc_type: type, quotation_number: "" }
                 );
                 setCurrent(updated);
-                persist(updated);
+                markOpened(updated);
+                setSaving(true);
+                try {
+                  const { saved } = await persist(updated);
+                  if (saved) {
+                    setCurrent(saved);
+                    markOpened(saved);
+                  }
+                } finally {
+                  setSaving(false);
+                }
               }}
             />
           </motion.div>
         )}
       </AnimatePresence>
+
+      <QuotationSyncDialog
+        open={syncOpen}
+        onOpenChange={setSyncOpen}
+        candidates={syncCandidates}
+        backups={backups}
+        canUpload={documentColumn}
+        onUpload={uploadFromThisBrowser}
+        onOpenBackup={openBackup}
+        formatTotal={(q) => fmt(calcTotals(q).total)}
+        savedTotal={(id) => (Number.isFinite(savedTotals[id]) ? fmt(savedTotals[id]) : null)}
+      />
     </div>
+  );
+}
+
+/* Shown on a record saved before full details were stored, on a computer that does not hold them. */
+function LegacyRecordNotice() {
+  return (
+    <p role="note" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 print:hidden">
+      <span className="font-semibold">Saved before full details were stored on the server.</span>{" "}
+      Item description lines, ship-to details, GSTIN / PAN, discounts and other details may be only on the computer
+      this quotation was created on. Open Quotation Pro there once and use “Sync from this browser” before editing it here.
+    </p>
   );
 }
 
@@ -1256,19 +1567,22 @@ function StatusBadge({ status }: { status: Quotation["status"] }) {
 
 /* ==================== FORM ==================== */
 function QuotationForm({
-  quotation, onChange, onBack, onSave, onPreview,
+  quotation, onChange, onBack, onSave, onPreview, saving,
 }: {
   quotation: Quotation;
   onChange: (q: Quotation) => void;
   onBack: () => void;
   onSave: (q: Quotation) => void;
   onPreview: (q: Quotation) => void;
+  /** A save is in progress: Save and Preview wait for it. */
+  saving: boolean;
 }) {
   const q = quotation;
   const set = (patch: Partial<Quotation>) => onChange(withAutoGstMode({ ...q, ...patch }));
+  // Another document type gets the next number of that type from the server when it is saved.
   const setDocType = (type: Quotation["doc_type"]) => {
     if (type === q.doc_type) return;
-    onChange(withAutoGstMode({ ...q, doc_type: type, quotation_number: newDocNumber(type) }));
+    onChange(withAutoGstMode({ ...q, doc_type: type, quotation_number: "" }));
   };
 
   const totals = calcTotals(q);
@@ -1409,13 +1723,23 @@ function QuotationForm({
     set({ specs: arr });
   };
 
-  const updateTerm = (i: number, val: string) => {
-    const next = [...q.terms];
-    next[i] = val;
-    set({ terms: next });
+  // Terms edit the set of the selected quotation type only; the other set is left untouched,
+  // so switching Sale ⇄ Rental and back keeps every edit in both.
+  const quotationType = normalizeQuotationType(q.quotation_type);
+  const activeTerms = selectedTerms(q);
+  const setActiveTerms = (next: string[]) => set(quotationType === "rental" ? { rental_terms: next } : { terms: next });
+  const setQuotationType = (type: QuotationType) => {
+    if (type === quotationType) return;
+    // An older quotation gets the default Rental terms the first time Rental is chosen.
+    set(type === "rental" ? { quotation_type: type, rental_terms: rentalTermsOf(q) } : { quotation_type: type });
   };
-  const addTerm = () => set({ terms: [...q.terms, ""] });
-  const removeTerm = (i: number) => set({ terms: q.terms.filter((_, idx) => idx !== i) });
+  const updateTerm = (i: number, val: string) => {
+    const next = [...activeTerms];
+    next[i] = val;
+    setActiveTerms(next);
+  };
+  const addTerm = () => setActiveTerms([...activeTerms, ""]);
+  const removeTerm = (i: number) => setActiveTerms(activeTerms.filter((_, idx) => idx !== i));
 
   const docTypeMeta: Record<string, { label: string; emoji: string }> = {
     quotation: { label: "Quotation", emoji: "📄" },
@@ -1440,7 +1764,7 @@ function QuotationForm({
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="font-display text-2xl font-bold tracking-tight">{q.quotation_number}</h1>
+                  <h1 className="font-display text-2xl font-bold tracking-tight">{q.quotation_number || numberOnSaveLabel(q.doc_type)}</h1>
                   <Badge variant="outline" className="text-[10px] uppercase tracking-wider font-bold">{meta.label}</Badge>
                 </div>
                 <p className="text-xs text-muted-foreground">Live editor · Auto-saves to local storage</p>
@@ -1457,9 +1781,12 @@ function QuotationForm({
                 <SelectItem value="challan">🚚 Delivery Challan</SelectItem>
               </SelectContent>
             </Select>
-            <Button variant="outline" onClick={() => onSave(q)} className="gap-2 rounded-xl"><Save className="h-4 w-4" /> Save</Button>
+            <Button variant="outline" onClick={() => onSave(q)} disabled={saving} className="gap-2 rounded-xl">
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save
+            </Button>
             <Button
               onClick={() => onPreview(q)}
+              disabled={saving}
               className="gap-2 rounded-xl bg-gradient-to-r from-amber to-amber-light text-white border-0 shadow-lg shadow-amber/30 hover:shadow-amber/50"
             >
               <Eye className="h-4 w-4" /> Preview & PDF
@@ -1483,7 +1810,7 @@ function QuotationForm({
             <AdminCardContent>
               <SectionTitle icon={Hash} title="Basic Details" />
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <Field label={q.doc_type === "proforma" ? "Proforma Number" : q.doc_type === "invoice" ? "Invoice Number" : q.doc_type === "challan" ? "Challan Number" : "Quotation Number"}><Input value={q.quotation_number} onChange={(e) => set({ quotation_number: e.target.value })} /></Field>
+                <Field label={q.doc_type === "proforma" ? "Proforma Number" : q.doc_type === "invoice" ? "Invoice Number" : q.doc_type === "challan" ? "Challan Number" : "Quotation Number"}><Input value={q.quotation_number} onChange={(e) => set({ quotation_number: e.target.value })} placeholder={numberOnSaveLabel(q.doc_type)} /></Field>
                 <Field label="Date"><Input type="date" value={q.date} onChange={(e) => set({ date: e.target.value })} /></Field>
                 <Field label="Validity"><Input value={q.validity} onChange={(e) => set({ validity: e.target.value })} /></Field>
                 <Field label="PO Number"><Input value={q.po_number} onChange={(e) => set({ po_number: e.target.value })} placeholder="PO-XXXX" /></Field>
@@ -2148,18 +2475,49 @@ function QuotationForm({
         <TabsContent value="terms">
           <AdminCard>
             <AdminCardContent>
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <SectionTitle icon={FileCheck2} title="Terms & Conditions" className="!mb-0" />
-                <Button onClick={addTerm} variant="accent" size="sm" className="gap-2"><Plus className="h-4 w-4" /> Add Term</Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Sale / Rental: which editable set this quotation uses and prints */}
+                  <div role="group" aria-label="Quotation type" className="inline-flex items-center gap-1 rounded-xl border bg-muted/40 p-1">
+                    {(["sale", "rental"] as const).map((type) => (
+                      <Button
+                        key={type}
+                        type="button"
+                        size="sm"
+                        variant={quotationType === type ? "accent" : "ghost"}
+                        aria-pressed={quotationType === type}
+                        onClick={() => setQuotationType(type)}
+                        className="h-8 min-w-[76px] rounded-lg"
+                      >
+                        {type === "sale" ? "Sale" : "Rental"}
+                      </Button>
+                    ))}
+                  </div>
+                  <Button onClick={addTerm} variant="accent" size="sm" className="gap-2"><Plus className="h-4 w-4" /> Add Term</Button>
+                </div>
               </div>
+              <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
+                Editing <span className="font-semibold text-foreground">{termsHeading(quotationType)}</span>. Only this set prints on the preview and PDF; the other set keeps its own edits.
+                {" "}A line that starts with your own number (1.) or bullet (•, -) prints exactly as typed. A plain line prints as a • bullet, and a plain line directly under a numbered or bulleted line continues that point.
+              </p>
               <div className="space-y-2">
-                {q.terms.map((t, i) => (
-                  <div key={i} className="flex gap-2 items-center">
-                    <Badge variant="outline" className="shrink-0 w-8 justify-center">{i + 1}</Badge>
-                    <Input value={t} onChange={(e) => updateTerm(i, e.target.value)} />
-                    <Button size="icon" variant="ghost" onClick={() => removeTerm(i)} className="text-destructive shrink-0"><Trash2 className="h-4 w-4" /></Button>
+                {activeTerms.map((t, i) => (
+                  <div key={`${quotationType}-${i}`} className="flex gap-2 items-start">
+                    <Badge variant="outline" className="shrink-0 w-8 justify-center mt-2.5">{i + 1}</Badge>
+                    <Textarea
+                      value={t}
+                      rows={Math.max(1, t.split("\n").length)}
+                      onChange={(e) => updateTerm(i, e.target.value)}
+                      aria-label={`${termsHeading(quotationType)}, point ${i + 1}`}
+                      className="min-h-[40px] resize-y [field-sizing:content]"
+                    />
+                    <Button size="icon" variant="ghost" onClick={() => removeTerm(i)} aria-label={`Remove point ${i + 1}`} className="text-destructive shrink-0"><Trash2 className="h-4 w-4" /></Button>
                   </div>
                 ))}
+                {parseTermPoints(activeTerms).length === 0 && (
+                  <p className="text-xs text-muted-foreground">This set is empty, so the Terms &amp; Conditions box is hidden on the preview and PDF.</p>
+                )}
               </div>
             </AdminCardContent>
           </AdminCard>
@@ -2798,8 +3156,18 @@ function Row({ label, value, bold }: { label: string; value: string; bold?: bool
 
 // (Package icon imported at top)
 /* ==================== PREVIEW + PDF ==================== */
-function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation: Quotation; onBack: () => void; onEdit: () => void; onConvert: (type: Quotation["doc_type"]) => void }) {
+function QuotationPreview({ quotation, numberConfirmed, saving, onBack, onEdit, onConvert }: {
+  quotation: Quotation;
+  /** The server holds this number for this document: only then can it be printed or downloaded. */
+  numberConfirmed: boolean;
+  /** A save is in progress (Convert): the buttons wait. */
+  saving: boolean;
+  onBack: () => void;
+  onEdit: () => void;
+  onConvert: (type: Quotation["doc_type"]) => void;
+}) {
   const q = quotation;
+  const canOutput = numberConfirmed && !saving;
   const totals = calcTotals(q);
   // Once an advance is recorded, the customer only owes the balance — collect that via UPI.
   const payable = totals.advancePaid > 0 ? totals.balanceDue : totals.total;
@@ -2811,6 +3179,9 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
   const optionalTotal = optionalItems.reduce((s, i) => s + itemAmount(i), 0);
   // Option Items — customer-requested change options (increase/decrease vs base total).
   const optionItems = q.include_option_items ? (q.option_items || []) : [];
+  // Only the selected Terms & Conditions set (Sales or Rental) is shown and printed.
+  const quotationType = normalizeQuotationType(q.quotation_type);
+  const printedTerms = selectedTerms(q);
   const [generating, setGenerating] = useState(false);
   // Persist the watermark choice per quotation so reopening it later restores the
   // same watermarks without rework (no PDF size impact — watermarks are vector text).
@@ -2849,6 +3220,8 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
   }, [upiUri]);
 
   const downloadPdf = async () => {
+    // Only the number the server holds for this document is printed.
+    if (!canOutput) return;
     setGenerating(true);
     try {
       const doc = new jsPDF({ orientation: "p", unit: "mm", format: "a4", compress: true });
@@ -2939,14 +3312,9 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
       doc.setFontSize(6.5); doc.setFont("helvetica", "bold"); doc.setTextColor(30, 58, 95);
       doc.text(`Email: ${COMPANY.email}`, M + 28, pillY + 8.5);
 
-      // ISO 9001:2015 certification — highlighted cert line + normal supporting detail
-      doc.setFontSize(6.8); doc.setFont("helvetica", "bold"); doc.setTextColor(185, 94, 10);
-      doc.text(COMPANY.iso, M + 28, pillY + 12.5);
-      const isoW = doc.getTextWidth(COMPANY.iso);
-      doc.setFont("helvetica", "normal"); doc.setTextColor(110);
-      doc.text(`  ·  ${COMPANY.iso_scope}  ·  Certificate No.: ${COMPANY.iso_cert}`, M + 28 + isoW, pillY + 12.5);
-
-      y = pillY + 16;
+      // The ISO certification line that sat below the e-mail line was removed (claims inventory E1).
+      // The divider moves up by the same 4 mm, so the header keeps its spacing with no empty band.
+      y = pillY + 12;
       // Subtle divider
       doc.setDrawColor(220, 225, 235); doc.setLineWidth(0.2); doc.line(M, y, W - M, y);
       y += 4;
@@ -3481,17 +3849,21 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
         y += 2;
       }
 
-      // Terms
-      if (y + 30 > 275) { doc.addPage(); y = M; }
-      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(30, 58, 95);
-      doc.text("Terms & Conditions:", M, y); y += 4;
-      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(50);
-      q.terms.filter(Boolean).forEach((t, i) => {
-        if (y > 278) { doc.addPage(); y = M; }
-        const tl = doc.splitTextToSize(`${i + 1}. ${t}`, W - 2 * M - 4);
-        tl.forEach((l: string) => { doc.text(l, M + 2, y); y += 3.5; });
+      // Terms — only the selected set (Sales or Rental), in a bordered light-grey box. The box
+      // keeps its heading with the first point, keeps each point on one page where it fits and
+      // continues on the next page under a "(continued)" heading. Empty terms → no box.
+      const termsTop = y + 1;
+      const termsBottom = drawTermsBox(doc, {
+        heading: termsHeading(quotationType),
+        terms: printedTerms,
+        x: M,
+        y: termsTop,
+        width: W - 2 * M,
+        pageTop: M,
+        pageBottom: 279,
       });
-      doc.setTextColor(0);
+      if (termsBottom !== termsTop) y = termsBottom;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(0);
 
       // Bank + UPI QR
       if (q.bank.bank_name || q.bank.account_number) {
@@ -3532,22 +3904,28 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
         y += blockH + 2;
       }
 
+      // Company footer (email / phone / website / GST), last page only: placed just above the
+      // IT Act legal footer that addLegalFooter() prints at the bottom of every page, so the two
+      // never overlap. The disclaimer below is the last thing on the last page and ends above it.
+      const footerContactY = legalFooterTop(doc) - 2.5; // baseline of "phone | website | GST"
+      const footerEmailY = footerContactY - 3.5;
+      const footerRuleY = footerEmailY - 4;
+
       // Signature block removed. The seal image, "Authorized Signatory" line and the
       // "Approved By" stamp were dropped per request; only the computer-generated-document
       // disclaimer remains so the quote still states it is valid without a physical signature.
-      if (y + 12 > 285) { doc.addPage(); y = 210; }
+      if (y + 6 > footerRuleY - 3) { doc.addPage(); y = 210; }
       doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(100);
       doc.text("This is a computer-generated document. No physical signature or seal is required.", W / 2, y + 6, { align: "center" });
       doc.setTextColor(0);
 
 
       // Footer
-      const ph = doc.internal.pageSize.height;
-      doc.setDrawColor(232, 130, 38); doc.setLineWidth(0.4); doc.line(M, ph - 12, W - M, ph - 12);
+      doc.setDrawColor(232, 130, 38); doc.setLineWidth(0.4); doc.line(M, footerRuleY, W - M, footerRuleY);
       doc.setFontSize(6.8); doc.setTextColor(100); doc.setFont("helvetica", "normal");
-      doc.text(`Email: ${COMPANY.email}`, W / 2, ph - 8, { align: "center" });
+      doc.text(`Email: ${COMPANY.email}`, W / 2, footerEmailY, { align: "center" });
       doc.setFontSize(7);
-      doc.text(`${COMPANY.phone}  |  ${COMPANY.website}  |  GST: ${COMPANY.gst}`, W / 2, ph - 4.5, { align: "center" });
+      doc.text(`${COMPANY.phone}  |  ${COMPANY.website}  |  GST: ${COMPANY.gst}`, W / 2, footerContactY, { align: "center" });
 
       // === WATERMARKS (all pages) ===
       try {
@@ -3610,7 +3988,9 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
     }
   };
 
-  const printIt = () => window.print();
+  const printIt = () => {
+    if (canOutput) window.print();
+  };
 
   // Save PDF: persist the selected watermark for this quotation (so it is
   // remembered on reopen), then generate and download the PDF.
@@ -3634,39 +4014,61 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
               size="sm"
               variant={q.doc_type === "quotation" ? "accent" : "ghost"}
               onClick={() => onConvert("quotation")}
+              disabled={saving}
               className="h-7 text-xs gap-1"
             ><FileText className="h-3.5 w-3.5" /> Quotation</Button>
             <Button
               size="sm"
               variant={q.doc_type === "proforma" ? "accent" : "ghost"}
               onClick={() => onConvert("proforma")}
+              disabled={saving}
               className="h-7 text-xs gap-1"
             ><FileCheck2 className="h-3.5 w-3.5" /> Proforma</Button>
             <Button
               size="sm"
               variant={q.doc_type === "invoice" ? "accent" : "ghost"}
               onClick={() => onConvert("invoice")}
+              disabled={saving}
               className="h-7 text-xs gap-1"
             ><FileEdit className="h-3.5 w-3.5" /> Invoice</Button>
             <Button
               size="sm"
               variant={q.doc_type === "challan" ? "accent" : "ghost"}
               onClick={() => onConvert("challan")}
+              disabled={saving}
               className="h-7 text-xs gap-1"
             ><Package className="h-3.5 w-3.5" /> Challan</Button>
           </div>
           <Button variant="outline" onClick={onEdit} className="gap-2"><FileEdit className="h-4 w-4" /> Edit</Button>
-          <Button variant="outline" onClick={printIt} className="gap-2"><Printer className="h-4 w-4" /> Print</Button>
-          <Button variant="accent" onClick={downloadPdf} disabled={generating} className="gap-2">
+          <Button variant="outline" onClick={printIt} disabled={!canOutput} className="gap-2"><Printer className="h-4 w-4" /> Print</Button>
+          <Button variant="accent" onClick={downloadPdf} disabled={generating || !canOutput} className="gap-2">
             {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
             Download PDF
           </Button>
-          <Button variant="outline" onClick={saveSettingsAndDownload} disabled={generating} className="gap-2">
+          <Button variant="outline" onClick={saveSettingsAndDownload} disabled={generating || !canOutput} className="gap-2">
             {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             Save PDF
           </Button>
         </div>
       </div>
+
+      {!numberConfirmed && (
+        <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 print:hidden">
+          {q.quotation_number.trim() ? (
+            <>
+              <span className="font-semibold">{q.quotation_number} is not confirmed by the server.</span>{" "}
+              This version or this number is not saved there yet. Use Edit and Save (online) to store it; it cannot be printed
+              or downloaded until then.
+            </>
+          ) : (
+            <>
+              <span className="font-semibold">This {DOC_LABEL[q.doc_type]} has no number yet.</span>{" "}
+              The server gives it the next number when it is saved. Use Edit and Save (online); it cannot be printed or
+              downloaded until then.
+            </>
+          )}
+        </p>
+      )}
 
       {/* Watermark toolbar */}
       <div className="print:hidden flex flex-wrap items-center gap-3 rounded-lg border bg-muted/30 p-2.5">
@@ -3685,7 +4087,7 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
       </div>
 
       {/* A4 preview */}
-      <div className="bg-white text-black mx-auto shadow-2xl print:shadow-none rounded print:rounded-none relative overflow-hidden" style={{ width: "210mm", minHeight: "297mm", padding: "12mm" }} id="qtn-print">
+      <div className={cn("bg-white text-black mx-auto shadow-2xl print:shadow-none rounded print:rounded-none relative overflow-hidden", !numberConfirmed && "print:hidden")} style={{ width: "210mm", minHeight: "297mm", padding: "12mm" }} id="qtn-print">
         {/* Watermark overlay (preview only — PDF uses jsPDF watermarks) */}
         {(watermarks.company || watermarks.draft || watermarks.approved || watermarks.paid) && (
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
@@ -3773,7 +4175,6 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
                 <p className="italic text-gray-500 text-[9px]">({COMPANY.firm_type})</p>
                 <p className="mt-1 text-gray-700"><span className="font-semibold" style={{ color: "#1e3a5f" }}>Trade Name:</span> {COMPANY.trade_name}</p>
                 <p className="text-gray-700"><span className="font-semibold" style={{ color: "#1e3a5f" }}>Proprietor:</span> {COMPANY.proprietor}</p>
-                <p className="mt-1"><span className="font-bold" style={{ color: "#b95e0a" }}>{COMPANY.iso}</span> <span className="text-gray-600">· {COMPANY.iso_scope} · Certificate No.: {COMPANY.iso_cert}</span></p>
               </div>
 
               {/* Info pills */}
@@ -4189,13 +4590,8 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
           </div>
         )}
 
-        {/* Terms */}
-        <div className="mt-4">
-          <div className="font-bold text-xs mb-1" style={{ color: "#1e3a5f" }}>Terms & Conditions:</div>
-          <ol className="text-[10px] text-gray-700 list-decimal list-inside space-y-0.5">
-            {q.terms.filter(Boolean).map((t, i) => <li key={i}>{t}</li>)}
-          </ol>
-        </div>
+        {/* Terms — only the selected set (Sales or Rental), in a bordered light-grey box */}
+        <TermsBox heading={termsHeading(quotationType)} terms={printedTerms} />
 
         {/* Bank + UPI QR */}
         {(q.bank.bank_name || q.bank.account_number) && (
@@ -4254,8 +4650,38 @@ function QuotationPreview({ quotation, onBack, onEdit, onConvert }: { quotation:
           #qtn-print { box-shadow: none !important; margin: 0 !important; }
           @page { size: A4; margin: 0; }
         }
+        /* Terms box: print its grey background and border, repeat the border on every printed
+           page it spans, keep the heading with the first point and each point on one page. */
+        .qtn-terms-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        .qtn-terms-heading { break-after: avoid; page-break-after: avoid; }
+        .qtn-term { break-inside: avoid; page-break-inside: avoid; }
       `}</style>
     </div>
+  );
+}
+
+/* Terms & Conditions box for the on-screen preview and browser Print. The PDF draws the same box
+   with drawTermsBox (src/lib/quotation/quotationTerms.ts), which also adds the "(continued)"
+   heading when the box runs onto another page. Renders nothing when the selected terms are empty. */
+function TermsBox({ heading, terms }: { heading: string; terms: readonly string[] }) {
+  const points = parseTermPoints(terms);
+  if (points.length === 0) return null;
+  // One marker column for every point, so wrapped lines all align under the start of the text.
+  const markerWidth = `${Math.max(...points.map((p) => p.marker.length)) + 1}ch`;
+  return (
+    <section className="qtn-terms-box mt-4 rounded-sm border border-gray-600 bg-gray-100 px-4 py-3 text-black" aria-label={heading}>
+      <h3 className="qtn-terms-heading text-[12px] font-bold leading-tight mb-2">{heading}</h3>
+      <ul className="list-none m-0 p-0 space-y-1.5 text-[10.5px] leading-[1.45]">
+        {points.map((p, i) => (
+          <li key={i} className="qtn-term flex">
+            <span className="shrink-0" style={{ width: markerWidth }}>{p.marker}</span>
+            <span className="min-w-0 flex-1 break-words">
+              {p.lines.map((line, j) => <span key={j} className="block">{line || " "}</span>)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

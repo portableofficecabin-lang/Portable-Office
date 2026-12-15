@@ -5,7 +5,7 @@ import { MessageCircle, Phone, ShoppingCart, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ShippingDeliveryModal } from "@/components/products/ShippingDeliveryModal";
 import { useCart } from "@/contexts/CartContext";
-import { getCommerce, isPurchasable } from "@/data/productCommerce";
+import { getCommerce, isPurchasable, offerProductIdFor } from "@/data/productCommerce";
 import { COMPANY } from "@/lib/company";
 import type { Product } from "@/data/products";
 
@@ -29,7 +29,11 @@ export function ProductActions({
   // The SAME predicate that gates the fixed price on the page, the JSON-LD `offers` block and
   // Merchant feed inclusion. A product a customer cannot actually buy at the listed price must
   // never show Add to Cart — that is the mismatch that got the account suspended.
-  const purchasable = isPurchasable(product.id);
+  // The id actually bought: the product itself, or — on a location page that sells another
+  // product's offer (offerProductIdFor) — that product, so the cart line, checkout and Razorpay
+  // order are that product at its own price. Identical to product.id for every other product.
+  const offerId = offerProductIdFor(product.id);
+  const purchasable = isPurchasable(offerId);
   // A built-to-brief project (kind "custom" — the Container Cafe & Restaurant) gets its delivery
   // terms and timeline in the written quotation. The shared modal states fixed ones (7–14 working
   // days, free delivery within 50 km, a damage-free guarantee, a 1–2 day installation), which this
@@ -50,7 +54,7 @@ export function ProductActions({
               size="lg"
               className="flex-1"
               onClick={async () => {
-                await addToCart(product.id);
+                await addToCart(offerId);
                 router.push("/cart");
               }}
             >
@@ -61,7 +65,7 @@ export function ProductActions({
               variant="outline"
               size="lg"
               className="flex-1"
-              onClick={() => addToCart(product.id)}
+              onClick={() => addToCart(offerId)}
             >
               <ShoppingCart className="mr-2 h-5 w-5" />
               Add to Cart

@@ -24,14 +24,19 @@
  *
  * TO FEED A HELD-BACK SKU: delete its entry. Before doing so, confirm all four:
  *   • one exact deliverable configuration at one fixed GST-inclusive price;
- *   • a clean product photo — no baked-in text, banner, watermark or brand wordmark over the unit;
+ *   • a clean product image — a photograph OR a render — with no baked-in text, banner, watermark
+ *     or brand wordmark over the unit, showing the kind of unit sold. A camera photograph is NOT
+ *     required (owner, 2026-12-10: "i also use the ai images without logo or water mark"; the
+ *     2026-12-04 camera-photo bar was the owner's own and is withdrawn). Never alter an image's
+ *     provenance metadata and never present a render as a photograph;
  *   • landing copy carrying no second price signal (no "starting from", no ₹ figure in prose);
  *   • `node scripts/merchant-url-audit.mjs` passes for its URL.
  */
 
 /** Why a purchasable SKU is nevertheless held out of the Shopping feed. */
 export type FeedExclusionCategory =
-  /** The only available photo carries baked-in text, a logo or a watermark over the product. */
+  /** The only available image carries baked-in text, a logo or a watermark over the product, or
+   *  shows a different kind of building from the one sold. (NOT "no camera photo": owner, 2026-12-10.) */
   | "image-policy"
   /** Not a Shopping product at all: a rental, or an informational / guide page. */
   | "not-a-product"
@@ -39,6 +44,9 @@ export type FeedExclusionCategory =
   | "city-page"
   /** Purchasable on-site, but the per-SKU spec + image review has not been done yet. */
   | "pending-review"
+  /** The owner has confirmed it is the same product as a fed SKU, sold from a second URL: Google
+   *  gets one offer, under the other SKU's already-submitted id. */
+  | "duplicate"
   /** Deliberately submitted to Merchant Center by hand; feeding it too would duplicate the offer. */
   | "manual-submission";
 
@@ -58,21 +66,67 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    * promotional or brand TEXT over the product. (Genuine, incidental container ID markings on a
    * real container photo are NOT a violation and are left alone.) The page stays live and
    * indexable throughout — only the Shopping offer pauses until clean photography is supplied. */
+  /* POC-SOC-CSPO (Construction Site Portable Office) — now held as a DUPLICATE, not for its image.
+   * Owner, 2026-12-08: it is the same build as the Standard Site Office Container (POC-SOC-20ST,
+   * fed): 20 ft x 8 ft x 8.5 ft Corten steel container, 50 mm rockwool, now at the same basePrice
+   * 340000 (₹4,01,200 incl. GST). POC-SOC-20ST, already submitted, stays the ONE Shopping offer and
+   * keeps its id; feeding this SKU too would put a second identical offer into Shopping from a
+   * second URL. (The old "SITE OFFICE text" reason was stale: the page and card image is the
+   * text-free render construction-site-portable-office-site-office.webp.) The page stays live,
+   * indexable and purchasable. */
   "POC-SOC-CSPO": {
-    category: "image-policy",
-    reason: "only image has 'SITE OFFICE' text baked in — supply a clean photo",
+    category: "duplicate",
+    reason:
+      "same product as POC-SOC-20ST (owner, 2026-12-08): one Merchant offer is kept under the "
+      + "already-submitted id POC-SOC-20ST, which states the same 20 ft x 8 ft x 8.5 ft Corten build at "
+      + "basePrice 340000 (₹4,01,200 incl. GST). Keep this entry while both pages are live.",
   },
   "POC-CO-MSCO": {
     category: "image-policy",
-    reason: "only image has an embedded 'MST' logo — supply a clean photo",
+    reason: "only image has an embedded 'MST' logo — supply a clean image of the cabin without it",
   },
+  /* RELEASED 2026-12-10 (owner's image rule, see the header): POC-VIP-40 (the owner's own five renders,
+   * lettering removed in #438) and POC-PC-PORTA (40 ft x 12 ft, clean "-v2" renders). Each was held
+   * only for lacking a camera photograph of the unit; none of their images carries text, a logo or a
+   * watermark. (POC-SC-SECAB and POC-WA-G1 were released with them and are held again below; POC-VIP-40
+   * and POC-PC-PORTA are held again further down, for image accuracy — #452.) */
+  /* POC-SC-SECAB: fed 2026-12-10 (6c5f235c) as the 6 ft x 6 ft cabin at ₹84,960, then held again the
+   * same day — not for its images but for its PACKAGE (owner, 2026-12-10: restore enquiry-only if the
+   * 6 x 6 ft package, its included fittings and the price are unconfirmed; they are). The page is
+   * enquiry-only (priceConfirmed: false in productCommerce.ts), so feedEligible() refuses it as well;
+   * this entry is the second layer. */
   "POC-SC-SECAB": {
+    category: "pending-review",
+    reason:
+      "held until the owner confirms in writing the exact sale package — size, included fittings and the "
+      + "GST-inclusive price (owner, 2026-12-10). Then restore priceConfirmed with that package on the page "
+      + "and lift this hold only with Merchant approval",
+  },
+
+  /* ── TEMPORARILY HELD AGAIN 2026-12-10: the image does not show the unit sold ──────────────────
+   * Owner's review of the nine offers fed by 6c5f235c (#452). The
+   * owner's rule stands: a clean render, AI-generated or not, is a valid feed image when it depicts
+   * the configuration being sold and the served file keeps any AI metadata it carries. These holds
+   * are about PRODUCT ACCURACY, not provenance: Google judges the feed image against the offer it
+   * advertises, and each image below shows a smaller unit than the one this SKU sells. Sizes are
+   * scaled from a 7 ft door or an 8.5 ft wall in each image. Feed-only: each page stays live,
+   * indexable and purchasable at the same price with the same images; only the Shopping offer pauses.
+   * To lift one: wire in an image of the unit sold (photograph or render), confirm it against the
+   * spec, then delete the entry. The other seven of the nine (POC-SC-SECAB, POC-WA-G1 and the five
+   * POC-CO sizes) were made enquiry-only by #453, not here. */
+  "POC-PC-PORTA": {
     category: "image-policy",
-    reason: "only image has 'SECURITY' text + a logo baked in — supply a clean photo",
+    reason:
+      "every image shows a glazed garden studio about 22-26 ft wide (flat roof, full-height glazing "
+      + "without grills, furnished bedroom and kitchen), not the 40 ft x 12 ft x 9 ft MS cabin sold "
+      + "(sloped PPGI roof, grilled windows). The four AI concept views on the reference-photos branch "
+      + "show a cabin about 27-28 ft long. Supply an image of a 40 ft x 12 ft unit, then remove this entry",
   },
   "POC-VIP-40": {
     category: "image-policy",
-    reason: "every gallery image carries a 'MODU-L' brand wordmark — supply a clean photo",
+    reason:
+      "all five renders show one converted 20 ft shipping container, not the 40 ft x 14 ft x 9 ft unit "
+      + "sold. Supply an image of a 40 ft x 14 ft unit, then remove this entry",
   },
 
   /* ── Not a Shopping product ──────────────────────────────────────────────────────────────── */
@@ -97,7 +151,9 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
   "POC-SC-SIPCOT": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-CHN": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
   "POC-SC-NRSP": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
-  "POC-SC-PNYA": { category: "city-page", reason: "city landing page — define one exact unit/config before feeding" },
+  // Owner, 2026-12-08 (PR #432): the Peenya page sells POC-CC-FS's offer (sellsProductId), so this
+  // SKU is kind "location" and never feed-eligible; the hold stays as a second layer. One feed entry.
+  "POC-SC-PNYA": { category: "city-page", reason: "location page — sells the POC-CC-FS offer; never fed separately" },
 
   /* ── Awaiting the per-SKU spec + image review (Aug 2026 Buy Now batch) ────────────────────────
    * RELEASED 2026-08-18 after review, at the owner's confirmed fixed GST-inclusive prices (each
@@ -138,7 +194,10 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    * colony", with no built-up area or overall dimension anywhere. One fixed price of ₹23,60,000
    * cannot honestly cover a 50-worker single-storey block AND a 500-worker G+1 camp. Compare
    * POC-LC-PREFAB, which solves exactly this by naming a "Priced Configuration" row; do the same
-   * here and it can be released. */
+   * here and it can be released.
+   * Fed 2026-12-10 (6c5f235c) after 1d13bc77 priced one 60 ft x 24 ft G+1 block; held again the
+   * same day with the page back to enquiry-only (priceConfirmed: false, so feedEligible() refuses it
+   * too) until the owner confirms the configuration, what it includes and its price. */
   "POC-WA-G1": {
     category: "pending-review",
     reason:
@@ -162,15 +221,14 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       + "(or give them distinct priced configurations) and remove this entry.",
   },
 
-  /* ── Submitted to Merchant Center manually by the owner ──────────────────────────────────── */
-  "POC-CSO-4010": {
-    category: "manual-submission",
-    reason:
-      "owner submits this SKU to Merchant Center by hand — feeding it would create a duplicate offer. "
-      + "UNVERIFIED: whether the manual item is currently ACTIVE in Merchant Center cannot be checked "
-      + "from this codebase. If it has lapsed, the product is in NEITHER the feed nor the account — "
-      + "confirm in Merchant Center, and if it is gone, delete this entry to feed it automatically.",
-  },
+  /* POC-CSO-4010 (Container Site Office, 40 ft x 10 ft, 15 workstations) — RELEASED to the feed.
+   * It was held as "manual-submission": the owner had submitted it to Merchant Center by hand.
+   * Checked 2026-11-30 against all four release checks above: one configuration at one fixed
+   * price (₹7,31,600 incl. GST); real photographs with no baked-in text; no second ₹ figure on its
+   * page; and the merchant-url-audit checks for its URL (complete server HTML, JSON-LD price and
+   * availability equal to the feed, Add to Cart in the server HTML, same result with ?srsltid).
+   * The owner removes or confirms the absence of the hand-submitted item in Merchant Center
+   * BEFORE this ships, so the account never holds two offers for this SKU. */
 };
 
 /**
@@ -199,6 +257,26 @@ export const FEED_IMAGE_DROPS: Readonly<Record<string, readonly string[]>> = {
   "POC-MO-CNTR": [
     "marketing-office-main",
     "marketing-office-front-branded",
+  ],
+  /* Owner's Shopping brief (2026-11-30): "Use images that accurately show the item being sold."
+   * All 5 reviewed by eye. The gallery's first image is a timber-lined garden pod (not a 40 ft x 10 ft
+   * bunkhouse); -angle, -dimensions and -rear-utilities show the right cabin but carry baked-in
+   * dimension/caption text. -side is the single 40 ft metal-clad cabin with no overlay, so it
+   * becomes the sole feed image. */
+  "POC-PC-40BH": [
+    "portable-cabin-40ft-bunkhouse-front",
+    "portable-cabin-40ft-bunkhouse-angle",
+    "portable-cabin-40ft-bunkhouse-dimensions",
+    "portable-cabin-40ft-bunkhouse-rear-utilities",
+  ],
+  /* Same brief. The listing prices ONE 80 ft x 24 ft G+2 block; the aerial and new-2/new-3 show a
+   * whole camp of ~10 blocks and new-4 is a roofless cutaway. new-1 shows the single G+2 block,
+   * so it becomes the sole feed image. */
+  "POC-LC-PREFAB": [
+    "labour-colony-aerial",
+    "labour-colony-new-2",
+    "labour-colony-new-3",
+    "labour-colony-new-4",
   ],
 };
 

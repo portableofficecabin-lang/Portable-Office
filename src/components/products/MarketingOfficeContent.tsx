@@ -62,7 +62,8 @@ export const MARKETING_OFFICE_FAQS: { question: string; answer: string }[] = [
   {
     question: "How does payment work?",
     answer:
-      "Advance on order confirmation, balance before dispatch. Rentals are monthly against a refundable deposit.",
+      // Online orders are paid in full at checkout (refund-policy §2); the advance applies only to a quoted layout.
+      "An online order is paid in full at checkout: the price on this page, the transport charge for your PIN code, and any optional charge you choose there. A layout built to your own plan is quoted separately — advance on order confirmation, balance before dispatch. Rentals are monthly against a refundable deposit.",
   },
 ];
 
@@ -111,8 +112,8 @@ export function MarketingOfficeContent() {
         <p>
           We build marketing offices out of container modules and deliver them finished. Insulated,
           air-conditioned, tile-floored, lit properly, wrapped in your project branding inside and
-          out. It arrives on a trailer, gets set down in a morning, and your sales team is closing in
-          it the same week your hoarding goes up.
+          out. It arrives on a trailer, is set down on a prepared base, and your sales team can use it
+          once it is connected.
         </p>
       </div>
 

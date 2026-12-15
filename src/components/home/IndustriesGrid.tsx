@@ -12,7 +12,7 @@
  *     so the pop-up's two extra gallery images are fetched on demand, never on page load.
  *   • Radix supplies focus trap, Escape-to-close, outside-click-to-close and the close X.
  *
- * Data (copy + real project photos) lives in industriesData.ts, shared with the server shell.
+ * Data (copy + example images) lives in industriesData.ts, shared with the server shell.
  */
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -135,7 +135,7 @@ export function IndustriesGrid() {
                     ))}
                   </div>
 
-                  {/* Two more real project shots — staggered in */}
+                  {/* Two more example images — staggered in */}
                   <div className="grid grid-cols-2 gap-3">
                     {active.gallery.map((g, i) => (
                       <m.div

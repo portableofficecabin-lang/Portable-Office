@@ -1,13 +1,7 @@
-import officePortableCabinMain from "@/assets/products/office-portable-cabin-main.webp";
-import labourHutmentsMain from "@/assets/products/labour-hutments-staff-accommodation-1.webp";
-// Labour Colony gallery (product id 40): the existing aerial image (already the live
-// main image, via the single-image map in productImages.ts) followed by four
-// owner-supplied site photos of real prefab labour colonies. Five images total.
-import labourColonyAerial from "@/assets/products/labour-colony-aerial.png";
+// Labour Colony gallery (product id 40): only the image of the block sold (owner, 1 Dec 2026).
+// The whole-camp images (labour-colony-aerial.png, -new-2, -new-3) and the roofless cutaway
+// (-new-4) stay in src/assets/products/ but are not in this product's gallery.
 import labourColonyNew1 from "@/assets/products/labour-colony-new-1.webp";
-import labourColonyNew2 from "@/assets/products/labour-colony-new-2.webp";
-import labourColonyNew3 from "@/assets/products/labour-colony-new-3.webp";
-import labourColonyNew4 from "@/assets/products/labour-colony-new-4.webp";
 // Standard size variants. productFamilies.ts imports only TYPES from here, so there is no
 // runtime cycle — see the COMMERCE BRIDGE note in that file.
 import { getVariantById, variantAsProduct } from "@/data/productFamilies";
@@ -417,7 +411,7 @@ export const products: Product[] = [
       "Can stack two high if needed",
     ],
     images: [
-      "/images/products/standard-site-office-container-hero.webp",
+      "/images/products/standard-site-office-container-hero-1280.webp",
       "/images/products/standard-site-office-container-left.webp",
       "/images/products/standard-site-office-container-right.webp",
       "/images/products/standard-site-office-container-rear.webp",
@@ -591,12 +585,16 @@ export const products: Product[] = [
       "Common sitting area",
       "Emergency exit on both ends",
     ],
+    // First image = the owner-approved Google Shopping photo (#388): the single 40 ft x 10 ft
+    // metal-clad cabin with no printed text (owner, 1 Dec 2026). "-front" (a timber garden pod, a
+    // different model) is NOT in this gallery or its structured data; the file stays in
+    // public/images/products/ (product cards and the cart thumbnail still use it via
+    // productImages.ts, left for a separate review).
     images: [
-      "/images/products/portable-cabin-40ft-bunkhouse-front.webp",
+      "/images/products/portable-cabin-40ft-bunkhouse-side.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-angle.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-dimensions.webp",
       "/images/products/portable-cabin-40ft-bunkhouse-rear-utilities.webp",
-      "/images/products/portable-cabin-40ft-bunkhouse-side.webp",
     ],
     price: 965000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -613,14 +611,15 @@ export const products: Product[] = [
     shortDescription: "Portable, prefabricated modular cabin for offices, accommodation & more",
     specifications: [
       { label: "Dimensions", value: "L 40ft x W 12ft x H 9ft" },
-      { label: "Frame", value: "BIS-certified MS steel (ISMC, RHS, SHS)" },
+      { label: "Frame", value: "MS steel (ISMC, RHS, SHS)" },
       { label: "Wall Panels", value: "40–50mm PUF/EPS/Rockwool sandwich panels" },
       { label: "Roofing", value: "Sloped PPGI sheets or insulated panels" },
       { label: "Flooring", value: "16–19mm marine plywood with vinyl/laminate" },
       { label: "Doors", value: "Powder-coated steel or flush doors" },
-      { label: "Windows", value: "Aluminium or uPVC with MS grills" },
+      // Grills confirmed standard by the owner (2026-12-02). That the gallery images do not show
+      // them is said once, in the gallery note (productGalleryNotes), not in this spec row.
+      { label: "Windows", value: "Aluminium or uPVC with MS grills (fitted as standard)" },
       { label: "Electrical", value: "MCB-protected circuits, LED lights, AC provision" },
-      { label: "Lifespan", value: "15–25 years with proper maintenance" },
     ],
     features: [
       "Optional on-site installation, added at checkout",
@@ -630,12 +629,16 @@ export const products: Product[] = [
       "70–80% less construction waste",
       "Fully customizable layouts and finishes",
     ],
+    // Four of the five are EDITED renders (owner, 2026-12-02): the lettering on a third-party-style
+    // wall nameplate is blurred so the plate reads blank; nothing else in the image changed. They are
+    // served under new "-v2" file names, so no browser, server or Merchant cache can keep showing the
+    // old version under the same URL. The original files stay in public/images/products unchanged.
     images: [
-      "/images/products/porta-cabin-front.webp",
+      "/images/products/porta-cabin-front-v2.webp",
       "/images/products/porta-cabin-side.webp",
-      "/images/products/porta-cabin-rear.webp",
-      "/images/products/porta-cabin-interior-office.webp",
-      "/images/products/porta-cabin-interior-kitchen.webp",
+      "/images/products/porta-cabin-rear-v2.webp",
+      "/images/products/porta-cabin-interior-office-v2.webp",
+      "/images/products/porta-cabin-interior-kitchen-v2.webp",
     ],
     price: 1400000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -650,10 +653,15 @@ export const products: Product[] = [
     categorySlug: "container-offices",
     description: "The way businesses approach workspace infrastructure has shifted dramatically. Our container offices deliver functional, professional workspaces in a fraction of the time and cost of conventional buildings. From metro construction sites in Mumbai to logistics parks in Gujarat, these modular workspaces are the preferred choice for organizations that need to move fast without compromising on quality.",
     shortDescription: "Modern workspace solution — rapid deployment, fully customizable, relocatable",
+    /* The configuration sold at the fixed price (owner, 2026-12-04): 25 ft x 14 ft, 350 sq ft.
+     * The external height is NOT stated: this row said "H 9 ft", the family standard is 8 ft 6 in,
+     * and neither is confirmed for this unit; it is added only once verified (job card, drawing,
+     * quotation or measurement). Other sizes — 20 ft x 8 ft, custom sizes, and the separate
+     * 40 ft x 8 ft Modern Container Office — are listed under the table as enquiry options
+     * (src/data/productEnquirySizes.ts), not in this table. */
     specifications: [
-      { label: "Dimensions", value: "L 25 ft x W 14 ft x H 9 ft" },
-      { label: "Sizes Available", value: "20ft x 8ft / 40ft x 8ft / Custom" },
-      { label: "Floor Area", value: "160–320+ sq ft" },
+      { label: "Dimensions", value: "L 25 ft x W 14 ft" },
+      { label: "Floor Area", value: "350 sq ft" },
       { label: "Frame", value: "High-tensile MS / Corten steel" },
       { label: "Wall Panels", value: "50mm PUF / EPS / Rockwool sandwich panels" },
       { label: "Flooring", value: "Vinyl or laminate finish on cement board" },
@@ -669,12 +677,19 @@ export const products: Product[] = [
       "Integrates solar panels, LED & energy-efficient systems",
       "Wind-resistant, weatherproof all-steel construction",
     ],
+    // 2026-12-01 owner decision: the previous five renders showed a dark timber/composite-clad
+    // garden module, not an MS steel container office. These owner-supplied steel container-office
+    // images show the right construction but a standard container body, not the 25 × 14 ft unit,
+    // so each is labelled "Illustrative example" with a gallery note (productImageCaptions.ts) and
+    // shown whole (productGalleryFit "contain"), as on the MS Container Office Cabin page. They are
+    // not grounds for releasing POC-CO-GEN to the Merchant feed (merchantFeedPolicy.ts): that still
+    // needs a photograph of an actual 25 × 14 ft unit.
     images: [
-      "/images/products/container-office-front.webp",
-      "/images/products/container-office-side.webp",
-      "/images/products/container-office-rear.webp",
-      "/images/products/container-office-interior-meeting.webp",
-      "/images/products/container-office-interior-lounge.webp",
+      "/images/products/container-office-3.webp",
+      "/images/products/container-office-5.webp",
+      "/images/products/container-office-2.webp",
+      "/images/products/container-office-1.webp",
+      "/images/products/container-office-4.webp",
     ],
     price: 1200000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
@@ -743,8 +758,11 @@ export const products: Product[] = [
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
     slug: "ms-portable-cabin",
-    description: "Complete guide to MS portable cabins in India covering mild steel construction, standard sizes, price ranges, applications, customization options, and installation guidance for 2024–2025 buyers.",
-    shortDescription: "Complete 2024–2025 guide to mild steel portable cabins in India",
+    // Year-free since 2026-11-25 (product SEO pass): "for 2024–2025 buyers" dated the copy on every
+    // card that shows it (/products and all category grids) and in <g:description>; "price ranges"
+    // is gone too — this SKU is sold at one fixed GST-inclusive price.
+    description: "Mild steel (MS) portable cabins built in India: how they are constructed, standard sizes, applications, customisation options and installation guidance.",
+    shortDescription: "Insulated mild steel portable cabins: construction, sizes and uses",
     specifications: [
       { label: "Popular Sizes", value: "8x20 ft, 10x20 ft, 10x30 ft, 40x10 ft" },
       { label: "Frame Material", value: "MS C-channel 75x40 mm or RHS 50x50x3 mm" },
@@ -754,13 +772,11 @@ export const products: Product[] = [
       { label: "Windows", value: "Aluminium sliding windows with tinted glass" },
       { label: "Electrical", value: "6–10 points per 200 sq ft with MCB and LED lights" },
       { label: "Paint System", value: "Epoxy zinc phosphate primer with PU top coat" },
-      { label: "Lifespan", value: "15–20+ years with basic maintenance" },
       { label: "Applications", value: "Office, security, labour accommodation, toilet, classroom" },
     ],
     features: [
       "Ready-to-use deployment with fast factory-built installation",
       "Relocatable structure for repeated use across project sites",
-      "15–20+ year service life with periodic repainting",
       "Custom layouts, finishes, windows, branding, and utilities",
       "Cost-efficient alternative to permanent construction",
       "Suitable for offices, security cabins, bunk houses, toilets, and classrooms",
@@ -791,6 +807,13 @@ export const products: Product[] = [
      * identical in price and specification, this SKU is held OUT of the automated Merchant
      * feed (see merchantFeedPolicy.ts) until the owner confirms how the two should be
      * distinguished for Shopping. It stays fully purchasable on-site.
+     *
+     * URL FOLDED INTO MS PORTABLE CABIN (owner brief 2026-12-04): the owner confirmed the two are
+     * the same product, and /products/steel-portable-cabin now 301s to /products/ms-portable-cabin
+     * (src/data/redirectedProducts.ts), which keeps the one Shopping offer (POC-PC-MSPC). THIS
+     * RECORD IS KEPT ON PURPOSE — do not delete it as "unused": cart lines, checkout, the Razorpay
+     * order route and order history resolve products by this static id, so a cart or order that
+     * already holds the Steel cabin keeps its name and price. Listings and the sitemap leave it out.
      */
     id: "46",
     sku: "POC-PC-STEEL",
@@ -799,7 +822,7 @@ export const products: Product[] = [
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
     description:
-      "Factory-built steel cabins for site offices, staff rooms, security posts and worker housing — delivered ready to use anywhere in India. The whole cabin is built in our factory — welded MS frame, insulated walls, sloping roof, flooring, wiring, doors and windows — then loaded onto a truck and placed on your site, arriving finished rather than built on site. A steel cabin takes monsoon rain, dust, forklifts brushing past and repeated crane lifts in its stride; with a proper primer and topcoat the frame and walls last 15 to 20 years or more on basic maintenance. When one site finishes, the same cabin goes on a truck to the next one.",
+      "Factory-built steel cabins for site offices, staff rooms, security posts and worker housing — delivered ready to use anywhere in India. The whole cabin is built in our factory — welded MS frame, insulated walls, sloping roof, flooring, wiring, doors and windows — then loaded onto a truck and placed on your site, arriving finished rather than built on site. A steel cabin takes monsoon rain, dust, forklifts brushing past and repeated crane lifts in its stride. When one site finishes, the same cabin goes on a truck to the next one.",
     shortDescription:
       "Factory-built insulated steel cabin, priced here as the 20 × 10 ft build — site offices, staff rooms, security posts and worker housing, delivered ready to use.",
     specifications: [
@@ -813,7 +836,6 @@ export const products: Product[] = [
       { label: "Electricals", value: "6–10 points per 200 sq ft, concealed wiring, MCB board, LED lights, modular switches" },
       { label: "Paint System", value: "Epoxy zinc phosphate primer + PU topcoat, in the colour of your choice" },
       { label: "Standard Sizes Built", value: "10 × 8, 20 × 8, 20 × 10, 30 × 10 and 40 × 10 ft" },
-      { label: "Expected Life", value: "15–20+ years with basic maintenance" },
       // Labelled door-to-door on purpose: the template renders a "Dispatch: Within 7–15 working
       // days" chip from DISPATCH_WORKING_DAYS, and JSON-LD handlingTime carries the same 7–15. An
       // unqualified "Lead Time" beside it read as a contradiction; door-to-door is dispatch + transit.
@@ -925,7 +947,10 @@ export const products: Product[] = [
       { label: "Applications", value: "Storage, offices, homes, cafés, accommodation, security cabins" },
     ],
     features: [
-      "20 ft, 40 ft, and high cube containers available",
+      // 2026-12-04: was "20 ft, 40 ft, and high cube containers available". The fixed price buys the
+      // 20 ft GP unit (commerce size "20 ft GP"); other formats are quoted separately (same wording as
+      // POC-CC-FS, owner 2026-12-03). The SKU code keeps "40HC" because it is the item's identity.
+      "This listing is one 20 ft GP container; 40 ft GP, 40 ft High Cube, and other formats are quoted separately",
       "Suitable for storage, offices, labour blocks, and modular buildings",
       "Available in used, one-trip, and converted grades",
       "Delivery and installation support across major Indian cities",
@@ -948,19 +973,22 @@ export const products: Product[] = [
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     slug: "cargo-container-for-sale",
-    description: "Cargo containers for sale in India for storage, transport, and modular conversions. Available in 10 ft, 20 ft GP, 30 ft custom, 40 ft GP, 40 ft HC, and reefer formats with pan-India supply.",
+    // Owner confirmed 2026-12-03: the listed price buys ONE used, cargo-worthy 20 ft container. The
+    // description and the first spec rows say so (they become the feed's description, highlights
+    // and details); other sizes and grades are kept, marked as quoted separately.
+    description: "One used, cargo-worthy 20 ft cargo container for storage, transport, and modular conversions. New, one-trip, and other sizes (10 ft, 30 ft, 40 ft GP, 40 ft HC, and reefer) are quoted separately, with pan-India supply.",
     shortDescription: "Buy cargo containers across India with delivery and fabrication support",
     specifications: [
-      { label: "Popular Sizes", value: "10 ft fabricated / 20 ft GP / 30 ft custom / 40 ft GP / 40 ft HC" },
-      { label: "Condition Grades", value: "One-trip / Cargo-Worthy / Wind & Water Tight / As-Is" },
+      { label: "Size", value: "20 ft" },
+      { label: "Condition", value: "Used, cargo-worthy" },
       { label: "Construction", value: "Corten steel shell with marine plywood or chequered steel flooring" },
       { label: "Applications", value: "Storage, transport, office conversion, homes, cafés, labour accommodation" },
       { label: "Supply Model", value: "Outright sale and turnkey conversion" },
       { label: "Coverage", value: "Pan-India delivery from major ports and inland depots" },
-      { label: "Condition Options", value: "Cargo-worthy used 20 ft containers — this listing is priced above" },
+      { label: "Other Sizes & Grades", value: "10 ft fabricated / 30 ft custom / 40 ft GP / 40 ft HC; new, one-trip, wind & water tight and as-is: quoted separately" },
     ],
     features: [
-      "New, used, and custom-length cargo containers available",
+      "This listing is one used, cargo-worthy 20 ft container; new, one-trip, and other sizes are quoted separately",
       "Suitable for storage, shipping, offices, homes, and modular infrastructure",
       "Pan-India transport, unloading, and installation coordination",
       "In-house conversion for insulated offices and prefab structures",
@@ -1011,28 +1039,31 @@ export const products: Product[] = [
     name: "Construction Site Portable Office",
     category: "Site Office Containers",
     categorySlug: "site-office-containers",
-    description: "Construction site portable offices are prefabricated, relocatable cabins and container offices that act as the control hub for project planning, billing, meetings, documentation, and coordination. Built for Indian site conditions with insulated wall systems, durable steel structures, and office-ready electrical fit-outs, these units help contractors, developers, EPC firms, and infrastructure teams deploy organised workspaces quickly across active project locations.",
-    shortDescription: "Portable site office cabin for project control, meetings, and daily coordination",
+    /* Owner, 2026-12-08: this listing sells the same build as the Standard Site Office Container
+     * (id 2, POC-SOC-20ST) at the same price, so the description, specification rows and features
+     * below are that record's own text, not new claims. The old rows offered ranges (20 / 40 /
+     * 55 ft; MS frame, panel or container; PUF or rockwool) that no single unit matched.
+     * Owner, 2026-12-08 (approving #435): flooring, electrics and extras are listed as included only
+     * once confirmed, so the SOC-20ST feature "Wiring done and ready" is NOT repeated here. */
+    description: "A 20 ft x 8 ft x 8.5 ft construction site portable office, built from a modified shipping container in Corten steel and insulated with 50 mm rockwool. It is the same build as our Standard Site Office Container, at the same price, and gives contractors, developers, EPC firms and infrastructure teams a ready project office for planning, billing, meetings and documentation on site. 40 ft units, custom sizes and fit-outs such as toilets or a pantry are built to order and quoted separately.",
+    shortDescription: "20 ft Corten steel container office for project control, meetings and daily coordination",
     specifications: [
-      { label: "Popular Sizes", value: "20 ft / 40 ft / custom 55 ft office containers" },
+      { label: "Dimensions", value: "20ft x 8ft x 8.5ft" },
+      { label: "Floor Area", value: "160 sq ft" },
+      { label: "Frame", value: "Corten Steel" },
+      { label: "Insulation", value: "Rockwool 50mm" },
+      { label: "Door", value: "Steel security door" },
+      { label: "Windows", value: "2x reinforced glass" },
       { label: "Primary Use", value: "Project office, manager cabin, meeting room, office + storage" },
-      { label: "Structure", value: "IS-grade MS frame / insulated panel build / container-based options" },
-      { label: "Insulation", value: "PUF panels or rockwool for thermal and acoustic comfort" },
-      { label: "Electrical", value: "LED lights, MCB board, sockets, AC provision, LAN conduit" },
-      { label: "Flooring", value: "Marine ply or cement board with vinyl / tile finish" },
-      { label: "Openings", value: "Powder-coated doors, sliding windows, safety grills" },
-      { label: "Mobility", value: "Designed for lifting, transport, installation, and relocation" },
     ],
     features: [
-      "Fast deployment for building, infrastructure, and industrial projects",
-      "Available as standard MS cabins, container offices, and premium visitor-facing units",
-      "Supports workstations, meeting rooms, storage, pantry, and toilet integration",
-      "Insulated for heat, dust, and long workdays on site",
-      "Can be shifted across workfronts and reused on future projects",
-      "Custom branding, interiors, and support-facility clustering available",
+      "Built from shipping container steel",
+      "Proper locks and security",
+      "Forklift pockets for easy moving",
+      "Can stack two high if needed",
     ],
     images: ["/placeholder.svg"],
-    price: 300000,
+    price: 340000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
     inStock: true,
@@ -1085,9 +1116,7 @@ export const products: Product[] = [
       { label: "Doors", value: "Powder-coated steel or flush doors" },
       { label: "Windows", value: "Aluminium sliding with security grills" },
       { label: "Electrical", value: "Plug-and-play fittings, MCB protected" },
-      { label: "Wind Resistance", value: "Up to 180 km/h" },
       { label: "Acoustic Insulation", value: "Up to 40dB noise reduction" },
-      { label: "Lifespan", value: "20+ years with low maintenance" },
     ],
     features: [
       /* Was "2-4 hour on-site assembly — no foundation needed". That contradicted the page
@@ -1122,17 +1151,23 @@ export const products: Product[] = [
     description: "Purpose-built MS container office cabin for Indian projects with insulated walls, office-ready electricals, strong mild steel construction, and quick relocation for site offices, industrial blocks, schools, and petrol bunks.",
     shortDescription: "Purpose-built mild steel office cabin for fast deployment and repeat relocation",
     specifications: [
-      { label: "Popular Sizes", value: "10x10 ft, 10x15 ft, 10x20 ft, 20x10 ft, 10x30 ft, 10x40 ft" },
+      // Owner, 2026-12-04 (#426), restored 2026-12-10: the generic "Popular Sizes" list (10x10 to 10x40 ft)
+      // is replaced while this listing is enquiry-only: no size is stated until the actual build is confirmed.
+      { label: "Sizes", value: "Dimensions confirmed in your quotation." },
       { label: "Frame", value: "Heavy-duty MS sections using ISMB / ISMC profiles" },
       { label: "Walls", value: "MS or GI corrugated sheets with 40–60 mm insulation" },
       { label: "Roof", value: "Sloped double-skin roof with waterproof coating" },
       { label: "Flooring", value: "MS chequered base with 18 mm marine plywood and vinyl finish" },
       { label: "Electrical", value: "Concealed copper wiring, MCB board, LED lights, sockets, AC points" },
       { label: "Openings", value: "Powder-coated steel or aluminium windows with safety grills" },
-      { label: "Configuration", value: "15ft x 10ft (this listing); other sizes on quotation" },
+      // Owner, 2026-12-04 (#426), restored 2026-12-10: enquiry-only until the actual build, fittings and
+      // selling price are confirmed (productCommerce.ts). Neither the 15ft x 10ft pinned in 2026-07 nor the
+      // 20 ft x 10 ft stated on 2026-12-10 is confirmed for this cabin, so no size is stated here.
+      { label: "Configuration", value: "Size and fittings confirmed in your written quotation" },
     ],
     features: [
-      "Ready-to-use delivery with flooring and basic electricals included",
+      // Owner, 2026-12-04 (#426): no fittings are stated as included until they are verified.
+      "Flooring and electrical options can be specified in your quotation.",
       "Built for monsoons, heat, and frequent project relocation",
       "Custom layouts for offices, meeting rooms, pantries, and attached toilets",
       "Pan-India transport and hydra crane installation support",
@@ -1142,12 +1177,12 @@ export const products: Product[] = [
     // The owner's five images (2026-10-19), uncropped: the exterior with the door first, the
     // interior second, then the other exterior views and the roof. The original "MST" render was
     // removed from the gallery on the owner's instruction (it still illustrates the content section).
-    // None is confirmed as the 15ft x 10ft unit listed here, so all five are shown as illustrative
-    // examples: per-image alt text and on-image label, and the gallery note (productImageCaptions.ts),
-    // displayed whole (productGalleryFit "contain"). The first image is also the JSON-LD, OG and
-    // product-card image. This SKU is held out of the Merchant feed (merchantFeedPolicy.ts,
-    // image-policy), so the feed is unchanged; these examples are not grounds for releasing it
-    // until the owner confirms they show this model.
+    // 2026-12-03 (owner): real photographs, shown as reference photos — "Reference photo" alts and one
+    // gallery note that the cabin shown may differ in size and layout from the cabin quoted
+    // (productImageCaptions.ts); displayed whole (productGalleryFit "contain"). The first image is
+    // also the JSON-LD, OG and product-card image. This SKU stays OUT of the Merchant feed
+    // (merchantFeedPolicy.ts) until the owner confirms the photos show the exact unit sold or
+    // supplies matching photos; releasing it then needs its own Merchant-approved PR.
     images: [
       "/images/products/ms-container-office-cabin/container-office-cabin-exterior-door-side-example.webp",
       "/images/products/ms-container-office-cabin/container-office-cabin-interior-wide-example.webp",
@@ -1175,7 +1210,6 @@ export const products: Product[] = [
       { label: "Flooring", value: "18 mm marine plywood with vinyl or cement board finish" },
       { label: "Windows", value: "uPVC or aluminium sliding windows" },
       { label: "Electrical", value: "Concealed wiring, MCB box, LED lights, 5A/15A sockets, AC point" },
-      { label: "Design Life", value: "10–15 years with proper maintenance" },
       { label: "Installation", value: "Optional — added at checkout" },
     ],
     features: [
@@ -1186,7 +1220,9 @@ export const products: Product[] = [
       "Supports office + toilet, meeting room, and multi-cabin expansion layouts",
       "Built for Indian summers, monsoons, and high-mobility project environments",
     ],
-    images: [officePortableCabinMain],
+    // 2026-12-04: the public file the Merchant feed already submits, so page and feed show one picture.
+    // The bundled scene (fully glazed front, not in the Windows row) stays in OfficePortableCabinContent.
+    images: ["/images/products/office-portable-cabin-main.webp"],
     price: 285000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
@@ -1207,7 +1243,6 @@ export const products: Product[] = [
       { label: "Configurations", value: "G, G+1, G+2 dormitory and staff blocks" },
       { label: "Capacity", value: "8–24 persons per module (bunk bed layout)" },
       { label: "Installation", value: "Optional — on-site time depends on the number of units, the layout and site readiness" },
-      { label: "Design Life", value: "10–15+ years, reusable across 3–5 project sites" },
       { label: "Compliance", value: "BOCW Act, NBC 2016, IS 456/800/875" },
     ],
     features: [
@@ -1218,7 +1253,7 @@ export const products: Product[] = [
       "Complete colony packages: dormitories, canteens, toilets, first-aid centres, security cabins",
       "Compliant with BOCW Act, NBC 2016, and IS structural standards",
     ],
-    images: [labourHutmentsMain],
+    images: ["/images/products/labour-hutments-staff-accommodation-1.webp"], // = feed image (see productImages.ts)
     price: 250000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
@@ -1233,22 +1268,22 @@ export const products: Product[] = [
     name: "Prefab Porta Cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
-    description: "Complete prefab porta cabin solutions for India — factory-fabricated modular buildings with MS steel frameworks and insulated sandwich panels. 40–60% cheaper than RCC construction with 15–25+ year service life. Available in sizes from 80 sq ft security cabins to 800 sq ft offices and G+1 labour colonies.",
+    description: "Complete prefab porta cabin solutions for India — factory-fabricated modular buildings with MS steel frameworks and insulated sandwich panels. 40–60% cheaper than RCC construction. Available in sizes from 80 sq ft security cabins to 800 sq ft offices and G+1 labour colonies.",
     shortDescription: "Factory-built porta cabin with MS frame and insulated panels for site offices, accommodation & storage",
     specifications: [
       { label: "Frame", value: "MS structural sections (ISMC/ISMB), 4mm thickness with epoxy/anti-rust coating" },
       { label: "Panels", value: "50–75mm PUF/EPS/Rockwool sandwich panels, fire-rated options available" },
       { label: "Sizes", value: "8x10 ft to 20x40 ft (80–800 sq ft), custom sizes available" },
       { label: "Flooring", value: "18mm cement board or marine plywood with vinyl/tile finish" },
-      { label: "Wind Load", value: "Designed per IS 875 (150–200 km/h for coastal areas)" },
       { label: "Installation", value: "Optional — added at checkout" },
-      { label: "Service Life", value: "15–25+ years with proper maintenance" },
-      { label: "Relocations", value: "5–10 times without structural degradation" },
+      // "Wind Load", "Service Life" and "Relocations" were removed (owner, 2026-11-30, #361): no
+      // record supports them (initial import, 2026-06-16). Five rows remain, so no unsupported row
+      // can move up into the Shopping highlights.
     ],
     features: [
       "40–60% lower cost than conventional RCC construction with minimal waste",
       "Far less time on site than traditional buildings",
-      "Relocatable 5–10 times over lifespan with bolted joint assembly",
+      "Relocatable with bolted joint assembly",
       "PUF insulation reduces AC loads by up to 30% in extreme heat",
       "90% recyclable materials with zero construction debris",
       "Available as site offices, bunkhouses, security cabins, prefab homes, and G+1 colonies",
@@ -1268,13 +1303,12 @@ export const products: Product[] = [
     description: "Prefabricated labor hutments for construction sites, infrastructure projects, and industrial locations. PUF/EPS insulated panels, galvanized steel frames, move-in ready with electrical and sanitary fixtures. G+1/G+2 configurations for 50–1,000+ workers.",
     shortDescription: "Prefab worker accommodation with insulated panels and steel frames for construction and industrial sites",
     specifications: [
-      { label: "Structure", value: "Galvanized steel frames, wind resistance up to 150 km/h, seismic zones III–IV" },
+      { label: "Structure", value: "Galvanized steel frames" },
       { label: "Panels", value: "30–60mm PUF/EPS insulated sandwich panels" },
       { label: "Worker Density", value: "6–12 workers per room with bunk beds" },
       { label: "Configurations", value: "Single-story, G+1, G+2 with staircases and corridors" },
       { label: "Capacity", value: "50–1,000+ workers per colony" },
       { label: "Installation", value: "Optional — on-site time depends on the number of units, the layout and site readiness" },
-      { label: "Service Life", value: "1–3 years temporary, up to 15–20 years semi-permanent" },
       { label: "Reusability", value: "3–10 project cycles with 90–95% material recovery" },
     ],
     features: [
@@ -1297,7 +1331,7 @@ export const products: Product[] = [
     name: "Cabin Portable",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
-    description: "Complete cabin portable solutions including site offices, worker accommodation, security cabins, portable toilets, and container conversions. MS, GI, FRP, and sandwich panel construction with 10-25 year lifespan. 40-60% cheaper than RCC construction, delivered across India.",
+    description: "Complete cabin portable solutions including site offices, worker accommodation, security cabins, portable toilets, and container conversions. MS, GI, FRP, and sandwich panel construction. 40-60% cheaper than RCC construction, delivered across India.",
     shortDescription: "Complete guide to portable cabins, offices & site solutions – MS, GI, container-based units for construction, industrial & commercial projects across India.",
     specifications: [
       { label: "Structure Types", value: "MS Framed, GI Modular, Container Conversion, Sandwich Panel" },
@@ -1308,15 +1342,12 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF/EPS/Rockwool – R-values up to 30" },
       { label: "Windows", value: "Powder-coated Aluminum or UPVC" },
       { label: "Electrical", value: "Pre-wired with MCBs, LED lighting, split AC provision" },
-      { label: "Wind Resistance", value: "Up to 150 km/h (container-based)" },
-      { label: "Service Life", value: "10-25 years with basic maintenance" },
       { label: "Installation", value: "Optional — added at checkout" },
       { label: "Warranty", value: "As per our published warranty policy (structural cover by material)" },
     ],
     features: [
       "40-60% cheaper than RCC construction",
       "Optional on-site installation, added at checkout",
-      "10-25 year lifespan with basic maintenance",
       "PUF/EPS/Rockwool insulated panels for climate control",
       "Pre-wired electrical systems with MCBs & LED lighting",
       "Relocatable design – shift across 3-5 projects",
@@ -1337,32 +1368,49 @@ export const products: Product[] = [
     name: "Security Cabin",
     category: "Security Cabins",
     categorySlug: "security-cabins",
-    description: "Complete range of portable security cabins including MS, GI, FRP, ACP, PVC, PUF, and steel variants. Engineered for durability, weather resistance, quick installation, and minimal maintenance. Available in sizes from 3'×3' compact kiosks to 10'×8' multi-person cabins with pan-India delivery.",
-    shortDescription: "Portable security guard & watchman cabins — MS, GI, FRP, ACP, PVC, PUF & steel variants for all sites",
+    /* ENQUIRY-ONLY (owner, 2026-12-08, #430; restored 2026-12-10). No quotation, drawing, job card or
+     * written owner confirmation defines a sale package: not the earlier ₹3,30,400 one (the 8 ft × 8 ft
+     * rental cabin is a different model, owner 2026-12-04), and not the 6 ft × 6 ft cabin at ₹72,000
+     * ex-GST that 1d13bc77 sold online from 2026-12-09, a size and price taken from a competitor's
+     * standard cabin with no record of what it includes. So this listing is not sold online
+     * (productCommerce.ts, priceConfirmed false) and states no size, no included fittings and no price:
+     * all three are confirmed in the buyer's written quotation. It states only its record's material,
+     * and lists every other build and fitting as an option. `price` below keeps the 2026-12-09 figure
+     * as a record only (nothing shows it while priceConfirmed is false). Only verified dimensions and
+     * fittings come back here, with the online price, once a record defines them. */
+    description: "Portable security guard cabin in MS steel with PUF insulation, for gate and watchman posts. Made to order: its size, fittings and price are confirmed in your written quotation. Call or WhatsApp us with your site, the number of guards and the fittings you need. GI, FRP, ACP and PVC builds, custom layouts and branding are also available.",
+    shortDescription: "MS steel security guard cabin with PUF insulation for gate & watchman posts; size, fittings and price confirmed in your written quotation",
     specifications: [
-      { label: "Materials", value: "MS, GI, FRP, ACP, PVC, PUF, Steel" },
-      { label: "Size Range", value: "3'×3' kiosks to 10'×8' multi-person" },
-      { label: "Wall Insulation", value: "40–60mm PUF/glass wool/mineral wool" },
-      { label: "Flooring", value: "18mm plywood with FRP/vinyl coating" },
-      { label: "Windows", value: "Powder-coated aluminum/UPVC sliding with grill" },
-      { label: "Electrical", value: "MCB protection, LED lighting, AC provision" },
-      { label: "Dispatch Time", value: "7–15 working days (standard sizes bought online)" },
-      { label: "Service Life", value: "10–25 years with maintenance" },
+      { label: "Material", value: "MS steel with PUF insulation" },
+      { label: "Size", value: "Confirmed in your written quotation" },
+      { label: "Fittings", value: "Confirmed in your written quotation" },
+      { label: "Price", value: "Confirmed in your written quotation" },
+      { label: "Flooring Options", value: "18mm plywood with FRP or vinyl coating" },
+      { label: "Window Options", value: "Powder-coated aluminium or UPVC sliding, with grill" },
+      { label: "Electrical Options", value: "MCB protection, LED lighting, AC provision" },
+      { label: "Other Builds", value: "GI, FRP, ACP and PVC cabins, glass wool or mineral wool insulation, custom layouts" },
+      { label: "Dispatch Time", value: "7–15 working days" },
     ],
     features: [
-      "MS, GI, FRP, ACP, PVC, PUF & steel options for every budget",
-      "Insulated wall panels (40–60mm) for weather protection",
-      "Ergonomic writing counter and 3-side visibility windows",
-      "Anti-skid flooring with FRP coating",
-      "Pre-wired electrical with MCB protection and AC provision",
-      "Forklift pockets and lifting hooks for easy relocation",
-      "Powder-coated exterior for 10–15 year rust protection",
-      "Custom branding, corporate colours, and logo panels",
-      "Police booth, toll booth, and container office variants",
+      "MS steel security guard cabin with PUF insulation",
+      "Made to order: size, fittings and price confirmed in your written quotation",
+      "Fitting options: writing counter, sliding windows, plywood floor with FRP or vinyl coating, MCB electrics, LED lighting and AC provision",
+      "Custom options: branding and corporate colours, other layouts, GI, FRP, ACP and PVC builds",
+      "Police booth, toll booth and container office variants",
+      "Transport and optional on-site installation quoted for your delivery location",
       "Pan-India delivery; dispatched within 7–15 working days",
     ],
-    images: [],
-    price: 280000,
+    /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
+     * The front, side and roof views were supplied by the owner on 2026-12-08; their source files
+     * carry OpenAI (ChatGPT) content credentials, so each is labelled "Illustrative render" and its
+     * alt text says so (productImageCaptions.ts). */
+    images: [
+      "/images/products/security-cabin-residential-gate.webp",
+      "/images/products/security-cabin-front-elevation.webp",
+      "/images/products/security-cabin-side-elevation.webp",
+      "/images/products/security-cabin-roof-top-view.webp",
+    ],
+    price: 72000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",
     featured: true,
     inStock: true,
@@ -1373,20 +1421,18 @@ export const products: Product[] = [
     name: "Cabins in Office",
     category: "Container Offices",
     categorySlug: "container-offices",
-    description: "Modern modular office cabins for 2026 — glass-and-steel prefabricated workspaces including manager cabins, team pods, phone booths, meeting rooms, and executive suites. 30–40 dB acoustic performance with double-glazed glass. Install 4–6 cabins over a weekend with minimal disruption.",
+    description: "Modern modular office cabins — glass-and-steel prefabricated workspaces including manager cabins, team pods, phone booths, meeting rooms, and executive suites.",
     shortDescription: "Modern modular office cabins — glass partitions, acoustic booths, meeting pods & executive suites for hybrid workspaces",
     specifications: [
       { label: "Frame Material", value: "Powder-coated aluminium or steel" },
       { label: "Glass Options", value: "Clear, frosted, tinted — single or double-glazed" },
-      { label: "Acoustic Rating", value: "30–40 dB sound reduction" },
       { label: "Insulation", value: "PUF/EPS/Gypsum modular panels" },
       { label: "Lighting", value: "LED with motion sensors, 3000K warm tone" },
       { label: "Size Range", value: "1 m² phone booth to 18+ m² executive cabin" },
       { label: "Installation", value: "Depends on the number of cabins and the office layout" },
-      { label: "Service Life", value: "15–20+ years with proper maintenance" },
     ],
     features: [
-      "30–40 dB acoustic performance with double-glazed glass",
+      "Single or double-glazed glass options",
       "Powder-coated aluminium frames with slim modern profiles",
       "LED lighting with motion sensors at 3000K warm tones",
       "Floor/skirting trunking for power and data cabling",
@@ -1409,7 +1455,7 @@ export const products: Product[] = [
     name: "Steel Portable Office Container",
     category: "Site Office Containers",
     categorySlug: "site-office-containers",
-    description: "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–15 working days; on-site placement depends on site readiness. Reusable for 8–10 project cycles with 10–25 year service life.",
+    description: "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–15 working days; on-site placement depends on site readiness. Reusable across multiple projects.",
     shortDescription: "Prefabricated steel office containers — 10 ft to 40 ft with factory-fitted interiors, insulation & rapid deployment",
     specifications: [
       { label: "Frame Material", value: "ISMC / RHS structural steel" },
@@ -1419,7 +1465,6 @@ export const products: Product[] = [
       { label: "Roof", value: "Insulated panels with slope for rainwater drainage" },
       { label: "Sizes Available", value: "10 ft, 20 ft, 30 ft, 40 ft lengths; 8.5–9.5 ft height" },
       { label: "Weight (20 ft)", value: "2000–2200 kg empty" },
-      { label: "Design Life", value: "10–25 years with periodic maintenance" },
       { label: "Electrical", value: "Factory-fitted copper wiring, MCB panel, 6–12 LEDs, 15A sockets" },
       { label: "Delivery", value: "Dispatched within 7–15 working days; on-site placement depends on site readiness" },
     ],
@@ -1431,7 +1476,7 @@ export const products: Product[] = [
       "Stackable G+1 and G+2 configurations with staircase",
       "Modular partitions for cabins, meeting rooms, and open-plan layouts",
       "30–50% cost savings over brick-and-mortar site offices",
-      "Reusable for 8–10 project cycles — 40–60% less embodied carbon",
+      "Reusable across multiple projects",
       "Pre-dispatch quality: ultrasonic weld testing, rain leakage testing",
       "ACP facade and branding customization available",
     ],
@@ -1447,18 +1492,17 @@ export const products: Product[] = [
     // Renamed + explicit slug (Aug 2026 GMC correction): distinct configuration per city SKU,
     // URL unchanged. Same pattern for the five sibling city products below.
     name: "Used 20 ft Shipping Container (As-Is Grade)",
-    slug: "shipping-container-in-kormangala",
+    slug: "used-20ft-shipping-container-as-is-grade", // was "shipping-container-in-kormangala" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    shortDescription: "Buy 20 ft & 40 ft shipping containers in Koramangala, Bangalore — offices, cafés, homes, storage & labour camps, dispatched within 7–15 working days when bought online.",
-    description: "Portable Office Cabin supplies and converts new and used 20 ft and 40 ft shipping containers in Koramangala (560034), Bangalore. From container offices near Forum Mall to rooftop cafés on 5th Block, we deliver modular solutions with 50–70% cost savings over traditional construction. Our Bangalore office and our Tamil Nadu factory near Hosur ensure quicker site visits and comprehensive after-sales support across Koramangala, HSR Layout, Ejipura, and Domlur.",
+    // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
+    // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
+    shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–15 working days when bought online.",
+    description: "Portable Office Cabin sells this used 20 ft Corten steel shipping container in as-is grade online at one fixed price, GST included, for storage and offices. Fitted offices, cafés, homes and other conversions are quoted separately to your specification. Our Bangalore office and our Tamil Nadu factory near Hosur handle dispatch and after-sales support.",
     specifications: [
-      { label: "Sizes Available", value: "20 ft, 40 ft standard & high cube" },
-      { label: "Grades", value: "Cargo-worthy, WWT, refurbished, one-trip" },
-      { label: "Insulation", value: "PUF panels 50–100 mm" },
-      { label: "AC Provision", value: "1.5–2 ton split AC" },
-      { label: "Acoustic Reduction", value: "Up to 40 dB" },
-      { label: "Delivery Area", value: "Koramangala 1st–8th Block, HSR Layout, Ejipura, Domlur" },
+      { label: "Size", value: "20 ft" },
+      { label: "Grade", value: "As-is" },
+      { label: "Material", value: "Corten steel" },
       { label: "Dispatch Time", value: "7–15 working days (bought online); custom builds per written quotation" },
     ],
     features: [
@@ -1474,7 +1518,19 @@ export const products: Product[] = [
       "AutoCAD drawings (1:50 scale) for BBMP/BDA approvals",
       "90% container reuse — minimal debris vs brick-and-mortar",
     ],
-    images: [],
+    /* 2026-12-08 owner decision: the gallery is the four images supplied for #408, in this order:
+     * three-quarter exterior, door end, rear, interior. They were generated with ChatGPT (gpt-image);
+     * the originals carry signed OpenAI C2PA content credentials and stay in the owner's private
+     * image-provenance records. Each file keeps the IPTC digital source type "trainedAlgorithmicMedia"
+     * in its XMP, and each image is labelled "Concept view" (productImageDisclosure.ts,
+     * productImageCaptions.ts). They are not photographs of the unit sold. Website only: POC-SC-KRMG
+     * stays out of the Merchant feed (merchantFeedPolicy.ts), and these images are never its feed image. */
+    images: [
+      "/images/products/used-20ft-shipping-container-as-is-concept-three-quarter.webp",
+      "/images/products/used-20ft-shipping-container-as-is-concept-door-end.webp",
+      "/images/products/used-20ft-shipping-container-as-is-concept-rear-wall.webp",
+      "/images/products/used-20ft-shipping-container-as-is-concept-interior-doors-open.webp",
+    ],
     price: 50000,
     priceLabel: "Starting Price (Used Container, GST & Transport Extra)",
     featured: false,
@@ -1484,7 +1540,7 @@ export const products: Product[] = [
     id: "30",
     sku: "POC-SC-KRSH",
     name: "Refurbished 20 ft Shipping Container (Premium)",
-    slug: "shipping-container-in-krishnagiri",
+    slug: "refurbished-20ft-shipping-container-premium", // was "shipping-container-in-krishnagiri" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers in Krishnagiri — storage, site offices, container homes, cafés & labour camps with delivery across Hosur, Rayakottai & Dharmapuri.",
@@ -1496,7 +1552,6 @@ export const products: Product[] = [
       { label: "AC Provision", value: "1.5–2 ton split AC" },
       { label: "Delivery Area", value: "Krishnagiri, Hosur, Rayakottai, Dharmapuri, Vellore" },
       { label: "Dispatch Time", value: "7–15 working days (bought online); custom builds per written quotation" },
-      { label: "Design Life", value: "25+ years with maintenance" },
     ],
     features: [
       "20 ft and 40 ft ISO containers — standard and high cube",
@@ -1521,19 +1576,15 @@ export const products: Product[] = [
     id: "31",
     sku: "POC-SC-SIPCOT",
     name: "Refurbished 20 ft Shipping Container (Industrial)",
-    slug: "shipping-container-in-sipcot",
+    slug: "refurbished-20ft-shipping-container-industrial", // was "shipping-container-in-sipcot" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers for SIPCOT industrial estates — storage, site offices, labour colonies & security cabins across Sriperumbudur, Oragadam, Hosur & Gummidipoondi.",
     description: "Portable Office Cabin manufactures and supplies shipping containers and container-based structures designed specifically for SIPCOT industrial estates across Tamil Nadu. From storage containers and site offices to prefab labour colonies and security cabins, we serve automotive, electronics, FMCG, and engineering companies in Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur, with 7–15 working-day dispatch for units bought online and estate-to-estate relocation support.",
     specifications: [
-      { label: "Sizes Available", value: "20 ft, 40 ft standard & high cube" },
-      { label: "Container Types", value: "Dry, insulated, modified, high cube" },
-      { label: "Insulation", value: "PUF panels 50–100 mm" },
-      { label: "AC Provision", value: "1.5–2 ton split AC" },
-      { label: "Service Area", value: "All SIPCOT estates — Sriperumbudur, Oragadam, Hosur, Gummidipoondi, Ranipet" },
+      { label: "Size", value: "20 ft" },
+      { label: "Grade", value: "Refurbished (Industrial)" },
       { label: "Dispatch Time", value: "7–15 working days (bought online)" },
-      { label: "Design Life", value: "20–25 years with maintenance" },
     ],
     features: [
       "20 ft and 40 ft ISO containers — standard and high cube",
@@ -1558,7 +1609,7 @@ export const products: Product[] = [
     id: "32",
     sku: "POC-SC-CHN",
     name: "Used 20 ft Shipping Container (WWT)",
-    slug: "shipping-container-in-chennai",
+    slug: "used-20ft-shipping-container-wind-water-tight", // was "shipping-container-in-chennai" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers in Chennai — storage, offices, homes, cafés & labour camps, dispatched within 7–15 working days when bought online.",
@@ -1596,7 +1647,7 @@ export const products: Product[] = [
     id: "33",
     sku: "POC-SC-NRSP",
     name: "Refurbished 20 ft Shipping Container",
-    slug: "shipping-container-in-narsapura-industrial",
+    slug: "refurbished-20ft-shipping-container", // was "shipping-container-in-narsapura-industrial" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     description: "Shipping containers for Narsapura Industrial Area — storage, offices, labour colonies, and modular solutions for KIADB plots along NH-75. New, used, and refurbished units from 10 ft to 40 ft with customization for Honda, Volvo, and Lumax corridor factories.",
@@ -1631,12 +1682,16 @@ export const products: Product[] = [
     id: "34",
     sku: "POC-SC-PNYA",
     name: "Used 20 ft Shipping Container (Cargo-Worthy)",
-    slug: "shipping-container-in-peenya-industrial",
+    slug: "used-20ft-shipping-container-cargo-worthy", // was "shipping-container-in-peenya-industrial" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    description: "Shipping containers for Peenya Industrial Area, Bengaluru — new and used 20 ft & 40 ft ISO units for storage, container offices, security cabins, labour accommodation, and modular conversions. Supplied across all four phases of Asia's largest industrial hub.",
+    // 2026-12-04: the description listed new and used 20 ft and 40 ft units; the price buys one used,
+    // cargo-worthy 20 ft container (H1, owner Aug 2026). Other sizes and fit-outs are quoted separately.
+    description: "One used, cargo-worthy 20 ft shipping container in Corten steel with a marine plywood floor, for storage at factories and warehouses in Peenya Industrial Area, Bengaluru. 40 ft and high-cube units, container offices, security cabins and other conversions are quoted separately.",
     shortDescription: "Shipping containers for Peenya Industrial Area — storage, offices & modular solutions along Tumkur Road",
     specifications: [
+      { label: "Size", value: "20 ft" },
+      { label: "Condition", value: "Used, cargo-worthy" },
       { label: "Sizes Available", value: "20 ft, 40 ft GP & 40 ft HC" },
       { label: "Material", value: "Corten steel — ISO-grade with marine plywood flooring" },
       { label: "Insulation", value: "PUF 50–100mm or Rockwool for office conversions" },
@@ -1645,7 +1700,7 @@ export const products: Product[] = [
       { label: "Dispatch Time", value: "7–15 working days from our Tamil Nadu factory (bought online)" },
     ],
     features: [
-      "20 ft and 40 ft ISO storage containers for raw materials, spares, and finished goods",
+      "This listing is one used, cargo-worthy 20 ft container for raw materials, spares, and finished goods; 40 ft and high-cube units are quoted separately",
       "Container offices with PUF insulation, UPVC windows, split AC, and data cabling",
       "Portable security cabins with three-side windows, desk, and electrical fittings",
       "Labour accommodation blocks with bunk beds and ventilation for contract workers",
@@ -1743,7 +1798,7 @@ export const products: Product[] = [
     specifications: [
       { label: "Sizes Available", value: "20ft x 8ft (this listing); 10ft / 40ft on quotation" },
       { label: "Material", value: "Corten Steel or Mild Steel (IS 2062)" },
-      { label: "Paint System", value: "Epoxy primer 80μm + PU topcoat 60μm, 5000hr salt spray" },
+      { label: "Paint System", value: "Epoxy primer + PU topcoat" },
       { label: "Colour Options", value: "RAL 3015 Light Pink, Pantone Hot Pink, Custom Brand Match" },
       { label: "Floor Load", value: "250–500 kg/sqm" },
       { label: "20ft Volume", value: "~33 cubic metres" },
@@ -1756,7 +1811,7 @@ export const products: Product[] = [
       "Same ISO-grade structural strength as regular shipping containers",
       "Available as shops, cafés, offices, homes, security cabins, and washroom blocks",
       "Customisable in RAL 3015, Pantone hot pink, or brand-matched shades",
-      "Used container conversions available at 20–30% lower cost",
+      "This listing is a used (second-hand) 20 ft × 8 ft container, finished in pink",
       "Rental option available for events and campaigns — quoted monthly",
       "PAN-India delivery with hydra crane setup and installation support",
     ],
@@ -1788,7 +1843,7 @@ export const products: Product[] = [
     ],
     features: [
       "ISO 668 compliant — compatible with every port, rail terminal, and truck chassis worldwide",
-      "Corten weathering steel construction with self-passivating rust patina for 25–50 year lifespan",
+      "Corten weathering steel construction with self-passivating rust patina",
       "CSC-certified with safety plate showing max gross weight, stacking limits, and racking strength",
       "Available as dry storage, high cube, reefer, open top, flat rack, and tank configurations",
       "Converts into offices, homes, labour colonies, cafés, security cabins, and rooftop sheds",
@@ -1817,30 +1872,59 @@ export const products: Product[] = [
     name: "Workmen Accommodation",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
-    description: "Prefabricated workmen accommodation — labour colonies, portable camps, and modular dormitory blocks for 50–500 workers. G+1 double-storey designs with PUF insulation, sanitary blocks, kitchens, and dining halls. 20–40% cheaper than RCC, installed across India.",
-    shortDescription: "Prefab labour colonies & portable camps for 50–500 workers — G+1 modular blocks, delivered and installed on site.",
+    // Owner, 2026-12-08 (#431): ENQUIRY-ONLY (productCommerce.ts). No document supports a BIS, NBC
+    // 2016, BOCW Act or EHS/ESG claim for this build, so none is made.
+    // Owner's page copy, 2026-12-13: the block is 60 × 24 ft, G+1 (1,440 sq ft gross per floor, 2,880 sq ft
+    // gross in total), upper floor for sleeping rooms, ground floor for more rooms or shared facilities.
+    // It is still supplied on enquiry: the room and bed layout, fittings, delivery and installation scope
+    // (including who arranges the crane and upper-floor stacking) are confirmed in the written quotation.
+    // Worker ranges, single-storey options and turnkey camp contents are custom camps, quoted
+    // separately on the page (WorkmenAccommodationContent.tsx). price/priceLabel below are the legacy
+    // catalogue figure kept for the admin record; no customer-facing page shows them for this SKU.
+    description: "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
+    shortDescription: "60 × 24 ft G+1 modular block for sleeping rooms and shared facilities, 2,880 sq ft gross over two floors, supplied on enquiry. Room and bed layout, fittings and installation are confirmed in your written quotation.",
     specifications: [
-      { label: "Capacity Range", value: "50–500+ workers per colony" },
-      { label: "Configuration", value: "Single-storey & G+1 double-storey modular blocks" },
-      { label: "Structural System", value: "Steel framework, PEB structures, containerized modules" },
-      { label: "Wall/Roof Panels", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
-      { label: "Insulation", value: "40–60 mm PUF for hot and coastal climates" },
-      { label: "Wind Resistance", value: "Up to 44 m/s" },
-      { label: "Installation", value: "On-site time depends on the camp size, layout and site readiness" },
-      { label: "Cost Savings", value: "20–40% lower than conventional RCC construction" },
-      { label: "Compliance", value: "BIS, NBC 2016, BOCW Act, EHS/ESG guidelines" },
+      { label: "Configuration", value: "G+1 (ground floor + one upper floor)" },
+      // "Dimensions" in the label: the page's "Size:" line shows the first row whose label names
+      // dimensions, size or floor area (ProductDetailServer sizeSpec), so it shows the footprint.
+      { label: "Dimensions (Outside Footprint)", value: "60 × 24 ft" },
+      { label: "Gross Area per Floor", value: "1,440 sq ft" },
+      { label: "Total Gross Floor Area", value: "2,880 sq ft (usable room area depends on the final layout)" },
+      { label: "Upper Floor", value: "Sleeping rooms opening onto a covered walkway, reached by an external steel staircase" },
+      { label: "Ground Floor", value: "Additional sleeping rooms, or kitchen and dining space, a lockable store, a supervisor’s room or a first-aid room" },
+      { label: "Toilets & Bathing", value: "Can be planned in a separate block near the accommodation" },
+      { label: "Frame", value: "Factory-built steel frame" },
+      { label: "Walls & Roof", value: "Insulated sandwich panels and a sloped sheet roof" },
+      { label: "Wall/Roof Panel Options", value: "PUF/EPS sandwich panels, PPGI sheets, Aerocon panels" },
+      { label: "Insulation Options", value: "40–60 mm PUF for hot and coastal climates" },
+      { label: "Fittings", value: "Windows, doors, fans, lights and wiring fitted at the factory to the agreed specification, confirmed in your written quotation" },
+      { label: "Room & Bed Layout", value: "Confirmed in your written quotation" },
+      { label: "Installation", value: "Upper-floor modules lifted and stacked by crane on site; your written quotation confirms the delivery and installation scope, including who arranges the crane and the stacking" },
+      { label: "Relocation", value: "Can be dismantled and relocated when the project ends" },
     ],
     features: [
-      "G+1 double-storey modular colonies for land-constrained urban sites and metro rail projects",
-      "Complete ecosystem — dormitories, kitchens, dining halls, toilets, recreation rooms, security cabins",
-      "40–60 mm PUF insulation for thermal comfort in hot Rajasthan or coastal Chennai/Mumbai climates",
-      "20–40% cost savings with ability to relocate entire colonies to new project sites",
-      "Turnkey delivery including bunk beds, mattresses, sanitary fittings, and utility connections",
-      "Compliance with BIS standards, NBC 2016, BOCW Act, and client EHS/ESG audit requirements",
-      "Scalable from 50-bed single-storey to 500+ bed double-storey configurations",
-      "Pan-India delivery across 20+ states with after-sales expansion and relocation support",
+      "60 × 24 ft G+1 block: 1,440 sq ft gross per floor, 2,880 sq ft in total, for sites with limited space",
+      "Upper-floor sleeping rooms open onto a covered walkway reached by an external steel staircase",
+      "Ground floor for more sleeping rooms, or kitchen and dining space, a store, a supervisor’s room or a first-aid room",
+      "Factory-built steel frame, insulated sandwich panels and a sloped sheet roof",
+      "Windows, doors, fans, lights and wiring fitted at the factory to the agreed specification",
+      "Room and bed layout, fittings, delivery and installation scope (including the crane and upper-floor stacking) confirmed in your written quotation",
+      "40–60 mm PUF insulation options for hot Rajasthan or coastal Chennai/Mumbai climates",
+      "Relocatable: the block can be dismantled and moved to a new project site",
+      "Complete camps with dormitories, kitchens and toilet blocks quoted to your headcount and site",
+      "Pan-India delivery with after-sales expansion and relocation support",
     ],
-    images: [],
+    // Owner, 2026-12-13: the images supplied with the 60 × 24 ft page copy. All three are AI-generated
+    // (C2PA in each original: Ideogram for the three-quarter view, Google for the front and room views),
+    // so each carries the IPTC digital source type in its own XMP. The owner asked for no "concept" or
+    // "illustrative" text on them, so they carry no visible label; nothing calls them photographs
+    // (workmenAccommodation.test.ts). The earlier render (workmen-accommodation-g1-main.webp) left this
+    // gallery; the file stays, still used by the Madurai labour colony city page.
+    images: [
+      "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
+      "/images/products/workmen-accommodation-60x24-g1-front.webp",
+      "/images/products/workmen-accommodation-60x24-g1-room.webp",
+    ],
     price: 2000000,
     priceLabel: "Starting Price (GST & Transport Extra)",
     featured: true,
@@ -1882,22 +1966,19 @@ export const products: Product[] = [
       "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards",
       "Pan-India delivery across Mumbai, Ahmedabad, Hyderabad, Kanpur, and 20+ states with after-sales support",
     ],
-    // Five-image gallery. The page previously fell back to a single image because this
-    // array was empty (see galleryImages in ProductDetailServer) — these five assets
-    // were already in the repo but only the aerial one was ever reachable.
-    images: [
-      labourColonyAerial,
-      labourColonyNew1,
-      labourColonyNew2,
-      labourColonyNew3,
-      labourColonyNew4,
-    ],
+    // Only the image that represents the block sold (owner, 1 Dec 2026): the owner-approved Google
+    // Shopping photo (#388), ONE 80 ft x 24 ft G+2 block. The whole-camp images and the cutaway
+    // are not in this gallery or its structured data (files kept; see the import note above).
+    images: [labourColonyNew1],
     price: 4200000,
     priceLabel: "Starting Price (GST & Transport Extra)",
     featured: true,
     inStock: true,
   },
   {
+    // Owner, 2026-12-04: the listed price includes the split AC; executive furniture is a paid add-on
+    // (not "fully furnished"); built in-house. Sale only: rental is its own listing, not this page.
+    // The overall size below is the existing record's; no drawing or measurement on file verifies it yet.
     id: "41",
     sku: "POC-VIP-40",
     name: "VIP Container Office",
@@ -1905,35 +1986,44 @@ export const products: Product[] = [
     categorySlug: "container-offices",
     slug: "vip-container-office",
     description:
-      "The VIP Container Office is a premium, fully furnished portable office built on a heavy-gauge 40 ft steel container footprint and finished to executive standards. Air-conditioned, insulated and fitted with a glass façade, modern interiors and a false ceiling with concealed lighting, it delivers the polish of a permanent office with the flexibility of a relocatable one. Available for sale and on rent across India, every unit arrives ready to use — ideal for project offices, real estate sales lounges, corporate meeting rooms and executive cabins.",
+      "The VIP Container Office is a premium portable office built on a heavy-gauge 40 ft steel container footprint and finished to executive standards. Air-conditioned, insulated and fitted with a glass façade, modern interiors and a false ceiling with concealed lighting, it delivers the polish of a permanent office with the flexibility of a relocatable one. Built in-house by Portable Office Cabin and sold across India, every unit arrives finished with its split AC fitted, and the AC is included in the listed price; executive furniture is available as a paid add-on. Ideal for project offices, real estate sales lounges, corporate meeting rooms and executive cabins.",
     shortDescription:
-      "Premium, fully furnished VIP container office — AC, insulated, glass façade and executive interiors. 40×14×9 ft. For sale & on rent across India.",
+      "Premium VIP container office, built in-house — split AC fitted and included in the price, insulated, glass façade and executive interiors; executive furniture is a paid add-on. 40×14×9 ft. For sale across India.",
     specifications: [
       { label: "Overall Size", value: "40 ft (L) × 14 ft (W) × 9 ft (H)" },
       { label: "Structure", value: "Heavy-gauge steel frame, corrosion-resistant" },
       { label: "Wall Panels", value: "Insulated PUF / rockwool sandwich panels" },
       { label: "Flooring", value: "Anti-skid vinyl or laminated wooden finish" },
       { label: "Ceiling", value: "False ceiling with concealed LED lighting" },
-      { label: "Climate Control", value: "Split AC fitted as standard" },
+      { label: "Climate Control", value: "Split AC fitted as standard, included in the price" },
       { label: "Windows & Doors", value: "Glass façade / sliding glass windows, secure steel door" },
-      { label: "Add-ons", value: "Washroom, pantry, partitions, executive furniture, branding" },
+      { label: "Add-ons", value: "Executive furniture (paid add-on); washroom, pantry, partitions and branding on request" },
+      { label: "Manufacturing", value: "Built in-house by Portable Office Cabin" },
     ],
     features: [
       "High-grade thermal insulation — PUF or rockwool sandwich panels for year-round comfort",
       "Premium interiors — laminated wall panelling, vinyl or wooden flooring, false ceiling with concealed lighting",
-      "Split air conditioning fitted as standard",
+      "Split air conditioning fitted as standard and included in the price",
       "Ambient LED lighting and ample power points",
       "Glass façade / large windows for natural light and a contemporary, high-end look",
-      "Executive furniture options — desks, conference table, cabinets and seating",
+      "Executive furniture as a paid add-on — desks, conference table, cabinets and seating",
       "Attached washroom & pantry — self-contained configurations on request",
       "Branding-ready exterior — wrapped or painted in your company colours",
     ],
+    // No photograph of this product exists yet (owner, 2026-12-04). The gallery shows the owner's
+    // own five renders (owner, 2026-12-08: "it was our product"), with the "MODU-L" lettering an
+    // earlier edit had put on them removed and nothing else changed. Each is labelled "Illustrative
+    // render" (productImageDisclosure.ts / productImageCaptions.ts), and the gallery note says the
+    // unit sold may differ. The lettered originals stay in public/images/products/
+    // vip-container-office/, unused. productImageDisclosure.ts still lists id 41, so no image is
+    // published as this product's photo (JSON-LD, og:image, cart thumbnail) until original camera
+    // photographs of a finished 40 x 14 ft unit are supplied.
     images: [
-      "/images/products/vip-container-office/vip-container-office.webp",
-      "/images/products/vip-container-office/vip-container-office-exterior.webp",
-      "/images/products/vip-container-office/vip-container-office-entrance.webp",
-      "/images/products/vip-container-office/vip-container-office-side.webp",
-      "/images/products/vip-container-office/vip-container-office-interior.webp",
+      "/images/products/vip-container-office-render-front.webp",
+      "/images/products/vip-container-office-render-angled.webp",
+      "/images/products/vip-container-office-render-entrance.webp",
+      "/images/products/vip-container-office-render-side.webp",
+      "/images/products/vip-container-office-render-interior.webp",
     ],
     price: 800000,
     priceLabel: "Basic Price (GST, Transport & Installation Extra)",

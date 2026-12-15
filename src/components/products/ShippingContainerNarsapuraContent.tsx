@@ -5,6 +5,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
+import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 import narsapuraYard from "@/assets/products/shipping-container-narsapura-yard.webp";
 import narsapuraSite from "@/assets/products/shipping-container-narsapura-site.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
@@ -13,12 +15,15 @@ const NARSAPURA_PRODUCT_ID = "33";
 // Single authoritative customer price — same source as the buy box, cart, checkout and JSON-LD.
 const narsapuraPrice = formatINR(sellPrice(getCommerce(NARSAPURA_PRODUCT_ID)!.basePrice));
 
+// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
+const deliveryLine = locationContainerDeliveryLine(NARSAPURA_PRODUCT_ID);
+
 // Areas that have their own page link to it; the rest stay plain labels.
 const serviceAreas: { area: string; href?: string }[] = [
   { area: "Narsapura Industrial Area" },
   { area: "Vemgal Industrial Area", href: "/cities-we-serve/portable-cabin-vemgal-industrial-area" },
   { area: "Malur" },
-  { area: "Hoskote", href: "/cities-we-serve/container-office-in-hoskote" },
+  { area: "Hoskote", href: "/cities-we-serve/shipping-container-hoskote" },
   { area: "Kolar", href: "/cities-we-serve/portable-cabin-kolar" },
   { area: "KIADB Narsapura" },
   { area: "Bengaluru East" },
@@ -30,8 +35,8 @@ const highlights = [
   { icon: Factory, title: "KIADB Plot Ready", desc: "Customized for KIADB plot specifications with minimal site preparation on PCC pads" },
   { icon: Shield, title: "Corten Steel Build", desc: "350 MPa yield strength with anti-corrosive epoxy paint for Kolar's climate" },
   { icon: Thermometer, title: "Climate Resistant", desc: "Handles 37°C summer peaks and heavy monsoon rains better than temporary alternatives" },
-  { icon: Recycle, title: "70% Lower Carbon", desc: "Container reuse cuts embodied carbon versus new RCC builds; solar-ready rooftops" },
-  { icon: Building, title: "30–50% Cost Savings", desc: "Lower investment compared to permanent RCC structures for industrial operations" },
+  { icon: Recycle, title: "Lower Carbon", desc: "Container reuse cuts embodied carbon versus new RCC builds; solar-ready rooftops" },
+  { icon: Building, title: "Cost Savings", desc: "Lower investment compared to permanent RCC structures for industrial operations" },
   { icon: MapPin, title: "Narsapura & Beyond", desc: "Coverage across Vemgal, Malur, Hoskote, and the NH-75 industrial corridor" },
   { icon: Wrench, title: "End-to-End Service", desc: "Design, fabrication, delivery, installation, and post-installation support" },
 ];
@@ -69,8 +74,8 @@ const solutions = [
 const faqs = [
   { q: "What shipping container sizes are available for Narsapura Industrial Area?", a: "We supply 10 ft, 20 ft, 40 ft GP, and 40 ft High Cube containers — both new and used. Custom-built units with partitions, roller shutters, and PUF insulation are also available for KIADB plots." },
   { q: "How quickly can you deliver containers to Narsapura?", a: "The standard unit bought online is dispatched within 7–15 working days of order confirmation from our Tamil Nadu factory near Hosur, just off the Bengaluru road corridor, and checkout shows the delivery estimate for your PIN code. Customized container offices and fitted units follow the timeline in your written quotation." },
-  { q: "Do you supply used shipping containers for Narsapura factories?", a: "Yes. We stock CSC-recertified used containers that are rust-treated and repainted, offering 10–15 years of extended service life for storage and utility applications." },
-  { q: "Can containers be relocated within Narsapura or to other industrial areas?", a: "Absolutely. Containers retain 80% material value and can be shifted within the same campus or relocated to Malur, Hoskote, or other KIADB zones as operations grow." },
+  { q: "Do you supply used shipping containers for Narsapura factories?", a: "Yes. We stock CSC-recertified used containers that are rust-treated and repainted, for storage and utility applications." },
+  { q: "Can containers be relocated within Narsapura or to other industrial areas?", a: "Absolutely. Containers can be shifted within the same campus or relocated to Malur, Hoskote, or other KIADB zones as operations grow." },
   { q: "What foundation is needed for container placement on KIADB plots?", a: "Simple PCC pads or concrete blocks at the four corners are sufficient. No deep foundations or extensive site preparation is required, enabling rapid deployment." },
   { q: "Do you provide container offices with AC and electrical fit-outs?", a: "Yes. Our container offices include PUF/Rockwool insulation, UPVC windows, LED lighting, split AC provisions, IS 732-compliant wiring, and modular workstation layouts." },
   { q: "What industries do you serve in the Narsapura cluster?", a: "We serve automotive OEMs, engineering firms, FMCG warehouses, logistics operators, construction companies, and educational institutes across Narsapura, Vemgal, Malur, and Hoskote." },
@@ -85,34 +90,38 @@ export function ShippingContainerNarsapuraContent() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <OptimizedImage
             src={resolveImageUrl(narsapuraYard)}
-            alt="Stacked 20 ft and 40 ft shipping containers at Narsapura Industrial Area yard near NH-75 Kolar by Portable Office Cabin"
-            title="Shipping container yard at Narsapura Industrial Area — storage and office containers by Portable Office Cabin"
+            alt="Illustrative image of a container yard lane between stacks of red, blue and green shipping containers"
+            title="Illustrative image: container yard with stacked shipping containers"
             productName="Shipping Container in Narsapura Industrial"
             aspectRatio="16/9"
           />
           <OptimizedImage
             src={resolveImageUrl(narsapuraSite)}
-            alt="Container office cabins with LED lighting at KIADB Narsapura construction site with workers in safety vests by Portable Office Cabin"
-            title="Container site offices at Narsapura KIADB plot — prefabricated modular cabins by Portable Office Cabin"
+            alt="Illustrative example of a row of grey container site cabins with lit windows, with site workers in safety vests outside"
+            title="Illustrative example: row of grey container site cabins"
             productName="Shipping Container in Narsapura Industrial"
             aspectRatio="16/9"
           />
         </div>
       </section>
 
-      {/* Introduction */}
+      {/* Introduction — what this page sells, where delivery is free, and how to buy it. */}
       <section>
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-          Shipping Container Solutions for Narsapura Industrial Area
+          Refurbished 20 ft Shipping Container for Narsapura Industrial Area
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
-          Narsapura Industrial Area, located approximately 55 kilometres east of Bengaluru along NH-75, has emerged as a critical hub for logistics, manufacturing, and warehousing in Karnataka. With major players like Honda's largest two-wheeler plant, Volvo, and Lumax operating in this KIADB-notified zone, the demand for flexible infrastructure solutions continues to grow rapidly.
+          This page sells one refurbished 20 ft shipping container in Corten steel at a fixed {narsapuraPrice} including GST. On KIADB plots in Narsapura, about 55 km east of Bengaluru on NH-75, it is placed on PCC pads or concrete blocks as a lockable store for raw material, dies and finished parts while the plant is built or expanded.
+        </p>
+        <p className="text-muted-foreground leading-relaxed mb-4">
+          {deliveryLine} Add it to your cart, enter the plot&apos;s PIN code at checkout, add {INSTALLATION.label.toLowerCase()} if you want our team to place it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. 40 ft, high cube and fitted units are built to order and quoted in writing. Every container we sell is listed under{" "}
+          <Link href="/products/category/cargo-storage-shipping-containers" className="text-accent hover:underline">cargo storage and shipping containers</Link>.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-4">
           Portable Office Cabin supplies and customizes shipping containers for factories, warehouses, and project sites across Narsapura Industrial Area and surrounding clusters including Vemgal, Malur, and Hoskote. Whether you need storage for raw materials, container offices for OEM administration, worker accommodation, or temporary site facilities during plant construction, our shipping container products serve as practical alternatives to traditional RCC structures.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Contact Portable Office Cabin directly — a trusted manufacturer who understands your industrial requirements — for delivery from our Tamil Nadu factory at Kamandoddi near Hosur, roughly 40 km from Bengaluru, with standard units bought online dispatched within 7–15 working days, customization for KIADB plot specifications, and end-to-end services from design to installation.
+          Units leave our Tamil Nadu factory at Kamandoddi near Hosur, roughly 40 km from Bengaluru. For custom layouts for KIADB plot specifications, call or WhatsApp us with the plot location and what the container is for.
         </p>
       </section>
 
@@ -230,7 +239,7 @@ export function ShippingContainerNarsapuraContent() {
           </div>
           <div className="bg-muted/50 rounded-lg p-4">
             <h3 className="font-semibold text-foreground mb-2">Sustainability</h3>
-            <p className="text-sm text-muted-foreground">Container reuse cuts embodied carbon by 70% versus new builds. Solar-ready rooftop configurations available for ESG-compliant operations.</p>
+            <p className="text-sm text-muted-foreground">Container reuse cuts embodied carbon versus new builds. Solar-ready rooftop configurations available for ESG-compliant operations.</p>
           </div>
         </div>
       </section>
@@ -279,7 +288,7 @@ export function ShippingContainerNarsapuraContent() {
             <h3 className="font-semibold text-foreground mb-2">Relocation Support</h3>
             <ul className="space-y-1 text-sm text-muted-foreground">
               <li>• Shift containers within campus or to Malur, Hoskote</li>
-              <li>• Retain 80% material value during relocation</li>
+              <li>• Reused, not demolished, when you relocate</li>
               <li>• Relocation timeline set out in your written quotation</li>
             </ul>
           </div>

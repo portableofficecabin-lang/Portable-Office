@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import {
   Box,
   Truck,
@@ -39,7 +38,7 @@ const containerSizes = [
 ];
 
 const quickGuide = [
-  { scenario: "Exporting dry goods from India in 2026", recommendation: "20 ft or 40 ft General Purpose, or High Cube for lighter, bulkier items" },
+  { scenario: "Exporting dry goods from India", recommendation: "20 ft or 40 ft General Purpose, or High Cube for lighter, bulkier items" },
   { scenario: "Heavy machinery or construction equipment", recommendation: "Flat Rack or Open Top for crane loading" },
   { scenario: "Perishable food, pharmaceuticals, vaccines", recommendation: "ISO Reefer or Super Freezer depending on temperature requirements" },
   { scenario: "On-site office for a 12–24 month project", recommendation: "20 ft or 40 ft Container Office by Portable Office Cabin" },
@@ -60,7 +59,7 @@ const faqs = [
   },
   {
     q: "Can cargo containers be converted into offices or homes?",
-    a: "Yes. Portable Office Cabin converts GP and High Cube containers into offices, homes, cafés, labour colonies, and security cabins with insulation, electrical fit-outs, HVAC, and plumbing—extending container life by 20–30 years.",
+    a: "Yes. Portable Office Cabin converts GP and High Cube containers into offices, homes, cafés, labour colonies, and security cabins with insulation, electrical fit-outs, HVAC, and plumbing.",
   },
   {
     q: "What is a High Cube container and when should I use one?",
@@ -68,11 +67,11 @@ const faqs = [
   },
   {
     q: "How do I choose between new and used cargo containers?",
-    a: "New containers offer pristine condition and 30+ year life at a higher cost, while used wind-water-tight units suit static storage on a tighter budget. For offices, refurbished or one-trip containers are recommended.",
+    a: "New containers offer pristine condition at a higher cost, while used wind-water-tight units suit static storage on a tighter budget. For offices, refurbished or one-trip containers are recommended.",
   },
   {
     q: "What materials are cargo containers made from?",
-    a: "Most containers use Corten (weathering) steel with 355 MPa yield strength and self-passivating corrosion resistance. Mild steel (IS 2062 Grade B) is 20–30% cheaper for inland use. Stainless steel (AISI 304/316L) serves food and pharma applications.",
+    a: "Most containers use Corten (weathering) steel with 355 MPa yield strength and self-passivating corrosion resistance. Mild steel (IS 2062 Grade B) is a lower-cost option for inland use. Stainless steel (AISI 304/316L) serves food and pharma applications.",
   },
   {
     q: "Does Portable Office Cabin deliver cargo containers across India?",
@@ -99,7 +98,7 @@ export function CargoContainersContent() {
               The International Organization for Standardization established standard sizes that remain foundational: 20 ft, 40 ft, and 40 ft High Cube units dominate the industry. A standard 20 ft container measures roughly 6.1 metres long, 2.44 metres wide, and 2.59 metres high externally. The 40 ft variant doubles the length while maintaining the same width and height profile.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              At Portable Office Cabin, we use the same ISO-grade containers and engineered steel frames as the foundation for modular offices, container homes, and site facilities. The structural integrity that protects goods during sea transport translates directly into durable, relocatable buildings.
+              At Portable Office Cabin, we use the same steel shipping containers and engineered steel frames as the foundation for modular offices, container homes, and site facilities. The structural integrity that protects goods during sea transport translates directly into durable, relocatable buildings.
             </p>
           </div>
           <OptimizedImage
@@ -210,7 +209,7 @@ export function CargoContainersContent() {
                 <li>Extra internal height for bulky but lighter cargo</li>
                 <li>Better stacking compatibility on ships and double-stack rail</li>
                 <li>Compatible with gooseneck chassis for efficient truck transport</li>
-                <li>Commonly used since 2020–2026 for e-commerce, textiles, electronics, and furniture shipments</li>
+                <li>Commonly used for e-commerce, textiles, electronics, and furniture shipments</li>
               </ul>
             </div>
             <div>
@@ -417,7 +416,7 @@ export function CargoContainersContent() {
 
       {/* 2020-2026 Supply Chain */}
       <section>
-        <h2 className="text-3xl font-bold text-foreground mb-6">Cargo Containers in the 2020–2026 Supply Chain</h2>
+        <h2 className="text-3xl font-bold text-foreground mb-6">Cargo Containers in Today's Supply Chain</h2>
         <div className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             The COVID-19 pandemic exposed global dependence on container availability and port capacity. Container shortages, port congestion, and freight rate spikes affected Asia–Europe and trans-Pacific routes throughout 2020–2021.
@@ -534,7 +533,7 @@ export function CargoContainersContent() {
             </Card>
           </div>
           <p className="text-muted-foreground text-sm">
-            <strong>Popular configurations (2023–2026):</strong> Double-stacked site offices with external staircase, combined office plus store containers, and administration blocks from 4–10 joined containers for large infrastructure projects.
+            <strong>Popular configurations:</strong> Double-stacked site offices with external staircase, combined office plus store containers, and administration blocks from 4–10 joined containers for large infrastructure projects.
           </p>
         </div>
       </section>
@@ -741,19 +740,26 @@ export function CargoContainersContent() {
             </div>
           </div>
           <p className="text-muted-foreground text-sm">
-            Portable Office Cabin guides customers through these steps, from concept and design through manufacturing, delivery, and installation across India. Standard cargo containers can be ordered directly online at a fixed GST-inclusive price; for custom conversions, prepare basic site data—location, access conditions, and layout sketches—to speed up the design discussion.
+            Portable Office Cabin guides customers through these steps, from concept and design through manufacturing, delivery, and installation across India. The standard containers listed with a price on our{" "}
+            <Link href="/products/category/cargo-storage-shipping-containers" className="font-medium text-accent hover:underline">Cargo Storage &amp; Shipping Containers</Link>{" "}
+            page can be ordered online at that fixed GST-inclusive price; for custom conversions, prepare basic site data—location, access conditions, and layout sketches—to speed up the design discussion.
           </p>
         </div>
       </section>
 
       {/* CTA */}
       <section className="bg-primary/5 rounded-2xl p-8 text-center">
-        <h2 className="text-2xl font-bold text-foreground mb-4">Buy Your Cargo Container Online</h2>
+        {/* This is a buying GUIDE (POC-CC-GUIDE), not one unit: no online price and no cart buttons
+            (owner review 2026-12-08; priceConfirmed false in productCommerce.ts). The next step is the
+            containers we sell online, each on its own page at one fixed GST-inclusive price. */}
+        <h2 className="text-2xl font-bold text-foreground mb-4">Choose Your Cargo Container</h2>
         <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-          Order your cargo container online at a fixed GST-inclusive price with secure payment and PAN-India delivery. Need converted modular buildings or a complete prefab solution instead? With 500+ completed projects, Portable Office Cabin brings engineering expertise and reliable execution to every project—reach us on WhatsApp or by phone.
+          This page is a buying guide, so it has no single price. Compare the containers we sell online at fixed GST-inclusive prices, with secure payment and PAN-India delivery. Need 40 ft or high cube units, converted modular buildings or a complete prefab solution instead? With 500+ completed projects, Portable Office Cabin brings engineering expertise and reliable execution to every project—reach us on WhatsApp or by phone for a written quotation.
         </p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <BuyNowCTA productId="36" />
+          <Button size="lg" asChild>
+            <Link href="/products/category/cargo-storage-shipping-containers">Compare priced containers</Link>
+          </Button>
           <a
             href={`${COMPANY.whatsapp.url}?text=${encodeURIComponent("Hi, I'm interested in cargo containers")}`}
             target="_blank"

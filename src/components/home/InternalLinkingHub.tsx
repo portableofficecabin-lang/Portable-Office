@@ -18,11 +18,12 @@ const linkClusters = [
       { label: "Portable Cabin: Sizes, Specifications & Prices", href: "/products/portable-cabin" },
       { label: "Executive Portable Cabin 20ft", href: "/products/executive-portable-cabin-20ft" },
       { label: "Porta Cabin (All Types)", href: "/products/porta-cabin" },
-      { label: "MS Portable Cabin", href: "/products/ms-portable-cabin" },
-      /* Added 2026-10-10: the three remaining fixed-price Portable Cabins products that had no link
-         from the home page. Each is a distinct product with its own intent, not a synonym; the
-         steel label names the one thing that separates it from the MS page (its standard size). */
-      { label: "Steel Portable Cabin (Standard 20 × 10 ft)", href: "/products/steel-portable-cabin" },
+      /* One link for Steel and MS Portable Cabin since 2026-12-08: the owner confirmed they are the
+         same product, and /products/steel-portable-cabin 301s here (src/data/redirectedProducts.ts).
+         The "steel" word, the term buyers search for, stays in the anchor. */
+      { label: "MS (Steel) Portable Cabin", href: "/products/ms-portable-cabin" },
+      /* Added 2026-10-10: the remaining fixed-price Portable Cabins products that had no link from
+         the home page. Each is a distinct product with its own intent, not a synonym. */
       { label: "Office Portable Cabin", href: "/products/office-portable-cabin" },
       { label: "Prefabricated Portable Cabin", href: "/products/prefabricated-portable-cabin" },
       { label: "Portable Cabin 40ft Bunkhouse", href: "/products/portable-cabin-40ft-bunkhouse" },
@@ -87,7 +88,7 @@ const linkClusters = [
   {
     pillar: "Cargo Storage & Shipping Containers",
     pillarHref: "/products/category/cargo-storage-shipping-containers",
-    description: "ISO-grade steel containers for material storage, warehousing, and secure logistics across India.",
+    description: "Steel containers for material storage, warehousing, and secure logistics across India.",
     links: [
       { label: "All Storage Solutions", href: "/products/category/cargo-storage-shipping-containers" },
       { label: "20ft / 40ft Storage Container", href: "/products/20ft-40ft-storage-container-corten-steel" },
@@ -100,7 +101,7 @@ const linkClusters = [
     pillarHref: "/rental-service",
     description: "From rental services and custom fabrication to UPVC windows — explore our complete service offering.",
     links: [
-      { label: "Portable Cabin Rental Service", href: "/rental-service" },
+      { label: "Porta Cabins on Rent", href: "/rental-service" },
       { label: "Our Projects & Case Studies", href: "/gallery" },
       { label: "About Portable Office Cabin", href: "/about-us" },
       { label: "Contact Us", href: "/contact" },

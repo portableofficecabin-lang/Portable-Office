@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Layout } from "@/components/layout/Layout";
 import { JsonLd } from "@/components/JsonLd";
+import { generateFAQSchema } from "@/lib/seo/structured-data";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Phone, MessageCircle, ChevronRight, CheckCircle, Building2, Factory, Zap, MapPin, Users, Shield, Wrench, Thermometer, Home, Layers, Truck, HardHat, IndianRupee, Clock, Star, Hammer, Leaf } from "lucide-react";
 import { COMPANY } from "@/lib/company";
@@ -10,12 +11,16 @@ import transportImage from "@/assets/blog/portable-cabin-manufacturers-bangalore
 import prefabColonyHero from "@/assets/blog/prefab-colony-hero.webp";
 import msPortableCabinHero from "@/assets/blog/ms-portable-cabin-hero.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
+import { bengaluruGuideRows } from "@/data/bengaluruBuyersGuidePrices";
+
+/** Exact catalogue products per configuration, with their own fixed GST-inclusive price. */
+const GUIDE_PRICE_ROWS = bengaluruGuideRows();
 
 const articleStructuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Portable Cabin Manufacturers in Bangalore",
-  description: "Find reliable portable cabin manufacturers in Bangalore. Types, pricing (2025–2026), features, customization options, and step-by-step process from enquiry to installation across Bengaluru.",
+  headline: "How to Choose a Portable Cabin Supplier in Bengaluru",
+  description: "A buyer's guide to choosing a portable cabin supplier in Bengaluru: cabin types, features for the local climate, what decides the price, and the process from enquiry to installation.",
   image: "https://portableofficecabin.com/blog/portable-cabin-manufacturers-bangalore-factory.png",
   author: {
     "@type": "Organization",
@@ -39,41 +44,35 @@ const articleStructuredData = {
     }
   },
   datePublished: "2026-03-14",
-  dateModified: "2026-03-14",
+  dateModified: "2026-11-26",
   mainEntityOfPage: "https://portableofficecabin.com/blog/portable-cabin-manufacturers-in-bangalore"
 };
 
-const faqStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How long does a portable cabin last?",
-      acceptedAnswer: { "@type": "Answer", text: "With proper maintenance including bi-annual repainting and roof silicone seals, expect 10–15 years in Bangalore weather conditions." }
-    },
-    {
-      "@type": "Question",
-      name: "Do I need BBMP approvals for portable cabins?",
-      acceptedAnswer: { "@type": "Answer", text: "Permanent installations exceeding 100 sq.ft. may require NOC per BBMP Act 2020. Consult your zonal office based on company nature and location." }
-    },
-    {
-      "@type": "Question",
-      name: "Can portable cabins be relocated?",
-      acceptedAnswer: { "@type": "Answer", text: "Yes—4–6 relocations are safe with proper lifting hooks and structural checks. Budget ₹10,000+ per move for engineering inspection." }
-    },
-    {
-      "@type": "Question",
-      name: "What foundation is needed for portable cabins?",
-      acceptedAnswer: { "@type": "Answer", text: "Standard practice uses 4–6 PCC blocks (300x300x600mm, M20 grade) suitable for Bangalore's laterite and black soil conditions." }
-    },
-    {
-      "@type": "Question",
-      name: "Are portable toilets allowed in Bangalore city limits?",
-      acceptedAnswer: { "@type": "Answer", text: "FRP tanks (500–1,000L) work for events; permanent installations require STP connections per KSPCB norms—standalone septic is banned in core city." }
-    }
-  ]
-};
+/** One list renders the visible FAQ and the FAQPage JSON-LD, so the two cannot drift apart. */
+const FAQS: { question: string; answer: string }[] = [
+  {
+    question: "How long does a portable cabin last?",
+    answer: "Service life depends on the build and maintenance. In Bangalore weather, inspect the roof seals and touch up the paint as needed.",
+  },
+  {
+    question: "Do I need BBMP approvals?",
+    answer: "Permanent installations exceeding 100 sq.ft. may require NOC per BBMP Act 2020. Consult your zonal office based on company nature and location.",
+  },
+  {
+    question: "Can cabins be relocated?",
+    answer: "Relocation depends on the cabin's condition, lifting points and site access, and transport is quoted per move. Contact us to confirm whether your cabin can be moved.",
+  },
+  {
+    question: "What foundation is needed?",
+    answer: "Standard practice uses 4–6 PCC blocks (300x300x600mm, M20 grade) suitable for Bangalore's laterite and black soil conditions.",
+  },
+  {
+    question: "Are portable toilets allowed in city limits?",
+    answer: "FRP tanks (500–1,000L) work for events; permanent installations require STP connections per KSPCB norms—standalone septic is banned in core city.",
+  },
+];
+
+const faqStructuredData = generateFAQSchema(FAQS);
 
 export default function PortableCabinManufacturersBangalore() {
   return (
@@ -88,7 +87,7 @@ export default function PortableCabinManufacturersBangalore() {
             <ChevronRight className="w-3 h-3" />
             <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="text-foreground font-medium">Portable Cabin Manufacturers in Bangalore</span>
+            <span className="text-foreground font-medium">Choosing a Portable Cabin Supplier</span>
           </nav>
         </div>
       </div>
@@ -106,10 +105,11 @@ export default function PortableCabinManufacturersBangalore() {
             <span className="text-slate-400 text-sm">• 20 min read</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-            Portable Cabin Manufacturers in Bangalore
+            How to Choose a Portable Cabin Supplier in Bengaluru
           </h1>
           <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-3xl">
-            Bangalore's explosive growth since 2010 has transformed the city into India's construction powerhouse. IT parks along Outer Ring Road, metro rail expansion, and gated communities across Bengaluru have created massive demand for quick-deployable structures. This guide helps you find reliable portable cabin manufacturers in Bangalore and understand your options.
+            Bangalore's explosive growth since 2010 has transformed the city into India's construction powerhouse. IT parks along Outer Ring Road, metro rail expansion, and gated communities across Bengaluru have created massive demand for quick-deployable structures. This guide helps you choose a supplier and understand your options. For our own range and prices, see{" "}
+            <Link href="/promotions/portable-cabin-in-bangalore" className="font-semibold text-white underline underline-offset-4">portable cabins in Bangalore</Link>.
           </p>
           <p className="text-base text-slate-400 mt-4 leading-relaxed max-w-3xl">
             Portable cabin solutions now serve site offices, security cabins, portable toilets, container home conversions, and temporary accommodation across locations from central Bengaluru to Hoskote, Yelahanka, and Nelamangala.
@@ -137,7 +137,7 @@ export default function PortableCabinManufacturersBangalore() {
           <ul className="space-y-2 text-muted-foreground">
             <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-1 shrink-0" /> Types of portable cabins available from Bangalore suppliers</li>
             <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-1 shrink-0" /> Key features and customization options for local climate</li>
-            <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-1 shrink-0" /> Realistic price ranges for 2025–2026</li>
+            <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-1 shrink-0" /> What decides the price, and where to see current prices</li>
             <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-1 shrink-0" /> How to evaluate cabin manufacturers and their services</li>
             <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-1 shrink-0" /> Step-by-step process from enquiry to installation</li>
           </ul>
@@ -258,12 +258,12 @@ export default function PortableCabinManufacturersBangalore() {
         </p>
         <div className="grid md:grid-cols-2 gap-5">
           {[
-            { icon: Hammer, title: "Structure & Materials", desc: "Specify 1–1.2mm MS sheet with red oxide primer and 80-micron PU paint for 10–15 year rust protection; sandwich panels ensure better insulation" },
+            { icon: Hammer, title: "Structure & Materials", desc: "Specify 1–1.2mm MS sheet with red oxide primer and 80-micron PU paint for rust protection; sandwich panels ensure better insulation" },
             { icon: Thermometer, title: "Insulation & Comfort", desc: "Rockwool or PUF panels (50–75mm thick) maintain comfortable indoor temperatures and reduce traffic noise by 30–40dB" },
             { icon: Layers, title: "Flooring", desc: "Marine plywood or cement board with vinyl finish handles high-traffic areas in site offices and labour accommodation" },
             { icon: Zap, title: "Utilities", desc: "Pre-fitted wiring with MCBs, LED panels, sockets, plumbing lines, and split AC provision ensures plug-and-play functionality on delivery" },
             { icon: Wrench, title: "Customization Options", desc: "Flexibility in layout from 8x10 ft guard cabins to 40ft offices, with partitions, pantries, attached toilets, and company branding" },
-            { icon: Truck, title: "Mobility & Reusability", desc: "Lifting hooks, skid base, and modular design support 4–6 relocations across Karnataka with 90% material integrity" },
+            { icon: Truck, title: "Mobility & Reusability", desc: "Lifting hooks, skid base and modular design allow relocation, subject to the cabin's condition and site access" },
           ].map((feature, idx) => (
             <div key={idx} className="bg-muted/30 border border-border/30 rounded-xl p-5">
               <div className="flex items-center gap-3 mb-2">
@@ -278,9 +278,9 @@ export default function PortableCabinManufacturersBangalore() {
 
       {/* Pricing Section */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Portable Cabin Price Factors in Bangalore (2024–2026)</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">What Decides the Price of a Portable Cabin</h2>
         <p className="text-muted-foreground mb-6 leading-relaxed">
-          Prices vary based on size, material, and fit-out level. Local steel rates (₹60,000–75,000/tonne) and freight costs impact final quotes.
+          Prices vary with size, material and fit-out level; steel prices and freight also move the final quote. Standard units show one fixed, GST-inclusive price on their product page, and custom builds are priced on a written quotation. Current prices for common configurations are listed below the table.
         </p>
         <div className="overflow-x-auto mb-6">
           <table className="w-full text-sm border border-border/40 rounded-xl overflow-hidden">
@@ -292,11 +292,11 @@ export default function PortableCabinManufacturersBangalore() {
             </thead>
             <tbody>
               {[
-                ["Size & Layout", "4x4 ft FRP guard booths: ₹80,000–1.2 lakh; 20x10 ft fitted office containers: ₹5–7 lakh; 40ft container offices: ₹12–18 lakh"],
-                ["Material Choice", "Basic MS shells: ₹1,200–1,800/sq.ft.; fully finished with insulation: ₹2,500–3,500/sq.ft.; FRP adds 20% premium for lightness"],
-                ["Specification Level", "Shell-only at ₹1,000/sq.ft. vs turnkey at ₹3,000+/sq.ft. with false ceilings (₹200/sq.ft.), UPVC windows (₹400/sq.ft.), attached toilets (+₹1–2 lakh)"],
-                ["Bulk Orders", "Ordering 10+ units for large projects brings 15–25% volume discounts from business manufacturer suppliers"],
-                ["Transport & Installation", "Distance from the manufacturer's fabrication unit adds ₹10,000–25,000 (50–100km radius) plus ₹20,000–40,000 crane setup"],
+                ["Size & Layout", "A bigger footprint uses more steel, panels and fittings, so a 40 ft unit costs more than a 20 ft unit of the same build"],
+                ["Material Choice", "MS, GI, ACP or PUF-panel construction, and whether the walls and roof are insulated"],
+                ["Specification Level", "Shell only or fully fitted: false ceiling, UPVC windows, an attached toilet, electricals and AC provision each add to the price"],
+                ["Multiple Units", "Larger projects are quoted together in one written quotation"],
+                ["Delivery & Installation", "Free delivery to PIN codes beginning 560, 562, 563 or 635; other areas at the published zone rate. Installation is optional, at the price in our shipping policy"],
               ].map(([factor, details], idx) => (
                 <tr key={idx} className={idx % 2 === 0 ? "bg-card" : "bg-muted/20"}>
                   <td className="p-3 font-medium text-foreground border-b border-border/20 whitespace-nowrap">{factor}</td>
@@ -306,13 +306,44 @@ export default function PortableCabinManufacturersBangalore() {
             </tbody>
           </table>
         </div>
+        {/* Exact catalogue products with their own fixed GST-inclusive price, resolved at render
+            (src/data/bengaluruBuyersGuidePrices.ts) — no hand-typed price ranges (D6 review, 2026-11-26). */}
+        <h3 className="text-lg font-semibold text-foreground mb-3">Current prices for common configurations</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border border-border/40 rounded-xl overflow-hidden">
+            <thead>
+              <tr className="bg-primary/10">
+                <th className="text-left p-3 font-semibold text-foreground border-b border-border/30">Configuration</th>
+                <th className="text-left p-3 font-semibold text-foreground border-b border-border/30">Product and fixed price (incl. GST)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {GUIDE_PRICE_ROWS.map((row, idx) => (
+                <tr key={row.type} className={idx % 2 === 0 ? "bg-card" : "bg-muted/20"}>
+                  <td className="p-3 font-medium text-foreground border-b border-border/20 align-top">{row.type}</td>
+                  <td className="p-3 text-muted-foreground border-b border-border/20">
+                    <ul className="space-y-1">
+                      {row.items.map((item) => (
+                        <li key={item.id}>
+                          <Link href={item.href} className="font-medium text-primary hover:underline">{item.name}</Link>{" "}
+                          <span className="font-medium text-foreground whitespace-nowrap">{item.price}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-muted-foreground mt-2">Custom sizes and fit-outs are priced on a written quotation.</p>
       </section>
 
       {/* How to Choose the Right Manufacturer */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">How to Choose the Right Portable Cabin Manufacturer in Bangalore</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">Six Checks Before You Choose a Supplier</h2>
         <p className="text-muted-foreground mb-6 leading-relaxed">
-          Bangalore has 50+ players across industrial pockets. You need a checklist rather than picking the closest vendor to ensure quality and support.
+          Bengaluru has many suppliers across its industrial pockets. Use a checklist rather than picking the closest vendor, so quality and support are covered.
         </p>
         <div className="grid md:grid-cols-2 gap-5">
           {[
@@ -394,16 +425,10 @@ export default function PortableCabinManufacturersBangalore() {
           Common questions buyers in Bengaluru ask before placing an order:
         </p>
         <Accordion type="single" collapsible className="w-full space-y-3">
-          {[
-            { q: "How long does a portable cabin last?", a: "With proper maintenance including bi-annual repainting and roof silicone seals, expect 10–15 years in Bangalore weather conditions." },
-            { q: "Do I need BBMP approvals?", a: "Permanent installations exceeding 100 sq.ft. may require NOC per BBMP Act 2020. Consult your zonal office based on company nature and location." },
-            { q: "Can cabins be relocated?", a: "Yes—4–6 relocations are safe with proper lifting hooks and structural checks. Budget ₹10,000+ per move for engineering inspection." },
-            { q: "What foundation is needed?", a: "Standard practice uses 4–6 PCC blocks (300x300x600mm, M20 grade) suitable for Bangalore's laterite and black soil conditions." },
-            { q: "Are portable toilets allowed in city limits?", a: "FRP tanks (500–1,000L) work for events; permanent installations require STP connections per KSPCB norms—standalone septic is banned in core city." },
-          ].map((faq, idx) => (
+          {FAQS.map((faq, idx) => (
             <AccordionItem key={idx} value={`faq-${idx}`} className="border border-border/40 rounded-xl px-4 bg-card">
-              <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline">{faq.q}</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed">{faq.a}</AccordionContent>
+              <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline">{faq.question}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground leading-relaxed">{faq.answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
@@ -433,7 +458,7 @@ export default function PortableCabinManufacturersBangalore() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div className="bg-accent/10 border border-accent/30 rounded-xl p-6">
           <p className="text-muted-foreground leading-relaxed mb-4">
-            <strong className="text-foreground">Portable Office Cabin</strong> is a leading manufacturer of portable cabins, container offices, prefab homes, and modular structures serving Bangalore and customers across India from our own Tamil Nadu factory at Kamandoddi, Hosur — barely 40 km from the city — backed by our Bangalore office in Electronic City. With over a decade of experience, we deliver customized, high-quality portable solutions for construction, industrial, commercial, and residential applications.
+            <strong className="text-foreground">Portable Office Cabin</strong> is a manufacturer of portable cabins, container offices, prefab homes, and modular structures serving Bangalore and customers across India from our own Tamil Nadu factory at Kamandoddi, Hosur — barely 40 km from the city — backed by our Bangalore office in Electronic City. With over a decade of experience, we deliver customized, high-quality portable solutions for construction, industrial, commercial, and residential applications.
           </p>
           <Link href="/" className="text-primary font-semibold hover:underline">
             Visit Portable Office Cabin →

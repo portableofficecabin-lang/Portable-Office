@@ -14,7 +14,8 @@ const SITE = "https://portableofficecabin.com";
 // canonical SEO entry points for categories are the SSG /products/category/[slug]
 // routes (each with its own canonical/title), so /products canonicalises to itself.
 export const metadata = buildPageMetadata({
-  title: "Portable Cabin & Container Product Range",
+  // 2026-11-30: ≤ 60 characters with the layout's " | Portable Office Cabin" suffix (was 64).
+  title: "Portable Cabin & Container Range",
   description:
     "Browse our full range of portable cabins, container offices, prefab homes, security cabins, portable toilets and shipping containers with specs and prices.",
   path: "/products",

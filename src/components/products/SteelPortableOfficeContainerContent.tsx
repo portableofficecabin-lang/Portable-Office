@@ -25,17 +25,17 @@ const applications = [
 const advantages = [
   { icon: Truck, title: "Speed", desc: "Dispatched within 7–15 working days; on-site placement depends on site readiness" },
   { icon: IndianRupee, title: "Cost Control", desc: "One fixed, GST-inclusive price for the listed unit — no mid-project overruns" },
-  { icon: Recycle, title: "Reusability", desc: "Same units serve 8–10 project cycles, reducing embodied carbon by 40–60%" },
+  { icon: Recycle, title: "Reusability", desc: "The same units serve multiple projects, reducing embodied carbon" },
   { icon: ThermometerSun, title: "Durability", desc: "Anti-corrosive coatings handle harsh coastal humidity and industrial environments" },
 ];
 
 const faqs = [
   { q: "What sizes are available for steel portable office containers?", a: "We manufacture standard sizes from 10 ft to 40 ft lengths with heights ranging from 8.5 ft to 9.5 ft. The most popular configurations are 10'x20' (160 sq ft) for compact offices and 10'x40' (320 sq ft) for open-plan workspaces. Custom sizes are available on request." },
   { q: "How long does delivery and installation take?", a: "Standard cabins ship within 7–15 working days after order confirmation. Onsite placement uses a crane and basic electrical hookup; its time depends on site readiness. Larger customized multi-container complexes follow the timeline in your written quotation." },
-  { q: "What insulation options are available for Indian climate conditions?", a: "We offer PUF panels (best thermal performance), EPS panels (cost-effective), glass wool, and rock wool in 40–60 mm thickness. PUF panels carry a 20% premium but deliver superior insulation for extreme heat in North and Central India and humidity in coastal zones." },
+  { q: "What insulation options are available for Indian climate conditions?", a: "We offer PUF panels (best thermal performance), EPS panels (cost-effective), glass wool, and rock wool in 40–60 mm thickness. PUF panels cost more but deliver superior insulation for extreme heat in North and Central India and humidity in coastal zones." },
   { q: "Can steel containers be stacked for multi-storey offices?", a: "Yes, we design G+1 and G+2 configurations with proper staircase, railing, and structural reinforcement. Stacked containers suit large infrastructure projects and urban sites with limited ground-level space." },
-  { q: "What is the expected lifespan of a steel portable office container?", a: "With periodic maintenance including triennial repainting and annual sealant inspection, steel portable office containers offer 10–25 years of service life. Well-maintained units can serve 8–10 project relocation cycles." },
-  { q: "How do steel portable offices compare to traditional brick-and-mortar site offices?", a: "Total project time is far shorter than for a brick-and-mortar site office, translating to faster mobilization and earlier revenue generation. The unit is relocatable rather than written off at the end of the project, and it produces 90% less onsite debris. The container listed on this page is sold at the single price shown above, inclusive of 18% GST." },
+  { q: "What is the expected lifespan of a steel portable office container?", a: "Service life depends on upkeep, including triennial repainting and annual sealant inspection. Well-maintained units can be relocated across multiple projects." },
+  { q: "How do steel portable offices compare to traditional brick-and-mortar site offices?", a: "Total project time is far shorter than for a brick-and-mortar site office, translating to faster mobilization and earlier revenue generation. The unit is relocatable rather than written off at the end of the project, and it produces far less onsite debris. The container listed on this page is sold at the single price shown above, inclusive of 18% GST." },
   { q: "What customization options are available?", a: "Full customization includes external branding (company colours, logo vinyls, ACP facades), internal partitioning with modular 75 mm panels, reinforced security doors for server rooms, and extensions like verandahs and canopies. Modules can be connected with common doors or weatherproof passages." },
   { q: "What compliance and safety standards do these containers meet?", a: "Our units adhere to IS 800 for structural steel design, IS 732 for electrical installations, and NBC fire safety norms. Pre-dispatch quality checks include ultrasonic weld testing, insulation continuity verification, alignment checks, and simulated rain leakage testing." },
 ];
@@ -156,7 +156,6 @@ export function SteelPortableOfficeContainerContent() {
               <li><strong className="text-foreground">Floor:</strong> Steel frame base with marine plywood or cement board, topped with vinyl or PVC flooring</li>
               <li><strong className="text-foreground">Roofing:</strong> Insulated panels with slope for rainwater drainage — monsoon-ready</li>
               <li><strong className="text-foreground">Weight:</strong> 2000–2200 kg empty for standard 20 ft units</li>
-              <li><strong className="text-foreground">Design Life:</strong> 10–25 years with periodic maintenance</li>
               <li><strong className="text-foreground">Electrical:</strong> Factory-fitted copper wiring, MCB panels, 6–12 LED lights, 15A AC sockets</li>
             </ul>
           </div>
@@ -197,7 +196,7 @@ export function SteelPortableOfficeContainerContent() {
             </div>
           ))}
         </div>
-        <p className="text-muted-foreground mt-6">We extend the same technology to container homes, labour colonies, prefab canteens, container cafés, portable toilets, and rooftop offices — providing complete site infrastructure solutions.</p>
+        <p className="text-muted-foreground mt-6">We extend the same technology to container homes, labour colonies, prefab canteens, container cafés, <a href="/products/portable-toilet-cabin" className="underline underline-offset-2">portable toilets</a>, and rooftop offices — providing complete site infrastructure solutions.</p>
       </section>
 
       {/* Specialized Solutions */}
@@ -306,7 +305,6 @@ export function SteelPortableOfficeContainerContent() {
               <li>• Annual inspection of roof sealants, door locks, and window runners</li>
               <li>• Quarterly electrical fitting checks and pest control for extended deployments</li>
               <li>• Timely sealant replacement maintains weather resistance</li>
-              <li>• 20+ years serviceable life with routine maintenance</li>
             </ul>
           </div>
         </div>

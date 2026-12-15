@@ -96,8 +96,6 @@ const SPEC: [string, string][] = [
   ["Windows", "Aluminium sliding 3 × 4 ft, tinted glass"],
   ["Electricals", "6–10 points per 200 sq ft, MCB, LED, concealed wiring"],
   ["Finish", "Zinc phosphate primer + PU topcoat"],
-  ["Life", "15–20+ years with basic upkeep"],
-  ["Certification", "Built under an ISO 9001:2015 quality system"],
 ];
 
 const SIZES: { size: string; area: string; use: string }[] = [
@@ -139,8 +137,9 @@ const UPGRADES = [
 const RELATED = [
   { href: "/products/prefab-porta-cabin", label: "Prefab Porta Cabin", note: "The full buyer's guide to prefab cabins" },
   { href: "/products/metal-portable-cabin", label: "Metal Portable Cabin", note: "Choose your metal — MS, galvanised or colour-coated" },
-  { href: "/products/steel-portable-cabin", label: "Steel Portable Cabin", note: "Our standard insulated steel build" },
-  { href: "/products/ms-portable-cabin", label: "MS Portable Cabin", note: "Mild steel, ready to order online" },
+  // Steel and MS Portable Cabin are one product with one page since 2026-12-08 (the Steel URL 301s
+  // to MS; src/data/redirectedProducts.ts), so they share one entry here.
+  { href: "/products/ms-portable-cabin", label: "MS (Steel) Portable Cabin", note: "Mild steel, ready to order online" },
 ];
 
 const WARRANTY_QUESTION = "Is there a warranty?";
@@ -491,7 +490,7 @@ export function PrefabricatedPortableCabinContent() {
           </a>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Monday to Saturday, 7 AM to 10 PM. ISO 9001:2015 certified and MSME registered, with
+          Monday to Saturday, 7 AM to 10 PM. MSME registered, with
           manufacturing at our Tamil Nadu factory in Kamandoddi, near Hosur, and a Bangalore office
           in Electronic City.
         </p>

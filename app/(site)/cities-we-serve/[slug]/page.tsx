@@ -24,11 +24,14 @@ import { Phone } from "lucide-react";
 import {
   CITY_PAGES,
   cityPageBySlug,
+  type CityPage,
+  type CityPageInlineLink,
   type CityPageLink,
   type CityPageSection,
   type CityPageTable,
 } from "@/data/cityPages";
 import { CATEGORY_LANDING_SLUGS, categoryModels } from "@/data/categoryLandings";
+import { cityMainProductLink } from "@/data/cityMainProductLinks";
 import { categories, products } from "@/data/products";
 import { CategoryEnquiryForm } from "@/components/products/CategoryEnquiryForm";
 import { ContainerOfficeNearbyBlock } from "@/components/locations/ContainerOfficeLocations";
@@ -38,6 +41,7 @@ import { WhatsAppGlyph } from "@/components/WhatsAppGlyph";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { COMPANY } from "@/lib/company";
 import { generateBreadcrumbSchema, generateFAQSchema, generatePromotionStructuredData } from "@/lib/seo/structured-data";
 
 export const revalidate = 3600; // 1 hour, same as the cities index
@@ -70,7 +74,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = cityPageBySlug(slug);
   if (!page) return {};
-  return buildPageMetadata({
+  const metadata = buildPageMetadata({
     absoluteTitle: page.metaTitle,
     description: page.metaDescription,
     keywords: page.keywords,
@@ -78,7 +82,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     geo: page.geo,
     image: page.heroImage.src,
     imageAlt: page.heroImage.alt,
+    /* Optional (`ogImageDimensions`): the hero's declared size as og:image:width / height; unset = no tags. */
+    ...(page.ogImageDimensions ? { imageWidth: page.heroImage.width, imageHeight: page.heroImage.height } : {}),
   });
+  if (!page.publication) return metadata;
+  return {
+    ...metadata,
+    authors: [{ name: COMPANY.tradingName, url: `${COMPANY.url}/about-us` }],
+    creator: COMPANY.tradingName,
+    publisher: COMPANY.tradingName,
+    other: {
+      ...metadata.other,
+      "dcterms.created": page.publication.publishedOn,
+      "dcterms.modified": page.publication.updatedOn,
+    },
+  };
 }
 
 /* Tailwind `max-w-2xl` (42rem): the widest the hero and interior images are ever displayed. */
@@ -92,6 +110,12 @@ const li = "mb-2 leading-relaxed text-muted-foreground";
    alone. Before 2026-10-23 the lead-in markup rendered regardless, so untitled bullets (first used by
    Portable Cabins in Perundurai) showed a stray ":" or " — " before the text. Titled bullets are unchanged. */
 
+/** Explicit timezone keeps a recorded calendar date identical on server and client. */
+const publicationDate = (isoDate: string) =>
+  new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-IN", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+
 /* Secondary CTA buttons every page carried before `ctaSecondaryLinks` existed. Pages that
    leave that field unset render these two.
    2026-10-11: "Explore Container Offices" now points at the container-office category instead of
@@ -102,10 +126,38 @@ const DEFAULT_CTA_SECONDARY_LINKS: CityPageLink[] = [
   { label: "Container Office on Rent", href: "/rental-service" },
 ];
 
+/* Every contextual link the template renders in a page's body (intro, why, solutions-item, features,
+   custom, areas and how links, and the extra sections' `links` / `inlineLinks`; list-item links elsewhere
+   are not rendered, so they are not counted). Read only for a page that sets `nearbySkipsBodyLinks`, so
+   the shipping-container nearby block does not repeat a sibling the body already links. */
+function bodyLinks(page: CityPage): CityPageLink[] {
+  return [
+    page.introLink?.link,
+    ...(page.introLinks ?? []),
+    ...(page.whyLinks ?? []),
+    page.whyInlineLink?.link,
+    ...(page.solutions ?? []).map((s) => s.link),
+    ...(page.featuresLinks ?? []),
+    page.featuresInlineLink?.link,
+    ...(page.customLinks ?? []),
+    page.areasInlineLink?.link,
+    ...(page.areasInlineLinks ?? []).map((il) => il.link),
+    ...(page.howLinks ?? []),
+    ...(page.extraSections ?? []).flatMap((sec) => [
+      ...(sec.links ?? []),
+      ...(sec.inlineLinks ?? []).map((il) => il.link),
+      ...(sec.subsections ?? []).flatMap((sub) => (sub.inlineLinks ?? []).map((il) => il.link)),
+    ]),
+  ].filter((l): l is CityPageLink => !!l);
+}
+
 export default async function CityLandingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const page = cityPageBySlug(slug);
   if (!page) notFound();
+
+  /* Link up to the family's main product page, when the page does not already have one. */
+  const mainProductLink = cityMainProductLink(page);
 
   /* Opt-in motion pass (see the file header). `mc()` returns the extra class(es) with a leading
      space, or "" when the page is static, so a static page's class strings are unchanged.
@@ -119,6 +171,10 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
      and skips the hover zoom, so it is never shown larger than its natural size. Wider renders keep
      their original sizes and classes, with no style attribute. */
   const interiorNarrow = !!page.interiorImage && page.interiorImage.width < MAX_W_2XL_PX;
+  /* The same rule for the hero (first used by Shipping Containers in Marathahalli, whose exterior render
+     is 600 px wide): a narrower hero is capped at its own width and skips the hover zoom. Every hero at
+     least 672 px wide keeps its original sizes and classes, with no style attribute. */
+  const heroNarrow = page.heroImage.width < MAX_W_2XL_PX;
   /* Optional enquiry form (`enquiryForm`): the category and its models come from the static catalogue,
      the same source /api/enquiries validates the model id against. A category the route does not
      accept renders no form rather than one that can only fail. */
@@ -194,31 +250,102 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
     </ul>
   );
 
+  /* Optional image inside an extra section (`image`, first used by Portable Office Cabins in
+     Marathahalli to show its interior beside the layout guide): the interior image's figure, including
+     its narrow-image rule, so an image narrower than the max-w-2xl frame is never upscaled or zoomed. */
+  const renderSectionImage = (img: NonNullable<CityPageSection["image"]>) => {
+    const narrow = img.width < MAX_W_2XL_PX;
+    return (
+      <figure className={`mb-4 mt-2 overflow-hidden rounded-2xl border bg-muted/30${mc("reveal-scale group")}`}>
+        <Image
+          src={img.src}
+          alt={img.alt}
+          width={img.width}
+          height={img.height}
+          sizes={narrow ? `(max-width: ${img.width}px) 100vw, ${img.width}px` : "(max-width: 896px) 100vw, 896px"}
+          className={`mx-auto h-auto w-full max-w-2xl${
+            narrow ? "" : mc("transition-transform duration-700 ease-out group-hover:scale-[1.03]")
+          }`}
+          style={narrow ? { maxWidth: img.width } : undefined}
+          loading="lazy"
+        />
+        {img.caption && (
+          <figcaption className="border-t px-4 py-2.5 text-center text-sm leading-relaxed text-muted-foreground">
+            {img.caption}
+          </figcaption>
+        )}
+      </figure>
+    );
+  };
+
+  /* An extra section's bullets: the bulleted list every section has always rendered, or, with
+     `ordered` (optional, first used by Portable Office Cabin in Bellandur for its numbered steps), a
+     numbered list with the same items. Unset = the <ul>, byte-identical to before. */
+  const renderSectionList = (bullets: NonNullable<CityPageSection["bullets"]>, ordered?: boolean) => {
+    const items = bullets.map((b) => (
+      <li key={b.title ?? b.text} className={li}>
+        {b.title && <strong className="text-foreground">{b.title}:</strong>} {b.text}
+      </li>
+    ));
+    return ordered ? (
+      <ol className={`list-decimal pl-6${mc("reveal-stagger")}`}>{items}</ol>
+    ) : (
+      <ul className={`list-disc pl-6${mc("reveal-stagger")}`}>{items}</ul>
+    );
+  };
+
+  /* Optional paragraph with one inline link (`introLink`, `whyInlineLink`, `areasInlineLink`,
+     `featuresInlineLink`, an extra section's `inlineLinks`): same link style as the link lists above.
+     Callers render it only when the field is set. The key (the link's href) only matters inside a
+     section's list. */
+  const renderInlineLink = (il: CityPageInlineLink, extraClass = "") => (
+    <p key={il.link.href} className={`${p}${extraClass}${mc("reveal")}`}>
+      {il.before}{" "}
+      <Link href={il.link.href} className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+        {il.link.label}
+      </Link>
+      {il.after}
+    </p>
+  );
+
   /* One optional extra section (`extraSections`): owner copy with more H2s than the fixed slots
-     hold. Same classes and motion as the fixed sections. Rendered after the "how" steps, or after
-     the solutions list when `placement` is "afterSolutions". */
+     hold. Same classes and motion as the fixed sections. Rendered after the "how" steps, after the
+     intro when `placement` is "afterIntro", or after the solutions list when it is "afterSolutions". */
   const renderSection = (sec: CityPageSection) => (
     <section key={sec.heading}>
       <h2 className={`${h2}${mc("reveal")}`}>{sec.heading}</h2>
+      {/* Optional image straight under the heading (`image`); unset = no element. */}
+      {sec.image && renderSectionImage(sec.image)}
       {sec.paragraphs?.map((text) => (
         <p key={text.slice(0, 40)} className={`${p}${mc("reveal")}`}>{text}</p>
       ))}
       {sec.table && renderTable(sec.table)}
-      {sec.bullets && sec.bullets.length > 0 && (
-        <ul className={`list-disc pl-6${mc("reveal-stagger")}`}>
-          {sec.bullets.map((b) => (
-            <li key={b.title ?? b.text} className={li}>
-              {b.title && <strong className="text-foreground">{b.title}:</strong>} {b.text}
-            </li>
-          ))}
-        </ul>
-      )}
+      {sec.bullets && sec.bullets.length > 0 && renderSectionList(sec.bullets, sec.ordered)}
       {/* Optional paragraphs after the bullets (`closing`); unset = nothing rendered. */}
       {sec.closing?.map((text) => (
         <p key={text.slice(0, 40)} className={`${p} mt-4${mc("reveal")}`}>{text}</p>
       ))}
       {/* Optional contextual links after the closing paragraphs (`links`); unset = nothing rendered. */}
       {sec.links && sec.links.length > 0 && renderLinks(sec.links)}
+      {/* Optional inline-link paragraphs after the links (`inlineLinks`); unset = nothing rendered. */}
+      {sec.inlineLinks?.map((il) => renderInlineLink(il))}
+      {/* Optional H3 sub-sections (`subsections`), each with its paragraphs, an optional bulleted or
+          numbered list, optional closing paragraphs and optional inline-link paragraphs; unset = nothing
+          rendered. */}
+      {sec.subsections?.map((sub) => (
+        <section key={sub.heading}>
+          <h3 className={`${h3}${mc("reveal")}`}>{sub.heading}</h3>
+          {sub.paragraphs?.map((text) => (
+            <p key={text.slice(0, 40)} className={`${p}${mc("reveal")}`}>{text}</p>
+          ))}
+          {sub.bullets && sub.bullets.length > 0 && renderSectionList(sub.bullets, sub.ordered)}
+          {sub.closing?.map((text) => (
+            <p key={text.slice(0, 40)} className={`${p} mt-4${mc("reveal")}`}>{text}</p>
+          ))}
+          {/* Optional inline-link paragraphs (`inlineLinks`, first Bannerghatta Road); unset = nothing rendered. */}
+          {sub.inlineLinks?.map((il) => renderInlineLink(il))}
+        </section>
+      ))}
     </section>
   );
 
@@ -245,6 +372,33 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
         ])}
       />
       <JsonLd data={generateFAQSchema(page.faqs)} />
+      {page.publication && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": `${COMPANY.url}/cities-we-serve/${page.slug}#webpage`,
+            url: `${COMPANY.url}/cities-we-serve/${page.slug}`,
+            name: page.h1,
+            description: page.metaDescription,
+            inLanguage: "en-IN",
+            datePublished: page.publication.publishedOn,
+            dateModified: page.publication.updatedOn,
+            author: {
+              "@type": "Organization",
+              "@id": `${COMPANY.url}/#organization`,
+              name: COMPANY.tradingName,
+              url: `${COMPANY.url}/about-us`,
+            },
+            publisher: {
+              "@type": "Organization",
+              "@id": `${COMPANY.url}/#organization`,
+              name: COMPANY.tradingName,
+              url: COMPANY.url,
+            },
+          }}
+        />
+      )}
       {/* Opt-in Service JSON-LD (`serviceJsonLd`): the same generator the promotion pages use, so the
           provider is pinned to the factory and the page's own city goes on areaServed. No offers —
           these pages quote, they do not sell. Pages without the field emit nothing new. */}
@@ -259,6 +413,8 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
             geoPlacename: page.geo.placename,
             geoPosition: page.geo.position,
             keyword: page.serviceJsonLd.serviceType,
+            /* Optional (`serviceJsonLd.alternateName`); unset = no alternateName, as before. */
+            alternateName: page.serviceJsonLd.alternateName,
           })}
         />
       )}
@@ -276,6 +432,14 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
         <h1 className={`text-3xl font-extrabold tracking-tight sm:text-4xl${mc("motion-safe:animate-fade-up")}`}>{page.h1}</h1>
         <p className={`mt-2 text-lg font-medium${mc("motion-safe:animate-fade-up")}`} style={fadeDelay(120)}>{page.tagline}</p>
 
+        {page.publication && (
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            By <Link href="/about-us" rel="author" className="underline underline-offset-4">{COMPANY.tradingName}</Link>
+            {" · Published "}<time dateTime={page.publication.publishedOn}>{publicationDate(page.publication.publishedOn)}</time>
+            {" · Updated "}<time dateTime={page.publication.updatedOn}>{publicationDate(page.publication.updatedOn)}</time>
+          </p>
+        )}
+
         {/* hero — the page's own image (also its og:image), LCP-prioritised. Deliberately NOT part
             of the load fade: it is the page's LCP element, and an element painted at opacity 0 is
             not an LCP candidate, so fading it in (240 ms delay + 0.6 s) pushed lab LCP back by
@@ -288,8 +452,15 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
             height={page.heroImage.height}
             priority
             fetchPriority="high"
-            sizes="(max-width: 896px) 100vw, 896px"
-            className={`mx-auto h-auto w-full max-w-2xl${mc("transition-transform duration-700 ease-out group-hover:scale-[1.03]")}`}
+            sizes={
+              heroNarrow
+                ? `(max-width: ${page.heroImage.width}px) 100vw, ${page.heroImage.width}px`
+                : "(max-width: 896px) 100vw, 896px"
+            }
+            className={`mx-auto h-auto w-full max-w-2xl${
+              heroNarrow ? "" : mc("transition-transform duration-700 ease-out group-hover:scale-[1.03]")
+            }`}
+            style={heroNarrow ? { maxWidth: page.heroImage.width } : undefined}
           />
           {/* Optional visible caption, e.g. marking a render as a design option. Unset = no element. */}
           {page.heroImage.caption && (
@@ -302,6 +473,10 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
         {page.intro.map((text) => (
           <p key={text.slice(0, 40)} className={`${p} mt-4${mc("reveal")}`}>{text}</p>
         ))}
+        {/* Optional contextual links after the intro (`introLinks`); unset = nothing rendered. */}
+        {page.introLinks && page.introLinks.length > 0 && renderLinks(page.introLinks)}
+        {/* Optional inline-link paragraph after the intro (`introLink`); unset = no element. */}
+        {page.introLink && renderInlineLink(page.introLink, " mt-4")}
 
         {/* Optional hero contact row (`heroCta`): quotation (the on-page form when there is one), Call
             and WhatsApp, styled like the CTA box buttons. Not a scroll reveal: it sits near the top
@@ -328,7 +503,8 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
               className={`inline-flex items-center justify-center gap-2 rounded-md bg-foreground px-5 py-2.5 text-sm font-semibold text-background hover:opacity-90${mc("press")}`}
             >
               <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Call {primaryPhone.display}
+              {/* Unset label = the same two text children as before ("Call ", number), so the HTML is unchanged. */}
+              {page.callButtonLabel ?? "Call "}{page.callButtonLabel ? null : primaryPhone.display}
             </a>
             <a
               href={whatsappUrl}
@@ -337,26 +513,39 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
               className={`inline-flex items-center justify-center gap-2 rounded-md bg-[#0B7A43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#096436]${mc("press")}`}
             >
               <WhatsAppGlyph className="h-4 w-4 shrink-0" />
-              WhatsApp Us
+              {page.whatsappButtonLabel ?? "WhatsApp Us"}
             </a>
           </div>
         )}
 
-        <h2 className={`${h2}${mc("reveal")}`}>{page.whyHeading}</h2>
-        <p className={`${p}${mc("reveal")}`}>{page.whyIntro}</p>
-        {/* An empty `whyBullets` (a section carried by `whyTable`) renders no list. */}
-        {page.whyBullets.length > 0 && (
-          <ul className={`list-disc pl-6${mc("reveal-stagger")}`}>
-            {page.whyBullets.map((b) => (
-              <li key={b.title ?? b.text} className={li}>
-                {b.title && <><strong className="text-foreground">{b.title}:</strong> </>}{b.text}
-              </li>
-            ))}
-          </ul>
+        {/* Optional extra sections placed straight after the intro (`placement: "afterIntro"`). */}
+        {page.extraSections?.filter((sec) => sec.placement === "afterIntro").map(renderSection)}
+
+        {/* Optional since 2026-11-07 (see CityPage.whyHeading): unset = no section. The fragment adds no
+            markup, so pages that set it render byte-identical HTML. */}
+        {page.whyHeading && (
+          <>
+            <h2 className={`${h2}${mc("reveal")}`}>{page.whyHeading}</h2>
+            <p className={`${p}${mc("reveal")}`}>{page.whyIntro}</p>
+            {/* An empty `whyBullets` (a section carried by `whyTable`) renders no list. */}
+            {page.whyBullets && page.whyBullets.length > 0 && (
+              <ul className={`list-disc pl-6${mc("reveal-stagger")}`}>
+                {page.whyBullets.map((b) => (
+                  <li key={b.title ?? b.text} className={li}>
+                    {b.title && <><strong className="text-foreground">{b.title}:</strong> </>}{b.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {/* Optional table (`whyTable`); unset = no element. */}
+            {page.whyTable && renderTable(page.whyTable)}
+            {page.whyOutro && <p className={`${p} mt-4${mc("reveal")}`}>{page.whyOutro}</p>}
+            {/* Optional contextual links after the outro (`whyLinks`); unset = nothing rendered. */}
+            {page.whyLinks && page.whyLinks.length > 0 && renderLinks(page.whyLinks)}
+            {/* Optional inline-link paragraph after the why outro (`whyInlineLink`); unset = no element. */}
+            {page.whyInlineLink && renderInlineLink(page.whyInlineLink)}
+          </>
         )}
-        {/* Optional table (`whyTable`); unset = no element. */}
-        {page.whyTable && renderTable(page.whyTable)}
-        {page.whyOutro && <p className={`${p} mt-4${mc("reveal")}`}>{page.whyOutro}</p>}
 
         {/* Feature band — a single editorial plate breaking the longest text run on the page.
             Cropped 3:2 (sources are square, so object-cover keeps the cabin centred and stops a
@@ -387,34 +576,88 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
           </figure>
         )}
 
-        <h2 className={`${h2}${mc("reveal")}`}>{page.solutionsHeading}</h2>
-        <p className={`${p}${mc("reveal")}`}>{page.solutionsIntro}</p>
-        {page.solutions.map((s0, i) => (
-          <section key={s0.title} className={page.motion ? "reveal" : undefined}>
-            <h3 className={h3}>{i + 1}. {s0.title}</h3>
-            <p className={p}>{s0.text}</p>
-            {/* Optional contextual link (`link`, see CityPageListItem); unset = no element. */}
-            {s0.link && (
-              <p className={p}>
-                <Link href={s0.link.href} className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
-                  {s0.link.label}
-                </Link>
-              </p>
-            )}
-          </section>
-        ))}
+        {/* Optional since 2026-11-08 (see CityPage.solutionsHeading): unset = no section. The fragment
+            adds no markup, so pages that set it render the same HTML (only React's generated useId
+            values further down, e.g. in the enquiry form, are numbered differently). */}
+        {page.solutionsHeading && (
+          <>
+            <h2 className={`${h2}${mc("reveal")}`}>{page.solutionsHeading}</h2>
+            {/* Optional since 2026-11-07 (see CityPage.solutionsIntro): unset = no paragraph. */}
+            {page.solutionsIntro && <p className={`${p}${mc("reveal")}`}>{page.solutionsIntro}</p>}
+            {(page.solutions ?? []).map((s0, i) => (
+              <section key={s0.title} className={page.motion ? "reveal" : undefined}>
+                <h3 className={h3}>{i + 1}. {s0.title}</h3>
+                <p className={p}>{s0.text}</p>
+                {/* Optional contextual link (`link`, see CityPageListItem); unset = no element. */}
+                {s0.link && (
+                  <p className={p}>
+                    <Link href={s0.link.href} className="font-medium text-foreground underline underline-offset-4 hover:text-primary">
+                      {s0.link.label}
+                    </Link>
+                  </p>
+                )}
+                {/* Optional checklist (`bullets`, see CityPageListItem): the extra sections' list markup;
+                    unset = no element. */}
+                {s0.bullets && s0.bullets.length > 0 && renderSectionList(s0.bullets)}
+                {/* Optional captioned images (`images`, see CityPageListItem); unset = no element. Two
+                    columns from `sm` up; with an odd count the first image spans both, so no figure is
+                    left alone at half width. Lazy-loaded: these sit far below the fold. */}
+                {s0.images && s0.images.length > 0 && (
+                  <div className={`mb-6 grid gap-4 sm:grid-cols-2${mc("reveal-stagger")}`}>
+                    {s0.images.map((img, j) => {
+                      const wide = j === 0 && s0.images!.length % 2 === 1;
+                      return (
+                        <figure
+                          key={img.src}
+                          className={`overflow-hidden rounded-xl border bg-muted/30${wide ? " sm:col-span-2" : ""}${mc("hover-lift card-glow")}`}
+                        >
+                          <Image
+                            src={img.src}
+                            alt={img.alt}
+                            width={img.width}
+                            height={img.height}
+                            sizes={wide ? "(max-width: 896px) 100vw, 864px" : "(max-width: 640px) 100vw, 424px"}
+                            className="h-auto w-full"
+                            loading="lazy"
+                          />
+                          <figcaption className="border-t px-4 py-2.5 text-sm leading-relaxed text-muted-foreground">
+                            {img.caption}
+                          </figcaption>
+                        </figure>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            ))}
+            {/* Optional table after the solutions (`solutionsTable`); unset = no element. */}
+            {page.solutionsTable && renderTable(page.solutionsTable)}
+            {/* Optional closing paragraph (`solutionsOutro`); unset = no element. */}
+            {page.solutionsOutro && <p className={`${p} mt-4${mc("reveal")}`}>{page.solutionsOutro}</p>}
+          </>
+        )}
 
         {/* Optional extra sections placed after the solutions (`placement: "afterSolutions"`). */}
         {page.extraSections?.filter((sec) => sec.placement === "afterSolutions").map(renderSection)}
 
-        <h2 className={`${h2}${mc("reveal")}`}>{page.featuresHeading}</h2>
-        <p className={`${p}${mc("reveal")}`}>{page.featuresIntro}</p>
-        <ul className={`list-disc pl-6${mc("reveal-stagger")}`}>
-          {page.features.map((f) => (
-            <li key={f} className={li}>{f}</li>
-          ))}
-        </ul>
-        <p className={`${p} mt-4${mc("reveal")}`}><strong className="text-foreground">{page.sizesNote}</strong></p>
+        {/* Optional since 2026-11-08 (see CityPage.featuresHeading): unset = no section; pages that
+            set it render the same HTML, as above. */}
+        {page.featuresHeading && (
+          <>
+            <h2 className={`${h2}${mc("reveal")}`}>{page.featuresHeading}</h2>
+            <p className={`${p}${mc("reveal")}`}>{page.featuresIntro}</p>
+            <ul className={`list-disc pl-6${mc("reveal-stagger")}`}>
+              {(page.features ?? []).map((f) => (
+                <li key={f} className={li}>{f}</li>
+              ))}
+            </ul>
+            <p className={`${p} mt-4${mc("reveal")}`}><strong className="text-foreground">{page.sizesNote}</strong></p>
+            {/* Optional contextual links after the sizes note (`featuresLinks`); unset = nothing rendered. */}
+            {page.featuresLinks && page.featuresLinks.length > 0 && renderLinks(page.featuresLinks)}
+            {/* Optional inline-link paragraph after those links (`featuresInlineLink`); unset = no element. */}
+            {page.featuresInlineLink && renderInlineLink(page.featuresInlineLink)}
+          </>
+        )}
 
         {/* gallery — every angle of the cabin, lazy-loaded. Columns follow the item count so a
             1- or 2-image gallery fills the row instead of sitting stranded at a third width. */}
@@ -462,44 +705,54 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
           </>
         )}
 
-        <h2 className={`${h2}${mc("reveal")}`}>{page.customHeading}</h2>
-        {page.interiorImage && (
-          <figure className={`mb-4 mt-2 overflow-hidden rounded-2xl border bg-muted/30${mc("reveal-scale group")}`}>
-            <Image
-              src={page.interiorImage.src}
-              alt={page.interiorImage.alt}
-              width={page.interiorImage.width}
-              height={page.interiorImage.height}
-              sizes={
-                interiorNarrow
-                  ? `(max-width: ${page.interiorImage.width}px) 100vw, ${page.interiorImage.width}px`
-                  : "(max-width: 896px) 100vw, 896px"
-              }
-              className={`mx-auto h-auto w-full max-w-2xl${
-                interiorNarrow ? "" : mc("transition-transform duration-700 ease-out group-hover:scale-[1.03]")
-              }`}
-              style={interiorNarrow ? { maxWidth: page.interiorImage.width } : undefined}
-              loading="lazy"
-            />
-            {/* Optional visible caption, e.g. marking a render as illustrative. Unset = no element. */}
-            {page.interiorImage.caption && (
-              <figcaption className="border-t px-4 py-2.5 text-center text-sm leading-relaxed text-muted-foreground">
-                {page.interiorImage.caption}
-              </figcaption>
+        {/* Optional since 2026-11-07 (see CityPage.customHeading): unset = no section, and no interior
+            image, which belongs to it. */}
+        {page.customHeading && (
+          <>
+            <h2 className={`${h2}${mc("reveal")}`}>{page.customHeading}</h2>
+            {page.interiorImage && (
+              <figure className={`mb-4 mt-2 overflow-hidden rounded-2xl border bg-muted/30${mc("reveal-scale group")}`}>
+                <Image
+                  src={page.interiorImage.src}
+                  alt={page.interiorImage.alt}
+                  width={page.interiorImage.width}
+                  height={page.interiorImage.height}
+                  sizes={
+                    interiorNarrow
+                      ? `(max-width: ${page.interiorImage.width}px) 100vw, ${page.interiorImage.width}px`
+                      : "(max-width: 896px) 100vw, 896px"
+                  }
+                  className={`mx-auto h-auto w-full max-w-2xl${
+                    interiorNarrow ? "" : mc("transition-transform duration-700 ease-out group-hover:scale-[1.03]")
+                  }`}
+                  style={interiorNarrow ? { maxWidth: page.interiorImage.width } : undefined}
+                  loading="lazy"
+                />
+                {/* Optional visible caption, e.g. marking a render as illustrative. Unset = no element. */}
+                {page.interiorImage.caption && (
+                  <figcaption className="border-t px-4 py-2.5 text-center text-sm leading-relaxed text-muted-foreground">
+                    {page.interiorImage.caption}
+                  </figcaption>
+                )}
+              </figure>
             )}
-          </figure>
+            <p className={`${p}${mc("reveal")}`}>{page.customIntro}</p>
+            {/* An empty `customBullets` (a prose section, first used by Shipping & Storage Containers in
+                Bellandur) renders no list; every other page has bullets, so its HTML is unchanged. */}
+            {(page.customBullets ?? []).length > 0 && (
+              <ul className={`list-disc pl-6${mc("reveal-stagger")}`}>
+                {(page.customBullets ?? []).map((b) => (
+                  <li key={b.title ?? b.text} className={li}>
+                    {b.title && <><strong className="text-foreground">{b.title}</strong> — </>}{b.text}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className={`${p}${mc("reveal")}`}>{page.customOutro}</p>
+            {/* Optional contextual links after the outro (`customLinks`); unset = nothing rendered. */}
+            {page.customLinks && page.customLinks.length > 0 && renderLinks(page.customLinks)}
+          </>
         )}
-        <p className={`${p}${mc("reveal")}`}>{page.customIntro}</p>
-        <ul className={`list-disc pl-6${mc("reveal-stagger")}`}>
-          {page.customBullets.map((b) => (
-            <li key={b.title ?? b.text} className={li}>
-              {b.title && <><strong className="text-foreground">{b.title}</strong> — </>}{b.text}
-            </li>
-          ))}
-        </ul>
-        <p className={`${p}${mc("reveal")}`}>{page.customOutro}</p>
-        {/* Optional contextual links after the outro (`customLinks`); unset = nothing rendered. */}
-        {page.customLinks && page.customLinks.length > 0 && renderLinks(page.customLinks)}
 
         {/* Optional since 2026-10-21 (see CityPage.whyUsHeading): unset = no section. */}
         {page.whyUsHeading && (
@@ -518,23 +771,41 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
 
         <h2 className={`${h2}${mc("reveal")}`}>{page.areasHeading}</h2>
         <p className={`${p}${mc("reveal")}`}>{page.areasText}</p>
+        {/* Optional inline-link paragraph after the areas text (`areasInlineLink`); unset = no element. */}
+        {page.areasInlineLink && renderInlineLink(page.areasInlineLink)}
+        {/* Optional further inline-link paragraphs (`areasInlineLinks`); unset = nothing rendered. */}
+        {page.areasInlineLinks?.map((il) => renderInlineLink(il))}
+        {/* Optional contextual links after the areas text (`areasLinks`); unset = nothing rendered. */}
+        {page.areasLinks && page.areasLinks.length > 0 && renderLinks(page.areasLinks)}
 
-        <h2 className={`${h2}${mc("reveal")}`}>{page.howHeading}</h2>
-        {/* Optional lead-in / closing paragraphs (`howIntro`, `howOutro`); unset = no element. A step
-            with an empty `text` (an owner list of titles only) renders its title alone. */}
-        {page.howIntro && <p className={`${p}${mc("reveal")}`}>{page.howIntro}</p>}
-        <ol className={`list-decimal pl-6${mc("reveal-stagger")}`}>
-          {page.howSteps.map((s0) => (
-            <li key={s0.title} className={li}>
-              <strong className="text-foreground">{s0.title}</strong>{s0.text ? <> — {s0.text}</> : null}
-            </li>
-          ))}
-        </ol>
-        {page.howOutro && <p className={`${p} mt-4${mc("reveal")}`}>{page.howOutro}</p>}
+        {/* Optional since 2026-11-07 (see CityPage.howHeading): unset = no section. */}
+        {page.howHeading && (
+          <>
+            <h2 className={`${h2}${mc("reveal")}`}>{page.howHeading}</h2>
+            {/* Optional lead-in / closing paragraphs (`howIntro`, `howOutro`); unset = no element. A step
+                with an empty `text` (an owner list of titles only) renders its title alone. */}
+            {page.howIntro && <p className={`${p}${mc("reveal")}`}>{page.howIntro}</p>}
+            <ol className={`list-decimal pl-6${mc("reveal-stagger")}`}>
+              {(page.howSteps ?? []).map((s0) => (
+                <li key={s0.title} className={li}>
+                  <strong className="text-foreground">{s0.title}</strong>{s0.text ? <> — {s0.text}</> : null}
+                </li>
+              ))}
+            </ol>
+            {page.howOutro && <p className={`${p} mt-4${mc("reveal")}`}>{page.howOutro}</p>}
+            {/* Optional contextual links after the steps (`howLinks`); unset = nothing rendered. */}
+            {page.howLinks && page.howLinks.length > 0 && renderLinks(page.howLinks)}
+          </>
+        )}
 
         {/* Optional extra sections (`extraSections`) without a `placement`: rendered here, after the
             "how" steps, as on every earlier page; unset = nothing rendered. */}
         {page.extraSections?.filter((sec) => !sec.placement).map(renderSection)}
+
+        {/* One contextual link up to the page's main product page (src/data/cityMainProductLinks.ts),
+            only for a mapped family whose main product the page does not already link; every other
+            page renders nothing here and is byte-identical to before. */}
+        {mainProductLink && renderInlineLink(mainProductLink)}
 
         <h2 className={`${h2}${mc("reveal")}`}>Frequently Asked Questions (FAQs)</h2>
         {page.faqs.map((f, i) => (
@@ -565,7 +836,9 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
                   className={`inline-flex items-center justify-center gap-2 rounded-md bg-foreground px-5 py-2.5 text-sm font-semibold text-background hover:opacity-90${mc("press")}`}
                 >
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  Call {primaryPhone.display}
+                  {/* Optional owner labels (`callButtonLabel` / `whatsappButtonLabel`). Unset = the same two text
+                      children as before ("Call ", number), so the HTML is unchanged. */}
+                  {page.callButtonLabel ?? "Call "}{page.callButtonLabel ? null : primaryPhone.display}
                 </a>
                 <a
                   href={whatsappUrl}
@@ -574,7 +847,7 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
                   className={`inline-flex items-center justify-center gap-2 rounded-md bg-[#0B7A43] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#096436]${mc("press")}`}
                 >
                   <WhatsAppGlyph className="h-4 w-4 shrink-0" />
-                  WhatsApp Us
+                  {page.whatsappButtonLabel ?? "WhatsApp Us"}
                 </a>
               </>
             )}
@@ -662,7 +935,18 @@ export default async function CityLandingPage({ params }: { params: Promise<{ sl
             location pages (3–4 each). Renders nothing on every other page. */}
         <ShippingContainerNearbyBlock
           slug={page.slug}
-          existingHrefs={(page.relatedLinks ?? []).map((l) => l.href)}
+          /* `areasLinks` and `areasInlineLink` hrefs are skipped too, so a sibling the areas section already
+             links is not repeated; with `nearbySkipsBodyLinks` set, so are the siblings linked anywhere in the
+             body. (No shipping page set `areasInlineLink` before Koramangala's HSR Layout link of 2026-11-16,
+             so every other page's nearby block is unchanged.) The same goes for `areasInlineLinks`, first set
+             by JP Nagar's Kanakapura Road link. */
+          existingHrefs={[
+            ...(page.relatedLinks ?? []),
+            ...(page.areasLinks ?? []),
+            ...(page.areasInlineLink ? [page.areasInlineLink.link] : []),
+            ...(page.areasInlineLinks ?? []).map((il) => il.link),
+            ...(page.nearbySkipsBodyLinks ? bodyLinks(page) : []),
+          ].map((l) => l.href)}
           motion={page.motion}
         />
 

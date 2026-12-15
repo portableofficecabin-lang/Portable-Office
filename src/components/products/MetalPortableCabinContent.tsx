@@ -121,7 +121,6 @@ const SPEC: [string, string][] = [
   ["Windows", "Aluminium sliding 3 × 4 ft, tinted glass"],
   ["Electricals", "Concealed wiring, MCB board, LED lights, 6–10 points per 200 sq ft"],
   ["Lifting", "Four lifting lugs, crane and hydra ready"],
-  ["Service life", "15–20+ years; longer with GI or PPGI"],
 ];
 
 const SIZES: { size: string; area: string; use: string; priced?: boolean }[] = [
@@ -142,8 +141,9 @@ const APPLICATIONS = [
 ];
 
 const RELATED = [
-  { href: "/products/steel-portable-cabin", label: "Steel Portable Cabin", note: "Our standard insulated steel build" },
-  { href: "/products/ms-portable-cabin", label: "MS Portable Cabin", note: "Mild steel, ready to order online" },
+  // Steel and MS Portable Cabin are one product with one page since 2026-12-08 (the Steel URL 301s
+  // to MS; src/data/redirectedProducts.ts), so they share one entry here.
+  { href: "/products/ms-portable-cabin", label: "MS (Steel) Portable Cabin", note: "Mild steel, ready to order online" },
   { href: "/products/steel-portable-office-container", label: "Steel Office Container", note: "Container-grade, stackable" },
   { href: "/products/guard-security-cabin", label: "Guard Security Cabin", note: "Compact gate and checkpoint cabins" },
 ];
@@ -428,7 +428,7 @@ export function MetalPortableCabinContent() {
               Both sit on the same steel frame. A PUF cabin uses foam sandwich panels instead of a
               metal skin with insulation behind it, so it holds air conditioning better. Choose PUF
               for all-day AC; choose metal for value, easy repair and rough sites. Our{" "}
-              <Link href="/products/portable-cabin/materials-ms-vs-puf" className="font-medium text-accent underline-offset-4 hover:underline">
+              <Link href="/guides/portable-cabin-materials-ms-vs-puf" className="font-medium text-accent underline-offset-4 hover:underline">
                 MS sheet vs PUF panel comparison
               </Link>{" "}
               goes through it properly.
@@ -546,7 +546,7 @@ export function MetalPortableCabinContent() {
           </a>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">
-          Monday to Saturday, 7 AM to 10 PM. ISO 9001:2015 certified and MSME registered, with
+          Monday to Saturday, 7 AM to 10 PM. MSME registered, with
           manufacturing at our Tamil Nadu factory in Kamandoddi, near Hosur, and a Bangalore office
           in Electronic City.
         </p>
