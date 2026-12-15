@@ -12,7 +12,7 @@ import {
   Users, BookmarkPlus, Truck, X, Check, ChevronsUpDown, ArrowUp, ArrowDown, UploadCloud,
 } from "lucide-react";
 import jsPDF from "jspdf";
-import { addLegalFooter } from "@/lib/pdfFooter";
+import { addLegalFooter, legalFooterTop } from "@/lib/pdfFooter";
 import QRCode from "qrcode";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -3904,22 +3904,28 @@ function QuotationPreview({ quotation, numberConfirmed, saving, onBack, onEdit, 
         y += blockH + 2;
       }
 
+      // Company footer (email / phone / website / GST), last page only: placed just above the
+      // IT Act legal footer that addLegalFooter() prints at the bottom of every page, so the two
+      // never overlap. The disclaimer below is the last thing on the last page and ends above it.
+      const footerContactY = legalFooterTop(doc) - 2.5; // baseline of "phone | website | GST"
+      const footerEmailY = footerContactY - 3.5;
+      const footerRuleY = footerEmailY - 4;
+
       // Signature block removed. The seal image, "Authorized Signatory" line and the
       // "Approved By" stamp were dropped per request; only the computer-generated-document
       // disclaimer remains so the quote still states it is valid without a physical signature.
-      if (y + 12 > 285) { doc.addPage(); y = 210; }
+      if (y + 6 > footerRuleY - 3) { doc.addPage(); y = 210; }
       doc.setFont("helvetica", "italic"); doc.setFontSize(7); doc.setTextColor(100);
       doc.text("This is a computer-generated document. No physical signature or seal is required.", W / 2, y + 6, { align: "center" });
       doc.setTextColor(0);
 
 
       // Footer
-      const ph = doc.internal.pageSize.height;
-      doc.setDrawColor(232, 130, 38); doc.setLineWidth(0.4); doc.line(M, ph - 12, W - M, ph - 12);
+      doc.setDrawColor(232, 130, 38); doc.setLineWidth(0.4); doc.line(M, footerRuleY, W - M, footerRuleY);
       doc.setFontSize(6.8); doc.setTextColor(100); doc.setFont("helvetica", "normal");
-      doc.text(`Email: ${COMPANY.email}`, W / 2, ph - 8, { align: "center" });
+      doc.text(`Email: ${COMPANY.email}`, W / 2, footerEmailY, { align: "center" });
       doc.setFontSize(7);
-      doc.text(`${COMPANY.phone}  |  ${COMPANY.website}  |  GST: ${COMPANY.gst}`, W / 2, ph - 4.5, { align: "center" });
+      doc.text(`${COMPANY.phone}  |  ${COMPANY.website}  |  GST: ${COMPANY.gst}`, W / 2, footerContactY, { align: "center" });
 
       // === WATERMARKS (all pages) ===
       try {
