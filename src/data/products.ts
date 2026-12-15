@@ -1241,8 +1241,10 @@ export const products: Product[] = [
     // Compliance row ("BOCW Act, NBC 2016, IS 456/800/875") removed from the listing. No record
     // supports these standards claims (docs/claims/sitewide-claims-2026-11-26.md, E10). Spec rows
     // are submitted to Google as product highlights and details, so an unsupported compliance row
-    // cannot stay there. `features` render on the page only: the BOCW/NBC and BS 476 lines stay
-    // there until the owner sends evidence or approves their removal.
+    // cannot stay there. `features` render on the page only: the BS 476 line stays there until the
+    // owner sends evidence or approves its removal. The "Compliant with BOCW Act and NBC 2016"
+    // feature was removed from the page on 2026-12-15 (owner), with the same wording in the page
+    // content (LabourHutmentsStaffAccommodationContent) and the SEO keywords (productSEO.ts).
     description: "Modular, factory-built labour hutments and staff accommodation for rapid deployment at construction sites, industrial plants, and infrastructure projects. Insulated sandwich panels, modular steel frames, and plug-and-play MEP fittings. G+1/G+2 configurations available.",
     shortDescription: "Prefab worker dormitories & staff housing for construction and industrial projects",
     specifications: [
@@ -1259,7 +1261,6 @@ export const products: Product[] = [
       "Fire-retardant panels (BS 476 Class 1) with concealed FRLS wiring",
       "Cross-ventilation with MS grill windows, mosquito nets, and AC provisions",
       "Complete colony packages: dormitories, canteens, toilets, first-aid centres, security cabins",
-      "Compliant with BOCW Act and NBC 2016",
     ],
     images: ["/images/products/labour-hutments-staff-accommodation-1.webp"], // = feed image (see productImages.ts)
     price: 250000,

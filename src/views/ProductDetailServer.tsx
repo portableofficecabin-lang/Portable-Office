@@ -30,6 +30,7 @@ import {
 import { getProductApplication } from "@/data/productApplications";
 import { getCommerce, hasGenuineSalePrice, isPurchasable, offerProductIdFor } from "@/data/productCommerce";
 import { brandRowLabel } from "@/data/productIdentifiers";
+import { templateMaterialRow } from "@/data/productMaterialRow";
 import { builtUpAreaSqFt, getFamilyBySlug, publishedVariants } from "@/data/productFamilies";
 import { ProductSizeSelector } from "@/components/products/ProductSizeSelector";
 import { generateProductGroupSchema, productGroupNodeId, variantUrl } from "@/lib/seo/productGroupSchema";
@@ -188,9 +189,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * cast in place, which is why they are gated on this flag:
    *   · "Pan-India Delivery · Dispatch 7-15 days + 1-5 days transit" — nothing is dispatched;
    *     the programme is agreed after a site visit and is stated lower down.
-   *   · "Steel Grade: MS CR Sheet / CRCA Sheet — IS 513 & IS 2062 · Corten" — those are sheet
-   *     steel grades for cabin bodies. An RCC frame is reinforcement bar to IS 1786 and concrete
-   *     to IS 456; quoting sheet grades on a house page is a specification error.
+   *   · the "Material" row (a cabin's documented material, productMaterialRow.ts; a shared
+   *     sheet-steel "Steel Grade" row until 2026-12-15) — an RCC frame is reinforcement bar to
+   *     IS 1786 and concrete to IS 456, so this page states its structure in its own row instead.
    *   · the "Application" row, which fell through to the generic "Site offices, accommodation,
    *     storage & modular building solutions across India" (now given a real home-construction
    *     entry in productApplications.ts as well).
@@ -204,7 +205,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * claims written for standard cabins are withheld:
    *   · "Pan-India Delivery · Dispatch 7-15 days + 1-5 days transit" — the build time depends on
    *     the format; the firm timeline comes with the quotation (commerce.deliveryDays says so).
-   *   · the "Steel Grade" row — no grade has been confirmed for this build. Its structure is
+   *   · the "Material" row — no grade has been confirmed for this build. Its structure is
    *     described in the product's own specifications instead.
    */
   const isBuiltToBrief = commerce?.kind === "custom";
@@ -341,12 +342,20 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * the Portable Shop Cabin (id 48): its wall, roof and floor materials and its warranty are still
    * "[confirm …]" in the owner's copy (2026-10-18). Two generic template claims would otherwise
    * state an unconfirmed specification for it, so both are withheld on this page only:
-   *   · the "Steel Grade" row (MS CR / CRCA sheet — IS 513 & IS 2062 · Corten);
+   *   · the "Material" row (the product's documented material);
    *   · the Warranty tab of the Shipping & Delivery modal — the policy's structural term depends
    *     on the cabin's material, so no term can be shown as applying to it.
    * Every other product is unchanged. Remove the slug once the owner confirms the build.
    */
   const hasUnconfirmedBuildSpec = slug === "portable-shop-cabin";
+
+  /**
+   * The "Material" row's value: this product's documented material (commerce `material`, verbatim),
+   * or null where it has none or where it names a steel grade nothing on record verifies. Owner,
+   * 2026-12-15: replaces the shared "Steel Grade" row, which stated IS 513 & IS 2062 and Corten on
+   * every page (productMaterialRow.ts).
+   */
+  const documentedMaterial = templateMaterialRow(commerce);
 
   /* FALLBACK image alt/title, used only for gallery images that have no caption of their own
    * in productImageCaptions.
@@ -551,7 +560,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 </p>
               )}
 
-              {/* Brand, Application & Steel Grade — shown on all product pages. A resold second-hand
+              {/* Brand, Application & Material — shown on all product pages. A resold second-hand
                   unit we did not build says "Sold by" instead of "Brand" (productIdentifiers.ts). */}
               <div className="border border-border/60 rounded-xl p-4 mb-6 bg-card/50">
                 <dl className="space-y-3 text-sm">
@@ -563,10 +572,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                     <dt className="font-semibold text-foreground sm:w-32 shrink-0">Application</dt>
                     <dd className="text-muted-foreground">{getProductApplication(product.categorySlug, slug)}</dd>
                   </div>
-                  {/* Sheet-steel grades for a fabricated cabin body. Meaningless — and wrong —
-                      on a cast-in-place RCC house, so it is replaced there by the structural
-                      standards that actually govern the work. Withheld entirely where the owner
-                      has not confirmed the build (hasUnconfirmedBuildSpec). */}
+                  {/* The product's documented material (documentedMaterial above). On a cast-in-place
+                      RCC house it is replaced by the structural row that governs the work. Withheld
+                      where the owner has not confirmed the build (hasUnconfirmedBuildSpec), on a
+                      built-to-brief project, and where the material names an unverified grade. */}
                   {hasUnconfirmedBuildSpec ? null : isOnSiteService ? (
                     <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 border-t border-border/40 pt-3">
                       <dt className="font-semibold text-foreground sm:w-32 shrink-0">Structure</dt>
@@ -575,12 +584,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                         IS 2185. Grades are fixed in your written specification.
                       </dd>
                     </div>
-                  ) : isBuiltToBrief ? null : (
+                  ) : isBuiltToBrief || !documentedMaterial ? null : (
                     <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 border-t border-border/40 pt-3">
-                      <dt className="font-semibold text-foreground sm:w-32 shrink-0">Steel Grade</dt>
-                      <dd className="text-muted-foreground">
-                        MS CR Sheet / CRCA Sheet — IS 513 &amp; IS 2062 · Corten
-                      </dd>
+                      <dt className="font-semibold text-foreground sm:w-32 shrink-0">Material</dt>
+                      <dd className="text-muted-foreground">{documentedMaterial}</dd>
                     </div>
                   )}
                   <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3 border-t border-border/40 pt-3">

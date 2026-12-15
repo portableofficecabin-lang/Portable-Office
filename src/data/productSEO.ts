@@ -202,7 +202,9 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "22": {
     title: "Prefab Labour Hutments & Staff Housing",
     description: "Prefabricated labour hutments & staff accommodation in India. Modular G+1/G+2 colonies for 50–500 workers. Call us today!",
-    keywords: "prefabricated labour hutments, staff accommodation, labour colony, worker housing India, prefab labour camp, modular staff quarters, construction worker accommodation, BOCW compliant housing",
+    // "BOCW compliant housing" removed 2026-12-15 (owner): no record supports the compliance claim, and
+    // these keywords are published in the meta keywords and the Product JSON-LD "keywords".
+    keywords: "prefabricated labour hutments, staff accommodation, labour colony, worker housing India, prefab labour camp, modular staff quarters, construction worker accommodation",
   },
   // Prefab Porta Cabin
   "23": {
