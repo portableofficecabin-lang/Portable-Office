@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { PRODUCT_BUYER_GUIDES, BUYER_GUIDE_CREDENTIALS, type GuideParagraph } from "./productBuyerGuides";
+import { PRODUCT_BUYER_GUIDES, BUYER_GUIDE_CREDENTIALS, type GuideBullet, type GuideParagraph } from "./productBuyerGuides";
 import { products, getProductDetailPath, categories } from "./products";
 import { getCommerce } from "./productCommerce";
 
@@ -11,16 +11,31 @@ import { getCommerce } from "./productCommerce";
  */
 
 const paraText = (p: GuideParagraph) => (typeof p === "string" ? p : `${p.before} ${p.link.label}${p.after}`);
+const bulletText = (b: GuideBullet) => (typeof b === "string" ? b : `${b.lead} ${b.text}`);
 
 function allText(): { productId: string; text: string }[] {
   return PRODUCT_BUYER_GUIDES.flatMap((g) => [
-    ...g.sections.flatMap((s) => [s.heading, ...(s.paragraphs ?? []).map(paraText), ...(s.bullets ?? [])]),
+    ...g.sections.flatMap((s) => [
+      s.heading,
+      ...(s.table ? [...s.table.columns, ...s.table.rows.flat()] : []),
+      ...(s.paragraphs ?? []).map(paraText),
+      ...(s.bullets ?? []).map(bulletText),
+    ]),
     g.faqHeading,
     ...g.faqs.flatMap((f) => [f.question, f.answer]),
+    ...(g.images ? [g.images.heading] : []),
     g.quote.heading,
     g.quote.text,
   ].map((text) => ({ productId: g.productId, text })));
 }
+
+/**
+ * Guides that carry the owner's own page copy word for word, exempt from the five-section /
+ * five-FAQ floor below because the owner wrote their length (owner, 2026-12-15: "Replace only the
+ * surrounding prose and FAQs"). Their exact headings and questions are pinned in their own test
+ * (bunkhouse40ftOwnerCopy.test.ts), so the copy cannot shrink further unnoticed.
+ */
+const OWNER_COPY_GUIDES = new Set(["7"]);
 
 const STATIC_ROUTES = new Set(["/warranty", "/contact"]);
 const productPaths = new Set(products.map((p) => getProductDetailPath(p)));
@@ -75,14 +90,20 @@ describe("product buyer guides", () => {
   });
 
   it("headings and FAQ questions are unique across guides (no templated copy)", () => {
-    const headings = PRODUCT_BUYER_GUIDES.flatMap((g) => [...g.sections.map((s) => s.heading), g.faqHeading, g.quote.heading]);
+    const headings = PRODUCT_BUYER_GUIDES.flatMap((g) => [
+      ...g.sections.map((s) => s.heading),
+      g.faqHeading,
+      ...(g.images ? [g.images.heading] : []),
+      g.quote.heading,
+    ]);
     expect(new Set(headings).size).toBe(headings.length);
     const questions = PRODUCT_BUYER_GUIDES.flatMap((g) => g.faqs.map((f) => f.question));
     expect(new Set(questions).size).toBe(questions.length);
   });
 
-  it("every guide has at least five sections and five FAQs", () => {
+  it("every guide has at least five sections and five FAQs (owner-written copy excepted)", () => {
     for (const g of PRODUCT_BUYER_GUIDES) {
+      if (OWNER_COPY_GUIDES.has(g.productId)) continue;
       expect(g.sections.length).toBeGreaterThanOrEqual(5);
       expect(g.faqs.length).toBeGreaterThanOrEqual(5);
     }
