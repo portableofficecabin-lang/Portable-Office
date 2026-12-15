@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: "How quickly can a container be delivered and set up in Peenya?",
-    a: `The container bought online is dispatched within 7–15 working days of order confirmation from our Tamil Nadu factory near Hosur — roughly 40 km from Bengaluru — and reaches Peenya via the Outer Ring Road and Tumkur Road in ${peenyaTransit}. ${peenyaTransport}, and checkout shows the delivery estimate for your PIN code before you pay. Unloading and placing it on your site is the optional ${installationLabel} you can add at checkout. Electrical connections and AC for a container office are set out in a written quotation.`
+    a: `The container bought online is dispatched within 7–10 working days of order confirmation from our Tamil Nadu factory near Hosur — roughly 40 km from Bengaluru — and reaches Peenya via the Outer Ring Road and Tumkur Road in ${peenyaTransit}. ${peenyaTransport}, and checkout shows the delivery estimate for your PIN code before you pay. Unloading and placing it on your site is the optional ${installationLabel} you can add at checkout. Electrical connections and AC for a container office are set out in a written quotation.`
   },
   {
     q: "What is the price of a shipping container in Peenya?",
@@ -361,7 +361,7 @@ export function ShippingContainerPeenyaContent() {
             <li>{peenyaTransport}, {peenyaTransit} on the road after dispatch</li>
             <li>Trailers for 40 ft containers, multi-axle trucks for 20 ft units</li>
             <li>Unloading and positioning on your site are the optional {installationLabel} at checkout, which includes crane or hydra charges for a standard single-unit placement; a non-standard placement is quoted in writing before you pay</li>
-            <li>Units bought online dispatched within 7–15 working days; custom builds per written quotation</li>
+            <li>Units bought online dispatched within 7–10 working days; custom builds per written quotation</li>
             <li>Coordination with factory management for gate permissions and placement within tight internal roads</li>
           </ul>
         </div>

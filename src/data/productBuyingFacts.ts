@@ -28,5 +28,5 @@ export const DELIVERY_SENTENCES = `${FREE_DELIVERY_LINE}. ${OTHER_ZONES_LINE}.`;
 /** "on-site installation & positioning" — the optional checkout line, by name only. */
 export const INSTALLATION_NAME = INSTALLATION.label.toLowerCase();
 
-/** "7–15 working days" — dispatch after an online order. */
+/** "7–10 working days" — dispatch after an online order. */
 export const DISPATCH_WINDOW_TEXT = `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`;

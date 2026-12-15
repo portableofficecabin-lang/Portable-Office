@@ -242,7 +242,7 @@ export function PrefabricatedPortableCabinContent() {
         <SectionHeading id="process" icon={ClipboardCheck}>How Your Cabin Is Built</SectionHeading>
         {/* A numbered sequence because each step depends on the one before it. The per-step "Day"
             ranges were removed (2026-10-19): they had no stated unit and ran to day 21, past the
-            confirmed 7–15 working-day dispatch window, which is stated once instead. */}
+            confirmed 7–10 working-day dispatch window, which is stated once instead. */}
         <p className="text-muted-foreground leading-relaxed mb-5">
           {`All six steps happen in our factory, and the cabin is dispatched within ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days of order confirmation.`}
         </p>

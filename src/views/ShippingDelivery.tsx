@@ -121,7 +121,7 @@ export default function ShippingDeliveryPage() {
 
             <InfoCard icon={Clock} title="Delivery Timelines" index={1}>
               <ul className="space-y-3">
-                <Bullet><strong>Manufacturing &amp; dispatch:</strong> {DISPATCH_WORKING_DAYS.min} – {DISPATCH_WORKING_DAYS.max} working days after order confirmation and payment. Larger or fully customised projects take longer — see Manufacturing &amp; Lead Time below.</Bullet>
+                <Bullet><strong>Manufacturing &amp; dispatch:</strong> {DISPATCH_WORKING_DAYS.min} – {DISPATCH_WORKING_DAYS.max} working days (Monday to Saturday) after order confirmation and payment. Larger or fully customised projects take longer — see Manufacturing &amp; Lead Time below.</Bullet>
                 <Bullet><strong>Transit:</strong> additional, and it varies by zone — see the zone table below for the window that applies to your area.</Bullet>
                 <Bullet><strong>Express delivery:</strong> not a checkout option — ask our team before you order (see below).</Bullet>
                 <Bullet>Ask our team for shipment status updates once your order is dispatched.</Bullet>

@@ -297,7 +297,7 @@ export const products: Product[] = [
       { label: "Add-ons", value: "Washroom, pantry, deck/pergola, security cabin, CCTV & networking" },
     ],
     features: [
-      "Fabricated off-site and delivered finished — units bought online are dispatched within 7–15 working days; custom builds follow your written quotation",
+      "Fabricated off-site and delivered finished — units bought online are dispatched within 7–10 working days; custom builds follow your written quotation",
       "Insulated panels, canopy roof and split AC as standard — cool the moment buyers enter",
       "Finished like an interior: false ceiling, tiled floor, glass manager cabin, display walls",
       "Exterior painted or vinyl-wrapped in your project branding, end to end",
@@ -623,10 +623,8 @@ export const products: Product[] = [
     ],
     features: [
       "Optional on-site installation, added at checkout",
-      "30–40% cheaper than traditional construction",
       "Easy relocation between project sites",
       "Thermal insulation for Indian climate",
-      "70–80% less construction waste",
       "Fully customizable layouts and finishes",
     ],
     // Four of the five are EDITED renders (owner, 2026-12-02): the lettering on a third-party-style
@@ -670,8 +668,7 @@ export const products: Product[] = [
       { label: "Windows", value: "Powder-coated aluminium or uPVC with glass" },
     ],
     features: [
-      "Dispatched within 7–15 working days of order confirmation",
-      "20–30% more economical than traditional construction",
+      "Dispatched within 7–10 working days of order confirmation",
       "Fully relocatable across project sites",
       "Reusable across multiple project cycles",
       "Integrates solar panels, LED & energy-efficient systems",
@@ -836,8 +833,8 @@ export const products: Product[] = [
       { label: "Electricals", value: "6–10 points per 200 sq ft, concealed wiring, MCB board, LED lights, modular switches" },
       { label: "Paint System", value: "Epoxy zinc phosphate primer + PU topcoat, in the colour of your choice" },
       { label: "Standard Sizes Built", value: "10 × 8, 20 × 8, 20 × 10, 30 × 10 and 40 × 10 ft" },
-      // Labelled door-to-door on purpose: the template renders a "Dispatch: Within 7–15 working
-      // days" chip from DISPATCH_WORKING_DAYS, and JSON-LD handlingTime carries the same 7–15. An
+      // Labelled door-to-door on purpose: the template renders a "Dispatch: Within 7–10 working
+      // days" chip from DISPATCH_WORKING_DAYS, and JSON-LD handlingTime carries the same 7–10. An
       // unqualified "Lead Time" beside it read as a contradiction; door-to-door is dispatch + transit.
       { label: "Door-to-Door Lead Time", value: DOOR_TO_DOOR_LEAD_TIME },
     ],
@@ -1131,7 +1128,6 @@ export const products: Product[] = [
       "Multiple layout options — partitioned, open, or multi-room",
       "Double-wall construction with vapor barrier protection",
       "Stackable for multi-story configurations",
-      "Up to 60% cheaper than traditional construction",
     ],
     /* FIRST real image for this SKU (2026-09-05). It was ["/placeholder.svg"], so the
      * Merchant feed had been borrowing the SIBLING product's photo
@@ -1216,7 +1212,6 @@ export const products: Product[] = [
       { label: "Installation", value: "Optional — added at checkout" },
     ],
     features: [
-      "40–60% lower project cost than conventional site-built office space",
       "Ready for occupancy with electrical fittings and insulation",
       "Relocatable across multiple projects with crane handling points",
       "Suitable for site offices, school admin blocks, factory cabins, and public-sector field offices",
@@ -1254,9 +1249,8 @@ export const products: Product[] = [
       { label: "Installation", value: "Optional — on-site time depends on the number of units, the layout and site readiness" },
     ],
     features: [
-      "20–30% cheaper than traditional RCC/brick construction with 80% material recovery on relocation",
       "A G+1 colony for 100–300 workers needs far less time on site than traditional construction",
-      "Fire-retardant panels (BS 476 Class 1) with concealed FRLS wiring",
+      "Fire-retardant panel options with concealed FRLS wiring",
       "Cross-ventilation with MS grill windows, mosquito nets, and AC provisions",
       "Complete colony packages: dormitories, canteens, toilets, first-aid centres, security cabins",
       "Compliant with BOCW Act and NBC 2016",
@@ -1348,7 +1342,7 @@ export const products: Product[] = [
     ],
     features: [
       "Far less time on site than masonry for a 100-person camp",
-      "20–35% lifecycle savings through reusability across 3–10 projects",
+      "Reusable across projects — relocate the hutments to your next site",
       "30–60mm PUF/EPS insulation reduces indoor temperatures by 10–15°C",
       "Pre-planned toilets, bathing areas, water tanks, and septic systems",
       "Cross-ventilation, LED lighting, ceiling fans, and AC provisions",
@@ -1366,12 +1360,12 @@ export const products: Product[] = [
     name: "Cabin Portable",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
-    description: "Complete cabin portable solutions including site offices, worker accommodation, security cabins, portable toilets, and container conversions. MS, GI, FRP, and sandwich panel construction. 40-60% cheaper than RCC construction, delivered across India.",
+    description: "Complete cabin portable solutions including site offices, worker accommodation, security cabins, portable toilets, and container conversions. MS, GI, FRP, and sandwich panel construction.",
     shortDescription: "Complete guide to portable cabins, offices & site solutions – MS, GI, container-based units for construction, industrial & commercial projects across India.",
     specifications: [
       { label: "Structure Types", value: "MS Framed, GI Modular, Container Conversion, Sandwich Panel" },
       { label: "Standard Sizes", value: "4x4 ft to 40x8 ft; G+1 stacked configurations" },
-      { label: "Frame Material", value: "Mild Steel / Galvanized Iron / CORTEN Steel" },
+      { label: "Frame Material", value: "Mild Steel / Galvanized Iron" },
       { label: "Wall Panels", value: "PUF/EPS/Rockwool Sandwich Panels (50-75mm)" },
       { label: "Flooring", value: "Vinyl, Laminated, Chequered Plate, Marine Plywood" },
       { label: "Insulation", value: "PUF/EPS/Rockwool – R-values up to 30" },
@@ -1381,7 +1375,6 @@ export const products: Product[] = [
       { label: "Warranty", value: "As per our published warranty policy (structural cover by material)" },
     ],
     features: [
-      "40-60% cheaper than RCC construction",
       "Optional on-site installation, added at checkout",
       "PUF/EPS/Rockwool insulated panels for climate control",
       "Pre-wired electrical systems with MCBs & LED lighting",
@@ -1424,7 +1417,7 @@ export const products: Product[] = [
       { label: "Window Options", value: "Powder-coated aluminium or UPVC sliding, with grill" },
       { label: "Electrical Options", value: "MCB protection, LED lighting, AC provision" },
       { label: "Other Builds", value: "GI, FRP, ACP and PVC cabins, glass wool or mineral wool insulation, custom layouts" },
-      { label: "Dispatch Time", value: "7–15 working days" },
+      { label: "Dispatch Time", value: "7–10 working days" },
     ],
     features: [
       "MS steel security guard cabin with PUF insulation",
@@ -1433,7 +1426,7 @@ export const products: Product[] = [
       "Custom options: branding and corporate colours, other layouts, GI, FRP, ACP and PVC builds",
       "Police booth, toll booth and container office variants",
       "Transport and optional on-site installation quoted for your delivery location",
-      "Pan-India delivery; dispatched within 7–15 working days",
+      "Pan-India delivery; dispatched within 7–10 working days",
     ],
     /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
      * The front, rear and roof views were supplied by the owner on 2026-12-08; their source files
@@ -1490,7 +1483,7 @@ export const products: Product[] = [
     name: "Steel Portable Office Container",
     category: "Site Office Containers",
     categorySlug: "site-office-containers",
-    description: "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–15 working days; on-site placement depends on site readiness. Reusable across multiple projects.",
+    description: "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–10 working days; on-site placement depends on site readiness. Reusable across multiple projects.",
     shortDescription: "Prefabricated steel office containers — 10 ft to 40 ft with factory-fitted interiors, insulation & rapid deployment",
     specifications: [
       { label: "Frame Material", value: "ISMC / RHS structural steel" },
@@ -1501,7 +1494,7 @@ export const products: Product[] = [
       { label: "Sizes Available", value: "10 ft, 20 ft, 30 ft, 40 ft lengths; 8.5–9.5 ft height" },
       { label: "Weight (20 ft)", value: "2000–2200 kg empty" },
       { label: "Electrical", value: "Factory-fitted copper wiring, MCB panel, 6–12 LEDs, 15A sockets" },
-      { label: "Delivery", value: "Dispatched within 7–15 working days; on-site placement depends on site readiness" },
+      { label: "Delivery", value: "Dispatched within 7–10 working days; on-site placement depends on site readiness" },
     ],
     features: [
       // "— IS 800 compliant" removed 2026-12-04: no record supports it (docs/claims E10).
@@ -1511,7 +1504,6 @@ export const products: Product[] = [
       "1.5-ton split AC provision maintaining 24–28°C indoors",
       "Stackable G+1 and G+2 configurations with staircase",
       "Modular partitions for cabins, meeting rooms, and open-plan layouts",
-      "30–50% cost savings over brick-and-mortar site offices",
       "Reusable across multiple projects",
       "Pre-dispatch quality: ultrasonic weld testing, rain leakage testing",
       "ACP facade and branding customization available",
@@ -1533,7 +1525,7 @@ export const products: Product[] = [
     categorySlug: "cargo-storage-shipping-containers",
     // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
     // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
-    shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–15 working days when bought online.",
+    shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–10 working days when bought online.",
     // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; 12-month warranty on the
     // structure; delivery per the site rule. Once the SKU is fed (held until a verified photo of the unit,
     // merchantFeedPolicy.ts), the description and the first spec rows become the feed's description,
@@ -1545,7 +1537,7 @@ export const products: Product[] = [
       { label: "Warranty", value: "12 months from delivery on the structure (frame, corner posts and rails)" },
       { label: "Material", value: "Corten steel" },
       { label: "Delivery", value: "Transport charged by PIN code at checkout; crane or hydra unloading is an optional checkout line" },
-      { label: "Dispatch Time", value: "7–15 working days (bought online); custom builds per written quotation" },
+      { label: "Dispatch Time", value: "7–10 working days (bought online); custom builds per written quotation" },
     ],
     features: [
       "One used 20 ft × 8 ft × 8 ft 6 in Corten steel container in as-is grade, sold in its current condition",
@@ -1553,7 +1545,7 @@ export const products: Product[] = [
       "Price includes GST: the amount shown is what you pay for the container at checkout",
       "Transport charged by delivery PIN code and shown at checkout before you pay",
       "Crane or hydra unloading and positioning: the optional installation line at checkout; without it, the buyer arranges unloading",
-      "Dispatched within 7–15 working days when bought online",
+      "Dispatched within 7–10 working days when bought online",
       "Fitted offices, cafés, homes and other conversions are quoted separately",
     ],
     /* 2026-12-08 owner decision: the gallery is the four images supplied for #408, in this order:
@@ -1582,14 +1574,14 @@ export const products: Product[] = [
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers in Krishnagiri — storage, site offices, container homes, cafés & labour camps with delivery across Hosur, Rayakottai & Dharmapuri.",
-    description: "Portable Office Cabin manufactures and supplies new and used 20 ft and 40 ft shipping containers in Krishnagiri, Tamil Nadu. From SIPCOT industrial storage to fully fitted container offices and modular homes, we deliver cost-effective solutions with 20–35% savings over conventional construction. Our Tamil Nadu factory near Hosur, backed by our Bangalore office, ensures fast site visits and comprehensive after-sales support across Krishnagiri, Hosur, Rayakottai, Vellore, and Dharmapuri.",
+    description: "Portable Office Cabin manufactures and supplies new and used 20 ft and 40 ft shipping containers in Krishnagiri, Tamil Nadu. From SIPCOT industrial storage to fully fitted container offices and modular homes, we deliver cost-effective solutions. Our Tamil Nadu factory near Hosur, backed by our Bangalore office, ensures fast site visits and comprehensive after-sales support across Krishnagiri, Hosur, Rayakottai, Vellore, and Dharmapuri.",
     specifications: [
       { label: "Sizes Available", value: "10 ft, 20 ft, 40 ft standard & high cube" },
       { label: "Grades", value: "Cargo-worthy, WWT, refurbished, one-trip" },
       { label: "Insulation", value: "PUF panels 50–100 mm" },
       { label: "AC Provision", value: "1.5–2 ton split AC" },
       { label: "Delivery Area", value: "Krishnagiri, Hosur, Rayakottai, Dharmapuri, Vellore" },
-      { label: "Dispatch Time", value: "7–15 working days (bought online); custom builds per written quotation" },
+      { label: "Dispatch Time", value: "7–10 working days (bought online); custom builds per written quotation" },
     ],
     features: [
       "20 ft and 40 ft ISO containers — standard and high cube",
@@ -1602,7 +1594,7 @@ export const products: Product[] = [
       "SIPCOT industrial area coverage in Krishnagiri district",
       "Relocatable via crane and flatbed trailer",
       "Corten steel construction — corrosion-resistant for monsoons",
-      "Dispatched within 7–15 working days when bought online",
+      "Dispatched within 7–10 working days when bought online",
     ],
     images: [],
     price: 150000,
@@ -1618,11 +1610,11 @@ export const products: Product[] = [
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers for SIPCOT industrial estates — storage, site offices, labour colonies & security cabins across Sriperumbudur, Oragadam, Hosur & Gummidipoondi.",
-    description: "Portable Office Cabin manufactures and supplies shipping containers and container-based structures designed specifically for SIPCOT industrial estates across Tamil Nadu. From storage containers and site offices to prefab labour colonies and security cabins, we serve automotive, electronics, FMCG, and engineering companies in Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur, with 7–15 working-day dispatch for units bought online and estate-to-estate relocation support.",
+    description: "Portable Office Cabin manufactures and supplies shipping containers and container-based structures designed specifically for SIPCOT industrial estates across Tamil Nadu. From storage containers and site offices to prefab labour colonies and security cabins, we serve automotive, electronics, FMCG, and engineering companies in Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur, with 7–10 working-day dispatch for units bought online and estate-to-estate relocation support.",
     specifications: [
       { label: "Size", value: "20 ft" },
       { label: "Grade", value: "Refurbished (Industrial)" },
-      { label: "Dispatch Time", value: "7–15 working days (bought online)" },
+      { label: "Dispatch Time", value: "7–10 working days (bought online)" },
     ],
     features: [
       "20 ft and 40 ft ISO containers — standard and high cube",
@@ -1634,7 +1626,7 @@ export const products: Product[] = [
       "Prefab canteens with food-grade surfaces and exhaust systems",
       "Estate-to-estate relocation between Sriperumbudur and Oragadam",
       "Solar-ready roofs and ESG-compliant designs",
-      "Rental packages with transport, installation, and pick-up included",
+      "Rental packages: outbound and return freight are chargeable separately; loading and unloading at your site are your responsibility, factory handling is ours; installation scope is confirmed in your quotation",
       "Customization: partitions, restrooms, data cabling, corporate branding",
     ],
     images: [],
@@ -1650,7 +1642,7 @@ export const products: Product[] = [
     slug: "used-20ft-shipping-container-wind-water-tight", // was "shipping-container-in-chennai" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    shortDescription: "Buy 20 ft & 40 ft shipping containers in Chennai — storage, offices, homes, cafés & labour camps, dispatched within 7–15 working days when bought online.",
+    shortDescription: "Buy 20 ft & 40 ft shipping containers in Chennai — storage, offices, homes, cafés & labour camps, dispatched within 7–10 working days when bought online.",
     description: "Portable Office Cabin supplies new and used shipping containers across Chennai — from Chennai Port and Ennore to OMR, ECR, Sriperumbudur, and Oragadam. We offer sales, rentals, and turnkey modular conversions for container offices, homes, cafés, laboratories, and labour accommodation. With Corten steel construction, marine-grade anti-corrosion coatings, and PUF/Rockwool insulation suited to Chennai's coastal climate, our containers deliver fast deployment, cost savings, and eco-friendly construction.",
     specifications: [
       { label: "Sizes Available", value: "10 ft, 20 ft, 40 ft GP & 40 ft HC" },
@@ -1660,17 +1652,17 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF 50–100mm or Rockwool 80–100 kg/m³" },
       { label: "Anti-Corrosion", value: "SA2.5 sandblasting + marine epoxy 120 microns DFT" },
       { label: "Service Area", value: "Chennai Port, Ennore, Kattupalli, OMR, ECR, Sriperumbudur, Oragadam" },
-      { label: "Dispatch Time", value: "7–15 working days (bought online); fitted builds per written quotation" },
+      { label: "Dispatch Time", value: "7–10 working days (bought online); fitted builds per written quotation" },
     ],
     features: [
       "20 ft, 40 ft GP and 40 ft HC ISO containers — new and used",
-      "Dispatched within 7–15 working days when bought online",
+      "Dispatched within 7–10 working days when bought online",
       "Container offices with PUF insulation, split AC, and modular workstations",
       "Container homes and farm houses along ECR and near Mahabalipuram",
       "Container cafés with SS counters, exhaust hoods, and outdoor seating",
       "Labour colonies with bunk beds, toilets, and communal dining",
       "Corten steel with marine-grade epoxy coatings for coastal salinity",
-      "Monthly rentals with delivery, insurance, and pickup included",
+      "Monthly rentals: outbound and return freight are chargeable separately; loading and unloading at your site are your responsibility, factory handling is ours; installation scope is confirmed in your quotation",
       "Stackable double-storey setups via twistlock corner fittings",
       "CMDA bylaw guidance and temporary structure permit support",
       "Site visits within Chennai for large or complex setups",
@@ -1696,7 +1688,7 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF 50–100mm or Rockwool (0.02 W/mK)" },
       { label: "Anti-Corrosion", value: "Epoxy paint with anti-rust primer" },
       { label: "Service Area", value: "Narsapura, Vemgal, Malur, Hoskote, Kolar, NH-75 corridor" },
-      { label: "Dispatch Time", value: "7–15 working days from our Tamil Nadu factory (bought online)" },
+      { label: "Dispatch Time", value: "7–10 working days from our Tamil Nadu factory (bought online)" },
     ],
     features: [
       "20 ft and 40 ft dry, high cube, reefer, and open-top containers",
@@ -1736,7 +1728,7 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF 50–100mm or Rockwool for office conversions" },
       { label: "Anti-Corrosion", value: "Epoxy paint with anti-rust primer" },
       { label: "Service Area", value: "Peenya 1st–4th Phase, Rajajinagar, Yeshwanthpur, Tumkur Road corridor" },
-      { label: "Dispatch Time", value: "7–15 working days from our Tamil Nadu factory (bought online)" },
+      { label: "Dispatch Time", value: "7–10 working days from our Tamil Nadu factory (bought online)" },
     ],
     features: [
       "This listing is one used, cargo-worthy 20 ft container for raw materials, spares, and finished goods; 40 ft and high-cube units are quoted separately",
@@ -1770,7 +1762,7 @@ export const products: Product[] = [
       { label: "40 ft HC Height", value: "2.896 m (9'6\") — +30.5 cm over standard" },
       { label: "20 ft Internal Volume", value: "~33 m³ (1,172 cu ft)" },
       { label: "40 ft Internal Volume", value: "~67 m³ (2,390 cu ft)" },
-      { label: "Steel Type", value: "Corten (ASTM A588), Mild Steel (IS 2062), Stainless (AISI 304/316L)" },
+      { label: "Steel Type", value: "Corten steel, mild steel or stainless steel" },
       { label: "Floor", value: "28 mm marine-grade plywood over cross-members" },
       { label: "Corner Fittings", value: "ISO 1161, 300-ton lifting capacity" },
       { label: "Stacking", value: "192,000–216,000 kg MSM (9-high on vessels)" },
@@ -1802,7 +1794,7 @@ export const products: Product[] = [
     shortDescription: "Complete guide to cargo container types, ISO specifications, and modular building conversions for Indian buyers.",
     specifications: [
       { label: "Standard Sizes", value: "20 ft GP, 40 ft GP, 40 ft High Cube" },
-      { label: "Material", value: "Corten Steel (ASTM A588), Mild Steel (IS 2062), Stainless Steel (AISI 304/316L)" },
+      { label: "Material", value: "Corten steel, mild steel or stainless steel" },
       { label: "20 ft Payload", value: "28–29 tonnes" },
       { label: "40 ft Payload", value: "26–27 tonnes" },
       { label: "40 ft HC Internal Height", value: "2.90 m (9 ft 6 in)" },
@@ -1811,7 +1803,7 @@ export const products: Product[] = [
       { label: "Conversion Options", value: "Offices, homes, cafés, labour colonies, security cabins" },
     ],
     features: [
-      "ISO-grade corten steel structure with corrugated wall panels for maximum durability",
+      "Corten steel structure with corrugated wall panels for maximum durability",
       "Available in GP, High Cube, flat rack, open top, reefer, and tank configurations",
       "Fully convertible to modular offices, container homes, cafés, and labour colonies",
       "20 ft and 40 ft sizes with High Cube option for extra volume",
@@ -1894,7 +1886,6 @@ export const products: Product[] = [
       "Corten weathering steel construction with self-passivating rust patina",
       "Available as dry storage, high cube, reefer, open top, flat rack, and tank configurations",
       "Converts into offices, homes, labour colonies, cafés, security cabins, and rooftop sheds",
-      "50–70% faster deployment and 40–60% cost savings versus traditional masonry construction",
       "One-trip, cargo-worthy, WWT, and as-is condition grades available",
       "Pan-India delivery with crane installation from Portable Office Cabin",
     ],
@@ -1992,7 +1983,7 @@ export const products: Product[] = [
     name: "Labour Colony",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
-    description: "Prefabricated labour colony — structured worker accommodation for construction sites, metro rail projects, refineries, and industrial plants. Single-storey, G+1, and G+2 modular configurations with dormitories, kitchens, toilets, and dining halls. 20–40% cheaper than RCC, installed across India.",
+    description: "Prefabricated labour colony — structured worker accommodation for construction sites, metro rail projects, refineries, and industrial plants. Single-storey, G+1, and G+2 modular configurations with dormitories, kitchens, toilets, and dining halls.",
     shortDescription: "Prefab labour colonies for 50–500+ workers — G+1/G+2 modular blocks with turnkey delivery across India.",
     specifications: [
       // First row on purpose: this is the configuration the indicative price on the page
@@ -2010,13 +2001,12 @@ export const products: Product[] = [
       // the spec table would contradict it. Panel/build tiers live on as material options.
       { label: "Build Tiers", value: "Economy (EPS, 10–15 yr) · Standard (PUF, 15–25 yr) · Premium (PEB, 25–40+ yr)" },
       { label: "Installation", value: "On-site time depends on the camp size, layout and site readiness" },
-      { label: "Cost Savings", value: "20–40% lower than conventional RCC construction" },
     ],
     features: [
       "Single-storey, G+1, and G+2 configurations for projects of all scales — 50 to 500+ workers",
       "Complete integrated facilities — dormitories, canteens, kitchens, toilets, recreation rooms, security cabins",
       "PUF/EPS sandwich panels with 50–100 mm insulation for thermal comfort in extreme Indian climates",
-      "20–40% cost savings versus RCC with recyclable steel and relocatable modular structures",
+      "Recyclable steel and relocatable modular structures",
       "Turnkey delivery including bunk beds, sanitary fittings, electrical systems, and plumbing connections",
       "Container-based dormitory units for ultra-fast deployment at remote highway and solar project sites",
       "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards",
@@ -2282,7 +2272,7 @@ export const products: Product[] = [
       { label: "Electricals", value: "Internal wiring and LED lights, fitted in the workshop" },
       { label: "Relocatable", value: "Yes — can be lifted and moved to another prepared site" },
       // Labelled door-to-door on purpose, as on the Steel Portable Cabin: the template's
-      // "Dispatch: Within 7–15 working days" chip and the JSON-LD handlingTime carry 7–15;
+      // "Dispatch: Within 7–10 working days" chip and the JSON-LD handlingTime carry 7–10;
       // door-to-door is dispatch plus zone transit, matching the commerce deliveryDays.
       { label: "Door-to-Door Lead Time", value: DOOR_TO_DOOR_LEAD_TIME },
       { label: "Not in the Price", value: "Transport, installation, site base, mains connection, shelves, sales counter and AC" },

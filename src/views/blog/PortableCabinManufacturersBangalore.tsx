@@ -362,7 +362,7 @@ export default function PortableCabinManufacturersBangalore() {
             { icon: Layers, title: "Product Range", desc: "Choose portable office cabin manufacturers offering offices, toilets, security cabins, bunk houses, and container conversions for future scalability" },
             { icon: Shield, title: "Quality Standards", desc: "Verify adherence to IS 1079 steel grades, consistent MIG welding, and epoxy coatings; ISO-certified processes add confidence" },
             { icon: HardHat, title: "Design Support", desc: "Expect 2D/3D layout drawings and interior plans before fabrication; this expertise matters for IT parks and institutions" },
-            { icon: Clock, title: "Delivery Timelines", desc: "Standard cabins bought online are dispatched within 7–15 working days, then 1–2 working days in transit to Bengaluru PIN codes beginning 560; optional installation follows, subject to site readiness" },
+            { icon: Clock, title: "Delivery Timelines", desc: "Standard cabins bought online are dispatched within 7–10 working days, then 1–2 working days in transit to Bengaluru PIN codes beginning 560; optional installation follows, subject to site readiness" },
             { icon: Wrench, title: "After-sales & Warranty", desc: "Confirm 1–5 year warranty on structure and leakage, with 48-hour service response for electrical/plumbing issues" },
           ].map((item, idx) => (
             <div key={idx} className="flex gap-4 bg-card border border-border/40 rounded-xl p-5">
@@ -469,7 +469,7 @@ export default function PortableCabinManufacturersBangalore() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div className="bg-accent/10 border border-accent/30 rounded-xl p-6">
           <p className="text-muted-foreground leading-relaxed mb-4">
-            <strong className="text-foreground">Portable Office Cabin</strong> is a manufacturer of portable cabins, container offices, prefab homes, and modular structures serving Bangalore and customers across India from our own Tamil Nadu factory at Kamandoddi, Hosur — barely 40 km from the city — backed by our Bangalore office in Electronic City. With over a decade of experience, we deliver customized, high-quality portable solutions for construction, industrial, commercial, and residential applications.
+            <strong className="text-foreground">Portable Office Cabin</strong> is a manufacturer of portable cabins, container offices, prefab homes, and modular structures serving Bangalore and customers across India from our own Tamil Nadu factory at Kamandoddi, Hosur — barely 40 km from the city — backed by our Bangalore office in Electronic City. Established in December 2023, we deliver customized, high-quality portable solutions for construction, industrial, commercial, and residential applications.
           </p>
           <Link href="/" className="text-primary font-semibold hover:underline">
             Visit Portable Office Cabin →

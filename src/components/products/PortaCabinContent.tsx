@@ -245,10 +245,12 @@ export function PortaCabinContent({ offer }: { offer?: FixedOffer & { productId?
             {
               icon: Building2,
               title: "Portable Office Cabins",
-              // The range sentence quotes other sizes' prices — dropped on a purchasable page.
+              // The range sentence quotes other sizes' prices — dropped on a purchasable page. Owner,
+              // 2026-12-15 (#107 Q4): the unverified "2025 pricing from ₹1.5 lakh … ₹8 lakh+" fallback
+              // is now "Request a Quote."; the confirmed fixed price (offer branch) is unchanged.
               desc: offer
                 ? "Available in 10×8 ft, 20×10 ft, 30×10 ft, and 40×10 ft with doors, windows, electrical fittings, insulation, and flooring."
-                : "Available in 10×8 ft, 20×10 ft, 30×10 ft, and 40×10 ft with doors, windows, electrical fittings, insulation, and flooring. 2025 pricing from ₹1.5 lakh for basic 10×8 ft to ₹8 lakh+ for fully furnished 40×10 ft offices.",
+                : "Available in 10×8 ft, 20×10 ft, 30×10 ft, and 40×10 ft with doors, windows, electrical fittings, insulation, and flooring. Request a Quote.",
             },
             {
               icon: Factory,

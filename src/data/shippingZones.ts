@@ -32,8 +32,11 @@ export interface ShippingZone {
 /**
  * Dispatch (manufacturing) lead time, in WORKING days, before transit begins.
  * This is the figure published across the site — keep them in step.
+ * Owner decision, 2026-12-15 (#107 Q6): "Dispatched within 7–10 working days", Monday to
+ * Saturday. Was 7–15. The feed's handling time, the Product JSON-LD handlingTime, the product
+ * pages' Dispatch and Delivery chips and checkout's estimated delivery all read this value.
  */
-export const DISPATCH_WORKING_DAYS = { min: 7, max: 15 } as const;
+export const DISPATCH_WORKING_DAYS = { min: 7, max: 10 } as const;
 
 /**
  * The days of the week DISPATCH_WORKING_DAYS are counted on: Monday to Saturday (owner,

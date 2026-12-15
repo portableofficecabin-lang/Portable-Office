@@ -47,7 +47,7 @@ export function WhyChooseUs() {
             Why Choose Our Portable Cabin Solutions?
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg mb-3">
-            From rapid deployment to eco-friendly construction — here's why hundreds of businesses across India trust us with their space needs.
+            From rapid deployment to eco-friendly construction — here's why businesses across India choose us for their space needs.
           </p>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base">
             Our services are designed to deliver reliable solutions while maintaining the highest standards of quality and safety in every project.

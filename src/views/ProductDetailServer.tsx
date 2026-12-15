@@ -724,7 +724,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
 
           A PURCHASABLE product is a standard, fixed-price item you can buy and pay for
           online right now, so it must NOT read as "not in stock". It shows "Available to
-          Order" and the real dispatch lead time (DISPATCH_WORKING_DAYS, 7–15 working days),
+          Order" and the real dispatch lead time (DISPATCH_WORKING_DAYS, 7–10 working days),
           which is byte-identical to the <g:min/max_handling_time> in the Merchant feed and
           to the handlingTime in the JSON-LD — so the page, the feed and the schema agree.
           Showing "Made to Order" beside a working Add-to-Cart button is precisely the kind
