@@ -53,6 +53,8 @@ import { MSContainerOfficeCabinContent } from "@/components/products/MSContainer
 import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
+import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { QuoteOnlyPackagePriceBox } from "@/components/products/QuoteOnlyPackagePriceBox";
 import { QuoteOnlyBasePackage } from "@/components/products/QuoteOnlyBasePackage";
 import { WorkmenSizeSelector, type WorkmenSizeView } from "@/components/products/WorkmenSizeSelector";
 import { WORKMEN_DEFAULT_SIZE_ID, workmenSizeOptions } from "@/data/workmenSizeSelector";
@@ -97,6 +99,7 @@ import { MarketingOfficeContent } from "@/components/products/MarketingOfficeCon
 import { PrefabMarketingOfficeContent } from "@/components/products/PrefabMarketingOfficeContent";
 import { ConstructionIndividualBuildingContent } from "@/components/products/ConstructionIndividualBuildingContent";
 import { ContainerCafeRestaurantContent } from "@/components/products/ContainerCafeRestaurantContent";
+import { CompactWorkforceSiteContent } from "@/components/products/CompactWorkforceSiteContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { ProductEnquirySizes } from "@/components/products/ProductEnquirySizes";
@@ -190,6 +193,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const buyPrice = offerProduct && offerCommerce ? sellPrice(offerCommerce.basePrice) : sellingPrice;
   /** Set only for a quote-only SKU whose owner-set options are listed with prices (quoteOnlyPriceOptions.ts). */
   const priceOptions = quoteOnlyPriceOptions(commerce?.sku, buyable);
+  /** Set only for a quote-only package with an owner-approved package price (quoteOnlyPackagePrices.ts). */
+  const packagePrice = quoteOnlyPackagePrice(commerce?.sku, buyable);
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -650,6 +655,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
             areaNote={priceOptions.areaNote}
           />
         </div>
+      ) : packagePrice ? (
+        /* QUOTE-ONLY PACKAGE with an owner-approved package price (quoteOnlyPackagePrices.ts; today only
+           the Compact Workforce Site): one GST-inclusive base package price and, in the owner's words,
+           what it covers and what is quoted separately. Display only: no Add to Cart, no JSON-LD offer,
+           no Merchant feed item; the page's own copy holds the "Request a Site Quote" button. */
+        <QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />
       ) : commerce?.showIndicativePrice ? (
         /* QUOTE-ONLY, but the owner has supplied an indicative project price.
            The figure is shown as a clearly-labelled "starting from" with GST
@@ -974,6 +985,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefab-marketing-office" && <div className="mt-16"><PrefabMarketingOfficeContent /></div>}
           {slug === "construction-individual-building" && <div className="mt-16"><ConstructionIndividualBuildingContent /></div>}
           {slug === "container-cafe-restaurant" && <div className="mt-16"><ContainerCafeRestaurantContent /></div>}
+          {/* Owner's page copy, 2026-12-15 (enquiry-only package; its price is also in the price box above). */}
+          {slug === "compact-workforce-site" && <div className="mt-16"><CompactWorkforceSiteContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}

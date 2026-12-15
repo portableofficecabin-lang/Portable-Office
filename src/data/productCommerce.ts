@@ -948,6 +948,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Built to order; priced from an itemised quotation once format, layout and site are known.",
   },
+  {
+    /* COMPACT WORKFORCE SITE (owner's page copy, 2026-12-15) — a PACKAGE of three prefabricated buildings
+     * planned around the customer's site layout, ENQUIRY-ONLY. kind "custom" and priceConfirmed false make
+     * isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item.
+     * "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window and
+     * the shipping-terms modal) and the sheet-steel grade row: freight for G+1 units is unconfirmed
+     * (owner, 2026-12-10), transport, unloading and installation are quoted per site, and the owner's
+     * copy states no steel grade. basePrice is 0 so no figure here can ever be charged. The owner
+     * approved showing ONE GST-inclusive base package price as page content only
+     * (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "50".title; no brand suffix, within the 65 characters the site
+     * inventory allows. */
+    id: "50", sku: "POC-CWS", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Compact Workforce Site",
+    feedTitle: "Compact Workforce Site: Sleeping Block, Dining and Washrooms",
+    size: "60 × 24 ft G+1 sleeping block, 30 × 10 ft dining unit and 24 × 12 ft washroom unit",
+    material: "Prefabricated buildings",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "A project’s first crew",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "G+1 Workmen Accommodation",
+    note: "Enquiry-only package from launch (owner, 2026-12-15). The package price is display-only page content (quoteOnlyPackagePrices.ts); foundations, external services, transport, unloading and installation are quoted per site.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

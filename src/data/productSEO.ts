@@ -358,6 +358,18 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Custom shipping container cafes and restaurants: kiosks, dine-in cafes and stacked designs, with kitchen layout, insulation and branding to your quotation.",
     keywords: "container cafe, container restaurant, shipping container cafe, container cafe design, container cafe manufacturer, container cafe price, 20 ft container cafe, 40 ft container cafe, container kitchen, container coffee kiosk, modular restaurant",
   },
+  /* Compact Workforce Site (id 50) — enquiry-only package (owner's page copy, 2026-12-15). `description`
+   * is the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No
+   * other page targets "workforce site"; the keywords leave "workmen accommodation", "G+1", "labour
+   * colony", "labour camp", "hutments" and "portable toilet" to the pages that own them (no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "50".feedTitle, which is what renders (no brand suffix, 60 characters). */
+  "50": {
+    title: "Compact Workforce Site: Sleeping Block, Dining and Washrooms",
+    h1: "Compact Workforce Site",
+    description: "Bring sleeping rooms, dining and washrooms together in three prefabricated buildings planned around one site layout. The package suits projects setting up accommodation for their first crew, with the building positions, pedestrian routes and utility connections planned before delivery.",
+    keywords: "compact workforce site, workforce site package, workforce accommodation package, site accommodation package, sleeping block dining and washroom package, three-building workforce site, accommodation for a first crew",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {
