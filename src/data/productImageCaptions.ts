@@ -150,6 +150,23 @@ export const productImageAltText: Record<string, string> = {
     "Two-storey prefab accommodation block seen from a rear corner, with cream insulated wall panels, blue steel posts, windows on both floors, two ground-floor doors and a sloped sheet roof, on a concrete base",
   "workmen-accommodation-40x24-g1-room.webp":
     "Sleeping room inside a prefab accommodation block, with two steel bunk beds, two steel lockers, storage trunks under the beds, a sliding window, a door, a ceiling fan and a tube light",
+  // Portable Cabin 40ft Bunkhouse (id 7, POC-PC-40BH): the four views in their own section after the
+  // FAQs (owner, 2026-12-15; listed in productBuyerGuides.ts), NOT in the gallery, so the gallery,
+  // the Product JSON-LD images and the Merchant feed image are unchanged. All four are AI-generated
+  // (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each served file carries
+  // the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner chose no visible
+  // label (2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry; each alt names only what is visible (no size claim) and never calls it a photograph. The
+  // sleeping-area alt leaves out the lockers and ceiling fans in the image (the owner's copy makes no
+  // locker claim; the specification lists two split ACs).
+  "portable-cabin-40ft-bunkhouse-view-angled.webp":
+    "Single-storey prefab bunkhouse cabin seen at an angle, with cream wall panels and navy trim, a pitched profiled-sheet roof, two doors and grilled sliding windows, set on a concrete plinth",
+  "portable-cabin-40ft-bunkhouse-view-long-side.webp":
+    "Long side of a single-storey prefab bunkhouse cabin, with cream wall panels and navy trim, two doors, three grilled sliding windows and a pitched roof, on a concrete plinth",
+  "portable-cabin-40ft-bunkhouse-view-sleeping-area.webp":
+    "Sleeping area inside a prefab bunkhouse cabin, with double steel bunks along one wall, grilled sliding windows and doors along the other and a pitched panelled ceiling",
+  "portable-cabin-40ft-bunkhouse-view-roof.webp":
+    "Top-down view of a long prefab cabin's pitched roof in blue-grey profiled sheet, standing on a gravel yard",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",

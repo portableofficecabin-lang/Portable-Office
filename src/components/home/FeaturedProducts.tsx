@@ -19,6 +19,7 @@ import {
   getImageSourceLabel,
   hasExactProductPhoto,
   isPhotoNoticeImage,
+  visibleImageLabel,
 } from "@/data/productImageDisclosure";
 import { getImageBadge } from "@/data/productImageCaptions";
 import { getProductDetailPath } from "@/data/products";
@@ -102,11 +103,14 @@ export async function FeaturedProducts() {
                     no product, so it carries no badge. */}
                 {(() => {
                   const cardImage = getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
+                  // None while image labels are off (SHOW_IMAGE_LABELS, owner 2026-12-15).
                   const badge = isPhotoNoticeImage(cardImage)
                     ? undefined
-                    : (getImageBadge(cardImage) ??
-                      getEveryCardImageLabel(cardImage) ??
-                      (!hasExactProductPhoto(product) ? getImageSourceLabel(cardImage) : undefined));
+                    : visibleImageLabel(
+                        getImageBadge(cardImage) ??
+                          getEveryCardImageLabel(cardImage) ??
+                          (!hasExactProductPhoto(product) ? getImageSourceLabel(cardImage) : undefined),
+                      );
                   return badge ? (
                     <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
                       {badge}

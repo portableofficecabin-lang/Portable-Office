@@ -38,6 +38,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 
 import { CITY_PAGES, type CityPage } from "../src/data/cityPages";
+import { visibleImageCaption } from "../src/data/productImageDisclosure";
 import { COMPANY } from "../src/lib/company";
 
 /* ------------------------------------------------------------------ args --------------------- */
@@ -116,6 +117,13 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
     items.push({ group, label, text: squash(text), fold });
   const m = (group: string, label: string, markup: string, fold = false) =>
     items.push({ group, label, markup: squash(markup), fold });
+  // Image captions render through visibleImageCaption (owner 2026-12-15: no "Concept view" /
+  // "Reference image" wording under a picture), so expect what the page shows: the caption minus
+  // its label words, and no figcaption at all when nothing but a label was left.
+  const c = (label: string, caption: string | undefined) => {
+    const shown = visibleImageCaption(caption);
+    if (shown) t("images", label, shown);
+  };
 
   // metadata
   items.push({ group: "metadata", label: "<title> = metaTitle", test: (mk) => mk.includes(`<title>${squash(p.metaTitle)}</title>`) });
@@ -207,7 +215,7 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
   if (p.featureImage) {
     items.push({ group: "images", label: "feature image src", test: (mk) => imageNeedle(p.featureImage!.src).test(mk) });
     m("images", "feature image alt", `alt="${p.featureImage.alt}"`);
-    t("images", "feature image caption", p.featureImage.caption);
+    c("feature image caption", p.featureImage.caption);
   }
   // Optional section (since 2026-11-08): audited whenever the page sets it.
   if (p.solutionsHeading) {
@@ -224,7 +232,7 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
     (p.solutions ?? []).forEach((s, i) => s.images?.forEach((img, j) => {
       items.push({ group: "images", label: `layout ${i + 1} image ${j + 1} src`, test: (mk) => imageNeedle(img.src).test(mk) });
       m("images", `layout ${i + 1} image ${j + 1} alt`, `alt="${img.alt}"`);
-      t("images", `layout ${i + 1} image ${j + 1} caption`, img.caption);
+      c(`layout ${i + 1} image ${j + 1} caption`, img.caption);
     }));
     // Optional solutions table (since 2026-11-07): caption, headers and every cell.
     if (p.solutionsTable) {
@@ -248,7 +256,7 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
   }
   p.gallery?.forEach((g, i) => { items.push({ group: "images", label: `gallery ${i + 1} src`, test: (mk) => imageNeedle(g.src).test(mk) }); m("images", `gallery ${i + 1} alt`, `alt="${g.alt}"`); });
   // Optional gallery captions (since 2026-11-05): audited whenever an image sets one.
-  p.gallery?.forEach((g, i) => { if (g.caption) t("images", `gallery ${i + 1} caption`, g.caption); });
+  p.gallery?.forEach((g, i) => c(`gallery ${i + 1} caption`, g.caption));
   // Optional section (since 2026-10-21): audited whenever the page sets it.
   if (p.industriesHeading) {
     t("industries", "industries heading", p.industriesHeading);
@@ -256,14 +264,14 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
     (p.industries ?? []).forEach((b, i) => { t("industries", `industry ${i + 1} title`, b.title ?? ""); t("industries", `industry ${i + 1} text`, b.text); });
   }
   // Optional visible caption on the hero image (audited since 2026-11-05).
-  if (p.heroImage.caption) t("images", "hero caption", p.heroImage.caption);
+  c("hero caption", p.heroImage.caption);
   // Optional section (since 2026-11-07): audited whenever the page sets it; the interior image renders
   // inside it.
   if (p.customHeading) {
     t("custom", "custom heading", p.customHeading);
     if (p.interiorImage) { items.push({ group: "images", label: "interior image src", test: (mk) => imageNeedle(p.interiorImage!.src).test(mk) }); m("images", "interior image alt", `alt="${p.interiorImage.alt}"`); }
     // Optional visible caption on the interior image (audited since 2026-11-05).
-    if (p.interiorImage?.caption) t("images", "interior caption", p.interiorImage.caption);
+    c("interior caption", p.interiorImage?.caption);
     t("custom", "custom intro", p.customIntro ?? "");
     (p.customBullets ?? []).forEach((b, i) => { t("custom", `custom bullet ${i + 1} title`, b.title ?? ""); t("custom", `custom bullet ${i + 1} text`, b.text); });
     t("custom", "custom outro", p.customOutro ?? "");
@@ -303,7 +311,7 @@ function expectedItems(p: CityPage, pageUrl: string): Item[] {
       const img = s.image;
       items.push({ group: "images", label: `extra section ${i + 1} image src`, test: (mk) => imageNeedle(img.src).test(mk) });
       m("images", `extra section ${i + 1} image alt`, `alt="${img.alt}"`);
-      if (img.caption) t("images", `extra section ${i + 1} image caption`, img.caption);
+      c(`extra section ${i + 1} image caption`, img.caption);
     }
     (s.paragraphs ?? []).forEach((x, j) => t("extra", `extra section ${i + 1} paragraph ${j + 1}`, x));
     // Optional table (since 2026-11-04): caption, every header and every cell.

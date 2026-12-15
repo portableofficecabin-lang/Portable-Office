@@ -4,6 +4,7 @@ import shippingContainerOffice from "@/assets/products/shipping-container-korman
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Phone } from "lucide-react";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
+import { visibleImageCaption } from "@/data/productImageDisclosure";
 import Link from "next/link";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { primaryPhone } from "@/lib/site-navigation";
@@ -55,8 +56,11 @@ export function ShippingContainerKormangalaContent() {
             className="rounded-3xl border border-border"
           />
         </div>
+        {/* Without its "Reference images of" opening while image labels are off (owner 2026-12-15). */}
         <figcaption className="text-sm text-muted-foreground">
-          Reference images of container delivery and conversions. Conversions are quoted separately from this unit.
+          {visibleImageCaption(
+            "Reference images of container delivery and conversions. Conversions are quoted separately from this unit.",
+          )}
         </figcaption>
       </figure>
 

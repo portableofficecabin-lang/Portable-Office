@@ -9,6 +9,7 @@ import { WhatsAppGlyph } from "@/components/WhatsAppGlyph";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { FixedPriceCallout, type FixedOffer } from "@/components/products/FixedPriceCallout";
 import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES } from "@/data/shippingZones";
+import { visibleImageCaption } from "@/data/productImageDisclosure";
 import { generateFAQSchema } from "@/lib/seo/structured-data";
 import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
 
@@ -409,7 +410,10 @@ export function PortableShopCabinContent({ offer }: { offer?: FixedOffer }) {
                     loading="lazy"
                   />
                 </div>
-                <figcaption className="p-4 text-sm italic text-muted-foreground">{view.caption}</figcaption>
+                {/* Without its "Reference image —" opening while image labels are off (owner 2026-12-15). */}
+                {visibleImageCaption(view.caption) && (
+                  <figcaption className="p-4 text-sm italic text-muted-foreground">{visibleImageCaption(view.caption)}</figcaption>
+                )}
               </figure>
             </div>
           ))}
