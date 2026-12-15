@@ -81,11 +81,11 @@ export default function PortableCabinManufacturersBangalore() {
         data={[
           articleStructuredData,
           faqStructuredData,
-          /* SEO-6: BreadcrumbList for the visible Home › Blog › Portable Cabin Manufacturers in Bangalore trail below. */
+          /* SEO-6: BreadcrumbList for the visible Home › Blog › Choosing a Portable Cabin Supplier trail below. */
           generateBreadcrumbSchema([
             { name: "Home", url: "https://portableofficecabin.com" },
             { name: "Blog", url: "https://portableofficecabin.com/blog" },
-            { name: "Portable Cabin Manufacturers in Bangalore", url: "https://portableofficecabin.com/blog/portable-cabin-manufacturers-in-bangalore" },
+            { name: "Choosing a Portable Cabin Supplier", url: "https://portableofficecabin.com/blog/portable-cabin-manufacturers-in-bangalore" },
           ]),
         ]}
       />

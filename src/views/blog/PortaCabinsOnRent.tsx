@@ -99,11 +99,11 @@ export default function PortaCabinsOnRent() {
         data={[
           faqStructuredData,
           articleStructuredData,
-          /* SEO-6 (2026-11-22): BreadcrumbList for the visible Home › Blog › Porta Cabins on Rent trail below. */
+          /* SEO-6 (2026-11-22): BreadcrumbList for the visible Home › Blog › Renting a Porta Cabin trail below. */
           generateBreadcrumbSchema([
             { name: "Home", url: "https://portableofficecabin.com" },
             { name: "Blog", url: "https://portableofficecabin.com/blog" },
-            { name: "Porta Cabins on Rent", url: "https://portableofficecabin.com/blog/porta-cabins-on-rent" },
+            { name: "Renting a Porta Cabin", url: "https://portableofficecabin.com/blog/porta-cabins-on-rent" },
           ]),
         ]}
       />
