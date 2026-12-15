@@ -4,8 +4,12 @@
  * Pure data module (no "use client", no JSX): the server-rendered section shell and the
  * client grid island both read from here, so the copy exists once. CARD images are the
  * owner-supplied industry visuals (industry-*.webp, added 2026-08-01) chosen specifically
- * for this section; the pop-up GALLERY keeps real project/product photographs from the
- * asset library so every dialog still shows delivered work.
+ * for this section; the pop-up GALLERY adds two example images per industry from the product
+ * asset library. Their sources are NOT verified, and several are generated pictures (the
+ * security cabin, the Koramangala and SIPCOT containers, the porta cabin project shot), so
+ * neither the copy nor the alt text may call them real installations, delivered work or
+ * pictures of a named place: alt text describes only what is visible (owner's image rule,
+ * 2026-12-08: no image on the site is a verified photo of a delivered unit).
  * `gallery` holds the two extra shots the pop-up shows beyond the card image; the pop-up
  * mounts only when opened, so gallery images are fetched on demand, never on page load.
  *
@@ -76,7 +80,7 @@ export const industries: Industry[] = [
     chips: ["Site offices", "Supervisor cabins"],
     card: { image: imgConstruction, alt: "Portable site office cabin being crane-lifted at a construction site" },
     gallery: [
-      { image: imgConstruction2, alt: "Portable site office installed at a construction site" },
+      { image: imgConstruction2, alt: "White portable site office with a SITE OFFICE sign and workers in hi-vis vests at a construction site" },
       { image: imgConstruction3, alt: "Steel portable office container lifted by crane" },
     ],
   },
@@ -147,7 +151,7 @@ export const industries: Industry[] = [
     card: { image: imgRealEstate, alt: "Timber-clad glass sales gallery cabin in front of high-rise apartments" },
     gallery: [
       { image: imgRealEstate2, alt: "Wood-and-glass container office for a sales suite" },
-      { image: imgRealEstate3, alt: "Container office installation at Koramangala" },
+      { image: imgRealEstate3, alt: "Dark grey container office with a full-width sliding glass front and a desk inside" },
     ],
   },
   {
@@ -156,7 +160,7 @@ export const industries: Industry[] = [
     chips: ["Equipment storage", "Crew cabins"],
     card: { image: imgEnergy, alt: "Portable control-room cabin at an oil and gas process plant" },
     gallery: [
-      { image: imgEnergy2, alt: "Shipping containers at the SIPCOT industrial port area" },
+      { image: imgEnergy2, alt: "Blue shipping container on a concrete port yard with cranes behind" },
       { image: imgEnergy3, alt: "Container units staged at an industrial port yard" },
     ],
   },
@@ -177,7 +181,7 @@ export const industries: Industry[] = [
     card: { image: imgGovernment, alt: "Row of site establishment cabins with the national flag at a government project" },
     gallery: [
       { image: imgGovernment2, alt: "Security cabin at a residential complex gate" },
-      { image: imgGovernment3, alt: "Delivered porta cabin project installation" },
+      { image: imgGovernment3, alt: "White porta cabin with a glazed double door, front steps and a canopy beside tower cranes" },
     ],
   },
   {

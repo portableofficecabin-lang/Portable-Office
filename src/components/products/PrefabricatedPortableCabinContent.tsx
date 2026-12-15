@@ -137,8 +137,9 @@ const UPGRADES = [
 const RELATED = [
   { href: "/products/prefab-porta-cabin", label: "Prefab Porta Cabin", note: "The full buyer's guide to prefab cabins" },
   { href: "/products/metal-portable-cabin", label: "Metal Portable Cabin", note: "Choose your metal — MS, galvanised or colour-coated" },
-  { href: "/products/steel-portable-cabin", label: "Steel Portable Cabin", note: "Our standard insulated steel build" },
-  { href: "/products/ms-portable-cabin", label: "MS Portable Cabin", note: "Mild steel, ready to order online" },
+  // Steel and MS Portable Cabin are one product with one page since 2026-12-08 (the Steel URL 301s
+  // to MS; src/data/redirectedProducts.ts), so they share one entry here.
+  { href: "/products/ms-portable-cabin", label: "MS (Steel) Portable Cabin", note: "Mild steel, ready to order online" },
 ];
 
 const WARRANTY_QUESTION = "Is there a warranty?";

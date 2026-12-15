@@ -4,6 +4,7 @@ import { publishedFamilies, publishedVariants, variantPath } from "@/data/produc
 import { seoPromotions } from "@/data/seoPromotions";
 import { CITY_PAGES } from "@/data/cityPages";
 import { products, getProductSlug, getProductDetailPath, categories } from "@/data/products";
+import { withoutRedirectedProducts } from "@/data/redirectedProducts";
 import { createStaticClient } from "@/lib/supabase/static";
 import { variantIsSearchEligible } from "@/data/productFamilies";
 import { cityLastModified } from "@/lib/seo/cityLastmod";
@@ -216,7 +217,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // (flipped products emit ONLY their short slug, never the legacy long slug that now
   // redirects) AND the `parentSlug` nesting (product children emit ONLY the nested
   // /products/<parent>/<child> canonical, never the flat slug that 308-redirects there).
-  const productPages: MetadataRoute.Sitemap = products.map((product) => {
+  // A product whose URL 301s to another product page (src/data/redirectedProducts.ts) is left
+  // out: its record stays in the catalogue for carts and orders, but its URL is a redirect.
+  const productPages: MetadataRoute.Sitemap = withoutRedirectedProducts(products).map((product) => {
     const lastModified = productLastMods.get(getProductSlug(product));
     return {
       url: `${SITE_URL}${getProductDetailPath(product)}`,
