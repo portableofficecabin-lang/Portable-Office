@@ -72,9 +72,13 @@ describe("quote-only price options", () => {
   it("carry the owner's note, base package, separately quoted items, area note and section links", () => {
     const o = quoteOnlyPriceOptions(SKU, false)!;
     expect(o.priceNote).toBe(NOTE);
-    expect(o.includes).toBe(
-      "The base package for each size includes the steel frame, insulated panels, roof, doors, windows, fans, lights and wiring.",
-    );
+    // Owner's follow-up, 2026-12-15: the sentence names the three priced blocks, then the same eight items.
+    expect(o.includes).toBe("The listed base prices for the 60 × 24 ft, 80 × 24 ft and 100 × 24 ft blocks include the following.");
+    expect(o.includedItems).toEqual(["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"]);
+    // The sentence names exactly the priced options.
+    const priced = o.options.filter((x) => x.basePrice !== undefined).map((x) => `${x.lengthFt} × ${x.widthFt} ft`);
+    expect(priced).toEqual(["60 × 24 ft", "80 × 24 ft", "100 × 24 ft"]);
+    for (const size of priced) expect(o.includes).toContain(size);
     expect(o.quotedSeparately).toBe("Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.");
     expect(o.areaNote).toBe("Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.");
     expect(o.options.map((x) => ({ id: x.id, perFloor: optionAreaPerFloorSqFt(x) }))).toEqual([
@@ -151,8 +155,9 @@ describe("quote-only price options", () => {
     // The price box's options branch: the shared table, then the base package, stated once.
     const box = src.slice(options, indicative);
     expect(box).toContain("<QuoteOnlyPriceOptionsTable priceOptions={priceOptions} />");
-    expect(box.match(/\{priceOptions\.includes\}/g)?.length).toBe(1);
-    expect(box.indexOf("<QuoteOnlyPriceOptionsTable")).toBeLessThan(box.indexOf("{priceOptions.includes}"));
+    expect(box.match(/includes=\{priceOptions\.includes\}/g)?.length).toBe(1);
+    expect(box).toContain("includedItems={priceOptions.includedItems}");
+    expect(box.indexOf("<QuoteOnlyPriceOptionsTable")).toBeLessThan(box.indexOf("<QuoteOnlyBasePackage"));
     // Owner's selector brief, 2026-12-15: on the Workmen Accommodation page (the only SKU with price
     // options today) the size selector replaces the gallery and this price box, and the same table is
     // the "Compare sizes" block under it. Both only while the SKU has price options (never purchasable).

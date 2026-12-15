@@ -165,6 +165,21 @@ describe("Workmen Accommodation size selector", () => {
     expect(selectorSource).toContain("designOption={selected.label}");
   });
 
+  it("carries the owner's follow-up wording (2026-12-15): the 60 ft sentence, the base package, the 40 ft FAQ", () => {
+    const page = readFileSync(join(process.cwd(), "src/components/products/WorkmenAccommodationContent.tsx"), "utf8");
+    expect(page).toContain("The 60 × 24 ft G+1 is our 60 × 24 ft two-storey block for sleeping rooms and shared facilities");
+    expect(page).not.toContain("our compact two-storey block");
+    // The 40 × 24 ft section keeps the owner's own words.
+    expect(page).toContain("The 40 × 24 ft G+1 is our compact two-storey sleeping block.");
+    expect(page).toContain('q: "Can I add the 40 × 24 ft G+1 block to an existing site?"');
+    expect(page).not.toContain("Can I add this block to an existing site?");
+    // The base package: the owner's sentence, then the eight items as a list, in the selector panel.
+    expect(priceOptions!.includes).toBe("The listed base prices for the 60 × 24 ft, 80 × 24 ft and 100 × 24 ft blocks include the following.");
+    expect(priceOptions!.includedItems).toEqual(["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"]);
+    const pkg = readFileSync(join(process.cwd(), "src/components/products/QuoteOnlyBasePackage.tsx"), "utf8");
+    expect(pkg).toMatch(/<p className="text-foreground">\{includes\}<\/p>\s*\{includedItems && includedItems\.length > 0 && \(\s*<ul/);
+  });
+
   it("offers no online purchase and hard-codes no price", async () => {
     expect(selectorSource).not.toMatch(/₹|addToCart|useCart|BuyNowCTA|razorpay|["'`]\/(?:cart|checkout)\b/i);
     // The prices come from the owner's price options through the site's GST arithmetic, nowhere else.

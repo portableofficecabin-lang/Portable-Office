@@ -185,7 +185,7 @@ export const WorkmenAccommodationContent = () => {
       ),
     },
     {
-      q: "Can I add this block to an existing site?",
+      q: "Can I add the 40 × 24 ft G+1 block to an existing site?",
       a: "Yes. It can serve an additional crew using your existing shared facilities. We’ll review the proposed location, prepared base, power connection and crane access when planning the installation.",
     },
     { q: "Can both floors be used for sleeping rooms?", a: "Yes. If your site already has a kitchen, dining area and storage, both floors can be planned as dormitories. We’ll confirm the room and bed layout in your quotation." },
@@ -311,7 +311,7 @@ export const WorkmenAccommodationContent = () => {
           60 × 24 ft G+1 Workmen Accommodation
         </h2>
         <p className="text-muted-foreground">
-          The 60 × 24 ft G+1 is our compact two-storey block for sleeping rooms and shared facilities, with{" "}
+          The 60 × 24 ft G+1 is our 60 × 24 ft two-storey block for sleeping rooms and shared facilities, with{" "}
           <strong className="font-semibold text-foreground">{formatSqFt(grossAreaPerFloorSqFt(BLOCK_60))} of gross area per floor</strong>{" "}
           and {formatSqFt(totalGrossAreaSqFt(BLOCK_60))} in total. Its images are in the gallery at the top of this page.
         </p>

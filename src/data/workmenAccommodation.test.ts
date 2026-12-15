@@ -276,7 +276,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     const q = (text: string) => pageSource.indexOf(`q: "${text}"`);
     const order = [
       "Which option should I choose if I need a kitchen or store in the same building?",
-      "Can I add this block to an existing site?",
+      "Can I add the 40 × 24 ft G+1 block to an existing site?",
       "Can both floors be used for sleeping rooms?",
       "When should I choose the 80 × 24 ft G+2 block?",
       "When should I choose one 80 ft block instead of two 60 ft blocks?",
@@ -379,7 +379,9 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     const view = readFileSync(join(process.cwd(), "src/views/ProductDetailServer.tsx"), "utf8");
     const selector = readFileSync(join(process.cwd(), "src/components/products/WorkmenSizeSelector.tsx"), "utf8");
     expect(view).toContain("includes={priceOptions.includes}");
-    expect(selector.match(/\{includes\}/g)?.length).toBe(1);
+    expect(view).toContain("includedItems={priceOptions.includedItems}");
+    expect(selector.match(/<QuoteOnlyBasePackage/g)?.length).toBe(1);
+    expect(selector).toContain("includedItems={includedItems}");
     expect(table).not.toMatch(/\.includes\}|includes\}/);
     expect(pageSource).not.toMatch(/\.includes\}|insulated panels, roof, doors, windows, fans, lights and wiring/);
     // The prices apply only while the SKU is not purchasable (one fixed price if it ever is).
@@ -605,7 +607,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     // The page's base prices come only from quoteOnlyPriceOptions.ts (display only), and the owner's
     // price wording offers no online purchase either.
     const o = quoteOnlyPriceOptions(SKU, false)!;
-    for (const [where, text] of Object.entries({ priceNote: o.priceNote, includes: o.includes, quotedSeparately: o.quotedSeparately, areaNote: o.areaNote ?? "" })) {
+    for (const [where, text] of Object.entries({ priceNote: o.priceNote, includes: o.includes, includedItems: (o.includedItems ?? []).join(", "), quotedSeparately: o.quotedSeparately, areaNote: o.areaNote ?? "" })) {
       expect({ where, sale: text.match(SALE_WORDING)?.[0] ?? null }).toEqual({ where, sale: null });
     }
     // No Buy Now / Add to Cart band in the content (the buy box switches to WhatsApp + Call by itself).

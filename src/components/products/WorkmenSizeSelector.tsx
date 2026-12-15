@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Check, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductGallery } from "@/components/products/ProductGallery";
+import { QuoteOnlyBasePackage } from "@/components/products/QuoteOnlyBasePackage";
 import type { WorkmenSizeOption } from "@/data/workmenSizeSelector";
 
 // The enquiry form is click-only: defer its chunk out of the page's first-load JS, as
@@ -32,8 +33,9 @@ interface WorkmenSizeSelectorProps {
   details: ReactNode;
   /** The owner's note, shown directly below each confirmed price. */
   priceNote: string;
-  /** What the base building price includes, and what is quoted separately (stated once). */
+  /** What the listed base prices include (the sentence, then its items), and what is quoted separately (stated once). */
   includes: string;
+  includedItems?: readonly string[];
   quotedSeparately: string;
   /** How the floor areas are measured. */
   areaNote?: string;
@@ -80,6 +82,7 @@ export function WorkmenSizeSelector({
   details,
   priceNote,
   includes,
+  includedItems,
   quotedSeparately,
   areaNote,
   product,
@@ -234,11 +237,13 @@ export function WorkmenSizeSelector({
         >
           Request a Site Quote <ChevronRight className="ml-1 h-4 w-4 shrink-0" aria-hidden="true" />
         </Button>
-        <div className="mt-4 space-y-1 border-t border-border/60 pt-4 text-sm">
-          <p className="text-foreground">{includes}</p>
-          <p className="text-muted-foreground">{quotedSeparately}</p>
-          {areaNote && <p className="text-muted-foreground">{areaNote}</p>}
-        </div>
+        <QuoteOnlyBasePackage
+          className="mt-4 space-y-1 border-t border-border/60 pt-4 text-sm"
+          includes={includes}
+          includedItems={includedItems}
+          quotedSeparately={quotedSeparately}
+          areaNote={areaNote}
+        />
       </section>
 
       <div className="min-w-0 lg:col-start-2 lg:row-start-4">{details}</div>

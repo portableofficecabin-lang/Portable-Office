@@ -48,6 +48,7 @@ import { MSContainerOfficeCabinContent } from "@/components/products/MSContainer
 import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
+import { QuoteOnlyBasePackage } from "@/components/products/QuoteOnlyBasePackage";
 import { WorkmenSizeSelector, type WorkmenSizeView } from "@/components/products/WorkmenSizeSelector";
 import { WORKMEN_DEFAULT_SIZE_ID, workmenSizeOptions } from "@/data/workmenSizeSelector";
 import { ContainerOfficeGenericContent } from "@/components/products/ContainerOfficeGenericContent";
@@ -636,11 +637,13 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
            price and states the base package once. */
         <div className="bg-muted rounded-xl p-4 sm:p-6 mb-6" data-price-options={commerce?.sku}>
           <QuoteOnlyPriceOptionsTable priceOptions={priceOptions} />
-          <div className="mt-4 border-t border-border/60 pt-4 space-y-1 text-sm">
-            <p className="text-foreground">{priceOptions.includes}</p>
-            <p className="text-muted-foreground">{priceOptions.quotedSeparately}</p>
-            {priceOptions.areaNote && <p className="text-muted-foreground">{priceOptions.areaNote}</p>}
-          </div>
+          <QuoteOnlyBasePackage
+            className="mt-4 border-t border-border/60 pt-4 space-y-1 text-sm"
+            includes={priceOptions.includes}
+            includedItems={priceOptions.includedItems}
+            quotedSeparately={priceOptions.quotedSeparately}
+            areaNote={priceOptions.areaNote}
+          />
         </div>
       ) : commerce?.showIndicativePrice ? (
         /* QUOTE-ONLY, but the owner has supplied an indicative project price.
@@ -852,6 +855,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               }
               priceNote={priceOptions.priceNote}
               includes={priceOptions.includes}
+              includedItems={priceOptions.includedItems}
               quotedSeparately={priceOptions.quotedSeparately}
               areaNote={priceOptions.areaNote}
               product={{ id: product.id, name: product.name }}
