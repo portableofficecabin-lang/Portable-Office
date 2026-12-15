@@ -98,7 +98,7 @@ export function CargoStorageContainersPinkContent({ offer }: { offer?: FixedOffe
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-4">
             <p className="text-muted-foreground leading-relaxed">
-              Pink cargo storage containers are ISO shipping containers finished in vibrant pink shades for branding, retail, and workspace applications. The 20 ft × 8 ft unit priced on this page is a used (second-hand) container; newly fabricated units are quoted separately. Businesses across India increasingly use them to stand out in visually competitive urban environments.
+              Pink cargo storage containers are steel shipping containers finished in vibrant pink shades for branding, retail, and workspace applications. The 20 ft × 8 ft unit priced on this page is a used (second-hand) container; newly fabricated units are quoted separately. Businesses across India increasingly use them to stand out in visually competitive urban environments.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Typical uses include pop-up stores at malls, container cafés in IT parks, site offices on metro projects, and registration booths at college festivals.

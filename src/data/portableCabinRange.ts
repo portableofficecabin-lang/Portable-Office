@@ -122,9 +122,10 @@ export const CONFIRM_CONFIGURATION: Readonly<Record<string, string>> = {
  * `material` text (id → why). The product page itself is unchanged.
  */
 export const UNCONFIRMED_CONSTRUCTION: Readonly<Record<string, string>> = {
-  // Staff Hutment (POC-LH-STAFF): the "IS 800" frame claim is unverified, and the records give only
-  // ranges (3–5 mm sections; 40–60 mm PUF or EPS panels; G, G+1 or G+2), not one priced build.
-  "22": "IS 800 claim unverified; frame, panel and storey configuration given only as ranges",
+  // Staff Hutment (POC-LH-STAFF): the records give only ranges (3–5 mm sections; 40–60 mm PUF or EPS
+  // panels; G, G+1 or G+2), not one priced build. The unverified "IS 800" claim was removed from the
+  // listing itself on 2026-12-04.
+  "22": "frame, panel and storey configuration given only as ranges",
 };
 
 export interface RangeModel {
