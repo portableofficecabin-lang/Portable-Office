@@ -370,6 +370,18 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "A single-room, insulated sleeping cabin for small crews at construction sites, farms, pumping stations and other project locations. Choose the 20 × 10 ft model for 4–6 people or the 30 × 10 ft model for 6–8 people. Bunk and locker layouts can be quoted to suit your crew.",
     keywords: "standalone sleeping cabin, sleeping cabin, portable sleeping cabin, 20 x 10 ft sleeping cabin, 30 x 10 ft sleeping cabin, sleeping cabin for workers, site crew sleeping cabin, insulated sleeping cabin, sleeping cabin for construction site",
   },
+  /* Compact Workforce Site (id 50) — enquiry-only package (owner's page copy, 2026-12-15). `description`
+   * is the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No
+   * other page targets "workforce site"; the keywords leave "workmen accommodation", "G+1", "labour
+   * colony", "labour camp", "hutments" and "portable toilet" to the pages that own them (no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "50".feedTitle, which is what renders (no brand suffix, 60 characters). */
+  "50": {
+    title: "Compact Workforce Site: Sleeping Block, Dining and Washrooms",
+    h1: "Compact Workforce Site",
+    description: "Bring sleeping rooms, dining and washrooms together in three prefabricated buildings planned around one site layout. The package suits projects setting up accommodation for their first crew, with the building positions, pedestrian routes and utility connections planned before delivery.",
+    keywords: "compact workforce site, workforce site package, workforce accommodation package, site accommodation package, sleeping block dining and washroom package, three-building workforce site, accommodation for a first crew",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {

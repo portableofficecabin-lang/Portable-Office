@@ -1,0 +1,70 @@
+import { formatINR, GST_PERCENT_LABEL, sellPrice } from "@/lib/pricing/gst";
+
+/**
+ * OWNER-APPROVED PACKAGE PRICE FOR A QUOTE-ONLY PACKAGE.
+ *
+ * A quote-only product page normally shows "Contact us for pricing" where a purchasable product shows
+ * its price (ProductDetailServer.tsx). For a SKU listed here, that block instead shows ONE
+ * GST-inclusive base package price, followed by what the package covers and what is quoted separately,
+ * in the owner's words (QuoteOnlyPackagePriceBox.tsx). The product's own copy repeats the same figure in
+ * its "Package price and scope" section, read from this record, so the two can never differ.
+ *
+ * DISPLAY ONLY. Nothing here makes the product purchasable: no Add to Cart, no cart or checkout line,
+ * no JSON-LD offer and no Merchant feed item. Those still follow the commerce record
+ * (productCommerce.ts: priceConfirmed false), which this file does not touch. Keyed by SKU, the stable
+ * commerce identity, and applied ONLY while the SKU is not purchasable, so a purchasable SKU always
+ * shows its one fixed price.
+ *
+ * The price is stored ex-GST in whole rupees, like ProductCommerce.basePrice; the page shows
+ * sellPrice(basePrice), the same GST arithmetic as every other price on the site.
+ */
+export interface QuoteOnlyPackagePrice {
+  /** Shown before the figure, e.g. "Base package price". */
+  label: string;
+  /** Package price before GST, in whole rupees. */
+  basePrice: number;
+  /** What the package price covers (owner's wording). */
+  covers: string;
+  /** What is quoted separately, outside the package price (owner's wording). */
+  quotedSeparately: string;
+}
+
+const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>> = {
+  /*
+   * Compact Workforce Site (id 50). Owner's page copy, 2026-12-15: three buildings planned around one
+   * site layout (a 60 × 24 ft G+1 sleeping block, a 30 × 10 ft dining unit and a 24 × 12 ft washroom
+   * unit), shown as ONE GST-inclusive base package price beside "Request a Site Quote", enquiry-only.
+   * The owner approved the package price the same day ("Approve, show ₹29,94,840"), so the draft's word
+   * "Proposed" is not shown. Only the package total is published.
+   *
+   * ₹25,38,000 before GST; sellPrice() gives ₹29,94,840 including 18% GST exactly (whole rupees).
+   */
+  "POC-CWS": {
+    label: "Base package price",
+    basePrice: 2_538_000,
+    covers: "The base package covers the three buildings, including their specified internal wiring, plumbing and fittings.",
+    quotedSeparately:
+      "Foundations, water tanks, septic or sewer connections, external water, drainage and power connections, kitchen appliances, loose furniture, transport, unloading and installation are quoted separately.",
+  },
+};
+
+/** The package price shown for `sku`, or undefined (show the normal quote-only block). */
+export function quoteOnlyPackagePrice(sku: string | undefined, purchasable: boolean): QuoteOnlyPackagePrice | undefined {
+  if (!sku || purchasable) return undefined;
+  return QUOTE_ONLY_PACKAGE_PRICES[sku];
+}
+
+/** The SKUs with a package price (for tests). */
+export function skusWithQuoteOnlyPackagePrice(): string[] {
+  return Object.keys(QUOTE_ONLY_PACKAGE_PRICES);
+}
+
+/** "including 18% GST", from the one GST rate the whole site uses. */
+export const PACKAGE_PRICE_GST_NOTE = `including ${GST_PERCENT_LABEL} GST`;
+
+/** The GST-inclusive package price, formatted, e.g. "₹29,94,840". */
+export const packagePriceInclGst = (price: QuoteOnlyPackagePrice): string => formatINR(sellPrice(price.basePrice));
+
+/** "Base package price · ₹29,94,840 including 18% GST", the owner's one-line wording. */
+export const packagePriceLine = (price: QuoteOnlyPackagePrice): string =>
+  `${price.label} · ${packagePriceInclGst(price)} ${PACKAGE_PRICE_GST_NOTE}`;
