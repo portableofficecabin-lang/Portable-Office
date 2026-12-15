@@ -1,6 +1,7 @@
 
 import { getSEOPromotionBySlug, seoPromotions } from "@/data/seoPromotions";
 import { promotionBuyerFacts } from "@/data/promotionBuyerFacts";
+import { inPromotionBatch1 } from "@/data/promotionBatch1";
 import { PromotionJsonLd } from "@/components/seo/PromotionJsonLd";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SEOPromotionPage } from "@/views/SEOPromotionPage";
@@ -32,6 +33,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: content.metaDescription,
     keywords: content.metaKeywords,
     path: `/promotions/${slug}`,
+    // Batch 1 of the page-by-page review (owner, 30 Nov 2026; src/data/promotionBatch1.ts):
+    // noindex,follow, self-canonical unchanged, page stays 200 and linked. Every other promotion
+    // keeps index,follow exactly as before.
+    noindex: inPromotionBatch1(slug),
     ogImage: content.imageUrl.startsWith("http")
       ? content.imageUrl
       : `https://portableofficecabin.com${content.imageUrl}`,
