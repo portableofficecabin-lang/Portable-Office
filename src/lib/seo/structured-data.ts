@@ -9,12 +9,8 @@ import {
 import { schemaOrgConditionFor } from "@/data/productCondition";
 import { isOwnManufacture } from "@/data/productIdentifiers";
 import { priceForFeed, sellPrice } from "@/lib/pricing/gst";
-import {
-  DISPATCH_WORKING_DAYS,
-  FALLBACK_ZONE_ID,
-  SHIPPING_ZONES,
-  type ShippingZone,
-} from "@/data/shippingZones";
+import { DISPATCH_WORKING_DAYS, SHIPPING_ZONES } from "@/data/shippingZones";
+import { ZONE_POSTAL_RANGES } from "@/data/shippingPostalRanges";
 
 export const SITE_URL = "https://portableofficecabin.com";
 
@@ -136,82 +132,10 @@ function todayISO(): string {
  *  partitions the whole Indian pincode space (1xxxxx–8xxxxx) exactly once, so every postal
  *  code carries precisely the rate the customer will actually be charged. Zone 1's ₹0 is
  *  genuinely free and stays ₹0; nothing else claims free delivery.
+ *
+ *  The partition itself lives in src/data/shippingPostalRanges.ts (moved there unchanged on
+ *  2026-12-04) so the Merchant feed emits exactly the same ranges as this JSON-LD.
  * ──────────────────────────────────────────────────────────────────────────────────────── */
-
-/** Indian pincodes begin 1–8. 0xxxxx and 9xxxxx are not allocated, so we never claim them. */
-const PIN_FIRST_DIGIT_MIN = 1;
-const PIN_FIRST_DIGIT_MAX = 8;
-const PIN_LENGTH = 6;
-
-interface PostalRange {
-  begin: string;
-  end: string;
-}
-
-/** The bucket width we partition on = the longest prefix in the table (3 today). */
-const ZONE_PREFIX_LEN = SHIPPING_ZONES.reduce(
-  (max, z) => z.pincodePrefixes.reduce((m, p) => Math.max(m, p.length), max),
-  1,
-);
-
-/** Same longest-prefix-wins rule as resolveShippingZone(), applied to a pincode bucket. */
-function zoneForBucket(bucket: string): ShippingZone | undefined {
-  let best: ShippingZone | undefined;
-  let bestLength = -1;
-  for (const zone of SHIPPING_ZONES) {
-    for (const prefix of zone.pincodePrefixes) {
-      if (bucket.startsWith(prefix) && prefix.length > bestLength) {
-        best = zone;
-        bestLength = prefix.length;
-      }
-    }
-  }
-  return best ?? SHIPPING_ZONES.find((z) => z.id === FALLBACK_ZONE_ID);
-}
-
-/**
- * zoneId -> the contiguous, mutually exclusive pincode ranges that zone really covers.
- * Computed once at module load, straight from SHIPPING_ZONES, so an owner edit to the freight
- * table flows into the JSON-LD with no second place to update.
- */
-const ZONE_POSTAL_RANGES: Map<string, PostalRange[]> = (() => {
-  const ranges = new Map<string, PostalRange[]>();
-  // A prefix longer than the bucket width would make the partition unsound. Bail out rather
-  // than emit a rate we cannot prove — omitting shippingDetails is always safe (Merchant
-  // Center's account-level shipping settings then carry it), a wrong rate never is.
-  if (ZONE_PREFIX_LEN > 3) return ranges;
-
-  const pad = PIN_LENGTH - ZONE_PREFIX_LEN;
-  const first = PIN_FIRST_DIGIT_MIN * 10 ** (ZONE_PREFIX_LEN - 1);
-  const last = (PIN_FIRST_DIGIT_MAX + 1) * 10 ** (ZONE_PREFIX_LEN - 1) - 1;
-
-  let runZoneId: string | undefined;
-  let runStart = "";
-  let runEnd = "";
-
-  const flush = () => {
-    if (!runZoneId) return;
-    const list = ranges.get(runZoneId) ?? [];
-    list.push({ begin: runStart + "0".repeat(pad), end: runEnd + "9".repeat(pad) });
-    ranges.set(runZoneId, list);
-  };
-
-  for (let n = first; n <= last; n++) {
-    const bucket = String(n).padStart(ZONE_PREFIX_LEN, "0");
-    const zoneId = zoneForBucket(bucket)?.id;
-    if (zoneId && zoneId === runZoneId) {
-      runEnd = bucket; // extend the current run
-      continue;
-    }
-    flush();
-    runZoneId = zoneId;
-    runStart = bucket;
-    runEnd = bucket;
-  }
-  flush();
-
-  return ranges;
-})();
 
 /**
  * One OfferShippingDetails per zone. handlingTime is the manufacturing/dispatch lead time
