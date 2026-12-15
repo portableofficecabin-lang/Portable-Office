@@ -129,7 +129,7 @@ export function LabourHutmentsStaffAccommodationContent() {
             {
               icon: Shield,
               title: "Structural System",
-              desc: "Heavy-duty modular steel framing (3–5mm sections). 40–50mm PUF/EPS insulated panels providing thermal insulation from -5°C to 50°C. GI/PPGI roofing with weather resistant specifications.",
+              desc: "Heavy-duty modular steel framing (3–5mm sections). 40–60mm PUF/EPS insulated panels providing thermal insulation from -5°C to 50°C. GI/PPGI roofing with weather resistant specifications.",
             },
             {
               icon: Settings,

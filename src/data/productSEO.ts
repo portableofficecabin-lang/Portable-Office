@@ -92,7 +92,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Porta Cabin
   "9": {
     title: "Porta Cabin Manufacturer India | Portable Office Cabin",
-    description: "Porta cabin with MS steel frame, PUF insulated panels & quick on-site installation. 30–40% cheaper than traditional construction. Call or WhatsApp us!",
+    description: "Porta cabin with MS steel frame, PUF insulated panels & quick on-site installation. Call or WhatsApp us!",
     keywords: "porta cabin, porta cabin price, porta cabin manufacturer India, portable cabin, prefab porta cabin, MS steel porta cabin, porta cabin for site office",
   },
   /* MS Portable Cabin (id 11). FALLBACK ONLY — the live <title> is the commerce feedTitle
@@ -216,7 +216,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   // Labor Hutments
   "24": {
     title: "Labor Hutments – Prefab Worker Accommodation",
-    description: "Prefabricated labor hutments in India for construction sites & industrial projects. Move-in ready with insulated panels. 20–35% lifecycle savings. Call us!",
+    description: "Prefabricated labor hutments in India for construction sites & industrial projects. Move-in ready with insulated panels. Call us!",
     keywords: "labor hutments, prefab labor hutments, worker accommodation India, labour hutment manufacturer, construction worker housing, prefabricated labour huts, labor camp India",
   },
   // Cabin Portable

@@ -149,7 +149,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
           {[
             "Corten steel shell for corrosion resistance",
             "MS framing for internal structure",
-            "Insulation options: PUF (40-50mm) or rockwool for fire resistance",
+            "Insulation options: PUF, or rockwool for fire resistance",
             "Marine-grade plywood flooring",
             "External PU paint suitable for coastal regions like Chennai and Mumbai",
           ].map((item, idx) => (
@@ -253,7 +253,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
             </h3>
             <div className="space-y-2">
               {[
-                "Wall and roof insulation: 40-50mm PUF or rockwool panels for noise and heat reduction in 40+°C Indian summers",
+                "Wall and roof insulation: PUF or rockwool panels for noise and heat reduction in 40+°C Indian summers",
                 "Doors: Secure main door with industrial lock, optional glazed door for executive versions",
                 "Windows: Powder-coated aluminum windows with safety grills and mosquito mesh",
               ].map((item, idx) => (
@@ -781,7 +781,7 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
             },
             {
               q: "How is temperature controlled inside during peak summer?",
-              a: "We install 40-50mm PUF insulation on walls and roof, reducing heat transfer significantly. Combined with appropriately sized AC (1.5 ton for 20 ft, 2 ton for 40 ft), interior temperatures remain comfortable even when external temperatures exceed 45°C.",
+              a: "Walls and roof are insulated, reducing heat transfer significantly. Combined with appropriately sized AC (1.5 ton for 20 ft, 2 ton for 40 ft), interior temperatures remain comfortable even when external temperatures exceed 45°C.",
             },
             {
               q: "Can we move the container after one project to another city?",

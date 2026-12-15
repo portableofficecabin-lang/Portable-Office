@@ -630,7 +630,7 @@ export const CITY_PAGES: CityPage[] = [
       { title: "Custom designs", text: "from a basic watchman-cum-office cabin to a fully furnished AC executive office." },
       { title: "Buy or rent options", text: "flexible plans for short-term projects and long-term use." },
       { title: "After-sales support", text: "Warranty and service obligations follow the agreed terms." },
-      { title: "Experience", text: "years of expertise in manufacturing portable cabins, container offices, security cabins, bunk houses, and portable toilets." },
+      { title: "Experience", text: "manufacturing portable cabins, container offices, security cabins, bunk houses, and portable toilets since December 2023." },
     ],
 
     areasHeading: "Areas We Serve Near Jigani",
