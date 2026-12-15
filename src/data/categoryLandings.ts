@@ -977,7 +977,8 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
         quoted.length === 0
           ? ""
           : `${quoted.map((m) => m.name).join(" and ")} ${quoted.length === 1 ? "is" : "are"} supplied on ` +
-            "enquiry: the dimensions, capacity, fittings and installation are confirmed in a written quotation. ";
+            // The size is in the name and the Size column (owner's 60 × 24 ft page copy, 2026-12-13).
+            "enquiry: the room and bed layout, fittings and installation are confirmed in a written quotation. ";
       return [
         "When a project has to house a large workforce on limited land, building upwards is the " +
           "practical answer. The accommodation in this category is modular steel construction designed " +

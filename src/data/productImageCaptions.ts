@@ -86,6 +86,21 @@ export const productImageAltText: Record<string, string> = {
   // alt says "Reference image" (was "Illustrative render") and names only what is visible (no size claim).
   "workmen-accommodation-g1-main.webp":
     "Reference image of two-storey prefab accommodation blocks with an upper walkway, railings and external steps",
+  // 60 × 24 ft G+1 Workmen Accommodation (id 39, POC-WA-G1) gallery (owner's page copy, 2026-12-13).
+  // All three are AI-generated: the three-quarter view with Ideogram 4.0 (signed C2PA content
+  // credentials in the supplied original, created 2026-12-09), the front and room views with Google's
+  // image model (C2PA in each original). Each served file carries the IPTC digital source type
+  // "trainedAlgorithmicMedia" in its XMP. The owner asked for no "concept" or "illustrative" text on
+  // them (2026-12-13, after the badge rule of 2026-12-08), so they have no label, are not listed in
+  // CONCEPT_VIEW_IMAGES, and have no CARD_IMAGE_DISCLOSURE entry (where no label means a photograph);
+  // each alt names only what is visible (no size claim) and never calls it a photograph.
+  // POC-WA-G1 is enquiry-only and out of the Merchant feed.
+  "workmen-accommodation-60x24-g1-three-quarter.webp":
+    "Two-storey prefab accommodation block seen from a front corner, with an upper walkway and railings along the long side and an external steel staircase at the end wall",
+  "workmen-accommodation-60x24-g1-front.webp":
+    "Two-storey prefab accommodation block seen from the front, with doors and windows on both floors, a covered upper walkway with railings and an external steel staircase at the right end",
+  "workmen-accommodation-60x24-g1-room.webp":
+    "Sleeping room inside a prefab accommodation block, with two steel bunk beds, a wardrobe, a desk and chair, a window and a ceiling light",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -264,6 +279,7 @@ export const productImageLabels: Record<string, string> = {
   "used-20ft-shipping-container-as-is-concept-door-end.webp": CONCEPT_VIEW_LABEL,
   "used-20ft-shipping-container-as-is-concept-rear-wall.webp": CONCEPT_VIEW_LABEL,
   "used-20ft-shipping-container-as-is-concept-interior-doors-open.webp": CONCEPT_VIEW_LABEL,
+  // (60 × 24 ft G+1 Workmen Accommodation, id 39: no label on its images, owner 2026-12-13.)
   // VIP Container Office (id 41): the owner's own renders, source not on record (see their alt text
   // above). The front view gets its label from productImageDisclosure.ts.
   "vip-container-office-render-angled.webp": REFERENCE_IMAGE_LABEL,
@@ -290,10 +306,11 @@ export const productImageLabels: Record<string, string> = {
 export const productGalleryNotes: Record<string, string> = {
   "portable-shop-cabin":
     "All images on this page are reference images of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
-  // Workmen Accommodation, 2026-12-04 (#415 wording, moved to #431): every image on this page is a
-  // render with no source on record, so they are called reference images (badge rule, 2026-12-08).
+  // Workmen Accommodation: the gallery is the three AI-generated images supplied with the owner's 60 × 24 ft
+  // page copy (2026-12-13). The owner asked for no "concept" or "illustrative" wording on them and chose
+  // to show the front view, which reads shorter than 60 ft, with this note.
   "workmen-accommodation":
-    "All images on this page are reference images of prefab accommodation blocks, not photographs of a completed camp.",
+    "The images show the block’s design, not a delivered unit. The length, number of rooms, stair position and furniture of your block follow the layout confirmed in your written quotation.",
   "container-cafe-restaurant":
     "The images on this page are concept views and reference images of container cafe designs, not photographs of a completed project.",
   "ms-container-office-cabin":

@@ -1,15 +1,25 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products, categories, getProductDetailPath } from "./products";
 import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable } from "./productCommerce";
 import { feedExclusionFor } from "./merchantFeedPolicy";
 import { categoryModels, resolveCategoryLanding } from "./categoryLandings";
 import { portableCabinRangeModels } from "./portableCabinRange";
-import { getProductGalleryNote, productImageAltText } from "./productImageCaptions";
+import { getBestProductImage } from "./productImages";
+import { getImageAltText, getImageLabel, getProductGalleryNote, productImageAltText } from "./productImageCaptions";
+import { getCardImageDisclosure, hasExactProductPhoto } from "./productImageDisclosure";
+import {
+  WORKMEN_BLOCK_SIZES,
+  footprintLabel,
+  formatSqFt,
+  grossAreaPerFloorSqFt,
+  totalGrossAreaSqFt,
+} from "./workmenAccommodationSizes";
 import { computeTotals } from "@/lib/pricing/orderTotals";
-import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
+import { buildProductPageMetadata, primaryImageFor } from "@/lib/seo/productPageMeta";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
 import { getProductSEO } from "./productSEO";
 
@@ -21,10 +31,23 @@ import { getProductSEO } from "./productSEO";
  * zinc-coating or seismic claim for this build.
  *
  * Owner, 2026-12-08 (#431): so it is ENQUIRY-ONLY. Nothing may sell it online, emit a price offer for
- * it, or send it to Merchant Center; the page states that the dimensions, room and bed capacity,
- * fittings and installation scope (including crane and stacking) are confirmed in the written
- * quotation. Restoring the sale means changing this test on purpose, together with the verified package.
+ * it, or send it to Merchant Center. Restoring the sale means changing this test on purpose, together
+ * with the verified package.
+ *
+ * Owner's page copy, 2026-12-13: the page names the block, 60 × 24 ft G+1 (1,440 sq ft gross per floor,
+ * 2,880 sq ft in total), and leads with the owner's sections; the earlier sections stay below. The room
+ * and bed layout, fittings, delivery and installation scope (including the crane and upper-floor
+ * stacking) are confirmed in the written quotation. The gallery is the three AI-generated images
+ * supplied with the copy. The owner asked for no "concept" or "illustrative" text on them (2026-12-13),
+ * so they carry no visible label; each file keeps the IPTC AI source type in its XMP, and nothing calls
+ * them photographs.
  */
+const GALLERY = [
+  "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
+  "/images/products/workmen-accommodation-60x24-g1-front.webp",
+  "/images/products/workmen-accommodation-60x24-g1-room.webp",
+];
+const AI_SOURCE = 'Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"';
 const ID = "39";
 const SKU = "POC-WA-G1";
 const UNSUPPORTED_CLAIM = /\bBIS\b|\bNBC\b|\bBOCW\b|\bEHS\b|\bESG\b|\d\s*m\/s\b|\bgsm\b|[Ss]eismic/;
@@ -88,16 +111,96 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(text).not.toMatch(/"price"|InStock|"priceCurrency"|2360000|2000000/);
   });
 
-  it("states that dimensions, room and bed capacity, fittings and installation (crane, stacking) come with the quotation", () => {
-    expect(product.description).toMatch(/dimensions, room and bed capacity, fittings and installation scope, including crane and stacking, are confirmed in your written quotation/);
+  it("states the owner's 60 × 24 ft G+1 block in its name, size chip, specifications and size table", () => {
+    expect(commerce.h1Title).toBe("60 × 24 ft G+1 Workmen Accommodation");
+    expect(commerce.size).toBe("60 × 24 ft, G+1 (two-storey)");
     const specs = Object.fromEntries((product.specifications ?? []).map((s) => [s.label, s.value]));
-    expect(specs["Dimensions"]).toBe("Confirmed in your written quotation");
-    expect(specs["Room & Bed Capacity"]).toBe("Confirmed in your written quotation");
-    expect(specs["Fittings"]).toBe("Confirmed in your written quotation");
-    expect(specs["Installation"]).toMatch(/written quotation, including crane and stacking/);
-    // The page says it twice: in the opening paragraph and in the closing quotation band.
-    expect(pageSource.split("including crane and stacking of the upper floor, are confirmed in your written quotation").length - 1).toBe(1);
-    expect(pageSource).toContain("Your written quotation confirms the dimensions, room and bed capacity, fittings and installation scope, including crane and stacking of the upper floor.");
+    // The page's "Size:" line takes the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec): that must be the footprint, not the gross-area row.
+    const sizeLine = (product.specifications ?? []).find((s) => /dimension|^size|floor area|total area|sq ?ft|carpet area/i.test(s.label));
+    expect(sizeLine).toEqual({ label: "Dimensions (Outside Footprint)", value: "60 × 24 ft" });
+    expect({
+      configuration: specs["Configuration"],
+      footprint: specs["Dimensions (Outside Footprint)"],
+      perFloor: specs["Gross Area per Floor"],
+      total: specs["Total Gross Floor Area"],
+    }).toEqual({
+      configuration: "G+1 (ground floor + one upper floor)",
+      footprint: "60 × 24 ft",
+      perFloor: "1,440 sq ft",
+      total: "2,880 sq ft (usable room area depends on the final layout)",
+    });
+    // The size table is computed from the footprint, so it agrees with the specifications.
+    const block = WORKMEN_BLOCK_SIZES.find((s) => s.id === "60x24-g1")!;
+    expect({
+      configuration: block.configuration,
+      footprint: footprintLabel(block),
+      perFloor: formatSqFt(grossAreaPerFloorSqFt(block)),
+      total: formatSqFt(totalGrossAreaSqFt(block)),
+    }).toEqual({ configuration: specs["Configuration"], footprint: "60 × 24 ft", perFloor: "1,440 sq ft", total: "2,880 sq ft" });
+    // The visible description and the meta/JSON-LD description are the owner's opening paragraph.
+    expect(product.description).toBe(
+      "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
+    );
+  });
+
+  it("says the room and bed layout, fittings and installation (crane, stacking) come with the quotation, and no longer that the dimensions do", () => {
+    const specs = Object.fromEntries((product.specifications ?? []).map((s) => [s.label, s.value]));
+    expect(specs["Room & Bed Layout"]).toBe("Confirmed in your written quotation");
+    expect(specs["Fittings"]).toMatch(/confirmed in your written quotation$/);
+    expect(specs["Installation"]).toMatch(/your written quotation confirms the delivery and installation scope, including who arranges the crane and the stacking/);
+    expect(specs["Dimensions"]).toBeUndefined();
+    // The owner's request section and the closing quotation band both say what the quotation confirms.
+    expect(pageSource).toContain("Your written quotation will confirm the room and bed layout, fittings, delivery and installation scope, including who arranges the crane and upper-floor stacking.");
+    expect(pageSource).toContain("Your written quotation confirms the room and bed layout, fittings and installation scope, including crane and stacking of the upper floor.");
+    const texts: Record<string, string> = {
+      description: product.description,
+      shortDescription: product.shortDescription ?? "",
+      specifications: (product.specifications ?? []).map((s) => `${s.label}: ${s.value}`).join(" | "),
+      features: (product.features ?? []).join(" | "),
+      page: pageSource,
+    };
+    for (const [where, text] of Object.entries(texts)) {
+      expect({ where, dimensionsPending: /dimensions[^.]{0,80}confirmed in (?:your|a) written quotation/i.test(text) }).toEqual({ where, dimensionsPending: false });
+    }
+  });
+
+  it("leads its content with the owner's sections, in order, and keeps the earlier sections below", () => {
+    const ids = ["size-and-floor-area", "floor-layout", "construction-and-installation", "request-layout-quotation", "faq"];
+    const at = ids.map((id) => pageSource.indexOf(`id="${id}"`));
+    expect(at.every((p) => p > -1)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(at[at.length - 1]).toBeLessThan(pageSource.indexOf("Prefab Labour Colonies & Portable Camps for Indian Projects"));
+    for (const heading of [
+      "Prefab Labour Colonies & Portable Camps for Indian Projects",
+      "Workmen Accommodation Gallery",
+      "Larger Camps and Custom Layouts (Quoted Separately)",
+      "Design & Layout Considerations for Workmen Colonies",
+      "Workmen Accommodation Across Indian Cities & Sectors",
+      "Why Choose Portable Office Cabin for Workmen Accommodation",
+      "Request a Quotation for Workmen Accommodation",
+    ]) {
+      expect({ heading, kept: pageSource.includes(heading) }).toEqual({ heading, kept: true });
+    }
+    // One FAQ list: the owner's two questions first, then the eight earlier ones.
+    const q = (text: string) => pageSource.indexOf(`q: "${text}"`);
+    expect(q("Can both floors be used for sleeping rooms?")).toBeGreaterThan(-1);
+    expect(q("Can both floors be used for sleeping rooms?")).toBeLessThan(q("When should I choose the 80 × 24 ft G+2 block?"));
+    expect(q("When should I choose the 80 × 24 ft G+2 block?")).toBeLessThan(q("How quickly can a workmen accommodation camp be installed?"));
+    expect(pageSource.match(/\bq: "/g)?.length).toBe(10);
+    expect(pageSource.match(/<Accordion /g)?.length).toBe(1);
+    // The owner's button asks for a layout and quotation through the contact page.
+    expect(pageSource).toMatch(/href="\/contact"[\s\S]{0,400}Request a Layout &amp; Quotation/);
+  });
+
+  it("links the G+2 FAQ to the Labour Colony product page, which sells the 80 × 24 ft G+2 block", () => {
+    const labourColony = products.find((p) => p.id === "40")!;
+    expect(getProductDetailPath(labourColony)).toBe("/products/labour-colony");
+    expect(getCommerce("40")!.size).toMatch(/^80 ft × 24 ft, Ground \+ 2 Floors \(G\+2\)/);
+    expect(pageSource).toContain('<Link href="/products/labour-colony" className="font-medium text-accent hover:underline">Prefabricated Labour Colony</Link>');
+    // The owner's draft link (/products/prefabricated-labour-colony) is not a page on this site.
+    expect(products.some((p) => getProductDetailPath(p) === "/products/prefabricated-labour-colony")).toBe(false);
+    expect(pageSource).not.toContain("/products/prefabricated-labour-colony");
   });
 
   it("offers no online purchase or price anywhere on its page, record or metadata", () => {
@@ -173,11 +276,50 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect({ rangeOutsideCustomSection: WORKER_RANGE.test(outside) }).toEqual({ rangeOutsideCustomSection: false });
   });
 
-  // Badge rule (owner, 2026-12-08): no source file or AI record is on file for these renders, so they
-  // are "Reference image" (not "Concept view", and no longer "Illustrative render").
-  it("labels its renders as reference images (alts and gallery note)", () => {
+  it("shows the owner's three AI images as its gallery, three-quarter view first (card, og:image)", () => {
+    expect(product.images).toEqual(GALLERY);
+    expect(getBestProductImage(product.id, product.categorySlug, product.images[0], product.sku)).toBe(GALLERY[0]);
+    expect(primaryImageFor(product)).toBe(GALLERY[0]);
+    expect(hasExactProductPhoto(product)).toBe(true);
+  });
+
+  it("puts no label on its images and no concept, illustrative or photo wording in their alts or the gallery note (owner)", () => {
+    for (const image of GALLERY) {
+      expect({ image, label: getImageLabel(image) ?? null }).toEqual({ image, label: null });
+      const alt = getImageAltText(image) ?? "";
+      expect({ image, hasAlt: alt.length > 40, banned: alt.match(/concept|illustrat|photo/i)?.[0] ?? null }).toEqual({ image, hasAlt: true, banned: null });
+    }
+    // No card-disclosure entry (an unlabelled entry there would mean "a photograph"): the card shows no
+    // label and uses its product-name alt; the gallery alts above describe what is visible.
+    expect(getCardImageDisclosure(GALLERY[0])).toBeUndefined();
+    const note = getProductGalleryNote("workmen-accommodation") ?? "";
+    expect(note).toBe(
+      "The images show the block’s design, not a delivered unit. The length, number of rooms, stair position and furniture of your block follow the layout confirmed in your written quotation.",
+    );
+    expect(note).not.toMatch(/concept|illustrat|photo/i);
+  });
+
+  it("serves every gallery file from public/ with its AI provenance (IPTC digital source type) in the XMP", () => {
+    for (const image of GALLERY) {
+      const file = join(process.cwd(), "public", image);
+      expect({ image, exists: existsSync(file) }).toEqual({ image, exists: true });
+      const bytes = readFileSync(file);
+      expect({ image, webp: bytes.toString("ascii", 0, 4) + bytes.toString("ascii", 8, 12) }).toEqual({ image, webp: "RIFFWEBP" });
+      expect({ image, aiSource: bytes.toString("latin1").includes(AI_SOURCE) }).toEqual({ image, aiSource: true });
+    }
+  });
+
+  it("keeps none of these images in the Merchant feed", async () => {
+    const xml = await merchantFeedGET().text();
+    expect(xml).not.toContain(`<g:id>${SKU}</g:id>`);
+    expect(xml).not.toContain("workmen-accommodation-60x24-g1-");
+  });
+
+  // Badge rule (owner, 2026-12-08): no source file or AI record is on file for the earlier renders, so
+  // they are "Reference image" (not "Concept view", and no longer "Illustrative render").
+  it("keeps the earlier inline renders in the kept sections labelled as reference images", () => {
+    // The previous gallery image is no longer in this gallery; its file and alt stay for the Madurai page.
     expect(productImageAltText["workmen-accommodation-g1-main.webp"]).toMatch(/^Reference image of /);
-    expect(getProductGalleryNote("workmen-accommodation")).toMatch(/reference images/);
     const alts = [...pageSource.matchAll(/alt="([^"]+)"/g)].map((x) => x[1]);
     expect(alts.length).toBe(4);
     for (const alt of alts) expect(alt).toMatch(/^Reference image of /);
@@ -191,9 +333,9 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
 
     const landing = resolveCategoryLanding("g1-workmen-accommodation", products, categories)!;
     const intro = landing.intro.join(" ");
-    expect(intro).toContain("Workmen Accommodation is supplied on enquiry");
-    expect(intro).not.toMatch(/Both listings are/);
+    expect(intro).toContain("60 × 24 ft G+1 Workmen Accommodation is supplied on enquiry: the room and bed layout, fittings and installation are confirmed in a written quotation.");
+    expect(intro).not.toMatch(/Both listings are|dimensions, capacity/);
     const faq = landing.faqs.map((f) => f.answer).join(" ");
-    expect(faq).toContain("Workmen Accommodation is listed as G+1 (two-storey), supplied on enquiry");
+    expect(faq).toContain("60 × 24 ft G+1 Workmen Accommodation is listed as 60 × 24 ft, G+1 (two-storey), supplied on enquiry");
   });
 });
