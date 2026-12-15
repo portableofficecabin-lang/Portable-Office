@@ -15,8 +15,10 @@
  *      Add to Cart appear together or not at all. A page here may legitimately be purchasable
  *      (feed-excluded by src/data/merchantFeedPolicy.ts) or quote-only (no offer, no ATC) — but a page
  *      showing an offer without a working Add to Cart (or vice versa) is a defect.
- *      A RENTAL booking page (Service schema, Add to Cart, no Offer) is the one exception to
- *      "together or not at all": its recurring rent must never be an Offer — see the sweep.
+ *      Two kinds of page are exceptions to "together or not at all", both with a Service node,
+ *      Add to Cart and no Offer — see the sweep: a RENTAL booking page (its recurring rent must
+ *      never be an Offer) and a LOCATION page that sells another product's offer (that offer
+ *      stays on the sold product's own page, so one item never carries two offers).
  *      The "quote-only must never be IN the feed" direction is enforced by checks 1-4:
  *      every feed URL must render price + availability + Add to Cart, which a quote-only
  *      product cannot.
@@ -86,6 +88,18 @@ function analyze(r) {
     addToCart: /Add to Cart/i.test(r.body),
     /** The rent is labelled as recurring somewhere on the page (priceUnitSuffix " / month", "first month of rental", …). */
     rentQualified: /\/\s*month|per month|monthly|month of rental/i.test(visibleText),
+    /** A LOCATION page names the product whose offer it sells, in its buy box (ProductDetailServer:
+     *  "Bought online as our <a href=…>…</a> listing (SKU …)"). Matched in the rendered markup
+     *  only: the RSC payload carries the same words JSON-escaped, without an <a href>. */
+    sells: (() => {
+      const m = r.body.match(
+        /Bought online as our(?:<!-- -->)?\s*<a[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>[\s\S]{0,60}?listing \(SKU\s*(?:<!-- -->)?([A-Z0-9-]+)/,
+      );
+      return m ? { path: m[1], sku: m[2] } : null;
+    })(),
+    /** True when the visible text shows this amount as an Indian-format rupee figure (₹1,47,500). */
+    showsRupees: (amount) =>
+      new RegExp(`₹\\s*${new Intl.NumberFormat("en-IN").format(amount)}(?![\\d,])`).test(visibleText),
   };
 }
 
@@ -98,7 +112,7 @@ const items = [...feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
   // On a genuine sale the CHARGED price is <g:sale_price>; <g:price> then carries the list
   // ("was") price — while the page's JSON-LD offers.price stays the charged price. Compare
   // against the charged one, or the first on-sale SKU would fail every audit.
-  return { link: f("link"), price: f("sale_price") ?? f("price"), availability: f("availability") };
+  return { id: f("id"), link: f("link"), price: f("sale_price") ?? f("price"), availability: f("availability") };
 }).filter((i) => i.link);
 console.log(`Feed: ${items.length} items. Base: ${BASE}\n`);
 ok(items.length > 0, "feed contains items");
@@ -189,6 +203,30 @@ for (const url of nonFeed) {
     ok(hasOffer === a.addToCart,
       `${tag}: INCONSISTENT — offer schema ${hasOffer ? "present" : "absent"} but Add to Cart ${a.addToCart ? "present" : "absent"}`);
     if (hasOffer) console.log(`  info ${tag}: purchasable but feed-excluded (price=${a.price}) — expected when merchantFeedPolicy.ts holds the SKU back`);
+  } else if (a.hasServiceSchema && a.addToCart && a.sells) {
+    /* LOCATION page (kind "location" + sellsProductId in src/data/productCommerce.ts; today
+     * /products/used-20ft-shipping-container-cargo-worthy, which sells POC-CC-FS since #432). Its
+     * Add to Cart buys ANOTHER product's offer at that product's price, so the page carries a
+     * Service node and no Offer: the Offer and the feed row stay on the sold product's own page.
+     * Without this branch it fell into the rental checks below and failed "never labels the
+     * price as monthly rent" although nothing was wrong (issue #91's class of false failure).
+     * What would actually be a defect on a location page is checked instead: */
+    ok(!a.serviceHasOffer, `${tag}: location page emits a schema.org Offer on its Service node (the offer belongs on ${a.sells.path})`);
+    const sold = analyze(await get(`${BASE}${a.sells.path}`));
+    ok(
+      sold.status === 200 && sold.hasProductSchema && sold.price !== null && sold.addToCart,
+      `${tag}: the product it sells (${a.sells.sku}, ${a.sells.path}) is not purchasable with its own Offer`,
+    );
+    if (sold.price !== null) {
+      ok(a.showsRupees(sold.price), `${tag}: does not show the price of the product it sells (₹${sold.price}, ${a.sells.sku})`);
+    }
+    const fed = items.find((i) => i.id === a.sells.sku);
+    if (fed) {
+      ok(new URL(fed.link).pathname === a.sells.path, `${tag}: links to ${a.sells.path}, not to ${a.sells.sku}'s feed landing page ${new URL(fed.link).pathname}`);
+    }
+    if (!a.serviceHasOffer && sold.price !== null && a.showsRupees(sold.price)) {
+      console.log(`  info ${tag}: location page — sells ${a.sells.sku} at ₹${sold.price} via ${a.sells.path}, Service schema, no Offer`);
+    }
   } else if (a.hasServiceSchema && a.addToCart) {
     /* RENTAL BOOKING page (priceBasis "monthly-rental" in src/data/productCommerce.ts, e.g.
      * /products/shipping-container-rental). By design it is bookable on-site, so Add to Cart is
