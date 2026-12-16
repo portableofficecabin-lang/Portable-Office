@@ -24,6 +24,12 @@
  *
  * Generated route types under .next/ (present only after a local `next build`) are ignored, so a
  * local run matches CI, which type-checks a clean checkout.
+ *
+ * TYPESCRIPT IS STRICT SINCE ISSUE #103. All 114 pre-existing `tsc` errors were fixed, so `tsc`
+ * tolerates none any more: its baseline is ignored, and `tsc --update` refuses to record an
+ * error. `npm run typecheck:ratchet` therefore gives the same verdict as the CI `typecheck` job
+ * (plain `npm run typecheck`). CI's `build` job also type-checks Next's generated route types
+ * after `next build`. The ESLint ratchet is unchanged: ESLint errors that predate it remain.
  */
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
@@ -39,6 +45,8 @@ if (tool !== "tsc" && tool !== "eslint") {
   process.exit(2);
 }
 const BASELINE = join(ROOT, "scripts", "ci", "baseline", `${tool}.json`);
+// No TypeScript error is tolerated since #103 (see the header): every tsc error is a new error.
+const STRICT = tool === "tsc";
 const toRepoPath = (p) => relative(ROOT, p).split(sep).join("/");
 
 /** @returns {{ key: string, file: string, line: string }[]} one entry per error */
@@ -103,6 +111,11 @@ for (const e of errors) counts[e.key] = (counts[e.key] ?? 0) + 1;
 const sorted = Object.fromEntries(Object.entries(counts).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 
 if (update) {
+  if (STRICT && errors.length > 0) {
+    console.error(`tsc: refusing to record ${errors.length} error(s) in the baseline — TypeScript errors are not tolerated since #103. Fix them:`);
+    for (const e of errors) console.error(`  ${e.line}`);
+    process.exit(1);
+  }
   mkdirSync(dirname(BASELINE), { recursive: true });
   const body = {
     tool,
@@ -115,12 +128,17 @@ if (update) {
   process.exit(0);
 }
 
-if (!existsSync(BASELINE)) {
-  console.error(`${tool}: no baseline at ${toRepoPath(BASELINE)} — run with --update on main first`);
-  process.exit(2);
+let base = {};
+let baselineTotal = 0;
+if (!STRICT) {
+  if (!existsSync(BASELINE)) {
+    console.error(`${tool}: no baseline at ${toRepoPath(BASELINE)} — run with --update on main first`);
+    process.exit(2);
+  }
+  const baseline = JSON.parse(readFileSync(BASELINE, "utf8"));
+  base = baseline.errors ?? {};
+  baselineTotal = baseline.total;
 }
-const baseline = JSON.parse(readFileSync(BASELINE, "utf8"));
-const base = baseline.errors ?? {};
 
 const increased = [];
 const decreased = [];
@@ -131,7 +149,11 @@ for (const key of new Set([...Object.keys(base), ...Object.keys(sorted)])) {
   else if (now < was) decreased.push({ key, was, now });
 }
 
-console.log(`${tool}: ${errors.length} errors now, ${baseline.total} in the baseline (pre-existing errors are tolerated, new ones are not)`);
+console.log(
+  STRICT
+    ? `${tool}: ${errors.length} errors now (none are tolerated since #103)`
+    : `${tool}: ${errors.length} errors now, ${baselineTotal} in the baseline (pre-existing errors are tolerated, new ones are not)`,
+);
 
 if (decreased.length) {
   console.log(`\n${tool}: ${decreased.length} (file, code) pair(s) have FEWER errors than the baseline — thank you.`);
