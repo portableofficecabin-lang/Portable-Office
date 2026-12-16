@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { SITE_OFFICE_OWN_SECTIONS, type OwnSectionItem } from "./siteOfficeOwnSections";
+import { SITE_OFFICE_OWN_SECTIONS, siteOfficeShellLine, type OwnSectionItem } from "./siteOfficeOwnSections";
 import { products, getProductDetailPath, categories } from "./products";
 import { getCommerce } from "./productCommerce";
 
@@ -131,5 +131,17 @@ describe("site-office own sections", () => {
     const [a, b] = SITE_OFFICE_OWN_SECTIONS.map((s) => new Set(allText().filter((t) => t.productId === s.productId && t.text !== s.guideNote).map((t) => norm(t.text))));
     const shared = [...a].filter((x) => b.has(x));
     expect(shared).toEqual([]);
+  });
+});
+
+describe("shared site-office guide: shell line follows each product's recorded material (#107 Q7)", () => {
+  it("the 20 ft Standard Site Office Container (id 2) shows Corten; the Container Site Office (id 42) shows MS", () => {
+    expect(siteOfficeShellLine(getCommerce("2")?.material)).toBe("Corten steel shell for corrosion resistance");
+    expect(siteOfficeShellLine(getCommerce("42")?.material)).toBe("MS (mild steel) container shell");
+  });
+
+  it("states no shell when the record names neither", () => {
+    expect(siteOfficeShellLine(undefined)).toBeUndefined();
+    expect(siteOfficeShellLine("Steel truss-roof frame, insulated sandwich panels")).toBeUndefined();
   });
 });

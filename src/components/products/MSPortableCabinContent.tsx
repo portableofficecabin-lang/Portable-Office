@@ -79,10 +79,12 @@ const materialComparison = [
   },
 ];
 
+/* #107 Q7, owner 2026-12-16: the insulation is 30–50 mm glass wool or rock wool in the walls AND
+   the roof. Stated here and in technicalSpecs; the FAQ already said so. */
 const buildSystem = [
   "Structural frame: MS C-channel or RHS tubes forming the primary skeleton",
-  "Wall panels: 1.5–2 mm MS sheets externally with 30–50 mm insulated core",
-  "Roof construction: Sloping or flat MS roof panels with insulation and waterproof membrane",
+  "Wall panels: 1.5–2 mm MS sheets externally with 30–50 mm glass wool or rock wool insulation",
+  "Roof construction: Sloping or flat MS roof panels with 30–50 mm glass wool or rock wool insulation and waterproof membrane",
   "Doors and windows: Steel or aluminium section doors with aluminium sliding windows and tinted glass",
   "Flooring: 18 mm cement board or plywood with vinyl or epoxy finish",
   "Services: Pre-wired electrical points, LED lighting, AC provision, and plumbing where required",
@@ -140,8 +142,8 @@ const sizeExamples = [
 
 const technicalSpecs = [
   ["Frame material", "MS C-channel 75x40 mm or RHS 50x50x3 mm"],
-  ["Wall panels", "MS sheet (1.5–2 mm) + 30–50 mm insulation"],
-  ["Roof type", "Sloping MS roof with insulation and EPDM waterproofing"],
+  ["Wall panels", "MS sheet (1.5–2 mm) + 30–50 mm glass wool or rock wool"],
+  ["Roof type", "Sloping MS roof with 30–50 mm glass wool or rock wool insulation and EPDM waterproofing"],
   ["Flooring", "18 mm cement board + 2 mm vinyl sheet"],
   ["Windows", "Aluminium sliding 3’ x 4’ with tinted glass"],
   ["Door", "MS flush door 3’ x 7’ with hardware"],

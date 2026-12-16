@@ -1106,16 +1106,22 @@ export const products: Product[] = [
     categorySlug: "portable-cabins",
     description: "High-quality prefabricated portable cabins designed for rapid deployment and long-term durability. These factory-built modular structures feature mild steel frame construction with insulated wall panels, offering versatile solutions for site office, accommodation units, security cabins, and storage units. Built with precision engineering and weather resistance materials for reliable performance across construction sites, industrial facilities, and commercial buildings.",
     shortDescription: "Factory-built modular cabin — quick install, weather-resistant, customizable",
+    /* #107 Q7, owner 2026-12-16: ₹3,24,500 buys the build the PAGE describes
+       (PrefabricatedPortableCabinContent: welded MS C-channel or RHS frame, MS / GI / PPGI sheet
+       walls with 30–50 mm glass wool or rock wool, 18 mm cement board with 2 mm vinyl, PUF walls as
+       an upgrade). These rows and features said "hot-dip galvanized framework", "PUF sandwich
+       panels", "marine plywood" and "up to 40dB"; the rows reach the Merchant feed (product details
+       and highlights), so they now state the page's build, and the unsupported 40 dB figure is gone.
+       This page's Product JSON-LD carries no spec rows or features. */
     specifications: [
-      { label: "Frame", value: "Hot-dip galvanized MS steel framework" },
-      { label: "Wall Panels", value: "PUF insulated sandwich panels" },
+      { label: "Frame", value: "Welded MS C-channel 75 × 40 mm or RHS 50 × 50 × 3 mm, galvanised C and Z roof purlins" },
+      { label: "Wall Panels", value: "1.5–2 mm MS sheet (or GI / PPGI) with an inner lining; PUF panel walls as an upgrade" },
       { label: "Sizes Available", value: "8x10 sq ft to 40x12 ft (L x W)" },
-      { label: "Insulation", value: "PUF core with vapor barrier protection" },
-      { label: "Flooring", value: "Marine plywood with vinyl/laminate finish" },
+      { label: "Insulation", value: "30–50 mm glass wool or rock wool in the walls and roof" },
+      { label: "Flooring", value: "18 mm cement board with 2 mm vinyl finish" },
       { label: "Doors", value: "Powder-coated steel or flush doors" },
       { label: "Windows", value: "Aluminium sliding with security grills" },
       { label: "Electrical", value: "Plug-and-play fittings, MCB protected" },
-      { label: "Acoustic Insulation", value: "Up to 40dB noise reduction" },
     ],
     features: [
       /* Was "2-4 hour on-site assembly — no foundation needed". That contradicted the page
@@ -1124,9 +1130,9 @@ export const products: Product[] = [
          on your land; we don't". Features render on the page AND in the Product JSON-LD, so
          the two cannot disagree. The no-foundation half was true and is kept. */
       "Arrives finished and placed in one crane lift — no on-site assembly, no foundation",
-      "Hot-dip galvanized steel for superior corrosion resistance",
+      "Epoxy zinc phosphate primer and PU topcoat on every steel surface",
       "Multiple layout options — partitioned, open, or multi-room",
-      "Double-wall construction with vapor barrier protection",
+      "Insulated walls and roof: steel outer sheet, 30–50 mm glass wool or rock wool, inner lining",
       "Stackable for multi-story configurations",
     ],
     /* FIRST real image for this SKU (2026-09-05). It was ["/placeholder.svg"], so the
