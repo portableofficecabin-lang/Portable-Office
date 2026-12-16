@@ -43,7 +43,12 @@ export function LabourHutmentsStaffAccommodationContent() {
     { q: "Do you offer multi-storey labour accommodation?", a: "Yes, we offer G+1 and G+2 configurations that maximise space on land-scarce urban sites. Multi-storey units use heavy-duty steel framing." },
     { q: "What is the design life of prefab labour hutments?", a: "Design life depends on specification and maintenance. The steel keeps a salvage value at end of life, panels can be individually replaced without full disassembly, and repainting is recommended every 3–5 years." },
     { q: "Can you supply integrated colony packages with canteen and toilets?", a: "Absolutely. We supply complete colony packages including dormitory blocks, staff quarters, prefab canteens (50–200 pax), first-aid centres, portable toilets, and security cabins — all from one location for uniform quality." },
-    { q: "What insulation options are available for extreme climates?", a: "Panel thickness ranges from 40–80mm based on climate zone. PUF/EPS core with density 32–40 kg/m³ provides thermal conductivity of 0.022–0.028 W/mK, keeping interiors comfortable from -5°C to 50°C ambient temperatures." },
+    /* #107 Q7, owner 2026-12-16: "check it from saman website". No supplier data sheet of ours gives
+       these figures, so they follow SAMAN's published PUF panel specification
+       (samanportable.com/product/puf-panel, read 16 Dec 2026: "PUF (PUR), 40 ± 2 kg/m³ density",
+       "0.022–0.024 W/m·K"; thicknesses 30–200 mm, so 80 mm is a standard size). Was "density
+       32–40 kg/m³" and "0.022–0.028 W/mK". The figures describe a PUF core, not EPS. */
+    { q: "What insulation options are available for extreme climates?", a: "Panel thickness ranges from 40–80mm based on climate zone. A PUF core of 40 ± 2 kg/m³ has a thermal conductivity of 0.022–0.024 W/m·K, keeping interiors comfortable from -5°C to 50°C ambient temperatures." },
   ];
 
   return (
@@ -285,7 +290,8 @@ export function LabourHutmentsStaffAccommodationContent() {
             /* "IS 2062 grade (Fy 250 MPa)" replaced 2026-12-04 by the record's own frame row: no mill
                certificate supports the grade (docs/claims/sitewide-claims-2026-11-26.md, E10). */
             { title: "Structural Steel", specs: ["Modular steel frame, 3–5mm sections", "Epoxy primer (80 microns) + PU topcoat (50 microns) for sturdy construction"] },
-            { title: "Wall Panels", specs: ["40–60mm EPS/PUF core (density 32–40 kg/m³)", "Thermal conductivity 0.022–0.028 W/mK", "0.4–0.5mm pre-painted GI sheets"] },
+            /* PUF figures per SAMAN's published panel spec (#107 Q7; see the FAQ note above). */
+            { title: "Wall Panels", specs: ["40–60mm EPS/PUF core (PUF core density 40 ± 2 kg/m³)", "PUF core thermal conductivity 0.022–0.024 W/m·K", "0.4–0.5mm pre-painted GI sheets"] },
             { title: "Electrical", specs: ["Concealed 2.5 sqmm copper wiring", "ISI-marked switches, 6A MCBs", "20 lux minimum lighting levels"] },
             { title: "Plumbing", specs: ["CPVC/uPVC piping", "Standard sanitary fittings (Jaquar/equivalent)", "Hot water line readiness available"] },
           ].map((group) => (

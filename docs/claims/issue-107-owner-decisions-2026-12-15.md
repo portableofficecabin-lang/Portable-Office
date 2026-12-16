@@ -90,6 +90,30 @@ Once you choose, the losing values are removed. If they are the feed's, that cha
   - Any fire test report (BS 476) or seismic design behind the removed claims.
 - **Removed by the claims-copy PR:** the FAQ sentence "designed for Zone V earthquake compliance" sits inside that PR's FAQ change, which now ends the answer at "heavy-duty steel framing". It is not edited here.
 
+### 4.5 The owner's answers, 16 December 2026, and what changed (branch `claims/issue-107-q7-specs`)
+
+The search of the laptop's quotations, drawings, BOMs and supplier data sheets found nothing that settled any of the four products, so the owner answered directly.
+
+| Product | Owner's answer | Change |
+|---|---|---|
+| Prefabricated Portable Cabin (POC-PC-PREFAB) | "Page build": ₹3,24,500 buys the build the page describes. The answer also approves the feed text change. | The record's spec rows and features now state the page's build. Frame: welded MS, C-channel 75 × 40 mm or RHS 50 × 50 × 3 mm, galvanised C and Z roof purlins. Walls: 1.5–2 mm MS sheet (or GI / PPGI) with an inner lining, PUF walls as an upgrade. Insulation: 30–50 mm glass wool or rock wool in the walls and roof. Floor: 18 mm cement board with 2 mm vinyl. Removed: "hot-dip galvanized" (row and feature), "PUF sandwich panels", "PUF core with vapor barrier", "marine plywood", the "up to 40dB" row and "double-wall … vapor barrier". The feature "epoxy zinc phosphate primer and PU topcoat" restates the page. The spec rows reach the Merchant feed as product details and highlights; this page's Product JSON-LD carries no spec rows or features. Title, price, image and availability are unchanged. |
+| MS Portable Cabin (POC-PC-MSPC) | Glass wool or rock wool is correct, and the roof uses the same 30–50 mm. | The page's build list and specification table now name "30–50 mm glass wool or rock wool" for the walls and the roof, as the page's FAQ already did. The record and feed rows are unchanged. |
+| Site-office range | PUF is offered; Container Site Office (POC-CSO-4010) is MS. | The shared site-office guide keeps "PUF, or rockwool". Its shell line now follows each product's recorded material: "Corten steel shell" on the Standard Site Office Container (POC-SOC-20ST) and "MS (mild steel) container shell" on Container Site Office. The guide used to say Corten on both. |
+| Labour Hutments & Staff Accommodation (POC-LH-STAFF) | "Check it from saman website." | SAMAN's PUF panel page (samanportable.com/product/puf-panel, read 16 Dec 2026) publishes "PUF (PUR), 40 ± 2 kg/m³ density" and "0.022–0.024 W/m·K", with thicknesses of 30–200 mm. Its labour hutment page offers 30–40 mm PUF walls, 40–60 mm on request, and 80 mm in its calculator. Changes: density 32–40 kg/m³ becomes 40 ± 2 kg/m³, and 0.022–0.028 W/mK becomes 0.022–0.024 W/m·K, both labelled as the PUF core. The 40–80 mm option is kept, because SAMAN's range supports 80 mm as a standard size. These are SAMAN's published values adopted on the owner's instruction, not a test certificate for our panels. The fire and seismic claims stay removed. |
+
+**Also under Q10:** two product meta descriptions said "ISO-certified" without a record: Cargo Storage Containers and Cargo Container for Sale Bangalore. Both now just say "steel units" or "new & used units".
+
+**Kept from coming back:** `src/data/claimDecisions.test.ts` reads the copy of every source file (strings and JSX text, not comments) and fails if a claim the owner ruled out returns:
+- a 10-year warranty;
+- "ISO-grade";
+- ISO certification;
+- decade, years-of-experience or project-count claims;
+- "from ₹1.5 lakh";
+- percentage savings against RCC;
+- "local teams in".
+
+It also pins the four Q7 answers. The dispatch window has its own test (`dispatchWindowCopy.test.ts`).
+
 ## 5. Related claims this release does not change
 
 - **Steel Grade row** ("MS CR Sheet / CRCA Sheet — IS 513 & IS 2062 · Corten") on about 44 product pages: replaced by the claims-copy PR. That PR's Material row reads each product's recorded material. The Cargo Containers guide, whose material here becomes "Corten Steel / Mild Steel", then shows the row; the two PRs pass their tests in either merge order.

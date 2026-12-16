@@ -283,7 +283,8 @@ const productSEOMap: Record<string, ProductSEOData> = {
   },
   "35": {
     title: "Cargo Storage Containers | Portable Office Cabin",
-    description: "New or used cargo storage containers in India — 20 ft, 40 ft & HC. ISO-certified steel units for storage, offices, homes & modular builds. Get a quote.",
+    // "ISO-certified" removed 2026-12-16 (#107 Q10): no record shows a certification for these units.
+    description: "New or used cargo storage containers in India — 20 ft, 40 ft & HC. Steel units for storage, offices, homes & modular builds. Get a quote.",
     keywords: "cargo storage containers, cargo container India, 20 ft storage container, 40 ft container, shipping container for sale, used container India, container office, cargo container price, ISO container, corten steel container",
   },
   "36": {
@@ -299,7 +300,8 @@ const productSEOMap: Record<string, ProductSEOData> = {
   },
   "38": {
     title: "Cargo Container for Sale Bangalore | Portable Office Cabin",
-    description: "20ft & 40ft cargo shipping containers in Bangalore & across India. ISO-certified new & used units for storage, freight & office use. Contact us for pricing.",
+    // "ISO-certified" removed 2026-12-16 (#107 Q10): no record shows a certification for these units.
+    description: "20ft & 40ft cargo shipping containers in Bangalore & across India. New & used units for storage, freight & office use. Contact us for pricing.",
     keywords: "cargo shipping container for sale Bangalore, buy cargo container India, 20ft shipping container price Bangalore, 40ft cargo container India, ISO shipping container Bangalore, used cargo container for sale, shipping container price India, cargo container manufacturer Bangalore",
   },
   /* Workmen Accommodation (id 39). `description` is what the Product JSON-LD and (for this quote-only

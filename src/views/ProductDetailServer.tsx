@@ -104,6 +104,7 @@ import { StandaloneSleepingCabinContent } from "@/components/products/Standalone
 import { CompactWorkforceSiteContent } from "@/components/products/CompactWorkforceSiteContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
+import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
 import { ProductEnquirySizes } from "@/components/products/ProductEnquirySizes";
 
 const SITE = "https://portableofficecabin.com";
@@ -979,7 +980,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {cs === "site-office-containers" && slug === "construction-site-portable-office" && <div className="mt-16"><ConstructionSitePortableOfficeContent offer={contentOffer} /></div>}
           {cs === "site-office-containers" && slug === "site-office-container-manufacturers" && <div className="mt-16"><SiteOfficeContainerManufacturersContent /></div>}
           {cs === "site-office-containers" && slug === "steel-portable-office-container" && <div className="mt-16"><SteelPortableOfficeContainerContent /></div>}
-          {rendersSharedSiteOfficeGuide && <div className="mt-16"><SiteOfficeContainerContent offer={contentOffer} /></div>}
+          {rendersSharedSiteOfficeGuide && <div className="mt-16"><SiteOfficeContainerContent offer={contentOffer} shellLine={siteOfficeShellLine(commerce?.material)} /></div>}
           {cs === "container-offices" && slug === "container-office" && <div className="mt-16"><ContainerOfficeGenericContent /></div>}
           {cs === "container-offices" && slug === "ms-container-office-cabin" && <div className="mt-16"><MSContainerOfficeCabinContent /></div>}
           {cs === "container-offices" && slug === "cabins-in-office" && <div className="mt-16"><CabinsInOfficeContent /></div>}

@@ -168,3 +168,17 @@ export const SITE_OFFICE_OWN_SECTIONS: SiteOfficeOwnSection[] = [
 export function getSiteOfficeOwnSection(productId: string): SiteOfficeOwnSection | undefined {
   return SITE_OFFICE_OWN_SECTIONS.find((s) => s.productId === productId);
 }
+
+/**
+ * The shell line of the shared SiteOfficeContainerContent guide, read from the product's own
+ * recorded material (productCommerce `material`). Owner, #107 Q7, 16 Dec 2026: the 20 ft Standard
+ * Site Office Container (id 2) is Corten, and the 40 ft × 10 ft Container Site Office (id 42) is an
+ * MS (mild steel) container. The guide used to print "Corten steel shell" on both pages. A material
+ * that names neither gives no line, so the guide never states a shell the record does not.
+ */
+export function siteOfficeShellLine(material: string | undefined): string | undefined {
+  if (!material) return undefined;
+  if (/corten/i.test(material)) return "Corten steel shell for corrosion resistance";
+  if (/\bMS\b|mild steel/i.test(material)) return "MS (mild steel) container shell";
+  return undefined;
+}

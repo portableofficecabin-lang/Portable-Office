@@ -15,8 +15,12 @@ const WARRANTY_QUESTION = "What warranty is provided on structure, leakage, and 
  * (₹2.5-3.5 lakh … ₹6-8 lakh), its "indicative ranges" footnote and the per-sq-ft pricing framing —
  * renders ONLY when `offer` is absent, i.e. on quotation-only pages where an indicative range cannot
  * be mistaken for a chargeable price. On a purchasable page the one number shown is the real offer.
+ *
+ * `shellLine` is this product's shell material, from siteOfficeShellLine() (#107 Q7): Corten on
+ * the 20 ft Standard Site Office Container, MS (mild steel) on the 40 ft × 10 ft Container Site
+ * Office. Absent → no shell line.
  */
-export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
+export function SiteOfficeContainerContent({ offer, shellLine }: { offer?: FixedOffer; shellLine?: string }) {
   return (
     <div className="space-y-16">
       {/* Hero Introduction */}
@@ -147,12 +151,12 @@ export function SiteOfficeContainerContent({ offer }: { offer?: FixedOffer }) {
         <div className="space-y-3 mb-8">
           <h3 className="font-semibold text-foreground text-lg">Structural Specifications</h3>
           {[
-            "Corten steel shell for corrosion resistance",
+            shellLine,
             "MS framing for internal structure",
             "Insulation options: PUF, or rockwool for fire resistance",
             "Marine-grade plywood flooring",
             "External PU paint suitable for coastal regions like Chennai and Mumbai",
-          ].map((item, idx) => (
+          ].filter((item): item is string => Boolean(item)).map((item, idx) => (
             <div key={idx} className="flex items-start gap-3">
               <Wrench className="h-5 w-5 text-accent shrink-0 mt-0.5" />
               <span className="text-muted-foreground text-sm">{item}</span>
