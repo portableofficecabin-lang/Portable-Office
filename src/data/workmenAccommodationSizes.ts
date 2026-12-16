@@ -5,6 +5,8 @@
  * section on the page), then the 100 × 24 ft G+1 block (owner's three-size brief, 2026-12-14). The
  * owner's 40 × 24 ft copy (2026-12-15) adds the 40 × 24 ft G+1 sleeping block as the first row, "before
  * the 60 × 24 ft option" (its "best suited for" line is in its own section, like the 80 × 24 ft one).
+ * The owner's 90 × 24 ft copy (2026-12-16) adds the 90 × 24 ft G+1 block for length-constrained sites,
+ * between the 80 and 100 × 24 ft rows (its "best suited for" line is in its own section too).
  *
  * Gross areas are computed from the outside footprint and the number of floors, so the table can
  * never disagree with the footprint it states. The listing is enquiry-only. Each block's base building
@@ -28,6 +30,7 @@ export const WORKMEN_BLOCK_SIZES: readonly WorkmenBlockSize[] = [
   { id: "40x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 40, widthFt: 24, floors: 2 },
   { id: "60x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 60, widthFt: 24, floors: 2 },
   { id: "80x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 80, widthFt: 24, floors: 2 },
+  { id: "90x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 90, widthFt: 24, floors: 2 },
   { id: "100x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 100, widthFt: 24, floors: 2 },
 ];
 
@@ -71,6 +74,22 @@ export const BLOCK_80X24_SECTION_IMAGES: readonly string[] = [
   "/images/products/workmen-accommodation-80x24-g1-three-quarter.webp",
   "/images/products/workmen-accommodation-80x24-g1-front-full-length.webp",
   "/images/products/workmen-accommodation-80x24-g1-dormitory.webp",
+];
+
+/**
+ * The images in the 90 × 24 ft G+1 section of the page (owner's 90 × 24 ft copy, 2026-12-16): the
+ * three-quarter view with a staircase at each end first, then a sleeping room. The owner's copy states
+ * an external steel staircase at each end; the front, three-quarter and rear views in the owner's drop
+ * show one, so the owner chose (2026-12-16) this three-quarter view, which shows both, and the room
+ * view, and left the other three out. Both are AI-generated (ChatGPT, signed C2PA in each original),
+ * so each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same
+ * rule as the other sizes: no visible label (owner), alts in productImageCaptions.ts name only what is
+ * visible and never call them photographs. Originals and provenance: private,
+ * image-provenance/wa-g1-90x24-2026-12-16/.
+ */
+export const BLOCK_90X24_SECTION_IMAGES: readonly string[] = [
+  "/images/products/workmen-accommodation-90x24-g1-three-quarter.webp",
+  "/images/products/workmen-accommodation-90x24-g1-room.webp",
 ];
 
 /**

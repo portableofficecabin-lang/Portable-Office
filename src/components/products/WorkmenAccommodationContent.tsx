@@ -12,6 +12,7 @@ import {
   BLOCK_100X24_SECTION_IMAGES,
   BLOCK_40X24_SECTION_IMAGES,
   BLOCK_80X24_SECTION_IMAGES,
+  BLOCK_90X24_SECTION_IMAGES,
   blockLabel,
   formatSqFt,
   grossAreaPerFloorSqFt,
@@ -24,10 +25,11 @@ import { quoteOnlyPriceOption, quoteOnlyPriceOptions } from "@/data/quoteOnlyPri
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import Link from "next/link";
 
-/** The four blocks the page lists; each section's figures are computed from them. */
+/** The five blocks the page lists; each section's figures are computed from them. */
 const BLOCK_40 = workmenBlockSize("40x24-g1");
 const BLOCK_60 = workmenBlockSize("60x24-g1");
 const BLOCK_80 = workmenBlockSize("80x24-g1");
+const BLOCK_90 = workmenBlockSize("90x24-g1");
 const BLOCK_100 = workmenBlockSize("100x24-g1");
 
 /**
@@ -104,6 +106,13 @@ const SiteQuoteButton = ({ blockId }: { blockId: string }) => (
  * "Request a Site Quote" on the right (the cards above the image on mobile). The comparison table moved
  * from the price box beside the gallery to a "Compare sizes" block under the selector, unchanged. The
  * size sections here are unchanged.
+ *
+ * Owner's 90 × 24 ft copy, 2026-12-16: the 90 × 24 ft G+1 block for length-constrained sites, between
+ * the 80 and 100 × 24 ft options: a fifth selector card and comparison-table row, and its own section
+ * here with the owner's price (from quoteOnlyPriceOptions.ts, display only), images (no
+ * visible label) and "Request a Site Quote"; its two FAQs follow the 80 × 24 ft ones. The owner asked to
+ * keep the section on fitting a constrained plot (the three-storey reference stays with the 80 ft block
+ * and the camp-wing layout with the 100 ft one), with no city names and no unverified performance claim.
  */
 export const WorkmenAccommodationContent = () => {
   const keyFeatures = [
@@ -171,8 +180,8 @@ export const WorkmenAccommodationContent = () => {
   /**
    * The owner's two 40 × 24 ft FAQs (2026-12-15) first, as its section leads the sizes, then the owner's
    * two 60 × 24 ft FAQs (2026-12-13), then the owner's two 80 × 24 ft FAQs (same day; their figures are
-   * computed from the size table), then the owner's two 100 × 24 ft FAQs (2026-12-14), then the page's
-   * earlier FAQs. The Labour Colony product page is linked once, from the G+2 FAQ (owner, 2026-12-14:
+   * computed from the size table), then the owner's two 90 × 24 ft FAQs (2026-12-16), then the owner's
+   * two 100 × 24 ft FAQs (2026-12-14), then the page's earlier FAQs. The Labour Colony product page is linked once, from the G+2 FAQ (owner, 2026-12-14:
    * "Link to it once for buyers who need three storeys").
    */
   const faqs: { q: string; a: ReactNode }[] = [
@@ -217,6 +226,18 @@ export const WorkmenAccommodationContent = () => {
           The 80 × 24 ft G+1 is designed as a two-storey block. If you need three floors, specify that at the quotation stage and see our Prefabricated Labour Colony page for the separately engineered 80 × 24 ft G+2 option.
         </>
       ),
+    },
+    {
+      q: "How much space should I allow for the 90 × 24 ft block?",
+      a: (
+        <>
+          Allow approximately <strong className="font-semibold text-foreground">95 × 28 ft</strong> of level space for preliminary planning. We confirm the final space required for the stairs, access and crane setup once we review your site. The 80 ft option uses {BLOCK_90.lengthFt - BLOCK_80.lengthFt} ft less building length if space is tight.
+        </>
+      ),
+    },
+    {
+      q: "When should I choose the 90 ft block over the 100 ft option?",
+      a: "Choose the 90 ft block if your available length is below approximately 105 ft or your crew can be accommodated with one fewer bay per floor. It costs less and leaves more of the yard available for materials or site access.",
     },
     {
       q: "When should I choose one 100 ft block over two shorter blocks?",
@@ -431,6 +452,72 @@ export const WorkmenAccommodationContent = () => {
         </div>
       </section>
 
+      {/* ── Owner's 90 × 24 ft copy, 2026-12-16: the block for length-constrained sites, between the 80 and
+          100 ft options. The owner's copy as written (the figures computed from the size table); its
+          "best suited for" line, from the owner's table row, is here, as for the 40 and 80 × 24 ft blocks,
+          and its two FAQs are in the FAQ list below, after the 80 × 24 ft ones. The copy states a
+          staircase at each end, so the owner chose (2026-12-16) the three-quarter view that shows both,
+          then the sleeping room. The images are AI-generated and carry no visible label (owner); their
+          alts are in productImageCaptions.ts. ── */}
+      <section id="workmen-accommodation-90x24-g1" aria-labelledby="workmen-accommodation-90x24-g1-heading">
+        <h2 id="workmen-accommodation-90x24-g1-heading" className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">
+          90 × 24 ft G+1 Workmen Accommodation for Length-Constrained Sites
+        </h2>
+        <div className="space-y-4 text-muted-foreground">
+          <p>
+            A strip beside a boundary wall or between two existing sheds may give you around 95 ft of clear length. The{" "}
+            <strong className="font-semibold text-foreground">90 × 24 ft G+1</strong> block is designed for that space. It provides{" "}
+            <strong className="font-semibold text-foreground">
+              {formatSqFt(grossAreaPerFloorSqFt(BLOCK_90))} per floor and {formatSqFt(totalGrossAreaSqFt(BLOCK_90))} across two floors
+            </strong>
+            . It adds one bay per floor over the 80 ft option and uses {BLOCK_100.lengthFt - BLOCK_90.lengthFt} ft less building length than the 100 ft option.
+          </p>
+          <p>
+            <strong className="font-semibold text-foreground">Best suited for:</strong> sites with about 95 ft of clear length that need more accommodation than the 80 ft block provides.
+          </p>
+        </div>
+        <SizePrice blockId="90x24-g1" />
+        <div className="grid sm:grid-cols-2 gap-4 mt-6">
+          {/* 16:9, as supplied, so neither staircase is cropped from the three-quarter view. */}
+          {BLOCK_90X24_SECTION_IMAGES.map((src) => (
+            <OptimizedImage
+              key={src}
+              src={src}
+              alt={getImageAltText(src) ?? ""}
+              className="rounded-xl"
+              aspectRatio="video"
+              sizes="(max-width: 640px) 100vw, 50vw"
+            />
+          ))}
+        </div>
+
+        <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
+          Floor layout
+        </h3>
+        <p className="text-muted-foreground">
+          Upper-floor sleeping rooms open onto a covered walkway, with an external steel staircase at each end. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.
+        </p>
+
+        <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
+          Construction and installation
+        </h3>
+        <p className="text-muted-foreground">
+          We manufacture the modules at our factory using a steel frame, insulated sandwich panels and a sloped sheet roof. The modules arrive with doors, windows, fans, lights and wiring fitted. A crane stacks the upper-floor modules on site. Each module retains its lifting lugs for future relocation.
+        </p>
+
+        <div className="bg-muted/30 rounded-2xl p-6 sm:p-10 mt-8">
+          <h3 className="font-display font-semibold text-foreground text-lg mb-4">
+            Request a site quote
+          </h3>
+          <p className="text-muted-foreground mb-6">
+            The displayed price covers the block as specified. Your written quotation confirms the room and bed count, fittings, transport charges and installation scope, including crane and stacking arrangements. Share your{" "}
+            <strong className="font-semibold text-foreground">available plot dimensions and peak crew headcount</strong>{" "}
+            so we can confirm whether this size suits your site.
+          </p>
+          <SiteQuoteButton blockId="90x24-g1" />
+        </div>
+      </section>
+
       {/* ── Owner's three-size brief, 2026-12-14: "Publish this complete 100 × 24 ft section below the
           80 ft option". The owner's copy as written; the figures are computed from the size table; its two
           FAQs are in the FAQ list below, after the 80 × 24 ft ones. The front view comes first (the
@@ -498,8 +585,8 @@ export const WorkmenAccommodationContent = () => {
         </div>
       </section>
 
-      {/* FAQ: the owner's questions first (two each for the 40, 60, 80 and 100 × 24 ft blocks), then the
-          page's earlier ones (owner, 2026-12-13/14/15). */}
+      {/* FAQ: the owner's questions first (two each for the 40, 60, 80, 90 and 100 × 24 ft blocks), then
+          the page's earlier ones (owner, 2026-12-13/14/15/16). */}
       <section id="faq">
         <h2 className="text-2xl font-display font-bold text-foreground mb-6">
           Frequently asked questions
@@ -528,11 +615,12 @@ export const WorkmenAccommodationContent = () => {
           <div className="space-y-4 text-muted-foreground">
             {/* What this page lists (#415's opening paragraph, reworded for enquiry-only in #431, for the
                 owner's 60 × 24 ft and 80 × 24 ft blocks on 2026-12-13, for the 100 × 24 ft block on
-                2026-12-14 and for the 40 × 24 ft block on 2026-12-15). The base building prices are in the
+                2026-12-14, for the 40 × 24 ft block on 2026-12-15 and for the 90 × 24 ft block on
+                2026-12-16). The base building prices are in the
                 comparison table and the priced size sections above (the 40 × 24 ft block is quoted by
                 site); the room and bed layout, fittings and installation are set by the written quotation. */}
             <p>
-              This page lists 40 × 24 ft, 60 × 24 ft, 80 × 24 ft and 100 × 24 ft G+1 (two-storey) workmen accommodation blocks built on a steel frame, supplied on enquiry. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
+              This page lists 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft and 100 × 24 ft G+1 (two-storey) workmen accommodation blocks built on a steel frame, supplied on enquiry. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
               <Link href="/products/category/g1-workmen-accommodation" className="font-medium text-accent hover:underline">G+1 workmen accommodation</Link>{" "}
               and{" "}
               <Link href="/products/category/labour-colony" className="font-medium text-accent hover:underline">labour colony</Link>{" "}

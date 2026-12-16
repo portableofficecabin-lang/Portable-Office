@@ -1,6 +1,7 @@
 /**
  * The size selector at the top of /products/workmen-accommodation (Workmen Accommodation, id 39,
- * POC-WA-G1). Owner's selector brief, 2026-12-15: one card per size (40, 60, 80 and 100 × 24 ft G+1),
+ * POC-WA-G1). Owner's selector brief, 2026-12-15: one card per size (40, 60, 80 and 100 × 24 ft G+1;
+ * the owner's 90 × 24 ft copy of 2026-12-16 adds a fifth, between 80 and 100),
  * each with a representative image and a visible size label; selecting a card updates the card
  * highlight, the main gallery image, the gallery thumbnails, the dimensions, the floor area, the price
  * and the size sent with the enquiry, all from one selected-size state (WorkmenSizeSelector.tsx).
@@ -10,7 +11,7 @@
  *   - the price from the owner's display-only price options (quoteOnlyPriceOptions.ts), formatted with
  *     the site's one GST arithmetic (sellPrice), and only while the SKU is not purchasable;
  *   - the images from each size's own image set: the 60 × 24 ft block's images are the product gallery
- *     (products.ts), the 40, 80 and 100 × 24 ft blocks' are their section images.
+ *     (products.ts), the 40, 80, 90 and 100 × 24 ft blocks' are their section images.
  *
  * DISPLAY ONLY, like the price options: no cart, no checkout line, no JSON-LD offer, no Merchant feed
  * item. The SKU stays enquiry-only; every size asks for a site quote.
@@ -19,6 +20,7 @@ import {
   BLOCK_100X24_SECTION_IMAGES,
   BLOCK_40X24_SECTION_IMAGES,
   BLOCK_80X24_SECTION_IMAGES,
+  BLOCK_90X24_SECTION_IMAGES,
   WORKMEN_BLOCK_SIZES,
   blockLabel,
   floorsLabel,
@@ -50,6 +52,7 @@ const GALLERY_SIZE_ID = "60x24-g1";
 const SIZE_IMAGES: Readonly<Record<string, readonly string[]>> = {
   "40x24-g1": BLOCK_40X24_SECTION_IMAGES,
   "80x24-g1": BLOCK_80X24_SECTION_IMAGES,
+  "90x24-g1": BLOCK_90X24_SECTION_IMAGES,
   "100x24-g1": BLOCK_100X24_SECTION_IMAGES,
 };
 

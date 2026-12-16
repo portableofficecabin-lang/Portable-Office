@@ -312,11 +312,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * the pages that own them, and the 80 × 24 ft keyword says G+1, because the Labour Colony page (id 40)
    * sells the 80 × 24 ft G+2 block (no keyword cannibalisation, owner rule 2026-11-05). Owner's
    * three-size brief, 2026-12-14: the 100 × 24 ft G+1 block joins the page (title and keyword). Owner's
-   * 40 × 24 ft copy, 2026-12-15: the 40 × 24 ft G+1 block joins it too (no other page targets that size). */
+   * 40 × 24 ft copy, 2026-12-15: the 40 × 24 ft G+1 block joins it too (no other page targets that size).
+   * Owner's 90 × 24 ft copy, 2026-12-16: and the 90 × 24 ft G+1 block (no other page targets that size). */
   "39": {
-    title: "G+1 Workmen Accommodation: 40, 60, 80 and 100 × 24 ft",
+    title: "G+1 Workmen Accommodation: 40, 60, 80, 90 and 100 × 24 ft",
     description: "A two-storey modular building for sleeping rooms and shared facilities on sites with limited space. The upper floor is arranged for sleeping rooms. The ground floor can accommodate additional rooms or a mix of dormitories, kitchen and dining space, storage and a supervisor’s room.",
-    keywords: "40 x 24 ft G+1 workmen accommodation, 60 x 24 ft workmen accommodation, 80 x 24 ft G+1 workmen accommodation, 100 x 24 ft G+1 workmen accommodation, G+1 workmen accommodation, two-storey workmen accommodation, workmen accommodation block, worker housing India, modular dormitory building, construction site accommodation",
+    keywords: "40 x 24 ft G+1 workmen accommodation, 60 x 24 ft workmen accommodation, 80 x 24 ft G+1 workmen accommodation, 90 x 24 ft G+1 workmen accommodation, 100 x 24 ft G+1 workmen accommodation, G+1 workmen accommodation, two-storey workmen accommodation, workmen accommodation block, worker housing India, modular dormitory building, construction site accommodation",
   },
   "40": {
     title: "Labour Colony – Prefab Worker Accommodation",
