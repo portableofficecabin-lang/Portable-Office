@@ -1,29 +1,32 @@
 name: City lastmod check
 
-# Post-merge reminder for docs/seo/city-page-release-checklist.md step 9.
-# A release that edits src/data/cityPages.ts leaves the edited pages WITHOUT a sitemap <lastmod>
-# until `npm run seo:lastmod` is re-run on main and the regenerated manifest is merged.
-# This workflow only REPORTS: it writes the list to the run summary and opens (or updates) one
-# GitHub issue. It never edits the manifest, opens a PR or merges anything: merging is a
-# production deploy and needs the owner's approval by number.
+# After every production deploy: does the LIVE city sitemap (/sitemaps/cities.xml) give every city
+# page a <lastmod>?
+#
+# Since issue #471, `next build` dates the city pages itself from git history
+# (scripts/seo/sitemap-lastmod.ts --build, run by next.config.ts). A release that edits
+# src/data/cityPages.ts is dated by its own build, and no follow-up manifest PR is needed.
+#
+# Live pages without a date mean that build had no usable git history (shallow clone, no release repo
+# clone, git missing) and fell back to the committed src/data/sitemapLastmod.json. The deploy log line
+# "city lastmod: …" says why. The check then opens or updates one issue, and it closes that issue
+# once every live city page is dated again.
+#
+# It only REPORTS. It never edits the manifest, opens a PR or merges anything: merging is a production
+# deploy and needs the owner's approval by number.
+# It reads the site only after a Deploy run has COMPLETED, and skips while another deploy is queued
+# or running (no site requests during a deploy). That deploy's completion runs this check again.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - src/data/cityPages.ts
-      - src/data/sitemapLastmod.json
-      - src/lib/seo/cityLastmod.ts
-      - src/lib/seo/cityBlocks.ts
-      # the check itself, so a change to it re-verifies on main
-      - .github/workflows/city-lastmod-check.yml
-      - scripts/seo/lastmod-check.ts
-      - src/lib/seo/cityLastmodCheck.ts
+  workflow_run:
+    workflows: ["Deploy Portable Office"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
   issues: write
+  actions: read
 
 concurrency:
   group: city-lastmod-check
@@ -31,25 +34,47 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Skip while a deploy is queued or running
+        id: busy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow deploy-hostinger.yml --limit 20 \
+                --json status --jq '[.[] | select(.status != "completed")] | length')
+          echo "running=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" != "0" ]; then
+            echo "::notice::$n deploy run(s) queued or running: no site requests now. That deploy's completion runs this check again."
+          fi
       - uses: actions/checkout@v4
+        if: steps.busy.outputs.running == '0'
       - uses: actions/setup-node@v4
+        if: steps.busy.outputs.running == '0'
         with:
           node-version: 22
           cache: npm
       - name: Install
+        if: steps.busy.outputs.running == '0'
         run: npm ci
-      - name: Which city pages would ship without a lastmod
+      - name: Which live city pages have no lastmod
         id: check
-        run: npm run -s seo:lastmod:check -- --warn | tee lastmod-check.txt
-      - name: Open or update the reminder issue
-        if: steps.check.outputs.undated != '0'
+        if: steps.busy.outputs.running == '0'
+        run: npm run -s seo:lastmod:live -- --warn | tee lastmod-check.txt
+      - name: Open, update or close the reminder issue
+        if: steps.busy.outputs.running == '0' && steps.check.outputs.total != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          UNDATED: ${{ steps.check.outputs.undated }}
+          LIVE_COMMIT: ${{ steps.check.outputs.commit }}
         run: |
           TITLE="City pages missing sitemap lastmod"
-          BODY="$(printf 'After %s (%s):\n\n```\n%s\n```\n\nChecklist: docs/seo/city-page-release-checklist.md, step 9.\n' "${GITHUB_SHA::7}" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$(cat lastmod-check.txt)")"
+          BODY="$(printf 'Live commit %s (%s):\n\n```\n%s\n```\n\nChecklist: docs/seo/city-page-release-checklist.md, step 9.\n' "${LIVE_COMMIT::7}" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$(cat lastmod-check.txt)")"
           NUM="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')"
-          if [ -n "$NUM" ]; then gh issue comment "$NUM" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
+          if [ "$UNDATED" != "0" ]; then
+            if [ -n "$NUM" ]; then gh issue comment "$NUM" --body "$BODY"; else gh issue create --title "$TITLE" --body "$BODY"; fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "$BODY"
+          fi

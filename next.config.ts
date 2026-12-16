@@ -1,7 +1,8 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { gcrCspAdditions } from "./src/data/googleCustomerReviews";
 
 /* ── DEPLOYMENT IDENTITY ──────────────────────────────────────────────────────────────────────
@@ -95,6 +96,49 @@ function deploymentIdentity(): { commit: string; buildId: string; builtAt: strin
 }
 
 const identity = deploymentIdentity();
+
+/* ── CITY-PAGE <lastmod> AT BUILD ─────────────────────────────────────────────────────────────
+ * The sitemap's city-page dates come from git history (scripts/seo/sitemap-lastmod.ts). During
+ * `next build` that script runs with --build against the commit being built, and its result is
+ * inlined as CITY_LASTMOD_BUILD (read by src/lib/seo/cityLastmod.ts). A release that edits or adds
+ * city pages therefore ships dated by its own build, with no follow-up manifest PR (issue #471).
+ *
+ * It needs that commit's history. The legacy in-place checkout, CI and laptop clones have it; a
+ * release export (deploy/deploy-portable-office.sh) has REVISION, and the script's full clone two
+ * levels up. Without usable history (shallow clone, no clone, git missing) or on any error the value
+ * is empty, and the committed src/data/sitemapLastmod.json applies exactly as before.
+ *
+ * Only `next build` runs it (see the default export), once per build process: Next loads this config
+ * in its main build process only, and a repeated load in that process reuses the first result
+ * (kept on globalThis, not in process.env, so its size never meets an environment-variable limit).
+ * One build-log line names the outcome ("city lastmod: …"); on the VPS it also appears in the
+ * deploy workflow's log. */
+const cityLastmodCache = globalThis as typeof globalThis & { __pocCityLastmodBuild?: string };
+
+function cityLastmodAtBuild(): string {
+  if (cityLastmodCache.__pocCityLastmodBuild !== undefined) return cityLastmodCache.__pocCityLastmodBuild;
+  let value = "";
+  const run = spawnSync(
+    process.execPath,
+    ["--import", "tsx", "--import", "./scripts/asset-stub-register.mjs", "scripts/seo/sitemap-lastmod.ts", "--build"],
+    { cwd: process.cwd(), encoding: "utf8", timeout: 180_000, maxBuffer: 32 * 1024 * 1024 },
+  );
+  const note = (run.stderr ?? "").trim().split("\n").filter(Boolean).pop() ?? "";
+  try {
+    if (run.status !== 0) throw new Error((run.error?.message ?? note) || `exit ${run.status}`);
+    const parsed = JSON.parse(run.stdout) as { cities?: Record<string, unknown> };
+    if (Object.keys(parsed.cities ?? {}).length === 0) throw new Error(note || "no city page dated");
+    value = JSON.stringify(parsed);
+    console.log(`city lastmod: ${note.replace(/^sitemap-lastmod --build: /, "")}`);
+  } catch (err) {
+    console.warn(
+      `city lastmod: git history not used (${err instanceof Error ? err.message : String(err)}); ` +
+        "the committed src/data/sitemapLastmod.json applies",
+    );
+  }
+  cityLastmodCache.__pocCityLastmodBuild = value;
+  return value;
+}
 
 // Content-Security-Policy.
 // A static (non-nonce) policy is used deliberately so the site's static/ISR
@@ -477,4 +521,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// A function of the phase, so only `next build` dates the city pages from git (above): `next dev`,
+// `next start` and every other load use the config unchanged.
+export default function config(phase: string): NextConfig {
+  if (phase !== PHASE_PRODUCTION_BUILD) return nextConfig;
+  return { ...nextConfig, env: { ...nextConfig.env, CITY_LASTMOD_BUILD: cityLastmodAtBuild() } };
+}

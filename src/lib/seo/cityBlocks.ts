@@ -34,8 +34,12 @@ export function stripComments(src: string): string {
  * slug → hash of the normalised text of every page block in one version of cityPages.ts.
  * A block is an entry of the CITY_PAGES array written as a line `  {` … a line `  },` (two-space
  * indent, the file's layout). A version that cannot be cut this way yields an empty map.
+ *
+ * `memo` (optional) remembers the result per exact block text, keyed by a SHA-1 of that text, so a
+ * walk over hundreds of versions normalises each distinct block once instead of once per version.
+ * It only skips repeated work: the hashes are identical with or without it.
  */
-export function blockHashes(source: string): Map<string, string> {
+export function blockHashes(source: string, memo?: Map<string, string>): Map<string, string> {
   const lines = source.replace(/\r\n/g, "\n").split("\n");
   const start = lines.findIndex((l) => /^export const CITY_PAGES\b/.test(l));
   const map = new Map<string, string>();
@@ -53,8 +57,14 @@ export function blockHashes(source: string): Map<string, string> {
       const block = buf.join("\n");
       const slug = block.match(/^ {4}slug:\s*"([^"]+)"/m)?.[1];
       if (slug) {
-        const norm = stripComments(block).replace(/\s+/g, " ").replace(/,\s*([}\]])/g, "$1").trim();
-        map.set(slug, createHash("sha256").update(norm).digest("hex"));
+        const key = memo ? createHash("sha1").update(block).digest("hex") : "";
+        let hash = memo?.get(key);
+        if (hash === undefined) {
+          const norm = stripComments(block).replace(/\s+/g, " ").replace(/,\s*([}\]])/g, "$1").trim();
+          hash = createHash("sha256").update(norm).digest("hex");
+          memo?.set(key, hash);
+        }
+        map.set(slug, hash);
       }
       buf = null;
     }
