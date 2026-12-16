@@ -9,10 +9,14 @@
 # compiles. So every job runs on every PR. (robots-policy.yml keeps its own path filter; its test
 # also runs here in the `test` job, so it is covered on every PR and need not be required.)
 #
-# PRE-EXISTING ERRORS: main has TypeScript and ESLint errors that predate these checks (114 and
-# 391 when they were introduced). `lint` and `typecheck` therefore fail only on NEW errors, compared
-# per file and error code with scripts/ci/baseline/*.json — see scripts/ci/ratchet.mjs. Those
-# existing errors are NOT fixed by this workflow.
+# TYPESCRIPT IS STRICT (issue #103): the 114 TypeScript errors that predated these checks are all
+# fixed, so `typecheck` fails on ANY error (plain `tsc --noEmit`), and `build` also type-checks the
+# route types Next generates during `next build`. `next build` itself still skips type checking
+# (next.config.ts), so these two steps are the type gate.
+#
+# PRE-EXISTING ESLINT ERRORS: main has ESLint errors that predate these checks (391 when they were
+# introduced). `lint` therefore fails only on NEW errors, compared per file and rule with
+# scripts/ci/baseline/eslint.json — see scripts/ci/ratchet.mjs.
 #
 # DEPLOYMENT IS UNTOUCHED: production deploys from deploy-hostinger.yml on push to main, exactly
 # as before. This workflow only reads the repository (contents: read) and needs no secrets: the
@@ -67,8 +71,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: TypeScript — no new errors (baseline scripts/ci/baseline/tsc.json)
-        run: npm run typecheck:ratchet
+      - name: "TypeScript — zero errors (tsc --noEmit; strict since #103)"
+        run: npm run typecheck
 
   test:
     name: test
@@ -134,6 +138,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Production build
+        id: build
         run: npm run build
       # The built site is started and crawled, so a PR that 404s or client-renders a page fails
       # here, before it reaches the live server.
@@ -154,6 +159,14 @@ jobs:
       - name: Build identity — /api/build-info names this commit, every page carries its build id
         if: ${{ !cancelled() }}
         run: node scripts/deploy/verify-release.mjs --base http://localhost:3000 --source-dir . --expect-commit "$(git rev-parse HEAD)" --quick
+      # `next build` skips type checking (next.config.ts) but writes route and page types to
+      # .next/types. tsconfig.json includes them, so this catches a route handler or page whose
+      # signature breaks Next's contract (the "build-only" errors of issue #103), which the
+      # `typecheck` job cannot see on a clean checkout. It runs last so a failure here never
+      # hides the audits above.
+      - name: TypeScript — zero errors including Next's generated route types
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: npx tsc --noEmit --incremental false
       - name: Server log (on failure)
         if: ${{ failure() }}
         run: tail -n 200 next-start.log || true

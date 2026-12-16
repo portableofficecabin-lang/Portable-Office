@@ -7,17 +7,21 @@
 | Check (job) | What it proves | Typical time |
 |---|---|---|
 | `lint` | ESLint: **no new errors** compared with `scripts/ci/baseline/eslint.json` | ~1–2 min |
-| `typecheck` | `tsc --noEmit`: **no new errors** compared with `scripts/ci/baseline/tsc.json` | ~2–3 min |
+| `typecheck` | `tsc --noEmit`: **zero errors**. Strict since issue #103; no baseline | ~2–3 min |
 | `test` | Unit tests in `src/**/*.test.ts` (guest cart, order totals, commerce identity), the robots policy, product variants, the container-office cluster, Razorpay env and signature checks, the static SEO audit, the BOQ golden baseline, and the colony and animation studios | ~2–3 min |
-| `build` | `next build`, then `next start`. Every sitemap URL must answer 200 with clean canonicals and redirects (`seo:audit`), and every city page must be fully server-rendered (`cities:audit`) | ~8–12 min |
+| `build` | `next build`, then `next start`. Every sitemap URL must answer 200 with clean canonicals and redirects (`seo:audit`), and every city page must be fully server-rendered (`cities:audit`). Last, `tsc --noEmit` again with the route and page types `next build` generates in `.next/types`: **zero errors** | ~9–13 min |
 
-**Pre-existing errors are not fixed.** When these checks were introduced, `main` had 114 TypeScript errors (45 in `productImages.ts`, 44 in the Deno edge functions under `supabase/functions`, 4 in the test files that import `vitest`, and 21 in admin, calculator and other views) and 391 ESLint errors (376 of them `no-explicit-any`, mostly in admin views). `scripts/ci/ratchet.mjs` tolerates exactly those errors. It fails only when a file gains errors of a given code or rule. To record a fix and lower the baseline, run `node scripts/ci/ratchet.mjs tsc --update` (or `eslint --update`) and commit the JSON. **Never raise the baseline to get a PR through.**
+**TypeScript: strict, zero errors (issue #103).** When these checks were introduced, `main` had 114 TypeScript errors: 45 in `productImages.ts`, 44 in the Deno edge functions under `supabase/functions`, 4 in the test files that import `vitest`, and 21 in admin, calculator and other views. All of them are fixed; the last one was the Razorpay verification log in #472. So `typecheck` now runs plain `npm run typecheck`, and any TypeScript error fails it. `npm run typecheck:ratchet` gives the same verdict locally: `scripts/ci/ratchet.mjs` ignores the tsc baseline and refuses `tsc --update` while there are errors. `next build` still skips type checking (`typescript.ignoreBuildErrors` in `next.config.ts`), so the production server never type-checks; these CI steps are the type gate. That is why `typecheck` and `build` must be required checks (below).
+
+**ESLint: pre-existing errors are tolerated.** When the checks were introduced, `main` had 391 ESLint errors, 376 of them `no-explicit-any` and mostly in admin views. `scripts/ci/ratchet.mjs` tolerates exactly those errors. It fails only when a file gains errors of a given rule; `@ts-ignore` and `@ts-nocheck` count, because `@typescript-eslint/ban-ts-comment` is on. To record a fix and lower the baseline, run `node scripts/ci/ratchet.mjs eslint --update` and commit the JSON. **Never raise the baseline to get a PR through.**
 
 **Deployment is unchanged.** `deploy-hostinger.yml` still deploys on every push to `main`, and nothing in it was modified. The new workflow has read-only permissions and uses no secrets.
 
 ## Proposed branch protection for `main` (owner action — not applied)
 
 > Protected branches and rulesets on a **private** repository need GitHub Pro, Team or Enterprise. On GitHub Free they are available for public repositories only. Without protection the checks still run and show on every PR; they are just not enforced.
+>
+> **Status on 16 December 2026:** the repository is public and `main` is **not protected** (`GET /repos/…/branches/main` → `"protected": false`). So a PR can still be merged while `typecheck` is red or still running, and that merge deploys.
 
 Apply this only **after the checks have run once** (open any PR). GitHub lists a check for selection only after it has reported in the last 7 days.
 
