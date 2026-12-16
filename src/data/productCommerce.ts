@@ -667,11 +667,14 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * Owner's 90 × 24 ft copy, 2026-12-16: the 90 × 24 ft G+1 block joins the page, so the <title> and
      * size chip name five sizes. Display text only, as above: its base price is page content
      * (quoteOnlyPriceOptions.ts); nothing here changes purchasability, the JSON-LD offer or the feed.
+     *
+     * Owner's 120 × 24 ft copy, 2026-12-16: the 120 × 24 ft G+1 block joins the page, so the <title> and
+     * size chip name six sizes. Display text only, as above.
      */
     id: "39", sku: "POC-WA-G1", basePrice: 2000000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "G+1 Workmen Accommodation",
-    feedTitle: "G+1 Workmen Accommodation: 40, 60, 80, 90 and 100 × 24 ft | Portable Office Cabin",
-    size: "40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft or 100 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
+    feedTitle: "G+1 Workmen Accommodation: 40, 60, 80, 90, 100 and 120 × 24 ft | Portable Office Cabin",
+    size: "40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft or 120 × 24 ft, G+1 (two-storey)", material: "Modular Steel Frame", bestFor: "Labour Camps",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "G+1 Workmen Accommodation",
     note: "Enquiry-only from 2026-12-08 (#431). ₹20,00,000 + GST was the June 2026 catalogue's 'Starting Price' and became a fixed online price in the 2026-08-02 Buy Now change; no quotation, floor plan or job card states what it buys (review 2026-12-04).",
   },

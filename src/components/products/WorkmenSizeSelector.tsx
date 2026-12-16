@@ -100,10 +100,12 @@ export function WorkmenSizeSelector({
       {/* The size cards. Above the image on mobile; under the title, beside the gallery, on desktop. */}
       <fieldset className="m-0 min-w-0 border-0 p-0 lg:col-start-2 lg:row-start-2">
         <legend className="mb-3 text-sm font-semibold text-foreground">Choose a size</legend>
-        {/* Five sizes since the owner's 90 × 24 ft copy (2026-12-16): one row of five where the cards have
-            the width (the full-width column from 640 px, the right-hand column from 1280 px), three per
-            row in the narrower right-hand column from 1024 px, two per row on phones. */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5">
+        {/* Six sizes since the owner's 120 × 24 ft copy (2026-12-16; five since the 90 × 24 ft copy of the
+            same day). One row of six only in the full-width column from 768 px, where a card is about
+            110 px wide or more, enough for "120 × 24 ft" on one line; otherwise two rows of three (from
+            640 px, and in the right-hand column beside the gallery from 1024 px, which is about 456 to
+            584 px wide), and three rows of two on phones. */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 lg:grid-cols-3">
           {sizes.map((size) => {
             const isSelected = size.id === selected.id;
             const cardImage = size.images[0];
@@ -133,7 +135,7 @@ export function WorkmenSizeSelector({
                       src={cardImage}
                       alt=""
                       fill
-                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 18vw, (max-width: 1280px) 190px, 110px"
+                      sizes="(max-width: 640px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 15vw, 190px"
                       className="object-cover"
                     />
                   </span>
@@ -161,8 +163,9 @@ export function WorkmenSizeSelector({
       </fieldset>
 
       {/* The gallery of the selected size. Keyed by the size: switching sizes starts on its first image.
-          "contain" shows every image whole in the 4:3 frame. The sizes' images are 3:2, 1:1, 4:3 and 16:9, so
-          no staircase, roof or stair foot is cropped, and the frame keeps its height when the size changes. */}
+          "contain" shows every image whole in the 4:3 frame. The sizes' images are 3:2, 1:1, 4:3, 16:9 and
+          3:1 (the 120 × 24 ft rear view), so no staircase, roof or stair foot is cropped, and the frame keeps
+          its height when the size changes. */}
       <div className="min-w-0 lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:self-start" data-size-gallery={selected.id}>
         {selected.images.length > 0 ? (
           <ProductGallery
