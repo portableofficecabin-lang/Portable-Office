@@ -100,6 +100,7 @@ import { MarketingOfficeContent } from "@/components/products/MarketingOfficeCon
 import { PrefabMarketingOfficeContent } from "@/components/products/PrefabMarketingOfficeContent";
 import { ConstructionIndividualBuildingContent } from "@/components/products/ConstructionIndividualBuildingContent";
 import { ContainerCafeRestaurantContent } from "@/components/products/ContainerCafeRestaurantContent";
+import { StandaloneSleepingCabinContent } from "@/components/products/StandaloneSleepingCabinContent";
 import { CompactWorkforceSiteContent } from "@/components/products/CompactWorkforceSiteContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -992,6 +993,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefab-marketing-office" && <div className="mt-16"><PrefabMarketingOfficeContent /></div>}
           {slug === "construction-individual-building" && <div className="mt-16"><ConstructionIndividualBuildingContent /></div>}
           {slug === "container-cafe-restaurant" && <div className="mt-16"><ContainerCafeRestaurantContent /></div>}
+          {/* Owner's page copy, 2026-12-15 (enquiry-only; its size table is in the price box above). */}
+          {slug === "standalone-sleeping-cabin" && <div className="mt-16"><StandaloneSleepingCabinContent /></div>}
           {/* Owner's page copy, 2026-12-15 (enquiry-only package; its price is also in the price box above). */}
           {slug === "compact-workforce-site" && <div className="mt-16"><CompactWorkforceSiteContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —

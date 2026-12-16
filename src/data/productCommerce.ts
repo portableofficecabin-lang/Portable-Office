@@ -949,6 +949,25 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Built to order; priced from an itemised quotation once format, layout and site are known.",
   },
   {
+    /* STANDALONE SLEEPING CABIN (owner's page copy, 2026-12-15) — ENQUIRY-ONLY. The owner chose to start
+     * with the "Request a Site Quote" button, so priceConfirmed is false and isPurchasable() and
+     * feedEligible() are false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. basePrice is 0
+     * so no figure here can ever be charged. The owner approved showing the two GST-inclusive base prices
+     * (20 × 10 ft ₹1,69,920 and 30 × 10 ft ₹2,54,880) as page content only, in quoteOnlyPriceOptions.ts.
+     * Selling online later needs one SKU per size, a freight check for both 10 ft-wide models and the
+     * protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "49".title. No brand suffix, like the Container Cafe and Restaurant
+     * (id 47): with it the title would run to 76 characters, over the 65 the site inventory allows. */
+    id: "49", sku: "POC-SSC", basePrice: 0, priceConfirmed: false, kind: "product", inStock: true,
+    h1Title: "Standalone Sleeping Cabin for 4–8 People",
+    feedTitle: "Standalone Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
+    size: "20 × 10 ft or 30 × 10 ft",
+    material: "MS frame with insulated sandwich panels",
+    bestFor: "Small crews of 4–8 people",
+    deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-15). Prices are display-only page content (quoteOnlyPriceOptions.ts); transport, unloading, placement and base preparation are confirmed for each site.",
+  },
+  {
     /* COMPACT WORKFORCE SITE (owner's page copy, 2026-12-15) — a PACKAGE of three prefabricated buildings
      * planned around the customer's site layout, ENQUIRY-ONLY. kind "custom" and priceConfirmed false make
      * isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item.

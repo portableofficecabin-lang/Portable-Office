@@ -15,6 +15,9 @@ const QUOTE_ONLY_DELIVERY_NOTES: Readonly<Record<string, string>> = {
   // Owner, 2026-12-04 (#426): MS Container Office Cabin is enquiry-only until its outside
   // dimensions and fittings are verified, so the page gives no dispatch or delivery window.
   "POC-CO-MSCO": "Dispatch and delivery estimates are confirmed in your quotation.",
+  // Standalone Sleeping Cabin (owner's page copy, 2026-12-15): enquiry-only; transport, unloading,
+  // placement and base preparation are confirmed for each site, so the page states no delivery window.
+  "POC-SSC": "Dispatch and delivery estimates are confirmed in your quotation.",
 };
 
 /** The note that replaces the delivery window for `sku`, or undefined (show the normal line). */

@@ -36,6 +36,13 @@ export interface QuoteOnlyPriceOption {
   basePrice?: number;
   /** The id of the option's own section on the product page; its table row links there. */
   sectionId?: string;
+  /**
+   * How many people the option sleeps, as the owner words it, e.g. "4–6 people". Shown only in the
+   * single-storey table (every option has `floors: 1`), in a "Sleeps with optional bunks" column.
+   */
+  sleeps?: string;
+  /** The owner's suggested layout for the option. Shown only in the single-storey table, last column. */
+  layout?: string;
 }
 
 export interface QuoteOnlyPriceOptions {
@@ -93,6 +100,26 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
     quotedSeparately: "Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.",
     areaNote: "Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.",
   },
+  /*
+   * Standalone Sleeping Cabin (id 49). Owner's page copy, 2026-12-15: a size table (size, floor area,
+   * sleeps with optional bunks, base price including GST, suggested layout) and a "Request a Site Quote"
+   * button; the owner approved showing both prices the same day ("Show both prices"), display only, with
+   * the footnote "Ex-works base price including GST. Bunks and lockers are quoted separately." in place
+   * of the draft's "subject to approval". What the price covers and leaves out is the owner's wording too.
+   * Single-storey (floors 1), so QuoteOnlyPriceOptionsTable shows the owner's columns, not the G+1 ones.
+   *
+   * Prices: ₹1,69,920 and ₹2,54,880 including GST, stored ex-GST (₹1,44,000 and ₹2,16,000, whole rupees,
+   * ₹720 per sq ft before GST). No section ids: the page has one size table and one quote button.
+   */
+  "POC-SSC": {
+    options: [
+      { id: "20x10", lengthFt: 20, widthFt: 10, floors: 1, floorsLabel: "", basePrice: 144_000, sleeps: "4–6 people", layout: "Two or three double bunks for a small crew" },
+      { id: "30x10", lengthFt: 30, widthFt: 10, floors: 1, floorsLabel: "", basePrice: 216_000, sleeps: "6–8 people", layout: "Three or four double bunks, or a six-person layout with space for a small table" },
+    ],
+    priceNote: "Ex-works base price including GST. Bunks and lockers are quoted separately.",
+    includes: "Each base price covers the cabin and its standard electrical fittings.",
+    quotedSeparately: "Sanitation, civil base work, transport and on-site placement are outside the base price.",
+  },
 };
 
 /** The price options shown for `sku`, or undefined (show the normal quote-only block). */
@@ -114,9 +141,13 @@ export function skusWithQuoteOnlyPriceOptions(): string[] {
   return Object.keys(QUOTE_ONLY_PRICE_OPTIONS);
 }
 
-/** "60 × 24 ft G+1" */
+/** "60 × 24 ft G+1"; "20 × 10 ft" for an option with no floors label (a single-storey cabin). */
 export const optionLabel = (option: QuoteOnlyPriceOption): string =>
-  `${option.lengthFt} × ${option.widthFt} ft ${option.floorsLabel}`;
+  `${option.lengthFt} × ${option.widthFt} ft${option.floorsLabel ? ` ${option.floorsLabel}` : ""}`;
+
+/** TRUE when every option is one storey: the table then shows size, floor area, sleeps and layout columns. */
+export const isSingleStorey = (priceOptions: QuoteOnlyPriceOptions): boolean =>
+  priceOptions.options.every((option) => option.floors === 1);
 
 /** Gross area of one floor (the outside footprint), in sq ft. */
 export const optionAreaPerFloorSqFt = (option: QuoteOnlyPriceOption): number => option.lengthFt * option.widthFt;

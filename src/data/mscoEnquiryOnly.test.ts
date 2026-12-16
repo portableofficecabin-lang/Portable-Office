@@ -119,12 +119,13 @@ describe("MSCO is enquiry-only until its size and fittings are verified", () => 
     expect(source).not.toMatch(UNVERIFIED_SIZE);
   });
 
-  it("states no delivery window: the quotation note replaces it, for MSCO only and only while it is not sold online", () => {
+  it("states no delivery window: the quotation note replaces it, only while it is not sold online", () => {
     const NOTE = "Dispatch and delivery estimates are confirmed in your quotation.";
     expect(quoteOnlyDeliveryNote(SKU, isPurchasable(ID))).toBe(NOTE);
     // A purchasable SKU always shows its real dispatch window (it matches the feed and JSON-LD).
     expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
-    expect(skusWithQuoteOnlyDeliveryNote()).toEqual([SKU]);
+    // The Standalone Sleeping Cabin (enquiry-only, owner's page copy 2026-12-15) uses the same note.
+    expect(skusWithQuoteOnlyDeliveryNote()).toEqual([SKU, "POC-SSC"]);
     expect(quoteOnlyDeliveryNote(undefined, false)).toBeUndefined();
     // The buy box and the trust strip both read the note (no "Delivery: <window>", no dispatch window).
     const view = readFileSync("src/views/ProductDetailServer.tsx", "utf8");

@@ -167,6 +167,20 @@ export const productImageAltText: Record<string, string> = {
     "Sleeping area inside a prefab bunkhouse cabin, with double steel bunks along one wall, grilled sliding windows and doors along the other and a pitched panelled ceiling",
   "portable-cabin-40ft-bunkhouse-view-roof.webp":
     "Top-down view of a long prefab cabin's pitched roof in blue-grey profiled sheet, standing on a gravel yard",
+  // Standalone Sleeping Cabin (id 49, POC-SSC): the gallery, in the owner's order (2026-12-15). All three
+  // are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each served
+  // file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked for
+  // alt text and no visible caption, so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible and never calls it a photograph. It
+  // states no size: the exterior views do not show which model they are. The owner's draft alts named
+  // things the views do not show (an end door, three window bays, a roof overhang, a ceiling fan), so
+  // those words are left out.
+  "standalone-sleeping-cabin-front-corner.webp":
+    "Single-room sleeping cabin seen from a front corner, with grey corrugated wall panels in a dark steel frame, a dark steel door near one end of the long side and two grilled sliding windows, standing on steel feet at a construction site",
+  "standalone-sleeping-cabin-side.webp":
+    "Long side of a single-room sleeping cabin, with grey corrugated wall panels in a dark steel frame and two grilled sliding windows, standing on steel feet at a construction site",
+  "standalone-sleeping-cabin-interior.webp":
+    "Inside a sleeping cabin: four double steel bunks with mattresses along the two long walls, four grey steel lockers on the end wall, grilled sliding windows, LED tube lights and a grey vinyl floor",
   // Compact Workforce Site (id 50, POC-CWS): the gallery, in the owner's numbering (2026-12-15). All three
   // are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each served
   // file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked for
@@ -482,6 +496,8 @@ export function getSizeGalleryNote(
 export const productGalleryFit: Record<string, "contain"> = {
   "ms-container-office-cabin": "contain",
   "container-office": "contain",
+  // The owner's three views are 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "standalone-sleeping-cabin": "contain",
   // The owner's three views are 16:9 and 2:1; "cover" would trim the buildings' ends in the 4:3 frame.
   "compact-workforce-site": "contain",
 };
