@@ -143,6 +143,15 @@ export const productImageAltText: Record<string, string> = {
     "Two-storey prefab accommodation block seen from a front corner, with white insulated wall panels, a door and a window for each room on both floors, an upper walkway with dark steel railings along the long side and an external steel staircase at each end",
   "workmen-accommodation-90x24-g1-room.webp":
     "Sleeping room inside a prefab accommodation block, with two steel bunk beds, a steel locker, a door, a barred sliding window and a ceiling light",
+  // 120 × 24 ft G+1 section of the same page (owner's 120 × 24 ft copy, 2026-12-16; images listed in
+  // workmenAccommodationSizes.ts BLOCK_120X24_SECTION_IMAGES). Both AI-generated (ChatGPT, signed C2PA in
+  // each original); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
+  // its XMP. Same rule as the other sizes: no label, no card entry, each alt names only what is visible
+  // (no size claim, no staircase count) and never calls it a photograph.
+  "workmen-accommodation-120x24-g1-rear.webp":
+    "Rear wall of a long two-storey prefab accommodation block, with sage-green wall panels, a row of barred windows with cream frames on each floor and a sloped sheet roof, on a concrete base",
+  "workmen-accommodation-120x24-g1-room.webp":
+    "Sleeping room inside a prefab accommodation block, with two steel bunk beds, a steel locker, a barred sliding window, a ceiling light and an open door to a walkway with steel railings",
   // 40 × 24 ft G+1 section of the same page (owner's 40 × 24 ft copy, 2026-12-15; images listed in
   // workmenAccommodationSizes.ts BLOCK_40X24_SECTION_IMAGES). Treated as AI-generated: the five files the
   // owner supplied carry no metadata, no original was found, and they show one rendered scene in the

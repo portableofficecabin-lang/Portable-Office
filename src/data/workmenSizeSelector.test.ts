@@ -9,6 +9,7 @@ import { quoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { getImageAltText, getImageBadge } from "./productImageCaptions";
 import {
   BLOCK_100X24_SECTION_IMAGES,
+  BLOCK_120X24_SECTION_IMAGES,
   BLOCK_40X24_SECTION_IMAGES,
   BLOCK_80X24_SECTION_IMAGES,
   BLOCK_90X24_SECTION_IMAGES,
@@ -24,7 +25,8 @@ import { primaryImageFor } from "@/lib/seo/productPageMeta";
  * price and the size sent with the enquiry. The 40 × 24 ft block shows "Request a Site Quote" where the
  * others show their approved GST-inclusive base price, each followed by the owner's note. Every size is
  * enquiry-only: checkout, payments, structured offers and the Merchant feed are unchanged. The owner's
- * 90 × 24 ft copy (2026-12-16) adds a fifth card, between 80 and 100, priced ₹33,02,820 including GST.
+ * 90 × 24 ft copy (2026-12-16) adds a fifth card, between 80 and 100, priced ₹33,02,820 including GST,
+ * and the owner's 120 × 24 ft copy (same day) a sixth, after 100, priced ₹44,82,820 including GST.
  *
  * The click behaviour itself (each card, its image, the thumbnails, the 100 → 40 ft switch) is checked
  * in a browser on a production build; these tests pin the data and the component's contract.
@@ -42,7 +44,7 @@ const selectorSource = readFileSync(join(process.cwd(), "src/components/products
 const viewSource = readFileSync(join(process.cwd(), "src/views/ProductDetailServer.tsx"), "utf8");
 
 describe("Workmen Accommodation size selector", () => {
-  it("lists the owner's five sizes in order, with their dimensions, floor areas, layout and prices", () => {
+  it("lists the owner's six sizes in order, with their dimensions, floor areas, layout and prices", () => {
     expect(
       options.map(({ id, label, footprint, floors, areaPerFloor, totalArea, layout, price }) => ({
         id,
@@ -60,6 +62,7 @@ describe("Workmen Accommodation size selector", () => {
       { id: "80x24-g1", label: "80 × 24 ft G+1", footprint: "80 × 24 ft", floors: "G+1", areaPerFloor: "1,920 sq ft", totalArea: "3,840 sq ft", layout: null, price: "₹29,54,720" },
       { id: "90x24-g1", label: "90 × 24 ft G+1", footprint: "90 × 24 ft", floors: "G+1", areaPerFloor: "2,160 sq ft", totalArea: "4,320 sq ft", layout: null, price: "₹33,02,820" },
       { id: "100x24-g1", label: "100 × 24 ft G+1", footprint: "100 × 24 ft", floors: "G+1", areaPerFloor: "2,400 sq ft", totalArea: "4,800 sq ft", layout: null, price: "₹38,14,820" },
+      { id: "120x24-g1", label: "120 × 24 ft G+1", footprint: "120 × 24 ft", floors: "G+1", areaPerFloor: "2,880 sq ft", totalArea: "5,760 sq ft", layout: null, price: "₹44,82,820" },
     ]);
     // The same keys and order as the size table and the price options, so nothing can drift apart.
     expect(options.map((o) => o.id)).toEqual(WORKMEN_BLOCK_SIZES.map((s) => s.id));
@@ -77,6 +80,7 @@ describe("Workmen Accommodation size selector", () => {
       "80x24-g1": [...BLOCK_80X24_SECTION_IMAGES],
       "90x24-g1": [...BLOCK_90X24_SECTION_IMAGES],
       "100x24-g1": [...BLOCK_100X24_SECTION_IMAGES],
+      "120x24-g1": [...BLOCK_120X24_SECTION_IMAGES],
     });
     // Every size has confirmed images today, so no card is text-only; no image belongs to two sizes.
     expect(options.every((o) => o.images.length > 0)).toBe(true);
@@ -178,8 +182,9 @@ describe("Workmen Accommodation size selector", () => {
     expect(page).toContain('q: "Can I add the 40 × 24 ft G+1 block to an existing site?"');
     expect(page).not.toContain("Can I add this block to an existing site?");
     // The base package: the owner's sentence, then the eight items as a list, in the selector panel.
-    // The owner's 90 × 24 ft copy (2026-12-16) adds that priced block to the sentence; the list is unchanged.
-    expect(priceOptions!.includes).toBe("The listed base prices for the 60 × 24 ft, 80 × 24 ft, 90 × 24 ft and 100 × 24 ft blocks include the following.");
+    // The owner's 90 and 120 × 24 ft copy (2026-12-16) adds those priced blocks to the sentence; the list
+    // is unchanged.
+    expect(priceOptions!.includes).toBe("The listed base prices for the 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft blocks include the following.");
     expect(priceOptions!.includedItems).toEqual(["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"]);
     const pkg = readFileSync(join(process.cwd(), "src/components/products/QuoteOnlyBasePackage.tsx"), "utf8");
     expect(pkg).toMatch(/<p className="text-foreground">\{includes\}<\/p>\s*\{includedItems && includedItems\.length > 0 && \(\s*<ul/);
@@ -195,6 +200,6 @@ describe("Workmen Accommodation size selector", () => {
     expect(feedEligible().some((c) => c.id === ID || c.sku === SKU)).toBe(false);
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(`<g:id>${SKU}</g:id>`);
-    expect(xml).not.toMatch(/workmen-accommodation-(40|60|80|90|100)x24-g1-/);
+    expect(xml).not.toMatch(/workmen-accommodation-(40|60|80|90|100|120)x24-g1-/);
   });
 });

@@ -7,6 +7,8 @@
  * the 60 × 24 ft option" (its "best suited for" line is in its own section, like the 80 × 24 ft one).
  * The owner's 90 × 24 ft copy (2026-12-16) adds the 90 × 24 ft G+1 block for length-constrained sites,
  * between the 80 and 100 × 24 ft rows (its "best suited for" line is in its own section too).
+ * The owner's 120 × 24 ft copy (2026-12-16) adds the 120 × 24 ft G+1 block for long, narrow sites as
+ * the last row, after the 100 × 24 ft one (its "best suited for" line is in its own section too).
  *
  * Gross areas are computed from the outside footprint and the number of floors, so the table can
  * never disagree with the footprint it states. The listing is enquiry-only. Each block's base building
@@ -32,6 +34,7 @@ export const WORKMEN_BLOCK_SIZES: readonly WorkmenBlockSize[] = [
   { id: "80x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 80, widthFt: 24, floors: 2 },
   { id: "90x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 90, widthFt: 24, floors: 2 },
   { id: "100x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 100, widthFt: 24, floors: 2 },
+  { id: "120x24-g1", configuration: "G+1 (ground floor + one upper floor)", lengthFt: 120, widthFt: 24, floors: 2 },
 ];
 
 /** A block by its stable key. Throws on an unknown key, so a renamed row cannot drop silently. */
@@ -108,6 +111,23 @@ export const BLOCK_100X24_SECTION_IMAGES: readonly string[] = [
   "/images/products/workmen-accommodation-100x24-g1-aerial.webp",
   "/images/products/workmen-accommodation-100x24-g1-end.webp",
   "/images/products/workmen-accommodation-100x24-g1-corridor.webp",
+];
+
+/**
+ * The images in the 120 × 24 ft G+1 section of the page (owner's 120 × 24 ft copy, 2026-12-16): the
+ * rear view first, then an upper-floor sleeping room. The owner's copy states three external steel
+ * staircases, one at each end and one in the centre; the front and three-quarter views in the owner's
+ * drop show only the two end staircases, so the owner chose (2026-12-16) the rear view, which shows the
+ * back wall and not the walkway side, and the room view, and left the other two out until a view with
+ * the centre staircase is supplied. Both are AI-generated (ChatGPT, signed C2PA in each original), so
+ * each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule
+ * as the other sizes: no visible label (owner), alts in productImageCaptions.ts name only what is
+ * visible and never call them photographs. Originals and provenance: private,
+ * image-provenance/wa-g1-120x24-2026-12-16/.
+ */
+export const BLOCK_120X24_SECTION_IMAGES: readonly string[] = [
+  "/images/products/workmen-accommodation-120x24-g1-rear.webp",
+  "/images/products/workmen-accommodation-120x24-g1-room.webp",
 ];
 
 const SQ_FT = new Intl.NumberFormat("en-IN");

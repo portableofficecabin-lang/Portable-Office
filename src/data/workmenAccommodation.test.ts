@@ -13,6 +13,7 @@ import { getImageAltText, getImageLabel, getProductGalleryNote, productImageAltT
 import { getCardImageDisclosure, hasExactProductPhoto, visibleImageCaption } from "./productImageDisclosure";
 import {
   BLOCK_100X24_SECTION_IMAGES,
+  BLOCK_120X24_SECTION_IMAGES,
   BLOCK_40X24_SECTION_IMAGES,
   BLOCK_80X24_SECTION_IMAGES,
   BLOCK_90X24_SECTION_IMAGES,
@@ -71,6 +72,12 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
  * gross per floor, 4,320 sq ft in total), between the 80 and 100 × 24 ft options, at ₹33,02,820 including
  * GST, with its own section, two AI-generated images (no visible label) and two FAQs after the 80 ft ones.
  * The copy states a staircase at each end, so the owner chose the three-quarter view that shows both.
+ *
+ * Owner's 120 × 24 ft copy, 2026-12-16: the 120 × 24 ft G+1 block for long, narrow sites (2,880 sq ft gross
+ * per floor, 5,760 sq ft in total), after the 100 × 24 ft option, at the owner-approved ₹44,82,820
+ * including GST, with its own section, two AI-generated images (no visible label) and two FAQs after the
+ * 100 ft ones. The copy states three staircases (one at each end and one in the centre); the owner's front
+ * and three-quarter views show only the end ones, so the owner chose the rear view and the sleeping room.
  */
 const GALLERY = [
   "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
@@ -87,7 +94,7 @@ const WORKER_RANGE = /50\s*(?:[-–]|to)\s*500/;
 /** Wording that offers an online purchase or a price the buyer could pay. */
 const SALE_WORDING = /buy (?:it |the [^.]* )?online|order online|add to cart|buy now|secure payment|fixed (?:online |GST-inclusive )?price|before you order/i;
 /**
- * The owner's five sizes, in page order, and their approved GST-inclusive base prices (2026-12-13/14/16);
+ * The owner's six sizes, in page order, and their approved GST-inclusive base prices (2026-12-13/14/16);
  * the 40 × 24 ft block has none: "Show Request a Site Quote in the price column for this size" (2026-12-15).
  */
 const SIZES: { id: string; label: string; price: string | null }[] = [
@@ -96,6 +103,7 @@ const SIZES: { id: string; label: string; price: string | null }[] = [
   { id: "80x24-g1", label: "80 × 24 ft G+1", price: "₹29,54,720" },
   { id: "90x24-g1", label: "90 × 24 ft G+1", price: "₹33,02,820" },
   { id: "100x24-g1", label: "100 × 24 ft G+1", price: "₹38,14,820" },
+  { id: "120x24-g1", label: "120 × 24 ft G+1", price: "₹44,82,820" },
 ];
 const PRICE_NOTE =
   "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.";
@@ -162,21 +170,22 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     }) as Record<string, unknown>;
     expect(ld.offers).toBeUndefined();
     const text = JSON.stringify(ld);
-    expect(text).not.toMatch(/"price"|InStock|"priceCurrency"|2360000|2000000|2216040|2954720|3302820|3814820|1878000|2504000|2799000|3232898/);
+    expect(text).not.toMatch(/"price"|InStock|"priceCurrency"|2360000|2000000|2216040|2954720|3302820|3814820|4482820|1878000|2504000|2799000|3232898|3799000/);
   });
 
-  it("states the owner's 40, 60, 80, 90 and 100 × 24 ft G+1 blocks in its name, title, size chip, specifications and size table", () => {
+  it("states the owner's 40, 60, 80, 90, 100 and 120 × 24 ft G+1 blocks in its name, title, size chip, specifications and size table", () => {
     // Owner, 2026-12-14: H1 "G+1 Workmen Accommodation"; the <title> and size chip name the sizes (four
-    // since the owner's 40 × 24 ft copy, 2026-12-15; five since the 90 × 24 ft copy, 2026-12-16).
+    // since the owner's 40 × 24 ft copy, 2026-12-15; five since the 90 × 24 ft copy and six since the
+    // 120 × 24 ft copy, both 2026-12-16).
     expect(commerce.h1Title).toBe("G+1 Workmen Accommodation");
-    expect(commerce.feedTitle).toBe("G+1 Workmen Accommodation: 40, 60, 80, 90 and 100 × 24 ft | Portable Office Cabin");
+    expect(commerce.feedTitle).toBe("G+1 Workmen Accommodation: 40, 60, 80, 90, 100 and 120 × 24 ft | Portable Office Cabin");
     expect(titleText(meta().title)).toBe(commerce.feedTitle);
-    expect(commerce.size).toBe("40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft or 100 × 24 ft, G+1 (two-storey)");
+    expect(commerce.size).toBe("40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft or 120 × 24 ft, G+1 (two-storey)");
     const specs = Object.fromEntries((product.specifications ?? []).map((s) => [s.label, s.value]));
     // The page's "Size:" line takes the first row whose label names dimensions, size or floor area
     // (ProductDetailServer sizeSpec): that must be the footprint, not the gross-area row.
     const sizeLine = (product.specifications ?? []).find((s) => /dimension|^size|floor area|total area|sq ?ft|carpet area/i.test(s.label));
-    expect(sizeLine).toEqual({ label: "Dimensions (Outside Footprint)", value: "40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft or 100 × 24 ft" });
+    expect(sizeLine).toEqual({ label: "Dimensions (Outside Footprint)", value: "40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft or 120 × 24 ft" });
     expect({
       configuration: specs["Configuration"],
       footprint: specs["Dimensions (Outside Footprint)"],
@@ -184,11 +193,11 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       total: specs["Total Gross Floor Area"],
     }).toEqual({
       configuration: "G+1 (ground floor + one upper floor)",
-      footprint: "40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft or 100 × 24 ft",
-      perFloor: "960 sq ft (40 × 24 ft), 1,440 sq ft (60 × 24 ft), 1,920 sq ft (80 × 24 ft), 2,160 sq ft (90 × 24 ft) or 2,400 sq ft (100 × 24 ft)",
-      total: "1,920 sq ft (40 × 24 ft), 2,880 sq ft (60 × 24 ft), 3,840 sq ft (80 × 24 ft), 4,320 sq ft (90 × 24 ft) or 4,800 sq ft (100 × 24 ft); usable room area depends on the final layout",
+      footprint: "40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft or 120 × 24 ft",
+      perFloor: "960 sq ft (40 × 24 ft), 1,440 sq ft (60 × 24 ft), 1,920 sq ft (80 × 24 ft), 2,160 sq ft (90 × 24 ft), 2,400 sq ft (100 × 24 ft) or 2,880 sq ft (120 × 24 ft)",
+      total: "1,920 sq ft (40 × 24 ft), 2,880 sq ft (60 × 24 ft), 3,840 sq ft (80 × 24 ft), 4,320 sq ft (90 × 24 ft), 4,800 sq ft (100 × 24 ft) or 5,760 sq ft (120 × 24 ft); usable room area depends on the final layout",
     });
-    // The size table is computed from the footprint, so it agrees with the specifications: five rows,
+    // The size table is computed from the footprint, so it agrees with the specifications: six rows,
     // 40 × 24 ft first, labelled as in the owner's comparison table ("40 × 24 ft G+1").
     const rows = WORKMEN_BLOCK_SIZES.map((block) => ({
       id: block.id,
@@ -204,6 +213,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       { id: "80x24-g1", configuration: specs["Configuration"], label: "80 × 24 ft G+1", footprint: "80 × 24 ft", perFloor: "1,920 sq ft", total: "3,840 sq ft" },
       { id: "90x24-g1", configuration: specs["Configuration"], label: "90 × 24 ft G+1", footprint: "90 × 24 ft", perFloor: "2,160 sq ft", total: "4,320 sq ft" },
       { id: "100x24-g1", configuration: specs["Configuration"], label: "100 × 24 ft G+1", footprint: "100 × 24 ft", perFloor: "2,400 sq ft", total: "4,800 sq ft" },
+      { id: "120x24-g1", configuration: specs["Configuration"], label: "120 × 24 ft G+1", footprint: "120 × 24 ft", perFloor: "2,880 sq ft", total: "5,760 sq ft" },
     ]);
     // Every footprint and area the specifications state is one the table computes.
     for (const row of rows) {
@@ -214,7 +224,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     // An unknown key throws, so a renamed row cannot silently drop from the page (no toThrow in vitest-compat).
     let unknownKeyThrew = false;
     try {
-      workmenBlockSize("120x24-g1");
+      workmenBlockSize("140x24-g1");
     } catch {
       unknownKeyThrew = true;
     }
@@ -248,7 +258,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
 
   it("leads its content with the owner's sections, in order, and keeps the earlier sections below", () => {
     // Owner, 2026-12-14: the comparison table near the top (since 2026-12-15 the "Compare sizes" block under
-    // the size selector, tested below), then the 60, 80 and 100 × 24 ft sections in that order (the 60 × 24 ft section keeps its
+    // the size selector, tested below), then the 60, 80, 90, 100 and 120 × 24 ft sections in that order (the 60 × 24 ft section keeps its
     // floor layout, construction and request parts), then the FAQ. The content no longer has a size table
     // of its own, so the sizes are tabled once.
     expect(pageSource).not.toContain('id="size-and-floor-area"');
@@ -263,6 +273,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       "workmen-accommodation-80x24-g1",
       "workmen-accommodation-90x24-g1",
       "workmen-accommodation-100x24-g1",
+      "workmen-accommodation-120x24-g1",
       "faq",
     ];
     const at = ids.map((id) => pageSource.indexOf(`id="${id}"`));
@@ -280,7 +291,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     ]) {
       expect({ heading, kept: pageSource.includes(heading) }).toEqual({ heading, kept: true });
     }
-    // One FAQ list: the owner's two questions for each of the 40, 60, 80, 90 and 100 × 24 ft blocks, then the
+    // One FAQ list: the owner's two questions for each of the 40, 60, 80, 90, 100 and 120 × 24 ft blocks, then the
     // eight earlier ones.
     const q = (text: string) => pageSource.indexOf(`q: "${text}"`);
     const order = [
@@ -294,11 +305,13 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       "When should I choose the 90 ft block over the 100 ft option?",
       "When should I choose one 100 ft block over two shorter blocks?",
       "Does a 100 ft block need a different foundation?",
+      "When should I choose the 120 ft two-storey block?",
+      "Can the block be installed and handed over in stages?",
       "How quickly can a workmen accommodation camp be installed?",
     ].map(q);
     expect(order.every((p) => p > -1)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(pageSource.match(/\bq: "/g)?.length).toBe(18);
+    expect(pageSource.match(/\bq: "/g)?.length).toBe(20);
     expect(pageSource.match(/<Accordion /g)?.length).toBe(1);
   });
 
@@ -311,16 +324,17 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       const buttons = [...section.matchAll(/<SiteQuoteButton blockId="([^"]+)" \/>/g)].map((m) => m[1]);
       expect({ id, buttons }).toEqual({ id, buttons: [id] });
       // Each section asks for what the brief lists, including the delivery PIN code (the 40 × 24 ft
-      // section in the owner's own words of 2026-12-15). The 90 × 24 ft section asks, in the owner's own
-      // words of 2026-12-16, for the plot dimensions and headcount; its price note above names the PIN code.
+      // section in the owner's own words of 2026-12-15). The 90 and 120 × 24 ft sections ask, in the owner's
+      // own words of 2026-12-16, for the plot dimensions and headcount; their price note above names the PIN
+      // code.
       expect({
         id,
         asksForPin:
           id === "40x24-g1"
             ? section.includes("Share your crew headcount, available plot dimensions and delivery PIN code.")
-            : id === "90x24-g1"
+            : id === "90x24-g1" || id === "120x24-g1"
               ? section.includes('<strong className="font-semibold text-foreground">available plot dimensions and peak crew headcount</strong>') &&
-                section.includes('<SizePrice blockId="90x24-g1" />')
+                section.includes(`<SizePrice blockId="${id}" />`)
               : /Share your delivery PIN code, peak (?:workforce )?headcount, (?:available )?plot dimensions(?:,| and) required facilities/.test(section),
         heading: section.includes("Request a site quote"),
       }).toEqual({ id, asksForPin: true, heading: true });
@@ -376,6 +390,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       { configuration: "80 × 24 ft G+1", perFloor: "1,920 sq ft", total: "3,840 sq ft", price: "₹29,54,720" },
       { configuration: "90 × 24 ft G+1", perFloor: "2,160 sq ft", total: "4,320 sq ft", price: "₹33,02,820" },
       { configuration: "100 × 24 ft G+1", perFloor: "2,400 sq ft", total: "4,800 sq ft", price: "₹38,14,820" },
+      { configuration: "120 × 24 ft G+1", perFloor: "2,880 sq ft", total: "5,760 sq ft", price: "₹44,82,820" },
     ]);
     const table = readFileSync(join(process.cwd(), "src/components/products/QuoteOnlyPriceOptionsTable.tsx"), "utf8");
     expect([...table.matchAll(/<th scope="col"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1])).toEqual([
@@ -416,6 +431,10 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     // The owner's draft link (/products/prefabricated-labour-colony) is not a page on this site.
     expect(products.some((p) => getProductDetailPath(p) === "/products/prefabricated-labour-colony")).toBe(false);
     expect(pageSource).not.toContain("/products/prefabricated-labour-colony");
+    // The owner's 120 × 24 ft FAQ (2026-12-16) names the Labour Colony page too, without a second link.
+    const longFaq = pageSource.slice(pageSource.indexOf('q: "When should I choose the 120 ft two-storey block?"'));
+    expect(longFaq.slice(0, 600)).toContain("If available ground area is the main constraint, see our Labour Colony page for the three-storey option.");
+    expect(longFaq.slice(0, 600)).not.toContain("/products/labour-colony");
   });
 
   it("shows the owner's 40 × 24 ft G+1 copy in its own section, before the 60 × 24 ft one, with figures computed from the size table", () => {
@@ -556,7 +575,8 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(section).toContain("100 × 24 ft G+1 Workmen Accommodation");
     for (const text of [
       "A workforce wing in one building",
-      "The largest two-storey option in our Workmen Accommodation range provides",
+      // "The largest two-storey option" until the owner's 120 × 24 ft copy (2026-12-16) added a longer block.
+      "The 100 ft two-storey option in our Workmen Accommodation range provides",
       "Its 100 ft length lets you bring sleeping rooms, dining and site support into one building, with separate zones for each function.",
       "The upper floor can be planned with sleeping rooms opening onto a covered walkway. Staircases at both ends can be considered, with their locations and exit routes confirmed in the final layout.",
       "On the ground floor, one end can house additional sleeping rooms while the other can accommodate a kitchen, dining area, lockable store, supervisor’s office or first-aid room. Where two crews or separate men’s and women’s accommodation are needed, we can review a layout with distinct zones and separate access.",
@@ -572,6 +592,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(section).toContain("{formatSqFt(grossAreaPerFloorSqFt(BLOCK_100))} per floor");
     expect(section).toContain("{formatSqFt(totalGrossAreaSqFt(BLOCK_100))} of total gross floor area");
     expect(section).toContain("BLOCK_100X24_SECTION_IMAGES.map");
+    expect(pageSource).not.toMatch(/largest two-storey/i);
     // The owner's two 100 ft FAQs, as written.
     expect(pageSource).toContain(
       'a: "A single block suits a continuous plot when you want sleeping rooms and shared facilities in one building. Two shorter blocks may work better if a road or slope divides the site, or if one block needs to move to another project earlier."',
@@ -665,6 +686,75 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       expect(image).not.toMatch(/concept/i);
       const alt = getImageAltText(image) ?? "";
       expect({ image, hasAlt: alt.length > 40, banned: alt.match(/concept|illustrat|photo|90\s*×\s*24/i)?.[0] ?? null }).toEqual({ image, hasAlt: true, banned: null });
+      const file = join(process.cwd(), "public", image);
+      expect({ image, exists: existsSync(file) }).toEqual({ image, exists: true });
+      const bytes = readFileSync(file);
+      expect({ image, webp: bytes.toString("ascii", 0, 4) + bytes.toString("ascii", 8, 12) }).toEqual({ image, webp: "RIFFWEBP" });
+      expect({ image, aiSource: bytes.toString("latin1").includes(AI_SOURCE), concept: /concept/i.test(bytes.toString("latin1")) }).toEqual({
+        image,
+        aiSource: true,
+        concept: false,
+      });
+    }
+  });
+
+  it("shows the owner's 120 × 24 ft G+1 copy in its own section, after the 100 × 24 ft one, with figures computed from the size table", () => {
+    const section = sizeSection("120x24-g1");
+    const at = (id: string) => pageSource.indexOf(`<section id="workmen-accommodation-${id}"`);
+    expect(at("100x24-g1") < at("120x24-g1") && at("120x24-g1") < pageSource.indexOf('<section id="faq"')).toBe(true);
+    // The owner's heading and text, as written (the figures are computed; the "best suited for" line comes
+    // from the owner's table row, as for the 40, 80 and 90 × 24 ft blocks).
+    for (const text of [
+      "120 × 24 ft G+1 Workmen Accommodation for Long, Narrow Sites",
+      'The <strong className="font-semibold text-foreground">120 × 24 ft G+1 block</strong> provides{" "}',
+      "{formatSqFt(grossAreaPerFloorSqFt(BLOCK_120))} per floor and {formatSqFt(totalGrossAreaSqFt(BLOCK_120))} across two storeys",
+      ". Its extended footprint suits projects with a long strip of available land and a two-storey height limit. It can run parallel to a highway, canal, pipeline or rail alignment, or along an industrial compound wall.",
+      'Allow approximately <strong className="font-semibold text-foreground">125 × 28 ft of clear space</strong> for preliminary planning. We confirm the final clearance for stair access, crane setup and installation after reviewing your site.',
+      "long, narrow sites that need more space for a larger crew within two storeys.",
+      "Three external steel staircases serve the covered upper walkway, with one at each end and one in the centre. This gives occupants several access points along the length of the block and allows the layout to be organised into two sections if required. The ground floor can be used for sleeping rooms throughout or can include a dining area, store and supervisor’s room. We confirm the layout with you on the drawing.",
+      "We manufacture the modules at our factory using a steel frame, insulated sandwich panels and a sloped sheet roof. The modules arrive with windows, doors, fans, lights and wiring fitted. On site, we position the ground-floor modules on the prepared base, stack the upper-floor modules by crane, and then fit the stairs and walkway. Each module retains its lifting lugs for future relocation.",
+      "The displayed price covers the block as specified. Your written quotation confirms the room and bed count, fittings, transport charges and installation scope, including crane and stacking arrangements. Share your{\" \"}",
+      "so we can confirm whether this size fits your site.",
+    ]) {
+      expect({ text, inSection: section.includes(text) }).toEqual({ text, inSection: true });
+    }
+    expect(section).toContain('<SiteQuoteButton blockId="120x24-g1" />');
+    expect(section).toContain('<SizePrice blockId="120x24-g1" />');
+    expect(section).toContain("BLOCK_120X24_SECTION_IMAGES.map");
+    // The figures: 2,880 sq ft per floor and 5,760 sq ft across two storeys, from the 120 × 24 ft G+1 row.
+    const b120 = workmenBlockSize("120x24-g1");
+    expect([formatSqFt(grossAreaPerFloorSqFt(b120)), formatSqFt(totalGrossAreaSqFt(b120))]).toEqual(["2,880 sq ft", "5,760 sq ft"]);
+    // Owner's publishing notes: the section stays on long plots and two-storey accommodation; the Labour
+    // Colony page is mentioned once, in the FAQ; no city name and no hard-coded price in this section.
+    expect(section.match(/G\+2|three-storey|third floor|Labour Colony|₹|sellPrice|Bengaluru|Chennai|Mumbai|Delhi|Hyderabad/)?.[0] ?? null).toBeNull();
+    // The owner's two 120 ft FAQs, as written (the 5,760 sq ft is computed from the size table).
+    const longFaq = pageSource.slice(pageSource.indexOf('q: "When should I choose the 120 ft two-storey block?"'));
+    expect(longFaq.slice(0, 600)).toContain(
+      "Choose this size when your site can accommodate a long footprint and you need {formatSqFt(totalGrossAreaSqFt(BLOCK_120))} across two floors. If available ground area is the main constraint, see our Labour Colony page for the three-storey option.",
+    );
+    expect(pageSource).toContain(
+      'a: "Phased installation can be planned at the quotation stage. We can assess whether one section can be handed over first, taking into account safe access, services and separation from the remaining lifting and installation work."',
+    );
+    // The opening paragraph of the earlier sections lists the six sizes.
+    expect(pageSource).toContain("This page lists 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft G+1 (two-storey)");
+  });
+
+  it("shows the two 120 × 24 ft images in that section only, the rear view first, unlabelled, with AI provenance in each file", () => {
+    // Owner, 2026-12-16: the copy states three staircases (each end and the centre) and the supplied front
+    // and three-quarter views show only the end ones, so the section shows the rear view and the room.
+    expect(BLOCK_120X24_SECTION_IMAGES).toEqual([
+      "/images/products/workmen-accommodation-120x24-g1-rear.webp",
+      "/images/products/workmen-accommodation-120x24-g1-room.webp",
+    ]);
+    // The rear view's alt says what it shows and claims no staircase arrangement.
+    expect(getImageAltText(BLOCK_120X24_SECTION_IMAGES[0]!)).toMatch(/^Rear wall of a long two-storey prefab accommodation block/);
+    expect(getImageAltText(BLOCK_120X24_SECTION_IMAGES[0]!)).not.toMatch(/stair/i);
+    for (const image of BLOCK_120X24_SECTION_IMAGES) {
+      expect({ image, inGallery: product.images.includes(image) }).toEqual({ image, inGallery: false });
+      expect({ image, label: getImageLabel(image) ?? null, card: getCardImageDisclosure(image) ?? null }).toEqual({ image, label: null, card: null });
+      expect(image).not.toMatch(/concept/i);
+      const alt = getImageAltText(image) ?? "";
+      expect({ image, hasAlt: alt.length > 40, banned: alt.match(/concept|illustrat|photo|120\s*×\s*24/i)?.[0] ?? null }).toEqual({ image, hasAlt: true, banned: null });
       const file = join(process.cwd(), "public", image);
       expect({ image, exists: existsSync(file) }).toEqual({ image, exists: true });
       const bytes = readFileSync(file);
@@ -801,6 +891,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(xml).not.toContain("workmen-accommodation-80x24-g1-");
     expect(xml).not.toContain("workmen-accommodation-90x24-g1-");
     expect(xml).not.toContain("workmen-accommodation-100x24-g1-");
+    expect(xml).not.toContain("workmen-accommodation-120x24-g1-");
   });
 
   // Badge rule (owner, 2026-12-08): no source file or AI record is on file for the earlier renders, so
@@ -826,6 +917,6 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(intro).toContain("G+1 Workmen Accommodation and Compact Workforce Site are supplied on enquiry: the room and bed layout, fittings and installation are confirmed in a written quotation.");
     expect(intro).not.toMatch(/Both listings are|dimensions, capacity/);
     const faq = landing.faqs.map((f) => f.answer).join(" ");
-    expect(faq).toContain("G+1 Workmen Accommodation is listed as 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft or 100 × 24 ft, G+1 (two-storey), supplied on enquiry");
+    expect(faq).toContain("G+1 Workmen Accommodation is listed as 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft or 120 × 24 ft, G+1 (two-storey), supplied on enquiry");
   });
 });
