@@ -402,9 +402,11 @@ export const productGalleryNotes: Record<string, string> = {
     "All images on this page are reference images of the shop cabin, not photographs of a delivered unit. Shelves and stock shown inside are not included in the price.",
   // Workmen Accommodation: the gallery is the three AI-generated images supplied with the owner's 60 × 24 ft
   // page copy (2026-12-13). The owner asked for no "concept" or "illustrative" wording on them and chose
-  // to show the front view, which reads shorter than 60 ft, with this note.
+  // to show the front view, which reads shorter than 60 ft, with this note. The second sentence is the
+  // owner's own wording (2026-12-15) and is the only part shown while image labels are off; the first is
+  // provenance and stays hidden (visibleImageCaption).
   "workmen-accommodation":
-    "The images show the block’s design, not a delivered unit. The length, number of rooms, stair position and furniture of your block follow the layout confirmed in your written quotation.",
+    "The images show the block’s design, not a delivered unit. Your written quotation confirms the room layout, staircase position and any furniture included in your order.",
   "container-cafe-restaurant":
     "The images on this page are concept views and reference images of container cafe designs, not photographs of a completed project.",
   "ms-container-office-cabin":

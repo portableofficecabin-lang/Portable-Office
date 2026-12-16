@@ -10,7 +10,7 @@ import { categoryModels, resolveCategoryLanding } from "./categoryLandings";
 import { portableCabinRangeModels } from "./portableCabinRange";
 import { getBestProductImage } from "./productImages";
 import { getImageAltText, getImageLabel, getProductGalleryNote, productImageAltText } from "./productImageCaptions";
-import { getCardImageDisclosure, hasExactProductPhoto } from "./productImageDisclosure";
+import { getCardImageDisclosure, hasExactProductPhoto, visibleImageCaption } from "./productImageDisclosure";
 import {
   BLOCK_100X24_SECTION_IMAGES,
   BLOCK_40X24_SECTION_IMAGES,
@@ -686,9 +686,13 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(getCardImageDisclosure(GALLERY[0])).toBeUndefined();
     const note = getProductGalleryNote("workmen-accommodation") ?? "";
     expect(note).toBe(
-      "The images show the block’s design, not a delivered unit. The length, number of rooms, stair position and furniture of your block follow the layout confirmed in your written quotation.",
+      "The images show the block’s design, not a delivered unit. Your written quotation confirms the room layout, staircase position and any furniture included in your order.",
     );
     expect(note).not.toMatch(/concept|illustrat|photo/i);
+    // Shown under the gallery: only the owner's sentence (2026-12-15); the provenance sentence stays hidden.
+    expect(visibleImageCaption(note)).toBe(
+      "Your written quotation confirms the room layout, staircase position and any furniture included in your order.",
+    );
   });
 
   it("serves every gallery file from public/ with its AI provenance (IPTC digital source type) in the XMP", () => {
