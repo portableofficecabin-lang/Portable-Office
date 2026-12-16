@@ -286,7 +286,9 @@ export function CargoShippingContainerContent() {
             ))}
           </div>
           <p>
-            Portable Office Cabin specializes in converting ISO cargo containers and fabricating container-like modules for clients across India. All conversions comply with NBC 2016 building codes and relevant fire safety standards. We mitigate thermal bridging through spray foam or PIR insulation systems, achieving R-values exceeding 20 for comfortable interiors.
+            {/* "All conversions comply with NBC 2016 building codes and relevant fire safety standards."
+                removed 2026-12-15 (owner): no record supports it. Replacement sentence is the owner's. */}
+            Portable Office Cabin specializes in converting ISO cargo containers and fabricating container-like modules for clients across India. We mitigate thermal bridging through spray foam or PIR insulation systems, achieving R-values exceeding 20 for comfortable interiors. Share your site requirements when requesting a conversion quote.
           </p>
         </div>
       </section>

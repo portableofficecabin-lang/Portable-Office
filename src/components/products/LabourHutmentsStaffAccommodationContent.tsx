@@ -34,8 +34,13 @@ export function LabourHutmentsStaffAccommodationContent() {
     { q: "How quickly can a 100-bed labour colony be installed?", a: "For a 100-bed G+1 modular labour hutment colony, your written quotation sets out factory preparation and site installation, which starts once civil work is ready. Work progresses parallel to main site mobilisation, saving valuable project time." },
     { q: "What does the labour hutment unit on this page cost?", a: "It is sold at the single price shown at the top of this page, inclusive of 18% GST, with transport and optional installation calculated at checkout from your delivery pincode. Full colony packages are sized to the brief — configuration, panel thickness, and amenities all change the build — so those are quoted separately. Either way, it carries the added benefit of reusability across 3–5 project sites." },
     { q: "Can labour hutments be relocated to another project site?", a: "Yes. Bolt-together assembly allows easy dismantling for transport and reinstallation at subsequent sites, making them highly cost-effective over multiple project cycles." },
-    { q: "What compliance standards do your labour hutments meet?", a: "Our structures comply with BOCW Act requirements, NBC 2016 fire safety and egress norms, and client-specific HSE requirements. Complete documentation including drawings, test certificates, and O&M manuals is provided." },
-    { q: "Do you offer multi-storey labour accommodation?", a: "Yes, we offer G+1 and G+2 configurations that maximise space on land-scarce urban sites. Multi-storey units use heavy-duty steel framing designed for Zone V earthquake compliance." },
+    // 2026-12-15 (owner): was "What compliance standards do your labour hutments meet?", answered with
+    // BOCW Act / NBC 2016 compliance and test certificates that no record supports. Replaced with the
+    // product's own documented specification (products.ts id 22 specifications).
+    { q: "What are your labour hutments built from?", a: "A modular steel frame with 3–5mm sections, clad in 40–60mm PUF/EPS insulated sandwich panels (0.4–0.5mm PPGI), for an ambient range of -5°C to 50°C. They are built as G, G+1 and G+2 dormitory and staff blocks, for 8–24 persons per module in a bunk bed layout." },
+    // 2026-12-15: "designed for Zone V earthquake compliance" removed. No record supports it; the
+    // page's other Zone V lines are removed in the #107 claims PR.
+    { q: "Do you offer multi-storey labour accommodation?", a: "Yes, we offer G+1 and G+2 configurations that maximise space on land-scarce urban sites. Multi-storey units use heavy-duty steel framing." },
     { q: "What is the design life of prefab labour hutments?", a: "Design life depends on specification and maintenance. The steel keeps a salvage value at end of life, panels can be individually replaced without full disassembly, and repainting is recommended every 3–5 years." },
     { q: "Can you supply integrated colony packages with canteen and toilets?", a: "Absolutely. We supply complete colony packages including dormitory blocks, staff quarters, prefab canteens (50–200 pax), first-aid centres, portable toilets, and security cabins — all from one location for uniform quality." },
     { q: "What insulation options are available for extreme climates?", a: "Panel thickness ranges from 40–80mm based on climate zone. PUF/EPS core with density 32–40 kg/m³ provides thermal conductivity of 0.022–0.028 W/mK, keeping interiors comfortable from -5°C to 50°C ambient temperatures." },
@@ -105,7 +110,6 @@ export function LabourHutmentsStaffAccommodationContent() {
             { title: "Rapid Deployment", desc: "A G+1 labour colony for 100–300 workers needs far less time on site than RCC structures" },
             { title: "Cost Effective Solution", desc: "Savings from minimal foundations, no curing time, and reusability across multiple sites" },
             { title: "Easy Relocation", desc: "Dismantling via bolted joints lets the units move to subsequent project sites" },
-            { title: "Compliance Ready", desc: "Easier adherence to NBC 2016 guidelines for 3.5–4.5 sqm/person floor space and BOCW Act requirements" },
             { title: "Reduced Dependency", desc: "Minimal reliance on local material supply and skilled masons — crucial for remote work sites" },
           ].map((item) => (
             <div key={item.title} className="flex items-start gap-3 p-4 bg-muted/50 rounded-lg">
@@ -201,7 +205,7 @@ export function LabourHutmentsStaffAccommodationContent() {
           <div className="bg-card rounded-xl p-6 border border-border">
             <h3 className="font-semibold text-foreground mb-3">Sanitation Facilities</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2"><Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />Segregated male/female toilets (1:10 males, 1:5 females per BOCW)</li>
+              <li className="flex items-start gap-2"><Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />Segregated male/female toilets</li>
               <li className="flex items-start gap-2"><Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />Exhaust fans (50 CFM/toilet) preventing odour buildup</li>
               <li className="flex items-start gap-2"><Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />Connection provisions for septic tanks or STPs</li>
             </ul>
@@ -426,18 +430,21 @@ export function LabourHutmentsStaffAccommodationContent() {
         </p>
       </section>
 
-      {/* Compliance & QA */}
+      {/* Specification & QA */}
       <section>
         <h2 className="font-display text-2xl font-bold text-foreground mb-6">
-          Regulatory Compliance, Safety Norms & Quality Assurance
+          Specification & Quality Assurance
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <h3 className="font-semibold text-foreground mb-3">Standards Compliance</h3>
+            <h3 className="font-semibold text-foreground mb-3">Specification</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              {/* "IS 456/800/875 structural standards" removed 2026-12-04: no record supports it
-                  (docs/claims/sitewide-claims-2026-11-26.md, E10). */}
-              {["BOCW Act requirements for worker housing", "NBC 2016 fire safety and egress norms", "Client-specific HSE requirements"].map((item) => (
+              {/* Was "Standards Compliance": "IS 456/800/875 structural standards" (removed 2026-12-04)
+                  and "BOCW Act requirements for worker housing", "NBC 2016 fire safety and egress norms",
+                  "Client-specific HSE requirements" (removed 2026-12-15, owner). No record supports a
+                  compliance claim (docs/claims/sitewide-claims-2026-11-26.md, E10). These rows are the
+                  product's documented specification, word for word (products.ts id 22). */}
+              {["Structure: Modular steel frame, 3–5mm sections", "Panels: 40–60mm PUF/EPS insulated sandwich panels (0.4–0.5mm PPGI)", "Configurations: G, G+1, G+2 dormitory and staff blocks", "Capacity: 8–24 persons per module (bunk bed layout)"].map((item) => (
                 <li key={item} className="flex items-start gap-2"><ClipboardCheck className="h-4 w-4 text-accent shrink-0 mt-0.5" />{item}</li>
               ))}
             </ul>

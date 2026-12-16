@@ -35,7 +35,7 @@ import { primaryPhone, whatsappUrl } from "@/lib/site-navigation";
  *    that depended on them answer from the site's real checkout instead. There is NO warranty
  *    FAQ: the policy's structural term depends on the cabin's material, which is unconfirmed,
  *    and the owner asked for unconfirmed warranty wording to be omitted (2026-10-18). For the
- *    same reason ProductDetailServer hides the Steel Grade row and the modal's Warranty tab here.
+ *    same reason ProductDetailServer hides the Material row and the modal's Warranty tab here.
  *
  * 3. NO HAND-TYPED ₹ FIGURE. The price appears once here, through FixedPriceCallout, from the
  *    same sellPrice(basePrice) as the buy box, cart, JSON-LD and feed. The draft's ₹1,50,000 +
