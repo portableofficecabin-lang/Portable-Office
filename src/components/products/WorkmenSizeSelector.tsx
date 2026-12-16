@@ -100,7 +100,10 @@ export function WorkmenSizeSelector({
       {/* The size cards. Above the image on mobile; under the title, beside the gallery, on desktop. */}
       <fieldset className="m-0 min-w-0 border-0 p-0 lg:col-start-2 lg:row-start-2">
         <legend className="mb-3 text-sm font-semibold text-foreground">Choose a size</legend>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {/* Five sizes since the owner's 90 × 24 ft copy (2026-12-16): one row of five where the cards have
+            the width (the full-width column from 640 px, the right-hand column from 1280 px), three per
+            row in the narrower right-hand column from 1024 px, two per row on phones. */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5">
           {sizes.map((size) => {
             const isSelected = size.id === selected.id;
             const cardImage = size.images[0];
@@ -130,7 +133,7 @@ export function WorkmenSizeSelector({
                       src={cardImage}
                       alt=""
                       fill
-                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, 140px"
+                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 18vw, (max-width: 1280px) 190px, 110px"
                       className="object-cover"
                     />
                   </span>
@@ -158,7 +161,7 @@ export function WorkmenSizeSelector({
       </fieldset>
 
       {/* The gallery of the selected size. Keyed by the size: switching sizes starts on its first image.
-          "contain" shows every image whole in the 4:3 frame. The sizes' images are 3:2, 1:1 and 4:3, so
+          "contain" shows every image whole in the 4:3 frame. The sizes' images are 3:2, 1:1, 4:3 and 16:9, so
           no staircase, roof or stair foot is cropped, and the frame keeps its height when the size changes. */}
       <div className="min-w-0 lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:self-start" data-size-gallery={selected.id}>
         {selected.images.length > 0 ? (

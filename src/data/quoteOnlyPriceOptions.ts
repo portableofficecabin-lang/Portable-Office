@@ -84,18 +84,25 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
    * base prices for the 60 × 24 ft, 80 × 24 ft and 100 × 24 ft blocks include the following.", followed
    * by the same eight items as before (steel frame, insulated panels, roof, doors, windows, fans, lights
    * and wiring), now as a list; the prices are unchanged.
+   *
+   * Owner's 90 × 24 ft copy, 2026-12-16: the 90 × 24 ft G+1 block for length-constrained sites, between
+   * the 80 and 100 × 24 ft rows. "Display ₹33,02,820 incl. 18% GST as a single price alongside Request a
+   * Site Quote": stored ex-GST as ₹27,99,000 (whole rupees; sellPrice() gives exactly ₹33,02,820). The
+   * GST breakdown stays out of the page. The includes sentence names the 90 × 24 ft block with the other
+   * priced sizes; the list and the other prices are unchanged.
    */
   "POC-WA-G1": {
     options: [
       { id: "40x24-g1", lengthFt: 40, widthFt: 24, floors: 2, floorsLabel: "G+1", sectionId: "workmen-accommodation-40x24-g1" },
       { id: "60x24-g1", lengthFt: 60, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 1_878_000, sectionId: "workmen-accommodation-60x24-g1" },
       { id: "80x24-g1", lengthFt: 80, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 2_504_000, sectionId: "workmen-accommodation-80x24-g1" },
+      { id: "90x24-g1", lengthFt: 90, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 2_799_000, sectionId: "workmen-accommodation-90x24-g1" },
       { id: "100x24-g1", lengthFt: 100, widthFt: 24, floors: 2, floorsLabel: "G+1", basePrice: 3_232_898, sectionId: "workmen-accommodation-100x24-g1" },
     ],
     priceNote:
       "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.",
     includes:
-      "The listed base prices for the 60 × 24 ft, 80 × 24 ft and 100 × 24 ft blocks include the following.",
+      "The listed base prices for the 60 × 24 ft, 80 × 24 ft, 90 × 24 ft and 100 × 24 ft blocks include the following.",
     includedItems: ["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"],
     quotedSeparately: "Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.",
     areaNote: "Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.",
