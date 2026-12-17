@@ -426,6 +426,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "A single 400 sq ft prefab washroom block with separate men’s and ladies’ sections. Each section has its own entrance at the opposite end of the block, with a full-height partition between the two. Choose a toilet-only layout or a toilet-plus-shower layout for crews that need to wash and change after a shift.",
     keywords: "prefab toilet and shower block, toilet and shower block, 40 x 10 ft toilet and shower block, prefab washroom block, men and ladies washroom block, toilet block with showers, shower block for construction site, separate men's and ladies' washrooms",
   },
+  /* Driver Rest & Dispatch Cabin (id 56) — enquiry-only (owner's page copy, 2026-12-17). `description` is
+   * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
+   * product page targets "driver rest", "driver waiting room" or "dispatch cabin" (city pages only list
+   * them among uses); the keywords leave "portable cabin", "security cabin" and "site office" to the
+   * listings and city pages that own them (no keyword cannibalisation, owner rule 2026-11-05). `title`
+   * must stay byte-identical to productCommerce "56".feedTitle, which is what renders (no brand suffix,
+   * 63 characters). */
+  "56": {
+    title: "Driver Rest & Dispatch Cabin: 20 × 10 ft Insulated Waiting Room",
+    h1: "Driver Rest & Dispatch Cabin",
+    description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
+    keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {

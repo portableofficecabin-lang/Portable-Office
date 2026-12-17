@@ -2626,6 +2626,69 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * DRIVER REST & DISPATCH CABIN (owner's page copy and images, 2026-12-17). A 20 × 10 ft insulated
+     * cabin (200 sq ft inside) that combines a driver waiting room, a separate dispatch room and a shaded
+     * outdoor bench, for warehouses, transport yards, depots and freight terminals. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner approved showing ONE GST-inclusive ex-works price as page content
+     * only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under Portable Cabins, so it joins
+     * Office & Site in the portable cabin range (portableCabinRange.ts). Id 56: 54 is the Tool Crib &
+     * Issue Counter Container and 55 the Site Induction & Training Cabin, each on its own unmerged branch.
+     * Appended last, so every existing product keeps its position in the array.
+     */
+    id: "56",
+    sku: "POC-DRDC-2010",
+    name: "Driver Rest & Dispatch Cabin",
+    slug: "driver-rest-dispatch-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft insulated cabin with a driver waiting room, a separate dispatch room and a shaded outdoor bench, supplied on enquiry.",
+    // Only what the owner's copy states; no price. "Dimensions" in the first label: the page's "Size:" line
+    // shows the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq ft inside, plus a shaded outdoor bench" },
+      { label: "Driver Waiting Room", value: "Bench seating along two walls, a charging shelf with sockets and USB points, fans, a water-cooler connection point and a notice board for bay assignments and dispatch updates" },
+      { label: "Dispatch Room", value: "An internal sliding window to the waiting room for paperwork and keys, a second window facing the yard for gate passes and signed challans, and a desk, document rack and lockable cupboard on the clerk’s side" },
+      { label: "Outdoor Waiting", value: "A roof extension along the long wall covers a fixed steel bench" },
+      { label: "Structure", value: "Mild-steel frame, insulated sandwich panels and a sloped sheet roof" },
+      { label: "Electrical", value: "Arrives wired with lights, fans, sockets and an MCB distribution board" },
+      { label: "Site Layout", value: "The final site layout confirms the position of the entrance, yard-facing window and outdoor bench" },
+      { label: "Included in the Price", value: "The cabin and the specified dispatch fit-out, including bench seating, charging points, dispatch counter, service windows, fans and shaded outdoor bench (ex-works)" },
+      { label: "Quoted Separately", value: "Transport, unloading, placement and the external water connection for the cooler" },
+    ],
+    features: [
+      "20 × 10 ft insulated cabin with 200 sq ft inside, plus a shaded outdoor bench",
+      "Driver waiting room with bench seating along two walls",
+      "Charging shelf with sockets and USB points, fans, a water-cooler connection point and a notice board",
+      "Separate dispatch room with a desk, document rack and lockable cupboard",
+      "Internal sliding window for paperwork and keys, and a yard-facing window for gate passes and signed challans",
+      "Roof extension along the long wall covering a fixed steel bench",
+      "Mild-steel frame, insulated sandwich panels and a sloped sheet roof, wired with lights, fans, sockets and an MCB distribution board",
+    ],
+    // The owner's three views (2026-12-17), in the order the owner chose ("All 3: order 3, 1, 2"): the
+    // outside from a front corner, the waiting room inside, and the end door straight on. The copy also
+    // asks for a dimensioned floor plan; none was supplied, so the gallery has three views. No original of
+    // these views is on record, so the files are served exactly as the owner dropped them, with no source
+    // claimed either way. No visible label, caption or gallery note (owner rule, 2026-12-15); alts in
+    // productImageCaptions.ts. The owner kept the copy as written although the views show no outdoor bench,
+    // no partition between the waiting room and the desk, and seating on one wall, so the alts name only
+    // what is visible. They are 16:9, 2:1 and 3:2, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-interior.webp",
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-entrance.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
