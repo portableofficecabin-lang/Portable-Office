@@ -142,8 +142,11 @@ describe("30 × 12 ft Portable Studio Home (POC-PSH-3012): an enquiry-only listi
     expect(keywords[0]).toBe("portable studio home");
     for (const k of keywords) {
       expect({ k, studio: /\bstudio\b/i.test(k) }).toEqual({ k, studio: true });
-      expect({ k, otherTerm: /\b2\s?bhk\b|\bvilla\b|^prefab homes?$/i.test(k) }).toEqual({ k, otherTerm: false });
+      expect({ k, otherTerm: /\b2\s?bhk\b|\b1\s?bhk\b|\bvilla\b|farm ?stay|^prefab homes?$/i.test(k) }).toEqual({ k, otherTerm: false });
     }
+    // "Farm stay" is left to the Portable Farm Stay Room listing (its own branch, 2026-12-17): the owner's
+    // copy names farm stays in the body, but the title, H1 and meta description do not target them.
+    expect(`${seo.title} ${seo.h1} ${seo.description}`).not.toMatch(/farm/i);
     // No other product page targets a studio home.
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);

@@ -457,14 +457,15 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * `description` is the first sentence of the visible introduction in products.ts, word for word, so
    * the meta and JSON-LD description fit the 160-character snippet. No other page targets a studio
    * home; every keyword names the studio, leaving "prefab home", "2BHK" and "villa" to the Prefab Homes
-   * category and its two home listings (no keyword cannibalisation, owner rule 2026-11-05). `title`
+   * category and its two home listings, and "farm stay" to the Portable Farm Stay Room listing being
+   * prepared on its own branch (no keyword cannibalisation, owner rule 2026-11-05). `title`
    * must stay byte-identical to productCommerce "57".feedTitle, which is what renders (no brand suffix,
    * 61 characters). */
   "57": {
     title: "30 × 12 ft Portable Studio Home with Kitchenette and Bathroom",
     h1: "30 × 12 ft Portable Studio Home",
     description: "The 30 × 12 ft Portable Studio Home gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.",
-    keywords: "portable studio home, prefab studio home, 30 x 12 ft studio home, studio home with kitchenette and bathroom, portable studio for farm stay, guest studio cabin, resort studio unit, 360 sq ft studio home, factory-finished studio home",
+    keywords: "portable studio home, prefab studio home, 30 x 12 ft studio home, studio home with kitchenette and bathroom, portable guest studio, guest studio cabin, resort studio unit, 360 sq ft studio home, factory-finished studio home",
   },
 };
 
