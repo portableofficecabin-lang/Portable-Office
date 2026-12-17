@@ -57,6 +57,8 @@ const productApplicationsBySlug: Record<string, string> = {
   "portable-shop-cabin": "Retail shops, kiosks and ticket counters",
   // Owner's page copy (2026-12-15): the Portable Cabins line would misdescribe a sleeping cabin.
   "standalone-sleeping-cabin": "Sleeping rooms for small crews at construction sites, farms, pumping stations and other project locations",
+  // Owner's page copy (2026-12-17): the Portable Cabins line would misdescribe a dining hall.
+  "prefab-workmen-dining-hall": "Mess rooms for construction and industrial crews",
   // Owner's page copy (2026-12-17): the toilet category's line (public events, exhibitions, parks, highways)
   // would misdescribe a men's-and-ladies' washroom block for site crews; this one is drawn from the copy.
   "prefab-toilet-shower-block-40x10": "Site crews that need separate men’s and ladies’ washrooms, with showers to wash and change after a shift",
