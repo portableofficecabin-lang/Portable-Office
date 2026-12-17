@@ -63,6 +63,22 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Your written site quotation confirms the room and bed count, fittings, base drawing, installation scope, crane and stacking requirements, and transport charges.",
   },
   /*
+   * Tool Crib & Issue Counter Container (id 54). Owner's page copy, 2026-12-17: one 20 × 8 ft fitted tool
+   * room, enquiry-only with "Request a Site Quote". The owner approved the price and the included fit-out
+   * the same day ("Approve, show ₹2,93,820"): "The displayed price of ₹2,93,820 including GST is ex-works
+   * and covers the container, shelving, cages, counter, shutter and electrical fit-out. Transport and
+   * placement are quoted separately." Only that GST-inclusive figure is published; the owner's price
+   * breakdown and benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹2,93,820 including 18% GST exactly.
+   */
+  "POC-TCIC-2008": {
+    label: "Ex-works price",
+    basePrice: 249_000,
+    covers: "The price covers the container, shelving, cages, counter, shutter and electrical fit-out.",
+    quotedSeparately: "Transport and placement are quoted separately.",
+  },
+  /*
    * Site Induction & Training Cabin (id 55). Owner's page copy, 2026-12-17: one 30 × 12 ft insulated
    * training cabin, enquiry-only with "Request a Site Quote". The owner approved the price and the
    * included fit-out the same day ("Approve, show ₹5,77,020"), so the draft's word "Proposed" is not

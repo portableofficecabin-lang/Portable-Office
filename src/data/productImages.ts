@@ -139,6 +139,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "53": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
   "POC-PTSB-4010": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
   "prefab-toilet-shower-block-40x10": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
+  // Tool Crib & Issue Counter Container — the three-quarter view with the shutter open (owner, 2026-12-17:
+  // "All 4: order 2, 3, 4, 1"). Must stay identical to products.ts images[0] so the card, the product page
+  // and the OG image all show the same primary view. Never fed.
+  "54": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
+  "POC-TCIC-2008": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
+  "tool-crib-issue-counter-container": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
   // Site Induction & Training Cabin — the interior with seating facing the display wall (owner, 2026-12-17:
   // "All 4: order 1, 4, 3, 2"). Must stay identical to products.ts images[0] so the card, the product page
   // and the OG image all show the same primary view. Never fed.

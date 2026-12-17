@@ -155,9 +155,10 @@ describe("Compact Workforce Site: the owner-approved package price (display only
 
   it("is shown only while the package is not sold online, and only for this SKU", () => {
     expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
-    // The 120 × 24 ft G+2 Labour Colony's listed price (2026-12-16) and the Site Induction & Training
-    // Cabin's ex-works base price (2026-12-17) share the file; their own tests guard them.
-    expect(skusWithQuoteOnlyPackagePrice()).toEqual([SKU, "POC-LC-120G2", "POC-SITC-3012"]);
+    // The 120 × 24 ft G+2 Labour Colony's listed price (2026-12-16), the Tool Crib & Issue Counter
+    // Container's ex-works price (2026-12-17) and the Site Induction & Training Cabin's ex-works base
+    // price (2026-12-17) share the file; their own tests guard them.
+    expect(skusWithQuoteOnlyPackagePrice()).toEqual([SKU, "POC-LC-120G2", "POC-TCIC-2008", "POC-SITC-3012"]);
     // Never also a set of per-size price options.
     expect(skusWithQuoteOnlyPriceOptions()).not.toContain(SKU);
     expect(quoteOnlyPriceOptions(SKU, false)).toBeUndefined();
@@ -180,12 +181,14 @@ describe("Compact Workforce Site: the owner-approved package price (display only
     const MONEY = /\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:_\d{3})+|\d{5,}/g;
     const PERCENT = /\d+(?:\.\d+)?\s?%/g;
     const DOMAIN = /[a-z0-9-]+\.(?:com|in|org|net|co)\b/gi;
-    // Plus the stored and published figures of the 120 × 24 ft G+2 Labour Colony (2026-12-16) and the Site
-    // Induction & Training Cabin (2026-12-17), whose records share quoteOnlyPackagePrices.ts;
-    // labourColony120x24G2.test.ts and siteInductionTrainingCabin.test.ts apply the same allowlist rule to them.
+    // Plus the stored and published figures of the 120 × 24 ft G+2 Labour Colony (2026-12-16), the Tool
+    // Crib & Issue Counter Container (2026-12-17) and the Site Induction & Training Cabin (2026-12-17),
+    // whose records share quoteOnlyPackagePrices.ts; labourColony120x24G2.test.ts,
+    // toolCribIssueCounterContainer.test.ts and siteInductionTrainingCabin.test.ts apply the same
+    // allowlist rule to them.
     const allowed = new Set([
       "25,38,000", "2_538_000", "2538000", "29,94,840", "2994840", "6,000", "18%", "5_699_000", "67,24,820",
-      "489_000", "5,77,020",
+      "249_000", "2,93,820", "489_000", "5,77,020",
     ]);
     const unexpected = (text: string) =>
       [...(text.match(MONEY) ?? []), ...(text.match(PERCENT) ?? []), ...(text.match(DOMAIN) ?? [])].filter(

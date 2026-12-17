@@ -1072,6 +1072,29 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-17). The two layout prices are display-only page content (quoteOnlyLayoutPrices.ts); transport, unloading, placement, water storage and external connections are quoted per site.",
   },
   {
+    /* TOOL CRIB & ISSUE COUNTER CONTAINER (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
+     * Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false: no
+     * Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's fixed
+     * delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the sheet-steel
+     * grade row: the owner's price is ex-works, transport and placement are quoted per site, and the
+     * owner's copy states no steel grade. basePrice is 0 so no figure here can ever be charged. The owner
+     * approved showing ONE GST-inclusive ex-works price (₹2,93,820) as page content only
+     * (quoteOnlyPackagePrices.ts). Selling online later needs a freight check and the protected-flow
+     * approval. feedTitle is the page <title> (this SKU is never fed) and must stay byte-identical to
+     * productSEO "54".title; no brand suffix, within the 65 characters the site inventory allows. */
+    id: "54", sku: "POC-TCIC-2008", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Tool Crib & Issue Counter Container",
+    feedTitle: "Tool Crib & Issue Counter Container: 20 × 8 ft Steel Tool Room",
+    size: "20 × 8 ft (160 sq ft)",
+    material: "New steel container",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Factory and site tool rooms",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONTAINERS,
+    productType: "Cargo Storage & Shipping Containers",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); transport and placement are quoted per site.",
+  },
+  {
     /* SITE INDUCTION & TRAINING CABIN (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
      * Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
      * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
