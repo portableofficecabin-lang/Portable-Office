@@ -107,3 +107,42 @@ export const layoutPriceInclGst = (layout: QuoteOnlyLayout): string => formatINR
 
 /** What the enquiry is recorded against, e.g. "Toilet-only layout". */
 export const layoutEnquiryName = (layout: QuoteOnlyLayout): string => `${layout.name} layout`;
+
+/** One layout as the client chooser shows it: display strings only, no stored figure. */
+export interface QuoteOnlyLayoutView {
+  id: string;
+  name: string;
+  sections: readonly QuoteOnlyLayoutSection[];
+  /** The GST-inclusive base price, formatted, e.g. "₹7,02,100". */
+  price: string;
+  /** What the enquiry is recorded against, e.g. "Toilet-only layout". */
+  enquiryName: string;
+}
+
+export interface QuoteOnlyLayoutChooserView {
+  heading: string;
+  /** "Base price incl. 18% GST". */
+  priceLabel: string;
+  priceNote: string;
+  layouts: QuoteOnlyLayoutView[];
+}
+
+/**
+ * The chooser's props, prepared on the server. QuoteOnlyLayoutChooser is a client component, and its props
+ * are serialised into the page HTML, so it receives only what the page shows: the formatted
+ * GST-inclusive prices, never the stored pre-GST figures.
+ */
+export function layoutChooserView(prices: QuoteOnlyLayoutPrices): QuoteOnlyLayoutChooserView {
+  return {
+    heading: prices.heading,
+    priceLabel: LAYOUT_PRICE_LABEL,
+    priceNote: prices.priceNote,
+    layouts: prices.layouts.map((layout) => ({
+      id: layout.id,
+      name: layout.name,
+      sections: layout.sections,
+      price: layoutPriceInclGst(layout),
+      enquiryName: layoutEnquiryName(layout),
+    })),
+  };
+}

@@ -55,7 +55,7 @@ import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
-import { quoteOnlyLayoutPrices } from "@/data/quoteOnlyLayoutPrices";
+import { layoutChooserView, quoteOnlyLayoutPrices } from "@/data/quoteOnlyLayoutPrices";
 import { QuoteOnlyLayoutChooser } from "@/components/products/QuoteOnlyLayoutChooser";
 import { QuoteOnlyPackagePriceBox } from "@/components/products/QuoteOnlyPackagePriceBox";
 import { QuoteOnlyBasePackage } from "@/components/products/QuoteOnlyBasePackage";
@@ -681,9 +681,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
            Prefab Toilet & Shower Block): "Choose your layout", one card per layout with each section's
            fixtures and its GST-inclusive base price, the "Request a Site Quote" button, which carries the
            selected layout into the enquiry form, and the owner's note. Display only: no Add to Cart, no
-           JSON-LD offer, no Merchant feed item. */
+           JSON-LD offer, no Merchant feed item. The chooser is a client component, so it gets display
+           strings only (layoutChooserView), never the stored pre-GST figures. */
         <QuoteOnlyLayoutChooser
-          layoutPrices={layoutPrices}
+          view={layoutChooserView(layoutPrices)}
           product={{ id: product.id, name: pageH1 }}
           sku={commerce?.sku}
         />

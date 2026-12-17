@@ -4,12 +4,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Check, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  LAYOUT_PRICE_LABEL,
-  layoutEnquiryName,
-  layoutPriceInclGst,
-  type QuoteOnlyLayoutPrices,
-} from "@/data/quoteOnlyLayoutPrices";
+import type { QuoteOnlyLayoutChooserView } from "@/data/quoteOnlyLayoutPrices";
 
 // The enquiry form is click-only: defer its chunk out of the page's first-load JS, as
 // DesignOptionQuoteButton does. (EnquiryModal returns null when closed, so gating the mount loses nothing.)
@@ -24,6 +19,9 @@ const EnquiryModal = dynamic(
  * each section's fixtures and the layout's GST-inclusive base price, the "Request a Site Quote" button and
  * the owner's note directly below. Rendered by ProductDetailServer.tsx in place of "Contact us for pricing".
  *
+ * The props are prepared on the server (layoutChooserView): display strings only, because a client
+ * component's props are serialised into the page HTML, and the stored pre-GST figures must not be.
+ *
  * Each card is ONE control: a native radio button inside its <label>, so a click anywhere on the card
  * selects the layout and the arrow keys move between layouts, as in the Workmen Accommodation size
  * selector. The first layout is selected on the server and on the client alike, so hydration matches.
@@ -35,16 +33,16 @@ const EnquiryModal = dynamic(
  * Every card wraps its text, so nothing scrolls sideways on a 320 px phone.
  */
 export function QuoteOnlyLayoutChooser({
-  layoutPrices,
+  view,
   product,
   sku,
 }: {
-  layoutPrices: QuoteOnlyLayoutPrices;
+  view: QuoteOnlyLayoutChooserView;
   /** Only the id and name are read by the enquiry form. */
   product: { id: string; name: string };
   sku?: string;
 }) {
-  const { heading, layouts, priceNote } = layoutPrices;
+  const { heading, priceLabel, priceNote, layouts } = view;
   const [selectedId, setSelectedId] = useState(layouts[0]?.id);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const selected = layouts.find((layout) => layout.id === selectedId) ?? layouts[0];
@@ -93,9 +91,9 @@ export function QuoteOnlyLayoutChooser({
                   ))}
                 </span>
                 <span className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-border/60 pt-3">
-                  <span className="text-sm text-muted-foreground">{LAYOUT_PRICE_LABEL}</span>
+                  <span className="text-sm text-muted-foreground">{priceLabel}</span>
                   <span className="whitespace-nowrap font-display text-2xl font-bold text-foreground" data-layout-price={layout.id}>
-                    {layoutPriceInclGst(layout)}
+                    {layout.price}
                   </span>
                 </span>
                 {isSelected && (
@@ -117,7 +115,7 @@ export function QuoteOnlyLayoutChooser({
         size="lg"
         className="mt-4 h-auto min-h-12 w-full whitespace-normal px-4 py-3 text-center"
         aria-haspopup="dialog"
-        aria-label={`Request a Site Quote for the ${layoutEnquiryName(selected)}`}
+        aria-label={`Request a Site Quote for the ${selected.enquiryName}`}
         data-site-quote-selected={selected.id}
         onClick={() => setEnquiryOpen(true)}
       >
@@ -127,7 +125,7 @@ export function QuoteOnlyLayoutChooser({
       {enquiryOpen && (
         <EnquiryModal
           product={product}
-          designOption={layoutEnquiryName(selected)}
+          designOption={selected.enquiryName}
           isOpen={enquiryOpen}
           onClose={() => setEnquiryOpen(false)}
         />

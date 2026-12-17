@@ -15,6 +15,7 @@ import { categorySpecRows } from "./categorySpecTables";
 import { portableCabinRangeModels } from "./portableCabinRange";
 import {
   LAYOUT_PRICE_LABEL,
+  layoutChooserView,
   layoutEnquiryName,
   layoutPriceInclGst,
   quoteOnlyLayoutPrices,
@@ -222,11 +223,29 @@ describe("40 × 10 ft Prefab Toilet & Shower Block: the owner's layouts and appr
     expect(quoteOnlyLayoutPrices(undefined, false)).toBeUndefined();
   });
 
+  it("hands the client chooser display strings only, never the stored pre-GST figures (its props are in the HTML)", () => {
+    const v = layoutChooserView(layoutPrices);
+    expect(v).toEqual({
+      heading: "Choose your layout",
+      priceLabel: "Base price incl. 18% GST",
+      priceNote: "Prices are ex-works. Fixture quantities are subject to confirmation on the final layout.",
+      layouts: [
+        { id: "toilet-only", name: "Toilet-only", sections: layoutPrices.layouts[0].sections, price: "₹7,02,100", enquiryName: "Toilet-only layout" },
+        { id: "toilet-plus-shower", name: "Toilet-plus-shower", sections: layoutPrices.layouts[1].sections, price: "₹7,61,100", enquiryName: "Toilet-plus-shower layout" },
+      ],
+    });
+    expect(JSON.stringify(v)).not.toMatch(/basePrice|595|645/);
+    // The chooser takes the type only: no pricing code or stored figure reaches the client bundle.
+    expect(chooser).toContain('import type { QuoteOnlyLayoutChooserView } from "@/data/quoteOnlyLayoutPrices";');
+    expect(chooser).not.toMatch(/sellPrice|formatINR|basePrice|@\/lib\/pricing/);
+    expect(view).toContain("view={layoutChooserView(layoutPrices)}");
+  });
+
   it("is a radio choice of layouts whose quote button passes the selected layout into the enquiry form, with no buy path", () => {
     expect(chooser.startsWith('"use client";')).toBe(true);
     expect(chooser).toContain('type="radio"');
     expect(chooser).toContain('name="quote-only-layout"');
-    expect(chooser).toContain("designOption={layoutEnquiryName(selected)}");
+    expect(chooser).toContain("designOption={selected.enquiryName}");
     expect(chooser).toContain("Request a Site Quote <ChevronRight");
     // The first layout is selected on the server and the client alike.
     expect(chooser).toContain("useState(layouts[0]?.id)");
