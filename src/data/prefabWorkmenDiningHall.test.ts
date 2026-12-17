@@ -46,8 +46,14 @@ const GALLERY_40X12 = [
   "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-top.webp",
   "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-interior.webp",
 ];
-const IMAGE_20X10 = "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-interior.webp";
-const ALL_IMAGES = [...GALLERY_40X12, IMAGE_20X10];
+/** The 20 × 10 ft cabin's views, exterior first: three-quarter, entrance end, rear end, interior. */
+const GALLERY_20X10 = [
+  "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-three-quarter.webp",
+  "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-entrance.webp",
+  "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-rear.webp",
+  "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-interior.webp",
+];
+const ALL_IMAGES = [...GALLERY_40X12, ...GALLERY_20X10];
 
 const INTRO =
   "A dedicated mess room for construction and industrial crews, with fixed bench seating, a serving counter, and handwash provision. Choose a 20 × 10 ft cabin for a smaller crew or a 40 × 12 ft hall for larger meal sittings.";
@@ -205,7 +211,7 @@ describe("Prefab Workmen Dining Hall: the size selector", () => {
       "20x10": [...DINING_HALL_20X10_IMAGES],
       "40x12": [...product.images],
     });
-    expect(DINING_HALL_20X10_IMAGES).toEqual([IMAGE_20X10]);
+    expect(DINING_HALL_20X10_IMAGES).toEqual(GALLERY_20X10);
     expect(product.images).toEqual(GALLERY_40X12);
     const all = sizes.flatMap((s) => s.images);
     expect(new Set(all).size).toBe(all.length);
@@ -321,14 +327,19 @@ describe("Prefab Workmen Dining Hall: images", () => {
     expect(selectorSource).toMatch(/<ProductGallery[\s\S]*?fit="contain"/);
   });
 
-  it("serves every view, and the ChatGPT 20 × 10 ft view with the AI source type in its XMP", () => {
+  it("serves every view, and every ChatGPT 20 × 10 ft view with the AI source type in its XMP", () => {
     for (const src of ALL_IMAGES) {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
     }
-    const bytes = readFileSync(join(process.cwd(), "public", IMAGE_20X10)).toString("latin1");
-    expect(bytes.includes(AI_SOURCE)).toBe(true);
-    expect(bytes.includes("AI-generated image, not a photograph.")).toBe(true);
+    for (const src of GALLERY_20X10) {
+      const bytes = readFileSync(join(process.cwd(), "public", src)).toString("latin1");
+      expect({ src, ai: bytes.includes(AI_SOURCE), notPhoto: bytes.includes("AI-generated image, not a photograph.") }).toEqual({
+        src,
+        ai: true,
+        notPhoto: true,
+      });
+    }
   });
 
   it("gives each view alt text that names only what it shows, never a photo, and no visible label or caption", () => {
