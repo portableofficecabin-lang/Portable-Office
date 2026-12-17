@@ -196,7 +196,7 @@ export const productImageAltText: Record<string, string> = {
     "Sleeping area inside a prefab bunkhouse cabin, with double steel bunks along one wall, grilled sliding windows and doors along the other and a pitched panelled ceiling",
   "portable-cabin-40ft-bunkhouse-view-roof.webp":
     "Top-down view of a long prefab cabin's pitched roof in blue-grey profiled sheet, standing on a gravel yard",
-  // Standalone Workmen Sleeping Cabin (id 49, POC-SSC): the gallery, in the owner's order (2026-12-15). All
+  // Portable Worker Sleeping Cabin (id 49, POC-SSC): the gallery, in the owner's order (2026-12-15). All
   // three are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each
   // served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked
   // for alt text and no visible caption, so they are not in CONCEPT_VIEW_IMAGES and have no
@@ -222,7 +222,7 @@ export const productImageAltText: Record<string, string> = {
     "Single-room sleeping cabin seen from one corner, with cream ribbed wall panels in a dark steel frame, four grilled sliding windows along the long side and an open steel door with a two-step steel stair in the end wall, standing on steel feet at a construction site",
   "standalone-sleeping-cabin-30x10-interior.webp":
     "Inside a long sleeping cabin: rows of two-tier steel bunks with mattresses along both long walls, eight grey steel lockers on the end wall, grilled sliding windows, LED tube lights and a grey floor",
-  // Compact Workforce Site (id 50, POC-CWS): the gallery, in the owner's numbering (2026-12-15). All three
+  // Prefab Workers’ Camp Package (id 50, POC-CWS): the gallery, in the owner's numbering (2026-12-15). All three
   // are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each served
   // file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked for
   // no visible label and chose no gallery note ("All 3, no note"), so they are not in CONCEPT_VIEW_IMAGES
@@ -250,7 +250,7 @@ export const productImageAltText: Record<string, string> = {
     "Rear wall of a three-storey prefabricated block in white wall panels within a dark steel frame, with a row of grilled windows on each floor and an external steel staircase at each end",
   "labour-colony-120x24-g2-room.webp":
     "Sleeping room with two steel double bunks, folded blankets, a grilled sliding window, a grey steel locker and a tube light on the panelled ceiling",
-  // Prefab Workmen Dining Hall (id 52, POC-WDH): both sizes' views (owner, 2026-12-17). The four 20 × 10 ft
+  // Portable Canteen Cabin for Workers (id 52, POC-WDH): both sizes' views (owner, 2026-12-17). The four 20 × 10 ft
   // views (three exteriors added later the same day, then the interior) are AI-generated (ChatGPT
   // gpt-image, signed C2PA in each original, created 2026-12-17), and each served file carries the IPTC
   // digital source type "trainedAlgorithmicMedia" in its XMP. No original of
@@ -275,7 +275,7 @@ export const productImageAltText: Record<string, string> = {
     "Plain rear end wall of a small prefab dining cabin, with sage-green profiled-sheet panels in a dark steel frame under the roof overhang, on concrete blocks",
   "prefab-workmen-dining-hall-20x10-interior.webp":
     "Inside a small prefab dining cabin: two wood-finish tables with fixed benches along one wall, a stainless-steel counter at the far end, a wall-mounted steel handwash basin beside the door, grilled sliding windows and a ceiling fan",
-  // 40 × 10 ft Prefab Toilet & Shower Block (id 53, POC-PTSB-4010): the gallery, in the order the owner chose
+  // Prefab Toilet & Bathroom Block for Labour Camps (id 53, POC-PTSB-4010): the gallery, in the order the owner chose
   // ("Use all 3", 2026-12-17). All three are AI-generated (ChatGPT gpt-image, signed C2PA in each original,
   // created 2026-12-17); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
   // its XMP. No visible label, caption or gallery note (owner rule, 2026-12-15), so they are not in
@@ -288,7 +288,7 @@ export const productImageAltText: Record<string, string> = {
     "Inside the men’s section of a prefab washroom block: two washbasins with mirrors and urinals with privacy screens along one wall, a row of enclosed cubicles with doors along the other, a shower cubicle at the far end, high-level louvres and floor drains",
   "prefab-toilet-shower-block-roof.webp":
     "Overhead view of a long prefab washroom block's profiled-sheet roof, with a covered entrance canopy and steel steps at each end, on a gravel yard beside a fence",
-  // Tool Crib & Issue Counter Container (id 54, POC-TCIC-2008): the gallery, in the order the owner chose
+  // Tool Store Container with Issue Counter (id 54, POC-TCIC-2008): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 4, 1", 2026-12-17). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
   // or gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
@@ -303,7 +303,7 @@ export const productImageAltText: Record<string, string> = {
     "Overhead view of a grey corrugated steel container roof, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
   "tool-crib-issue-counter-container-back.webp":
     "Plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
-  // Driver Rest & Dispatch Cabin (id 56, POC-DRDC-2010): the gallery, in the order the owner chose ("All
+  // Driver Rest Room Cabin for Warehouses (id 56, POC-DRDC-2010): the gallery, in the order the owner chose ("All
   // 3: order 3, 1, 2", 2026-12-17). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label, caption or
   // gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no

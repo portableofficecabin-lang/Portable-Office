@@ -30,7 +30,7 @@ import {
 } from "@/components/products/PrefabToiletShowerBlockContent";
 
 /**
- * 40 × 10 ft Prefab Toilet & Shower Block (id 53, POC-PTSB-4010): the owner's page copy and three images,
+ * Prefab Toilet & Bathroom Block for Labour Camps (id 53, POC-PTSB-4010): the owner's page copy and three images,
  * 2026-12-17.
  *
  * Owner decisions the page rests on:
@@ -46,7 +46,7 @@ import {
 const ID = "53";
 const SKU = "POC-PTSB-4010";
 const SLUG = "prefab-toilet-shower-block-40x10";
-const H1 = "40 × 10 ft Prefab Toilet & Shower Block";
+const H1 = "Prefab Toilet & Bathroom Block for Labour Camps";
 const AI_SOURCE = 'Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"';
 
 /** The order the owner chose: both entrances, the men's section inside, the roof from above. */
@@ -78,7 +78,7 @@ const prose = (src: string) =>
     .replace(/\{" "\}/g, " ")
     .replace(/\s+/g, " ");
 
-describe("40 × 10 ft Prefab Toilet & Shower Block (POC-PTSB-4010): a dedicated, enquiry-only page", () => {
+describe("Prefab Toilet & Bathroom Block for Labour Camps (POC-PTSB-4010): a dedicated, enquiry-only page", () => {
   it("is its own catalogue product with a stable identity and URL, filed under Portable Toilet Cabins", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
@@ -134,7 +134,7 @@ describe("40 × 10 ft Prefab Toilet & Shower Block (POC-PTSB-4010): a dedicated,
     expect(seo.h1).toBe(H1);
     // The rendered <title> is the commerce title: no brand suffix, within the site inventory's 65 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("40 × 10 ft Prefab Toilet & Shower Block for Men and Ladies");
+    expect(seo.title).toBe("Prefab Toilet & Bathroom Block, 40 × 10 ft, Men’s & Ladies’");
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(product.description).toBe(INTRO);
     expect(seo.description).toBe(INTRO);
@@ -142,7 +142,7 @@ describe("40 × 10 ft Prefab Toilet & Shower Block (POC-PTSB-4010): a dedicated,
 
   it("claims only its own search intent (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
-    expect(seo.keywords.split(",")[0].trim()).toBe("prefab toilet and shower block");
+    expect(seo.keywords.split(",")[0].trim()).toBe("prefab toilet and bathroom block");
     // "portable toilet", "toilet cabin" and the 4-unit block belong to the 4-unit page, the category and the city pages.
     expect(seo.keywords).not.toMatch(/portable toilet|toilet cabin|4[ -]unit|four[ -]unit/i);
     expect(`${seo.title} ${seo.h1}`).not.toMatch(/portable toilet/i);
@@ -169,7 +169,7 @@ describe("40 × 10 ft Prefab Toilet & Shower Block (POC-PTSB-4010): a dedicated,
   });
 });
 
-describe("40 × 10 ft Prefab Toilet & Shower Block: the owner's layouts and approved prices (display only)", () => {
+describe("Prefab Toilet & Bathroom Block for Labour Camps: the owner's layouts and approved prices (display only)", () => {
   const layoutPrices = quoteOnlyLayoutPrices(SKU, isPurchasable(ID))!;
 
   it("are set for this block, and are its only price records", () => {
@@ -263,7 +263,7 @@ describe("40 × 10 ft Prefab Toilet & Shower Block: the owner's layouts and appr
   });
 });
 
-describe("40 × 10 ft Prefab Toilet & Shower Block: the owner's copy below the gallery", () => {
+describe("Prefab Toilet & Bathroom Block for Labour Camps: the owner's copy below the gallery", () => {
   const text = prose(content);
 
   it("keeps the owner's sections, word for word and in order", () => {
@@ -358,7 +358,7 @@ describe("Portable Toilet Cabins category: the enquiry-only block is not counted
     const landing = resolveCategoryLanding("portable-toilet-cabins", products, categories)!;
     expect(landing.intro[1]).toBe(
       "One configuration is sold online at a fixed price that includes 18% GST, shown in the table below. " +
-        "The 40 × 10 ft Prefab Toilet & Shower Block is supplied on enquiry: the layout, fixtures, delivery and site connections are confirmed in a written quotation. " +
+        "The Prefab Toilet & Bathroom Block for Labour Camps is supplied on enquiry: the layout, fixtures, delivery and site connections are confirmed in a written quotation. " +
         "Other formats, such as single-seat units, bathing blocks or a toilet attached to an office or accommodation cabin, are built to order. " +
         "Our portable toilet cabin guide explains the types, and the enquiry form below takes your requirement.",
     );
@@ -371,7 +371,7 @@ describe("Portable Toilet Cabins category: the enquiry-only block is not counted
   });
 });
 
-describe("40 × 10 ft Prefab Toilet & Shower Block: images", () => {
+describe("Prefab Toilet & Bathroom Block for Labour Camps: images", () => {
   it("shows the owner's three views in the order the owner chose, whole (3:1 and 2:1 views in the 4:3 frame)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");

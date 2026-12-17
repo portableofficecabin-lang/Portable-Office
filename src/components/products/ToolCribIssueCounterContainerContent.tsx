@@ -6,7 +6,7 @@ import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
- * Tool Crib & Issue Counter Container (id 54, POC-TCIC-2008): the owner's page copy, 2026-12-17, below
+ * Tool Store Container with Issue Counter (id 54, POC-TCIC-2008): the owner's page copy, 2026-12-17, below
  * the gallery.
  *
  * The introduction is the product description, and the ex-works price is also in the price box beside
@@ -77,7 +77,7 @@ export const ToolCribIssueCounterContainerContent = () => {
         {/* On phones the row stacks as size, floor area, price and purpose, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Tool Crib &amp; Issue Counter Container: size, floor area, price and what it is for</caption>
+            <caption className="sr-only">The Tool Store Container with Issue Counter: size, floor area, price and what it is for</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Size</th>
@@ -141,7 +141,7 @@ export const ToolCribIssueCounterContainerContent = () => {
         </div>
         <Link
           href="/contact"
-          aria-label="Request a Site Quote for the Tool Crib & Issue Counter Container"
+          aria-label="Request a Site Quote for the Tool Store Container with Issue Counter"
           data-site-quote="tool-crib-issue-counter-container"
           className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
         >

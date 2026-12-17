@@ -961,7 +961,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * feedEligible() are false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. basePrice is 0
      * so no figure here can ever be charged. The owner approved showing the two GST-inclusive base prices
      * (20 × 10 ft ₹1,69,920 and 30 × 10 ft ₹2,54,880) as page content only, in quoteOnlyPriceOptions.ts.
-     * Owner's copy of 2026-12-17: the page is the "Standalone Workmen Sleeping Cabin" and both sizes are
+     * Owner's copy of 2026-12-17: the page is the "Portable Worker Sleeping Cabin" and both sizes are
      * furnished packages; the owner approved one furnished price per size the same day (20 × 10 ft
      * ₹1,99,420 for six people, 30 × 10 ft ₹2,53,700 for eight), still page content only.
      * Selling online later needs one SKU per size, a freight check for both 10 ft-wide models and the
@@ -969,8 +969,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * byte-identical to productSEO "49".title. No brand suffix, like the Container Cafe and Restaurant
      * (id 47): with it the title would run past the 65 characters the site inventory allows. */
     id: "49", sku: "POC-SSC", basePrice: 0, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "Standalone Workmen Sleeping Cabin",
-    feedTitle: "Standalone Workmen Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
+    h1Title: "Portable Worker Sleeping Cabin",
+    feedTitle: "Portable Worker Sleeping Cabin, 20 × 10 & 30 × 10 ft",
     size: "20 × 10 ft or 30 × 10 ft",
     material: "MS frame with insulated sandwich panels",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -991,8 +991,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * byte-identical to productSEO "50".title; no brand suffix, within the 65 characters the site
      * inventory allows. */
     id: "50", sku: "POC-CWS", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "Compact Workforce Site",
-    feedTitle: "Compact Workforce Site: Sleeping Block, Dining and Washrooms",
+    h1Title: "Prefab Workers’ Camp Package",
+    feedTitle: "Prefab Workers’ Camp Package: Block, Canteen, Toilets",
     size: "60 × 24 ft G+1 sleeping block, 30 × 10 ft dining unit and 24 × 12 ft washroom unit",
     material: "Prefabricated buildings",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1040,8 +1040,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * byte-identical to productSEO "52".title; no brand suffix, within the 65 characters the site
      * inventory allows. Id 52: 51 is the 120 × 24 ft G+2 Labour Colony (#483). */
     id: "52", sku: "POC-WDH", basePrice: 0, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "Prefab Workmen Dining Hall",
-    feedTitle: "Prefab Workmen Dining Hall: 20 × 10 ft and 40 × 12 ft",
+    h1Title: "Portable Canteen Cabin for Workers",
+    feedTitle: "Portable Canteen Cabin for Workers, 20 × 10 & 40 × 12 ft",
     size: "20 × 10 ft or 40 × 12 ft",
     material: "Mild steel frame with insulated sandwich panels",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1064,8 +1064,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * byte-identical to productSEO "53".title; no brand suffix, within the 65 characters the site
      * inventory allows. */
     id: "53", sku: "POC-PTSB-4010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "40 × 10 ft Prefab Toilet & Shower Block",
-    feedTitle: "40 × 10 ft Prefab Toilet & Shower Block for Men and Ladies",
+    h1Title: "Prefab Toilet & Bathroom Block for Labour Camps",
+    feedTitle: "Prefab Toilet & Bathroom Block, 40 × 10 ft, Men’s & Ladies’",
     size: "40 × 10 ft (400 sq ft)",
     material: "Prefabricated washroom block",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1087,8 +1087,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * approval. feedTitle is the page <title> (this SKU is never fed) and must stay byte-identical to
      * productSEO "54".title; no brand suffix, within the 65 characters the site inventory allows. */
     id: "54", sku: "POC-TCIC-2008", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "Tool Crib & Issue Counter Container",
-    feedTitle: "Tool Crib & Issue Counter Container: 20 × 8 ft Steel Tool Room",
+    h1Title: "Tool Store Container with Issue Counter",
+    feedTitle: "Tool Store Container, 20 × 8 ft, with Issue Counter",
     size: "20 × 8 ft (160 sq ft)",
     material: "New steel container",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1111,8 +1111,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * the page <title> (this SKU is never fed) and must stay byte-identical to productSEO "56".title; no
      * brand suffix, within the 65 characters the site inventory allows. */
     id: "56", sku: "POC-DRDC-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "Driver Rest & Dispatch Cabin",
-    feedTitle: "Driver Rest & Dispatch Cabin: 20 × 10 ft Insulated Waiting Room",
+    h1Title: "Driver Rest Room Cabin for Warehouses",
+    feedTitle: "Driver Rest Room Cabin, 20 × 10 ft, with Dispatch Counter",
     size: "20 × 10 ft (200 sq ft)",
     material: "Mild-steel frame with insulated sandwich panels",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
