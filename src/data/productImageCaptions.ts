@@ -135,19 +135,30 @@ export const productImageAltText: Record<string, string> = {
   "workmen-accommodation-100x24-g1-corridor.webp":
     "Upper-floor corridor inside a prefab accommodation block, with sliding windows on the left and open sleeping rooms with steel bunk beds on the right",
   // 90 × 24 ft G+1 section of the same page (owner's 90 × 24 ft copy, 2026-12-16; images listed in
-  // workmenAccommodationSizes.ts BLOCK_90X24_SECTION_IMAGES). Both AI-generated (ChatGPT, signed C2PA in
-  // each original); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
-  // its XMP. Same rule as the other sizes: no label, no card entry, each alt names only what is visible
-  // (no size claim) and never calls it a photograph.
+  // workmenAccommodationSizes.ts BLOCK_90X24_SECTION_IMAGES; all five of the owner's images since
+  // 2026-12-17). All AI-generated (ChatGPT, signed C2PA in each original); each served file carries the
+  // IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as the other sizes: no label,
+  // no card entry, each alt names only what is visible (no size claim) and never calls it a photograph.
+  "workmen-accommodation-90x24-g1-front.webp":
+    "Front of a two-storey prefab accommodation block, with white wall panels in a dark steel frame, a door and a barred window for each room on both floors, an upper walkway with steel railings along the full length and an external steel staircase with yellow treads at the right end",
+  "workmen-accommodation-90x24-g1-rear.webp":
+    "Rear wall of a long two-storey prefab accommodation block, with white wall panels in a dark steel frame, a row of nine barred windows on each floor and a sloped sheet roof, on a concrete base",
+  "workmen-accommodation-90x24-g1-front-corner.webp":
+    "Long two-storey prefab accommodation block seen from a front corner, with white wall panels, a door and a barred window for each room on both floors, a covered upper walkway with dark steel railings and an external steel staircase with yellow treads at the near end, on a concrete base",
   "workmen-accommodation-90x24-g1-three-quarter.webp":
     "Two-storey prefab accommodation block seen from a front corner, with white insulated wall panels, a door and a window for each room on both floors, an upper walkway with dark steel railings along the long side and an external steel staircase at each end",
   "workmen-accommodation-90x24-g1-room.webp":
     "Sleeping room inside a prefab accommodation block, with two steel bunk beds, a steel locker, a door, a barred sliding window and a ceiling light",
   // 120 × 24 ft G+1 section of the same page (owner's 120 × 24 ft copy, 2026-12-16; images listed in
-  // workmenAccommodationSizes.ts BLOCK_120X24_SECTION_IMAGES). Both AI-generated (ChatGPT, signed C2PA in
-  // each original); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
-  // its XMP. Same rule as the other sizes: no label, no card entry, each alt names only what is visible
-  // (no size claim, no staircase count) and never calls it a photograph.
+  // workmenAccommodationSizes.ts BLOCK_120X24_SECTION_IMAGES; all four of the owner's images since
+  // 2026-12-17). All AI-generated (ChatGPT, signed C2PA in each original); each served file carries the
+  // IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as the other sizes: no label,
+  // no card entry, each alt names only what is visible (no size claim, no staircase count) and never
+  // calls it a photograph.
+  "workmen-accommodation-120x24-g1-front.webp":
+    "Front of a long two-storey prefab accommodation block, with sage-green wall panels in a dark steel frame, cream doors and barred windows on both floors, a covered upper walkway with steel railings along the full length and an external steel staircase with yellow treads at each end",
+  "workmen-accommodation-120x24-g1-three-quarter.webp":
+    "Long two-storey prefab accommodation block seen from a front corner, with sage-green wall panels, cream doors and barred windows on both floors, a covered upper walkway with dark steel railings, an external steel staircase at each end and a sloped sheet roof, on a concrete base",
   "workmen-accommodation-120x24-g1-rear.webp":
     "Rear wall of a long two-storey prefab accommodation block, with sage-green wall panels, a row of barred windows with cream frames on each floor and a sloped sheet roof, on a concrete base",
   "workmen-accommodation-120x24-g1-room.webp":
