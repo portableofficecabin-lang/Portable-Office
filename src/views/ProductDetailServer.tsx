@@ -62,6 +62,11 @@ import { QuoteOnlyBasePackage } from "@/components/products/QuoteOnlyBasePackage
 import { WorkmenSizeSelector, type WorkmenSizeView } from "@/components/products/WorkmenSizeSelector";
 import { WORKMEN_DEFAULT_SIZE_ID, workmenSizeOptions, type WorkmenSizeOption } from "@/data/workmenSizeSelector";
 import { DINING_HALL_DEFAULT_SIZE_ID, diningHallSizeOptions } from "@/data/workmenDiningHall";
+import {
+  SLEEPING_CABIN_DEFAULT_SIZE_ID,
+  SLEEPING_CABIN_RADIO_GROUP,
+  sleepingCabinSizeOptions,
+} from "@/data/standaloneSleepingCabinSizes";
 import { ContainerOfficeGenericContent } from "@/components/products/ContainerOfficeGenericContent";
 import { FreshInsightSection } from "@/components/products/FreshInsightSection";
 import { ProductGuidesSection } from "@/components/products/ProductGuidesSection";
@@ -109,6 +114,7 @@ import { LabourColony120x24G2Content } from "@/components/products/LabourColony1
 import { PrefabWorkmenDiningHallContent } from "@/components/products/PrefabWorkmenDiningHallContent";
 import { PrefabToiletShowerBlockContent } from "@/components/products/PrefabToiletShowerBlockContent";
 import { ToolCribIssueCounterContainerContent } from "@/components/products/ToolCribIssueCounterContainerContent";
+import { DriverRestDispatchCabinContent } from "@/components/products/DriverRestDispatchCabinContent";
 import { PortableStudioHomeContent } from "@/components/products/PortableStudioHomeContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -463,12 +469,22 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     priceOptions,
     galleryImages,
   })?.map(withSizeImageMeta);
+  /* The Standalone Workmen Sleeping Cabin's two furnished sizes (owner's page copy, 2026-12-17;
+   * standaloneSleepingCabinSizes.ts), in the same selector, named by the same rule. Undefined on every
+   * other page and whenever the SKU has no price options. */
+  const sleepingCabinSizeViews: WorkmenSizeView[] | undefined = sleepingCabinSizeOptions({
+    sku: commerce?.sku,
+    priceOptions,
+    galleryImages,
+  })?.map(withSizeImageMeta);
   /** The page's size selector, if it has one: its sizes, the size selected on load and its radio group. */
   const sizeSelector = workmenSizeViews
     ? { sizes: workmenSizeViews, defaultSizeId: WORKMEN_DEFAULT_SIZE_ID, radioGroupName: undefined }
     : diningHallSizeViews
       ? { sizes: diningHallSizeViews, defaultSizeId: DINING_HALL_DEFAULT_SIZE_ID, radioGroupName: "prefab-workmen-dining-hall-size" }
-      : undefined;
+      : sleepingCabinSizeViews
+        ? { sizes: sleepingCabinSizeViews, defaultSizeId: SLEEPING_CABIN_DEFAULT_SIZE_ID, radioGroupName: SLEEPING_CABIN_RADIO_GROUP }
+        : undefined;
 
   // Trust strip values: size (dimensions/area) + delivery. The rating + review count
   // are rendered by <ProductRatingSummary> (a client island seeded with reviewSummary),
@@ -690,9 +706,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           />
         </div>
       ) : packagePrice ? (
-        /* QUOTE-ONLY PACKAGE OR BLOCK with an owner-approved price (quoteOnlyPackagePrices.ts; today the
-           Compact Workforce Site, the 120 × 24 ft G+2 Labour Colony and the Tool Crib & Issue Counter
-           Container): one GST-inclusive price and, in the owner's words,
+        /* QUOTE-ONLY PACKAGE OR BLOCK with an owner-approved price (the products are the keys of
+           quoteOnlyPackagePrices.ts; not listed here, so a new page never edits this comment): one
+           GST-inclusive price and, in the owner's words,
            what it covers and what is quoted separately. Display only: no Add to Cart, no JSON-LD offer,
            no Merchant feed item; the page's own copy holds the "Request a Site Quote" button. */
         <QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />
@@ -904,8 +920,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               brief, 2026-12-15): the gallery on the left; the size cards, the selected size's details,
               price and "Request a Site Quote" on the right, then the rest of the info column; on
               mobile the size cards come above the image. The Prefab Workmen Dining Hall page (POC-WDH)
-              shows the same selector for its two sizes (owner's page copy, 2026-12-17). Every other
-              product page renders the gallery and the info column exactly as before. */}
+              shows the same selector for its two sizes (owner's page copy, 2026-12-17), and so does the
+              Standalone Workmen Sleeping Cabin (POC-SSC) for its two furnished sizes (owner's page copy,
+              2026-12-17). Every other product page renders the gallery and the info column exactly as before. */}
           {sizeSelector && priceOptions ? (
             <WorkmenSizeSelector
               sizes={sizeSelector.sizes}
@@ -1037,7 +1054,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefab-marketing-office" && <div className="mt-16"><PrefabMarketingOfficeContent /></div>}
           {slug === "construction-individual-building" && <div className="mt-16"><ConstructionIndividualBuildingContent /></div>}
           {slug === "container-cafe-restaurant" && <div className="mt-16"><ContainerCafeRestaurantContent /></div>}
-          {/* Owner's page copy, 2026-12-15 (enquiry-only; its size table is in the price box above). */}
+          {/* Owner's page copy, 2026-12-15, rewritten 2026-12-17 (enquiry-only; its sizes, furnishings and
+              prices are in the size selector above). */}
           {slug === "standalone-sleeping-cabin" && <div className="mt-16"><StandaloneSleepingCabinContent /></div>}
           {/* Owner's page copy, 2026-12-15 (enquiry-only package; its price is also in the price box above). */}
           {slug === "compact-workforce-site" && <div className="mt-16"><CompactWorkforceSiteContent /></div>}
@@ -1049,6 +1067,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefab-toilet-shower-block-40x10" && <div className="mt-16"><PrefabToiletShowerBlockContent /></div>}
           {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works price is also in the price box above). */}
           {slug === "tool-crib-issue-counter-container" && <div className="mt-16"><ToolCribIssueCounterContainerContent /></div>}
+          {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works price is also in the price box above). */}
+          {slug === "driver-rest-dispatch-cabin" && <div className="mt-16"><DriverRestDispatchCabinContent /></div>}
           {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works price is also in the price box above). */}
           {slug === "portable-studio-home-30x12" && <div className="mt-16"><PortableStudioHomeContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —

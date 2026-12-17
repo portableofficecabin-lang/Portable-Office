@@ -25,9 +25,11 @@ import {
  * Owner decisions the page rests on (2026-12-16):
  *   - "Approve both": a separate listing, enquiry-only with "Request a Site Quote" (no cart, no JSON-LD
  *     offer, no feed item), showing ONE GST-inclusive listed price, ₹67,24,820, as page content only;
- *   - "Rear + room now": the copy states three staircases (one at each end and one in the middle), but the
- *     front, three-quarter and aerial views show only the two end staircases, so the gallery is the rear
- *     elevation and a sleeping room, with alt text only (no label, caption or note);
+ *   - "Rear + room now": the first copy stated three staircases (one at each end and one in the middle),
+ *     but the front, three-quarter and aerial views show only the two end staircases, so the gallery was
+ *     the rear elevation and a sleeping room, with alt text only (no label, caption or note). On
+ *     2026-12-17 the owner chose "Add all 3, fix text": all five views, exteriors first, and the copy
+ *     now states two external staircases, one at each end;
  *   - "80 ft + 120 ft rows": the Labour Colony page (id 40, Merchant-fed) gets a size table naming both
  *     blocks without a price, the 120 ft row linking here; its own 80 × 24 ft G+2 offer is untouched;
  *   - "Keep as written": "our largest proposed three-storey Labour Colony block".
@@ -39,9 +41,12 @@ const SKU = "POC-LC-120G2";
 const SLUG = "labour-colony-120x24-g2";
 const AI_SOURCE = 'Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"';
 
-/** The owner's choice: the rear elevation, then a sleeping room. */
+/** All five of the owner's views (2026-12-17): the exteriors (three-quarter first), then a sleeping room. */
 const GALLERY = [
+  "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
+  "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-front.webp",
   "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
+  "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-aerial.webp",
   "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-room.webp",
 ];
 
@@ -229,12 +234,23 @@ describe("120 × 24 ft G+2 Labour Colony: the owner-approved listed price (displ
 describe("120 × 24 ft G+2 Labour Colony: the owner's copy below the gallery", () => {
   const text = prose(content);
 
+  it("states two staircases, one at each end, everywhere it names them (owner, 2026-12-17)", () => {
+    const spec = product.specifications.find((s) => s.label === "Staircases & Walkways")!;
+    expect(spec.value.startsWith("Two external steel staircases, one at each end, with covered walkways on both upper floors")).toBe(true);
+    expect(product.features).toContain("Two external steel staircases, one at each end, with covered walkways on both upper floors");
+    const everywhere = [text, product.description, product.shortDescription, ...product.features, ...product.specifications.map((s) => s.value)];
+    for (const t of everywhere) {
+      expect({ t, three: /three (external )?(steel )?staircases|in the middle|centre staircase|center staircase/i.test(t) }).toEqual({ t, three: false });
+    }
+  });
+
   it("keeps the owner's sections, word for word and in order", () => {
     const sentences = [
       "Size and price",
       "Floor layout and access",
       "The frame, columns and base are designed for the three-storey configuration before fabrication.",
-      "The proposed layout includes three external steel staircases, one at each end and one in the middle, with covered walkways on both upper floors.",
+      // Owner, 2026-12-17 ("Add all 3, fix text"): two staircases, as every exterior view shows (was three).
+      "The proposed layout includes two external steel staircases, one at each end, with covered walkways on both upper floors.",
       "Final stair positions, access routes and room layouts are confirmed on the project drawing.",
       "The ground floor can be configured for sleeping rooms or can incorporate a dining area, stores and a supervisor’s office.",
       "Room and bed counts are agreed when the layout is finalised.",
@@ -301,7 +317,7 @@ describe("120 × 24 ft G+2 Labour Colony: the owner's copy below the gallery", (
 });
 
 describe("120 × 24 ft G+2 Labour Colony: images", () => {
-  it("shows the owner's choice, rear elevation then a sleeping room, whole (the rear view is 3:1)", () => {
+  it("shows all five of the owner's views, exteriors first, whole (the front and rear views are 3:1)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
@@ -319,9 +335,18 @@ describe("120 × 24 ft G+2 Labour Colony: images", () => {
 
   it("gives each view alt text that names only what it shows, never a photo or a size, with no label or note", () => {
     expect(getImageAltText(GALLERY[0])).toBe(
-      "Rear wall of a three-storey prefabricated block in white wall panels within a dark steel frame, with a row of grilled windows on each floor and an external steel staircase at each end",
+      "Three-storey prefabricated block seen from a front corner, with white wall panels in a dark steel frame, a door and a grilled window for each room on every floor, railed walkways along both upper floors under the roof and an external steel staircase with yellow treads at each end",
     );
     expect(getImageAltText(GALLERY[1])).toBe(
+      "Front of a three-storey prefabricated block in white wall panels within a dark steel frame, with a door and a grilled window for each room on every floor, railed walkways along both upper floors and an external steel staircase with yellow treads at each end",
+    );
+    expect(getImageAltText(GALLERY[2])).toBe(
+      "Rear wall of a three-storey prefabricated block in white wall panels within a dark steel frame, with a row of grilled windows on each floor and an external steel staircase at each end",
+    );
+    expect(getImageAltText(GALLERY[3])).toBe(
+      "Overhead view of a long prefabricated block with a corrugated metal roof on a concrete base, with a row of steel columns along one long side and an external steel staircase at each end",
+    );
+    expect(getImageAltText(GALLERY[4])).toBe(
       "Sleeping room with two steel double bunks, folded blankets, a grilled sliding window, a grey steel locker and a tube light on the panelled ceiling",
     );
     for (const src of GALLERY) {
