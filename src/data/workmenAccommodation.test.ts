@@ -894,14 +894,20 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(xml).not.toContain("workmen-accommodation-120x24-g1-");
   });
 
-  // Badge rule (owner, 2026-12-08): no source file or AI record is on file for the earlier renders, so
-  // they are "Reference image" (not "Concept view", and no longer "Illustrative render").
-  it("keeps the earlier inline renders in the kept sections labelled as reference images", () => {
+  // Owner, 2026-12-17: "i dont want any text like ai or real just show the image". The earlier inline
+  // pictures in the kept sections are described by what they show, with no label or source wording (this
+  // replaces the 2026-12-08 "Reference image" alt rule on this page).
+  it("describes the earlier inline pictures in the kept sections without label or source wording", () => {
     // The previous gallery image is no longer in this gallery; its file and alt stay for the Madurai page.
     expect(productImageAltText["workmen-accommodation-g1-main.webp"]).toMatch(/^Reference image of /);
     const alts = [...pageSource.matchAll(/alt="([^"]+)"/g)].map((x) => x[1]);
+    const titles = [...pageSource.matchAll(/title="([^"]+)"/g)].map((x) => x[1]);
     expect(alts.length).toBe(4);
-    for (const alt of alts) expect(alt).toMatch(/^Reference image of /);
+    const LABEL = /reference|concept|illustrat|render|photo|\bAI\b|generated|\breal\b|actual/i;
+    for (const text of [...alts, ...titles]) {
+      expect({ text, label: text.match(LABEL)?.[0] ?? null }).toEqual({ text, label: null });
+    }
+    for (const alt of alts) expect(alt.length).toBeGreaterThan(40);
   });
 
   it("is listed without a price on the G+1 category page and the cabin range, and the category copy says so", () => {
