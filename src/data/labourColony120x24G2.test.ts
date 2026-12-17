@@ -76,7 +76,7 @@ describe("120 × 24 ft G+2 Labour Colony (POC-LC-120G2): a separate, enquiry-onl
     expect(products.filter((p) => p.id === ID)).toHaveLength(1);
     expect(products.filter((p) => p.slug === SLUG)).toHaveLength(1);
     // Appended last, so every existing product keeps its position.
-    expect(products[products.length - 1].id).toBe(ID);
+    expect(products.findIndex((p) => p.id === ID)).toBe(products.findIndex((p) => p.id === "50") + 1);
   });
 
   it("cannot be bought online and never enters the Merchant feed", async () => {

@@ -55,6 +55,8 @@ import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { layoutChooserView, quoteOnlyLayoutPrices } from "@/data/quoteOnlyLayoutPrices";
+import { QuoteOnlyLayoutChooser } from "@/components/products/QuoteOnlyLayoutChooser";
 import { QuoteOnlyPackagePriceBox } from "@/components/products/QuoteOnlyPackagePriceBox";
 import { QuoteOnlyBasePackage } from "@/components/products/QuoteOnlyBasePackage";
 import { WorkmenSizeSelector, type WorkmenSizeView } from "@/components/products/WorkmenSizeSelector";
@@ -103,6 +105,7 @@ import { ContainerCafeRestaurantContent } from "@/components/products/ContainerC
 import { StandaloneSleepingCabinContent } from "@/components/products/StandaloneSleepingCabinContent";
 import { CompactWorkforceSiteContent } from "@/components/products/CompactWorkforceSiteContent";
 import { LabourColony120x24G2Content } from "@/components/products/LabourColony120x24G2Content";
+import { PrefabToiletShowerBlockContent } from "@/components/products/PrefabToiletShowerBlockContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
@@ -199,6 +202,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const priceOptions = quoteOnlyPriceOptions(commerce?.sku, buyable);
   /** Set only for a quote-only package with an owner-approved package price (quoteOnlyPackagePrices.ts). */
   const packagePrice = quoteOnlyPackagePrice(commerce?.sku, buyable);
+  /** Set only for a quote-only SKU with owner-approved layout prices (quoteOnlyLayoutPrices.ts). */
+  const layoutPrices = quoteOnlyLayoutPrices(commerce?.sku, buyable);
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -671,6 +676,18 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
            what it covers and what is quoted separately. Display only: no Add to Cart, no JSON-LD offer,
            no Merchant feed item; the page's own copy holds the "Request a Site Quote" button. */
         <QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />
+      ) : layoutPrices ? (
+        /* QUOTE-ONLY with owner-approved layout prices (quoteOnlyLayoutPrices.ts; today only the 40 × 10 ft
+           Prefab Toilet & Shower Block): "Choose your layout", one card per layout with each section's
+           fixtures and its GST-inclusive base price, the "Request a Site Quote" button, which carries the
+           selected layout into the enquiry form, and the owner's note. Display only: no Add to Cart, no
+           JSON-LD offer, no Merchant feed item. The chooser is a client component, so it gets display
+           strings only (layoutChooserView), never the stored pre-GST figures. */
+        <QuoteOnlyLayoutChooser
+          view={layoutChooserView(layoutPrices)}
+          product={{ id: product.id, name: pageH1 }}
+          sku={commerce?.sku}
+        />
       ) : commerce?.showIndicativePrice ? (
         /* QUOTE-ONLY, but the owner has supplied an indicative project price.
            The figure is shown as a clearly-labelled "starting from" with GST
@@ -1001,6 +1018,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "compact-workforce-site" && <div className="mt-16"><CompactWorkforceSiteContent /></div>}
           {/* Owner's listing copy, 2026-12-16 (enquiry-only block; its listed price is also in the price box above). */}
           {slug === "labour-colony-120x24-g2" && <div className="mt-16"><LabourColony120x24G2Content /></div>}
+          {/* Owner's page copy, 2026-12-17 (enquiry-only; its layouts and prices are in the price box above). */}
+          {slug === "prefab-toilet-shower-block-40x10" && <div className="mt-16"><PrefabToiletShowerBlockContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}

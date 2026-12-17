@@ -401,6 +401,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "The 120 × 24 ft G+2 is our largest proposed three-storey Labour Colony block. It provides 8,640 sq ft across three floors on a 2,880 sq ft building footprint. It suits projects such as metro depots, ports, refineries and township developments where workforce accommodation must fit alongside plant, storage and other site operations.",
     keywords: "120 × 24 ft G+2 labour colony, 120 x 24 ft G+2 labour colony, 120 ft G+2 labour colony, 120 ft three-storey labour colony block, 120 ft labour colony block",
   },
+  /* 40 × 10 ft Prefab Toilet & Shower Block (id 53) — enquiry-only (owner's page copy, 2026-12-17).
+   * `description` is the visible introduction in products.ts, word for word, as the meta and JSON-LD
+   * description. No other page targets "shower block" or "toilet and shower block"; the keywords leave
+   * "portable toilet", "portable toilet block", "toilet cabin" and "4 unit" to the 4-unit block (id 5),
+   * the toilet category and the toilet city pages that own them (no keyword cannibalisation, owner rule
+   * 2026-11-05). `title` must stay byte-identical to productCommerce "53".feedTitle, which is what
+   * renders (no brand suffix, 58 characters). */
+  "53": {
+    title: "40 × 10 ft Prefab Toilet & Shower Block for Men and Ladies",
+    h1: "40 × 10 ft Prefab Toilet & Shower Block",
+    description: "A single 400 sq ft prefab washroom block with separate men’s and ladies’ sections. Each section has its own entrance at the opposite end of the block, with a full-height partition between the two. Choose a toilet-only layout or a toilet-plus-shower layout for crews that need to wash and change after a shift.",
+    keywords: "prefab toilet and shower block, toilet and shower block, 40 x 10 ft toilet and shower block, prefab washroom block, men and ladies washroom block, toilet block with showers, shower block for construction site, separate men's and ladies' washrooms",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {

@@ -33,17 +33,18 @@ const RANGE_CATEGORIES = [
 ];
 
 describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () => {
-  it("shows the 25 models of the five groups on the current catalogue", () => {
+  it("shows the 26 models of the five groups on the current catalogue", () => {
     // 23 until 2026-12-08: Steel Portable Cabin had its own card; its URL now 301s to MS Portable Cabin.
     // 22 until 2026-12-15: the Compact Workforce Site package and the Standalone Sleeping Cabin (both
     // enquiry only) joined Worker Accommodation.
     // 24 until 2026-12-16: the 120 × 24 ft G+2 Labour Colony (enquiry only) joined Worker Accommodation.
-    expect(models.length).toBe(25);
+    // 25 until 2026-12-17: the 40 × 10 ft Prefab Toilet & Shower Block (enquiry only) joined Toilets.
+    expect(models.length).toBe(26);
     expect(Object.fromEntries(RANGE_GROUPS.map((g) => [g.label, models.filter((m) => m.group === g.id).length]))).toEqual({
       "Office & Site": 12,
       Security: 2,
       Shops: 2,
-      Toilets: 1,
+      Toilets: 2,
       "Worker Accommodation": 8,
     });
   });
@@ -128,8 +129,17 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     }
     // Security Cabin and Workmen Accommodation are enquiry-only again from 2026-12-10 (package unconfirmed).
     // The Compact Workforce Site package and the Standalone Sleeping Cabin are enquiry-only from their
-    // launch (owner, 2026-12-15), and so is the 120 × 24 ft G+2 Labour Colony (owner, 2026-12-16).
-    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM", "POC-LC-120G2", "POC-CWS", "POC-WA-G1", "POC-SSC"]);
+    // launch (owner, 2026-12-15), and so are the 120 × 24 ft G+2 Labour Colony (owner, 2026-12-16) and the
+    // 40 × 10 ft Prefab Toilet & Shower Block (owner, 2026-12-17).
+    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual([
+      "POC-SC-SECAB",
+      "POC-CCR-CUSTOM",
+      "POC-PTSB-4010",
+      "POC-LC-120G2",
+      "POC-CWS",
+      "POC-WA-G1",
+      "POC-SSC",
+    ]);
   });
 
   it("names, sizes and builds come from the commerce record, and each card links to the model's existing page", () => {
