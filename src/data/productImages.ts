@@ -121,6 +121,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "50": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "POC-CWS": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "compact-workforce-site": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
+  // Prefab Workmen Dining Hall — the 40 × 12 ft hall's three-quarter exterior. Must stay identical to
+  // products.ts images[0] so the card, the product page and the OG image all show the same primary view.
+  // Never fed.
+  "52": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
+  "POC-WDH": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
+  "prefab-workmen-dining-hall": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",

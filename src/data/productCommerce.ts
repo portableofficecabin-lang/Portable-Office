@@ -998,6 +998,27 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "G+1 Workmen Accommodation",
     note: "Enquiry-only package from launch (owner, 2026-12-15). The package price is display-only page content (quoteOnlyPackagePrices.ts); foundations, external services, transport, unloading and installation are quoted per site.",
   },
+  {
+    /* PREFAB WORKMEN DINING HALL (owner's page copy, 2026-12-17) — ENQUIRY-ONLY. The owner's copy asks for
+     * "Request a Site Quote", so priceConfirmed is false and isPurchasable() and feedEligible() are false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. basePrice is 0 so no figure here can ever
+     * be charged. The owner's two GST-inclusive base prices (20 × 10 ft ₹1,71,100 and 40 × 12 ft
+     * ₹3,88,220) are page content only, in quoteOnlyPriceOptions.ts, shown by the size selector
+     * (workmenDiningHall.ts). Selling online later needs one SKU per size, a freight check (the 40 × 12 ft
+     * hall is 40 ft long and 12 ft wide, whose freight is unconfirmed, owner 2026-12-10) and the
+     * protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "52".title; no brand suffix, within the 65 characters the site
+     * inventory allows. Id 52: 51 is the 120 × 24 ft G+2 Labour Colony on its own unmerged branch. */
+    id: "52", sku: "POC-WDH", basePrice: 0, priceConfirmed: false, kind: "product", inStock: true,
+    h1Title: "Prefab Workmen Dining Hall",
+    feedTitle: "Prefab Workmen Dining Hall: 20 × 10 ft and 40 × 12 ft",
+    size: "20 × 10 ft or 40 × 12 ft",
+    material: "Mild steel frame with insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Crew meal sittings",
+    deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-17). Prices are display-only page content (quoteOnlyPriceOptions.ts); transport, unloading and placement, and site water and drain connections are quoted separately.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

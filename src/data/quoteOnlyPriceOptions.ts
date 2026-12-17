@@ -57,6 +57,12 @@ export interface QuoteOnlyPriceOptions {
   quotedSeparately: string;
   /** How the table's floor areas are measured. */
   areaNote?: string;
+  /**
+   * The words before each option's `layout` in the single-storey table; "Suggested layout" when left out
+   * (Standalone Sleeping Cabin). The Prefab Workmen Dining Hall's copy calls its column "Layout": its
+   * layouts are the fittings the base price includes, not a suggestion.
+   */
+  layoutLabel?: string;
 }
 
 const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> = {
@@ -134,6 +140,29 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
     priceNote: "Ex-works base price including GST. Bunks and lockers are quoted separately.",
     includes: "Each base price covers the cabin and its standard electrical fittings.",
     quotedSeparately: "Sanitation, civil base work, transport and on-site placement are outside the base price.",
+  },
+  /*
+   * Prefab Workmen Dining Hall (id 52). Owner's page copy, 2026-12-17: a "Choose your size" table (size,
+   * floor area, base price incl. 18% GST, layout) with "Request a Site Quote", and the footnote "Base
+   * prices are ex-works. Transport, unloading and placement, and site water and drain connections are
+   * quoted separately." The owner set both prices in that copy: display only, enquiry-only. The two sizes
+   * are the options of the page's size selector (workmenDiningHall.ts), which shows the selected size's
+   * price with the footnote directly below it; the same table is the "Compare sizes" block under it.
+   * `includes` is the owner's FAQ answer and `quotedSeparately` the owner's "Serving and site setup"
+   * sentence, word for word. The owner's column is "Layout" (layoutLabel).
+   *
+   * Prices: ₹1,71,100 and ₹3,88,220 including GST, stored ex-GST (₹1,45,000 and ₹3,29,000, whole rupees;
+   * sellPrice() gives exactly the owner's figures). Single-storey (floors 1).
+   */
+  "POC-WDH": {
+    options: [
+      { id: "20x10", lengthFt: 20, widthFt: 10, floors: 1, floorsLabel: "", basePrice: 145_000, layout: "Two bench tables, a serving counter at one end, and one handwash point near the entrance." },
+      { id: "40x12", lengthFt: 40, widthFt: 12, floors: 1, floorsLabel: "", basePrice: 329_000, layout: "Four bench tables with a central aisle, a longer serving counter with a hatch, and two handwash points." },
+    ],
+    priceNote: "Base prices are ex-works. Transport, unloading and placement, and site water and drain connections are quoted separately.",
+    includes: "Both sizes include fixed bench seating, a serving counter, handwash fittings, and the listed electrical fittings.",
+    quotedSeparately: "Your site team or caterer arranges cooking equipment separately.",
+    layoutLabel: "Layout",
   },
 };
 

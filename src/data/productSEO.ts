@@ -388,6 +388,18 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Bring sleeping rooms, dining and washrooms together in three prefabricated buildings planned around one site layout. The package suits projects setting up accommodation for their first crew, with the building positions, pedestrian routes and utility connections planned before delivery.",
     keywords: "compact workforce site, workforce site package, workforce accommodation package, site accommodation package, sleeping block dining and washroom package, three-building workforce site, accommodation for a first crew",
   },
+  /* Prefab Workmen Dining Hall (id 52) — enquiry-only (owner's page copy, 2026-12-17). `description` is
+   * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
+   * page targets "dining hall" or "mess room"; the Compact Workforce Site sells its dining unit only as
+   * part of its package, and its keywords name none of these terms (no keyword cannibalisation, owner
+   * rule 2026-11-05). `title` must stay byte-identical to productCommerce "52".feedTitle, which is what
+   * renders (no brand suffix, 53 characters). */
+  "52": {
+    title: "Prefab Workmen Dining Hall: 20 × 10 ft and 40 × 12 ft",
+    h1: "Prefab Workmen Dining Hall",
+    description: "A dedicated mess room for construction and industrial crews, with fixed bench seating, a serving counter, and handwash provision. Choose a 20 × 10 ft cabin for a smaller crew or a 40 × 12 ft hall for larger meal sittings.",
+    keywords: "prefab workmen dining hall, workmen dining hall, prefab dining hall, worker dining hall, mess room for workers, site mess room, construction site mess hall, 20 x 10 ft dining cabin, 40 x 12 ft dining hall",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {

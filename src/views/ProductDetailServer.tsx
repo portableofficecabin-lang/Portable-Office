@@ -58,7 +58,8 @@ import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 import { QuoteOnlyPackagePriceBox } from "@/components/products/QuoteOnlyPackagePriceBox";
 import { QuoteOnlyBasePackage } from "@/components/products/QuoteOnlyBasePackage";
 import { WorkmenSizeSelector, type WorkmenSizeView } from "@/components/products/WorkmenSizeSelector";
-import { WORKMEN_DEFAULT_SIZE_ID, workmenSizeOptions } from "@/data/workmenSizeSelector";
+import { WORKMEN_DEFAULT_SIZE_ID, workmenSizeOptions, type WorkmenSizeOption } from "@/data/workmenSizeSelector";
+import { DINING_HALL_DEFAULT_SIZE_ID, diningHallSizeOptions } from "@/data/workmenDiningHall";
 import { ContainerOfficeGenericContent } from "@/components/products/ContainerOfficeGenericContent";
 import { FreshInsightSection } from "@/components/products/FreshInsightSection";
 import { ProductGuidesSection } from "@/components/products/ProductGuidesSection";
@@ -102,6 +103,7 @@ import { ConstructionIndividualBuildingContent } from "@/components/products/Con
 import { ContainerCafeRestaurantContent } from "@/components/products/ContainerCafeRestaurantContent";
 import { StandaloneSleepingCabinContent } from "@/components/products/StandaloneSleepingCabinContent";
 import { CompactWorkforceSiteContent } from "@/components/products/CompactWorkforceSiteContent";
+import { PrefabWorkmenDiningHallContent } from "@/components/products/PrefabWorkmenDiningHallContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
@@ -436,14 +438,29 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * named exactly as the gallery's above (the 60 × 24 ft size's images ARE the gallery, so its alts
    * are unchanged). Undefined on every other page, and whenever the SKU has no price options (which
    * includes it ever becoming purchasable): those pages keep the gallery-and-price layout below. */
+  const withSizeImageMeta = (size: WorkmenSizeOption): WorkmenSizeView => ({
+    ...size,
+    imageMeta: size.images.map((img, i) => withImageBadge(imageMetaFor(img, i), img)),
+  });
   const workmenSizeViews: WorkmenSizeView[] | undefined = workmenSizeOptions({
     sku: commerce?.sku,
     priceOptions,
     galleryImages,
-  })?.map((size) => ({
-    ...size,
-    imageMeta: size.images.map((img, i) => withImageBadge(imageMetaFor(img, i), img)),
-  }));
+  })?.map(withSizeImageMeta);
+  /* The Prefab Workmen Dining Hall's two sizes (owner's page copy, 2026-12-17; workmenDiningHall.ts), in
+   * the same selector, named by the same rule. Undefined on every other page and whenever the SKU has no
+   * price options. */
+  const diningHallSizeViews: WorkmenSizeView[] | undefined = diningHallSizeOptions({
+    sku: commerce?.sku,
+    priceOptions,
+    galleryImages,
+  })?.map(withSizeImageMeta);
+  /** The page's size selector, if it has one: its sizes, the size selected on load and its radio group. */
+  const sizeSelector = workmenSizeViews
+    ? { sizes: workmenSizeViews, defaultSizeId: WORKMEN_DEFAULT_SIZE_ID, radioGroupName: undefined }
+    : diningHallSizeViews
+      ? { sizes: diningHallSizeViews, defaultSizeId: DINING_HALL_DEFAULT_SIZE_ID, radioGroupName: "prefab-workmen-dining-hall-size" }
+      : undefined;
 
   // Trust strip values: size (dimensions/area) + delivery. The rating + review count
   // are rendered by <ProductRatingSummary> (a client island seeded with reviewSummary),
@@ -865,12 +882,14 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {/* The Workmen Accommodation page (POC-WA-G1) shows the owner's size selector here (owner's
               brief, 2026-12-15): the gallery on the left; the size cards, the selected size's details,
               price and "Request a Site Quote" on the right, then the rest of the info column; on
-              mobile the size cards come above the image. Every other product page renders the
-              gallery and the info column exactly as before. */}
-          {workmenSizeViews && priceOptions ? (
+              mobile the size cards come above the image. The Prefab Workmen Dining Hall page (POC-WDH)
+              shows the same selector for its two sizes (owner's page copy, 2026-12-17). Every other
+              product page renders the gallery and the info column exactly as before. */}
+          {sizeSelector && priceOptions ? (
             <WorkmenSizeSelector
-              sizes={workmenSizeViews}
-              defaultSizeId={WORKMEN_DEFAULT_SIZE_ID}
+              sizes={sizeSelector.sizes}
+              defaultSizeId={sizeSelector.defaultSizeId}
+              radioGroupName={sizeSelector.radioGroupName}
               header={productHeading}
               details={
                 <>
@@ -921,8 +940,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
 
           {/* Compare sizes: the owner's comparison table (2026-12-14), one row per size, each linking to
               its section below. On the Workmen Accommodation page it sits under the size selector,
-              which shows the selected size's price beside the gallery (owner's brief, 2026-12-15). */}
-          {workmenSizeViews && priceOptions && (
+              which shows the selected size's price beside the gallery (owner's brief, 2026-12-15); the
+              Prefab Workmen Dining Hall's two sizes likewise (owner's size table, 2026-12-17). */}
+          {sizeSelector && priceOptions && (
             <section id="compare-sizes" aria-labelledby="compare-sizes-heading" className="mt-16">
               <h2 id="compare-sizes-heading" className="font-display text-2xl font-bold text-foreground mb-6">
                 Compare sizes
@@ -998,6 +1018,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "standalone-sleeping-cabin" && <div className="mt-16"><StandaloneSleepingCabinContent /></div>}
           {/* Owner's page copy, 2026-12-15 (enquiry-only package; its price is also in the price box above). */}
           {slug === "compact-workforce-site" && <div className="mt-16"><CompactWorkforceSiteContent /></div>}
+          {/* Owner's page copy, 2026-12-17 (enquiry-only; its sizes and prices are in the size selector above). */}
+          {slug === "prefab-workmen-dining-hall" && <div className="mt-16"><PrefabWorkmenDiningHallContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}

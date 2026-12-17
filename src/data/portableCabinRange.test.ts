@@ -33,17 +33,18 @@ const RANGE_CATEGORIES = [
 ];
 
 describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () => {
-  it("shows the 24 models of the five groups on the current catalogue", () => {
+  it("shows the 25 models of the five groups on the current catalogue", () => {
     // 23 until 2026-12-08: Steel Portable Cabin had its own card; its URL now 301s to MS Portable Cabin.
     // 22 until 2026-12-15: the Compact Workforce Site package and the Standalone Sleeping Cabin (both
-    // enquiry only) joined Worker Accommodation.
-    expect(models.length).toBe(24);
+    // enquiry only) joined Worker Accommodation. 24 until 2026-12-17: the Prefab Workmen Dining Hall
+    // (enquiry only) joined Worker Accommodation.
+    expect(models.length).toBe(25);
     expect(Object.fromEntries(RANGE_GROUPS.map((g) => [g.label, models.filter((m) => m.group === g.id).length]))).toEqual({
       "Office & Site": 12,
       Security: 2,
       Shops: 2,
       Toilets: 1,
-      "Worker Accommodation": 7,
+      "Worker Accommodation": 8,
     });
   });
 
@@ -127,8 +128,8 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     }
     // Security Cabin and Workmen Accommodation are enquiry-only again from 2026-12-10 (package unconfirmed).
     // The Compact Workforce Site package and the Standalone Sleeping Cabin are enquiry-only from their
-    // launch (owner, 2026-12-15).
-    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM", "POC-CWS", "POC-WA-G1", "POC-SSC"]);
+    // launch (owner, 2026-12-15), the Prefab Workmen Dining Hall from its launch (owner, 2026-12-17).
+    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual(["POC-SC-SECAB", "POC-CCR-CUSTOM", "POC-CWS", "POC-WA-G1", "POC-WDH", "POC-SSC"]);
   });
 
   it("names, sizes and builds come from the commerce record, and each card links to the model's existing page", () => {

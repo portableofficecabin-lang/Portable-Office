@@ -41,6 +41,8 @@ interface WorkmenSizeSelectorProps {
   areaNote?: string;
   /** The product the enquiry is recorded against; the selected size is sent with it. */
   product: { id: string; name: string };
+  /** The radio group's name, unique to the page's one selector. Workmen Accommodation keeps its original name. */
+  radioGroupName?: string;
   /** ProductGallery's product-level props (the images and their alts come from the selected size). */
   gallery: {
     productName: string;
@@ -74,7 +76,25 @@ interface WorkmenSizeSelectorProps {
  * Display only: no cart, checkout or payment. "Request a Site Quote" opens the site's enquiry form
  * (EnquiryModal), recorded against the product with the selected size as its design option, so the
  * admin Enquiries, Leads and CRM screens show which size was asked about.
+ *
+ * The Prefab Workmen Dining Hall (owner's page copy, 2026-12-17; workmenDiningHall.ts) uses the same
+ * selector for its two single-storey sizes. A size without `totalArea` is single-storey: in place of the
+ * G+1 rows (dimensions as the outside footprint, floors, area per floor and in total) it shows its
+ * dimensions, its floor area and the owner's layout sentence. Two sizes get two cards side by side at
+ * every width. Workmen Accommodation's six G+1 sizes render exactly as before.
  */
+
+/** Two sizes: two cards side by side at every width (about 45% of the column each, up to ~280 px). */
+const TWO_CARD_GRID = "grid grid-cols-2 gap-3";
+const TWO_CARD_IMAGE_SIZES = "(max-width: 1024px) 45vw, 280px";
+/* Six sizes since the owner's 120 × 24 ft copy (2026-12-16; five since the 90 × 24 ft copy of the same
+   day). One row of six only in the full-width column from 768 px, where a card is about 110 px wide or
+   more, enough for "120 × 24 ft" on one line; otherwise two rows of three (from 640 px, and in the
+   right-hand column beside the gallery from 1024 px, which is about 456 to 584 px wide), and three rows
+   of two on phones. */
+const SIX_CARD_GRID = "grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 lg:grid-cols-3";
+const SIX_CARD_IMAGE_SIZES = "(max-width: 640px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 15vw, 190px";
+
 export function WorkmenSizeSelector({
   sizes,
   defaultSizeId,
@@ -87,11 +107,13 @@ export function WorkmenSizeSelector({
   areaNote,
   product,
   gallery,
+  radioGroupName = "workmen-accommodation-size",
 }: WorkmenSizeSelectorProps) {
   const [selectedId, setSelectedId] = useState(defaultSizeId);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const selected = sizes.find((size) => size.id === selectedId) ?? sizes[0];
   if (!selected) return null;
+  const twoCards = sizes.length <= 2;
 
   return (
     <div className="grid gap-x-12 gap-y-6 lg:grid-cols-2" data-workmen-size-selector="">
@@ -100,12 +122,8 @@ export function WorkmenSizeSelector({
       {/* The size cards. Above the image on mobile; under the title, beside the gallery, on desktop. */}
       <fieldset className="m-0 min-w-0 border-0 p-0 lg:col-start-2 lg:row-start-2">
         <legend className="mb-3 text-sm font-semibold text-foreground">Choose a size</legend>
-        {/* Six sizes since the owner's 120 × 24 ft copy (2026-12-16; five since the 90 × 24 ft copy of the
-            same day). One row of six only in the full-width column from 768 px, where a card is about
-            110 px wide or more, enough for "120 × 24 ft" on one line; otherwise two rows of three (from
-            640 px, and in the right-hand column beside the gallery from 1024 px, which is about 456 to
-            584 px wide), and three rows of two on phones. */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6 lg:grid-cols-3">
+        {/* The card grid for the number of sizes (TWO_CARD_GRID / SIX_CARD_GRID above). */}
+        <div className={twoCards ? TWO_CARD_GRID : SIX_CARD_GRID}>
           {sizes.map((size) => {
             const isSelected = size.id === selected.id;
             const cardImage = size.images[0];
@@ -120,7 +138,7 @@ export function WorkmenSizeSelector({
               >
                 <input
                   type="radio"
-                  name="workmen-accommodation-size"
+                  name={radioGroupName}
                   value={size.id}
                   checked={isSelected}
                   onChange={() => setSelectedId(size.id)}
@@ -135,7 +153,7 @@ export function WorkmenSizeSelector({
                       src={cardImage}
                       alt=""
                       fill
-                      sizes="(max-width: 640px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 15vw, 190px"
+                      sizes={twoCards ? TWO_CARD_IMAGE_SIZES : SIX_CARD_IMAGE_SIZES}
                       className="object-cover"
                     />
                   </span>
@@ -145,8 +163,13 @@ export function WorkmenSizeSelector({
                     cardImage ? "" : "min-h-[5.5rem] justify-center text-center"
                   }`}
                 >
-                  <span className="text-sm font-semibold leading-tight text-foreground">{size.footprint}</span>{" "}
-                  <span className="text-sm font-medium leading-tight text-muted-foreground">{size.floors}</span>
+                  <span className="text-sm font-semibold leading-tight text-foreground">{size.footprint}</span>
+                  {size.floors && (
+                    <>
+                      {" "}
+                      <span className="text-sm font-medium leading-tight text-muted-foreground">{size.floors}</span>
+                    </>
+                  )}
                 </span>
                 {isSelected && (
                   <span
@@ -204,18 +227,42 @@ export function WorkmenSizeSelector({
               {selected.layout}
             </p>
           )}
-          <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
-            <dt className="text-muted-foreground">Dimensions</dt>
-            <dd className="font-medium text-foreground" data-selected-dimensions="">
-              {`${selected.footprint} (outside footprint)`}
-            </dd>
-            <dt className="text-muted-foreground">Floors</dt>
-            <dd className="font-medium text-foreground">{selected.configuration}</dd>
-            <dt className="text-muted-foreground">Floor area</dt>
-            <dd className="font-medium text-foreground" data-selected-area="">
-              {`${selected.areaPerFloor} per floor, ${selected.totalArea} in total (gross)`}
-            </dd>
-          </dl>
+          {selected.totalArea !== undefined ? (
+            /* A G+1 block (Workmen Accommodation). */
+            <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
+              <dt className="text-muted-foreground">Dimensions</dt>
+              <dd className="font-medium text-foreground" data-selected-dimensions="">
+                {`${selected.footprint} (outside footprint)`}
+              </dd>
+              <dt className="text-muted-foreground">Floors</dt>
+              <dd className="font-medium text-foreground">{selected.configuration}</dd>
+              <dt className="text-muted-foreground">Floor area</dt>
+              <dd className="font-medium text-foreground" data-selected-area="">
+                {`${selected.areaPerFloor} per floor, ${selected.totalArea} in total (gross)`}
+              </dd>
+            </dl>
+          ) : (
+            /* A single-storey size (Prefab Workmen Dining Hall): its dimensions, floor area and the owner's
+               layout sentence, as the owner's size table gives them. */
+            <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
+              <dt className="text-muted-foreground">Dimensions</dt>
+              <dd className="font-medium text-foreground" data-selected-dimensions="">
+                {selected.footprint}
+              </dd>
+              <dt className="text-muted-foreground">Floor area</dt>
+              <dd className="font-medium text-foreground" data-selected-area="">
+                {selected.areaPerFloor}
+              </dd>
+              {selected.layoutSummary && (
+                <>
+                  <dt className="text-muted-foreground">Layout</dt>
+                  <dd className="font-medium text-foreground" data-selected-layout="">
+                    {selected.layoutSummary}
+                  </dd>
+                </>
+              )}
+            </dl>
+          )}
           <div className="mt-4 rounded-lg bg-muted p-4" data-selected-price="">
             {selected.price !== undefined ? (
               <>

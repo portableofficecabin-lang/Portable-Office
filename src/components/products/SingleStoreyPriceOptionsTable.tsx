@@ -36,7 +36,7 @@ export function SingleStoreyPriceOptionsTable({ priceOptions }: { priceOptions: 
                 <span className="font-semibold">{optionLabel(option)}</span>
                 {option.layout && (
                   <span className="mt-0.5 block font-normal text-muted-foreground" data-suggested-layout={option.id}>
-                    Suggested layout: {option.layout}
+                    {priceOptions.layoutLabel ?? "Suggested layout"}: {option.layout}
                   </span>
                 )}
               </th>
