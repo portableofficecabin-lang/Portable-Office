@@ -121,12 +121,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "50": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "POC-CWS": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "compact-workforce-site": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
-  // 120 × 24 ft G+2 Labour Colony — the rear elevation (owner, 2026-12-16: "Rear + room now"). Must stay
-  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
-  // primary view. Never fed.
-  "51": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
-  "POC-LC-120G2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
-  "labour-colony-120x24-g2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
+  // 120 × 24 ft G+2 Labour Colony — the three-quarter view (owner, 2026-12-17: all five views, exteriors
+  // first; the rear elevation until then). Must stay identical to products.ts images[0] so the card, the
+  // product page and the OG image all show the same primary view. Never fed.
+  "51": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
+  "POC-LC-120G2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
+  "labour-colony-120x24-g2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
   // 40 × 10 ft Prefab Toilet & Shower Block — the long side with the men's and ladies' entrances. Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.

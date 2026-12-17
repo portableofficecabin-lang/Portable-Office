@@ -2467,7 +2467,7 @@ export const products: Product[] = [
     specifications: [
       { label: "Dimensions", value: "120 × 24 ft, G+2 (three storeys)" },
       { label: "Floor Area", value: "2,880 sq ft per floor · 8,640 sq ft total" },
-      { label: "Staircases & Walkways", value: "Three external steel staircases, one at each end and one in the middle, with covered walkways on both upper floors; final positions are confirmed on the project drawing" },
+      { label: "Staircases & Walkways", value: "Two external steel staircases, one at each end, with covered walkways on both upper floors; final positions are confirmed on the project drawing" },
       { label: "Ground Floor", value: "Sleeping rooms, or a dining area, stores and a supervisor’s office" },
       { label: "Rooms & Beds", value: "Room and bed counts are agreed when the layout is finalised" },
       { label: "Factory-Fitted", value: "Windows, doors, fans, lights and wiring" },
@@ -2479,21 +2479,25 @@ export const products: Product[] = [
     features: [
       "One three-storey Labour Colony block: 8,640 sq ft across three floors on a 2,880 sq ft building footprint",
       "Frame, columns and base designed for the three-storey configuration before fabrication",
-      "Three external steel staircases, one at each end and one in the middle, with covered walkways on both upper floors",
+      "Two external steel staircases, one at each end, with covered walkways on both upper floors",
       "Ground floor for sleeping rooms, or a dining area, stores and a supervisor’s office",
       "Windows, doors, fans, lights and wiring fitted at our factory",
       "Upper floors stacked by crane on site; the modules keep their lifting lugs for relocation",
       "Transport quoted for your site in the written site quotation",
     ],
-    // The owner chose "Rear + room now" (2026-12-16): the copy states three staircases (one at each end
-    // and one in the middle), but the front, three-quarter and aerial views show only the two end
-    // staircases, so this gallery is the rear elevation (the walkway side is hidden) and a sleeping room.
-    // Views with a centre staircase go in when the owner sends them. Both are AI-generated (ChatGPT
-    // gpt-image, signed C2PA in each original); each served file carries the IPTC digital source type in
-    // its XMP. No visible label (owner rule, 2026-12-15); alts in productImageCaptions.ts. The rear view
-    // is 3:1, so the gallery shows the images whole ("contain", productGalleryFit).
+    // All five of the owner's views (owner, 2026-12-17: "Add all 3, fix text"). The page launched with the
+    // rear view and the room only, because the first copy stated a third staircase in the middle that no
+    // exterior view shows; the copy now states two external staircases, one at each end, as every
+    // exterior view shows. Exteriors first (the three-quarter view is the primary image, so the card and
+    // OG image match images[0]), then the room. All are AI-generated (ChatGPT gpt-image, signed C2PA in
+    // each original); each served file carries the IPTC digital source type in its XMP. No visible label
+    // (owner rule, 2026-12-15); alts in productImageCaptions.ts. The front and rear views are 3:1 and the
+    // aerial 2:1, so the gallery shows the images whole ("contain", productGalleryFit).
     images: [
+      "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
+      "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-front.webp",
       "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
+      "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-aerial.webp",
       "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-room.webp",
     ],
     featured: false,

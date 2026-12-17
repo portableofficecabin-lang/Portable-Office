@@ -136,7 +136,7 @@ export const LabourColony120x24G2Content = () => {
         <div className="space-y-4 text-muted-foreground">
           <p>
             The frame, columns and base are designed for the three-storey configuration before fabrication. The proposed layout includes{" "}
-            <strong className={STRONG}>three external steel staircases</strong>, one at each end and one in the middle, with covered walkways on both upper floors. Final stair positions, access routes and room layouts are confirmed on the project drawing.
+            <strong className={STRONG}>two external steel staircases</strong>, one at each end, with covered walkways on both upper floors. Final stair positions, access routes and room layouts are confirmed on the project drawing.
           </p>
           <p>
             The ground floor can be configured for sleeping rooms or can incorporate a dining area, stores and a supervisor’s office. Room and bed counts are agreed when the layout is finalised.
