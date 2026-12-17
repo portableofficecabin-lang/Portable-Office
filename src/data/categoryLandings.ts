@@ -492,6 +492,9 @@ export const CATEGORY_LINKS: Record<string, CategoryLinks> = {
 
 /** "one model" / "5 models" */
 const countWord = (n: number, noun: string) => `${n === 1 ? "one" : n} ${noun}${n === 1 ? "" : "s"}`;
+/** "A", "A and B", "A, B and C": a list in running text. */
+const andList = (items: readonly string[]) =>
+  items.length <= 2 ? items.join(" and ") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
 function deliveryFaq(f: CategoryFacts, noun: string): Faq {
   return {
@@ -996,7 +999,7 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
       const quotedSentence =
         quoted.length === 0
           ? ""
-          : `${quoted.map((m) => m.name).join(" and ")} ${quoted.length === 1 ? "is" : "are"} supplied on ` +
+          : `${andList(quoted.map((m) => m.name))} ${quoted.length === 1 ? "is" : "are"} supplied on ` +
             // The size is in the name and the Size column (owner's 60 × 24 ft page copy, 2026-12-13).
             "enquiry: the room and bed layout, fittings and installation are confirmed in a written quotation. ";
       return [

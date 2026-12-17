@@ -5,7 +5,9 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
-import { getCommerce } from "@/data/productCommerce";
+import { FloorArea } from "@/components/products/LabourColony120x24G2Content";
+import { getCommerce, isPurchasable } from "@/data/productCommerce";
+import { getProductById, getProductDetailPath } from "@/data/products";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import labourColonyAerial from "@/assets/products/labour-colony-aerial.png";
 import labourColonyCamp from "@/assets/products/labour-colony-camp.webp";
@@ -17,6 +19,34 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 const LABOUR_COLONY_ID = "40";
 // Single source of truth for the customer price — same figure the buy box shows.
 const listedPrice = formatINR(sellPrice(getCommerce(LABOUR_COLONY_ID)!.basePrice));
+
+/**
+ * "Labour Colony Sizes" (owner, 2026-12-16, with the 120 × 24 ft G+2 listing copy): the 80 × 24 ft G+2
+ * configuration this page sells, and the 120 × 24 ft G+2 block, which has its own enquiry-only listing
+ * (id 51). No row shows a price: this page's one ₹ figure stays the 80 ft block's fixed price above, and
+ * the 120 ft row points to its listing "for pricing" (no second ₹ figure on a Merchant-fed page). The
+ * 120 ft wording is the owner's, word for word ("proposed" kept, owner 2026-12-16).
+ */
+const LARGE_BLOCK = getProductById("51");
+const sizeRows = [
+  {
+    id: "80x24-g2",
+    size: "80 × 24 ft, G+2",
+    floorArea: "1,920 sq ft per floor · 5,760 sq ft total",
+    purpose: isPurchasable(LABOUR_COLONY_ID)
+      ? "The configuration listed on this page, available to buy online."
+      : "The configuration listed on this page.",
+    listing: undefined,
+  },
+  {
+    id: "120x24-g2",
+    size: "120 × 24 ft, G+2",
+    floorArea: "2,880 sq ft per floor · 8,640 sq ft total",
+    purpose:
+      "Our largest proposed three-storey Labour Colony block, designed for projects that need to house a large workforce on a compact footprint.",
+    listing: LARGE_BLOCK ? { href: getProductDetailPath(LARGE_BLOCK), text: "View the dedicated listing for pricing." } : undefined,
+  },
+] as const;
 
 const materialRows = [
   ["Economy EPS Panel", "Budget-friendly", "Short-term projects (3–5 years)"],
@@ -132,6 +162,46 @@ export function LabourColonyContent() {
           </table>
         </div>
         <p className="text-sm text-muted-foreground mt-3">* The listed configuration has a fixed all-inclusive price and can be ordered online. Custom capacities, materials, and fit-out levels are priced separately — contact us for a tailored proposal.</p>
+      </section>
+
+      {/* Sizes (owner, 2026-12-16). No price in this table; on phones each row stacks, so nothing scrolls sideways. */}
+      <section id="labour-colony-sizes" aria-labelledby="labour-colony-sizes-heading">
+        <h2 id="labour-colony-sizes-heading" className="text-2xl font-bold text-foreground mb-6">Labour Colony Sizes</h2>
+        <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
+          <table className="w-full text-left text-sm sm:text-base">
+            <caption className="sr-only">Labour Colony sizes: floor area and what each size is for</caption>
+            <thead className="hidden sm:table-header-group">
+              <tr className="border-b border-border">
+                <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Size</th>
+                <th scope="col" className="py-3 px-4 font-semibold text-foreground">Floor area</th>
+                <th scope="col" className="py-3 pl-4 font-semibold text-foreground">What it is for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sizeRows.map((row) => (
+                <tr key={row.id} data-size-row={row.id} className="block border-b border-border/60 py-4 last:border-b-0 sm:table-row sm:py-0">
+                  <th scope="row" className="block font-semibold text-foreground sm:table-cell sm:py-4 sm:pr-4 sm:align-top sm:whitespace-nowrap">
+                    {row.size}
+                  </th>
+                  <td className="block mt-1 text-foreground sm:table-cell sm:mt-0 sm:py-4 sm:px-4 sm:align-top">
+                    <FloorArea text={row.floorArea} />
+                  </td>
+                  <td className="block mt-1 text-muted-foreground sm:table-cell sm:mt-0 sm:py-4 sm:pl-4 sm:align-top">
+                    {row.purpose}
+                    {row.listing && (
+                      <>
+                        {" "}
+                        <Link href={row.listing.href} className="font-medium text-accent hover:underline">
+                          {row.listing.text}
+                        </Link>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* Types of Labour Colonies */}

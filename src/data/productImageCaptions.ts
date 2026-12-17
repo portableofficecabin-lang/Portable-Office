@@ -211,6 +211,16 @@ export const productImageAltText: Record<string, string> = {
     "Rear wall of a two-storey prefabricated sleeping block, with grey wall panels in a dark steel frame, six grilled windows on each floor and an external steel staircase at one end; a single-storey unit stands beyond each end",
   "compact-workforce-site-front.webp":
     "Ground-level view of a glazed dining unit with tables inside, a two-storey sleeping block with an upper-floor walkway behind it and a washroom unit with louvred vents, linked by a paved path",
+  // 120 × 24 ft G+2 Labour Colony (id 51, POC-LC-120G2): the owner's "Rear + room now" choice (2026-12-16),
+  // the rear elevation and a sleeping room. Both are AI-generated (ChatGPT gpt-image, signed C2PA in each
+  // original, created 2026-12-16); each served file carries the IPTC digital source type
+  // "trainedAlgorithmicMedia" in its XMP. No visible label (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible; no
+  // alt states a size or calls the view a photograph.
+  "labour-colony-120x24-g2-rear.webp":
+    "Rear wall of a three-storey prefabricated block in white wall panels within a dark steel frame, with a row of grilled windows on each floor and an external steel staircase at each end",
+  "labour-colony-120x24-g2-room.webp":
+    "Sleeping room with two steel double bunks, folded blankets, a grilled sliding window, a grey steel locker and a tube light on the panelled ceiling",
   // 40 × 10 ft Prefab Toilet & Shower Block (id 53, POC-PTSB-4010): the gallery, in the order the owner chose
   // ("Use all 3", 2026-12-17). All three are AI-generated (ChatGPT gpt-image, signed C2PA in each original,
   // created 2026-12-17); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
@@ -533,6 +543,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "standalone-sleeping-cabin": "contain",
   // The owner's three views are 16:9 and 2:1; "cover" would trim the buildings' ends in the 4:3 frame.
   "compact-workforce-site": "contain",
+  // The rear elevation is 3:1 and the room 16:9; "cover" would trim the block's ends in the 4:3 frame.
+  "labour-colony-120x24-g2": "contain",
   // The owner's three views are 3:1 and 2:1; "cover" would trim the block's two entrances in the 4:3 frame.
   "prefab-toilet-shower-block-40x10": "contain",
 };
