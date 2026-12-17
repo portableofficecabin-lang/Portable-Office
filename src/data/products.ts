@@ -2501,6 +2501,71 @@ export const products: Product[] = [
   },
   {
     /*
+     * PREFAB WORKMEN DINING HALL (owner's page copy and images, 2026-12-17). A mess room for construction
+     * and industrial crews in two sizes, a 20 × 10 ft cabin and a 40 × 12 ft hall, with fixed bench
+     * seating, a serving counter and handwash provision. ENQUIRY-ONLY ("Request a Site Quote"), so
+     * productCommerce.ts has priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed
+     * item). The owner's copy sets both GST-inclusive base prices; they are page content only
+     * (quoteOnlyPriceOptions.ts), shown in the size selector (workmenDiningHall.ts). No price is stored
+     * here. Filed under Portable Cabins like the Standalone Sleeping Cabin, and grouped with it under
+     * Worker Accommodation in the portable cabin range (portableCabinRange.ts). Id 52: 51 is the
+     * 120 × 24 ft G+2 Labour Colony (#483). Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "52",
+    sku: "POC-WDH",
+    name: "Prefab Workmen Dining Hall",
+    slug: "prefab-workmen-dining-hall",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A dedicated mess room for construction and industrial crews, with fixed bench seating, a serving counter, and handwash provision. Choose a 20 × 10 ft cabin for a smaller crew or a 40 × 12 ft hall for larger meal sittings.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A prefab mess room for construction and industrial crews, with fixed bench seating, a serving counter and handwash provision, in a 20 × 10 ft cabin or a 40 × 12 ft hall, supplied on enquiry.",
+    // Only what the owner's copy states. "Dimensions" in the first label: the page's "Size:" line shows
+    // the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "20 × 10 ft or 40 × 12 ft" },
+      { label: "Floor Area", value: "200 sq ft (20 × 10 ft) or 480 sq ft (40 × 12 ft)" },
+      { label: "Layout (20 × 10 ft)", value: "Two bench tables, a serving counter at one end, and one handwash point near the entrance" },
+      { label: "Layout (40 × 12 ft)", value: "Four bench tables with a central aisle, a longer serving counter with a hatch, and two handwash points" },
+      { label: "Structure", value: "Factory-built mild steel frame, insulated sandwich panels and a sloped sheet roof" },
+      { label: "Seating & Counter", value: "Fixed bench seating and a laminated serving counter" },
+      { label: "Finishes", value: "Washable floor and lower-wall finishes" },
+      { label: "Handwash", value: "Handwash fittings with taps, basins and trapped drainage to a common outlet" },
+      { label: "Electrical", value: "Lights, fans, sockets and an MCB distribution board" },
+      { label: "Windows", value: "Mesh-screened windows" },
+      { label: "Cooking Equipment", value: "Not included: your site team or caterer arranges cooking equipment separately" },
+      { label: "Delivery & Connections", value: "Transport, unloading and placement, and site water and drain connections are quoted separately" },
+    ],
+    features: [
+      "20 × 10 ft cabin for a smaller crew or 40 × 12 ft hall for larger meal sittings",
+      "Fixed bench seating, a serving counter and handwash provision in both sizes",
+      "Factory-built mild steel frame, insulated sandwich panels and a sloped sheet roof",
+      "Laminated serving counter, and washable floor and lower-wall finishes",
+      "Handwash fittings with taps, basins and trapped drainage to a common outlet",
+      "Lights, fans, sockets, an MCB distribution board and mesh-screened windows",
+      "The 40 × 12 ft model’s serving hatch allows meals to pass directly to the counter",
+      "Designed to stand beside your existing food preparation area",
+    ],
+    // The 40 × 12 ft hall's views, which the size selector shows for that size (selected on load), in the
+    // owner's order "exterior first, then its interior" (2026-12-17): three-quarter exterior, entrance
+    // end, top view, interior. The 20 × 10 ft cabin's interior view is in workmenDiningHall.ts. Shown with
+    // alt text and no visible caption or label (owner); alts in productImageCaptions.ts. They are 16:9,
+    // 3:2 and 3:1, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
+      "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-entrance.webp",
+      "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-top.webp",
+      "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-interior.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * 40 × 10 FT PREFAB TOILET & SHOWER BLOCK (owner's page copy and images, 2026-12-17). One 400 sq ft
      * washroom block with separate men's and ladies' sections, each with its own entrance at the opposite
      * end and a full-height partition between them, in a toilet-only or a toilet-plus-shower layout.

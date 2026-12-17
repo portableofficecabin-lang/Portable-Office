@@ -125,7 +125,8 @@ describe("Workmen Accommodation size selector", () => {
     expect(primaryImageFor(product)).toBe(first.images[0]);
     // The server and the client start from the same size (no hydration mismatch).
     expect(selectorSource).toContain("useState(defaultSizeId)");
-    expect(viewSource).toContain("defaultSizeId={WORKMEN_DEFAULT_SIZE_ID}");
+    expect(viewSource).toContain("? { sizes: workmenSizeViews, defaultSizeId: WORKMEN_DEFAULT_SIZE_ID, radioGroupName: undefined }");
+    expect(viewSource).toContain("defaultSizeId={sizeSelector.defaultSizeId}");
   });
 
   it("is shown only on the Workmen Accommodation page, and only while it is enquiry-only", () => {
@@ -136,7 +137,7 @@ describe("Workmen Accommodation size selector", () => {
     // A purchasable SKU gets no price options, so no selector: its page shows its one fixed price.
     expect(workmenSizeOptions({ sku: SKU, priceOptions: quoteOnlyPriceOptions(SKU, true), galleryImages: [] })).toBeUndefined();
     expect(viewSource).toContain("const workmenSizeViews: WorkmenSizeView[] | undefined = workmenSizeOptions({");
-    expect(viewSource).toMatch(/\{workmenSizeViews && priceOptions \? \(\s*<WorkmenSizeSelector/);
+    expect(viewSource).toMatch(/\{sizeSelector && priceOptions \? \(\s*<WorkmenSizeSelector/);
   });
 
   it("makes each card one control: a radio button inside its label, image included", () => {
@@ -150,7 +151,9 @@ describe("Workmen Accommodation size selector", () => {
     expect(card).toContain("{size.floors}");
     expect(card).toContain("data-size-card={size.id}");
     // One group, so the arrow keys move between sizes.
-    expect(selectorSource.match(/name="workmen-accommodation-size"/g)?.length).toBe(1);
+    expect(selectorSource.match(/name=\{radioGroupName\}/g)?.length).toBe(1);
+    // Workmen Accommodation passes no name, so its group keeps its original name.
+    expect(selectorSource).toContain('radioGroupName = "workmen-accommodation-size",');
     expect(selectorSource).toContain("<legend");
   });
 
@@ -164,8 +167,14 @@ describe("Workmen Accommodation size selector", () => {
     expect(selectorSource).toContain("{`${selected.areaPerFloor} per floor, ${selected.totalArea} in total (gross)`}");
     // A confirmed price, then the owner's note directly below it; a size without one says "Request a Site Quote".
     expect(selectorSource).toMatch(
-      /selected\.price !== undefined \? \(\s*<>\s*<p[^>]*>Base price including GST<\/p>\s*<p[^>]*>\{selected\.price\}<\/p>\s*<p[^>]*>\{priceNote\}<\/p>/,
+      /selected\.price !== undefined \? \(\s*<>\s*<p[^>]*>\{priceLabel\}<\/p>\s*<p[^>]*>\{selected\.price\}<\/p>\s*<p[^>]*>\{priceNote\}<\/p>/,
     );
+    // Workmen Accommodation's words unless a product sets its own (priceOptions.priceLabel / sizeLegend).
+    expect(selectorSource).toContain('priceLabel = "Base price including GST",');
+    expect(selectorSource).toContain('sizeLegend = "Choose a size",');
+    expect(selectorSource).toMatch(/<legend[^>]*>\{sizeLegend\}<\/legend>/);
+    expect(quoteOnlyPriceOptions("POC-WA-G1", false)?.priceLabel).toBeUndefined();
+    expect(quoteOnlyPriceOptions("POC-WA-G1", false)?.sizeLegend).toBeUndefined();
     expect(selectorSource).toMatch(/\) : \(\s*<>\s*<p[^>]*>Price<\/p>\s*<p[^>]*>Request a Site Quote<\/p>/);
     // "Request a Site Quote" for every size, sending the selected size with the enquiry.
     expect(selectorSource).toContain("aria-label={`Request a Site Quote for the ${selected.label}`}");
