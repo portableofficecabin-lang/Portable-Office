@@ -1,13 +1,13 @@
 import { formatINR, GST_PERCENT_LABEL, sellPrice } from "@/lib/pricing/gst";
 
 /**
- * OWNER-APPROVED PACKAGE PRICE FOR A QUOTE-ONLY PACKAGE.
+ * OWNER-APPROVED PACKAGE PRICE FOR A QUOTE-ONLY PACKAGE OR SINGLE LISTED BLOCK.
  *
  * A quote-only product page normally shows "Contact us for pricing" where a purchasable product shows
  * its price (ProductDetailServer.tsx). For a SKU listed here, that block instead shows ONE
- * GST-inclusive base package price, followed by what the package covers and what is quoted separately,
- * in the owner's words (QuoteOnlyPackagePriceBox.tsx). The product's own copy repeats the same figure in
- * its "Package price and scope" section, read from this record, so the two can never differ.
+ * GST-inclusive price (a package total, or the listed price of one block), followed by what it covers
+ * and what is quoted separately, in the owner's words (QuoteOnlyPackagePriceBox.tsx). The product's own
+ * copy repeats the same figure in its price section, read from this record, so the two can never differ.
  *
  * DISPLAY ONLY. Nothing here makes the product purchasable: no Add to Cart, no cart or checkout line,
  * no JSON-LD offer and no Merchant feed item. Those still follow the commerce record
@@ -45,6 +45,22 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The base package covers the three buildings, including their specified internal wiring, plumbing and fittings.",
     quotedSeparately:
       "Foundations, water tanks, septic or sewer connections, external water, drainage and power connections, kitchen appliances, loose furniture, transport, unloading and installation are quoted separately.",
+  },
+  /*
+   * 120 × 24 ft G+2 Labour Colony (id 51). Owner's listing copy, 2026-12-16: one three-storey block on
+   * its own page, enquiry-only with "Request a Site Quote". The owner approved the separate listing and
+   * its price the same day ("Approve both"): "The listed price is ₹67,24,820 including 18% GST for the
+   * specified block." Only that GST-inclusive figure is published; the owner's price breakdown stays off
+   * the page. The written site quotation confirms the rest, in the owner's words below.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹67,24,820 including 18% GST exactly.
+   */
+  "POC-LC-120G2": {
+    label: "Listed price",
+    basePrice: 5_699_000,
+    covers: "The listed price is for the specified block.",
+    quotedSeparately:
+      "Your written site quotation confirms the room and bed count, fittings, base drawing, installation scope, crane and stacking requirements, and transport charges.",
   },
 };
 

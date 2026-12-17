@@ -121,6 +121,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "50": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "POC-CWS": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "compact-workforce-site": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
+  // 120 × 24 ft G+2 Labour Colony — the rear elevation (owner, 2026-12-16: "Rear + room now"). Must stay
+  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "51": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
+  "POC-LC-120G2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
+  "labour-colony-120x24-g2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",
