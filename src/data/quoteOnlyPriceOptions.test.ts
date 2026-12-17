@@ -42,10 +42,11 @@ const NOTE =
   "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.";
 
 describe("quote-only price options", () => {
-  it("are set for Workmen Accommodation, the Standalone Sleeping Cabin and the Prefab Workmen Dining Hall only", () => {
-    // The Standalone Sleeping Cabin's options: owner's page copy, 2026-12-15 (standaloneSleepingCabin.test.ts).
-    // The Prefab Workmen Dining Hall's: owner's page copy, 2026-12-17 (prefabWorkmenDiningHall.test.ts).
-    expect(skusWithQuoteOnlyPriceOptions()).toEqual([SKU, "POC-SSC", "POC-WDH"]);
+  it("are set for Workmen Accommodation", () => {
+    // Other enquiry-only pages have options too (the Standalone Sleeping Cabin and the Prefab Workmen Dining
+    // Hall so far); each page's own test guards its options, and quoteOnlyDisplayRules.test.ts holds every
+    // SKU here to the enquiry-only rule, so a new page never has to edit this list (2026-12-17).
+    expect(skusWithQuoteOnlyPriceOptions()).toContain(SKU);
   });
 
   it("show the owner's options: the 40 × 24 ft without a price, then five with their approved GST-inclusive base prices", () => {

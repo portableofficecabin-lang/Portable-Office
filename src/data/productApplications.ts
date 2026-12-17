@@ -56,7 +56,7 @@ const productApplicationsBySlug: Record<string, string> = {
   // cabins…") misdescribed the shop cabin.
   "portable-shop-cabin": "Retail shops, kiosks and ticket counters",
   // Owner's page copy (2026-12-15): the Portable Cabins line would misdescribe a sleeping cabin.
-  "standalone-sleeping-cabin": "Sleeping rooms for small crews at construction sites, farms, pumping stations and other project locations",
+  "standalone-sleeping-cabin": "Furnished sleeping space for small crews on site",
   // Owner's page copy (2026-12-17): the Portable Cabins line would misdescribe a dining hall.
   "prefab-workmen-dining-hall": "Mess rooms for construction and industrial crews",
   // Owner's page copy (2026-12-17): the toilet category's line (public events, exhibitions, parks, highways)
@@ -65,6 +65,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-17): the cargo category's line (warehousing, logistics) would misdescribe a
   // staffed tool room with an issue counter; this one is drawn from the copy.
   "tool-crib-issue-counter-container": "Tool rooms for factory maintenance teams and construction sites, for issuing, returning and securing tools",
+  // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a driver waiting and dispatch room; this one is drawn from the copy.
+  "driver-rest-dispatch-cabin": "Driver waiting and dispatch rooms for warehouses, transport yards, depots and freight terminals",
   // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins…) would
   // misdescribe a training cabin; this one is drawn from the copy.
   "site-induction-training-cabin": "New-worker inductions, contractor briefings, toolbox talks and refresher training",

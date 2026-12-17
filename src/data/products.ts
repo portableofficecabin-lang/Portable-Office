@@ -2315,58 +2315,71 @@ export const products: Product[] = [
   },
   {
     /*
-     * STANDALONE SLEEPING CABIN (owner's page copy and images, 2026-12-15). A single-room sleeping
-     * cabin in two sizes, 20 × 10 ft (4–6 people) and 30 × 10 ft (6–8 people) with optional bunks.
-     * ENQUIRY-ONLY: the owner chose "Request a Site Quote" to start with, so productCommerce.ts has
-     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved
-     * showing both GST-inclusive base prices as page content only (quoteOnlyPriceOptions.ts); no price is
-     * stored here. Filed under Portable Cabins like the 40ft Bunkhouse and the Labour Hutments, and
-     * grouped with them under Worker Accommodation in the portable cabin range (portableCabinRange.ts).
-     * Appended last, so every existing product keeps its position in the array.
+     * STANDALONE WORKMEN SLEEPING CABIN (owner's page copy and images, 2026-12-15; rewritten by the
+     * owner's copy of 2026-12-17). A furnished, single-room sleeping cabin in two sizes, 20 × 10 ft for six
+     * people and 30 × 10 ft for eight, each sold with its furnishing package (steel bunk beds, mattresses,
+     * lockers and basic electrical fittings). ENQUIRY-ONLY: productCommerce.ts has priceConfirmed false (no
+     * Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved one GST-inclusive furnished
+     * price per size as page content only (quoteOnlyPriceOptions.ts); no price is stored here. The page
+     * shows them in the size selector (standaloneSleepingCabinSizes.ts). Filed under Portable Cabins like
+     * the 40ft Bunkhouse and the Labour Hutments, and grouped with them under Worker Accommodation in the
+     * portable cabin range (portableCabinRange.ts). The slug is unchanged since #478, so the URL stays.
      */
     id: "49",
     sku: "POC-SSC",
-    name: "Standalone Sleeping Cabin",
+    // The owner's page title (2026-12-17).
+    name: "Standalone Workmen Sleeping Cabin",
     slug: "standalone-sleeping-cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
     // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
     description:
-      "A single-room, insulated sleeping cabin for small crews at construction sites, farms, pumping stations and other project locations. Choose the 20 × 10 ft model for 4–6 people or the 30 × 10 ft model for 6–8 people. Bunk and locker layouts can be quoted to suit your crew.",
+      "A furnished, single-room cabin for small crews that need sleeping space on site. Choose the 20 × 10 ft cabin for six people or the 30 × 10 ft cabin for eight people. Both sizes include steel bunk beds, mattresses, individual lockers, and basic electrical fittings.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
-      "A single-room, insulated sleeping cabin in two sizes: 20 × 10 ft for 4–6 people or 30 × 10 ft for 6–8 people with optional bunks, supplied on enquiry. Bunks and lockers are quoted separately.",
+      "A furnished, single-room sleeping cabin in two sizes: 20 × 10 ft for six people or 30 × 10 ft for eight, with steel bunk beds, mattresses, individual lockers and basic electrical fittings. Supplied on enquiry.",
     // Only what the owner's copy states. "Dimensions" in the first label: the page's "Size:" line shows
     // the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec).
     specifications: [
       { label: "Dimensions", value: "20 × 10 ft or 30 × 10 ft" },
       { label: "Floor Area", value: "200 sq ft (20 × 10 ft) or 300 sq ft (30 × 10 ft)" },
-      { label: "Sleeps with Optional Bunks", value: "4–6 people (20 × 10 ft) or 6–8 people (30 × 10 ft)" },
-      { label: "Layout", value: "One sleeping room; bunk and locker layouts are quoted to suit your crew" },
-      { label: "Frame", value: "MS frame" },
+      { label: "Sleeps", value: "6 people (20 × 10 ft) or 8 people (30 × 10 ft)" },
+      {
+        label: "Furnishings (20 × 10 ft)",
+        value: "3 two-tier steel bunk beds, 6 mattresses, 6 steel lockers, 1 wall-mounted folding table and 1 hook per berth",
+      },
+      {
+        label: "Furnishings (30 × 10 ft)",
+        value: "4 two-tier steel bunk beds, 8 mattresses, 8 steel lockers, 1 folding table with 2 stools and 1 hook per berth",
+      },
+      { label: "Bunks & Lockers", value: "Fitted at the factory; each locker has a hasp for a personal padlock" },
+      { label: "Layout", value: "One sleeping room" },
+      { label: "Frame", value: "Mild steel frame" },
       { label: "Walls", value: "Insulated sandwich panels" },
       { label: "Roof", value: "Sloped sheet roof" },
-      { label: "Floor", value: "Cement board with a vinyl finish" },
-      { label: "Door", value: "Lockable steel door" },
-      { label: "Windows", value: "Mesh-screened windows" },
-      { label: "Electrical", value: "Fan, LED lights, sockets and an MCB distribution board" },
-      { label: "Bunks & Lockers", value: "Optional and quoted separately; they can be fitted at the factory" },
-      { label: "Toilet", value: "Not included: use existing site washrooms or request a separate portable toilet cabin" },
-      { label: "Delivery & Placement", value: "Transport, unloading, placement and any base preparation are confirmed separately for your site" },
+      { label: "Floor", value: "Vinyl flooring over cement board" },
+      { label: "Door", value: "Lockable steel entrance door" },
+      { label: "Windows", value: "Mesh-screened windows on both long walls for cross-ventilation" },
+      { label: "Electrical", value: "Fan, LED lights, sockets and an MCB distribution board, fitted at the factory" },
+      { label: "Toilet", value: "Not included: a separate toilet unit can be quoted if needed" },
+      { label: "Delivery & Placement", value: "Transport and placement are quoted separately for your site" },
     ],
     features: [
-      "20 × 10 ft model for 4–6 people or 30 × 10 ft model for 6–8 people with optional bunks",
-      "A single sleeping room for small crews at construction sites, farms, pumping stations and other project locations",
-      "MS frame, insulated sandwich-panel walls, a sloped sheet roof and a cement-board floor with a vinyl finish",
-      "Lockable steel door, mesh-screened windows, a fan, LED lights, sockets and an MCB distribution board as standard",
-      "The 30 × 10 ft cabin adds a third bay for another bunk or a small table",
-      "Bunks and lockers are quoted separately and can be fitted at the factory",
-      "Transport, unloading, placement and any base preparation are confirmed for your site",
+      "20 × 10 ft cabin for six people or 30 × 10 ft cabin for eight people",
+      "Furnished: steel bunk beds, mattresses, individual lockers and basic electrical fittings in both sizes",
+      "Steel bunks and lockers fitted at the factory; each locker has a hasp for a personal padlock",
+      "Mild steel frame, insulated sandwich panels, a sloped sheet roof and vinyl flooring over cement board",
+      "Lockable steel entrance door and mesh-screened windows on both long walls for cross-ventilation",
+      "Fan, LED lights, sockets and an MCB distribution board fitted at the factory",
+      "Transport and placement are quoted separately for your site",
     ],
-    // The owner's image order (2026-12-15): front corner, full side, bunk-and-locker interior. The owner's
-    // fourth view (floor plans) was not supplied. All three are AI-generated (ChatGPT gpt-image, signed
-    // C2PA in each original); each served file carries the IPTC digital source type in its XMP. Shown one
-    // at a time with alt text and no visible caption or label (owner); alts in productImageCaptions.ts.
-    // The images are 2:1, so the gallery shows them whole ("contain", productGalleryFit).
+    // The 20 × 10 ft cabin's views, in the owner's order: front corner, full side, bunk-and-locker interior
+    // (the owner's 2026-12-17 copy: "Front corner → full side → bunk-and-locker interior → floor plan"; no
+    // floor plan was supplied). They are the size selector's default size, so they are also the card,
+    // og:image and JSON-LD image. The 30 × 10 ft cabin's views are in standaloneSleepingCabinSizes.ts.
+    // All AI-generated (ChatGPT gpt-image, signed C2PA in each original); each served file carries the
+    // IPTC digital source type in its XMP. No visible caption or label (owner); alts in
+    // productImageCaptions.ts.
     images: [
       "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
       "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-side.webp",
@@ -2467,7 +2480,7 @@ export const products: Product[] = [
     specifications: [
       { label: "Dimensions", value: "120 × 24 ft, G+2 (three storeys)" },
       { label: "Floor Area", value: "2,880 sq ft per floor · 8,640 sq ft total" },
-      { label: "Staircases & Walkways", value: "Three external steel staircases, one at each end and one in the middle, with covered walkways on both upper floors; final positions are confirmed on the project drawing" },
+      { label: "Staircases & Walkways", value: "Two external steel staircases, one at each end, with covered walkways on both upper floors; final positions are confirmed on the project drawing" },
       { label: "Ground Floor", value: "Sleeping rooms, or a dining area, stores and a supervisor’s office" },
       { label: "Rooms & Beds", value: "Room and bed counts are agreed when the layout is finalised" },
       { label: "Factory-Fitted", value: "Windows, doors, fans, lights and wiring" },
@@ -2479,21 +2492,25 @@ export const products: Product[] = [
     features: [
       "One three-storey Labour Colony block: 8,640 sq ft across three floors on a 2,880 sq ft building footprint",
       "Frame, columns and base designed for the three-storey configuration before fabrication",
-      "Three external steel staircases, one at each end and one in the middle, with covered walkways on both upper floors",
+      "Two external steel staircases, one at each end, with covered walkways on both upper floors",
       "Ground floor for sleeping rooms, or a dining area, stores and a supervisor’s office",
       "Windows, doors, fans, lights and wiring fitted at our factory",
       "Upper floors stacked by crane on site; the modules keep their lifting lugs for relocation",
       "Transport quoted for your site in the written site quotation",
     ],
-    // The owner chose "Rear + room now" (2026-12-16): the copy states three staircases (one at each end
-    // and one in the middle), but the front, three-quarter and aerial views show only the two end
-    // staircases, so this gallery is the rear elevation (the walkway side is hidden) and a sleeping room.
-    // Views with a centre staircase go in when the owner sends them. Both are AI-generated (ChatGPT
-    // gpt-image, signed C2PA in each original); each served file carries the IPTC digital source type in
-    // its XMP. No visible label (owner rule, 2026-12-15); alts in productImageCaptions.ts. The rear view
-    // is 3:1, so the gallery shows the images whole ("contain", productGalleryFit).
+    // All five of the owner's views (owner, 2026-12-17: "Add all 3, fix text"). The page launched with the
+    // rear view and the room only, because the first copy stated a third staircase in the middle that no
+    // exterior view shows; the copy now states two external staircases, one at each end, as every
+    // exterior view shows. Exteriors first (the three-quarter view is the primary image, so the card and
+    // OG image match images[0]), then the room. All are AI-generated (ChatGPT gpt-image, signed C2PA in
+    // each original); each served file carries the IPTC digital source type in its XMP. No visible label
+    // (owner rule, 2026-12-15); alts in productImageCaptions.ts. The front and rear views are 3:1 and the
+    // aerial 2:1, so the gallery shows the images whole ("contain", productGalleryFit).
     images: [
+      "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
+      "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-front.webp",
       "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
+      "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-aerial.webp",
       "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-room.webp",
     ],
     featured: false,
@@ -2696,6 +2713,69 @@ export const products: Product[] = [
   },
   {
     /*
+     * DRIVER REST & DISPATCH CABIN (owner's page copy and images, 2026-12-17). A 20 × 10 ft insulated
+     * cabin (200 sq ft inside) that combines a driver waiting room, a separate dispatch room and a shaded
+     * outdoor bench, for warehouses, transport yards, depots and freight terminals. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner approved showing ONE GST-inclusive ex-works price as page content
+     * only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under Portable Cabins, so it joins
+     * Office & Site in the portable cabin range (portableCabinRange.ts). Id 56: 54 is the Tool Crib &
+     * Issue Counter Container and 55 the Site Induction & Training Cabin, each on its own unmerged branch.
+     * Appended last, so every existing product keeps its position in the array.
+     */
+    id: "56",
+    sku: "POC-DRDC-2010",
+    name: "Driver Rest & Dispatch Cabin",
+    slug: "driver-rest-dispatch-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft insulated cabin with a driver waiting room, a separate dispatch room and a shaded outdoor bench, supplied on enquiry.",
+    // Only what the owner's copy states; no price. "Dimensions" in the first label: the page's "Size:" line
+    // shows the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq ft inside, plus a shaded outdoor bench" },
+      { label: "Driver Waiting Room", value: "Bench seating along two walls, a charging shelf with sockets and USB points, fans, a water-cooler connection point and a notice board for bay assignments and dispatch updates" },
+      { label: "Dispatch Room", value: "An internal sliding window to the waiting room for paperwork and keys, a second window facing the yard for gate passes and signed challans, and a desk, document rack and lockable cupboard on the clerk’s side" },
+      { label: "Outdoor Waiting", value: "A roof extension along the long wall covers a fixed steel bench" },
+      { label: "Structure", value: "Mild-steel frame, insulated sandwich panels and a sloped sheet roof" },
+      { label: "Electrical", value: "Arrives wired with lights, fans, sockets and an MCB distribution board" },
+      { label: "Site Layout", value: "The final site layout confirms the position of the entrance, yard-facing window and outdoor bench" },
+      { label: "Included in the Price", value: "The cabin and the specified dispatch fit-out, including bench seating, charging points, dispatch counter, service windows, fans and shaded outdoor bench (ex-works)" },
+      { label: "Quoted Separately", value: "Transport, unloading, placement and the external water connection for the cooler" },
+    ],
+    features: [
+      "20 × 10 ft insulated cabin with 200 sq ft inside, plus a shaded outdoor bench",
+      "Driver waiting room with bench seating along two walls",
+      "Charging shelf with sockets and USB points, fans, a water-cooler connection point and a notice board",
+      "Separate dispatch room with a desk, document rack and lockable cupboard",
+      "Internal sliding window for paperwork and keys, and a yard-facing window for gate passes and signed challans",
+      "Roof extension along the long wall covering a fixed steel bench",
+      "Mild-steel frame, insulated sandwich panels and a sloped sheet roof, wired with lights, fans, sockets and an MCB distribution board",
+    ],
+    // The owner's three views (2026-12-17), in the order the owner chose ("All 3: order 3, 1, 2"): the
+    // outside from a front corner, the waiting room inside, and the end door straight on. The copy also
+    // asks for a dimensioned floor plan; none was supplied, so the gallery has three views. No original of
+    // these views is on record, so the files are served exactly as the owner dropped them, with no source
+    // claimed either way. No visible label, caption or gallery note (owner rule, 2026-12-15); alts in
+    // productImageCaptions.ts. The owner kept the copy as written although the views show no outdoor bench,
+    // no partition between the waiting room and the desk, and seating on one wall, so the alts name only
+    // what is visible. They are 16:9, 2:1 and 3:2, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-interior.webp",
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-entrance.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * SITE INDUCTION & TRAINING CABIN (owner's page copy and images, 2026-12-17). A 30 × 12 ft insulated
      * training cabin (360 sq ft gross) with a PPE demonstration area, loose classroom seating and a
      * trainer's station, for new-worker inductions, contractor briefings, toolbox talks and refresher
@@ -2705,8 +2785,9 @@ export const products: Product[] = [
      * seat count is not published: the written quotation confirms it for the customer's batch size and
      * layout. Filed under Portable Cabins, so it also joins Office & Site in the portable cabin range
      * (portableCabinRange.ts). Id 55 follows 52 (the Prefab Workmen Dining Hall), 53 (the 40 × 10 ft Prefab
-     * Toilet & Shower Block) and 54 (the Tool Crib & Issue Counter Container). Appended last, so every
-     * existing product keeps its position in the array.
+     * Toilet & Shower Block), 54 (the Tool Crib & Issue Counter Container) and 56 (the Driver Rest &
+     * Dispatch Cabin, which went live first and so sits before it). Appended last, so every existing
+     * product keeps its position in the array.
      */
     id: "55",
     sku: "POC-SITC-3012",

@@ -37,12 +37,18 @@ export interface QuoteOnlyPriceOption {
   /** The id of the option's own section on the product page; its table row links there. */
   sectionId?: string;
   /**
-   * How many people the option sleeps, as the owner words it, e.g. "4–6 people". Shown only in the
-   * single-storey table (every option has `floors: 1`), in a "Sleeps with optional bunks" column.
+   * How many people the option sleeps, as the owner words it, e.g. "6 people". Shown only in the
+   * single-storey table (every option has `floors: 1`), in a "Sleeps" column.
    */
   sleeps?: string;
   /** The owner's suggested layout for the option. Shown only in the single-storey table, last column. */
   layout?: string;
+  /**
+   * The furnishings the option's price includes, as the owner lists them, e.g. "3 two-tier steel bunk
+   * beds". Shown only in the single-storey table, in a "Furnishings included" column, and as a list in
+   * the size selector's selected-size panel.
+   */
+  furnishings?: readonly string[];
 }
 
 export interface QuoteOnlyPriceOptions {
@@ -65,8 +71,9 @@ export interface QuoteOnlyPriceOptions {
   layoutLabel?: string;
   /**
    * The price column's heading in the single-storey table and the label over the selected size's price in
-   * the size selector; "Base price including GST" when left out (Workmen Accommodation, Standalone Sleeping
-   * Cabin). The Prefab Workmen Dining Hall's copy heads its column "Base price incl. 18% GST".
+   * the size selector; "Base price including GST" when left out (Workmen Accommodation). The Prefab Workmen
+   * Dining Hall's copy heads its column "Base price incl. 18% GST"; the Standalone Workmen Sleeping Cabin's
+   * prices a furnished cabin, not a base building: "Price incl. 18% GST".
    */
   priceLabel?: string;
   /** The size selector's heading over its cards; "Choose a size" when left out. */
@@ -137,17 +144,47 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
    * of the draft's "subject to approval". What the price covers and leaves out is the owner's wording too.
    * Single-storey (floors 1), so QuoteOnlyPriceOptionsTable shows the owner's columns, not the G+1 ones.
    *
-   * Prices: ₹1,69,920 and ₹2,54,880 including GST, stored ex-GST (₹1,44,000 and ₹2,16,000, whole rupees,
-   * ₹720 per sq ft before GST). No section ids: the page has one size table and one quote button.
+   * Prices then: ₹1,69,920 and ₹2,54,880 including GST for the cabin alone (live from #478).
+   *
+   * Owner's page copy, 2026-12-17 ("Standalone Workmen Sleeping Cabin"): both sizes are now FURNISHED
+   * packages, "Sizes and furnished prices" (size, floor area, sleeps, furnishings included, price incl.
+   * 18% GST), with "Request a Site Quote" and the note "Prices cover the furnished cabin. Transport and
+   * placement are quoted separately for your site." The owner approved one furnished price per size the
+   * same day (AskUserQuestion "Approve both"), replacing the cabin-only figures, including the 30 × 10 ft
+   * reduction: 20 × 10 ft ₹1,99,420 (6 people) and 30 × 10 ft ₹2,53,700 (8 people), stored ex-GST as
+   * ₹1,69,000 and ₹2,15,000 (whole rupees; sellPrice() gives exactly the owner's figures). The two sizes
+   * are the options of the page's size selector (standaloneSleepingCabinSizes.ts), which shows the
+   * selected size's furnishings and price with the note directly below it; the same table is the
+   * "Compare sizes" block under it. `includes` is the owner's introduction and `quotedSeparately` the
+   * owner's "Delivery and site setup" sentence, word for word. Display only, enquiry-only.
    */
   "POC-SSC": {
     options: [
-      { id: "20x10", lengthFt: 20, widthFt: 10, floors: 1, floorsLabel: "", basePrice: 144_000, sleeps: "4–6 people", layout: "Two or three double bunks for a small crew" },
-      { id: "30x10", lengthFt: 30, widthFt: 10, floors: 1, floorsLabel: "", basePrice: 216_000, sleeps: "6–8 people", layout: "Three or four double bunks, or a six-person layout with space for a small table" },
+      {
+        id: "20x10",
+        lengthFt: 20,
+        widthFt: 10,
+        floors: 1,
+        floorsLabel: "",
+        basePrice: 169_000,
+        sleeps: "6 people",
+        furnishings: ["3 two-tier steel bunk beds", "6 mattresses", "6 steel lockers", "1 wall-mounted folding table", "1 hook per berth"],
+      },
+      {
+        id: "30x10",
+        lengthFt: 30,
+        widthFt: 10,
+        floors: 1,
+        floorsLabel: "",
+        basePrice: 215_000,
+        sleeps: "8 people",
+        furnishings: ["4 two-tier steel bunk beds", "8 mattresses", "8 steel lockers", "1 folding table with 2 stools", "1 hook per berth"],
+      },
     ],
-    priceNote: "Ex-works base price including GST. Bunks and lockers are quoted separately.",
-    includes: "Each base price covers the cabin and its standard electrical fittings.",
-    quotedSeparately: "Sanitation, civil base work, transport and on-site placement are outside the base price.",
+    priceNote: "Prices cover the furnished cabin. Transport and placement are quoted separately for your site.",
+    includes: "Both sizes include steel bunk beds, mattresses, individual lockers, and basic electrical fittings.",
+    quotedSeparately: "Where the site needs toilets or cooking facilities, those can be arranged separately.",
+    priceLabel: "Price incl. 18% GST",
   },
   /*
    * Prefab Workmen Dining Hall (id 52). Owner's page copy, 2026-12-17: a "Choose your size" table (size,

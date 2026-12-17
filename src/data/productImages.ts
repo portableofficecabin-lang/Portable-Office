@@ -121,12 +121,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "50": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "POC-CWS": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "compact-workforce-site": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
-  // 120 × 24 ft G+2 Labour Colony — the rear elevation (owner, 2026-12-16: "Rear + room now"). Must stay
-  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
-  // primary view. Never fed.
-  "51": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
-  "POC-LC-120G2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
-  "labour-colony-120x24-g2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
+  // 120 × 24 ft G+2 Labour Colony — the three-quarter view (owner, 2026-12-17: all five views, exteriors
+  // first; the rear elevation until then). Must stay identical to products.ts images[0] so the card, the
+  // product page and the OG image all show the same primary view. Never fed.
+  "51": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
+  "POC-LC-120G2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
+  "labour-colony-120x24-g2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
   // Prefab Workmen Dining Hall — the 40 × 12 ft hall's three-quarter exterior. Must stay identical to
   // products.ts images[0] so the card, the product page and the OG image all show the same primary view.
   // Never fed.
@@ -145,6 +145,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "54": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
   "POC-TCIC-2008": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
   "tool-crib-issue-counter-container": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
+  // Driver Rest & Dispatch Cabin — the outside from a front corner (owner, 2026-12-17: "All 3: order 3,
+  // 1, 2"). Must stay identical to products.ts images[0] so the card, the product page and the OG image
+  // all show the same primary view. Never fed.
+  "56": "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
+  "POC-DRDC-2010": "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
+  "driver-rest-dispatch-cabin": "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
   // Site Induction & Training Cabin — the interior with seating facing the display wall (owner, 2026-12-17:
   // "All 4: order 1, 4, 3, 2"). Must stay identical to products.ts images[0] so the card, the product page
   // and the OG image all show the same primary view. Never fed.

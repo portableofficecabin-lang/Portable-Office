@@ -478,10 +478,11 @@ export const WorkmenAccommodationContent = () => {
       {/* ── Owner's 90 × 24 ft copy, 2026-12-16: the block for length-constrained sites, between the 80 and
           100 ft options. The owner's copy as written (the figures computed from the size table); its
           "best suited for" line, from the owner's table row, is here, as for the 40 and 80 × 24 ft blocks,
-          and its two FAQs are in the FAQ list below, after the 80 × 24 ft ones. The copy states a
-          staircase at each end, so the owner chose (2026-12-16) the three-quarter view that shows both,
-          then the sleeping room. The images are AI-generated and carry no visible label (owner); their
-          alts are in productImageCaptions.ts. ── */}
+          and its two FAQs are in the FAQ list below, after the 80 × 24 ft ones. Owner, 2026-12-17: every
+          image of the owner's drop is shown, and the floor-layout text says "an external steel staircase
+          at one end", as those views show; the three-quarter view with a staircase at each end stays.
+          The images are AI-generated and carry no visible label (owner); their alts are in
+          productImageCaptions.ts. ── */}
       <section id="workmen-accommodation-90x24-g1" aria-labelledby="workmen-accommodation-90x24-g1-heading">
         <h2 id="workmen-accommodation-90x24-g1-heading" className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">
           90 × 24 ft G+1 Workmen Accommodation for Length-Constrained Sites
@@ -500,16 +501,25 @@ export const WorkmenAccommodationContent = () => {
           </p>
         </div>
         <SizePrice blockId="90x24-g1" />
-        <div className="grid sm:grid-cols-2 gap-4 mt-6">
-          {/* 16:9, as supplied, so neither staircase is cropped from the three-quarter view. */}
-          {BLOCK_90X24_SECTION_IMAGES.map((src) => (
+        {/* Each image at its supplied shape, so no staircase or block end is cropped: the front and rear
+            views are 2:1, the other three 16:9. From 768 px the two 2:1 views share the first row and
+            the three 16:9 views the second; from 640 px, two columns with the room view across both;
+            stacked on phones. */}
+        <div className="grid sm:grid-cols-2 md:grid-cols-6 gap-4 mt-6">
+          {BLOCK_90X24_SECTION_IMAGES.map((src, i) => (
             <OptimizedImage
               key={src}
               src={src}
               alt={getImageAltText(src) ?? ""}
-              className="rounded-xl"
-              aspectRatio="video"
-              sizes="(max-width: 640px) 100vw, 50vw"
+              className={i < 2 ? "rounded-xl md:col-span-3" : i === BLOCK_90X24_SECTION_IMAGES.length - 1 ? "rounded-xl sm:col-span-2" : "rounded-xl md:col-span-2"}
+              aspectRatio={i < 2 ? "2/1" : "16/9"}
+              sizes={
+                i < 2
+                  ? "(max-width: 640px) 100vw, 50vw"
+                  : i === BLOCK_90X24_SECTION_IMAGES.length - 1
+                    ? "(max-width: 768px) 100vw, 33vw"
+                    : "(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+              }
             />
           ))}
         </div>
@@ -518,7 +528,7 @@ export const WorkmenAccommodationContent = () => {
           Floor layout
         </h3>
         <p className="text-muted-foreground">
-          Upper-floor sleeping rooms open onto a covered walkway, with an external steel staircase at each end. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.
+          Upper-floor sleeping rooms open onto a covered walkway, with an external steel staircase at one end. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.
         </p>
 
         <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
@@ -611,10 +621,10 @@ export const WorkmenAccommodationContent = () => {
       {/* ── Owner's 120 × 24 ft copy, 2026-12-16: the block for long, narrow sites, after the 100 ft option.
           The owner's copy as written (the figures computed from the size table); its "best suited for"
           line, from the owner's table row, is here, as for the 40, 80 and 90 × 24 ft blocks, and its two
-          FAQs are in the FAQ list below, after the 100 × 24 ft ones. The copy states three staircases (one
-          at each end and one in the centre); the owner's front and three-quarter views show only the two
-          end ones, so the owner chose (2026-12-16) the rear view and the sleeping room. The images are
-          AI-generated and carry no visible label (owner); their alts are in productImageCaptions.ts. ── */}
+          FAQs are in the FAQ list below, after the 100 × 24 ft ones. Owner, 2026-12-17: all four images of
+          the owner's drop are shown, and the copy keeps its three staircases (one at each end and one in
+          the centre) as written. The images are AI-generated and carry no visible label (owner); their
+          alts are in productImageCaptions.ts. ── */}
       <section id="workmen-accommodation-120x24-g1" aria-labelledby="workmen-accommodation-120x24-g1-heading">
         <h2 id="workmen-accommodation-120x24-g1-heading" className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">
           120 × 24 ft G+1 Workmen Accommodation for Long, Narrow Sites
@@ -635,20 +645,23 @@ export const WorkmenAccommodationContent = () => {
           </p>
         </div>
         <SizePrice blockId="120x24-g1" />
-        {/* The rear view is 3:1 and the room 16:9, both as supplied (a crop would cut the ends of the block
-            or the room's door). Side by side from 640 px, with the columns in the same 27:16 proportion so
-            both images are the same height; stacked on phones. */}
-        <div className="grid gap-4 mt-6 sm:grid-cols-[minmax(0,27fr)_minmax(0,16fr)]">
-          {BLOCK_120X24_SECTION_IMAGES.map((src, i) => (
-            <OptimizedImage
-              key={src}
-              src={src}
-              alt={getImageAltText(src) ?? ""}
-              className="rounded-xl"
-              aspectRatio={i === 0 ? "3/1" : "16/9"}
-              sizes={i === 0 ? "(max-width: 640px) 100vw, (max-width: 1280px) 63vw, 770px" : "(max-width: 640px) 100vw, (max-width: 1280px) 37vw, 460px"}
-            />
-          ))}
+        {/* Each image at its supplied shape, so no staircase or block end is cropped: the front view (2:1)
+            across the full width, the three-quarter view and the room (both 16:9) side by side from
+            640 px, then the rear view (3:1) across the full width; stacked on phones. */}
+        <div className="grid sm:grid-cols-2 gap-4 mt-6">
+          {BLOCK_120X24_SECTION_IMAGES.map((src, i) => {
+            const fullWidth = i === 0 || i === BLOCK_120X24_SECTION_IMAGES.length - 1;
+            return (
+              <OptimizedImage
+                key={src}
+                src={src}
+                alt={getImageAltText(src) ?? ""}
+                className={fullWidth ? "rounded-xl sm:col-span-2" : "rounded-xl"}
+                aspectRatio={i === 0 ? "2/1" : fullWidth ? "3/1" : "16/9"}
+                sizes={fullWidth ? "(max-width: 1280px) 100vw, 1280px" : "(max-width: 640px) 100vw, 50vw"}
+              />
+            );
+          })}
         </div>
 
         <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
