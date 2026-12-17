@@ -135,19 +135,30 @@ export const productImageAltText: Record<string, string> = {
   "workmen-accommodation-100x24-g1-corridor.webp":
     "Upper-floor corridor inside a prefab accommodation block, with sliding windows on the left and open sleeping rooms with steel bunk beds on the right",
   // 90 × 24 ft G+1 section of the same page (owner's 90 × 24 ft copy, 2026-12-16; images listed in
-  // workmenAccommodationSizes.ts BLOCK_90X24_SECTION_IMAGES). Both AI-generated (ChatGPT, signed C2PA in
-  // each original); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
-  // its XMP. Same rule as the other sizes: no label, no card entry, each alt names only what is visible
-  // (no size claim) and never calls it a photograph.
+  // workmenAccommodationSizes.ts BLOCK_90X24_SECTION_IMAGES; all five of the owner's images since
+  // 2026-12-17). All AI-generated (ChatGPT, signed C2PA in each original); each served file carries the
+  // IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as the other sizes: no label,
+  // no card entry, each alt names only what is visible (no size claim) and never calls it a photograph.
+  "workmen-accommodation-90x24-g1-front.webp":
+    "Front of a two-storey prefab accommodation block, with white wall panels in a dark steel frame, a door and a barred window for each room on both floors, an upper walkway with steel railings along the full length and an external steel staircase with yellow treads at the right end",
+  "workmen-accommodation-90x24-g1-rear.webp":
+    "Rear wall of a long two-storey prefab accommodation block, with white wall panels in a dark steel frame, a row of nine barred windows on each floor and a sloped sheet roof, on a concrete base",
+  "workmen-accommodation-90x24-g1-front-corner.webp":
+    "Long two-storey prefab accommodation block seen from a front corner, with white wall panels, a door and a barred window for each room on both floors, a covered upper walkway with dark steel railings and an external steel staircase with yellow treads at the near end, on a concrete base",
   "workmen-accommodation-90x24-g1-three-quarter.webp":
     "Two-storey prefab accommodation block seen from a front corner, with white insulated wall panels, a door and a window for each room on both floors, an upper walkway with dark steel railings along the long side and an external steel staircase at each end",
   "workmen-accommodation-90x24-g1-room.webp":
     "Sleeping room inside a prefab accommodation block, with two steel bunk beds, a steel locker, a door, a barred sliding window and a ceiling light",
   // 120 × 24 ft G+1 section of the same page (owner's 120 × 24 ft copy, 2026-12-16; images listed in
-  // workmenAccommodationSizes.ts BLOCK_120X24_SECTION_IMAGES). Both AI-generated (ChatGPT, signed C2PA in
-  // each original); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
-  // its XMP. Same rule as the other sizes: no label, no card entry, each alt names only what is visible
-  // (no size claim, no staircase count) and never calls it a photograph.
+  // workmenAccommodationSizes.ts BLOCK_120X24_SECTION_IMAGES; all four of the owner's images since
+  // 2026-12-17). All AI-generated (ChatGPT, signed C2PA in each original); each served file carries the
+  // IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as the other sizes: no label,
+  // no card entry, each alt names only what is visible (no size claim, no staircase count) and never
+  // calls it a photograph.
+  "workmen-accommodation-120x24-g1-front.webp":
+    "Front of a long two-storey prefab accommodation block, with sage-green wall panels in a dark steel frame, cream doors and barred windows on both floors, a covered upper walkway with steel railings along the full length and an external steel staircase with yellow treads at each end",
+  "workmen-accommodation-120x24-g1-three-quarter.webp":
+    "Long two-storey prefab accommodation block seen from a front corner, with sage-green wall panels, cream doors and barred windows on both floors, a covered upper walkway with dark steel railings, an external steel staircase at each end and a sloped sheet roof, on a concrete base",
   "workmen-accommodation-120x24-g1-rear.webp":
     "Rear wall of a long two-storey prefab accommodation block, with sage-green wall panels, a row of barred windows with cream frames on each floor and a sloped sheet roof, on a concrete base",
   "workmen-accommodation-120x24-g1-room.webp":
@@ -239,9 +250,10 @@ export const productImageAltText: Record<string, string> = {
     "Rear wall of a three-storey prefabricated block in white wall panels within a dark steel frame, with a row of grilled windows on each floor and an external steel staircase at each end",
   "labour-colony-120x24-g2-room.webp":
     "Sleeping room with two steel double bunks, folded blankets, a grilled sliding window, a grey steel locker and a tube light on the panelled ceiling",
-  // Prefab Workmen Dining Hall (id 52, POC-WDH): both sizes' views (owner, 2026-12-17). The 20 × 10 ft
-  // interior is AI-generated (ChatGPT gpt-image, signed C2PA in the original, created 2026-12-17) and its
-  // served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. No original of
+  // Prefab Workmen Dining Hall (id 52, POC-WDH): both sizes' views (owner, 2026-12-17). The four 20 × 10 ft
+  // views (three exteriors added later the same day, then the interior) are AI-generated (ChatGPT
+  // gpt-image, signed C2PA in each original, created 2026-12-17), and each served file carries the IPTC
+  // digital source type "trainedAlgorithmicMedia" in its XMP. No original of
   // the four 40 × 12 ft views is on record, so their files are served as the owner dropped them, with no
   // source claimed either way. The owner asked for no overlaid labels, so none is in CONCEPT_VIEW_IMAGES
   // or CARD_IMAGE_DISCLOSURE. Each alt names only what is visible and never calls the view a photograph.
@@ -255,6 +267,12 @@ export const productImageAltText: Record<string, string> = {
     "Top-down view of a long prefab dining hall with a profiled sheet roof, three grilled windows along one side and steel steps at one end, on a gravel yard",
   "prefab-workmen-dining-hall-40x12-interior.webp":
     "Inside a long prefab dining hall: wood-finish bench tables on both sides of a central aisle, a stainless-steel serving counter across the far end, a steel handwash trough with two taps beside the door, ceiling fans and tube lights",
+  "prefab-workmen-dining-hall-20x10-three-quarter.webp":
+    "Small prefab dining cabin seen from a front corner, with sage-green profiled-sheet walls in a dark steel frame, two grilled sliding windows along the side and a charcoal steel door at the end above a concrete step, on concrete blocks",
+  "prefab-workmen-dining-hall-20x10-entrance.webp":
+    "Entrance end of a small prefab dining cabin: a charcoal steel door with a lever handle between sage-green profiled-sheet panels in a dark steel frame, above a concrete step",
+  "prefab-workmen-dining-hall-20x10-rear.webp":
+    "Plain rear end wall of a small prefab dining cabin, with sage-green profiled-sheet panels in a dark steel frame under the roof overhang, on concrete blocks",
   "prefab-workmen-dining-hall-20x10-interior.webp":
     "Inside a small prefab dining cabin: two wood-finish tables with fixed benches along one wall, a stainless-steel counter at the far end, a wall-mounted steel handwash basin beside the door, grilled sliding windows and a ceiling fan",
   // 40 × 10 ft Prefab Toilet & Shower Block (id 53, POC-PTSB-4010): the gallery, in the order the owner chose
