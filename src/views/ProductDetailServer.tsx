@@ -103,6 +103,7 @@ import { ConstructionIndividualBuildingContent } from "@/components/products/Con
 import { ContainerCafeRestaurantContent } from "@/components/products/ContainerCafeRestaurantContent";
 import { StandaloneSleepingCabinContent } from "@/components/products/StandaloneSleepingCabinContent";
 import { CompactWorkforceSiteContent } from "@/components/products/CompactWorkforceSiteContent";
+import { LabourColony120x24G2Content } from "@/components/products/LabourColony120x24G2Content";
 import { PrefabWorkmenDiningHallContent } from "@/components/products/PrefabWorkmenDiningHallContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -682,8 +683,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           />
         </div>
       ) : packagePrice ? (
-        /* QUOTE-ONLY PACKAGE with an owner-approved package price (quoteOnlyPackagePrices.ts; today only
-           the Compact Workforce Site): one GST-inclusive base package price and, in the owner's words,
+        /* QUOTE-ONLY PACKAGE OR BLOCK with an owner-approved price (quoteOnlyPackagePrices.ts; today the
+           Compact Workforce Site and the 120 × 24 ft G+2 Labour Colony): one GST-inclusive price and, in the owner's words,
            what it covers and what is quoted separately. Display only: no Add to Cart, no JSON-LD offer,
            no Merchant feed item; the page's own copy holds the "Request a Site Quote" button. */
         <QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />
@@ -1018,6 +1019,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "standalone-sleeping-cabin" && <div className="mt-16"><StandaloneSleepingCabinContent /></div>}
           {/* Owner's page copy, 2026-12-15 (enquiry-only package; its price is also in the price box above). */}
           {slug === "compact-workforce-site" && <div className="mt-16"><CompactWorkforceSiteContent /></div>}
+          {/* Owner's listing copy, 2026-12-16 (enquiry-only block; its listed price is also in the price box above). */}
+          {slug === "labour-colony-120x24-g2" && <div className="mt-16"><LabourColony120x24G2Content /></div>}
           {/* Owner's page copy, 2026-12-17 (enquiry-only; its sizes and prices are in the size selector above). */}
           {slug === "prefab-workmen-dining-hall" && <div className="mt-16"><PrefabWorkmenDiningHallContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —

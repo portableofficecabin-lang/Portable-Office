@@ -2438,6 +2438,69 @@ export const products: Product[] = [
   },
   {
     /*
+     * 120 × 24 FT G+2 LABOUR COLONY (owner's listing copy and images, 2026-12-16). One engineered
+     * three-storey block on its own page: 2,880 sq ft per floor, 8,640 sq ft across the three floors.
+     * A separate listing from the Labour Colony (id 40), whose page names this size in its size table
+     * without a price and keeps its own 80 × 24 ft G+2 Merchant offer. ENQUIRY-ONLY: productCommerce.ts
+     * has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed
+     * item). The owner approved showing ONE GST-inclusive listed price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. Filed under G+1 Workmen Accommodation with
+     * the Labour Colony, so it also joins Worker Accommodation in the portable cabin range
+     * (portableCabinRange.ts). The owner's copy uses "Labour Colony" and "G+2" throughout and names no
+     * city, wind, seismic, certification or lifespan claim. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "51",
+    sku: "POC-LC-120G2",
+    name: "120 × 24 ft G+2 Labour Colony",
+    slug: "labour-colony-120x24-g2",
+    category: "G+1 Workmen Accommodation",
+    categorySlug: "g1-workmen-accommodation",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "The 120 × 24 ft G+2 is our largest proposed three-storey Labour Colony block. It provides 8,640 sq ft across three floors on a 2,880 sq ft building footprint. It suits projects such as metro depots, ports, refineries and township developments where workforce accommodation must fit alongside plant, storage and other site operations.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "One engineered three-storey Labour Colony block for sites with limited ground space and a large workforce: 8,640 sq ft across three floors on a 2,880 sq ft footprint, supplied on enquiry.",
+    // Only what the owner's copy states. "Dimensions" in the first label: the page's "Size:" line shows
+    // the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "120 × 24 ft, G+2 (three storeys)" },
+      { label: "Floor Area", value: "2,880 sq ft per floor · 8,640 sq ft total" },
+      { label: "Staircases & Walkways", value: "Three external steel staircases, one at each end and one in the middle, with covered walkways on both upper floors; final positions are confirmed on the project drawing" },
+      { label: "Ground Floor", value: "Sleeping rooms, or a dining area, stores and a supervisor’s office" },
+      { label: "Rooms & Beds", value: "Room and bed counts are agreed when the layout is finalised" },
+      { label: "Factory-Fitted", value: "Windows, doors, fans, lights and wiring" },
+      { label: "Installation", value: "Ground-floor modules on the prepared base, two upper floors stacked by crane, staircases and walkways fitted last" },
+      { label: "Relocation", value: "Modules keep their lifting lugs for dismantling and relocation to another site" },
+      { label: "Ground Needed", value: "An indicative level strip of about 125 × 28 ft for initial planning, plus room for stair access, crane setup and lifting" },
+      { label: "Site Quotation", value: "Confirms the room and bed count, fittings, base drawing, installation scope, crane and stacking requirements, and transport charges" },
+    ],
+    features: [
+      "One three-storey Labour Colony block: 8,640 sq ft across three floors on a 2,880 sq ft building footprint",
+      "Frame, columns and base designed for the three-storey configuration before fabrication",
+      "Three external steel staircases, one at each end and one in the middle, with covered walkways on both upper floors",
+      "Ground floor for sleeping rooms, or a dining area, stores and a supervisor’s office",
+      "Windows, doors, fans, lights and wiring fitted at our factory",
+      "Upper floors stacked by crane on site; the modules keep their lifting lugs for relocation",
+      "Transport quoted for your site in the written site quotation",
+    ],
+    // The owner chose "Rear + room now" (2026-12-16): the copy states three staircases (one at each end
+    // and one in the middle), but the front, three-quarter and aerial views show only the two end
+    // staircases, so this gallery is the rear elevation (the walkway side is hidden) and a sleeping room.
+    // Views with a centre staircase go in when the owner sends them. Both are AI-generated (ChatGPT
+    // gpt-image, signed C2PA in each original); each served file carries the IPTC digital source type in
+    // its XMP. No visible label (owner rule, 2026-12-15); alts in productImageCaptions.ts. The rear view
+    // is 3:1, so the gallery shows the images whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-rear.webp",
+      "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-room.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * PREFAB WORKMEN DINING HALL (owner's page copy and images, 2026-12-17). A mess room for construction
      * and industrial crews in two sizes, a 20 × 10 ft cabin and a 40 × 12 ft hall, with fixed bench
      * seating, a serving counter and handwash provision. ENQUIRY-ONLY ("Request a Site Quote"), so
@@ -2445,8 +2508,8 @@ export const products: Product[] = [
      * item). The owner's copy sets both GST-inclusive base prices; they are page content only
      * (quoteOnlyPriceOptions.ts), shown in the size selector (workmenDiningHall.ts). No price is stored
      * here. Filed under Portable Cabins like the Standalone Sleeping Cabin, and grouped with it under
-     * Worker Accommodation in the portable cabin range (portableCabinRange.ts). Id 52, not 51: 51 is the
-     * 120 × 24 ft G+2 Labour Colony on its own unmerged branch. Appended last, so every existing product
+     * Worker Accommodation in the portable cabin range (portableCabinRange.ts). Id 52: 51 is the
+     * 120 × 24 ft G+2 Labour Colony (#483). Appended last, so every existing product
      * keeps its position in the array.
      */
     id: "52",

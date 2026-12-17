@@ -999,6 +999,32 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only package from launch (owner, 2026-12-15). The package price is display-only page content (quoteOnlyPackagePrices.ts); foundations, external services, transport, unloading and installation are quoted per site.",
   },
   {
+    /* 120 × 24 FT G+2 LABOUR COLONY (owner's listing copy, 2026-12-16) — one three-storey block on its own
+     * page, ENQUIRY-ONLY with "Request a Site Quote". A separate listing from the Labour Colony (id 40,
+     * POC-LC-PREFAB), whose 80 × 24 ft G+2 Merchant offer is untouched. kind "custom" and priceConfirmed
+     * false make isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant
+     * feed item. "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch
+     * window and the shipping-terms modal) and the sheet-steel grade row: freight for G+1-and-above units
+     * is unconfirmed (owner, 2026-12-10), and the owner's copy quotes transport for each site and states no
+     * steel grade. basePrice is 0 so no figure here can ever be charged. The owner approved (2026-12-16)
+     * showing ONE GST-inclusive listed price as page content only (quoteOnlyPackagePrices.ts). feedTitle
+     * is the page <title> (this SKU is never fed) and must stay byte-identical to productSEO "51".title;
+     * no brand suffix, within the 65 characters the site inventory allows. */
+    id: "51", sku: "POC-LC-120G2", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "120 × 24 ft G+2 Labour Colony",
+    feedTitle: "120 × 24 ft G+2 Labour Colony for Sites with Limited Ground Space",
+    size: "120 × 24 ft, G+2 (three-storey)",
+    material: "Prefabricated modules",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Large crews on tight plots",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    // The page's "Range" chip reads this (the SKU is never fed): "Labour Colony", not the G+1 category
+    // name, because the owner's note asks for "Labour Colony" and "G+2" throughout the listing.
+    productType: "Labour Colony",
+    note: "Enquiry-only listing from launch (owner, 2026-12-16). The listed price is display-only page content (quoteOnlyPackagePrices.ts); the room and bed count, fittings, base drawing, installation, crane and stacking, and transport are confirmed in the written site quotation.",
+  },
+  {
     /* PREFAB WORKMEN DINING HALL (owner's page copy, 2026-12-17) — ENQUIRY-ONLY. The owner's copy asks for
      * "Request a Site Quote", so priceConfirmed is false and isPurchasable() and feedEligible() are false:
      * no Add to Cart, no JSON-LD Offer and no Merchant feed item. basePrice is 0 so no figure here can ever
@@ -1008,7 +1034,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * hall is 40 ft long and 12 ft wide, whose freight is unconfirmed, owner 2026-12-10) and the
      * protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and must stay
      * byte-identical to productSEO "52".title; no brand suffix, within the 65 characters the site
-     * inventory allows. Id 52: 51 is the 120 × 24 ft G+2 Labour Colony on its own unmerged branch. */
+     * inventory allows. Id 52: 51 is the 120 × 24 ft G+2 Labour Colony (#483). */
     id: "52", sku: "POC-WDH", basePrice: 0, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Prefab Workmen Dining Hall",
     feedTitle: "Prefab Workmen Dining Hall: 20 × 10 ft and 40 × 12 ft",

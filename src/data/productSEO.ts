@@ -388,6 +388,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Bring sleeping rooms, dining and washrooms together in three prefabricated buildings planned around one site layout. The package suits projects setting up accommodation for their first crew, with the building positions, pedestrian routes and utility connections planned before delivery.",
     keywords: "compact workforce site, workforce site package, workforce accommodation package, site accommodation package, sleeping block dining and washroom package, three-building workforce site, accommodation for a first crew",
   },
+  /* 120 × 24 ft G+2 Labour Colony (id 51) — enquiry-only listing (owner's copy, 2026-12-16). `description`
+   * is the visible introduction in products.ts, word for word, as the meta and JSON-LD description, like
+   * the other owner-written enquiry pages. Every keyword names the 120 ft size, so the page claims only
+   * its own size and leaves "labour colony", "prefab labour colony" and the 80 ft G+2 to the Labour Colony
+   * page (id 40), which links here from its size table (no keyword cannibalisation, owner rule
+   * 2026-11-05). `title` is the owner's heading and must stay byte-identical to productCommerce
+   * "51".feedTitle, which is what renders (no brand suffix, 64 characters). */
+  "51": {
+    title: "120 × 24 ft G+2 Labour Colony for Sites with Limited Ground Space",
+    h1: "120 × 24 ft G+2 Labour Colony",
+    description: "The 120 × 24 ft G+2 is our largest proposed three-storey Labour Colony block. It provides 8,640 sq ft across three floors on a 2,880 sq ft building footprint. It suits projects such as metro depots, ports, refineries and township developments where workforce accommodation must fit alongside plant, storage and other site operations.",
+    keywords: "120 × 24 ft G+2 labour colony, 120 x 24 ft G+2 labour colony, 120 ft G+2 labour colony, 120 ft three-storey labour colony block, 120 ft labour colony block",
+  },
   /* Prefab Workmen Dining Hall (id 52) — enquiry-only (owner's page copy, 2026-12-17). `description` is
    * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
    * page targets "dining hall" or "mess room"; the Compact Workforce Site sells its dining unit only as
