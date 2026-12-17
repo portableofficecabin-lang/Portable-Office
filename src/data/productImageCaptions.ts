@@ -185,20 +185,32 @@ export const productImageAltText: Record<string, string> = {
     "Sleeping area inside a prefab bunkhouse cabin, with double steel bunks along one wall, grilled sliding windows and doors along the other and a pitched panelled ceiling",
   "portable-cabin-40ft-bunkhouse-view-roof.webp":
     "Top-down view of a long prefab cabin's pitched roof in blue-grey profiled sheet, standing on a gravel yard",
-  // Standalone Sleeping Cabin (id 49, POC-SSC): the gallery, in the owner's order (2026-12-15). All three
-  // are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each served
-  // file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked for
-  // alt text and no visible caption, so they are not in CONCEPT_VIEW_IMAGES and have no
+  // Standalone Workmen Sleeping Cabin (id 49, POC-SSC): the gallery, in the owner's order (2026-12-15). All
+  // three are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each
+  // served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked
+  // for alt text and no visible caption, so they are not in CONCEPT_VIEW_IMAGES and have no
   // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible and never calls it a photograph. It
-  // states no size: the exterior views do not show which model they are. The owner's draft alts named
-  // things the views do not show (an end door, three window bays, a roof overhang, a ceiling fan), so
-  // those words are left out.
+  // states no size: the views themselves do not show it (since 2026-12-17 they are the 20 × 10 ft size's
+  // views in the size selector, standaloneSleepingCabinSizes.ts). The owner's draft alts named things the
+  // views do not show (an end door, three window bays, a roof overhang, a ceiling fan), so those words are
+  // left out.
   "standalone-sleeping-cabin-front-corner.webp":
     "Single-room sleeping cabin seen from a front corner, with grey corrugated wall panels in a dark steel frame, a dark steel door near one end of the long side and two grilled sliding windows, standing on steel feet at a construction site",
   "standalone-sleeping-cabin-side.webp":
     "Long side of a single-room sleeping cabin, with grey corrugated wall panels in a dark steel frame and two grilled sliding windows, standing on steel feet at a construction site",
   "standalone-sleeping-cabin-interior.webp":
     "Inside a sleeping cabin: four double steel bunks with mattresses along the two long walls, four grey steel lockers on the end wall, grilled sliding windows, LED tube lights and a grey vinyl floor",
+  // The 30 × 10 ft size's views (owner's drop of 2026-12-17; standaloneSleepingCabinSizes.ts), same rules:
+  // AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-17), the IPTC source
+  // type in each served file's XMP, alt text only, no visible caption or label, no size and no photo claim.
+  // These views do show a door in the end wall, so the alts say so. The interior shows more bunks than the
+  // eight-berth package; its alt counts none.
+  "standalone-sleeping-cabin-30x10-front.webp":
+    "End wall of a single-room sleeping cabin, with cream ribbed wall panels in a dark steel frame, a pitched sheet roof and an open steel door showing two-tier steel bunks inside, with a two-step steel stair, standing on steel feet at a construction site",
+  "standalone-sleeping-cabin-30x10-side.webp":
+    "Single-room sleeping cabin seen from one corner, with cream ribbed wall panels in a dark steel frame, four grilled sliding windows along the long side and an open steel door with a two-step steel stair in the end wall, standing on steel feet at a construction site",
+  "standalone-sleeping-cabin-30x10-interior.webp":
+    "Inside a long sleeping cabin: rows of two-tier steel bunks with mattresses along both long walls, eight grey steel lockers on the end wall, grilled sliding windows, LED tube lights and a grey floor",
   // Compact Workforce Site (id 50, POC-CWS): the gallery, in the owner's numbering (2026-12-15). All three
   // are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each served
   // file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked for

@@ -56,7 +56,7 @@ const productApplicationsBySlug: Record<string, string> = {
   // cabins…") misdescribed the shop cabin.
   "portable-shop-cabin": "Retail shops, kiosks and ticket counters",
   // Owner's page copy (2026-12-15): the Portable Cabins line would misdescribe a sleeping cabin.
-  "standalone-sleeping-cabin": "Sleeping rooms for small crews at construction sites, farms, pumping stations and other project locations",
+  "standalone-sleeping-cabin": "Furnished sleeping space for small crews on site",
   // Owner's page copy (2026-12-17): the Portable Cabins line would misdescribe a dining hall.
   "prefab-workmen-dining-hall": "Mess rooms for construction and industrial crews",
   // Owner's page copy (2026-12-17): the toilet category's line (public events, exhibitions, parks, highways)

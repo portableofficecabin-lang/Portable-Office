@@ -93,6 +93,16 @@ export interface WorkmenSizeOption {
    */
   layoutSummary?: string;
   /**
+   * How many people a single-storey size sleeps, as the owner words it, e.g. "6 people", shown as its own
+   * "Sleeps" row (the Standalone Sleeping Cabin, standaloneSleepingCabinSizes.ts).
+   */
+  sleeps?: string;
+  /**
+   * The furnishings a single-storey size's price includes, as the owner lists them, shown as a list in a
+   * "Furnishings included" row (the Standalone Sleeping Cabin).
+   */
+  furnishings?: readonly string[];
+  /**
    * The GST-inclusive base building price, formatted by formatINR, or undefined for a size listed
    * without a price: that size shows "Request a Site Quote" in its place.
    */
