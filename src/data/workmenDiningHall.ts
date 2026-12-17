@@ -15,8 +15,8 @@
  *     (quoteOnlyPriceOptions.ts), the price formatted with the site's one GST arithmetic (sellPrice),
  *     and only while the SKU is not purchasable;
  *   - the images: the 40 × 12 ft hall's are the product gallery (products.ts), the 20 × 10 ft cabin's
- *     are listed below. Each set starts with the exterior where the owner supplied one (the 20 × 10 ft
- *     cabin has an interior view only, so far); no floor plan was supplied for either size.
+ *     are listed below. Each set starts with an exterior and ends with the interior; no floor plan was
+ *     supplied for either size.
  *
  * DISPLAY ONLY: no cart, no checkout line, no JSON-LD offer, no Merchant feed item. The SKU stays
  * enquiry-only; both sizes ask for a site quote.
@@ -39,8 +39,15 @@ export const DINING_HALL_DEFAULT_SIZE_ID = "40x12";
 /** The size whose images are the product gallery (products.ts `images`). */
 const GALLERY_SIZE_ID = "40x12";
 
-/** The 20 × 10 ft cabin's images: the owner's one interior view (2026-12-17). */
+/**
+ * The 20 × 10 ft cabin's images, in the owner's order "exterior first, then its interior": the three
+ * exteriors the owner added on 2026-12-17 (three-quarter, entrance end, rear end), then the interior view.
+ * The first is the size card's image.
+ */
 export const DINING_HALL_20X10_IMAGES = [
+  "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-three-quarter.webp",
+  "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-entrance.webp",
+  "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-rear.webp",
   "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-20x10-interior.webp",
 ] as const;
 
