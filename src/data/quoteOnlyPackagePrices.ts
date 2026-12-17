@@ -78,6 +78,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The price covers the container, shelving, cages, counter, shutter and electrical fit-out.",
     quotedSeparately: "Transport and placement are quoted separately.",
   },
+  /*
+   * Driver Rest & Dispatch Cabin (id 56). Owner's page copy, 2026-12-17: one 20 × 10 ft insulated cabin
+   * with a driver waiting room, a dispatch room and a shaded outdoor bench, enquiry-only with "Request a
+   * Site Quote". The owner approved the price and the included fit-out the same day ("Approve, show
+   * ₹3,39,840"), so the draft's word "Proposed" is not shown. The package covers the cabin and the
+   * specified dispatch fit-out; transport, unloading, placement and the cooler's external water
+   * connection are quoted separately. Only that GST-inclusive figure is published; the owner's price
+   * breakdown, benchmark and planning seat estimate stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹3,39,840 including 18% GST exactly.
+   */
+  "POC-DRDC-2010": {
+    label: "Ex-works base price",
+    basePrice: 288_000,
+    covers:
+      "The ex-works package includes the cabin and the specified dispatch fit-out, including bench seating, charging points, dispatch counter, service windows, fans and shaded outdoor bench.",
+    quotedSeparately: "Transport, unloading, placement and the external water connection for the cooler are quoted separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

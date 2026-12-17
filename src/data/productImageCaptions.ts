@@ -279,6 +279,19 @@ export const productImageAltText: Record<string, string> = {
     "Overhead view of a grey corrugated steel container roof, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
   "tool-crib-issue-counter-container-back.webp":
     "Plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
+  // Driver Rest & Dispatch Cabin (id 56, POC-DRDC-2010): the gallery, in the order the owner chose ("All
+  // 3: order 3, 1, 2", 2026-12-17). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label, caption or
+  // gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size, no seat count, no outdoor
+  // bench and no separate dispatch room (the owner kept the copy as written; the views show neither),
+  // and never a photograph.
+  "driver-rest-dispatch-cabin-three-quarter.webp":
+    "Green corrugated cabin in a grey steel frame, seen from a front corner in a warehouse yard, with two barred sliding windows along the long side and an open door in the end wall under a small sheet awning, with steel steps and a steel bench visible inside",
+  "driver-rest-dispatch-cabin-interior.webp":
+    "Inside a cabin with wood-finish wall panels: a perforated steel bench, a wall shelf below socket and USB outlets, barred sliding windows looking out on a truck in a warehouse yard, a ceiling fan, a tube light, and a desk with a computer monitor at the far end",
+  "driver-rest-dispatch-cabin-entrance.webp":
+    "End wall of a green corrugated cabin straight on, with an open door under a small sheet awning, steel chequer-plate steps and a steel bench against a wood-finish wall inside, in a warehouse yard",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -598,6 +611,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are 16:9, 2:1 and 5:2; "cover" would trim the container's ends and the counter in
   // the 4:3 frame.
   "tool-crib-issue-counter-container": "contain",
+  // The owner's three views are 16:9, 2:1 and 3:2; "cover" would trim the cabin's ends and the far desk in
+  // the 4:3 frame.
+  "driver-rest-dispatch-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

@@ -65,6 +65,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-17): the cargo category's line (warehousing, logistics) would misdescribe a
   // staffed tool room with an issue counter; this one is drawn from the copy.
   "tool-crib-issue-counter-container": "Tool rooms for factory maintenance teams and construction sites, for issuing, returning and securing tools",
+  // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a driver waiting and dispatch room; this one is drawn from the copy.
+  "driver-rest-dispatch-cabin": "Driver waiting and dispatch rooms for warehouses, transport yards, depots and freight terminals",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */

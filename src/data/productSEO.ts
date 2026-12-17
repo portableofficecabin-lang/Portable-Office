@@ -440,6 +440,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "A lockable steel tool room with five-tier shelving, two separately lockable mesh cages and a shuttered counter for issuing and returning tools. Designed for factory maintenance teams and construction sites.",
     keywords: "tool crib container, tool crib, tool crib with issue counter, tool room container, container tool room, lockable tool room, tool issue counter, tool store room for construction site, factory maintenance tool room, 20 x 8 ft tool room",
   },
+  /* Driver Rest & Dispatch Cabin (id 56) — enquiry-only (owner's page copy, 2026-12-17). `description` is
+   * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
+   * product page targets "driver rest", "driver waiting room" or "dispatch cabin" (city pages only list
+   * them among uses); the keywords leave "portable cabin", "security cabin" and "site office" to the
+   * listings and city pages that own them (no keyword cannibalisation, owner rule 2026-11-05). `title`
+   * must stay byte-identical to productCommerce "56".feedTitle, which is what renders (no brand suffix,
+   * 63 characters). */
+  "56": {
+    title: "Driver Rest & Dispatch Cabin: 20 × 10 ft Insulated Waiting Room",
+    h1: "Driver Rest & Dispatch Cabin",
+    description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
+    keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {
