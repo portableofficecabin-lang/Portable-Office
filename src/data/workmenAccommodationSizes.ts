@@ -80,17 +80,22 @@ export const BLOCK_80X24_SECTION_IMAGES: readonly string[] = [
 ];
 
 /**
- * The images in the 90 × 24 ft G+1 section of the page (owner's 90 × 24 ft copy, 2026-12-16): the
- * three-quarter view with a staircase at each end first, then a sleeping room. The owner's copy states
- * an external steel staircase at each end; the front, three-quarter and rear views in the owner's drop
- * show one, so the owner chose (2026-12-16) this three-quarter view, which shows both, and the room
- * view, and left the other three out. Both are AI-generated (ChatGPT, signed C2PA in each original),
- * so each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same
- * rule as the other sizes: no visible label (owner), alts in productImageCaptions.ts name only what is
- * visible and never call them photographs. Originals and provenance: private,
+ * The images in the 90 × 24 ft G+1 section of the page (owner's 90 × 24 ft copy, 2026-12-16). Owner,
+ * 2026-12-17: "i want all my dropped images to appear", so every image of the owner's drop is shown (the
+ * front, front-corner and rear views, left out on 2026-12-16, and the sleeping room), and the section
+ * text now says "an external steel staircase at one end", as those views show (owner's choice, 12-17).
+ * The three-quarter view with a staircase at each end, chosen on 2026-12-16, stays. Order: the two 2:1
+ * views (front, rear), the three 16:9 views (front corner, three-quarter, room), so the section lays
+ * them out in two even rows. All are AI-generated (ChatGPT, signed C2PA in each original), so each
+ * served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as
+ * the other sizes: no visible label (owner), alts in productImageCaptions.ts name only what is visible
+ * and never call them photographs. Originals and provenance: private,
  * image-provenance/wa-g1-90x24-2026-12-16/.
  */
 export const BLOCK_90X24_SECTION_IMAGES: readonly string[] = [
+  "/images/products/workmen-accommodation-90x24-g1-front.webp",
+  "/images/products/workmen-accommodation-90x24-g1-rear.webp",
+  "/images/products/workmen-accommodation-90x24-g1-front-corner.webp",
   "/images/products/workmen-accommodation-90x24-g1-three-quarter.webp",
   "/images/products/workmen-accommodation-90x24-g1-room.webp",
 ];
@@ -114,20 +119,22 @@ export const BLOCK_100X24_SECTION_IMAGES: readonly string[] = [
 ];
 
 /**
- * The images in the 120 × 24 ft G+1 section of the page (owner's 120 × 24 ft copy, 2026-12-16): the
- * rear view first, then an upper-floor sleeping room. The owner's copy states three external steel
- * staircases, one at each end and one in the centre; the front and three-quarter views in the owner's
- * drop show only the two end staircases, so the owner chose (2026-12-16) the rear view, which shows the
- * back wall and not the walkway side, and the room view, and left the other two out until a view with
- * the centre staircase is supplied. Both are AI-generated (ChatGPT, signed C2PA in each original), so
- * each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule
- * as the other sizes: no visible label (owner), alts in productImageCaptions.ts name only what is
- * visible and never call them photographs. Originals and provenance: private,
+ * The images in the 120 × 24 ft G+1 section of the page (owner's 120 × 24 ft copy, 2026-12-16), all four
+ * of the owner's drop in the owner's order: front, three-quarter, upper-floor sleeping room, rear. On
+ * 2026-12-16 the owner showed only the rear and the room, because the copy states three external steel
+ * staircases (one at each end and one in the centre) and the front and three-quarter views show only the
+ * two end ones; on 2026-12-17 the owner asked for every dropped image ("i want all my dropped images to
+ * appear") and kept the three-staircase text as written. All are AI-generated (ChatGPT, signed C2PA in
+ * each original), so each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
+ * its XMP. Same rule as the other sizes: no visible label (owner), alts in productImageCaptions.ts name
+ * only what is visible and never call them photographs. Originals and provenance: private,
  * image-provenance/wa-g1-120x24-2026-12-16/.
  */
 export const BLOCK_120X24_SECTION_IMAGES: readonly string[] = [
-  "/images/products/workmen-accommodation-120x24-g1-rear.webp",
+  "/images/products/workmen-accommodation-120x24-g1-front.webp",
+  "/images/products/workmen-accommodation-120x24-g1-three-quarter.webp",
   "/images/products/workmen-accommodation-120x24-g1-room.webp",
+  "/images/products/workmen-accommodation-120x24-g1-rear.webp",
 ];
 
 const SQ_FT = new Intl.NumberFormat("en-IN");

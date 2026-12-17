@@ -70,14 +70,15 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
  *
  * Owner's 90 × 24 ft copy, 2026-12-16: the 90 × 24 ft G+1 block for length-constrained sites (2,160 sq ft
  * gross per floor, 4,320 sq ft in total), between the 80 and 100 × 24 ft options, at ₹33,02,820 including
- * GST, with its own section, two AI-generated images (no visible label) and two FAQs after the 80 ft ones.
- * The copy states a staircase at each end, so the owner chose the three-quarter view that shows both.
+ * GST, with its own section, AI-generated images (no visible label) and two FAQs after the 80 ft ones.
+ * Owner, 2026-12-17: every dropped image is shown (front, rear, front corner, room), with the both-ends
+ * three-quarter view chosen on 12-16, and the floor-layout text says "a staircase at one end".
  *
  * Owner's 120 × 24 ft copy, 2026-12-16: the 120 × 24 ft G+1 block for long, narrow sites (2,880 sq ft gross
  * per floor, 5,760 sq ft in total), after the 100 × 24 ft option, at the owner-approved ₹44,82,820
- * including GST, with its own section, two AI-generated images (no visible label) and two FAQs after the
- * 100 ft ones. The copy states three staircases (one at each end and one in the centre); the owner's front
- * and three-quarter views show only the end ones, so the owner chose the rear view and the sleeping room.
+ * including GST, with its own section, AI-generated images (no visible label) and two FAQs after the
+ * 100 ft ones. Owner, 2026-12-17: all four dropped images are shown (front, three-quarter, room, rear),
+ * and the copy keeps its three staircases (one at each end and one in the centre) as written.
  */
 const GALLERY = [
   "/images/products/workmen-accommodation-60x24-g1-three-quarter.webp",
@@ -639,7 +640,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       "{formatSqFt(grossAreaPerFloorSqFt(BLOCK_90))} per floor and {formatSqFt(totalGrossAreaSqFt(BLOCK_90))} across two floors",
       ". It adds one bay per floor over the 80 ft option and uses {BLOCK_100.lengthFt - BLOCK_90.lengthFt} ft less building length than the 100 ft option.",
       "sites with about 95 ft of clear length that need more accommodation than the 80 ft block provides.",
-      "Upper-floor sleeping rooms open onto a covered walkway, with an external steel staircase at each end. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.",
+      "Upper-floor sleeping rooms open onto a covered walkway, with an external steel staircase at one end. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.",
       "We manufacture the modules at our factory using a steel frame, insulated sandwich panels and a sloped sheet roof. The modules arrive with doors, windows, fans, lights and wiring fitted. A crane stacks the upper-floor modules on site. Each module retains its lifting lugs for future relocation.",
       "The displayed price covers the block as specified. Your written quotation confirms the room and bed count, fittings, transport charges and installation scope, including crane and stacking arrangements. Share your{\" \"}",
       "so we can confirm whether this size suits your site.",
@@ -673,13 +674,24 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     );
   });
 
-  it("shows the two 90 × 24 ft images in that section only, the staircase-at-each-end view first, unlabelled, with AI provenance in each file", () => {
+  it("shows all five 90 × 24 ft images in that section only, the owner's drop plus the both-ends view, unlabelled, with AI provenance in each file", () => {
+    // Owner, 2026-12-17: "i want all my dropped images to appear". The 2:1 views first, then the 16:9 ones,
+    // each at its supplied shape.
     expect(BLOCK_90X24_SECTION_IMAGES).toEqual([
+      "/images/products/workmen-accommodation-90x24-g1-front.webp",
+      "/images/products/workmen-accommodation-90x24-g1-rear.webp",
+      "/images/products/workmen-accommodation-90x24-g1-front-corner.webp",
       "/images/products/workmen-accommodation-90x24-g1-three-quarter.webp",
       "/images/products/workmen-accommodation-90x24-g1-room.webp",
     ]);
-    // The copy states a staircase at each end; the lead image's alt says what it shows.
-    expect(getImageAltText(BLOCK_90X24_SECTION_IMAGES[0]!)).toContain("an external steel staircase at each end");
+    expect(sizeSection("90x24-g1")).toContain('aspectRatio={i < 2 ? "2/1" : "16/9"}');
+    // Each exterior alt says what its view shows; the rear wall claims no staircase.
+    const alt90 = (name: string) => getImageAltText(`/images/products/workmen-accommodation-90x24-g1-${name}.webp`) ?? "";
+    expect(alt90("front")).toContain("an external steel staircase with yellow treads at the right end");
+    expect(alt90("front-corner")).toContain("an external steel staircase with yellow treads at the near end");
+    expect(alt90("three-quarter")).toContain("an external steel staircase at each end");
+    expect(alt90("rear")).toMatch(/^Rear wall of a long two-storey prefab accommodation block/);
+    expect(alt90("rear")).not.toMatch(/stair/i);
     for (const image of BLOCK_90X24_SECTION_IMAGES) {
       expect({ image, inGallery: product.images.includes(image) }).toEqual({ image, inGallery: false });
       expect({ image, label: getImageLabel(image) ?? null, card: getCardImageDisclosure(image) ?? null }).toEqual({ image, label: null, card: null });
@@ -739,16 +751,25 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(pageSource).toContain("This page lists 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft G+1 (two-storey)");
   });
 
-  it("shows the two 120 × 24 ft images in that section only, the rear view first, unlabelled, with AI provenance in each file", () => {
-    // Owner, 2026-12-16: the copy states three staircases (each end and the centre) and the supplied front
-    // and three-quarter views show only the end ones, so the section shows the rear view and the room.
+  it("shows all four 120 × 24 ft images in that section only, in the owner's order, unlabelled, with AI provenance in each file", () => {
+    // Owner, 2026-12-17: "i want all my dropped images to appear" (on 2026-12-16 only the rear view and the
+    // room were shown), and the copy keeps its three staircases as written.
     expect(BLOCK_120X24_SECTION_IMAGES).toEqual([
-      "/images/products/workmen-accommodation-120x24-g1-rear.webp",
+      "/images/products/workmen-accommodation-120x24-g1-front.webp",
+      "/images/products/workmen-accommodation-120x24-g1-three-quarter.webp",
       "/images/products/workmen-accommodation-120x24-g1-room.webp",
+      "/images/products/workmen-accommodation-120x24-g1-rear.webp",
     ]);
-    // The rear view's alt says what it shows and claims no staircase arrangement.
-    expect(getImageAltText(BLOCK_120X24_SECTION_IMAGES[0]!)).toMatch(/^Rear wall of a long two-storey prefab accommodation block/);
-    expect(getImageAltText(BLOCK_120X24_SECTION_IMAGES[0]!)).not.toMatch(/stair/i);
+    expect(sizeSection("120x24-g1")).toContain("Three external steel staircases serve the covered upper walkway, with one at each end and one in the centre.");
+    expect(sizeSection("120x24-g1")).toContain('aspectRatio={i === 0 ? "2/1" : fullWidth ? "3/1" : "16/9"}');
+    // Each alt says only what its view shows: no staircase count, and the rear wall claims no staircase.
+    const alt120 = (name: string) => getImageAltText(`/images/products/workmen-accommodation-120x24-g1-${name}.webp`) ?? "";
+    for (const name of ["front", "three-quarter"]) {
+      expect({ name, alt: alt120(name).match(/\b(?:two|three)\s+(?:external\s+)?(?:steel\s+)?stair|\b(?:centre|center|middle|only)\b/i)?.[0] ?? null }).toEqual({ name, alt: null });
+      expect(alt120(name)).toContain("staircase");
+    }
+    expect(alt120("rear")).toMatch(/^Rear wall of a long two-storey prefab accommodation block/);
+    expect(alt120("rear")).not.toMatch(/stair/i);
     for (const image of BLOCK_120X24_SECTION_IMAGES) {
       expect({ image, inGallery: product.images.includes(image) }).toEqual({ image, inGallery: false });
       expect({ image, label: getImageLabel(image) ?? null, card: getCardImageDisclosure(image) ?? null }).toEqual({ image, label: null, card: null });
