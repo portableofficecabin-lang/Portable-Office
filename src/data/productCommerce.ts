@@ -1122,6 +1122,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); the seating layout is confirmed in the written quotation, and transport, unloading, placement and the cooler's external water connection are quoted per site.",
   },
+  {
+    /* PORTABLE FARM STAY ROOM (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a Site
+     * Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false: no
+     * Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: the owner's base price is ex-works, and transport, unloading and placement,
+     * the foundation, site utility connections and upgrades are quoted per site. basePrice is 0 so no
+     * figure here can ever be charged. The owner approved showing ONE GST-inclusive ex-works base price
+     * per unit as page content only (quoteOnlyPackagePrices.ts). Selling online later needs a freight
+     * check and the protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and
+     * must stay byte-identical to productSEO "59".title; no brand suffix, within the 65 characters the
+     * site inventory allows. */
+    id: "59", sku: "POC-PFSR-2012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Farm Stay Room",
+    feedTitle: "Portable Farm Stay Room: 20 × 12 ft with Attached Bathroom",
+    size: "20 × 12 ft (240 sq ft)",
+    material: "Insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Farm stays and homestays",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Prefab Homes",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price per unit is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading and placement, the foundation, site utility connections and upgrades are quoted per site.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

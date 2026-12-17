@@ -1122,16 +1122,31 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
     metaDescription: () =>
       "Steel-framed prefab homes at fixed GST-inclusive prices, installed on a foundation prepared " +
       "on your land. Compare plans and floor areas, or request a layout.",
-    intro: (f) => [
-      "A prefab home is built from a steel frame and factory-made wall, roof and floor elements, then " +
-        "assembled on a foundation prepared on your land. Because most of the work happens in the " +
-        "factory, the time spent building on site is far shorter than for a brick-and-concrete house.",
-      `${f.modelCount === 2 ? "Two home designs are" : `${countWord(f.modelCount, "home design")} are`} sold ` +
-        `online at a fixed price that includes ${f.gst} GST for the configuration shown below. The ` +
-        "foundation and site services are prepared before installation, and changes to the plan, " +
-        "finishes or size are priced in a written quotation. If you would rather build a conventional " +
-        "RCC house on your plot, see our home construction services.",
-    ],
+    intro: (f) => {
+      // Only listings that can actually be bought online are counted as sold at a fixed price (it used
+      // to be f.modelCount, every listing). The 30 × 12 ft Portable Studio Home is enquiry-only from
+      // launch (owner's page copy, 2026-12-17), so it is named as supplied on enquiry instead; both
+      // follow isPurchasable() through CategoryModel.priceLabel. With no enquiry-only listing the
+      // paragraph is word for word what it was.
+      const online = f.models.filter((m) => m.priceLabel !== undefined && !m.rental).length;
+      const quoted = f.models.filter((m) => m.priceLabel === undefined);
+      const quotedSentence =
+        quoted.length === 0
+          ? ""
+          : ` The ${andList(quoted.map((m) => m.name))} ${quoted.length === 1 ? "is" : "are"} supplied on ` +
+            "enquiry, with transport, placement and site connections itemised in a written quotation.";
+      return [
+        "A prefab home is built from a steel frame and factory-made wall, roof and floor elements, then " +
+          "assembled on a foundation prepared on your land. Because most of the work happens in the " +
+          "factory, the time spent building on site is far shorter than for a brick-and-concrete house.",
+        `${online === 2 ? "Two home designs are" : online === 1 ? "One home design is" : `${countWord(online, "home design")} are`} sold ` +
+          `online at a fixed price that includes ${f.gst} GST for the configuration shown below.` +
+          quotedSentence +
+          " The foundation and site services are prepared before installation, and changes to the plan, " +
+          "finishes or size are priced in a written quotation. If you would rather build a conventional " +
+          "RCC house on your plot, see our home construction services.",
+      ];
+    },
     applicationsHeading: "Where prefab homes are used",
     applications: [
       {
@@ -1191,7 +1206,11 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
         question: "What is the difference between the home designs listed here?",
         answer:
           "They differ in plan and size: " +
-          f.models.map((m) => `${m.name} is listed as ${m.size}${m.area ? ` (${m.area})` : ""}`).join("; ") +
+          // ", supplied on enquiry" marks a listing with no online price (today the 30 × 12 ft Portable
+          // Studio Home, 2026-12-17), as the workmen accommodation FAQ does; follows isPurchasable().
+          f.models
+            .map((m) => `${m.name} is listed as ${m.size}${m.area ? ` (${m.area})` : ""}${m.priceLabel === undefined ? ", supplied on enquiry" : ""}`)
+            .join("; ") +
           ". Each product page lists the rooms, finishes and specification of its design.",
       },
       priceFaq(f, "prefab home"),

@@ -2774,6 +2774,78 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE FARM STAY ROOM (owner's page copy and images, 2026-12-17). A private 20 × 12 ft guest room
+     * (240 sq ft) with an attached bathroom, for farm stays, homestays and small resorts, ordered as one
+     * room or as several matching units. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and
+     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved
+     * showing ONE GST-inclusive ex-works price per unit as page content only (quoteOnlyPackagePrices.ts);
+     * no price is stored here. Filed under Prefab Homes (owner, 2026-12-17), beside the Portable Studio
+     * Home and the Portable 1BHK Home that its FAQ links to. Id 59: 57 is the Portable Studio Home and 58
+     * the Portable 1BHK Home, each on its own unmerged branch. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "59",
+    sku: "POC-PFSR-2012",
+    name: "Portable Farm Stay Room",
+    slug: "portable-farm-stay-room",
+    category: "Prefab Homes",
+    categorySlug: "prefab-homes",
+    // The owner's introduction, word for word. Its first sentence is the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts. Order one room to start or plan several matching units with the same exterior finish, doors, and windows.",
+    // Shown on related-product tiles on other pages too (the other prefab homes), so it carries no price.
+    shortDescription:
+      "A 20 × 12 ft guest room with an attached bathroom for farm stays, homestays and small resorts, supplied on enquiry.",
+    // Only what the owner's copy states; no price (the Prefab Homes comparison table shows these rows
+    // too). "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "20 × 12 ft" },
+      { label: "Floor Area", value: "240 sq ft" },
+      { label: "Layout", value: "Private guest room with attached bathroom" },
+      { label: "Sleeping Area", value: "Approximately 14 × 12 ft, with space for a double bed, bedside tables, a wardrobe and a luggage bench" },
+      { label: "Windows", value: "A large window facing the view and a smaller opposite window for cross-ventilation, with mesh screens and grilles" },
+      { label: "Bathroom", value: "Attached and tiled, with a WC, shower, washbasin, frosted window and exhaust fan; factory-fitted plumbing with a designated water inlet and waste outlet" },
+      { label: "Walls and Roof", value: "Insulated sandwich panels" },
+      { label: "Floor", value: "Finished flooring" },
+      { label: "Door", value: "A lockable entrance door, with a room-number plate holder beside it" },
+      { label: "Electrical", value: "Lights, fan, switches, sockets and an MCB distribution board, with provision for AC" },
+      { label: "Site Services Needed", value: "A prepared level base, a water supply, a drain or septic connection and single-phase power" },
+      { label: "Included in the Price", value: "One room with the standard fit-out, ex-works" },
+      { label: "Quoted Separately", value: "Transport, unloading and placement, the foundation, and site utility connections" },
+      { label: "Optional Upgrades", value: "A covered sit-out, air conditioning and a furniture package, quoted on request" },
+    ],
+    features: [
+      "20 × 12 ft guest room with 240 sq ft of floor area and an attached bathroom",
+      "Sleeping area of approximately 14 × 12 ft, with space for a double bed, bedside tables, a wardrobe and a luggage bench",
+      "A large window facing the view and a smaller opposite window for cross-ventilation",
+      "Tiled bathroom with a WC, shower, washbasin, frosted window and exhaust fan, and factory-fitted plumbing",
+      "Insulated sandwich-panel walls and roof, finished flooring and a lockable entrance door",
+      "Windows with mesh screens and grilles, and a room-number plate holder beside the entrance",
+      "Lights, fan, switches, sockets and an MCB distribution board, with provision for AC",
+      "Order one room or several matching units with the same exterior finish, doors and windows",
+    ],
+    // The owner's four views (2026-12-17), in the order the owner chose ("All 4: order 2, 1, 3, 4"): the
+    // front corner with the optional covered sit-out, the guest room from the entrance with the bathroom
+    // door open, the front straight on and the plain back wall. The copy also names a three-unit view, a
+    // bathroom view and a floor plan; none was supplied, so the gallery has four views. No original of
+    // these views is on record, so the files are served exactly as the owner dropped them, with no source
+    // claimed either way. No visible label or caption (owner rule, 2026-12-15); alts in
+    // productImageCaptions.ts. The views show the optional sit-out, furniture and furnishings, so the
+    // gallery carries one included-items note (owner, 2026-12-17: "Add one included-items note";
+    // productGalleryNotes). They are about 5:3 and 16:9, so the gallery shows them whole ("contain",
+    // productGalleryFit).
+    images: [
+      "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
+      "/images/products/portable-farm-stay-room/portable-farm-stay-room-bedroom.webp",
+      "/images/products/portable-farm-stay-room/portable-farm-stay-room-front.webp",
+      "/images/products/portable-farm-stay-room/portable-farm-stay-room-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

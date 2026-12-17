@@ -453,6 +453,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
     keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
   },
+  /* Portable Farm Stay Room (id 59) — enquiry-only (owner's page copy, 2026-12-17). `description` is the
+   * first sentence of the visible introduction in products.ts, word for word, so the meta and JSON-LD
+   * description fit the 160-character snippet. No other page targets a farm stay room; the keywords
+   * name the farm stay, homestay or guest room, and leave the studio, 1BHK, 2BHK, villa and "prefab home"
+   * terms to the pages that own them (no keyword cannibalisation, owner rule 2026-11-05). `title` must
+   * stay byte-identical to productCommerce "59".feedTitle, which is what renders (no brand suffix, 58
+   * characters). */
+  "59": {
+    title: "Portable Farm Stay Room: 20 × 12 ft with Attached Bathroom",
+    h1: "Portable Farm Stay Room",
+    description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
+    keywords: "portable farm stay room, farm stay room, prefab farm stay room, farm stay guest room with attached bathroom, portable homestay room, homestay guest room with bathroom, small resort guest room unit, 20 x 12 ft guest room with bathroom, 240 sq ft guest room",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {
