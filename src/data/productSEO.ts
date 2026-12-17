@@ -453,6 +453,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
     keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
   },
+  /* Portable 1BHK Home (id 58) — enquiry-only (owner's page copy, 2026-12-17). `description` is the first
+   * sentence of the visible introduction in products.ts, word for word, so the meta and JSON-LD
+   * description fit the 160-character snippet. No other product page targets a 1BHK home (four
+   * content pages mention 1BHK layouts in passing); every keyword names the 1BHK, leaving "prefab home",
+   * "2BHK", "villa", "farmhouse prefab" and "studio home" to the pages that own them (no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "58".feedTitle, which is what renders (no brand suffix, 63 characters). */
+  "58": {
+    title: "Portable 1BHK Home: 40 × 12 ft, 480 sq ft, with Private Bedroom",
+    h1: "Portable 1BHK Home",
+    description: "A 40 × 12 ft portable home with a private bedroom, a separate living room, a kitchenette, and a bathroom.",
+    keywords: "portable 1bhk home, 1bhk portable home, prefab 1bhk home, 40 x 12 ft 1bhk home, 480 sq ft 1bhk home, 1bhk home with kitchenette and bathroom, 1bhk home for farmhouse stays, 1bhk homestay unit, factory-built 1bhk home",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {

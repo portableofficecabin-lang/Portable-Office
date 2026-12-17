@@ -2774,6 +2774,79 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE 1BHK HOME (owner's page copy and images, 2026-12-17). A 40 × 12 ft, 480 sq ft home with a
+     * private bedroom, a separate living room, a kitchenette and a bathroom, for extended farmhouse stays,
+     * homestay guests or a private living space on a family plot. ENQUIRY-ONLY: productCommerce.ts has
+     * kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item).
+     * The owner approved showing ONE GST-inclusive ex-works base price and the standard fit-out as page
+     * content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under Prefab Homes, beside
+     * the Family Prefab Home 2BHK that its closing line links to. Id 58: 57 is the 30 × 12 ft Portable
+     * Studio Home on its own unmerged branch. Appended last, so every existing product keeps its position
+     * in the array.
+     */
+    id: "58",
+    sku: "POC-P1BHK-4012",
+    name: "Portable 1BHK Home",
+    slug: "portable-1bhk-home",
+    category: "Prefab Homes",
+    categorySlug: "prefab-homes",
+    // The owner's introduction, word for word. Its first sentence is the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A 40 × 12 ft portable home with a private bedroom, a separate living room, a kitchenette, and a bathroom. With 480 sq ft of floor area, it suits extended farmhouse stays, homestay guests, or a private living space on a family plot.",
+    // Shown on related-product tiles on other pages too (the other prefab homes), so it carries no price.
+    shortDescription:
+      "A 40 × 12 ft, 480 sq ft portable home with a private bedroom, a separate living room, a kitchenette, and a bathroom. Supplied on enquiry.",
+    // Only what the owner's copy states; no price (the Prefab Homes comparison table shows these rows
+    // too). "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec). No delivery method: the owner's copy
+    // confirms the placement method per site.
+    specifications: [
+      { label: "Dimensions", value: "40 × 12 ft" },
+      { label: "Floor Area", value: "480 sq ft" },
+      { label: "Layout", value: "1 private bedroom, living room, kitchenette, and bathroom; final room dimensions are confirmed on the approved layout" },
+      { label: "Living Room", value: "Approximately 16 ft long, with a kitchenette along one long wall" },
+      { label: "Bedroom", value: "Approximately 12 × 11 ft, with its own door, windows on two walls for cross-ventilation, and space for a double bed and wardrobe" },
+      { label: "Kitchenette", value: "Counter with sink, hob provision, and countertop sockets" },
+      { label: "Bathroom", value: "Tiled, with a WC, shower, washbasin, and internal plumbing" },
+      { label: "Walls and Roof", value: "Insulated sandwich panels" },
+      { label: "Floor", value: "Finished flooring over a cement-board deck" },
+      { label: "Windows and Door", value: "Lockable entrance door, and windows with mesh screens and grilles" },
+      { label: "Electrical", value: "Lights, fans, switches, and sockets wired to an MCB distribution board, plus an AC provision in the bedroom" },
+      { label: "Site Services Needed", value: "A prepared level base, water supply, a drain or septic connection, and single-phase power" },
+      { label: "Included in the Price", value: "The standard fit-out, ex-works" },
+      { label: "Quoted Separately", value: "Transport, unloading and placement, foundation, site utility connections, and optional upgrades" },
+      { label: "Optional Upgrades", value: "Kitchen cabinetry, bedroom AC, a furniture package, and a front deck, each quoted on request" },
+    ],
+    features: [
+      "40 × 12 ft portable home with 480 sq ft of floor area",
+      "Private bedroom of approximately 12 × 11 ft, with its own door and windows on two walls",
+      "Living room approximately 16 ft long, with a kitchenette along one long wall",
+      "Kitchenette counter with sink, hob provision, and countertop sockets",
+      "Tiled bathroom with WC, shower, washbasin, and internal plumbing",
+      "Insulated sandwich-panel walls and roof, with finished flooring over a cement-board deck",
+      "Lockable entrance door and windows with mesh screens and grilles",
+      "Lights, fans, switches, and sockets wired to an MCB distribution board, plus an AC provision in the bedroom",
+    ],
+    // The owner's four views (2026-12-17), in the order the owner chose ("All 4: order 2, 3, 1, 4"): the
+    // front corner, the living room looking toward the kitchenette and the bedroom, the front straight on
+    // and the plain back wall. The copy also asks for bedroom, bathroom and floor-plan views; none was
+    // supplied. No original of these views is on record, so the files are served exactly as the owner
+    // dropped them, with no source claimed either way. No visible label or caption (owner rule,
+    // 2026-12-15); alts in productImageCaptions.ts. The views show furniture, appliances, kitchen cabinets
+    // and a front deck that the standard price does not include, so the gallery carries one
+    // included-items note (owner, 2026-12-17: "One note covering all"; productGalleryNotes). They are 3:1
+    // and 2:1, so the gallery shows them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-1bhk-home/portable-1bhk-home-front-corner.webp",
+      "/images/products/portable-1bhk-home/portable-1bhk-home-living-kitchenette.webp",
+      "/images/products/portable-1bhk-home/portable-1bhk-home-front.webp",
+      "/images/products/portable-1bhk-home/portable-1bhk-home-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
