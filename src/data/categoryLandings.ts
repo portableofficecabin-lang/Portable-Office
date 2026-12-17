@@ -748,17 +748,36 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
     metaDescription: () =>
       "Factory-built portable toilet block with ceramic fittings and its own tanks, at a fixed " +
       "GST-inclusive price. Custom toilet cabins built to order.",
-    intro: (f) => [
-      "Site toilets are judged on three things: whether people will use them, whether they can be " +
-        "cleaned quickly, and whether the water and waste capacity matches the headcount. A " +
-        "factory-built toilet cabin settles all three before it arrives, because the fittings, " +
-        "ventilation and tanks are installed in the factory rather than improvised on site.",
-      `${f.modelCount === 1 ? "One configuration is" : `${f.modelCount} configurations are`} sold online ` +
-        `at a fixed price that includes ${f.gst} GST, shown in the table below. Other formats, such as ` +
-        "single-seat units, bathing blocks or a toilet attached to an office or accommodation cabin, " +
-        "are built to order. Our portable toilet cabin guide explains the types, and the enquiry form " +
-        "below takes your requirement.",
-    ],
+    intro: (f) => {
+      // Only listings that can actually be bought online are counted as sold online; the count follows
+      // isPurchasable() through CategoryModel.priceLabel (it used to be f.modelCount, every listing). A
+      // listing supplied on enquiry (the 40 × 10 ft Prefab Toilet & Shower Block, owner's page copy
+      // 2026-12-17) is named as quoted instead. With no such listing the paragraph is word for word what
+      // it was.
+      const online = f.models.filter((m) => m.priceLabel !== undefined && !m.rental).length;
+      const quoted = f.models.filter((m) => m.priceLabel === undefined);
+      const onlineSentence =
+        online === 0
+          ? ""
+          : `${online === 1 ? "One configuration is" : `${online} configurations are`} sold online ` +
+            `at a fixed price that includes ${f.gst} GST, shown in the table below. `;
+      const quotedSentence =
+        quoted.length === 0
+          ? ""
+          : `The ${quoted.map((m) => m.name).join(" and ")} ${quoted.length === 1 ? "is" : "are"} supplied on ` +
+            "enquiry: the layout, fixtures, delivery and site connections are confirmed in a written quotation. ";
+      return [
+        "Site toilets are judged on three things: whether people will use them, whether they can be " +
+          "cleaned quickly, and whether the water and waste capacity matches the headcount. A " +
+          "factory-built toilet cabin settles all three before it arrives, because the fittings, " +
+          "ventilation and tanks are installed in the factory rather than improvised on site.",
+        onlineSentence +
+          quotedSentence +
+          "Other formats, such as single-seat units, bathing blocks or a toilet attached to an office or " +
+          "accommodation cabin, are built to order. Our portable toilet cabin guide explains the types, " +
+          "and the enquiry form below takes your requirement.",
+      ];
+    },
     applicationsHeading: "Where portable toilet cabins are used",
     applications: [
       {

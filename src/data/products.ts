@@ -2436,6 +2436,68 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * 40 × 10 FT PREFAB TOILET & SHOWER BLOCK (owner's page copy and images, 2026-12-17). One 400 sq ft
+     * washroom block with separate men's and ladies' sections, each with its own entrance at the opposite
+     * end and a full-height partition between them, in a toilet-only or a toilet-plus-shower layout.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
+     * JSON-LD offer, no Merchant feed item). The owner approved showing both layouts' GST-inclusive base
+     * prices as page content only (quoteOnlyLayoutPrices.ts); no price is stored here. Filed under
+     * Portable Toilet Cabins beside the 4-unit block (id 5), so it also joins Toilets in the portable
+     * cabin range (portableCabinRange.ts). Id 53: 51 is the 120 × 24 ft G+2 Labour Colony and 52 the
+     * Prefab Workmen Dining Hall, each on its own unmerged branch. Appended last, so every existing
+     * product keeps its position in the array.
+     */
+    id: "53",
+    sku: "POC-PTSB-4010",
+    name: "40 × 10 ft Prefab Toilet & Shower Block",
+    slug: "prefab-toilet-shower-block-40x10",
+    category: "Portable Toilet Cabins",
+    categorySlug: "portable-toilet-cabins",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A single 400 sq ft prefab washroom block with separate men’s and ladies’ sections. Each section has its own entrance at the opposite end of the block, with a full-height partition between the two. Choose a toilet-only layout or a toilet-plus-shower layout for crews that need to wash and change after a shift.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 400 sq ft prefab washroom block with separate men’s and ladies’ sections, in a toilet-only or a toilet-plus-shower layout, supplied on enquiry.",
+    // Only what the owner's copy states; no price (the toilet category's spec table shows these rows too).
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "40 × 10 ft" },
+      { label: "Floor Area", value: "400 sq ft" },
+      { label: "Sections", value: "Separate men’s and ladies’ sections, each with its own entrance at the opposite end of the block, with a full-height partition between the two" },
+      { label: "Toilet-only Layout", value: "Men’s section: 4 WCs, 2 urinals, 2 washbasins. Ladies’ section: 4 WCs, 2 washbasins" },
+      { label: "Toilet-plus-shower Layout", value: "Men’s section: 3 WCs, 2 urinals, 3 showers, 2 washbasins. Ladies’ section: 3 WCs, 3 showers, 2 washbasins" },
+      { label: "Plumbing and Electricals", value: "Factory-fitted, including lighting, exhaust fans and an MCB distribution board" },
+      { label: "Finishes", value: "Washable lower wall finishes and waterproof flooring sloped toward trapped floor drains" },
+      { label: "Ventilation", value: "High-level ventilation with privacy screening" },
+      { label: "Quoted Separately", value: "Transport, unloading and placement on a prepared level base, the water tank and stand, hot-water equipment, and external water and waste connections" },
+    ],
+    features: [
+      "400 sq ft block with separate men’s and ladies’ sections",
+      "Each section has its own entrance, at opposite ends of the block",
+      "Full-height partition between the two sections",
+      "Toilet-only or toilet-plus-shower layout",
+      "Factory-fitted plumbing, lighting, exhaust fans and MCB distribution board",
+      "Waterproof flooring sloped toward trapped floor drains",
+      "High-level ventilation with privacy screening",
+    ],
+    // The owner's three views (2026-12-17), in the order the owner chose ("Use all 3"): the long side with
+    // the men's and ladies' entrances at opposite ends, the men's section inside, and the roof from above.
+    // All three are AI-generated (ChatGPT gpt-image, signed C2PA in each original); each served file
+    // carries the IPTC digital source type in its XMP. No visible label, caption or gallery note (owner
+    // rule, 2026-12-15); alts in productImageCaptions.ts. They are wider than 4:3, so the gallery shows
+    // them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
+      "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-interior.webp",
+      "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-roof.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

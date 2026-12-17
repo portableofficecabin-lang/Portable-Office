@@ -211,6 +211,19 @@ export const productImageAltText: Record<string, string> = {
     "Rear wall of a two-storey prefabricated sleeping block, with grey wall panels in a dark steel frame, six grilled windows on each floor and an external steel staircase at one end; a single-storey unit stands beyond each end",
   "compact-workforce-site-front.webp":
     "Ground-level view of a glazed dining unit with tables inside, a two-storey sleeping block with an upper-floor walkway behind it and a washroom unit with louvred vents, linked by a paved path",
+  // 40 × 10 ft Prefab Toilet & Shower Block (id 53, POC-PTSB-4010): the gallery, in the order the owner chose
+  // ("Use all 3", 2026-12-17). All three are AI-generated (ChatGPT gpt-image, signed C2PA in each original,
+  // created 2026-12-17); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
+  // its XMP. No visible label, caption or gallery note (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no
+  // size, no fixture count (the interior view shows three urinals; the owner's layouts list two) and never
+  // a photograph.
+  "prefab-toilet-shower-block-side.webp":
+    "Long side of a single-storey prefab washroom block, with cream wall panels in a dark steel frame, a band of high-level louvres under the roof, and a covered entrance with steel steps at each end, one signed Men and the other Ladies",
+  "prefab-toilet-shower-block-interior.webp":
+    "Inside the men’s section of a prefab washroom block: two washbasins with mirrors and urinals with privacy screens along one wall, a row of enclosed cubicles with doors along the other, a shower cubicle at the far end, high-level louvres and floor drains",
+  "prefab-toilet-shower-block-roof.webp":
+    "Overhead view of a long prefab washroom block's profiled-sheet roof, with a covered entrance canopy and steel steps at each end, on a gravel yard beside a fence",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -520,6 +533,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "standalone-sleeping-cabin": "contain",
   // The owner's three views are 16:9 and 2:1; "cover" would trim the buildings' ends in the 4:3 frame.
   "compact-workforce-site": "contain",
+  // The owner's three views are 3:1 and 2:1; "cover" would trim the block's two entrances in the 4:3 frame.
+  "prefab-toilet-shower-block-40x10": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

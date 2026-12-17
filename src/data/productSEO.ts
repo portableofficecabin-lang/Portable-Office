@@ -388,6 +388,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Bring sleeping rooms, dining and washrooms together in three prefabricated buildings planned around one site layout. The package suits projects setting up accommodation for their first crew, with the building positions, pedestrian routes and utility connections planned before delivery.",
     keywords: "compact workforce site, workforce site package, workforce accommodation package, site accommodation package, sleeping block dining and washroom package, three-building workforce site, accommodation for a first crew",
   },
+  /* 40 × 10 ft Prefab Toilet & Shower Block (id 53) — enquiry-only (owner's page copy, 2026-12-17).
+   * `description` is the visible introduction in products.ts, word for word, as the meta and JSON-LD
+   * description. No other page targets "shower block" or "toilet and shower block"; the keywords leave
+   * "portable toilet", "portable toilet block", "toilet cabin" and "4 unit" to the 4-unit block (id 5),
+   * the toilet category and the toilet city pages that own them (no keyword cannibalisation, owner rule
+   * 2026-11-05). `title` must stay byte-identical to productCommerce "53".feedTitle, which is what
+   * renders (no brand suffix, 58 characters). */
+  "53": {
+    title: "40 × 10 ft Prefab Toilet & Shower Block for Men and Ladies",
+    h1: "40 × 10 ft Prefab Toilet & Shower Block",
+    description: "A single 400 sq ft prefab washroom block with separate men’s and ladies’ sections. Each section has its own entrance at the opposite end of the block, with a full-height partition between the two. Choose a toilet-only layout or a toilet-plus-shower layout for crews that need to wash and change after a shift.",
+    keywords: "prefab toilet and shower block, toilet and shower block, 40 x 10 ft toilet and shower block, prefab washroom block, men and ladies washroom block, toilet block with showers, shower block for construction site, separate men's and ladies' washrooms",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {
