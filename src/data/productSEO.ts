@@ -439,6 +439,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "A lockable steel tool room with five-tier shelving, two separately lockable mesh cages and a shuttered counter for issuing and returning tools. Designed for factory maintenance teams and construction sites.",
     keywords: "tool crib container, tool crib, tool crib with issue counter, tool room container, container tool room, lockable tool room, tool issue counter, tool store room for construction site, factory maintenance tool room, 20 x 8 ft tool room",
   },
+  /* 30 × 12 ft Portable Studio Home (id 57) — enquiry-only (owner's page copy, 2026-12-17).
+   * `description` is the first sentence of the visible introduction in products.ts, word for word, so
+   * the meta and JSON-LD description fit the 160-character snippet. No other page targets a studio
+   * home; every keyword names the studio, leaving "prefab home", "2BHK" and "villa" to the Prefab Homes
+   * category and its two home listings (no keyword cannibalisation, owner rule 2026-11-05). `title`
+   * must stay byte-identical to productCommerce "57".feedTitle, which is what renders (no brand suffix,
+   * 61 characters). */
+  "57": {
+    title: "30 × 12 ft Portable Studio Home with Kitchenette and Bathroom",
+    h1: "30 × 12 ft Portable Studio Home",
+    description: "The 30 × 12 ft Portable Studio Home gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.",
+    keywords: "portable studio home, prefab studio home, 30 x 12 ft studio home, studio home with kitchenette and bathroom, portable studio for farm stay, guest studio cabin, resort studio unit, 360 sq ft studio home, factory-finished studio home",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {

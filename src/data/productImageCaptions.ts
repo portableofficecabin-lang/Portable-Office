@@ -267,6 +267,21 @@ export const productImageAltText: Record<string, string> = {
     "Overhead view of a grey corrugated steel container roof, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
   "tool-crib-issue-counter-container-back.webp":
     "Plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
+  // 30 × 12 ft Portable Studio Home (id 57, POC-PSH-3012): the gallery, in the order the owner chose
+  // ("All 4: order 1, 2, 4, 3", 2026-12-17). No original of these views is on record, so the files are
+  // served exactly as the owner dropped them, with no source claimed either way. No visible label or
+  // caption (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size and never a photograph. The
+  // interior view shows furniture, appliances, upper cabinets and a bed down a corridor; what the price
+  // includes is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-studio-home-30x12-front-corner.webp":
+    "Single-storey studio module seen from a front corner, with cream profiled-sheet walls in a dark frame, a dark metal roof, a wide sliding window with a curtain, a dark entrance door in a timber-clad surround under a small awning, concrete steps and a smaller window, standing on concrete blocks in a gravel yard",
+  "portable-studio-home-30x12-living-kitchenette.webp":
+    "Inside a studio module: a grey sofa, coffee table and floor lamp beside a wide sliding window, a ceiling fan, a galley kitchen along the opposite wall with upper and lower cabinets, a sink and a fridge, and a corridor leading to a bed at the far end",
+  "portable-studio-home-30x12-front.webp":
+    "Front of a studio module straight on, with a wide sliding window, a dark entrance door in a timber-clad surround under a small awning, concrete steps and a smaller window, on concrete blocks in a gravel yard",
+  "portable-studio-home-30x12-back.webp":
+    "Plain long wall of a studio module with cream profiled-sheet cladding in a dark frame and no openings, standing on concrete blocks in a gravel yard",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -522,6 +537,11 @@ export const productGalleryNotes: Record<string, string> = {
   // not confirmed as the 40 × 14 ft unit sold. Furniture is a paid add-on (products.ts).
   "vip-container-office":
     "All images on this page are reference images, not photographs of a delivered unit. Size, layout, glazing and finish may differ from the 40 × 14 ft unit sold on this page, and furniture shown is a paid add-on.",
+  // 30 × 12 ft Portable Studio Home (id 57): the interior view shows furniture, appliances and upper
+  // kitchen cabinets, which the copy lists as optional upgrades. Owner, 2026-12-17 ("Add one
+  // included-items note"): this one sentence, a what-is-included fact, not an image label.
+  "portable-studio-home-30x12":
+    "Furniture, appliances and upper kitchen cabinets shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -586,6 +606,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are 16:9, 2:1 and 5:2; "cover" would trim the container's ends and the counter in
   // the 4:3 frame.
   "tool-crib-issue-counter-container": "contain",
+  // The owner's four views are 2:1; "cover" would trim the studio's ends and the kitchen in the 4:3 frame.
+  "portable-studio-home-30x12": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

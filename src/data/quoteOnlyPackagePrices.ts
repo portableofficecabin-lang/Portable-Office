@@ -78,6 +78,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The price covers the container, shelving, cages, counter, shutter and electrical fit-out.",
     quotedSeparately: "Transport and placement are quoted separately.",
   },
+  /*
+   * 30 × 12 ft Portable Studio Home (id 57). Owner's page copy, 2026-12-17: one factory-finished studio
+   * module, enquiry-only with "Request a Site Quote". The owner approved the price and the standard
+   * fit-out the same day ("Approve, show ₹6,31,300"): "The displayed price covers the standard studio
+   * ex-works. Your written quotation itemises transport to your PIN code, unloading and placement, the
+   * base, utility connections and any upgrades you choose." Only that GST-inclusive figure is published;
+   * the owner's price breakdown and benchmark stay off the page, and the four upgrades are quoted on
+   * request.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹6,31,300 including 18% GST exactly.
+   */
+  "POC-PSH-3012": {
+    label: "Ex-works price",
+    basePrice: 535_000,
+    covers: "The displayed price covers the standard studio ex-works.",
+    quotedSeparately:
+      "Your written quotation itemises transport to your PIN code, unloading and placement, the base, utility connections and any upgrades you choose.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

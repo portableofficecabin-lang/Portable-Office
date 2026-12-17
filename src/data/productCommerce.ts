@@ -1094,6 +1094,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Cargo Storage & Shipping Containers",
     note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); transport and placement are quoted per site.",
   },
+  {
+    /* 30 × 12 FT PORTABLE STUDIO HOME (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
+     * Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: the owner's price is ex-works, and transport, unloading, placement, the
+     * base, utility connections and upgrades are itemised in the written quotation. basePrice is 0 so no
+     * figure here can ever be charged. The owner approved showing ONE GST-inclusive ex-works price
+     * (₹6,31,300) as page content only (quoteOnlyPackagePrices.ts). Selling online later needs a freight
+     * check and the protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and
+     * must stay byte-identical to productSEO "57".title; no brand suffix, within the 65 characters the
+     * site inventory allows. */
+    id: "57", sku: "POC-PSH-3012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "30 × 12 ft Portable Studio Home",
+    feedTitle: "30 × 12 ft Portable Studio Home with Kitchenette and Bathroom",
+    size: "30 × 12 ft (360 sq ft)",
+    material: "Insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Farm stays and guest rooms",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Prefab Homes",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading, placement, the base, utility connections and upgrades are quoted per site.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));
