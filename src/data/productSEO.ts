@@ -426,6 +426,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "A single 400 sq ft prefab washroom block with separate men’s and ladies’ sections. Each section has its own entrance at the opposite end of the block, with a full-height partition between the two. Choose a toilet-only layout or a toilet-plus-shower layout for crews that need to wash and change after a shift.",
     keywords: "prefab toilet and shower block, toilet and shower block, 40 x 10 ft toilet and shower block, prefab washroom block, men and ladies washroom block, toilet block with showers, shower block for construction site, separate men's and ladies' washrooms",
   },
+  /* Tool Crib & Issue Counter Container (id 54) — enquiry-only (owner's page copy, 2026-12-17).
+   * `description` is the visible introduction in products.ts, word for word, as the meta and JSON-LD
+   * description. No other page targets "tool crib", "tool room container" or "issue counter"; the
+   * keywords leave "shipping container", "storage container" and "cargo container" to the container
+   * listings and city pages that own them (no keyword cannibalisation, owner rule 2026-11-05). `title`
+   * must stay byte-identical to productCommerce "54".feedTitle, which is what renders (no brand suffix,
+   * 62 characters). */
+  "54": {
+    title: "Tool Crib & Issue Counter Container: 20 × 8 ft Steel Tool Room",
+    h1: "Tool Crib & Issue Counter Container",
+    description: "A lockable steel tool room with five-tier shelving, two separately lockable mesh cages and a shuttered counter for issuing and returning tools. Designed for factory maintenance teams and construction sites.",
+    keywords: "tool crib container, tool crib, tool crib with issue counter, tool room container, container tool room, lockable tool room, tool issue counter, tool store room for construction site, factory maintenance tool room, 20 x 8 ft tool room",
+  },
   /* Driver Rest & Dispatch Cabin (id 56) — enquiry-only (owner's page copy, 2026-12-17). `description` is
    * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
    * product page targets "driver rest", "driver waiting room" or "dispatch cabin" (city pages only list
