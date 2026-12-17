@@ -1045,6 +1045,32 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-17). Prices are display-only page content (quoteOnlyPriceOptions.ts); transport, unloading and placement, and site water and drain connections are quoted separately.",
   },
+  {
+    /* 40 × 10 FT PREFAB TOILET & SHOWER BLOCK (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with
+     * "Request a Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and
+     * feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: the owner's prices are ex-works, transport,
+     * unloading, placement and the water and waste connections are quoted per site, freight for 40 ft
+     * units is unconfirmed (owner, 2026-12-10), and the owner's copy states no steel grade. basePrice is 0
+     * so no figure here can ever be charged. The owner approved showing both layouts' GST-inclusive base
+     * prices (toilet-only ₹7,02,100, toilet-plus-shower ₹7,61,100) as page content only
+     * (quoteOnlyLayoutPrices.ts). Selling online later needs one SKU per layout, a freight check and the
+     * protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "53".title; no brand suffix, within the 65 characters the site
+     * inventory allows. */
+    id: "53", sku: "POC-PTSB-4010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "40 × 10 ft Prefab Toilet & Shower Block",
+    feedTitle: "40 × 10 ft Prefab Toilet & Shower Block for Men and Ladies",
+    size: "40 × 10 ft (400 sq ft)",
+    material: "Prefabricated washroom block",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Mixed site crews",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Toilet Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The two layout prices are display-only page content (quoteOnlyLayoutPrices.ts); transport, unloading, placement, water storage and external connections are quoted per site.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

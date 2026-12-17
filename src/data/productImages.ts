@@ -133,6 +133,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "52": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
   "POC-WDH": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
   "prefab-workmen-dining-hall": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
+  // 40 × 10 ft Prefab Toilet & Shower Block — the long side with the men's and ladies' entrances. Must
+  // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
+  // same primary view. Never fed.
+  "53": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
+  "POC-PTSB-4010": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
+  "prefab-toilet-shower-block-40x10": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",
