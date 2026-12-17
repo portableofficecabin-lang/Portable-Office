@@ -227,6 +227,24 @@ export const productImageAltText: Record<string, string> = {
     "Rear wall of a three-storey prefabricated block in white wall panels within a dark steel frame, with a row of grilled windows on each floor and an external steel staircase at each end",
   "labour-colony-120x24-g2-room.webp":
     "Sleeping room with two steel double bunks, folded blankets, a grilled sliding window, a grey steel locker and a tube light on the panelled ceiling",
+  // Prefab Workmen Dining Hall (id 52, POC-WDH): both sizes' views (owner, 2026-12-17). The 20 × 10 ft
+  // interior is AI-generated (ChatGPT gpt-image, signed C2PA in the original, created 2026-12-17) and its
+  // served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. No original of
+  // the four 40 × 12 ft views is on record, so their files are served as the owner dropped them, with no
+  // source claimed either way. The owner asked for no overlaid labels, so none is in CONCEPT_VIEW_IMAGES
+  // or CARD_IMAGE_DISCLOSURE. Each alt names only what is visible and never calls the view a photograph.
+  // The 40 × 12 ft interior shows more tables than the owner's "four bench tables", so its alts count none
+  // (seating is confirmed with the final layout, owner's FAQ).
+  "prefab-workmen-dining-hall-40x12-three-quarter.webp":
+    "Long single-storey prefab dining hall seen from a front corner, with cream wall panels in a dark steel frame, three grilled sliding windows along the side and an open end door with steel steps, a steel handwash trough visible inside",
+  "prefab-workmen-dining-hall-40x12-entrance.webp":
+    "Open end door of a long prefab dining hall with steel steps, showing bench tables along both walls with a central aisle and a steel handwash trough beside the entrance",
+  "prefab-workmen-dining-hall-40x12-top.webp":
+    "Top-down view of a long prefab dining hall with a profiled sheet roof, three grilled windows along one side and steel steps at one end, on a gravel yard",
+  "prefab-workmen-dining-hall-40x12-interior.webp":
+    "Inside a long prefab dining hall: wood-finish bench tables on both sides of a central aisle, a stainless-steel serving counter across the far end, a steel handwash trough with two taps beside the door, ceiling fans and tube lights",
+  "prefab-workmen-dining-hall-20x10-interior.webp":
+    "Inside a small prefab dining cabin: two wood-finish tables with fixed benches along one wall, a stainless-steel counter at the far end, a wall-mounted steel handwash basin beside the door, grilled sliding windows and a ceiling fan",
   // 40 × 10 ft Prefab Toilet & Shower Block (id 53, POC-PTSB-4010): the gallery, in the order the owner chose
   // ("Use all 3", 2026-12-17). All three are AI-generated (ChatGPT gpt-image, signed C2PA in each original,
   // created 2026-12-17); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
@@ -552,6 +570,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The front and rear elevations are 3:1, the aerial 2:1 and the others 16:9; "cover" would trim the
   // block's ends in the 4:3 frame.
   "labour-colony-120x24-g2": "contain",
+  // The owner's views are 16:9, 3:2 and 3:1; "cover" would trim the hall's ends in the 4:3 frame. (The
+  // size selector always shows them whole; this covers the plain gallery if the selector is ever off.)
+  "prefab-workmen-dining-hall": "contain",
   // The owner's three views are 3:1 and 2:1; "cover" would trim the block's two entrances in the 4:3 frame.
   "prefab-toilet-shower-block-40x10": "contain",
 };

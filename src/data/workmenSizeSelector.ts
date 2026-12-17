@@ -64,6 +64,12 @@ const SIZE_LAYOUT: Readonly<Record<string, string>> = {
   "40x24-g1": "Sleeping-only layout",
 };
 
+/**
+ * One size in the selector (WorkmenSizeSelector.tsx). Workmen Accommodation's sizes are G+1 blocks and
+ * set every field. A single-storey size (the Prefab Workmen Dining Hall, workmenDiningHall.ts) leaves
+ * out `floors`, `configuration` and `totalArea`: the selector then shows its dimensions, floor area and
+ * `layoutSummary` instead of the G+1 rows.
+ */
 export interface WorkmenSizeOption {
   /** Stable key, the same as WORKMEN_BLOCK_SIZES and the price options, e.g. "60x24-g1". */
   id: string;
@@ -71,16 +77,21 @@ export interface WorkmenSizeOption {
   label: string;
   /** "60 × 24 ft" */
   footprint: string;
-  /** "G+1" */
-  floors: string;
-  /** "G+1 (ground floor + one upper floor)" */
-  configuration: string;
-  /** "1,440 sq ft": gross area of one floor (outside footprint). */
+  /** "G+1"; left out for a single-storey size. */
+  floors?: string;
+  /** "G+1 (ground floor + one upper floor)"; left out for a single-storey size. */
+  configuration?: string;
+  /** "1,440 sq ft": gross area of one floor (outside footprint); a single-storey size's floor area. */
   areaPerFloor: string;
-  /** "2,880 sq ft": gross area of all floors together. */
-  totalArea: string;
+  /** "2,880 sq ft": gross area of all floors together; left out for a single-storey size. */
+  totalArea?: string;
   /** A layout line, where the owner gave one (the 40 × 24 ft sleeping-only block). */
   layout?: string;
+  /**
+   * The owner's layout sentence for a single-storey size, shown as its own "Layout" row, e.g. "Two
+   * bench tables, a serving counter at one end, and one handwash point near the entrance."
+   */
+  layoutSummary?: string;
   /**
    * The GST-inclusive base building price, formatted by formatINR, or undefined for a size listed
    * without a price: that size shows "Request a Site Quote" in its place.

@@ -42,9 +42,10 @@ const NOTE =
   "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.";
 
 describe("quote-only price options", () => {
-  it("are set for Workmen Accommodation and the Standalone Sleeping Cabin only", () => {
+  it("are set for Workmen Accommodation, the Standalone Sleeping Cabin and the Prefab Workmen Dining Hall only", () => {
     // The Standalone Sleeping Cabin's options: owner's page copy, 2026-12-15 (standaloneSleepingCabin.test.ts).
-    expect(skusWithQuoteOnlyPriceOptions()).toEqual([SKU, "POC-SSC"]);
+    // The Prefab Workmen Dining Hall's: owner's page copy, 2026-12-17 (prefabWorkmenDiningHall.test.ts).
+    expect(skusWithQuoteOnlyPriceOptions()).toEqual([SKU, "POC-SSC", "POC-WDH"]);
   });
 
   it("show the owner's options: the 40 × 24 ft without a price, then five with their approved GST-inclusive base prices", () => {
@@ -173,15 +174,16 @@ describe("quote-only price options", () => {
     expect(box.match(/includes=\{priceOptions\.includes\}/g)?.length).toBe(1);
     expect(box).toContain("includedItems={priceOptions.includedItems}");
     expect(box.indexOf("<QuoteOnlyPriceOptionsTable")).toBeLessThan(box.indexOf("<QuoteOnlyBasePackage"));
-    // Owner's selector brief, 2026-12-15: on the Workmen Accommodation page (the only SKU with price
-    // options today) the size selector replaces the gallery and this price box, and the same table is
-    // the "Compare sizes" block under it. Both only while the SKU has price options (never purchasable).
-    expect(src).toMatch(/\{workmenSizeViews && priceOptions \? \(\s*<WorkmenSizeSelector/);
+    // Owner's selector brief, 2026-12-15: on the Workmen Accommodation page the size selector replaces
+    // the gallery and this price box, and the same table is the "Compare sizes" block under it; the
+    // Prefab Workmen Dining Hall (owner's copy, 2026-12-17) likewise. Both only while the SKU has price
+    // options (never purchasable). The Standalone Sleeping Cabin has no selector: its table is this box.
+    expect(src).toMatch(/\{sizeSelector && priceOptions \? \(\s*<WorkmenSizeSelector/);
     expect(src).toMatch(/\{priceBox\}/);
     const compare = src.slice(src.indexOf('<section id="compare-sizes"'), src.indexOf("</section>", src.indexOf('<section id="compare-sizes"')));
     expect(compare).toContain("Compare sizes");
     expect(compare).toContain("<QuoteOnlyPriceOptionsTable priceOptions={priceOptions} />");
-    expect(src).toContain("{workmenSizeViews && priceOptions && (");
+    expect(src).toContain("{sizeSelector && priceOptions && (");
     // Owner, 2026-12-14: the comparison table, in the owner's four columns, one row per option, with the
     // price in its last column; the owner's note directly below the table (QuoteOnlyPriceOptionsTable.tsx).
     const block = readFileSync(join(process.cwd(), "src/components/products/QuoteOnlyPriceOptionsTable.tsx"), "utf8");

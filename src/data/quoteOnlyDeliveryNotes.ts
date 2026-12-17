@@ -18,6 +18,9 @@ const QUOTE_ONLY_DELIVERY_NOTES: Readonly<Record<string, string>> = {
   // Standalone Sleeping Cabin (owner's page copy, 2026-12-15): enquiry-only; transport, unloading,
   // placement and base preparation are confirmed for each site, so the page states no delivery window.
   "POC-SSC": "Dispatch and delivery estimates are confirmed in your quotation.",
+  // Prefab Workmen Dining Hall (owner's page copy, 2026-12-17): enquiry-only; transport, unloading and
+  // placement, and site water and drain connections are quoted for each site, so no delivery window.
+  "POC-WDH": "Dispatch and delivery estimates are confirmed in your quotation.",
 };
 
 /** The note that replaces the delivery window for `sku`, or undefined (show the normal line). */

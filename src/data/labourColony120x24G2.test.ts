@@ -80,7 +80,9 @@ describe("120 × 24 ft G+2 Labour Colony (POC-LC-120G2): a separate, enquiry-onl
     expect(products.filter((p) => p.sku === SKU)).toHaveLength(1);
     expect(products.filter((p) => p.id === ID)).toHaveLength(1);
     expect(products.filter((p) => p.slug === SLUG)).toHaveLength(1);
-    // Appended last, so every existing product keeps its position.
+    // Appended after every product that existed before it (the last was id 50), so each kept its position.
+    // Later products are appended after it (id 52, the Prefab Workmen Dining Hall; id 53, the 40 × 10 ft
+    // Prefab Toilet & Shower Block).
     expect(products.findIndex((p) => p.id === ID)).toBe(products.findIndex((p) => p.id === "50") + 1);
   });
 

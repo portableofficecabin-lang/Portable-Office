@@ -127,6 +127,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "51": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
   "POC-LC-120G2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
   "labour-colony-120x24-g2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
+  // Prefab Workmen Dining Hall — the 40 × 12 ft hall's three-quarter exterior. Must stay identical to
+  // products.ts images[0] so the card, the product page and the OG image all show the same primary view.
+  // Never fed.
+  "52": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
+  "POC-WDH": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
+  "prefab-workmen-dining-hall": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
   // 40 × 10 ft Prefab Toilet & Shower Block — the long side with the men's and ladies' entrances. Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.
