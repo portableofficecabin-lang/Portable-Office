@@ -85,6 +85,11 @@ interface WorkmenSizeSelectorProps {
  * G+1 rows (dimensions as the outside footprint, floors, area per floor and in total) it shows its
  * dimensions, its floor area and the owner's layout sentence. Two sizes get two cards side by side at
  * every width. Workmen Accommodation's six G+1 sizes render exactly as before.
+ *
+ * The Standalone Sleeping Cabin (owner's page copy, 2026-12-17; standaloneSleepingCabinSizes.ts) uses it
+ * for its two furnished single-storey sizes: after the floor area, a "Sleeps" row and a "Furnishings
+ * included" list (both optional, so the dining hall renders as before), and the owner's price label
+ * "Price incl. 18% GST" (`priceLabel`, set per product; it defaults to "Base price including GST").
  */
 
 /** Two sizes: two cards side by side at every width (about 45% of the column each, up to ~280 px). */
@@ -263,6 +268,28 @@ export function WorkmenSizeSelector({
                   <dt className="text-muted-foreground">Layout</dt>
                   <dd className="font-medium text-foreground" data-selected-layout="">
                     {selected.layoutSummary}
+                  </dd>
+                </>
+              )}
+              {selected.sleeps && (
+                <>
+                  <dt className="text-muted-foreground">Sleeps</dt>
+                  <dd className="font-medium text-foreground" data-selected-sleeps="">
+                    {selected.sleeps}
+                  </dd>
+                </>
+              )}
+              {selected.furnishings && selected.furnishings.length > 0 && (
+                <>
+                  {/* On phones the list goes under its label, full width: beside the label it would
+                      wrap every item at 320 px. */}
+                  <dt className="col-span-2 text-muted-foreground sm:col-span-1">Furnishings included</dt>
+                  <dd className="col-span-2 font-medium text-foreground sm:col-span-1" data-selected-furnishings="">
+                    <ul className="list-disc space-y-0.5 pl-4">
+                      {selected.furnishings.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
                   </dd>
                 </>
               )}

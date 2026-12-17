@@ -62,6 +62,11 @@ import { QuoteOnlyBasePackage } from "@/components/products/QuoteOnlyBasePackage
 import { WorkmenSizeSelector, type WorkmenSizeView } from "@/components/products/WorkmenSizeSelector";
 import { WORKMEN_DEFAULT_SIZE_ID, workmenSizeOptions, type WorkmenSizeOption } from "@/data/workmenSizeSelector";
 import { DINING_HALL_DEFAULT_SIZE_ID, diningHallSizeOptions } from "@/data/workmenDiningHall";
+import {
+  SLEEPING_CABIN_DEFAULT_SIZE_ID,
+  SLEEPING_CABIN_RADIO_GROUP,
+  sleepingCabinSizeOptions,
+} from "@/data/standaloneSleepingCabinSizes";
 import { ContainerOfficeGenericContent } from "@/components/products/ContainerOfficeGenericContent";
 import { FreshInsightSection } from "@/components/products/FreshInsightSection";
 import { ProductGuidesSection } from "@/components/products/ProductGuidesSection";
@@ -462,12 +467,22 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     priceOptions,
     galleryImages,
   })?.map(withSizeImageMeta);
+  /* The Standalone Workmen Sleeping Cabin's two furnished sizes (owner's page copy, 2026-12-17;
+   * standaloneSleepingCabinSizes.ts), in the same selector, named by the same rule. Undefined on every
+   * other page and whenever the SKU has no price options. */
+  const sleepingCabinSizeViews: WorkmenSizeView[] | undefined = sleepingCabinSizeOptions({
+    sku: commerce?.sku,
+    priceOptions,
+    galleryImages,
+  })?.map(withSizeImageMeta);
   /** The page's size selector, if it has one: its sizes, the size selected on load and its radio group. */
   const sizeSelector = workmenSizeViews
     ? { sizes: workmenSizeViews, defaultSizeId: WORKMEN_DEFAULT_SIZE_ID, radioGroupName: undefined }
     : diningHallSizeViews
       ? { sizes: diningHallSizeViews, defaultSizeId: DINING_HALL_DEFAULT_SIZE_ID, radioGroupName: "prefab-workmen-dining-hall-size" }
-      : undefined;
+      : sleepingCabinSizeViews
+        ? { sizes: sleepingCabinSizeViews, defaultSizeId: SLEEPING_CABIN_DEFAULT_SIZE_ID, radioGroupName: SLEEPING_CABIN_RADIO_GROUP }
+        : undefined;
 
   // Trust strip values: size (dimensions/area) + delivery. The rating + review count
   // are rendered by <ProductRatingSummary> (a client island seeded with reviewSummary),
@@ -903,8 +918,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               brief, 2026-12-15): the gallery on the left; the size cards, the selected size's details,
               price and "Request a Site Quote" on the right, then the rest of the info column; on
               mobile the size cards come above the image. The Prefab Workmen Dining Hall page (POC-WDH)
-              shows the same selector for its two sizes (owner's page copy, 2026-12-17). Every other
-              product page renders the gallery and the info column exactly as before. */}
+              shows the same selector for its two sizes (owner's page copy, 2026-12-17), and so does the
+              Standalone Workmen Sleeping Cabin (POC-SSC) for its two furnished sizes (owner's page copy,
+              2026-12-17). Every other product page renders the gallery and the info column exactly as before. */}
           {sizeSelector && priceOptions ? (
             <WorkmenSizeSelector
               sizes={sizeSelector.sizes}
@@ -1036,7 +1052,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefab-marketing-office" && <div className="mt-16"><PrefabMarketingOfficeContent /></div>}
           {slug === "construction-individual-building" && <div className="mt-16"><ConstructionIndividualBuildingContent /></div>}
           {slug === "container-cafe-restaurant" && <div className="mt-16"><ContainerCafeRestaurantContent /></div>}
-          {/* Owner's page copy, 2026-12-15 (enquiry-only; its size table is in the price box above). */}
+          {/* Owner's page copy, 2026-12-15, rewritten 2026-12-17 (enquiry-only; its sizes, furnishings and
+              prices are in the size selector above). */}
           {slug === "standalone-sleeping-cabin" && <div className="mt-16"><StandaloneSleepingCabinContent /></div>}
           {/* Owner's page copy, 2026-12-15 (enquiry-only package; its price is also in the price box above). */}
           {slug === "compact-workforce-site" && <div className="mt-16"><CompactWorkforceSiteContent /></div>}

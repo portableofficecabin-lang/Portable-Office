@@ -961,18 +961,22 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * feedEligible() are false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. basePrice is 0
      * so no figure here can ever be charged. The owner approved showing the two GST-inclusive base prices
      * (20 × 10 ft ₹1,69,920 and 30 × 10 ft ₹2,54,880) as page content only, in quoteOnlyPriceOptions.ts.
+     * Owner's copy of 2026-12-17: the page is the "Standalone Workmen Sleeping Cabin" and both sizes are
+     * furnished packages; the owner approved one furnished price per size the same day (20 × 10 ft
+     * ₹1,99,420 for six people, 30 × 10 ft ₹2,53,700 for eight), still page content only.
      * Selling online later needs one SKU per size, a freight check for both 10 ft-wide models and the
      * protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and must stay
      * byte-identical to productSEO "49".title. No brand suffix, like the Container Cafe and Restaurant
-     * (id 47): with it the title would run to 76 characters, over the 65 the site inventory allows. */
+     * (id 47): with it the title would run past the 65 characters the site inventory allows. */
     id: "49", sku: "POC-SSC", basePrice: 0, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "Standalone Sleeping Cabin for 4–8 People",
-    feedTitle: "Standalone Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
+    h1Title: "Standalone Workmen Sleeping Cabin",
+    feedTitle: "Standalone Workmen Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
     size: "20 × 10 ft or 30 × 10 ft",
     material: "MS frame with insulated sandwich panels",
-    bestFor: "Small crews of 4–8 people",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Crews of six or eight",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONSTRUCTION, productType: "Portable Cabins",
-    note: "Enquiry-only from launch (owner, 2026-12-15). Prices are display-only page content (quoteOnlyPriceOptions.ts); transport, unloading, placement and base preparation are confirmed for each site.",
+    note: "Enquiry-only from launch (owner, 2026-12-15). Furnished prices are display-only page content (quoteOnlyPriceOptions.ts, owner 2026-12-17); transport and placement are quoted for each site.",
   },
   {
     /* COMPACT WORKFORCE SITE (owner's page copy, 2026-12-15) — a PACKAGE of three prefabricated buildings

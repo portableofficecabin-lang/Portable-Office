@@ -364,17 +364,18 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Custom shipping container cafes and restaurants: kiosks, dine-in cafes and stacked designs, with kitchen layout, insulation and branding to your quotation.",
     keywords: "container cafe, container restaurant, shipping container cafe, container cafe design, container cafe manufacturer, container cafe price, 20 ft container cafe, 40 ft container cafe, container kitchen, container coffee kiosk, modular restaurant",
   },
-  /* Standalone Sleeping Cabin (id 49) — enquiry-only (owner's page copy, 2026-12-15). `description` is
-   * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
-   * page targets "sleeping cabin"; the keywords leave "bunkhouse", "labour hutments" and "workmen
+  /* Standalone Workmen Sleeping Cabin (id 49) — enquiry-only (owner's page copy, 2026-12-15; the owner's
+   * copy of 2026-12-17 renamed it and made both sizes furnished packages). `description` is the visible
+   * introduction in products.ts, word for word, as the meta and JSON-LD description. No other page
+   * targets "sleeping cabin"; the keywords leave "bunkhouse", "labour hutments" and "workmen
    * accommodation" to the pages that own them (no keyword cannibalisation, owner rule 2026-11-05).
    * `title` must stay byte-identical to productCommerce "49".feedTitle, which is what renders (no brand
-   * suffix, 52 characters). */
+   * suffix, 60 characters). */
   "49": {
-    title: "Standalone Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
-    h1: "Standalone Sleeping Cabin for 4–8 People",
-    description: "A single-room, insulated sleeping cabin for small crews at construction sites, farms, pumping stations and other project locations. Choose the 20 × 10 ft model for 4–6 people or the 30 × 10 ft model for 6–8 people. Bunk and locker layouts can be quoted to suit your crew.",
-    keywords: "standalone sleeping cabin, sleeping cabin, portable sleeping cabin, 20 x 10 ft sleeping cabin, 30 x 10 ft sleeping cabin, sleeping cabin for workers, site crew sleeping cabin, insulated sleeping cabin, sleeping cabin for construction site",
+    title: "Standalone Workmen Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
+    h1: "Standalone Workmen Sleeping Cabin",
+    description: "A furnished, single-room cabin for small crews that need sleeping space on site. Choose the 20 × 10 ft cabin for six people or the 30 × 10 ft cabin for eight people. Both sizes include steel bunk beds, mattresses, individual lockers, and basic electrical fittings.",
+    keywords: "standalone sleeping cabin, workmen sleeping cabin, furnished sleeping cabin, sleeping cabin, portable sleeping cabin, sleeping cabin with bunk beds, 20 x 10 ft sleeping cabin, 30 x 10 ft sleeping cabin, sleeping cabin for workers, site crew sleeping cabin, sleeping cabin for construction site",
   },
   /* Compact Workforce Site (id 50) — enquiry-only package (owner's page copy, 2026-12-15). `description`
    * is the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No
