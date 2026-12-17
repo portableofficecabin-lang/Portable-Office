@@ -124,9 +124,10 @@ describe("MSCO is enquiry-only until its size and fittings are verified", () => 
     expect(quoteOnlyDeliveryNote(SKU, isPurchasable(ID))).toBe(NOTE);
     // A purchasable SKU always shows its real dispatch window (it matches the feed and JSON-LD).
     expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
-    // The Standalone Sleeping Cabin (enquiry-only, owner's page copy 2026-12-15) and the Prefab Workmen
-    // Dining Hall (enquiry-only, owner's page copy 2026-12-17) use the same note.
-    expect(skusWithQuoteOnlyDeliveryNote()).toEqual([SKU, "POC-SSC", "POC-WDH"]);
+    // Other enquiry-only pages use the same note (the Standalone Sleeping Cabin and the Prefab Workmen Dining
+    // Hall so far); quoteOnlyDisplayRules.test.ts holds every SKU with a note to the enquiry-only rule, so a
+    // new page never has to edit this list (2026-12-17).
+    expect(skusWithQuoteOnlyDeliveryNote()).toContain(SKU);
     expect(quoteOnlyDeliveryNote(undefined, false)).toBeUndefined();
     // The buy box and the trust strip both read the note (no "Delivery: <window>", no dispatch window).
     const view = readFileSync("src/views/ProductDetailServer.tsx", "utf8");

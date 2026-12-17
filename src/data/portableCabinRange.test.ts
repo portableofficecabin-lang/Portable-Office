@@ -32,23 +32,53 @@ const RANGE_CATEGORIES = [
   "g1-workmen-accommodation",
 ];
 
+/**
+ * The 28 cards on the range page on 2026-12-17, each pinned to its group and to whether it shows an online
+ * price or "Request a quote". A pin of the existing cards, not a census: a NEW model needs no line here
+ * (its own page test checks its group and price, and the rules below cover every card), so pages built on
+ * parallel branches never collide on this list. Was a total and five group counts that every new page had
+ * to edit. Change a pin only when the owner moves or re-prices that card.
+ */
+const PINNED_CARDS: Readonly<Record<string, readonly [group: string, price: "online" | "quote"]>> = {
+  "POC-SOC-SPOC": ["office-site", "online"],
+  "POC-PC-PREFAB": ["office-site", "online"],
+  "POC-PC-PPCB": ["office-site", "online"],
+  "POC-PC-CABPORT": ["office-site", "online"],
+  "POC-SOC-MFR": ["office-site", "online"],
+  "POC-PC-20EX": ["office-site", "online"],
+  "POC-PC-OFFICE": ["office-site", "online"],
+  "POC-SOC-CSPO": ["office-site", "online"],
+  "POC-SOC-20ST": ["office-site", "online"],
+  "POC-PC-MSPC": ["office-site", "online"],
+  "POC-CSO-4010": ["office-site", "online"],
+  "POC-PC-PORTA": ["office-site", "online"],
+  "POC-DRDC-2010": ["office-site", "quote"],
+  "POC-SC-6GD": ["security", "online"],
+  "POC-SC-SECAB": ["security", "quote"],
+  "POC-PSC-1010": ["shops", "online"],
+  "POC-CCR-CUSTOM": ["shops", "quote"],
+  "POC-PT-4UT": ["toilets", "online"],
+  "POC-PTSB-4010": ["toilets", "quote"],
+  "POC-LH-WORKER": ["worker-accommodation", "online"],
+  "POC-LH-STAFF": ["worker-accommodation", "online"],
+  "POC-PC-40BH": ["worker-accommodation", "online"],
+  "POC-LC-PREFAB": ["worker-accommodation", "online"],
+  "POC-LC-120G2": ["worker-accommodation", "quote"],
+  "POC-CWS": ["worker-accommodation", "quote"],
+  "POC-WA-G1": ["worker-accommodation", "quote"],
+  "POC-WDH": ["worker-accommodation", "quote"],
+  "POC-SSC": ["worker-accommodation", "quote"],
+};
+
 describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () => {
-  it("shows the 26 models of the five groups on the current catalogue", () => {
-    // 23 until 2026-12-08: Steel Portable Cabin had its own card; its URL now 301s to MS Portable Cabin.
-    // 22 until 2026-12-15: the Compact Workforce Site package and the Standalone Sleeping Cabin (both
-    // enquiry only) joined Worker Accommodation.
-    // 24 until 2026-12-16: the 120 × 24 ft G+2 Labour Colony (enquiry only) joined Worker Accommodation.
-    // 25 until 2026-12-17: the 40 × 10 ft Prefab Toilet & Shower Block (enquiry only) joined Toilets.
-    // 26 until 2026-12-17: the Prefab Workmen Dining Hall (enquiry only) joined Worker Accommodation.
-    // 27 until 2026-12-17: the Driver Rest & Dispatch Cabin (enquiry only) joined Office & Site.
-    expect(models.length).toBe(28);
-    expect(Object.fromEntries(RANGE_GROUPS.map((g) => [g.label, models.filter((m) => m.group === g.id).length]))).toEqual({
-      "Office & Site": 13,
-      Security: 2,
-      Shops: 2,
-      Toilets: 2,
-      "Worker Accommodation": 9,
-    });
+  it("keeps every pinned card in its group, priced online or 'Request a quote' as pinned", () => {
+    for (const [sku, [group, price]] of Object.entries(PINNED_CARDS)) {
+      const m = models.find((x) => x.sku === sku);
+      expect({ sku, group: m?.group, price: m && (m.price === null ? "quote" : "online") }).toEqual({ sku, group, price });
+    }
+    // Every card, pinned or new, sits in one of the five groups.
+    const groups: string[] = RANGE_GROUPS.map((g) => g.id);
+    for (const m of models) expect({ sku: m.sku, inAGroup: groups.includes(m.group) }).toEqual({ sku: m.sku, inAGroup: true });
   });
 
   it("includes every product of the five categories exactly once, and nothing else", () => {
@@ -129,22 +159,8 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       const expected = isOutrightSale(m.id) ? sellPrice(c.basePrice) : null;
       expect({ sku: m.sku, price: m.price }).toEqual({ sku: m.sku, price: expected });
     }
-    // Security Cabin and Workmen Accommodation are enquiry-only again from 2026-12-10 (package unconfirmed).
-    // The Compact Workforce Site package and the Standalone Sleeping Cabin are enquiry-only from their
-    // launch (owner, 2026-12-15), and so are the 120 × 24 ft G+2 Labour Colony (owner, 2026-12-16) and the
-    // 40 × 10 ft Prefab Toilet & Shower Block, the Prefab Workmen Dining Hall and the Driver Rest & Dispatch
-    // Cabin (owner, 2026-12-17).
-    expect(models.filter((m) => m.price === null).map((m) => m.sku)).toEqual([
-      "POC-DRDC-2010",
-      "POC-SC-SECAB",
-      "POC-CCR-CUSTOM",
-      "POC-PTSB-4010",
-      "POC-LC-120G2",
-      "POC-CWS",
-      "POC-WA-G1",
-      "POC-WDH",
-      "POC-SSC",
-    ]);
+    // Which existing cards say "Request a quote" is pinned in PINNED_CARDS (Security Cabin and Workmen
+    // Accommodation enquiry-only again from 2026-12-10; the enquiry-only pages launched 2026-12-15 to 12-17).
   });
 
   it("names, sizes and builds come from the commerce record, and each card links to the model's existing page", () => {

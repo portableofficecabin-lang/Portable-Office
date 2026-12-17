@@ -172,8 +172,10 @@ describe("40 × 10 ft Prefab Toilet & Shower Block (POC-PTSB-4010): a dedicated,
 describe("40 × 10 ft Prefab Toilet & Shower Block: the owner's layouts and approved prices (display only)", () => {
   const layoutPrices = quoteOnlyLayoutPrices(SKU, isPurchasable(ID))!;
 
-  it("are set for this block only, and are its only price records", () => {
-    expect(skusWithQuoteOnlyLayoutPrices()).toEqual([SKU]);
+  it("are set for this block, and are its only price records", () => {
+    // Not pinned to "this block only": quoteOnlyDisplayRules.test.ts holds every SKU with layout prices to
+    // the enquiry-only rule, so a later page with layouts never has to edit this list (2026-12-17).
+    expect(skusWithQuoteOnlyLayoutPrices()).toContain(SKU);
     expect(quoteOnlyPriceOptions(SKU, false)).toBeUndefined();
     expect(quoteOnlyPackagePrice(SKU, false)).toBeUndefined();
   });

@@ -690,9 +690,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           />
         </div>
       ) : packagePrice ? (
-        /* QUOTE-ONLY PACKAGE OR BLOCK with an owner-approved price (quoteOnlyPackagePrices.ts; today the
-           Compact Workforce Site, the 120 × 24 ft G+2 Labour Colony, the Tool Crib & Issue Counter Container
-           and the Driver Rest & Dispatch Cabin): one GST-inclusive price and, in the owner's words,
+        /* QUOTE-ONLY PACKAGE OR BLOCK with an owner-approved price (the products are the keys of
+           quoteOnlyPackagePrices.ts; not listed here, so a new page never edits this comment): one
+           GST-inclusive price and, in the owner's words,
            what it covers and what is quoted separately. Display only: no Add to Cart, no JSON-LD offer,
            no Merchant feed item; the page's own copy holds the "Request a Site Quote" button. */
         <QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />
