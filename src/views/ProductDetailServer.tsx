@@ -108,6 +108,7 @@ import { CompactWorkforceSiteContent } from "@/components/products/CompactWorkfo
 import { LabourColony120x24G2Content } from "@/components/products/LabourColony120x24G2Content";
 import { PrefabWorkmenDiningHallContent } from "@/components/products/PrefabWorkmenDiningHallContent";
 import { PrefabToiletShowerBlockContent } from "@/components/products/PrefabToiletShowerBlockContent";
+import { ToolCribIssueCounterContainerContent } from "@/components/products/ToolCribIssueCounterContainerContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
@@ -689,7 +690,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
         </div>
       ) : packagePrice ? (
         /* QUOTE-ONLY PACKAGE OR BLOCK with an owner-approved price (quoteOnlyPackagePrices.ts; today the
-           Compact Workforce Site and the 120 × 24 ft G+2 Labour Colony): one GST-inclusive price and, in the owner's words,
+           Compact Workforce Site, the 120 × 24 ft G+2 Labour Colony and the Tool Crib & Issue Counter
+           Container): one GST-inclusive price and, in the owner's words,
            what it covers and what is quoted separately. Display only: no Add to Cart, no JSON-LD offer,
            no Merchant feed item; the page's own copy holds the "Request a Site Quote" button. */
         <QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />
@@ -1044,6 +1046,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefab-workmen-dining-hall" && <div className="mt-16"><PrefabWorkmenDiningHallContent /></div>}
           {/* Owner's page copy, 2026-12-17 (enquiry-only; its layouts and prices are in the price box above). */}
           {slug === "prefab-toilet-shower-block-40x10" && <div className="mt-16"><PrefabToiletShowerBlockContent /></div>}
+          {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works price is also in the price box above). */}
+          {slug === "tool-crib-issue-counter-container" && <div className="mt-16"><ToolCribIssueCounterContainerContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}

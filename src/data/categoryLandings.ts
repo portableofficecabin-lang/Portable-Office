@@ -535,6 +535,19 @@ function guideSentence(f: CategoryFacts): string {
     : ` ${names} are buying guides with no single price: they compare sizes and grades, and link to the priced listings.`;
 }
 
+/**
+ * Names the container listings supplied on enquiry (today the Tool Crib & Issue Counter Container, owner's
+ * page copy 2026-12-17), which also show "Price on request" in the comparison table: every row without an
+ * online price that is not a buying guide. Empty when there is none, so the intro is then word for word
+ * what it was; follows isPurchasable() through priceLabel, so a listing later sold online drops out.
+ */
+function enquiryListingSentence(f: CategoryFacts): string {
+  const quoted = f.models.filter((m) => m.priceLabel === undefined && !BUYING_GUIDE_IDS.has(m.id));
+  if (quoted.length === 0) return "";
+  const names = quoted.map((m) => m.name).join(" and ");
+  return ` The ${names} ${quoted.length === 1 ? "is" : "are"} supplied on enquiry, with transport and placement quoted for your site.`;
+}
+
 const LANDING_COPY: Record<string, CategoryLandingCopy> = {
   "site-office-containers": {
     heading: "Site Office Containers: Compare Before You Order",
@@ -876,6 +889,7 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
           ? ` The rental listing is priced per month (${f.rental.priceLabel}) and is booked online as the first month's rent.`
           : "") +
         guideSentence(f) +
+        enquiryListingSentence(f) +
         " Containers converted into offices, homes or cafés are priced by quotation.",
     ],
     applicationsHeading: "What the containers are used for",
