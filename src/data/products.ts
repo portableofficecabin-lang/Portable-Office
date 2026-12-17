@@ -2561,6 +2561,73 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * SITE INDUCTION & TRAINING CABIN (owner's page copy and images, 2026-12-17). A 30 × 12 ft insulated
+     * training cabin (360 sq ft gross) with a PPE demonstration area, loose classroom seating and a
+     * trainer's station, for new-worker inductions, contractor briefings, toolbox talks and refresher
+     * training. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to
+     * Cart, no JSON-LD offer, no Merchant feed item). The owner approved showing ONE GST-inclusive
+     * ex-works base price as page content only (quoteOnlyPackagePrices.ts); no price is stored here. The
+     * seat count is not published: the written quotation confirms it for the customer's batch size and
+     * layout. Filed under Portable Cabins, so it also joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts). Id 55: 52 is the Prefab Workmen Dining Hall and 54 the Tool Crib & Issue
+     * Counter Container, each on its own unmerged branch, and 53 the 40 × 10 ft Prefab Toilet & Shower
+     * Block. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "55",
+    sku: "POC-SITC-3012",
+    name: "Site Induction & Training Cabin",
+    slug: "site-induction-training-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A 30 × 12 ft insulated training cabin with a PPE demonstration area, classroom seating and a trainer’s station. Use it for new-worker inductions, contractor briefings, toolbox talks and refresher training.",
+    // Shown on related-product tiles on other pages too (the portable cabin range), so it carries no price.
+    shortDescription:
+      "A 30 × 12 ft insulated training cabin with a PPE demonstration area, loose classroom seating and a trainer’s station, supplied on enquiry.",
+    // Only what the owner's copy states; no price and no seat count. "Dimensions" in the first label: the
+    // page's "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "30 × 12 ft" },
+      { label: "Gross Floor Area", value: "360 sq ft" },
+      { label: "Seating", value: "Loose seating with writing tablets, facing the trainer; the seat count is confirmed to suit your batch size and layout" },
+      { label: "PPE Demonstration Area", value: "A bay by the entrance with a rack, hooks, mirror and bench" },
+      { label: "Trainer’s Station", value: "A trainer’s desk, whiteboard and wall-mounted display bracket with power and signal points" },
+      { label: "Cabin Specification", value: "Insulation, air conditioning, even lighting over the seating area, easy-clean vinyl flooring, and mesh-screened windows with blinds" },
+      { label: "Layout", value: "The final layout confirms the door positions and circulation around the seats" },
+      { label: "Included in the Price", value: "The fitted cabin, seating, trainer’s desk, whiteboard, display bracket and connection points, PPE rack and hooks, mirror, bench and air conditioning (ex-works)" },
+      { label: "Supplied by the Customer", value: "The display screen and PPE stock" },
+      { label: "Quoted Separately", value: "Transport, unloading and placement, based on the delivery PIN code and site access" },
+    ],
+    features: [
+      "30 × 12 ft insulated training cabin with 360 sq ft of gross floor area",
+      "PPE demonstration area by the entrance with a rack, hooks, mirror and bench",
+      "Loose seating with writing tablets, arranged in rows, in a U-shape or cleared for practical demonstrations",
+      "Trainer’s desk, whiteboard and wall-mounted display bracket with power and signal points",
+      "Air conditioning, even lighting over the seating area and easy-clean vinyl flooring",
+      "Mesh-screened windows with blinds",
+      "Seat count, door positions and circulation confirmed in your written quotation",
+    ],
+    // The owner's four views (2026-12-17), in the order the owner chose ("All 4: order 1, 4, 3, 2"): the
+    // interior with seating facing the display wall, a three-quarter view, the end door straight on, and
+    // the roof from above. No original of these views is on record, so the files are served exactly as the
+    // owner dropped them, with no source claimed either way. No visible label, caption or gallery note
+    // (owner rule, 2026-12-15); alts in productImageCaptions.ts. The owner kept the copy as written
+    // ("Keep my copy as written": whiteboard, air conditioning, writing tablets, mirror, bench and the PPE
+    // bay by the entrance) although the interior view shows none of those, so the alts name only what is
+    // visible. They are wider than 4:3, so the gallery shows them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/site-induction-training-cabin/site-induction-training-cabin-interior.webp",
+      "/images/products/site-induction-training-cabin/site-induction-training-cabin-three-quarter.webp",
+      "/images/products/site-induction-training-cabin/site-induction-training-cabin-entrance.webp",
+      "/images/products/site-induction-training-cabin/site-induction-training-cabin-roof.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

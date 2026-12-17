@@ -62,6 +62,26 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Your written site quotation confirms the room and bed count, fittings, base drawing, installation scope, crane and stacking requirements, and transport charges.",
   },
+  /*
+   * Site Induction & Training Cabin (id 55). Owner's page copy, 2026-12-17: one 30 × 12 ft insulated
+   * training cabin, enquiry-only with "Request a Site Quote". The owner approved the price and the
+   * included fit-out the same day ("Approve, show ₹5,77,020"), so the draft's word "Proposed" is not
+   * shown. The package covers the fitted cabin, seating, trainer's desk, whiteboard, display bracket and
+   * connection points, PPE rack and hooks, mirror, bench and air conditioning; the customer supplies the
+   * display screen and PPE stock; transport, unloading and placement are quoted separately. Only that
+   * GST-inclusive figure is published; the owner's price breakdown, benchmark and planning seat estimate
+   * stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹5,77,020 including 18% GST exactly.
+   */
+  "POC-SITC-3012": {
+    label: "Ex-works base price",
+    basePrice: 489_000,
+    covers:
+      "The ex-works package includes the fitted cabin, seating, trainer’s desk, whiteboard, display bracket and connection points, PPE rack and hooks, mirror, bench and air conditioning.",
+    quotedSeparately:
+      "The customer or safety contractor supplies the display screen and PPE stock. Transport, unloading and placement are quoted separately based on the delivery PIN code and site access.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

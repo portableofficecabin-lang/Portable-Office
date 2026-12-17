@@ -1050,6 +1050,31 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Toilet Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-17). The two layout prices are display-only page content (quoteOnlyLayoutPrices.ts); transport, unloading, placement, water storage and external connections are quoted per site.",
   },
+  {
+    /* SITE INDUCTION & TRAINING CABIN (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
+     * Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: the owner's price is ex-works, transport, unloading and placement are quoted
+     * per site from the delivery PIN code and site access, and the owner's copy states no steel grade.
+     * basePrice is 0 so no figure here can ever be charged. The owner approved showing ONE GST-inclusive
+     * ex-works base price as page content only (quoteOnlyPackagePrices.ts). Selling online later needs a
+     * confirmed seat count, a freight check and the protected-flow approval. feedTitle is the page <title>
+     * (this SKU is never fed) and must stay byte-identical to productSEO "55".title; no brand suffix,
+     * within the 65 characters the site inventory allows. */
+    id: "55", sku: "POC-SITC-3012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Site Induction & Training Cabin",
+    feedTitle: "Site Induction & Training Cabin: 30 × 12 ft Insulated Classroom",
+    size: "30 × 12 ft (360 sq ft)",
+    // The owner's copy names insulation but no frame or panel material, so the chip says only that.
+    material: "Insulated cabin",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Site induction and training",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); the seat count is confirmed in the written quotation, and transport, unloading and placement are quoted per site.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

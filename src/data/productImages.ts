@@ -133,6 +133,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "53": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
   "POC-PTSB-4010": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
   "prefab-toilet-shower-block-40x10": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
+  // Site Induction & Training Cabin — the interior with seating facing the display wall (owner, 2026-12-17:
+  // "All 4: order 1, 4, 3, 2"). Must stay identical to products.ts images[0] so the card, the product page
+  // and the OG image all show the same primary view. Never fed.
+  "55": "/images/products/site-induction-training-cabin/site-induction-training-cabin-interior.webp",
+  "POC-SITC-3012": "/images/products/site-induction-training-cabin/site-induction-training-cabin-interior.webp",
+  "site-induction-training-cabin": "/images/products/site-induction-training-cabin/site-induction-training-cabin-interior.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",

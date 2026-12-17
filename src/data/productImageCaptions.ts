@@ -234,6 +234,22 @@ export const productImageAltText: Record<string, string> = {
     "Inside the men’s section of a prefab washroom block: two washbasins with mirrors and urinals with privacy screens along one wall, a row of enclosed cubicles with doors along the other, a shower cubicle at the far end, high-level louvres and floor drains",
   "prefab-toilet-shower-block-roof.webp":
     "Overhead view of a long prefab washroom block's profiled-sheet roof, with a covered entrance canopy and steel steps at each end, on a gravel yard beside a fence",
+  // Site Induction & Training Cabin (id 55, POC-SITC-3012): the gallery, in the order the owner chose
+  // ("All 4: order 1, 4, 3, 2", 2026-12-17). No original of these views is on record, so the files are
+  // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
+  // or gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size and no seat count, and
+  // nothing the view does not show (the owner kept the copy's whiteboard, air conditioning, writing
+  // tablets, mirror, bench and PPE bay by the entrance as written; the interior view shows none of them),
+  // and never a photograph.
+  "site-induction-training-cabin-interior.webp":
+    "Inside a wood-panelled cabin: rows of black chairs on both sides of a centre aisle face a wall-mounted screen and a trainer’s desk, beside a table of hard hats, goggles, gloves, hi-vis vests and safety boots under a row of coat hooks, with barred windows along both long walls and a ceiling fan",
+  "site-induction-training-cabin-three-quarter.webp":
+    "Cream corrugated cabin in a dark steel frame, seen from a front corner, with three barred windows along the long side and an open steel door with steel steps in the end wall, standing on concrete blocks on a gravel site",
+  "site-induction-training-cabin-entrance.webp":
+    "End wall of a cream corrugated cabin with its steel door open at the top of chequer-plate steel steps, showing black chairs and a wood-panelled wall inside, on concrete blocks at a construction site",
+  "site-induction-training-cabin-roof.webp":
+    "Overhead view of a cabin's corrugated steel roof, with three barred windows along one long side and steel steps up to an open door at one end, on concrete blocks on bare ground",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -547,6 +563,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   "labour-colony-120x24-g2": "contain",
   // The owner's three views are 3:1 and 2:1; "cover" would trim the block's two entrances in the 4:3 frame.
   "prefab-toilet-shower-block-40x10": "contain",
+  // The owner's four views are 16:9, 3:2 and 5:2; "cover" would trim the cabin's ends and the seating rows
+  // in the 4:3 frame.
+  "site-induction-training-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
