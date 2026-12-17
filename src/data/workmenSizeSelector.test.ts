@@ -167,8 +167,14 @@ describe("Workmen Accommodation size selector", () => {
     expect(selectorSource).toContain("{`${selected.areaPerFloor} per floor, ${selected.totalArea} in total (gross)`}");
     // A confirmed price, then the owner's note directly below it; a size without one says "Request a Site Quote".
     expect(selectorSource).toMatch(
-      /selected\.price !== undefined \? \(\s*<>\s*<p[^>]*>Base price including GST<\/p>\s*<p[^>]*>\{selected\.price\}<\/p>\s*<p[^>]*>\{priceNote\}<\/p>/,
+      /selected\.price !== undefined \? \(\s*<>\s*<p[^>]*>\{priceLabel\}<\/p>\s*<p[^>]*>\{selected\.price\}<\/p>\s*<p[^>]*>\{priceNote\}<\/p>/,
     );
+    // Workmen Accommodation's words unless a product sets its own (priceOptions.priceLabel / sizeLegend).
+    expect(selectorSource).toContain('priceLabel = "Base price including GST",');
+    expect(selectorSource).toContain('sizeLegend = "Choose a size",');
+    expect(selectorSource).toMatch(/<legend[^>]*>\{sizeLegend\}<\/legend>/);
+    expect(quoteOnlyPriceOptions("POC-WA-G1", false)?.priceLabel).toBeUndefined();
+    expect(quoteOnlyPriceOptions("POC-WA-G1", false)?.sizeLegend).toBeUndefined();
     expect(selectorSource).toMatch(/\) : \(\s*<>\s*<p[^>]*>Price<\/p>\s*<p[^>]*>Request a Site Quote<\/p>/);
     // "Request a Site Quote" for every size, sending the selected size with the enquiry.
     expect(selectorSource).toContain("aria-label={`Request a Site Quote for the ${selected.label}`}");

@@ -158,8 +158,12 @@ describe("Standalone Sleeping Cabin: the owner's size table and approved prices 
 
   it("renders the owner's columns, the layout under each size, and the note directly below, with no buy path", () => {
     const headers = [...singleTable.matchAll(/<th scope="col"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1]);
-    expect(headers).toEqual(["Size", "Floor area", "Sleeps with optional bunks", "Base price including GST"]);
-    expect(singleTable).toContain('{priceOptions.layoutLabel ?? "Suggested layout"}: {option.layout}');
+    // The price column's heading is per product (priceLabel); this cabin keeps "Base price including GST".
+    expect(headers).toEqual(["Size", "Floor area", "Sleeps with optional bunks", "{priceLabel}"]);
+    expect(singleTable).toContain('const priceLabel = priceOptions.priceLabel ?? "Base price including GST";');
+    expect(options.priceLabel).toBeUndefined();
+    // "Suggested layout: " is one text node, then the layout, as before the label became per product.
+    expect(singleTable).toMatch(/\{`\$\{priceOptions\.layoutLabel \?\? "Suggested layout"\}: `\}\s*\{option\.layout\}/);
     expect(options.layoutLabel).toBeUndefined();
     expect(singleTable).toMatch(/<\/table>\s*<p[^>]*>\{priceOptions\.priceNote\}<\/p>/);
     expect(singleTable).toContain('<thead className="hidden sm:table-header-group">');

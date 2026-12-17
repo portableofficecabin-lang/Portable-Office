@@ -891,6 +891,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               sizes={sizeSelector.sizes}
               defaultSizeId={sizeSelector.defaultSizeId}
               radioGroupName={sizeSelector.radioGroupName}
+              sizeLegend={priceOptions.sizeLegend}
+              priceLabel={priceOptions.priceLabel}
               header={productHeading}
               details={
                 <>

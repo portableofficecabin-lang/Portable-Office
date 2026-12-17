@@ -12,6 +12,7 @@ import { optionAreaPerFloorSqFt, optionLabel, type QuoteOnlyPriceOptions } from 
  */
 export function SingleStoreyPriceOptionsTable({ priceOptions }: { priceOptions: QuoteOnlyPriceOptions }) {
   const showSleeps = priceOptions.options.some((option) => option.sleeps);
+  const priceLabel = priceOptions.priceLabel ?? "Base price including GST";
   return (
     <>
       <table className="w-full text-left text-sm">
@@ -22,7 +23,7 @@ export function SingleStoreyPriceOptionsTable({ priceOptions }: { priceOptions: 
             {showSleeps && (
               <th scope="col" className="py-2 px-3 align-bottom text-right font-semibold text-foreground">Sleeps with optional bunks</th>
             )}
-            <th scope="col" className="py-2 pl-3 align-bottom text-right font-semibold text-foreground">Base price including GST</th>
+            <th scope="col" className="py-2 pl-3 align-bottom text-right font-semibold text-foreground">{priceLabel}</th>
           </tr>
         </thead>
         <tbody>
@@ -36,7 +37,8 @@ export function SingleStoreyPriceOptionsTable({ priceOptions }: { priceOptions: 
                 <span className="font-semibold">{optionLabel(option)}</span>
                 {option.layout && (
                   <span className="mt-0.5 block font-normal text-muted-foreground" data-suggested-layout={option.id}>
-                    {priceOptions.layoutLabel ?? "Suggested layout"}: {option.layout}
+                    {`${priceOptions.layoutLabel ?? "Suggested layout"}: `}
+                    {option.layout}
                   </span>
                 )}
               </th>
@@ -44,7 +46,7 @@ export function SingleStoreyPriceOptionsTable({ priceOptions }: { priceOptions: 
                 { label: "Floor area", value: `${optionAreaPerFloorSqFt(option).toLocaleString("en-IN")} sq ft`, price: false, show: true },
                 { label: "Sleeps with optional bunks", value: option.sleeps, price: false, show: showSleeps },
                 {
-                  label: "Base price including GST",
+                  label: priceLabel,
                   value: option.basePrice === undefined ? undefined : formatINR(sellPrice(option.basePrice)),
                   price: true,
                   show: true,

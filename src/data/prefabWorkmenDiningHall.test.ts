@@ -160,13 +160,16 @@ describe("Prefab Workmen Dining Hall: the owner's size table and prices (display
     expect(priceOptions.options.map((o) => sellPrice(o.basePrice!))).toEqual([171_100, 388_220]);
   });
 
-  it("carries the owner's footnote, inclusions and 'Layout' column, word for word", () => {
+  it("carries the owner's heading, column names, footnote and inclusions, word for word", () => {
     expect(priceOptions.priceNote).toBe(FOOTNOTE);
     expect(priceOptions.includes).toBe(
       "Both sizes include fixed bench seating, a serving counter, handwash fittings, and the listed electrical fittings.",
     );
     expect(priceOptions.quotedSeparately).toBe("Your site team or caterer arranges cooking equipment separately.");
     expect(priceOptions.layoutLabel).toBe("Layout");
+    // "## Choose your size" and the column "Base price incl. 18% GST" in the owner's table.
+    expect(priceOptions.sizeLegend).toBe("Choose your size");
+    expect(priceOptions.priceLabel).toBe("Base price incl. 18% GST");
     expect(JSON.stringify(priceOptions)).not.toMatch(/proposed|subject to approval|approx|starting|from ₹/i);
   });
 
@@ -237,7 +240,10 @@ describe("Prefab Workmen Dining Hall: the size selector", () => {
     expect(single).toMatch(/<dt[^>]*>Dimensions<\/dt>\s*<dd[^>]*>\s*\{selected\.footprint\}\s*<\/dd>/);
     expect(single).toMatch(/<dt[^>]*>Floor area<\/dt>\s*<dd[^>]*>\s*\{selected\.areaPerFloor\}\s*<\/dd>/);
     expect(single).toMatch(/<dt[^>]*>Layout<\/dt>\s*<dd[^>]*>\s*\{selected\.layoutSummary\}\s*<\/dd>/);
-    expect(single.indexOf("Layout")).toBeLessThan(single.indexOf("Base price including GST"));
+    expect(single.indexOf("Layout")).toBeLessThan(single.indexOf("{priceLabel}"));
+    // The owner's heading and price label reach the selector (and the table reads them from priceOptions).
+    expect(viewSource).toContain("sizeLegend={priceOptions.sizeLegend}");
+    expect(viewSource).toContain("priceLabel={priceOptions.priceLabel}");
     // Two sizes: two cards side by side; the card shows the floors only for a G+1 size.
     expect(selectorSource).toContain('const TWO_CARD_GRID = "grid grid-cols-2 gap-3";');
     expect(selectorSource).toContain("{size.floors && (");

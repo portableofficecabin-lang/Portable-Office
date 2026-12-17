@@ -63,6 +63,14 @@ export interface QuoteOnlyPriceOptions {
    * layouts are the fittings the base price includes, not a suggestion.
    */
   layoutLabel?: string;
+  /**
+   * The price column's heading in the single-storey table and the label over the selected size's price in
+   * the size selector; "Base price including GST" when left out (Workmen Accommodation, Standalone Sleeping
+   * Cabin). The Prefab Workmen Dining Hall's copy heads its column "Base price incl. 18% GST".
+   */
+  priceLabel?: string;
+  /** The size selector's heading over its cards; "Choose a size" when left out. */
+  sizeLegend?: string;
 }
 
 const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> = {
@@ -149,7 +157,8 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
    * are the options of the page's size selector (workmenDiningHall.ts), which shows the selected size's
    * price with the footnote directly below it; the same table is the "Compare sizes" block under it.
    * `includes` is the owner's FAQ answer and `quotedSeparately` the owner's "Serving and site setup"
-   * sentence, word for word. The owner's column is "Layout" (layoutLabel).
+   * sentence, word for word. The owner's table is headed "Choose your size" (sizeLegend, over the selector's
+   * cards), its price column "Base price incl. 18% GST" (priceLabel) and its last column "Layout" (layoutLabel).
    *
    * Prices: ₹1,71,100 and ₹3,88,220 including GST, stored ex-GST (₹1,45,000 and ₹3,29,000, whole rupees;
    * sellPrice() gives exactly the owner's figures). Single-storey (floors 1).
@@ -163,6 +172,8 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
     includes: "Both sizes include fixed bench seating, a serving counter, handwash fittings, and the listed electrical fittings.",
     quotedSeparately: "Your site team or caterer arranges cooking equipment separately.",
     layoutLabel: "Layout",
+    priceLabel: "Base price incl. 18% GST",
+    sizeLegend: "Choose your size",
   },
 };
 

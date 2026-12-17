@@ -43,6 +43,9 @@ interface WorkmenSizeSelectorProps {
   product: { id: string; name: string };
   /** The radio group's name, unique to the page's one selector. Workmen Accommodation keeps its original name. */
   radioGroupName?: string;
+  /** The heading over the size cards, and the label over the selected size's price (the owner's words). */
+  sizeLegend?: string;
+  priceLabel?: string;
   /** ProductGallery's product-level props (the images and their alts come from the selected size). */
   gallery: {
     productName: string;
@@ -108,6 +111,8 @@ export function WorkmenSizeSelector({
   product,
   gallery,
   radioGroupName = "workmen-accommodation-size",
+  sizeLegend = "Choose a size",
+  priceLabel = "Base price including GST",
 }: WorkmenSizeSelectorProps) {
   const [selectedId, setSelectedId] = useState(defaultSizeId);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
@@ -121,7 +126,7 @@ export function WorkmenSizeSelector({
 
       {/* The size cards. Above the image on mobile; under the title, beside the gallery, on desktop. */}
       <fieldset className="m-0 min-w-0 border-0 p-0 lg:col-start-2 lg:row-start-2">
-        <legend className="mb-3 text-sm font-semibold text-foreground">Choose a size</legend>
+        <legend className="mb-3 text-sm font-semibold text-foreground">{sizeLegend}</legend>
         {/* The card grid for the number of sizes (TWO_CARD_GRID / SIX_CARD_GRID above). */}
         <div className={twoCards ? TWO_CARD_GRID : SIX_CARD_GRID}>
           {sizes.map((size) => {
@@ -266,7 +271,7 @@ export function WorkmenSizeSelector({
           <div className="mt-4 rounded-lg bg-muted p-4" data-selected-price="">
             {selected.price !== undefined ? (
               <>
-                <p className="text-sm font-medium text-muted-foreground">Base price including GST</p>
+                <p className="text-sm font-medium text-muted-foreground">{priceLabel}</p>
                 <p className="mt-1 font-display text-3xl font-bold text-foreground">{selected.price}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{priceNote}</p>
               </>
