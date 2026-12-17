@@ -2561,6 +2561,74 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * TOOL CRIB & ISSUE COUNTER CONTAINER (owner's page copy and images, 2026-12-17). A lockable 20 × 8 ft
+     * steel tool room (160 sq ft): five-tier shelving on both long walls, two separately lockable mesh
+     * cages at the far end and a shuttered issue counter near the personnel door, for factory maintenance
+     * teams and construction sites. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed
+     * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved showing ONE
+     * GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts); no price is stored
+     * here. Filed under Cargo Storage & Shipping Containers, the category of the bare 20 ft storage
+     * containers it is built from. Id 54: 52 is the Prefab Workmen Dining Hall on its own unmerged branch
+     * and 53 the 40 × 10 ft Prefab Toilet & Shower Block. Appended last, so every existing product keeps
+     * its position in the array.
+     */
+    id: "54",
+    sku: "POC-TCIC-2008",
+    name: "Tool Crib & Issue Counter Container",
+    slug: "tool-crib-issue-counter-container",
+    category: "Cargo Storage & Shipping Containers",
+    categorySlug: "cargo-storage-shipping-containers",
+    // The owner's introduction, word for word. It is also the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A lockable steel tool room with five-tier shelving, two separately lockable mesh cages and a shuttered counter for issuing and returning tools. Designed for factory maintenance teams and construction sites.",
+    // Shown on related-product tiles on other pages too (the shipping container listings), so it carries no price.
+    shortDescription:
+      "A 20 × 8 ft lockable steel tool room with shelving, two lockable mesh cages and a shuttered issue counter, supplied on enquiry.",
+    // Only what the owner's copy states; no price (the cargo category's comparison table shows these rows
+    // too). "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "20 × 8 ft" },
+      { label: "Floor Area", value: "160 sq ft" },
+      { label: "Shelving", value: "Heavy-duty, five-tier boltless steel shelving along both long walls, for power tools, fixings and boxed consumables" },
+      { label: "Mesh Cages", value: "Two, at the far end, one on each side of the aisle; each locks separately from the room" },
+      { label: "Issue Counter", value: "A rolling shutter in the long wall opens onto a waist-height laminated counter near the personnel door, with a shelf below for the issue register or tablet and a pegboard behind" },
+      { label: "Shell", value: "New 20 × 8 ft steel container with a lockable personnel door" },
+      { label: "Ventilation", value: "Two high-level ventilators" },
+      { label: "Electrical", value: "LED lighting, sockets along the counter wall and an MCB distribution board" },
+      { label: "Floor", value: "Steel plate floor with a slip-resistant finish" },
+      { label: "Placement", value: "Arrives with the shelving, cages and counter fitted; placed on a prepared level base or suitable support blocks, and lifted by a Hydra crane for relocation" },
+      { label: "Included in the Price", value: "The container, shelving, cages, counter, shutter and electrical fit-out (ex-works)" },
+      { label: "Quoted Separately", value: "Transport and placement" },
+    ],
+    features: [
+      "Lockable 20 × 8 ft steel tool room with 160 sq ft of floor area",
+      "Five-tier boltless steel shelving along both long walls",
+      "Two mesh cages at the far end, each locking separately from the room",
+      "Rolling shutter over a waist-height laminated issue counter near the personnel door",
+      "Pegboard behind the counter and a shelf below for the issue register or tablet",
+      "Two high-level ventilators, LED lighting, sockets along the counter wall and an MCB distribution board",
+      "Arrives with the shelving, cages and counter fitted; relocatable by Hydra crane",
+    ],
+    // The owner's four views (2026-12-17), in the order the owner chose ("All 4: order 2, 3, 4, 1"): a
+    // three-quarter view with the shutter open, the counter and the end door; the long side straight on
+    // with the shutter open; the roof from above; and the plain opposite long wall. No original of these
+    // views is on record, so the files are served exactly as the owner dropped them, with no source claimed
+    // either way. No visible label, caption or gallery note (owner rule, 2026-12-15); alts in
+    // productImageCaptions.ts. The owner kept the copy as written ("laminated counter", two cages at the
+    // far end) although the views show a steel counter and one cage mid-room, so the alts name only what
+    // is visible. They are wider than 4:3, so the gallery shows them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
+      "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-front.webp",
+      "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-roof.webp",
+      "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

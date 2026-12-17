@@ -60,6 +60,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-17): the toilet category's line (public events, exhibitions, parks, highways)
   // would misdescribe a men's-and-ladies' washroom block for site crews; this one is drawn from the copy.
   "prefab-toilet-shower-block-40x10": "Site crews that need separate men’s and ladies’ washrooms, with showers to wash and change after a shift",
+  // Owner's page copy (2026-12-17): the cargo category's line (warehousing, logistics) would misdescribe a
+  // staffed tool room with an issue counter; this one is drawn from the copy.
+  "tool-crib-issue-counter-container": "Tool rooms for factory maintenance teams and construction sites, for issuing, returning and securing tools",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */

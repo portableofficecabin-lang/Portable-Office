@@ -234,6 +234,21 @@ export const productImageAltText: Record<string, string> = {
     "Inside the men’s section of a prefab washroom block: two washbasins with mirrors and urinals with privacy screens along one wall, a row of enclosed cubicles with doors along the other, a shower cubicle at the far end, high-level louvres and floor drains",
   "prefab-toilet-shower-block-roof.webp":
     "Overhead view of a long prefab washroom block's profiled-sheet roof, with a covered entrance canopy and steel steps at each end, on a gravel yard beside a fence",
+  // Tool Crib & Issue Counter Container (id 54, POC-TCIC-2008): the gallery, in the order the owner chose
+  // ("All 4: order 2, 3, 4, 1", 2026-12-17). No original of these views is on record, so the files are
+  // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
+  // or gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size, no cage or shelf count
+  // (the owner kept the copy's two cages and laminated counter as written; the views show one cage and a
+  // steel counter) and never a photograph.
+  "tool-crib-issue-counter-container-three-quarter.webp":
+    "Grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
+  "tool-crib-issue-counter-container-front.webp":
+    "Long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
+  "tool-crib-issue-counter-container-roof.webp":
+    "Overhead view of a grey corrugated steel container roof, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
+  "tool-crib-issue-counter-container-back.webp":
+    "Plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -547,6 +562,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   "labour-colony-120x24-g2": "contain",
   // The owner's three views are 3:1 and 2:1; "cover" would trim the block's two entrances in the 4:3 frame.
   "prefab-toilet-shower-block-40x10": "contain",
+  // The owner's four views are 16:9, 2:1 and 5:2; "cover" would trim the container's ends and the counter in
+  // the 4:3 frame.
+  "tool-crib-issue-counter-container": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
