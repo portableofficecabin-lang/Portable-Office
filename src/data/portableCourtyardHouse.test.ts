@@ -539,11 +539,13 @@ describe("Portable Courtyard House: images", () => {
       // OptimizedImage and the thumbnails pass the tooltip through visibleImageCaption(); it survives unchanged.
       expect({ src, shown: visibleImageCaption(title) }).toEqual({ src, shown: title });
     }
-    // No other recorded alt opens with the prefix, so the tooltip rule changes no other page.
-    const others = Object.entries(productImageAltText).filter(
-      ([file, alt]) => alt.startsWith(DESIGN_VISUALISATION_ALT_PREFIX) && !file.startsWith(`${SLUG}-`),
-    );
-    expect(others).toEqual([]);
+    // The tooltip rule touches only alts that open with the prefix (design visualisations the owner chose to
+    // identify in hidden alt text: this page, and any other page given the same treatment). Every other alt
+    // is its own tooltip, unchanged, so no other gallery changes.
+    for (const [file, alt] of Object.entries(productImageAltText)) {
+      if (alt.startsWith(DESIGN_VISUALISATION_ALT_PREFIX)) continue;
+      expect({ file, title: imageTitleFromAlt(alt) }).toEqual({ file, title: alt });
+    }
     expect(imageTitleFromAlt("Reference image of a cabin")).toBe("Reference image of a cabin");
   });
 
