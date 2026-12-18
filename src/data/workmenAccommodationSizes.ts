@@ -82,9 +82,10 @@ export const BLOCK_80X24_SECTION_IMAGES: readonly string[] = [
 /**
  * The images in the 90 × 24 ft G+1 section of the page (owner's 90 × 24 ft copy, 2026-12-16). Owner,
  * 2026-12-17: "i want all my dropped images to appear", so every image of the owner's drop is shown (the
- * front, front-corner and rear views, left out on 2026-12-16, and the sleeping room), and the section
- * text now says "an external steel staircase at one end", as those views show (owner's choice, 12-17).
- * The three-quarter view with a staircase at each end, chosen on 2026-12-16, stays. Order: the two 2:1
+ * front, front-corner and rear views, left out on 2026-12-16, and the sleeping room) and the three-quarter
+ * view with a staircase at each end, chosen on 2026-12-16. Owner, 2026-12-17: the block "can be
+ * configured with an external steel staircase at one end or staircases at both ends", confirmed on the
+ * final layout drawing, so the section text says that and every view matches it. Order: the two 2:1
  * views (front, rear), the three 16:9 views (front corner, three-quarter, room), so the section lays
  * them out in two even rows. All are AI-generated (ChatGPT, signed C2PA in each original), so each
  * served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. Same rule as
