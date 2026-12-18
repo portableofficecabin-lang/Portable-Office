@@ -1,7 +1,11 @@
 import { DELIVERY_WORKING_DAYS } from "@/data/shippingZones";
+import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /** Door-to-door window (dispatch + zone transit), the same 8–20 the Delivery chip shows. Was a hand-typed 7–21. */
 const DOOR_TO_DOOR = `${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} working days`;
+
+/** The Portable Courtyard House's display-only base price (id 60, enquiry-only), for its meta description below. */
+const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
@@ -452,6 +456,22 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Driver Rest & Dispatch Cabin",
     description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
     keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
+  },
+  /* Portable Courtyard House (id 60) — enquiry-only (owner's page copy, 2026-12-18). `title` and
+   * `description` are the owner's meta title and meta description, word for word. The description is the
+   * one product meta here that names a price: the owner wrote it that way, the SKU is never fed and has no
+   * JSON-LD Offer, and the figure is read from the same record as the price box and the size table
+   * (quoteOnlyPackagePrices.ts), so the three can never differ. Every keyword names the courtyard house
+   * or its covered sit-out, leaving "prefab home", "2BHK", "1BHK", "villa", "studio", "farm stay" and
+   * "cottage" to the pages that own them (no keyword cannibalisation, owner rule 2026-11-05). `title`
+   * must stay byte-identical to productCommerce "60".feedTitle, which is what renders (no brand suffix). */
+  "60": {
+    title: "Portable Courtyard House | Two 30 × 12 ft Modules",
+    h1: "Portable Courtyard House, Two 30 × 12 ft Modules",
+    description:
+      "Two 30 × 12 ft modules with 720 sq ft of enclosed space and a covered sit-out. Includes living, kitchen, two bedrooms and a bathroom." +
+      (COURTYARD_HOUSE_PRICE ? ` ${packagePriceInclGst(COURTYARD_HOUSE_PRICE)} incl. GST.` : ""),
+    keywords: "portable courtyard house, two-module courtyard house, portable house with covered sit-out, 720 sq ft modular courtyard home, prefab courtyard house, modular courtyard house, courtyard house with two 30 x 12 ft modules, portable courtyard home with sit-out",
   },
   /* Site Induction & Training Cabin (id 55) — enquiry-only (owner's page copy, 2026-12-17).
    * `description` is the visible introduction in products.ts, word for word, as the meta and JSON-LD

@@ -479,8 +479,9 @@ export const WorkmenAccommodationContent = () => {
           100 ft options. The owner's copy as written (the figures computed from the size table); its
           "best suited for" line, from the owner's table row, is here, as for the 40 and 80 × 24 ft blocks,
           and its two FAQs are in the FAQ list below, after the 80 × 24 ft ones. Owner, 2026-12-17: every
-          image of the owner's drop is shown, and the floor-layout text says "an external steel staircase
-          at one end", as those views show; the three-quarter view with a staircase at each end stays.
+          image of the owner's drop is shown, with the three-quarter view with a staircase at each end. Owner,
+          2026-12-17, on the staircases: the floor-layout text carries the owner's two sentences as written
+          (one end or both ends, confirmed on the final layout drawing), so every view matches it.
           The images are AI-generated and carry no visible label (owner); their alts are in
           productImageCaptions.ts. ── */}
       <section id="workmen-accommodation-90x24-g1" aria-labelledby="workmen-accommodation-90x24-g1-heading">
@@ -528,7 +529,7 @@ export const WorkmenAccommodationContent = () => {
           Floor layout
         </h3>
         <p className="text-muted-foreground">
-          Upper-floor sleeping rooms open onto a covered walkway, with an external steel staircase at one end. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.
+          Upper-floor sleeping rooms open onto a covered walkway. The 90 × 24 ft G+1 block can be configured with an external steel staircase at one end or staircases at both ends. The staircase arrangement is confirmed on the final layout drawing. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.
         </p>
 
         <h3 className="font-display font-semibold text-foreground text-lg mt-8 mb-4">
