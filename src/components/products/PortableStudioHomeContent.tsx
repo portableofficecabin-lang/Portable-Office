@@ -6,12 +6,12 @@ import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
- * 30 × 12 ft Portable Studio Home (id 57, POC-PSH-3012): the owner's page copy, 2026-12-17, below the
+ * Portable Studio House, 30 × 12 ft (id 57, POC-PSH-3012): the owner's page copy, 2026-12-17, below the
  * gallery.
  *
  * The introduction is the product description, and the ex-works price is also in the price box beside
  * the gallery (quoteOnlyPackagePrices.ts), so this component holds the rest of the owner's copy, word for
- * word and in the owner's order: the size table row, "Portable Studio Home — 360 sq ft, factory-finished"
+ * word and in the owner's order: the size table row, "Portable Studio House — 360 sq ft, factory-finished"
  * with its three parts (the last, "Delivery and site preparation", followed by the "Request a Site Quote"
  * button), and the two FAQs, the second of which links the Family Prefab Home 2BHK once.
  *
@@ -97,7 +97,7 @@ export const PortableStudioHomeContent = () => {
         {/* On phones the row stacks as size, floor area, price and use, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The 30 × 12 ft Portable Studio Home: size, floor area, price and what it is best suited for</caption>
+            <caption className="sr-only">The 30 × 12 ft Portable Studio House: size, floor area, price and what it is best suited for</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Size</th>
@@ -134,7 +134,7 @@ export const PortableStudioHomeContent = () => {
 
       <section id="studio-home" aria-labelledby="studio-home-heading">
         <h2 id="studio-home-heading" className={HEADING}>
-          Portable Studio Home — 360 sq ft, factory-finished
+          Portable Studio House — 360 sq ft, factory-finished
         </h2>
         <div className="space-y-10 text-muted-foreground">
           <div>
@@ -176,7 +176,7 @@ export const PortableStudioHomeContent = () => {
         </div>
         <Link
           href="/contact"
-          aria-label="Request a Site Quote for the 30 × 12 ft Portable Studio Home"
+          aria-label="Request a Site Quote for the 30 × 12 ft Portable Studio House"
           data-site-quote="portable-studio-home-30x12"
           className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
         >

@@ -2776,7 +2776,8 @@ export const products: Product[] = [
   },
   {
     /*
-     * 30 × 12 FT PORTABLE STUDIO HOME (owner's page copy and images, 2026-12-17). A 360 sq ft studio
+     * PORTABLE STUDIO HOUSE, 30 × 12 FT (owner's page copy and images, 2026-12-17; keyword-led name
+     * approved by the owner the same day, slug unchanged). A 360 sq ft studio
      * finished at our factory and delivered as one module: an open living and sleeping area, a
      * kitchenette and a separate bathroom, for farm stays, guest rooms and a first resort unit.
      * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
@@ -2788,13 +2789,13 @@ export const products: Product[] = [
      */
     id: "57",
     sku: "POC-PSH-3012",
-    name: "30 × 12 ft Portable Studio Home",
+    name: "Portable Studio House, 30 × 12 ft",
     slug: "portable-studio-home-30x12",
     category: "Prefab Homes",
     categorySlug: "prefab-homes",
     // The owner's introduction, word for word. Its first sentence is the meta and JSON-LD description (productSEO.ts).
     description:
-      "The 30 × 12 ft Portable Studio Home gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom. It suits overnight stays on a farm, a guest room beside the family home, or a first unit for a resort property. We finish it at our factory and deliver it as one module.",
+      "The 30 × 12 ft Portable Studio House gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom. It suits overnight stays on a farm, a guest room beside the family home, or a first unit for a resort property. We finish it at our factory and deliver it as one module.",
     // Shown on related-product tiles on other pages too (the other prefab homes), so it carries no price.
     shortDescription:
       "A 30 × 12 ft factory-finished studio with an open living and sleeping area, a kitchenette and a separate bathroom, supplied on enquiry.",

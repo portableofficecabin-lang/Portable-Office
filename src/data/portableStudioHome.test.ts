@@ -27,7 +27,9 @@ import {
 } from "@/components/products/PortableStudioHomeContent";
 
 /**
- * 30 × 12 ft Portable Studio Home (id 57, POC-PSH-3012): the owner's page copy and images, 2026-12-17.
+ * Portable Studio House, 30 × 12 ft (id 57, POC-PSH-3012): the owner's page copy and images, 2026-12-17.
+ * Listed as "30 × 12 ft Portable Studio Home" until the owner approved its keyword-led name, title and lead
+ * keyword the same day (slug unchanged).
  *
  * Owner decisions the page rests on (2026-12-17):
  *   - "Approve, show ₹6,31,300": enquiry-only with "Request a Site Quote" (no cart, no JSON-LD offer, no
@@ -65,9 +67,9 @@ const DROPPED_SHA256 = [
 ];
 
 const INTRO =
-  "The 30 × 12 ft Portable Studio Home gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom. It suits overnight stays on a farm, a guest room beside the family home, or a first unit for a resort property. We finish it at our factory and deliver it as one module.";
+  "The 30 × 12 ft Portable Studio House gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom. It suits overnight stays on a farm, a guest room beside the family home, or a first unit for a resort property. We finish it at our factory and deliver it as one module.";
 const INTRO_FIRST_SENTENCE =
-  "The 30 × 12 ft Portable Studio Home gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.";
+  "The 30 × 12 ft Portable Studio House gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.";
 const GALLERY_NOTE = "Furniture, appliances and upper kitchen cabinets shown are not part of the standard price.";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
@@ -81,12 +83,12 @@ const prose = (src: string) =>
     .replace(/\{" "\}/g, " ")
     .replace(/\s+/g, " ");
 
-describe("30 × 12 ft Portable Studio Home (POC-PSH-3012): an enquiry-only listing", () => {
+describe("Portable Studio House, 30 × 12 ft (POC-PSH-3012): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the prefab homes", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
       sku: SKU,
-      name: "30 × 12 ft Portable Studio Home",
+      name: "Portable Studio House, 30 × 12 ft",
       category: PREFAB_HOMES,
     });
     expect(getProductDetailPath(product)).toBe(`/products/${SLUG}`);
@@ -122,13 +124,13 @@ describe("30 × 12 ft Portable Studio Home (POC-PSH-3012): an enquiry-only listi
   it("uses one H1, a <title> that matches the commerce title, and the owner's introduction as its description", () => {
     const c = getCommerce(ID)!;
     const seo = getProductSEO(ID, product.name);
-    expect(c.h1Title).toBe("30 × 12 ft Portable Studio Home");
+    expect(c.h1Title).toBe("Portable Studio House, 30 × 12 ft");
     expect(seo.h1).toBe(c.h1Title);
     expect(product.name).toBe(c.h1Title);
-    // The rendered <title> is the commerce title: no brand suffix, within 65 characters.
+    // The rendered <title> is the commerce title: no brand suffix, within 60 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("30 × 12 ft Portable Studio Home with Kitchenette and Bathroom");
-    expect(seo.title.length).toBeLessThanOrEqual(65);
+    expect(seo.title).toBe("Portable Studio House 30 × 12 ft, Kitchenette & Bathroom");
+    expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(product.description).toBe(INTRO);
     // The meta and JSON-LD description: the introduction's first sentence, word for word, within the snippet.
     expect(INTRO.startsWith(INTRO_FIRST_SENTENCE)).toBe(true);
@@ -136,22 +138,32 @@ describe("30 × 12 ft Portable Studio Home (POC-PSH-3012): an enquiry-only listi
     expect(seo.description.length).toBeLessThanOrEqual(160);
   });
 
-  it("leaves the prefab home, 2BHK and villa terms to the pages that own them (no keyword cannibalisation)", () => {
+  it("leaves the prefab home, 1BHK, 2BHK, villa, farm stay and cottage terms to the pages that own them (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
     const keywords = seo.keywords.split(",").map((k) => k.trim());
-    expect(keywords[0]).toBe("portable studio home");
+    expect(keywords[0]).toBe("portable studio house");
     for (const k of keywords) {
       expect({ k, studio: /\bstudio\b/i.test(k) }).toEqual({ k, studio: true });
-      expect({ k, otherTerm: /\b2\s?bhk\b|\b1\s?bhk\b|\bvilla\b|farm ?stay|^prefab homes?$/i.test(k) }).toEqual({ k, otherTerm: false });
+      expect({ k, otherTerm: /\b2\s?bhk\b|\b1\s?bhk\b|\bvilla\b|farm ?stay|cottage|^prefab (homes?|houses?)$/i.test(k) }).toEqual({ k, otherTerm: false });
     }
     // "Farm stay" is left to the Portable Farm Stay Room listing (its own branch, 2026-12-17): the owner's
     // copy names farm stays in the body, but the title, H1 and meta description do not target them.
     expect(`${seo.title} ${seo.h1} ${seo.description}`).not.toMatch(/farm/i);
-    // No other product page targets a studio home.
+    // Owner, 2026-12-17: every place the page names the listing says "House" (keyword-led name); the
+    // search variant "portable studio home" stays in the keywords (not checked here).
+    const named = [
+      JSON.stringify({ n: product.name, d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
+      JSON.stringify({ t: seo.title, h: seo.h1, d: seo.description }),
+      JSON.stringify(getCommerce(ID)),
+      content.replace(/\/\*[\s\S]*?\*\//g, ""),
+    ].join(" ");
+    expect(named).not.toMatch(/studio\s+home/i);
+    expect(prose(content)).toContain("Portable Studio House — 360 sq ft, factory-finished");
+    // No other product page targets a studio house or home.
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);
       const text = `${other.title} ${other.keywords} ${other.h1 ?? ""}`;
-      expect({ id: p.id, hit: /studio home|portable studio|prefab studio|studio cabin/i.test(text) }).toEqual({ id: p.id, hit: false });
+      expect({ id: p.id, hit: /studio home|studio house|portable studio|prefab studio|studio cabin/i.test(text) }).toEqual({ id: p.id, hit: false });
     }
   });
 
@@ -190,7 +202,7 @@ describe("30 × 12 ft Portable Studio Home (POC-PSH-3012): an enquiry-only listi
   });
 });
 
-describe("30 × 12 ft Portable Studio Home: the owner-approved ex-works price (display only)", () => {
+describe("Portable Studio House, 30 × 12 ft: the owner-approved ex-works price (display only)", () => {
   const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
 
   it("shows ONE GST-inclusive price, ₹6,31,300", () => {
@@ -245,9 +257,9 @@ describe("30 × 12 ft Portable Studio Home: the owner-approved ex-works price (d
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
       price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-PSH-3012"')[0].split("30 × 12 ft Portable Studio Home (id 57)")[1] ?? "",
-      commerceRecordComment: read("src/data/productCommerce.ts").split('id: "57", sku: "POC-PSH-3012"')[0].split("30 × 12 FT PORTABLE STUDIO HOME")[1] ?? "",
-      productRecordComment: read("src/data/products.ts").split('id: "57",')[0].split("30 × 12 FT PORTABLE STUDIO HOME")[1] ?? "",
+      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-PSH-3012"')[0].split("Portable Studio House, 30 × 12 ft (id 57)")[1] ?? "",
+      commerceRecordComment: read("src/data/productCommerce.ts").split('id: "57", sku: "POC-PSH-3012"')[0].split("PORTABLE STUDIO HOUSE, 30 × 12 FT")[1] ?? "",
+      productRecordComment: read("src/data/products.ts").split('id: "57",')[0].split("PORTABLE STUDIO HOUSE, 30 × 12 FT")[1] ?? "",
       galleryNote: getProductGalleryNote(SLUG) ?? "",
     };
     expect(sources.priceRecordComment.length).toBeGreaterThan(100);
@@ -262,13 +274,13 @@ describe("30 × 12 ft Portable Studio Home: the owner-approved ex-works price (d
   });
 });
 
-describe("30 × 12 ft Portable Studio Home: the owner's copy below the gallery", () => {
+describe("Portable Studio House, 30 × 12 ft: the owner's copy below the gallery", () => {
   const text = prose(content);
 
   it("keeps the owner's sections, word for word and in order", () => {
     const sentences = [
       "Size and price",
-      "Portable Studio Home — 360 sq ft, factory-finished",
+      "Portable Studio House — 360 sq ft, factory-finished",
       "Layout and standard fit-out",
       "Optional upgrades",
       "Delivery and site preparation",
@@ -348,7 +360,7 @@ describe("30 × 12 ft Portable Studio Home: the owner's copy below the gallery",
   });
 });
 
-describe("30 × 12 ft Portable Studio Home: images", () => {
+describe("Portable Studio House, 30 × 12 ft: images", () => {
   it("shows the owner's four views in the owner's order, whole (they are 2:1)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
@@ -398,7 +410,7 @@ describe("30 × 12 ft Portable Studio Home: images", () => {
 
 describe("Prefab Homes category: the studio is listed as supplied on enquiry", () => {
   const landing = resolveCategoryLanding(PREFAB_HOMES, products, categories)!;
-  // Other enquiry-only homes may join the category (a 40 × 12 ft Portable 1BHK Home is being prepared on
+  // Other enquiry-only homes may join the category (the Portable 1BHK House, 40 × 12 ft is being prepared on
   // its own branch, 2026-12-17), so the assertions follow every listing with no online price, not only
   // this one, and "without" drops them all.
   const quoted = landing.models.filter((m) => m.priceLabel === undefined);
@@ -416,7 +428,7 @@ describe("Prefab Homes category: the studio is listed as supplied on enquiry", (
     const row = rows.find((m) => m.id === ID)!;
     expect(row).toBeDefined();
     expect({ name: row.name, price: row.priceLabel, size: row.size }).toEqual({
-      name: "30 × 12 ft Portable Studio Home",
+      name: "Portable Studio House, 30 × 12 ft",
       price: undefined,
       size: "30 × 12 ft (360 sq ft)",
     });
@@ -425,7 +437,7 @@ describe("Prefab Homes category: the studio is listed as supplied on enquiry", (
   });
 
   it("names it in the intro without counting it as sold online", () => {
-    expect(quotedNames).toContain("30 × 12 ft Portable Studio Home");
+    expect(quotedNames).toContain("Portable Studio House, 30 × 12 ft");
     const intro = landing.intro.join(" ");
     expect(intro).toContain(
       "Two home designs are sold online at a fixed price that includes 18% GST for the configuration shown below. " +
@@ -445,7 +457,7 @@ describe("Prefab Homes category: the studio is listed as supplied on enquiry", (
 
   it("marks it as supplied on enquiry in the FAQ that compares the designs, and nowhere else changes", () => {
     const faq = (l: typeof landing) => l.faqs.find((f) => f.question === "What is the difference between the home designs listed here?")!.answer;
-    expect(faq(landing)).toContain("30 × 12 ft Portable Studio Home is listed as 30 × 12 ft (360 sq ft), supplied on enquiry");
+    expect(faq(landing)).toContain("Portable Studio House, 30 × 12 ft is listed as 30 × 12 ft (360 sq ft), supplied on enquiry");
     expect(faq(withoutIt)).not.toContain("supplied on enquiry");
     // Every other FAQ is word for word the same with and without the studio.
     const others = (l: typeof landing) => l.faqs.filter((f) => !f.question.startsWith("What is the difference")).map((f) => [f.question, f.answer]);

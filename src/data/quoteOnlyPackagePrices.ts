@@ -97,7 +97,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, unloading, placement and the external water connection for the cooler are quoted separately.",
   },
   /*
-   * 30 × 12 ft Portable Studio Home (id 57). Owner's page copy, 2026-12-17: one factory-finished studio
+   * Portable Studio House, 30 × 12 ft (id 57). Owner's page copy, 2026-12-17: one factory-finished studio
    * module, enquiry-only with "Request a Site Quote". The owner approved the price and the standard
    * fit-out the same day ("Approve, show ₹6,31,300"): "The displayed price covers the standard studio
    * ex-works. Your written quotation itemises transport to your PIN code, unloading and placement, the

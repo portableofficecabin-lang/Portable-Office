@@ -151,7 +151,7 @@ export const productImages: Record<string, string | StaticImageData> = {
   "56": "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
   "POC-DRDC-2010": "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
   "driver-rest-dispatch-cabin": "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
-  // 30 × 12 ft Portable Studio Home — the front-corner view (owner, 2026-12-17: "All 4: order 1, 2, 4, 3").
+  // Portable Studio House, 30 × 12 ft — the front-corner view (owner, 2026-12-17: "All 4: order 1, 2, 4, 3").
   // Must stay identical to products.ts images[0] so the card, the product page and the OG image all show
   // the same primary view. Never fed.
   "57": "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front-corner.webp",

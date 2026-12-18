@@ -1123,7 +1123,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); the seating layout is confirmed in the written quotation, and transport, unloading, placement and the cooler's external water connection are quoted per site.",
   },
   {
-    /* 30 × 12 FT PORTABLE STUDIO HOME (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
+    /* PORTABLE STUDIO HOUSE, 30 × 12 FT (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
      * Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
      * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
      * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
@@ -1135,8 +1135,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * must stay byte-identical to productSEO "57".title; no brand suffix, within the 65 characters the
      * site inventory allows. */
     id: "57", sku: "POC-PSH-3012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "30 × 12 ft Portable Studio Home",
-    feedTitle: "30 × 12 ft Portable Studio Home with Kitchenette and Bathroom",
+    h1Title: "Portable Studio House, 30 × 12 ft",
+    feedTitle: "Portable Studio House 30 × 12 ft, Kitchenette & Bathroom",
     size: "30 × 12 ft (360 sq ft)",
     material: "Insulated sandwich panels",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.

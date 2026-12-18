@@ -453,19 +453,20 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
     keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
   },
-  /* 30 × 12 ft Portable Studio Home (id 57) — enquiry-only (owner's page copy, 2026-12-17).
+  /* Portable Studio House, 30 × 12 ft (id 57) — enquiry-only (owner's page copy, 2026-12-17; keyword-led
+   * name, title and lead keyword approved by the owner the same day, slug unchanged).
    * `description` is the first sentence of the visible introduction in products.ts, word for word, so
    * the meta and JSON-LD description fit the 160-character snippet. No other page targets a studio
-   * home; every keyword names the studio, leaving "prefab home", "2BHK" and "villa" to the Prefab Homes
+   * house or home; every keyword names the studio, leaving "prefab home", "prefab house", "2BHK" and "villa" to the Prefab Homes
    * category and its two home listings, and "farm stay" to the Portable Farm Stay Room listing being
    * prepared on its own branch (no keyword cannibalisation, owner rule 2026-11-05). `title`
    * must stay byte-identical to productCommerce "57".feedTitle, which is what renders (no brand suffix,
-   * 61 characters). */
+   * 56 characters). */
   "57": {
-    title: "30 × 12 ft Portable Studio Home with Kitchenette and Bathroom",
-    h1: "30 × 12 ft Portable Studio Home",
-    description: "The 30 × 12 ft Portable Studio Home gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.",
-    keywords: "portable studio home, prefab studio home, 30 x 12 ft studio home, studio home with kitchenette and bathroom, portable guest studio, guest studio cabin, resort studio unit, 360 sq ft studio home, factory-finished studio home",
+    title: "Portable Studio House 30 × 12 ft, Kitchenette & Bathroom",
+    h1: "Portable Studio House, 30 × 12 ft",
+    description: "The 30 × 12 ft Portable Studio House gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.",
+    keywords: "portable studio house, portable studio house 30 x 12 ft, prefab studio house, portable studio home, studio house with kitchenette and bathroom, portable guest studio, guest studio cabin, resort studio unit, 360 sq ft studio house, factory-finished studio house",
   },
 };
 
