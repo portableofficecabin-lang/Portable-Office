@@ -113,6 +113,77 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Paving or decking, foundation work, freight and crane hire are quoted separately.",
   },
   /*
+   * Portable Studio House, 30 × 12 ft (id 57). Owner's page copy, 2026-12-17: one factory-finished studio
+   * module, enquiry-only with "Request a Site Quote". The owner approved the price and the standard
+   * fit-out the same day ("Approve, show ₹6,31,300"): "The displayed price covers the standard studio
+   * ex-works. Your written quotation itemises transport to your PIN code, unloading and placement, the
+   * base, utility connections and any upgrades you choose." Only that GST-inclusive figure is published;
+   * the owner's price breakdown and benchmark stay off the page, and the four upgrades are quoted on
+   * request.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹6,31,300 including 18% GST exactly.
+   */
+  "POC-PSH-3012": {
+    label: "Ex-works price",
+    basePrice: 535_000,
+    covers: "The displayed price covers the standard studio ex-works.",
+    quotedSeparately:
+      "Your written quotation itemises transport to your PIN code, unloading and placement, the base, utility connections and any upgrades you choose.",
+  },
+  /*
+   * Portable 1BHK House (id 58). Owner's page copy, 2026-12-17: one 40 × 12 ft home with a private
+   * bedroom, a living room, a kitchenette and a bathroom, enquiry-only with "Request a Site Quote". The
+   * owner approved the displayed price and the standard fit-out the same day ("Approve, show
+   * ₹8,36,620"). The owner's words: "The base price is ex-works. Transport, unloading and placement,
+   * foundation, site utility connections, and optional upgrades are quoted separately." Only that
+   * GST-inclusive figure is published; the owner's price breakdown and benchmark stay off the page, and
+   * the four upgrades are quoted on request.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹8,36,620 including 18% GST exactly.
+   */
+  "POC-P1BHK-4012": {
+    label: "Base price",
+    basePrice: 709_000,
+    covers: "The base price is ex-works.",
+    quotedSeparately:
+      "Transport, unloading and placement, foundation, site utility connections, and optional upgrades are quoted separately.",
+  },
+  /*
+   * Prefab Laundry Room Cabin (id 62). Owner's page copy, 2026-12-18: one 20 × 10 ft laundry room with a
+   * wet area, a folding and ironing area and linen shelving, enquiry-only with "Request a Site Quote" and
+   * kept out of the Merchant feed. The copy's pricing rule: "Display only [the GST-inclusive price].
+   * Keep the listing enquiry-only, without online checkout." `covers` is the copy's own line under the
+   * price, word for word; `quotedSeparately` is its "Quoted separately" list as one sentence. Only the
+   * GST-inclusive figure is published: the draft's word "Proposed", the owner's tax breakdown, rate per
+   * square foot and competitor benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-PLR-2010": {
+    label: "Base price",
+    basePrice: 319_000,
+    covers: "Includes cabin, plumbing, electrical provisions, folding counter and linen storage. Washing machines and dryer are optional.",
+    quotedSeparately:
+      "Transportation, crane hire and placement, the civil foundation, and the external water supply, drainage and electrical connections are quoted separately.",
+  },
+  /*
+   * Prefab Farm Stay Cottage (id 59). Owner's page copy, 2026-12-17: a private 20 × 12 ft guest room with
+   * an attached bathroom, ordered as one room or as several matching units, enquiry-only with "Request a
+   * Site Quote". The owner approved the price per room and the standard fit-out the same day ("Approve,
+   * show ₹4,23,620"): "The base price is ex-works. Transport, unloading and placement, the foundation,
+   * and site utility connections are quoted separately." Only that GST-inclusive figure is published;
+   * the owner's price breakdown and benchmark stay off the page, and the three upgrades (covered sit-out,
+   * air conditioning, furniture package) are quoted on request.
+   *
+   * Stored before GST in whole rupees, per unit; sellPrice() gives ₹4,23,620 including 18% GST exactly.
+   */
+  "POC-PFSR-2012": {
+    label: "Base price per unit",
+    basePrice: 359_000,
+    covers: "The base price is ex-works.",
+    quotedSeparately: "Transport, unloading and placement, the foundation, and site utility connections are quoted separately.",
+  },
+  /*
    * Portable Training Room Cabin (id 55). Owner's page copy, 2026-12-17: one 30 × 12 ft insulated
    * training cabin, enquiry-only with "Request a Site Quote". The owner approved the price and the
    * included fit-out the same day ("Approve, show ₹5,77,020"), so the draft's word "Proposed" is not

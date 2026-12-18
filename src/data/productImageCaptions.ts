@@ -291,18 +291,21 @@ export const productImageAltText: Record<string, string> = {
   // Tool Crib & Issue Counter Container (id 54, POC-TCIC-2008): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 4, 1", 2026-12-17). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
-  // or gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
-  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size, no cage or shelf count
-  // (the owner kept the copy's two cages and laminated counter as written; the views show one cage and a
-  // steel counter) and never a photograph.
+  // or logo. They are design visualisations made from the owner's image brief, identified as such in the
+  // hidden alt only (owner, 2026-12-18): each alt opens with DESIGN_VISUALISATION_ALT_PREFIX and the hover
+  // tooltip drops it (imageTitleFromAlt), as on the Portable Courtyard House. They are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry; the one visible disclosure is the gallery
+  // note under the thumbnails (productGalleryNotes, owner 2026-12-18). Each alt names only what
+  // is visible: no size, no cage or shelf count (the owner kept the copy's two cages and laminated counter
+  // as written; the views show one cage and a steel counter) and never a photograph.
   "tool-crib-issue-counter-container-three-quarter.webp":
-    "Grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
+    "Design visualisation of a grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
   "tool-crib-issue-counter-container-front.webp":
-    "Long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
+    "Design visualisation of the long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
   "tool-crib-issue-counter-container-roof.webp":
-    "Overhead view of a grey corrugated steel container roof, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
+    "Design visualisation of a grey corrugated steel container roof from overhead, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
   "tool-crib-issue-counter-container-back.webp":
-    "Plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
+    "Design visualisation of the plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
   // Driver Rest & Dispatch Cabin (id 56, POC-DRDC-2010): the gallery, in the order the owner chose ("All
   // 3: order 3, 1, 2", 2026-12-17). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label, caption or
@@ -316,22 +319,80 @@ export const productImageAltText: Record<string, string> = {
     "Inside a cabin with wood-finish wall panels: a perforated steel bench, a wall shelf below socket and USB outlets, barred sliding windows looking out on a truck in a warehouse yard, a ceiling fan, a tube light, and a desk with a computer monitor at the far end",
   "driver-rest-dispatch-cabin-entrance.webp":
     "End wall of a green corrugated cabin straight on, with an open door under a small sheet awning, steel chequer-plate steps and a steel bench against a wood-finish wall inside, in a warehouse yard",
-  // Portable Courtyard House (id 60, POC-PCH-2x3012): the owner's four views (2026-12-18), in the order
-  // dropped. The copy listed exterior, living and kitchen, bedroom and floor-plan views; the third and
-  // fourth supplied are the front straight on and an overhead view of the roofs, so each alt names what
-  // its view shows. No original of these views is on record, so the files are served exactly as the owner
-  // dropped them, with no source claimed either way. No visible label or caption (owner rule, 2026-12-15),
-  // so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only
-  // what is visible: no size and never a photograph. What the price includes is said once, in the gallery
-  // note (productGalleryNotes), not in these alts.
+  // Portable Courtyard House (id 60, POC-PCH-2x3012): the owner's four views, in the gallery order the
+  // owner set (corrections, 2026-12-18): exterior perspective, front view, top view, living room and
+  // kitchen. They are design visualisations. The owner chose to identify them as such in the hidden alt
+  // text only (DESIGN_VISUALISATION_ALT_PREFIX), with no visible label (owner, 2026-12-18), so they are not
+  // in CONCEPT_VIEW_IMAGES, have no CARD_IMAGE_DISCLOSURE entry, and their hover tooltip drops the prefix
+  // (imageTitleFromAlt). Each alt names only what is visible: no size and never a photograph. What the
+  // price includes is said once, in the gallery note (productGalleryNotes), not in these alts.
   "portable-courtyard-house-front-corner.webp":
-    "Two single-storey modules seen from a front corner, with cream panelled walls, timber-look trims and dark standing-seam metal roofs, joined by a covered sit-out with a timber-look ceiling, two cane chairs and a side table on a tiled floor with steps, a wide glazed sliding window looking into a living room and kitchen, and a timber door and windows on the second module, standing on concrete blocks in a gravel yard among palm trees",
-  "portable-courtyard-house-living-kitchen.webp":
-    "Inside the living and kitchen module: a sofa and coffee table, a round dining table with four chairs, a fridge, a kitchen with wood-finish upper and lower cabinets, a hob and a sink, and a wide glazed sliding door with curtains looking out onto the covered sit-out and a garden",
+    "Design visualisation of the house from a front corner: two single-storey modules with cream panelled walls, timber-look trims and dark standing-seam metal roofs, joined by a covered sit-out with a timber-look ceiling, two cane chairs and a side table on a tiled floor with steps, a wide glazed sliding window looking into a living room and kitchen, and a timber door and windows on the second module, standing on concrete blocks in a gravel yard among palm trees",
   "portable-courtyard-house-front.webp":
-    "Front of the house straight on: two single-storey modules with cream panelled walls, timber-look trims and dark metal roofs on either side of a covered sit-out with two cane chairs, a wide glazed sliding window into the living room on the left, a timber door and windows on the right, and tiled steps, on concrete blocks in a gravel yard among palm trees",
+    "Design visualisation of the front of the house straight on: two single-storey modules with cream panelled walls, timber-look trims and dark metal roofs on either side of a covered sit-out with two cane chairs, a wide glazed sliding window into the living room on the left, a timber door and windows on the right, and tiled steps, on concrete blocks in a gravel yard among palm trees",
   "portable-courtyard-house-aerial.webp":
-    "Overhead view of the house: the dark standing-seam metal roofs of the two modules with the lower sit-out roof between them, tiled steps at the front, and a gravel yard among palm trees",
+    "Design visualisation of the house from overhead: the dark standing-seam metal roofs of the two modules with the lower sit-out roof between them, tiled steps at the front, and a gravel yard among palm trees",
+  "portable-courtyard-house-living-kitchen.webp":
+    "Design visualisation of the inside of the living and kitchen module: a sofa and coffee table, a round dining table with four chairs, a fridge, a kitchen with wood-finish upper and lower cabinets, a hob and a sink, and a wide glazed sliding door with curtains looking out onto the covered sit-out and a garden",
+  // Portable Studio House, 30 × 12 ft (id 57, POC-PSH-3012): the gallery, in the order the owner chose
+  // ("All 4: order 1, 2, 4, 3", 2026-12-17). No original of these views is on record, so the files are
+  // served exactly as the owner dropped them, with no source claimed either way. No visible label or
+  // caption (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size and never a photograph. The
+  // interior view shows furniture, appliances, upper cabinets and a bed down a corridor; what the price
+  // includes is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-studio-home-30x12-front-corner.webp":
+    "Single-storey studio module seen from a front corner, with cream profiled-sheet walls in a dark frame, a dark metal roof, a wide sliding window with a curtain, a dark entrance door in a timber-clad surround under a small awning, concrete steps and a smaller window, standing on concrete blocks in a gravel yard",
+  "portable-studio-home-30x12-living-kitchenette.webp":
+    "Inside a studio module: a grey sofa, coffee table and floor lamp beside a wide sliding window, a ceiling fan, a galley kitchen along the opposite wall with upper and lower cabinets, a sink and a fridge, and a corridor leading to a bed at the far end",
+  "portable-studio-home-30x12-front.webp":
+    "Front of a studio module straight on, with a wide sliding window, a dark entrance door in a timber-clad surround under a small awning, concrete steps and a smaller window, on concrete blocks in a gravel yard",
+  "portable-studio-home-30x12-back.webp":
+    "Plain long wall of a studio module with cream profiled-sheet cladding in a dark frame and no openings, standing on concrete blocks in a gravel yard",
+  // Portable 1BHK House (id 58, POC-P1BHK-4012): the gallery, in the order the owner chose ("All 4: order
+  // 2, 3, 1, 4", 2026-12-17). No original of these views is on record, so the files are served exactly as
+  // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt
+  // names only what is visible: no size and never a photograph. The views show furniture, appliances,
+  // kitchen cabinets and a front deck; what the price includes is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-1bhk-home-front-corner.webp":
+    "Single-storey home seen from a front corner, with slate-blue vertical profiled-sheet walls, a dark metal roof with gutters, a covered front deck with two rattan chairs and potted plants, a timber-clad entrance door with a wall light, timber-faced steps, a wide sliding window looking into a living room and a smaller curtained window, standing on concrete blocks in a gravel yard among palm trees",
+  "portable-1bhk-home-living-kitchenette.webp":
+    "Inside a home with wood-finish walls: a beige sofa, an oval coffee table on a jute rug, a ceiling fan, a dining table with two chairs beside a wide sliding window, a fridge and a kitchenette along one long wall with upper and lower cabinets and a sink, a door on the right, and a bed seen through a doorway at the far end",
+  "portable-1bhk-home-front.webp":
+    "Front of a single-storey home straight on, with slate-blue vertical profiled-sheet walls, a covered deck with two rattan chairs at one end, a timber-clad entrance door, a wide sliding window looking into a living room, a smaller curtained window and a wall-mounted utility box, on concrete blocks in a gravel yard",
+  "portable-1bhk-home-back.webp":
+    "Plain long wall of a single-storey home with slate-blue vertical profiled-sheet cladding, a dark metal roof and downpipes at both ends, and no openings, standing on concrete blocks in a gravel yard among palm trees",
+  // Prefab Laundry Room Cabin (id 62, POC-PLR-2010): the owner's three views (2026-12-18) with the owner's
+  // own alt text for them, word for word: the main exterior view, the front and the back. The copy's
+  // interior and floor-plan alts are not used, because those views were not supplied. The files are served
+  // exactly as the owner dropped them; their AI-generated originals (with content credentials) stay in the
+  // owner's private files. Nothing is written on or under any single picture (owner rule, 2026-12-15), so
+  // they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry, and the alts stay the
+  // owner's own. The owner's final corrections (2026-12-18) identify the views as design visualisations
+  // once, in the gallery note (productGalleryNotes), which also says what the price leaves out of them.
+  "prefab-laundry-room-cabin-three-quarter.webp":
+    "20 × 10 ft prefab laundry and linen room cabin with steel framework and insulated wall panels",
+  "prefab-laundry-room-cabin-front.webp":
+    "Front view of prefab laundry cabin with steel entrance door and glazed window",
+  "prefab-laundry-room-cabin-rear.webp":
+    "Rear view of insulated laundry room cabin with external water connection",
+  // Prefab Farm Stay Cottage (id 59, POC-PFSR-2012): the gallery, in the order the owner chose ("All 4:
+  // order 2, 1, 3, 4", 2026-12-17). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. Each alt names only what is visible: no size and never a photograph. The views show the
+  // optional covered sit-out, furniture and furnishings; what the price includes is said once, in the
+  // gallery note (productGalleryNotes), not in these alts.
+  "portable-farm-stay-room-front-corner.webp":
+    "Single-storey guest room seen from a front corner, with terracotta profiled-sheet walls in a dark steel frame, a sheet roof running over a timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains, a small high window on the side wall and timber steps, standing on concrete blocks beside a gravel path among palm trees",
+  "portable-farm-stay-room-bedroom.webp":
+    "Inside a guest room from the entrance: a double bed with white linen, a bedside table, a slatted luggage bench with a bag, a wide sliding window with curtains looking out on green trees, light timber-finish wall panels, a grey tiled floor, and an open door to a bathroom with a washbasin, towel ring and frosted window",
+  "portable-farm-stay-room-front.webp":
+    "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
+  "portable-farm-stay-room-back.webp":
+    "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
   // Portable Training Room Cabin (id 55, POC-SITC-3012): the gallery, in the order the owner chose
   // ("All 4: order 1, 4, 3, 2", 2026-12-17). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
@@ -586,6 +647,12 @@ export const productGalleryNotes: Record<string, string> = {
   // metadata is on record, so since 2026-12-08 they are called reference images (badge rule).
   "luxury-prefab-villa-g-1-floors":
     "All images on this page are reference images of the villa design, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
+  // Tool Crib & Issue Counter Container (id 54): the owner's discreet gallery-level disclosure, shown as a
+  // line under the thumbnails, outside the images; nothing is overlaid on them (owner, 2026-12-18). The
+  // views show a steel counter and one cage; the specification (laminated counter, two lockable cages, two
+  // high-level ventilators) is what is built, so the note says the images may differ from it.
+  "tool-crib-issue-counter-container":
+    "Images are design visualisations and may differ in detail from the specifications on this page.",
   // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
   // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
   "security-cabin":
@@ -603,12 +670,38 @@ export const productGalleryNotes: Record<string, string> = {
   // not confirmed as the 40 × 14 ft unit sold. Furniture is a paid add-on (products.ts).
   "vip-container-office":
     "All images on this page are reference images, not photographs of a delivered unit. Size, layout, glazing and finish may differ from the 40 × 14 ft unit sold on this page, and furniture shown is a paid add-on.",
-  // Portable Courtyard House (id 60): the views show furniture, appliances, kitchen cabinets and a paved
-  // sit-out with steps. The copy's included fit-out is the kitchen counter and sink, bathroom sanitaryware
-  // and bedroom wardrobes, and it quotes paving or decking separately. One sentence, a what-is-included
-  // fact, not an image label (the owner chose this note for each of the other new prefab homes, 2026-12-17).
+  // Portable Courtyard House (id 60): the views show loose furniture, curtains, appliances, upper and base
+  // kitchen cabinets and a paved sit-out with steps. The included fit-out is the kitchen counter with base
+  // cabinets and sink, bathroom sanitaryware and a wardrobe in each bedroom (owner, 2026-12-18), and paving
+  // or decking is quoted separately. One sentence, a what-is-included fact, not an image label (the owner
+  // chose this note for each of the other new prefab homes, 2026-12-17).
   "portable-courtyard-house":
-    "Furniture, appliances, kitchen cabinets and the sit-out paving and steps shown are not part of the base price.",
+    "Loose furniture, curtains, appliances, upper kitchen cabinets and the sit-out paving and steps shown are not part of the base price.",
+  // Portable Studio House, 30 × 12 ft (id 57): the interior view shows furniture, appliances and upper
+  // kitchen cabinets, which the copy lists as optional upgrades. Owner, 2026-12-17 ("Add one
+  // included-items note"): this one sentence, a what-is-included fact, not an image label.
+  "portable-studio-home-30x12":
+    "Furniture, appliances and upper kitchen cabinets shown are not part of the standard price.",
+  // Portable 1BHK House (id 58): the views show furniture, appliances, kitchen cabinets and a front deck,
+  // which the copy lists as optional upgrades or leaves out of the standard fit-out. Owner, 2026-12-17
+  // ("One note covering all"): this one sentence, a what-is-included fact, not an image label.
+  "portable-1bhk-home":
+    "Furniture, appliances, kitchen cabinets and the front deck shown are not part of the standard price.",
+  // Prefab Laundry Room Cabin (id 62): the views show two washing machines, a stainless-steel table and
+  // folded linen. The standard price has machine connections only and a laminate folding counter (a
+  // stainless-steel counter is an optional extra). The what-is-included sentence is the note matched to
+  // the pictures, which the owner chose on 2026-12-18. In the final corrections the same day the owner
+  // asked for the generated views to be identified as design visualisations in a separate gallery note,
+  // with nothing on the images, and chose this visible note over alt text: a page-specific exception to
+  // the no-label rule of 2026-12-15, like the hidden alts on the Courtyard House. All three views match
+  // AI-generated originals (content credentials kept in the owner's private files).
+  "prefab-laundry-room-cabin":
+    "These images are design visualisations of the cabin. The washing machines, stainless-steel table and linen shown are not part of the standard cabin price.",
+  // Prefab Farm Stay Cottage (id 59): the views show the covered sit-out and the furniture, which the copy
+  // lists as optional upgrades, and furnishings. Owner, 2026-12-17 ("Add one included-items note"): this
+  // one sentence, a what-is-included fact, not an image label.
+  "portable-farm-stay-room":
+    "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -679,6 +772,15 @@ export const productGalleryFit: Record<string, "contain"> = {
   "driver-rest-dispatch-cabin": "contain",
   // The owner's four views are 16:9; "cover" would trim the two modules' outer ends in the 4:3 frame.
   "portable-courtyard-house": "contain",
+  // The owner's four views are 2:1; "cover" would trim the studio's ends and the kitchen in the 4:3 frame.
+  "portable-studio-home-30x12": "contain",
+  // The owner's four views are 3:1 and 2:1; "cover" would trim the home's ends and the deck in the 4:3 frame.
+  "portable-1bhk-home": "contain",
+  // The owner's three views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "prefab-laundry-room-cabin": "contain",
+  // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
+  // the 4:3 frame.
+  "portable-farm-stay-room": "contain",
   // The owner's four views are 16:9, 3:2 and 5:2; "cover" would trim the cabin's ends and the seating rows
   // in the 4:3 frame.
   "site-induction-training-cabin": "contain",
@@ -704,6 +806,22 @@ export function getImageCaption(imageUrl: string): string | undefined {
 export function getImageAltText(imageUrl: string): string | undefined {
   if (!imageUrl) return undefined;
   return productImageAltText[imageBasename(imageUrl)];
+}
+
+/**
+ * How the owner identifies a design visualisation shown with no visible label (Portable Courtyard House,
+ * 2026-12-18): its hidden alt text opens with these words. The hover tooltip does not (imageTitleFromAlt).
+ */
+export const DESIGN_VISUALISATION_ALT_PREFIX = "Design visualisation of ";
+
+/**
+ * The hover tooltip (title) for an image with owner-specified alt text: the alt itself, less a leading
+ * DESIGN_VISUALISATION_ALT_PREFIX, which stays in the alt only. Every other alt is returned unchanged.
+ */
+export function imageTitleFromAlt(alt: string): string {
+  if (!alt.startsWith(DESIGN_VISUALISATION_ALT_PREFIX)) return alt;
+  const rest = alt.slice(DESIGN_VISUALISATION_ALT_PREFIX.length);
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
 /** Resolve the visible on-image label from an image URL/path by its file basename. */

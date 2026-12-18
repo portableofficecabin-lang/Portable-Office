@@ -1148,6 +1148,102 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-18). The base price is display-only page content (quoteOnlyPackagePrices.ts); paving or decking, foundation work, freight and crane hire are quoted per site.",
   },
   {
+    /* PORTABLE STUDIO HOUSE, 30 × 12 FT (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
+     * Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: the owner's price is ex-works, and transport, unloading, placement, the
+     * base, utility connections and upgrades are itemised in the written quotation. basePrice is 0 so no
+     * figure here can ever be charged. The owner approved showing ONE GST-inclusive ex-works price
+     * (₹6,31,300) as page content only (quoteOnlyPackagePrices.ts). Selling online later needs a freight
+     * check and the protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and
+     * must stay byte-identical to productSEO "57".title; no brand suffix, within the 65 characters the
+     * site inventory allows. */
+    id: "57", sku: "POC-PSH-3012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Studio House, 30 × 12 ft",
+    feedTitle: "Portable Studio House 30 × 12 ft, Kitchenette & Bathroom",
+    size: "30 × 12 ft (360 sq ft)",
+    material: "Insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Farm stays and guest rooms",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Prefab Homes",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading, placement, the base, utility connections and upgrades are quoted per site.",
+  },
+  {
+    /* PORTABLE 1BHK HOUSE (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a Site Quote".
+     * kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false: no Add to
+     * Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's fixed
+     * delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the sheet-steel
+     * grade row: the owner's base price is ex-works, and transport, unloading and placement, the
+     * foundation, site utility connections and optional upgrades are quoted separately. basePrice is 0 so
+     * no figure here can ever be charged. The owner approved showing ONE GST-inclusive ex-works base price
+     * and the standard fit-out as page content only (quoteOnlyPackagePrices.ts). Selling online later
+     * needs a freight check (40 ft units are unconfirmed) and the protected-flow approval. feedTitle is the
+     * page <title> (this SKU is never fed) and must stay byte-identical to productSEO "58".title; no brand
+     * suffix, within the 65 characters the site inventory allows. */
+    id: "58", sku: "POC-P1BHK-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable 1BHK House, 40 × 12 ft",
+    feedTitle: "Portable 1BHK House 40 × 12 ft, Ready to Move",
+    size: "40 × 12 ft (480 sq ft)",
+    material: "Insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Farmhouse stays and homestays",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Prefab Homes",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading and placement, the foundation, site utility connections and optional upgrades are quoted per site.",
+  },
+  {
+    /* PREFAB LAUNDRY ROOM CABIN (owner's page copy, 2026-12-18) — ENQUIRY-ONLY, with "Request a Site Quote"
+     * and kept out of the Merchant feed, as the copy's development instructions say ("Online checkout:
+     * Disabled", "Merchant feed: Excluded"). kind "custom" and priceConfirmed false make isPurchasable()
+     * and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: transportation, crane hire and placement, the
+     * civil foundation and the external utility connections are quoted per site. basePrice is 0 so no
+     * figure here can ever be charged. The owner's copy shows ONE GST-inclusive base price as page content
+     * only (quoteOnlyPackagePrices.ts). feedTitle is the owner's meta title, the page <title> (this SKU is
+     * never fed), and must stay byte-identical to productSEO "62".title; no brand suffix, within the 65
+     * characters the site inventory allows. h1Title is the owner's H1, word for word. */
+    id: "62", sku: "POC-PLR-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Prefab Laundry Room Cabin – 20 × 10 ft, with Linen Store",
+    feedTitle: "Prefab Laundry Room Cabin, 20 × 10 ft, with Linen Store",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Resort and hostel laundry",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-18). The base price is display-only page content (quoteOnlyPackagePrices.ts); washing machines and dryers are optional, and transportation, crane hire and placement, the civil foundation and the external water, drainage and electrical connections are quoted per site.",
+  },
+  {
+    /* PREFAB FARM STAY COTTAGE (owner's page copy, 2026-12-17; keyword-led name approved the same day) — ENQUIRY-ONLY, with "Request a Site
+     * Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false: no
+     * Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: the owner's base price is ex-works, and transport, unloading and placement,
+     * the foundation, site utility connections and upgrades are quoted per site. basePrice is 0 so no
+     * figure here can ever be charged. The owner approved showing ONE GST-inclusive ex-works base price
+     * per unit as page content only (quoteOnlyPackagePrices.ts). Selling online later needs a freight
+     * check and the protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and
+     * must stay byte-identical to productSEO "59".title; no brand suffix, within the 65 characters the
+     * site inventory allows. */
+    id: "59", sku: "POC-PFSR-2012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Prefab Farm Stay Cottage",
+    feedTitle: "Prefab Farm Stay Cottage, 20 × 12 ft, Attached Bathroom",
+    size: "20 × 12 ft (240 sq ft)",
+    material: "Insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Farm stays and homestays",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Prefab Homes",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price per unit is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading and placement, the foundation, site utility connections and upgrades are quoted per site.",
+  },
+  {
     /* PORTABLE TRAINING ROOM CABIN (owner's page copy, 2026-12-17; keyword-led name, title and lead keyword
      * approved by the owner the same day, slug unchanged) — ENQUIRY-ONLY, with "Request a Site Quote".
      * kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:

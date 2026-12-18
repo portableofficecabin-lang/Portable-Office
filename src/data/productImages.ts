@@ -157,6 +157,30 @@ export const productImages: Record<string, string | StaticImageData> = {
   "60": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
   "POC-PCH-2x3012": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
   "portable-courtyard-house": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
+  // Portable Studio House, 30 × 12 ft — the front-corner view (owner, 2026-12-17: "All 4: order 1, 2, 4, 3").
+  // Must stay identical to products.ts images[0] so the card, the product page and the OG image all show
+  // the same primary view. Never fed.
+  "57": "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front-corner.webp",
+  "POC-PSH-3012": "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front-corner.webp",
+  "portable-studio-home-30x12": "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front-corner.webp",
+  // Portable 1BHK House — the front corner (owner, 2026-12-17: "All 4: order 2, 3, 1, 4"). Must stay
+  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "58": "/images/products/portable-1bhk-home/portable-1bhk-home-front-corner.webp",
+  "POC-P1BHK-4012": "/images/products/portable-1bhk-home/portable-1bhk-home-front-corner.webp",
+  "portable-1bhk-home": "/images/products/portable-1bhk-home/portable-1bhk-home-front-corner.webp",
+  // Prefab Laundry Room Cabin — the front corner, the copy's main exterior view (2026-12-18). Must stay
+  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "62": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  "POC-PLR-2010": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  "prefab-laundry-room-cabin": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  // Prefab Farm Stay Cottage — the front-corner view (owner, 2026-12-17: "All 4: order 2, 1, 3, 4"). Must
+  // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
+  // same primary view. Never fed.
+  "59": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
+  "POC-PFSR-2012": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
+  "portable-farm-stay-room": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
   // Portable Training Room Cabin — the interior with seating facing the display wall (owner, 2026-12-17:
   // "All 4: order 1, 4, 3, 2"). Must stay identical to products.ts images[0] so the card, the product page
   // and the OG image all show the same primary view. Never fed.

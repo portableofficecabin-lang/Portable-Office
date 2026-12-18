@@ -68,6 +68,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a driver waiting and dispatch room; this one is drawn from the copy.
   "driver-rest-dispatch-cabin": "Driver waiting and dispatch rooms for warehouses, transport yards, depots and freight terminals",
+  // Owner's page copy (2026-12-18): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a laundry room; this one is drawn from the copy's "Suitable applications".
+  "prefab-laundry-room-cabin": "Laundry and linen rooms for resorts, hostels, workforce accommodation sites and healthcare facilities",
   // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins…) would
   // misdescribe a training cabin; this one is drawn from the copy.
   "site-induction-training-cabin": "New-worker inductions, contractor briefings, toolbox talks and refresher training",
