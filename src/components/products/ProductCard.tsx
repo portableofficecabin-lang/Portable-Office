@@ -41,7 +41,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
   // Same commerce catalog, same isPurchasable() gate as the product page and the JSON-LD, so
   // the card price is the identical GST-inclusive integer the product page shows. Quote-only
   // SKUs show no cart CTA, and no price unless the owner approved showing their display price
-  // on the card (enquiryCardPrices.ts: the three enquiry-only Prefab Homes houses).
+  // on the card (enquiryCardPrices.ts: the four enquiry-only Prefab Homes).
   // offerId is product.id for every product except a location page that sells another
   // product's offer (offerProductIdFor): its card shows and adds that product, at its price.
   const offerId = offerProductIdFor(product.id);
