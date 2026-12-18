@@ -138,17 +138,20 @@ describe("Portable 1BHK House (POC-P1BHK-4012): an enquiry-only listing", () => 
     expect(seo.description.length).toBeLessThanOrEqual(160);
   });
 
-  it("leaves the prefab home, 2BHK, villa, farmhouse prefab, studio and farm stay terms to the pages that own them (no keyword cannibalisation)", () => {
+  it("leaves the prefab home, 2BHK, villa, farmhouse prefab, studio, farm stay, cottage and courtyard terms to the pages that own them (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
     const keywords = seo.keywords.split(",").map((k) => k.trim());
     expect(keywords[0]).toBe("portable 1bhk house");
+    expect(new Set(keywords).size).toBe(keywords.length);
+    // The sibling homes own these: the Family Prefab Home 2BHK, the Luxury Prefab Villa, the Portable
+    // Studio House, the Prefab Farm Stay Cottage and the Portable Courtyard House (two-bedroom, sit-out).
+    const otherTerms = /\b[23]\s?bhk\b|two[- ]bedroom|\bvilla\b|\bstudio\b|farm\s?stay|cottage|courtyard|sit-out|farmhouse prefab|^prefab homes?$/i;
     for (const k of keywords) {
       expect({ k, oneBhk: /\b1\s?bhk\b/i.test(k) }).toEqual({ k, oneBhk: true });
-      expect({ k, otherTerm: /\b2\s?bhk\b|\b3\s?bhk\b|\bvilla\b|\bstudio\b|farm\s?stay|cottage|farmhouse prefab|^prefab homes?$/i.test(k) }).toEqual({
-        k,
-        otherTerm: false,
-      });
+      expect({ k, otherTerm: otherTerms.test(k) }).toEqual({ k, otherTerm: false });
     }
+    // The title and H1 target only the 1BHK House too.
+    expect({ t: otherTerms.test(seo.title), h: otherTerms.test(seo.h1 ?? "") }).toEqual({ t: false, h: false });
     // Owner, 2026-12-17: every place the page names the listing says "House" ("the Portable 1BHK House");
     // generic words such as "home" in the owner's prose stay, and so do the search variants "portable 1 bhk
     // home" and "1bhk portable home" in the keywords (not checked here).
@@ -160,12 +163,19 @@ describe("Portable 1BHK House (POC-P1BHK-4012): an enquiry-only listing", () => 
     ].join(" ");
     expect(named).not.toMatch(/1\s?BHK Home/i);
     expect(content).toContain("the Portable 1BHK House");
-    // No other product page targets a 1BHK house.
+    // No other product page targets a 1BHK house. The guard reads only the fields a page ranks for (its
+    // <title>, meta keywords and H1): descriptions, body copy and internal links may still name and link
+    // the 1BHK House to compare the homes (the Courtyard House's "See the Portable 1BHK House" link, the
+    // Farm Stay FAQ), and that is not cannibalisation.
+    const targetsOneBhk = (seoData: { title: string; keywords: string; h1?: string }) =>
+      /\b1\s?bhk\b|one[- ]bedroom/i.test(`${seoData.title} ${seoData.keywords} ${seoData.h1 ?? ""}`);
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);
-      const text = `${other.title} ${other.keywords} ${other.h1 ?? ""}`;
-      expect({ id: p.id, hit: /\b1\s?bhk\b|one[- ]bedroom/i.test(text) }).toEqual({ id: p.id, hit: false });
+      expect({ id: p.id, hit: targetsOneBhk(other) }).toEqual({ id: p.id, hit: false });
+      // A comparison in a sibling's description or copy does not trip the guard.
+      expect(targetsOneBhk({ ...other, description: "Looking for a single module? See the Portable 1BHK House." })).toBe(false);
     }
+    expect(targetsOneBhk(getProductSEO(ID, product.name))).toBe(true);
   });
 
   it("makes no fixed delivery promise: the quotation confirms delivery, and the sheet-steel grade row is withheld", () => {
