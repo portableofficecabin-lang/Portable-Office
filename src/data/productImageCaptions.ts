@@ -291,18 +291,20 @@ export const productImageAltText: Record<string, string> = {
   // Tool Crib & Issue Counter Container (id 54, POC-TCIC-2008): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 4, 1", 2026-12-17). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
-  // or gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
-  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size, no cage or shelf count
-  // (the owner kept the copy's two cages and laminated counter as written; the views show one cage and a
-  // steel counter) and never a photograph.
+  // or logo. They are design visualisations made from the owner's image brief, identified as such in the
+  // hidden alt only (owner, 2026-12-18): each alt opens with DESIGN_VISUALISATION_ALT_PREFIX and the hover
+  // tooltip drops it (imageTitleFromAlt), as on the Portable Courtyard House. They are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry or gallery note. Each alt names only what
+  // is visible: no size, no cage or shelf count (the owner kept the copy's two cages and laminated counter
+  // as written; the views show one cage and a steel counter) and never a photograph.
   "tool-crib-issue-counter-container-three-quarter.webp":
-    "Grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
+    "Design visualisation of a grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
   "tool-crib-issue-counter-container-front.webp":
-    "Long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
+    "Design visualisation of the long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
   "tool-crib-issue-counter-container-roof.webp":
-    "Overhead view of a grey corrugated steel container roof, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
+    "Design visualisation of a grey corrugated steel container roof from overhead, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
   "tool-crib-issue-counter-container-back.webp":
-    "Plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
+    "Design visualisation of the plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
   // Driver Rest & Dispatch Cabin (id 56, POC-DRDC-2010): the gallery, in the order the owner chose ("All
   // 3: order 3, 1, 2", 2026-12-17). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label, caption or
@@ -685,6 +687,22 @@ export function getImageCaption(imageUrl: string): string | undefined {
 export function getImageAltText(imageUrl: string): string | undefined {
   if (!imageUrl) return undefined;
   return productImageAltText[imageBasename(imageUrl)];
+}
+
+/**
+ * How the owner identifies a design visualisation shown with no visible label (Portable Courtyard House,
+ * 2026-12-18): its hidden alt text opens with these words. The hover tooltip does not (imageTitleFromAlt).
+ */
+export const DESIGN_VISUALISATION_ALT_PREFIX = "Design visualisation of ";
+
+/**
+ * The hover tooltip (title) for an image with owner-specified alt text: the alt itself, less a leading
+ * DESIGN_VISUALISATION_ALT_PREFIX, which stays in the alt only. Every other alt is returned unchanged.
+ */
+export function imageTitleFromAlt(alt: string): string {
+  if (!alt.startsWith(DESIGN_VISUALISATION_ALT_PREFIX)) return alt;
+  const rest = alt.slice(DESIGN_VISUALISATION_ALT_PREFIX.length);
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
 }
 
 /** Resolve the visible on-image label from an image URL/path by its file basename. */

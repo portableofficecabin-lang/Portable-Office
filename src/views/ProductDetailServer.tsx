@@ -27,6 +27,7 @@ import {
 } from "@/data/productImageDisclosure";
 import {
   getImageAltText,
+  imageTitleFromAlt,
   getImageBadge,
   getImageCaption,
   getProductGalleryFit,
@@ -52,6 +53,7 @@ import { SiteOfficeContainerManufacturersContent } from "@/components/products/S
 import { ContainerOfficeContent } from "@/components/products/ContainerOfficeContent";
 import { MSContainerOfficeCabinContent } from "@/components/products/MSContainerOfficeCabinContent";
 import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
+import { showsAvailabilityPill } from "@/data/quoteOnlyAvailabilityPill";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
@@ -214,6 +216,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const packagePrice = quoteOnlyPackagePrice(commerce?.sku, buyable);
   /** Set only for a quote-only SKU with owner-approved layout prices (quoteOnlyLayoutPrices.ts). */
   const layoutPrices = quoteOnlyLayoutPrices(commerce?.sku, buyable);
+  /** False only for a quote-only SKU whose page shows no "Made to Order" pill (quoteOnlyAvailabilityPill.ts). */
+  const availabilityPill = showsAvailabilityPill(commerce?.sku, buyable);
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -416,12 +420,13 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * stands on its own out of context; nothing else is appended.
    *
    * Uncaptioned images fall back to the generic alt with a "view N" suffix to keep them unique.
-   * An image with owner-specified alt text (productImageAltText) uses it verbatim instead.
+   * An image with owner-specified alt text (productImageAltText) uses it verbatim instead; its hover
+   * tooltip drops a hidden "Design visualisation of" opening (imageTitleFromAlt), and is otherwise the alt.
    * The same rule names the images of each size in the Workmen Accommodation size selector below. */
   const imageMetaFor = (img: string, i: number) => {
     const altText = getImageAltText(img);
     if (altText) {
-      return { alt: altText, title: altText };
+      return { alt: altText, title: imageTitleFromAlt(altText) };
     }
     const caption = getImageCaption(img);
     if (caption) {
@@ -830,6 +835,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               : commerce.deliveryDays}
           </span>
           )}
+          {/* Left out only for a quote-only SKU listed in quoteOnlyAvailabilityPill.ts; a purchasable
+              SKU always keeps its "Available to Order" pill. */}
+          {availabilityPill && (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground">
             <span
               className={`h-2 w-2 rounded-full ${commerce.inStock ? "bg-green-500" : "bg-amber-500"}`}
@@ -837,6 +845,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
             />
             {buyable ? "Available to Order" : "Made to Order"}
           </span>
+          )}
         </div>
       )}
 
@@ -964,6 +973,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 featured={product.featured}
                 inStock={product.inStock}
                 purchasable={buyable}
+                availabilityPill={availabilityPill}
                 note={getProductGalleryNote(slug)}
                 fit={getProductGalleryFit(slug)}
               />
