@@ -24,6 +24,9 @@ interface ProductGalleryProps {
    *  (isPurchasable). Drives whether the overlay badge reads "Available to Order" (buyable) or
    *  "Made to Order" (quote-only), so the image does not contradict a working Add-to-Cart. */
   purchasable?: boolean;
+  /** False leaves the availability pill ("Available to Order" / "Made to Order") off the main image, for a
+   *  quote-only SKU listed in quoteOnlyAvailabilityPill.ts. Unset = shown, so other galleries are unchanged. */
+  availabilityPill?: boolean;
   /** Optional visible line under the gallery, e.g. stating that every image is a render.
    *  Unset = no element, so galleries without one are unchanged. */
   note?: string;
@@ -72,6 +75,7 @@ export function ProductGallery({
   featured,
   inStock,
   purchasable,
+  availabilityPill = true,
   note,
   fit = "cover",
 }: ProductGalleryProps) {
@@ -216,8 +220,9 @@ export function ProductGallery({
         {/* A standard fixed-price SKU (purchasable) reads "Available to Order" — it can be bought
             and paid for online right now, so the image must not imply it is unavailable. A
             quote-only SKU keeps "Made to Order": accurate for a built-to-brief unit. The `inStock`
-            flag still gates the badge — it means "we are currently accepting orders for this". */}
-        {inStock && (
+            flag still gates the badge — it means "we are currently accepting orders for this".
+            `availabilityPill` is false only for a quote-only SKU listed in quoteOnlyAvailabilityPill.ts. */}
+        {inStock && availabilityPill && (
           <span className="bg-primary text-primary-foreground text-sm font-semibold px-4 py-1.5 rounded-full">
             {purchasable ? "Available to Order" : "Made to Order"}
           </span>

@@ -7,8 +7,17 @@ import { categories, getProductById, getProductDetailPath, products } from "./pr
 import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable } from "./productCommerce";
 import { getProductSEO } from "./productSEO";
 import { getBestProductImage } from "./productImages";
-import { getImageAltText, getImageBadge, getImageLabel, getProductGalleryFit, getProductGalleryNote } from "./productImageCaptions";
-import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES } from "./productImageDisclosure";
+import {
+  DESIGN_VISUALISATION_ALT_PREFIX,
+  getImageAltText,
+  getImageBadge,
+  getImageLabel,
+  getProductGalleryFit,
+  getProductGalleryNote,
+  imageTitleFromAlt,
+} from "./productImageCaptions";
+import { showsAvailabilityPill } from "./quoteOnlyAvailabilityPill";
+import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, visibleImageCaption } from "./productImageDisclosure";
 import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
@@ -36,6 +45,13 @@ import {
  *   - "Keep my copy as written": the laminated counter and the two cages at the far end stay in the copy,
  *     although the views show a steel counter and one cage mid-room.
  * Only the GST-inclusive price is published.
+ *
+ * Owner's final verification (2026-12-18): no "Made to Order" pill on this page (quoteOnlyAvailabilityPill.ts,
+ * every other page unchanged); the four views are identified as design visualisations in their hidden alt
+ * text, with no visible label or logo; the price, enquiry-only status, ID, SKU and URL are unchanged.
+ * Owner's approval of #498 (2026-12-18): the copy's specification stays (laminated counter, two separately
+ * lockable mesh cages, two high-level ventilators; the images are to be replaced later), and one discreet
+ * gallery-level disclosure sits under the thumbnails, outside the images, with nothing overlaid on them.
  */
 
 const ID = "54";
@@ -335,20 +351,33 @@ describe("Tool Crib & Issue Counter Container: images", () => {
 
   it("gives each view alt text that names only what it shows, never a photo or a size, with no label or note", () => {
     expect(GALLERY.map((src) => getImageAltText(src))).toEqual([
-      "Grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
-      "Long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
-      "Overhead view of a grey corrugated steel container roof, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
-      "Plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
+      "Design visualisation of a grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
+      "Design visualisation of the long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
+      "Design visualisation of a grey corrugated steel container roof from overhead, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
+      "Design visualisation of the plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
     ]);
     for (const src of GALLERY) {
       const alt = getImageAltText(src)!;
+      // Identified as a design visualisation in the hidden alt only; the hover tooltip drops the words.
+      expect({ src, visualisation: alt.startsWith(DESIGN_VISUALISATION_ALT_PREFIX) }).toEqual({ src, visualisation: true });
+      const title = imageTitleFromAlt(alt);
+      expect({ src, titleWording: /visuali[sz]ation/i.test(title), capital: /^[A-Z]/.test(title) }).toEqual({ src, titleWording: false, capital: true });
       expect({ src, photoOrLabel: /photo|concept|reference|illustrat|render|\bAI\b|real/i.test(alt) }).toEqual({ src, photoOrLabel: false });
       expect({ src, size: /\d+\s*[×x]\s*\d+|\bft\b/.test(alt) }).toEqual({ src, size: false });
       const name = basename(src);
       expect({ name, concept: name in CONCEPT_VIEW_IMAGES, card: name in CARD_IMAGE_DISCLOSURE }).toEqual({ name, concept: false, card: false });
       expect({ src, label: getImageLabel(src), badge: getImageBadge(src) }).toEqual({ src, label: undefined, badge: undefined });
     }
-    expect(getProductGalleryNote(SLUG)).toBeUndefined();
+    // The one visible disclosure is a discreet gallery-level note under the thumbnails, outside the images
+    // (owner, 2026-12-18), shown word for word: nothing overlaid on a picture, no badge or caption label.
+    const note = getProductGalleryNote(SLUG);
+    expect(note).toBe("Images are design visualisations and may differ in detail from the specifications on this page.");
+    expect(visibleImageCaption(note)).toBe(note);
+  });
+
+  it("shows no Made to Order pill on its own page (owner, 2026-12-18), and stays enquiry-only", () => {
+    expect(isPurchasable(ID)).toBe(false);
+    expect(showsAvailabilityPill(SKU, isPurchasable(ID))).toBe(false);
   });
 
   it("stays out of the portable cabin range (cargo containers are not part of it)", () => {
