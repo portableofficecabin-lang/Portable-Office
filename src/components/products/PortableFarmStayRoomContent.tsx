@@ -20,7 +20,9 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  *
  * The first FAQ names the Portable 1BHK Home (id 58), built on its own branch: the sentence that points
  * to it, with its link, appears only while that page is in the catalogue, so the page never names a
- * listing it cannot link to.
+ * listing it cannot link to. It uses that listing's current name without a trailing size: the owner's
+ * keyword-led name (2026-12-17) is "Portable 1BHK House, 40 × 12 ft", which body copy calls "the
+ * Portable 1BHK House".
  *
  * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
  * the room is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
@@ -32,6 +34,10 @@ const SKU = "POC-PFSR-2012";
 
 /** The Portable 1BHK Home (id 58), named in the first FAQ; undefined until that listing is in the catalogue. */
 const ONE_BHK = getProductById("58");
+
+/** A listing's name as body copy says it: without a trailing size ("Portable 1BHK House, 40 × 12 ft" → "Portable 1BHK House"). */
+const proseName = (name: string) => name.replace(/,\s*\d[\s\S]*$/, "");
+const ONE_BHK_NAME = ONE_BHK ? proseName(ONE_BHK.name) : undefined;
 
 /** The owner's size table: one row. */
 const SIZE_ROW = {
@@ -82,8 +88,8 @@ const FAQS: readonly Faq[] = [
     q: "Can two rooms share a sit-out for a family booking?",
     a:
       "Yes. Two rooms can be placed side by side with a shared sit-out, while each keeps its own entrance and bathroom." +
-      (ONE_BHK ? ONE_BHK_SENTENCE(ONE_BHK.name) : ""),
-    link: ONE_BHK ? { text: ONE_BHK.name, href: getProductDetailPath(ONE_BHK) } : undefined,
+      (ONE_BHK && ONE_BHK_NAME ? ONE_BHK_SENTENCE(ONE_BHK_NAME) : ""),
+    link: ONE_BHK && ONE_BHK_NAME ? { text: ONE_BHK_NAME, href: getProductDetailPath(ONE_BHK) } : undefined,
   },
   {
     q: "How are multiple rooms quoted?",
@@ -276,3 +282,4 @@ export const PORTABLE_FARM_STAY_UPGRADES = UPGRADES;
 export const PORTABLE_FARM_STAY_SITE_SETUP = SITE_SETUP;
 export const PORTABLE_FARM_STAY_SIZE_ROW = SIZE_ROW;
 export const PORTABLE_FARM_STAY_ONE_BHK_SENTENCE = ONE_BHK_SENTENCE;
+export const PORTABLE_FARM_STAY_PROSE_NAME = proseName;

@@ -23,6 +23,7 @@ import {
   PORTABLE_FARM_STAY_FIT_OUT,
   PORTABLE_FARM_STAY_INSIDE,
   PORTABLE_FARM_STAY_ONE_BHK_SENTENCE,
+  PORTABLE_FARM_STAY_PROSE_NAME,
   PORTABLE_FARM_STAY_SITE_SETUP,
   PORTABLE_FARM_STAY_SIZE_ROW,
   PORTABLE_FARM_STAY_UPGRADES,
@@ -343,12 +344,17 @@ describe("Prefab Farm Stay Cottage: the owner's copy below the gallery", () => {
 
   it("has the owner's two FAQs; the Portable 1BHK Home sentence and its one link appear only while that page is listed", () => {
     const oneBhk = getProductById("58");
+    // Body copy names the 1BHK listing without a trailing size: the owner's keyword-led name (2026-12-17)
+    // "Portable 1BHK House, 40 × 12 ft" reads "Portable 1BHK House"; the draft name "Portable 1BHK Home" as is.
+    const oneBhkName = oneBhk ? PORTABLE_FARM_STAY_PROSE_NAME(oneBhk.name) : undefined;
+    expect(PORTABLE_FARM_STAY_PROSE_NAME("Portable 1BHK House, 40 × 12 ft")).toBe("Portable 1BHK House");
+    expect(PORTABLE_FARM_STAY_PROSE_NAME("Portable 1BHK Home")).toBe("Portable 1BHK Home");
     const first =
       "Yes. Two rooms can be placed side by side with a shared sit-out, while each keeps its own entrance and bathroom.";
     expect(PORTABLE_FARM_STAY_FAQS.map((f) => [f.q, f.a])).toEqual([
       [
         "Can two rooms share a sit-out for a family booking?",
-        oneBhk ? first + PORTABLE_FARM_STAY_ONE_BHK_SENTENCE(oneBhk.name) : first,
+        oneBhkName ? first + PORTABLE_FARM_STAY_ONE_BHK_SENTENCE(oneBhkName) : first,
       ],
       [
         "How are multiple rooms quoted?",
@@ -361,12 +367,12 @@ describe("Prefab Farm Stay Cottage: the owner's copy below the gallery", () => {
     );
     const links = PORTABLE_FARM_STAY_FAQS.filter((f) => f.link);
     if (oneBhk) {
-      expect(oneBhk.name).toBe("Portable 1BHK Home");
+      expect(oneBhkName).toMatch(/^Portable 1BHK (Home|House)$/);
       expect(links).toHaveLength(1);
       const link = links[0].link!;
       // The link words appear once in the answer, and point at the 1BHK page.
       expect(links[0].a.split(link.text)).toHaveLength(2);
-      expect(link).toEqual({ text: oneBhk.name, href: getProductDetailPath(oneBhk) });
+      expect(link).toEqual({ text: oneBhkName, href: getProductDetailPath(oneBhk) });
     } else {
       expect(links).toHaveLength(0);
     }
