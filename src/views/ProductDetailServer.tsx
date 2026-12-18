@@ -27,6 +27,7 @@ import {
 } from "@/data/productImageDisclosure";
 import {
   getImageAltText,
+  imageTitleFromAlt,
   getImageBadge,
   getImageCaption,
   getProductGalleryFit,
@@ -416,12 +417,13 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * stands on its own out of context; nothing else is appended.
    *
    * Uncaptioned images fall back to the generic alt with a "view N" suffix to keep them unique.
-   * An image with owner-specified alt text (productImageAltText) uses it verbatim instead.
+   * An image with owner-specified alt text (productImageAltText) uses it verbatim instead; its hover
+   * tooltip drops a hidden "Design visualisation of" opening (imageTitleFromAlt), and is otherwise the alt.
    * The same rule names the images of each size in the Workmen Accommodation size selector below. */
   const imageMetaFor = (img: string, i: number) => {
     const altText = getImageAltText(img);
     if (altText) {
-      return { alt: altText, title: altText };
+      return { alt: altText, title: imageTitleFromAlt(altText) };
     }
     const caption = getImageCaption(img);
     if (caption) {
