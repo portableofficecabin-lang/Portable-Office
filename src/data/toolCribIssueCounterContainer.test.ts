@@ -17,7 +17,7 @@ import {
   imageTitleFromAlt,
 } from "./productImageCaptions";
 import { showsAvailabilityPill } from "./quoteOnlyAvailabilityPill";
-import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES } from "./productImageDisclosure";
+import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, visibleImageCaption } from "./productImageDisclosure";
 import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
@@ -48,7 +48,10 @@ import {
  *
  * Owner's final verification (2026-12-18): no "Made to Order" pill on this page (quoteOnlyAvailabilityPill.ts,
  * every other page unchanged); the four views are identified as design visualisations in their hidden alt
- * text only, with no visible label or logo; the price, enquiry-only status, ID, SKU and URL are unchanged.
+ * text, with no visible label or logo; the price, enquiry-only status, ID, SKU and URL are unchanged.
+ * Owner's approval of #498 (2026-12-18): the copy's specification stays (laminated counter, two separately
+ * lockable mesh cages, two high-level ventilators; the images are to be replaced later), and one discreet
+ * gallery-level disclosure sits under the thumbnails, outside the images, with nothing overlaid on them.
  */
 
 const ID = "54";
@@ -365,7 +368,11 @@ describe("Tool Crib & Issue Counter Container: images", () => {
       expect({ name, concept: name in CONCEPT_VIEW_IMAGES, card: name in CARD_IMAGE_DISCLOSURE }).toEqual({ name, concept: false, card: false });
       expect({ src, label: getImageLabel(src), badge: getImageBadge(src) }).toEqual({ src, label: undefined, badge: undefined });
     }
-    expect(getProductGalleryNote(SLUG)).toBeUndefined();
+    // The one visible disclosure is a discreet gallery-level note under the thumbnails, outside the images
+    // (owner, 2026-12-18), shown word for word: nothing overlaid on a picture, no badge or caption label.
+    const note = getProductGalleryNote(SLUG);
+    expect(note).toBe("Images are design visualisations and may differ in detail from the specifications on this page.");
+    expect(visibleImageCaption(note)).toBe(note);
   });
 
   it("shows no Made to Order pill on its own page (owner, 2026-12-18), and stays enquiry-only", () => {

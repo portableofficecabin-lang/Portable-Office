@@ -294,7 +294,8 @@ export const productImageAltText: Record<string, string> = {
   // or logo. They are design visualisations made from the owner's image brief, identified as such in the
   // hidden alt only (owner, 2026-12-18): each alt opens with DESIGN_VISUALISATION_ALT_PREFIX and the hover
   // tooltip drops it (imageTitleFromAlt), as on the Portable Courtyard House. They are not in
-  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry or gallery note. Each alt names only what
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry; the one visible disclosure is the gallery
+  // note under the thumbnails (productGalleryNotes, owner 2026-12-18). Each alt names only what
   // is visible: no size, no cage or shelf count (the owner kept the copy's two cages and laminated counter
   // as written; the views show one cage and a steel counter) and never a photograph.
   "tool-crib-issue-counter-container-three-quarter.webp":
@@ -572,6 +573,12 @@ export const productGalleryNotes: Record<string, string> = {
   // metadata is on record, so since 2026-12-08 they are called reference images (badge rule).
   "luxury-prefab-villa-g-1-floors":
     "All images on this page are reference images of the villa design, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
+  // Tool Crib & Issue Counter Container (id 54): the owner's discreet gallery-level disclosure, shown as a
+  // line under the thumbnails, outside the images; nothing is overlaid on them (owner, 2026-12-18). The
+  // views show a steel counter and one cage; the specification (laminated counter, two lockable cages, two
+  // high-level ventilators) is what is built, so the note says the images may differ from it.
+  "tool-crib-issue-counter-container":
+    "Images are design visualisations and may differ in detail from the specifications on this page.",
   // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
   // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
   "security-cabin":
