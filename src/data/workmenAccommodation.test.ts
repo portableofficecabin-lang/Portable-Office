@@ -27,6 +27,7 @@ import {
 } from "./workmenAccommodationSizes";
 import { computeTotals } from "@/lib/pricing/orderTotals";
 import { buildProductPageMetadata, primaryImageFor } from "@/lib/seo/productPageMeta";
+import { OFF_FEED_PRODUCT_PAGE_META } from "./offFeedProductPageMeta";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
 import { getProductSEO } from "./productSEO";
 import { optionAreaPerFloorSqFt, optionGrossAreaSqFt, optionLabel, quoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
@@ -72,7 +73,8 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
  * gross per floor, 4,320 sq ft in total), between the 80 and 100 × 24 ft options, at ₹33,02,820 including
  * GST, with its own section, AI-generated images (no visible label) and two FAQs after the 80 ft ones.
  * Owner, 2026-12-17: every dropped image is shown (front, rear, front corner, room), with the both-ends
- * three-quarter view chosen on 12-16, and the floor-layout text says "a staircase at one end".
+ * three-quarter view chosen on 12-16, and the floor-layout text says the block can have a staircase
+ * at one end or at both ends, confirmed on the final layout drawing (owner's wording, 12-17).
  *
  * Owner's 120 × 24 ft copy, 2026-12-16: the 120 × 24 ft G+1 block for long, narrow sites (2,880 sq ft gross
  * per floor, 5,760 sq ft in total), after the 100 × 24 ft option, at the owner-approved ₹44,82,820
@@ -180,7 +182,9 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     // 120 × 24 ft copy, both 2026-12-16).
     expect(commerce.h1Title).toBe("G+1 Workmen Accommodation");
     expect(commerce.feedTitle).toBe("G+1 Workmen Accommodation: 40, 60, 80, 90, 100 and 120 × 24 ft | Portable Office Cabin");
-    expect(titleText(meta().title)).toBe(commerce.feedTitle);
+    // The page <title> names the same six sizes in ≤ 60 characters, without the brand suffix (owner brief
+    // 2026-12-18, offFeedProductPageMeta.ts); the Shopping feedTitle above is unchanged.
+    expect(titleText(meta().title)).toBe("G+1 Workmen Accommodation: 40, 60, 80, 90, 100, 120 × 24 ft");
     expect(commerce.size).toBe("40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft or 120 × 24 ft, G+1 (two-storey)");
     const specs = Object.fromEntries((product.specifications ?? []).map((s) => [s.label, s.value]));
     // The page's "Size:" line takes the first row whose label names dimensions, size or floor area
@@ -640,7 +644,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       "{formatSqFt(grossAreaPerFloorSqFt(BLOCK_90))} per floor and {formatSqFt(totalGrossAreaSqFt(BLOCK_90))} across two floors",
       ". It adds one bay per floor over the 80 ft option and uses {BLOCK_100.lengthFt - BLOCK_90.lengthFt} ft less building length than the 100 ft option.",
       "sites with about 95 ft of clear length that need more accommodation than the 80 ft block provides.",
-      "Upper-floor sleeping rooms open onto a covered walkway, with an external steel staircase at one end. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.",
+      "Upper-floor sleeping rooms open onto a covered walkway. The 90 × 24 ft G+1 block can be configured with an external steel staircase at one end or staircases at both ends. The staircase arrangement is confirmed on the final layout drawing. The ground floor can be laid out entirely as sleeping rooms or include a dining area, store and supervisor’s room. We confirm the room and bed layout with you on the drawing.",
       "We manufacture the modules at our factory using a steel frame, insulated sandwich panels and a sloped sheet roof. The modules arrive with doors, windows, fans, lights and wiring fitted. A crane stacks the upper-floor modules on site. Each module retains its lifting lugs for future relocation.",
       "The displayed price covers the block as specified. Your written quotation confirms the room and bed count, fittings, transport charges and installation scope, including crane and stacking arrangements. Share your{\" \"}",
       "so we can confirm whether this size suits your site.",
@@ -650,6 +654,10 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(section).toContain('<SiteQuoteButton blockId="90x24-g1" />');
     expect(section).toContain('<SizePrice blockId="90x24-g1" />');
     expect(section).toContain("BLOCK_90X24_SECTION_IMAGES.map");
+    // Owner, 2026-12-17: one end or both ends, confirmed on the final layout drawing. The earlier
+    // one-end-only sentence is gone, so the both-ends three-quarter view matches the text.
+    expect(section).toContain("The 90 × 24 ft G+1 block can be configured with an external steel staircase at one end or staircases at both ends. The staircase arrangement is confirmed on the final layout drawing.");
+    expect(section).not.toContain("with an external steel staircase at one end.");
     // The figures: 2,160 sq ft per floor, 4,320 sq ft across two floors, 10 ft shorter than the 100 ft
     // block and 10 ft longer than the 80 ft one.
     const b80 = workmenBlockSize("80x24-g1");
@@ -849,9 +857,11 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     for (const [where, text] of Object.entries(texts)) {
       expect({ where, range: WORKER_RANGE.test(text) }).toEqual({ where, range: false });
     }
-    // The JSON-LD description (and, for this quote-only SKU, the meta description) is the visible description.
+    // The JSON-LD description is the visible description. The meta description is its ≤ 160-character
+    // snippet (owner brief 2026-12-18, offFeedProductPageMeta.ts), still with no price.
     expect(jsonLdDescription).toBe(product.description);
-    expect(String(m.description)).toBe(product.description);
+    expect(String(m.description)).toBe(OFF_FEED_PRODUCT_PAGE_META[SKU].description);
+    expect(String(m.description).length).toBeLessThanOrEqual(160);
   });
 
   it("puts worker ranges and turnkey camp contents only in the quoted-separately section", () => {

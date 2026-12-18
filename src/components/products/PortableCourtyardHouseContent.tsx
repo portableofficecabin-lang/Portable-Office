@@ -17,8 +17,8 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * the owner's order: "Two modules with a covered sit-out between them" (its second paragraph and the size
  * table), "Module A · Living and kitchen", "Module B · Two bedrooms and bathroom", "The covered sit-out",
  * "Base price and site quotation" with the "Request a Site Quote" button, "Where it fits", "How delivery
- * works" and the five FAQs. "Fabrication takes place at our Bangalore yard" is kept as written (owner,
- * 2026-12-18).
+ * works" and the five FAQs. Corrections, 2026-12-18 (owner): fabrication is at our factory near Hosur,
+ * and the kitchen counter sits over base cabinets, which the base price includes (upper cabinets are not).
  *
  * The copy's publishing notes ask for one link to the 1BHK House for buyers who want a single module. That
  * listing (id 58) is built on its own branch, so the closing line that links it appears only while it is
@@ -60,7 +60,7 @@ const PRICE_HEADING = `Base price including ${GST_PERCENT_LABEL} GST`;
 /** "Module A · Living and kitchen", in order. */
 const MODULE_A: readonly Para[] = [
   { text: "Open living and dining area, approximately 18 × 12 ft.", bold: ["18 × 12 ft"] },
-  { text: "Kitchen area, approximately 12 × 12 ft, with a granite counter, sink, two-burner provision and exhaust fan.", bold: ["12 × 12 ft"] },
+  { text: "Kitchen area, approximately 12 × 12 ft, with a granite counter over base cabinets, sink, two-burner provision and exhaust fan.", bold: ["12 × 12 ft"] },
   { text: "Full-height glazed door opening onto the sit-out, with windows on the outer long wall for cross-ventilation.", bold: [] },
   { text: "Wiring for fans, lights, a refrigerator point and a 16 A kitchen point.", bold: [] },
 ];
@@ -108,7 +108,7 @@ const DELIVERY_STEPS: readonly { lead: string; para: Para }[] = [
   {
     lead: "Build the modules.",
     para: {
-      text: "Fabrication takes place at our Bangalore yard. The indicative build window is 6–8 weeks, subject to the agreed specification and schedule.",
+      text: "Fabrication takes place at our factory near Hosur. The indicative build window is 6–8 weeks, subject to the agreed specification and schedule.",
       bold: ["6–8 weeks"],
     },
   },
