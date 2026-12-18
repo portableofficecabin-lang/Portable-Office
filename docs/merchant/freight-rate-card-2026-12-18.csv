@@ -1,0 +1,7 @@
+Row,Charge (incl. GST as the transporter invoices it),Unit,Zone 1 (PIN 560/562/563/635),Zone 2 (rest of Karnataka and Tamil Nadu),Zone 3 (AP / Telangana / Kerala / Puducherry),Zone 4 (rest of India),Farthest destination priced,Notes
+1,Standard load: one module up to 20 ft long and 10 ft wide,per load,,,,,,"Today's website charge per order: 0 / 18000 / 28000 / 45000. Is it covered?"
+2,Long load: one module 21-40 ft long and up to 10 ft wide,per load,,,,,,
+3,Wide load: one module wider than 10 ft (12-14 ft),per load,,,,,,
+4,Over-width permit and escort (if charged),per wide load,,,,,,
+5,Unloading crane or hydra,per module lift,,,,,,"Today an optional 15000 per order checkout line for single-unit placements"
+6,Stacking crane for G+1 / G+2,per day,,,,,,"Also state the days per building size"
