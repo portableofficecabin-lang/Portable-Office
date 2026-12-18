@@ -316,7 +316,7 @@ export const productImageAltText: Record<string, string> = {
     "Inside a cabin with wood-finish wall panels: a perforated steel bench, a wall shelf below socket and USB outlets, barred sliding windows looking out on a truck in a warehouse yard, a ceiling fan, a tube light, and a desk with a computer monitor at the far end",
   "driver-rest-dispatch-cabin-entrance.webp":
     "End wall of a green corrugated cabin straight on, with an open door under a small sheet awning, steel chequer-plate steps and a steel bench against a wood-finish wall inside, in a warehouse yard",
-  // Portable Farm Stay Room (id 59, POC-PFSR-2012): the gallery, in the order the owner chose ("All 4:
+  // Prefab Farm Stay Cottage (id 59, POC-PFSR-2012): the gallery, in the order the owner chose ("All 4:
   // order 2, 1, 3, 4", 2026-12-17). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
   // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
@@ -586,7 +586,7 @@ export const productGalleryNotes: Record<string, string> = {
   // not confirmed as the 40 × 14 ft unit sold. Furniture is a paid add-on (products.ts).
   "vip-container-office":
     "All images on this page are reference images, not photographs of a delivered unit. Size, layout, glazing and finish may differ from the 40 × 14 ft unit sold on this page, and furniture shown is a paid add-on.",
-  // Portable Farm Stay Room (id 59): the views show the covered sit-out and the furniture, which the copy
+  // Prefab Farm Stay Cottage (id 59): the views show the covered sit-out and the furniture, which the copy
   // lists as optional upgrades, and furnishings. Owner, 2026-12-17 ("Add one included-items note"): this
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":

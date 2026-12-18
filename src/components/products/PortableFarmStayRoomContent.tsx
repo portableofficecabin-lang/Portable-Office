@@ -7,7 +7,8 @@ import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
- * Portable Farm Stay Room (id 59, POC-PFSR-2012): the owner's page copy, 2026-12-17, below the gallery.
+ * Prefab Farm Stay Cottage (id 59, POC-PFSR-2012): the owner's page copy, 2026-12-17, below the gallery.
+ * (Drafted as "Portable Farm Stay Room"; the keyword-led name was approved on 2026-12-17.)
  *
  * The introduction is the product description, and the ex-works base price is also in the price box
  * beside the gallery (quoteOnlyPackagePrices.ts), so this component holds the rest of the owner's copy,
@@ -132,7 +133,7 @@ export const PortableFarmStayRoomContent = () => {
         {/* On phones the row stacks as size, floor area, layout and price, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Portable Farm Stay Room: size, floor area, layout and base price per unit</caption>
+            <caption className="sr-only">The Prefab Farm Stay Cottage: size, floor area, layout and base price per unit</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Size</th>
@@ -168,7 +169,7 @@ export const PortableFarmStayRoomContent = () => {
         </div>
         <Link
           href="/contact"
-          aria-label="Request a Site Quote for the Portable Farm Stay Room"
+          aria-label="Request a Site Quote for the Prefab Farm Stay Cottage"
           data-site-quote="portable-farm-stay-room"
           className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
         >
@@ -212,7 +213,7 @@ export const PortableFarmStayRoomContent = () => {
         {/* On phones each row stacks as the upgrade, then what it adds, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">Optional upgrades for the Portable Farm Stay Room, quoted on request</caption>
+            <caption className="sr-only">Optional upgrades for the Prefab Farm Stay Cottage, quoted on request</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Upgrade</th>

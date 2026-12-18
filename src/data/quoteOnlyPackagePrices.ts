@@ -97,7 +97,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, unloading, placement and the external water connection for the cooler are quoted separately.",
   },
   /*
-   * Portable Farm Stay Room (id 59). Owner's page copy, 2026-12-17: a private 20 × 12 ft guest room with
+   * Prefab Farm Stay Cottage (id 59). Owner's page copy, 2026-12-17: a private 20 × 12 ft guest room with
    * an attached bathroom, ordered as one room or as several matching units, enquiry-only with "Request a
    * Site Quote". The owner approved the price per room and the standard fit-out the same day ("Approve,
    * show ₹4,23,620"): "The base price is ex-works. Transport, unloading and placement, the foundation,

@@ -2776,7 +2776,7 @@ export const products: Product[] = [
   },
   {
     /*
-     * PORTABLE FARM STAY ROOM (owner's page copy and images, 2026-12-17). A private 20 × 12 ft guest room
+     * PREFAB FARM STAY COTTAGE (owner's page copy and images, 2026-12-17). A private 20 × 12 ft guest room
      * (240 sq ft) with an attached bathroom, for farm stays, homestays and small resorts, ordered as one
      * room or as several matching units. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and
      * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved
@@ -2784,11 +2784,12 @@ export const products: Product[] = [
      * no price is stored here. Filed under Prefab Homes (owner, 2026-12-17), beside the Portable Studio
      * Home and the Portable 1BHK Home that its FAQ links to. Id 59: 57 is the Portable Studio Home and 58
      * the Portable 1BHK Home, each on its own unmerged branch. Appended last, so every existing product
-     * keeps its position in the array.
+     * keeps its position in the array. Named for the phrase buyers search (owner, 2026-12-17: "Apply the
+     * names"; drafted as "Portable Farm Stay Room"); the slug keeps the draft's words.
      */
     id: "59",
     sku: "POC-PFSR-2012",
-    name: "Portable Farm Stay Room",
+    name: "Prefab Farm Stay Cottage",
     slug: "portable-farm-stay-room",
     category: "Prefab Homes",
     categorySlug: "prefab-homes",

@@ -29,7 +29,9 @@ import {
 } from "@/components/products/PortableFarmStayRoomContent";
 
 /**
- * Portable Farm Stay Room (id 59, POC-PFSR-2012): the owner's page copy and images, 2026-12-17.
+ * Prefab Farm Stay Cottage (id 59, POC-PFSR-2012): the owner's page copy and images, 2026-12-17. Drafted as
+ * "Portable Farm Stay Room"; the keyword-led name, H1 and title were approved the same day ("Apply the
+ * names"), and the slug keeps the draft's words.
  *
  * Owner decisions the page rests on (2026-12-17):
  *   - "Approve, show ₹4,23,620": enquiry-only with "Request a Site Quote" (no cart, no JSON-LD offer, no
@@ -48,7 +50,7 @@ const ID = "59";
 const SKU = "POC-PFSR-2012";
 const SLUG = "portable-farm-stay-room";
 const PREFAB_HOMES = "prefab-homes";
-const NAME = "Portable Farm Stay Room";
+const NAME = "Prefab Farm Stay Cottage";
 
 /** The owner's order: front corner with the sit-out, guest room from the entrance, front straight on, plain back wall. */
 const GALLERY = [
@@ -83,7 +85,7 @@ const prose = (src: string) =>
     .replace(/\{" "\}/g, " ")
     .replace(/\s+/g, " ");
 
-describe("Portable Farm Stay Room (POC-PFSR-2012): an enquiry-only listing", () => {
+describe("Prefab Farm Stay Cottage (POC-PFSR-2012): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the prefab homes", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
@@ -129,7 +131,7 @@ describe("Portable Farm Stay Room (POC-PFSR-2012): an enquiry-only listing", () 
     expect(product.name).toBe(c.h1Title);
     // The rendered <title> is the commerce title: no brand suffix, within 65 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("Portable Farm Stay Room: 20 × 12 ft with Attached Bathroom");
+    expect(seo.title).toBe("Prefab Farm Stay Cottage, 20 × 12 ft, Attached Bathroom");
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(product.description).toBe(INTRO);
     // The meta and JSON-LD description: the introduction's first sentence, word for word, within the snippet.
@@ -141,19 +143,19 @@ describe("Portable Farm Stay Room (POC-PFSR-2012): an enquiry-only listing", () 
   it("leaves the studio, 1BHK, 2BHK, villa and prefab home terms to the pages that own them (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
     const keywords = seo.keywords.split(",").map((k) => k.trim());
-    expect(keywords[0]).toBe("portable farm stay room");
+    expect(keywords[0]).toBe(NAME.toLowerCase());
     for (const k of keywords) {
-      expect({ k, own: /farm stay|homestay|guest room/i.test(k) }).toEqual({ k, own: true });
+      expect({ k, own: /farm stay|cottage|homestay|guest room/i.test(k) }).toEqual({ k, own: true });
       expect({ k, otherTerm: /\bstudio\b|\b[12]\s?bhk\b|one[- ]bedroom|\bvilla\b|^prefab homes?$/i.test(k) }).toEqual({ k, otherTerm: false });
     }
     for (const text of [seo.title, seo.h1 ?? ""]) {
       expect({ text, otherTerm: /\bstudio\b|\b[12]\s?bhk\b|one[- ]bedroom|\bvilla\b/i.test(text) }).toEqual({ text, otherTerm: false });
     }
-    // No other product page targets a farm stay.
+    // No other product page targets a farm stay or a cottage.
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);
       const text = `${other.title} ${other.keywords} ${other.h1 ?? ""}`;
-      expect({ id: p.id, hit: /farm\s?stay/i.test(text) }).toEqual({ id: p.id, hit: false });
+      expect({ id: p.id, hit: /farm\s?stay|cottage/i.test(text) }).toEqual({ id: p.id, hit: false });
     }
   });
 
@@ -192,7 +194,7 @@ describe("Portable Farm Stay Room (POC-PFSR-2012): an enquiry-only listing", () 
   });
 });
 
-describe("Portable Farm Stay Room: the owner-approved ex-works base price (display only)", () => {
+describe("Prefab Farm Stay Cottage: the owner-approved ex-works base price (display only)", () => {
   const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
 
   it("shows ONE GST-inclusive price per unit, ₹4,23,620", () => {
@@ -249,9 +251,9 @@ describe("Portable Farm Stay Room: the owner-approved ex-works base price (displ
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
       price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-PFSR-2012"')[0].split("Portable Farm Stay Room (id 59)")[1] ?? "",
-      commerceRecordComment: read("src/data/productCommerce.ts").split('id: "59", sku: "POC-PFSR-2012"')[0].split("PORTABLE FARM STAY ROOM")[1] ?? "",
-      productRecordComment: read("src/data/products.ts").split('id: "59",')[0].split("PORTABLE FARM STAY ROOM")[1] ?? "",
+      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-PFSR-2012"')[0].split("Prefab Farm Stay Cottage (id 59)")[1] ?? "",
+      commerceRecordComment: read("src/data/productCommerce.ts").split('id: "59", sku: "POC-PFSR-2012"')[0].split("PREFAB FARM STAY COTTAGE")[1] ?? "",
+      productRecordComment: read("src/data/products.ts").split('id: "59",')[0].split("PREFAB FARM STAY COTTAGE")[1] ?? "",
       galleryNote: getProductGalleryNote(SLUG) ?? "",
     };
     expect(sources.priceRecordComment.length).toBeGreaterThan(100);
@@ -266,7 +268,7 @@ describe("Portable Farm Stay Room: the owner-approved ex-works base price (displ
   });
 });
 
-describe("Portable Farm Stay Room: the owner's copy below the gallery", () => {
+describe("Prefab Farm Stay Cottage: the owner's copy below the gallery", () => {
   const text = prose(content);
 
   it("keeps the owner's sections, word for word and in order", () => {
@@ -377,7 +379,7 @@ describe("Portable Farm Stay Room: the owner's copy below the gallery", () => {
   });
 });
 
-describe("Portable Farm Stay Room: images", () => {
+describe("Prefab Farm Stay Cottage: images", () => {
   it("shows the owner's four views in the owner's order, whole (they are about 5:3 and 16:9)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
@@ -425,7 +427,7 @@ describe("Portable Farm Stay Room: images", () => {
   });
 });
 
-describe("Prefab Homes category: the farm stay room is listed as supplied on enquiry", () => {
+describe("Prefab Homes category: the farm stay cottage is listed as supplied on enquiry", () => {
   const landing = resolveCategoryLanding(PREFAB_HOMES, products, categories)!;
   // Other enquiry-only homes may join the category (the Portable Studio Home and the Portable 1BHK Home
   // are on their own branches, 2026-12-17), so the assertions follow every listing with no online price,
@@ -474,7 +476,7 @@ describe("Prefab Homes category: the farm stay room is listed as supplied on enq
 
   it("marks it as supplied on enquiry in the FAQ that compares the designs, and nowhere else changes", () => {
     const faq = (l: typeof landing) => l.faqs.find((f) => f.question === "What is the difference between the home designs listed here?")!.answer;
-    expect(faq(landing)).toContain("Portable Farm Stay Room is listed as 20 × 12 ft (240 sq ft), supplied on enquiry");
+    expect(faq(landing)).toContain("Prefab Farm Stay Cottage is listed as 20 × 12 ft (240 sq ft), supplied on enquiry");
     expect(faq(withoutIt)).not.toContain("supplied on enquiry");
     // Every other FAQ is word for word the same with and without the enquiry-only listings.
     const others = (l: typeof landing) => l.faqs.filter((f) => !f.question.startsWith("What is the difference")).map((f) => [f.question, f.answer]);
