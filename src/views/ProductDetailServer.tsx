@@ -117,6 +117,7 @@ import { PrefabToiletShowerBlockContent } from "@/components/products/PrefabToil
 import { ToolCribIssueCounterContainerContent } from "@/components/products/ToolCribIssueCounterContainerContent";
 import { DriverRestDispatchCabinContent } from "@/components/products/DriverRestDispatchCabinContent";
 import { PortableCourtyardHouseContent } from "@/components/products/PortableCourtyardHouseContent";
+import { PortableStudioHomeContent } from "@/components/products/PortableStudioHomeContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
@@ -1073,6 +1074,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "driver-rest-dispatch-cabin" && <div className="mt-16"><DriverRestDispatchCabinContent /></div>}
           {/* Owner's page copy, 2026-12-18 (enquiry-only; its base price is also in the price box above). */}
           {slug === "portable-courtyard-house" && <div className="mt-16"><PortableCourtyardHouseContent /></div>}
+          {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works price is also in the price box above). */}
+          {slug === "portable-studio-home-30x12" && <div className="mt-16"><PortableStudioHomeContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}
