@@ -349,6 +349,21 @@ export const productImageAltText: Record<string, string> = {
     "Front of a studio module straight on, with a wide sliding window, a dark entrance door in a timber-clad surround under a small awning, concrete steps and a smaller window, on concrete blocks in a gravel yard",
   "portable-studio-home-30x12-back.webp":
     "Plain long wall of a studio module with cream profiled-sheet cladding in a dark frame and no openings, standing on concrete blocks in a gravel yard",
+  // Portable 1BHK House (id 58, POC-P1BHK-4012): the gallery, in the order the owner chose ("All 4: order
+  // 2, 3, 1, 4", 2026-12-17). No original of these views is on record, so the files are served exactly as
+  // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt
+  // names only what is visible: no size and never a photograph. The views show furniture, appliances,
+  // kitchen cabinets and a front deck; what the price includes is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-1bhk-home-front-corner.webp":
+    "Single-storey home seen from a front corner, with slate-blue vertical profiled-sheet walls, a dark metal roof with gutters, a covered front deck with two rattan chairs and potted plants, a timber-clad entrance door with a wall light, timber-faced steps, a wide sliding window looking into a living room and a smaller curtained window, standing on concrete blocks in a gravel yard among palm trees",
+  "portable-1bhk-home-living-kitchenette.webp":
+    "Inside a home with wood-finish walls: a beige sofa, an oval coffee table on a jute rug, a ceiling fan, a dining table with two chairs beside a wide sliding window, a fridge and a kitchenette along one long wall with upper and lower cabinets and a sink, a door on the right, and a bed seen through a doorway at the far end",
+  "portable-1bhk-home-front.webp":
+    "Front of a single-storey home straight on, with slate-blue vertical profiled-sheet walls, a covered deck with two rattan chairs at one end, a timber-clad entrance door, a wide sliding window looking into a living room, a smaller curtained window and a wall-mounted utility box, on concrete blocks in a gravel yard",
+  "portable-1bhk-home-back.webp":
+    "Plain long wall of a single-storey home with slate-blue vertical profiled-sheet cladding, a dark metal roof and downpipes at both ends, and no openings, standing on concrete blocks in a gravel yard among palm trees",
   // Prefab Laundry Room Cabin (id 62, POC-PLR-2010): the owner's three views (2026-12-18) with the owner's
   // own alt text for them, word for word: the main exterior view, the front and the back. The copy's
   // interior and floor-plan alts are not used, because those views were not supplied. The files are served
@@ -636,6 +651,11 @@ export const productGalleryNotes: Record<string, string> = {
   // included-items note"): this one sentence, a what-is-included fact, not an image label.
   "portable-studio-home-30x12":
     "Furniture, appliances and upper kitchen cabinets shown are not part of the standard price.",
+  // Portable 1BHK House (id 58): the views show furniture, appliances, kitchen cabinets and a front deck,
+  // which the copy lists as optional upgrades or leaves out of the standard fit-out. Owner, 2026-12-17
+  // ("One note covering all"): this one sentence, a what-is-included fact, not an image label.
+  "portable-1bhk-home":
+    "Furniture, appliances, kitchen cabinets and the front deck shown are not part of the standard price.",
   // Prefab Laundry Room Cabin (id 62): the views show two washing machines, a stainless-steel table and
   // folded linen. The standard price has machine connections only and a laminate folding counter (a
   // stainless-steel counter is an optional extra). The what-is-included sentence is the note matched to
@@ -718,6 +738,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "portable-courtyard-house": "contain",
   // The owner's four views are 2:1; "cover" would trim the studio's ends and the kitchen in the 4:3 frame.
   "portable-studio-home-30x12": "contain",
+  // The owner's four views are 3:1 and 2:1; "cover" would trim the home's ends and the deck in the 4:3 frame.
+  "portable-1bhk-home": "contain",
   // The owner's three views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
   "prefab-laundry-room-cabin": "contain",
 };

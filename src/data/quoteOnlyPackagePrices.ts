@@ -131,6 +131,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Your written quotation itemises transport to your PIN code, unloading and placement, the base, utility connections and any upgrades you choose.",
   },
   /*
+   * Portable 1BHK House (id 58). Owner's page copy, 2026-12-17: one 40 × 12 ft home with a private
+   * bedroom, a living room, a kitchenette and a bathroom, enquiry-only with "Request a Site Quote". The
+   * owner approved the displayed price and the standard fit-out the same day ("Approve, show
+   * ₹8,36,620"). The owner's words: "The base price is ex-works. Transport, unloading and placement,
+   * foundation, site utility connections, and optional upgrades are quoted separately." Only that
+   * GST-inclusive figure is published; the owner's price breakdown and benchmark stay off the page, and
+   * the four upgrades are quoted on request.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹8,36,620 including 18% GST exactly.
+   */
+  "POC-P1BHK-4012": {
+    label: "Base price",
+    basePrice: 709_000,
+    covers: "The base price is ex-works.",
+    quotedSeparately:
+      "Transport, unloading and placement, foundation, site utility connections, and optional upgrades are quoted separately.",
+  },
+  /*
    * Prefab Laundry Room Cabin (id 62). Owner's page copy, 2026-12-18: one 20 × 10 ft laundry room with a
    * wet area, a folding and ironing area and linen shelving, enquiry-only with "Request a Site Quote" and
    * kept out of the Merchant feed. The copy's pricing rule: "Display only [the GST-inclusive price].

@@ -119,6 +119,7 @@ import { ToolCribIssueCounterContainerContent } from "@/components/products/Tool
 import { DriverRestDispatchCabinContent } from "@/components/products/DriverRestDispatchCabinContent";
 import { PortableCourtyardHouseContent } from "@/components/products/PortableCourtyardHouseContent";
 import { PortableStudioHomeContent } from "@/components/products/PortableStudioHomeContent";
+import { Portable1BhkHomeContent } from "@/components/products/Portable1BhkHomeContent";
 import { PrefabLaundryRoomCabinContent } from "@/components/products/PrefabLaundryRoomCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -1085,6 +1086,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "portable-courtyard-house" && <div className="mt-16"><PortableCourtyardHouseContent /></div>}
           {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works price is also in the price box above). */}
           {slug === "portable-studio-home-30x12" && <div className="mt-16"><PortableStudioHomeContent /></div>}
+          {/* Owner's page copy, 2026-12-17 (enquiry-only; its base price is also in the price box above). */}
+          {slug === "portable-1bhk-home" && <div className="mt-16"><Portable1BhkHomeContent /></div>}
           {/* Owner's page copy, 2026-12-18 (enquiry-only; its base price is also in the price box above). */}
           {slug === "prefab-laundry-room-cabin" && <div className="mt-16"><PrefabLaundryRoomCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
