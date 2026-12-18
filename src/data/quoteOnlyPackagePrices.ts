@@ -167,6 +167,23 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Transportation, crane hire and placement, the civil foundation, and the external water supply, drainage and electrical connections are quoted separately.",
   },
   /*
+   * Prefab Farm Stay Cottage (id 59). Owner's page copy, 2026-12-17: a private 20 × 12 ft guest room with
+   * an attached bathroom, ordered as one room or as several matching units, enquiry-only with "Request a
+   * Site Quote". The owner approved the price per room and the standard fit-out the same day ("Approve,
+   * show ₹4,23,620"): "The base price is ex-works. Transport, unloading and placement, the foundation,
+   * and site utility connections are quoted separately." Only that GST-inclusive figure is published;
+   * the owner's price breakdown and benchmark stay off the page, and the three upgrades (covered sit-out,
+   * air conditioning, furniture package) are quoted on request.
+   *
+   * Stored before GST in whole rupees, per unit; sellPrice() gives ₹4,23,620 including 18% GST exactly.
+   */
+  "POC-PFSR-2012": {
+    label: "Base price per unit",
+    basePrice: 359_000,
+    covers: "The base price is ex-works.",
+    quotedSeparately: "Transport, unloading and placement, the foundation, and site utility connections are quoted separately.",
+  },
+  /*
    * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61). Owner's page copy, 2026-12-18: one
    * fitted reception cabin, enquiry-only with "Request a Site Quote", and the copy's instruction to use
    * the price for display only. "The displayed base price covers the fitted cabin listed above, ex-works

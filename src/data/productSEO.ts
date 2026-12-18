@@ -530,6 +530,21 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (LAUNDRY_ROOM_PRICE ? ` ${packagePriceInclGst(LAUNDRY_ROOM_PRICE)} incl. GST.` : ""),
     keywords: "prefab laundry room cabin, portable laundry cabin, prefab laundry room, laundry and linen room, linen room cabin, resort laundry cabin, laundry cabin with washer connections, 20 x 10 ft laundry cabin, site laundry room for workers, modular laundry room, prefabricated linen storage room",
   },
+  /* Prefab Farm Stay Cottage (id 59) — enquiry-only (owner's page copy, 2026-12-17). The name, H1 and
+   * title are the keyword-led ones the owner approved on 2026-12-17 ("Apply the names"; the page was
+   * drafted as "Portable Farm Stay Room"); the slug stays portable-farm-stay-room. `description` is the
+   * first sentence of the visible introduction in products.ts, word for word, so the meta and JSON-LD
+   * description fit the 160-character snippet. No other page targets a farm stay or a cottage; the
+   * keywords name the farm stay, cottage, homestay or guest room, and leave the studio, 1BHK, 2BHK, villa
+   * and "prefab home" terms to the pages that own them (no keyword cannibalisation, owner rule
+   * 2026-11-05). `title` must stay byte-identical to productCommerce "59".feedTitle, which is what
+   * renders (no brand suffix, 55 characters). */
+  "59": {
+    title: "Prefab Farm Stay Cottage, 20 × 12 ft, Attached Bathroom",
+    h1: "Prefab Farm Stay Cottage",
+    description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
+    keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
   /* Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61) — enquiry-only (owner's page copy,
    * 2026-12-18). `title` and `h1` are the owner's meta title and heading; `title` must stay
    * byte-identical to productCommerce "61".feedTitle, which is what renders (no brand suffix, 56
