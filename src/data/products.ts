@@ -297,7 +297,7 @@ export const products: Product[] = [
       { label: "Add-ons", value: "Washroom, pantry, deck/pergola, security cabin, CCTV & networking" },
     ],
     features: [
-      "Fabricated off-site and delivered finished — units bought online are dispatched within 7–10 working days; custom builds follow your written quotation",
+      "Fabricated off-site and delivered finished, on the timeline set out in your written quotation",
       "Insulated panels, canopy roof and split AC as standard — cool the moment buyers enter",
       "Finished like an interior: false ceiling, tiled floor, glass manager cabin, display walls",
       "Exterior painted or vinyl-wrapped in your project branding, end to end",

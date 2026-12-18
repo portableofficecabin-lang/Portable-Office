@@ -173,7 +173,11 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
    *   POC-WA-G1 ₹23,60,000        POC-PH-3LUX ₹42,48,000
    *   POC-MO-CNTR ₹84,00,000 (with an image drop, below)  POC-PMO-165 ₹1,16,00,000
    * Each was checked for: a clean primary photo, a title and description free of any price claim,
-   * and a feed image URL that is stable (a public path, not a bundler-hashed asset). */
+   * and a feed image URL that is stable (a public path, not a bundler-hashed asset).
+   * Later: POC-WA-G1 went enquiry-only (#431, #453). POC-MO-CNTR and POC-PMO-165 go enquiry-only in
+   * the owner's 2026-12-18 draft (multi-module buildings, delivery not chargeable online), so
+   * feedEligible() drops them through productCommerce.ts (priceConfirmed false), not through a hold
+   * here; the POC-MO-CNTR image drop below stays for the day it is sold online again. */
   /* POC-CO-GEN — RE-HELD 2026-08-18 after image confirmation.
    * The five renders are clean (no baked-in text, logo or watermark) but they do not depict the
    * product as listed: all five show one dark timber/composite-clad module with a fully glazed
@@ -215,6 +219,27 @@ export const FEED_EXCLUSIONS: Readonly<Record<string, FeedExclusion>> = {
       "no single priced configuration — spec table offers single-storey OR G+1 for 50 to 500+ "
       + "workers with no built-up area. State one priced configuration (as POC-LC-PREFAB does) "
       + "before feeding a fixed price.",
+  },
+
+  /* POC-MO-CNTR and POC-PMO-165 — HELD 2026-12-18 (owner's draft: both enquiry-only). Fed from
+   * 2026-08-18 at ₹84,00,000 and ₹1,16,00,000. Each is several loads with crane placement (the
+   * 40 ft × 65 ft container compound) or days of on-site assembly (the 165 ft × 58 ft prefab
+   * building), which the flat per-order PIN-zone charge and the ₹15,000 installation line cannot
+   * cover. priceConfirmed is false in productCommerce.ts, so feedEligible() refuses both already;
+   * this entry is the second layer, as for POC-WA-G1. */
+  "POC-MO-CNTR": {
+    category: "pending-review",
+    reason:
+      "enquiry-only (owner, 2026-12-18): multi-module compound; transport loads, crane placement and "
+      + "installation are not chargeable online. Confirm the complete delivery and installation costs, "
+      + "restore priceConfirmed and remove this entry.",
+  },
+  "POC-PMO-165": {
+    category: "pending-review",
+    reason:
+      "enquiry-only (owner, 2026-12-18): knock-down building; truck loads and on-site assembly are not "
+      + "chargeable online. Confirm the complete delivery and assembly costs, restore priceConfirmed and "
+      + "remove this entry.",
   },
 
   /* Steel Portable Cabin (added 2026-09-04). Its six renders are clean — no baked-in text, logo
