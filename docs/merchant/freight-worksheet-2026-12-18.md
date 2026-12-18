@@ -9,6 +9,11 @@ No transporter figure is assumed or estimated here. Every cost cell stays blank 
 it in from the company's transporter: [freight-rate-card-2026-12-18.csv](freight-rate-card-2026-12-18.csv)
 (it opens in Excel).
 
+> **Update, later on 2026-12-18:** the product-wise calculations, with the evidence from company
+> quotations, are in [transport-calculations-2026-12-18.md](transport-calculations-2026-12-18.md).
+> Decision D3 is settled: G+1, G+2 and multi-module buildings stay enquiry-only (owner). Rate card
+> row 0 (small-cabin load) was added.
+
 ## 1. How delivery is charged today
 
 Source: `src/data/shippingZones.ts` and `src/lib/pricing/orderTotals.ts`.

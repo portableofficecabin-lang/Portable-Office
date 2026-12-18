@@ -7,6 +7,10 @@ Status: **REPORT ONLY.** Nothing in this document changes a page, a price, the c
 Merchant feed or Razorpay. No product has been switched to Add to Cart and no feed item has been added.
 The owner approves the final configuration (section 9) before any of it is built.
 
+> **Superseded later on 2026-12-18** by the [final readiness report](readiness-final-2026-12-18.md), which adds
+> the quotation evidence, the owner's enquiry-only decision for G+1, G+2 and multi-module buildings, and a
+> dispatch-time table. This file stays as the record of PR #497.
+
 Companion documents:
 - [Freight worksheet and transporter rate card](freight-worksheet-2026-12-18.md) ([CSV](freight-rate-card-2026-12-18.csv))
 - [Size-listing plan](size-listings-plan-2026-12-18.md)
