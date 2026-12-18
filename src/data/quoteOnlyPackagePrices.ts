@@ -97,6 +97,22 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, unloading, placement and the external water connection for the cooler are quoted separately.",
   },
   /*
+   * Portable Courtyard House (id 60). Owner's page copy, 2026-12-18: two 30 × 12 ft modules (living and
+   * kitchen; two bedrooms and a bathroom) joined by a covered sit-out, enquiry-only with "Request a Site
+   * Quote" and kept out of the Merchant feed. The owner's copy sets ONE GST-inclusive base price and says
+   * what it covers: "The GST-inclusive base price covers both fitted modules and the covered sit-out roof.
+   * Paving or decking, foundation work, freight and crane hire are quoted separately." Only that
+   * GST-inclusive figure is published; the owner's tax breakdown and benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-PCH-2x3012": {
+    label: "Base price",
+    basePrice: 1_089_000,
+    covers: "The base price covers both fitted modules and the covered sit-out roof.",
+    quotedSeparately: "Paving or decking, foundation work, freight and crane hire are quoted separately.",
+  },
+  /*
    * Portable 1BHK House (id 58). Owner's page copy, 2026-12-17: one 40 × 12 ft home with a private
    * bedroom, a living room, a kitchenette and a bathroom, enquiry-only with "Request a Site Quote". The
    * owner approved the displayed price and the standard fit-out the same day ("Approve, show

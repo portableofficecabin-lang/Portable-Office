@@ -2776,6 +2776,80 @@ export const products: Product[] = [
   },
   {
     /*
+     * PORTABLE COURTYARD HOUSE (owner's page copy and images, 2026-12-18). Two 30 × 12 ft modules, one
+     * with the living room and kitchen and one with two bedrooms and a bathroom, joined by a covered
+     * sit-out: 720 sq ft of enclosed space, for weekend houses, resort guest accommodation, living on site
+     * during a main-house build or an estate caretaker's family. ENQUIRY-ONLY: productCommerce.ts has kind
+     * "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The
+     * owner's copy shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts); no
+     * price is stored here. Filed under Prefab Homes, as the copy's publishing notes say. Id 60 and the
+     * SKU are the ones the copy suggests; 57 to 59 are the Studio, 1BHK and Farm Stay homes, each on its
+     * own unmerged branch. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "60",
+    sku: "POC-PCH-2x3012",
+    name: "Portable Courtyard House, Two 30 × 12 ft Modules",
+    slug: "portable-courtyard-house",
+    category: "Prefab Homes",
+    categorySlug: "prefab-homes",
+    // The first paragraph of the owner's copy, word for word: the page's introduction beside the gallery.
+    // The second paragraph and the size table open the copy below the gallery (PortableCourtyardHouseContent).
+    description:
+      "One 30 × 12 ft module holds the living room and kitchen. The other holds two bedrooms and a bathroom. A covered sit-out connects the two, giving you 720 sq ft of enclosed space plus a shaded area for outdoor dining, morning tea or seating.",
+    // Shown on related-product tiles on other pages too (the other prefab homes), so it carries no price.
+    shortDescription:
+      "Two 30 × 12 ft modules with 720 sq ft of enclosed space and a covered sit-out between them: a living room and kitchen, two bedrooms and a bathroom. Supplied on enquiry.",
+    // Only what the owner's copy states; no price (the Prefab Homes comparison table shows these rows
+    // too). "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "Two modules, each 30 × 12 ft" },
+      { label: "Enclosed Floor Area", value: "720 sq ft" },
+      { label: "Covered Sit-out", value: "Typically 10–12 ft wide, open at both ends, under a steel-framed roof with insulated panels" },
+      { label: "Module A", value: "Living and dining area of approximately 18 × 12 ft, and a kitchen of approximately 12 × 12 ft" },
+      { label: "Module B", value: "Two bedrooms of approximately 11 × 12 ft and 12 × 12 ft, and a bathroom of approximately 7 × 5 ft" },
+      { label: "External and Internal Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Frame", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
+      { label: "Doors", value: "Steel main door, glazed sit-out door per module and internal flush doors" },
+      { label: "Windows", value: "UPVC sliding windows with mesh" },
+      { label: "Electrical", value: "Concealed wiring, MCB distribution board in each module, fan and light points" },
+      { label: "Plumbing", value: "CPVC supply and PVC drainage for the kitchen and bathroom, with site connection points" },
+      { label: "Included Fit-out", value: "Kitchen counter and sink, bathroom sanitaryware and wardrobes in both bedrooms" },
+      { label: "Foundation", value: "Site-prepared plinth blocks or a concrete base, coordinated using the foundation drawing" },
+      { label: "Included in the Price", value: "Both fitted modules and the covered sit-out roof" },
+      { label: "Quoted Separately", value: "Paving or decking, foundation work, freight and crane hire" },
+    ],
+    features: [
+      "Two 30 × 12 ft modules with 720 sq ft of enclosed space",
+      "Covered sit-out between the modules, typically 10–12 ft wide and open at both ends",
+      "Living and dining area of approximately 18 × 12 ft, with a glazed door opening onto the sit-out",
+      "Kitchen of approximately 12 × 12 ft with a granite counter, sink, two-burner provision and exhaust fan",
+      "Two bedrooms, each with a window and wardrobe",
+      "Bathroom with a Western WC, wash basin, shower, geyser point and exhaust fan",
+      "Mild-steel tubular frame with 50 mm PUF-insulated sandwich-panel walls and roof",
+      "Concealed wiring with an MCB distribution board in each module",
+    ],
+    // The owner's four views (2026-12-18), in the order dropped: the front corner, the living room and
+    // kitchen looking out to the sit-out, the front straight on and an overhead view of the roofs. The copy
+    // also lists a bedroom view and a floor plan; neither was supplied, so the alts describe the views
+    // that were. No original of these views is on record, so the files are served exactly as the owner
+    // dropped them, with no source claimed either way. No visible label or caption (owner rule,
+    // 2026-12-15); alts in productImageCaptions.ts. The views show furniture, appliances, kitchen cabinets
+    // and a paved sit-out with steps that the base price does not include, so the gallery carries one
+    // included-items note (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
+      "/images/products/portable-courtyard-house/portable-courtyard-house-living-kitchen.webp",
+      "/images/products/portable-courtyard-house/portable-courtyard-house-front.webp",
+      "/images/products/portable-courtyard-house/portable-courtyard-house-aerial.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * PORTABLE 1BHK HOUSE (owner's page copy and images, 2026-12-17). A 40 × 12 ft, 480 sq ft home with a
      * private bedroom, a separate living room, a kitchenette and a bathroom, for extended farmhouse stays,
      * homestay guests or a private living space on a family plot. ENQUIRY-ONLY: productCommerce.ts has
