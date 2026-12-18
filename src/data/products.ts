@@ -3161,6 +3161,74 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * RESORT RECEPTION CABIN, 20 × 10 FT, WITH CHECK-IN COUNTER (owner's page copy and images,
+     * 2026-12-18). A 20 × 10 ft cabin (200 sq ft gross footprint) with a fitted check-in counter, a
+     * waiting area and a lockable storeroom, for resorts, farm stays, campsites and visitor sites.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
+     * JSON-LD offer, no Merchant feed item). The owner's copy sets ONE GST-inclusive ex-works base price
+     * for display only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under Portable Cabins,
+     * so it joins Office & Site in the portable cabin range (portableCabinRange.ts), as the copy asks.
+     * Id 61: 57–59 are the Studio, 1BHK and Farm Stay guest units and 60 the Courtyard House, each on
+     * its own unmerged branch. Appended last, so every existing product keeps its position in the array.
+     *
+     * Owner decisions (2026-12-18): the text matches the pictures ("Match the pictures": two armchairs
+     * and a side table in the waiting area, a glazed door between two wide front windows, so seating for
+     * two guests everywhere); the storeroom and its two FAQs stay as written ("Keep the storeroom").
+     */
+    id: "61",
+    sku: "POC-RRC-2010",
+    name: "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    slug: "resort-reception-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, with the seat count matched to the pictures (owner, 2026-12-18).
+    description:
+      "Give arriving guests a dedicated place to check in, collect keys and wait. This 20 × 10 ft Resort Reception Cabin combines a fitted front desk, seating for two guests and a lockable storeroom. It suits resorts, farm stays, campsites and visitor sites with a shared arrival point.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft reception cabin with a fitted check-in counter, seating for two guests and a lockable storeroom, supplied on enquiry.",
+    // The owner's specifications table, in order; no price. The copy's first row ("External size and
+    // height") is split into "Dimensions" and "Height" with the same facts: the page's "Size:" line shows
+    // the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec). The
+    // front elevation matches the pictures (owner, 2026-12-18).
+    specifications: [
+      { label: "Dimensions", value: "20 × 10 ft footprint (200 sq ft)" },
+      { label: "Height", value: "9 ft 6 in external height and approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
+      { label: "Front Elevation", value: "Glazed aluminium entrance door between two wide fixed windows" },
+      { label: "Electrical", value: "Concealed wiring, MCB board, LED lights, two fans, six sockets and one AC point" },
+      { label: "Network Provision", value: "Two conduits with pull wires for LAN and CCTV" },
+      { label: "Optional Fit-out", value: "Split AC, exterior signage panel, cladding to match guest units or a compact WC and basin in part of the store" },
+    ],
+    features: [
+      "20 × 10 ft reception cabin with a 200 sq ft footprint",
+      "Glazed entrance opening into a waiting area with two armchairs and a side table",
+      "6 ft laminate check-in counter with a lower work surface, two storage drawers and a lockable cash drawer",
+      "Desk return with space for a printer and key cabinet",
+      "Two wide front windows, one on each side of the entrance, facing the approach",
+      "Lockable storeroom behind the counter with a steel door, three shelves and a hanging rail",
+      "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame, with concealed wiring, LED lights, two fans and an AC point",
+    ],
+    // The owner's four views (2026-12-18), in the order the owner chose ("All 4: order 2, 3, 1, 4"): the
+    // outside from a front corner, the reception inside, the front straight on and the plain back wall.
+    // The copy also lists a storeroom view and a floor plan; neither was supplied. No original of these
+    // views is on record, so the files are served exactly as the owner dropped them, with no source
+    // claimed either way. No visible label or caption (owner rule, 2026-12-15); alts in
+    // productImageCaptions.ts, and one included-items note under the gallery (productGalleryNotes, owner
+    // "Add one note"). They are 3:2 and 2:1, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

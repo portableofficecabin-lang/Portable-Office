@@ -183,6 +183,23 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The base price is ex-works.",
     quotedSeparately: "Transport, unloading and placement, the foundation, and site utility connections are quoted separately.",
   },
+  /*
+   * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61). Owner's page copy, 2026-12-18: one
+   * fitted reception cabin, enquiry-only with "Request a Site Quote", and the copy's instruction to use
+   * the price for display only. "The displayed base price covers the fitted cabin listed above, ex-works
+   * from our Bangalore yard. Transport, crane placement and plinth work are quoted separately for your
+   * location." This box sits beside the gallery, above that list, so it drops "listed above"; the copy
+   * below the gallery keeps the sentence whole. Only that GST-inclusive figure is published; the owner's
+   * price breakdown and benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹3,52,820 including 18% GST exactly.
+   */
+  "POC-RRC-2010": {
+    label: "Ex-works base price",
+    basePrice: 299_000,
+    covers: "The displayed base price covers the fitted cabin, ex-works from our Bangalore yard.",
+    quotedSeparately: "Transport, crane placement and plinth work are quoted separately for your location.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
