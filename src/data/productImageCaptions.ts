@@ -316,6 +316,22 @@ export const productImageAltText: Record<string, string> = {
     "Inside a cabin with wood-finish wall panels: a perforated steel bench, a wall shelf below socket and USB outlets, barred sliding windows looking out on a truck in a warehouse yard, a ceiling fan, a tube light, and a desk with a computer monitor at the far end",
   "driver-rest-dispatch-cabin-entrance.webp":
     "End wall of a green corrugated cabin straight on, with an open door under a small sheet awning, steel chequer-plate steps and a steel bench against a wood-finish wall inside, in a warehouse yard",
+  // Portable Courtyard House (id 60, POC-PCH-2x3012): the owner's four views (2026-12-18), in the order
+  // dropped. The copy listed exterior, living and kitchen, bedroom and floor-plan views; the third and
+  // fourth supplied are the front straight on and an overhead view of the roofs, so each alt names what
+  // its view shows. No original of these views is on record, so the files are served exactly as the owner
+  // dropped them, with no source claimed either way. No visible label or caption (owner rule, 2026-12-15),
+  // so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only
+  // what is visible: no size and never a photograph. What the price includes is said once, in the gallery
+  // note (productGalleryNotes), not in these alts.
+  "portable-courtyard-house-front-corner.webp":
+    "Two single-storey modules seen from a front corner, with cream panelled walls, timber-look trims and dark standing-seam metal roofs, joined by a covered sit-out with a timber-look ceiling, two cane chairs and a side table on a tiled floor with steps, a wide glazed sliding window looking into a living room and kitchen, and a timber door and windows on the second module, standing on concrete blocks in a gravel yard among palm trees",
+  "portable-courtyard-house-living-kitchen.webp":
+    "Inside the living and kitchen module: a sofa and coffee table, a round dining table with four chairs, a fridge, a kitchen with wood-finish upper and lower cabinets, a hob and a sink, and a wide glazed sliding door with curtains looking out onto the covered sit-out and a garden",
+  "portable-courtyard-house-front.webp":
+    "Front of the house straight on: two single-storey modules with cream panelled walls, timber-look trims and dark metal roofs on either side of a covered sit-out with two cane chairs, a wide glazed sliding window into the living room on the left, a timber door and windows on the right, and tiled steps, on concrete blocks in a gravel yard among palm trees",
+  "portable-courtyard-house-aerial.webp":
+    "Overhead view of the house: the dark standing-seam metal roofs of the two modules with the lower sit-out roof between them, tiled steps at the front, and a gravel yard among palm trees",
   // Resort Reception Cabin, 20 × 10 ft (id 61, POC-RRC-2010): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 1, 4", 2026-12-18). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label or
@@ -587,6 +603,12 @@ export const productGalleryNotes: Record<string, string> = {
   // not confirmed as the 40 × 14 ft unit sold. Furniture is a paid add-on (products.ts).
   "vip-container-office":
     "All images on this page are reference images, not photographs of a delivered unit. Size, layout, glazing and finish may differ from the 40 × 14 ft unit sold on this page, and furniture shown is a paid add-on.",
+  // Portable Courtyard House (id 60): the views show furniture, appliances, kitchen cabinets and a paved
+  // sit-out with steps. The copy's included fit-out is the kitchen counter and sink, bathroom sanitaryware
+  // and bedroom wardrobes, and it quotes paving or decking separately. One sentence, a what-is-included
+  // fact, not an image label (the owner chose this note for each of the other new prefab homes, 2026-12-17).
+  "portable-courtyard-house":
+    "Furniture, appliances, kitchen cabinets and the sit-out paving and steps shown are not part of the base price.",
   // Resort Reception Cabin, 20 × 10 ft (id 61): the views show timber-look cladding (an option in the
   // copy), wooden entrance steps, potted plants and a computer, none of which the standard fit-out
   // includes. Owner, 2026-12-18 ("Add one note"): this one sentence, a what-is-included fact, not an
@@ -661,6 +683,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's three views are 16:9, 2:1 and 3:2; "cover" would trim the cabin's ends and the far desk in
   // the 4:3 frame.
   "driver-rest-dispatch-cabin": "contain",
+  // The owner's four views are 16:9; "cover" would trim the two modules' outer ends in the 4:3 frame.
+  "portable-courtyard-house": "contain",
   // The owner's four views are 3:2 and 2:1; "cover" would trim the cabin's ends and the counter in the 4:3
   // frame.
   "resort-reception-cabin": "contain",
