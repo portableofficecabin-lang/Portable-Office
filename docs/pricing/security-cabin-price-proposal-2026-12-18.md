@@ -19,6 +19,31 @@ The confirmed dimensions, specification and manufacturing cost that the owner as
 be based on are therefore not yet available. No price is proposed from guesses. Section 3 is the
 calculation, and it produces a price as soon as the owner's figures are entered.
 
+## 1a. Update (later on 2026-12-18): sizes and fittings found in company quotations
+
+The owner asked for every drawing, quotation and specification to be checked. Two recent company
+quotations, held in a private evidence file outside this repository (E5, E6), give real sizes and
+fit-outs:
+
+| Size (L × W × H) | Built as | Fit-out listed in the quotation | Ref |
+|---|---|---|---|
+| **4 × 4 × 8 ft 6 in** | MS security cabin | UPVC window with safety grill (2), fixed glass (1), fan (1), LED light (1), bulkhead light (1), plug point (1), main entrance door (1) | E5, 16 Dec 2026 |
+| **6 × 6 × 8 ft** | MS prefabricated security container | tube lights (2), fan (1), 5 A switch-and-socket (2), UPVC two-track sliding window 3 × 3 ft (1), fixed glass 4 × 3 ft (2), bulkhead light (1), entrance door (1) | E6, 18 Dec 2026 |
+
+Each quotation also gives a selling rate for its size. The rates are **in the private evidence file**, not
+here; they are selling prices quoted to customers, not manufacturing costs. Transport and unloading were
+quoted as separate lines. Two 6 × 6 ft cabins shared one transport charge (E6), so small cabins need the
+small-cabin delivery rate (rate card row 0), not the 20 ft load rate.
+
+What this changes:
+- Items 1 and 2 of section 5 now have candidates: **4 × 4 ft and 6 × 6 ft**, each with the fit-out above.
+- Both are much smaller than the live Guard Security Cabin (20 × 10 ft) and the Portable Shop Cabin
+  (10 × 10 ft), so neither duplicates them (section 4).
+- If both sizes go online, they are **one product with two size listings** (shared item group, a
+  self-canonical page per size, the size in each title), as in the size-listing plan.
+- The owner still chooses the online selling price for each size. The quoted rates are the obvious
+  candidates, and the private cost sheet checks them against cost.
+
 ## 2. Our own approved prices, as a cross-check
 
 Approved MS steel cabins on this site, ex-GST per sq ft:
