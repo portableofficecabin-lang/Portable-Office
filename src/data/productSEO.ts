@@ -453,18 +453,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
     keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
   },
-  /* Portable 1BHK Home (id 58) — enquiry-only (owner's page copy, 2026-12-17). `description` is the first
+  /* Portable 1BHK House (id 58) — enquiry-only (owner's page copy, 2026-12-17; keyword-led name, title
+   * and lead keyword approved by the owner the same day, slug unchanged). `description` is the first
    * sentence of the visible introduction in products.ts, word for word, so the meta and JSON-LD
-   * description fit the 160-character snippet. No other product page targets a 1BHK home (four
+   * description fit the 160-character snippet. No other product page targets a 1BHK house (four
    * content pages mention 1BHK layouts in passing); every keyword names the 1BHK, leaving "prefab home",
-   * "2BHK", "villa", "farmhouse prefab" and "studio home" to the pages that own them (no keyword
+   * "2BHK", "villa", "farmhouse prefab", "studio" and "farm stay" to the pages that own them (no keyword
    * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
-   * "58".feedTitle, which is what renders (no brand suffix, 63 characters). */
+   * "58".feedTitle, which is what renders (no brand suffix, 45 characters). */
   "58": {
-    title: "Portable 1BHK Home: 40 × 12 ft, 480 sq ft, with Private Bedroom",
-    h1: "Portable 1BHK Home",
+    title: "Portable 1BHK House 40 × 12 ft, Ready to Move",
+    h1: "Portable 1BHK House, 40 × 12 ft",
     description: "A 40 × 12 ft portable home with a private bedroom, a separate living room, a kitchenette, and a bathroom.",
-    keywords: "portable 1bhk home, 1bhk portable home, prefab 1bhk home, 40 x 12 ft 1bhk home, 480 sq ft 1bhk home, 1bhk home with kitchenette and bathroom, 1bhk home for farmhouse stays, 1bhk homestay unit, factory-built 1bhk home",
+    keywords: "portable 1bhk house, portable 1bhk house 40 x 12 ft, prefab 1bhk house, portable 1 bhk home, ready to move 1bhk house, 1bhk portable home, 480 sq ft 1bhk house, 1bhk house with kitchenette and bathroom, factory-built 1bhk house",
   },
 };
 

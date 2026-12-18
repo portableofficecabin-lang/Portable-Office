@@ -97,7 +97,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, unloading, placement and the external water connection for the cooler are quoted separately.",
   },
   /*
-   * Portable 1BHK Home (id 58). Owner's page copy, 2026-12-17: one 40 × 12 ft home with a private
+   * Portable 1BHK House (id 58). Owner's page copy, 2026-12-17: one 40 × 12 ft home with a private
    * bedroom, a living room, a kitchenette and a bathroom, enquiry-only with "Request a Site Quote". The
    * owner approved the displayed price and the standard fit-out the same day ("Approve, show
    * ₹8,36,620"). The owner's words: "The base price is ex-works. Transport, unloading and placement,

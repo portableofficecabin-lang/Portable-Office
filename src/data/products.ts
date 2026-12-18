@@ -2776,19 +2776,19 @@ export const products: Product[] = [
   },
   {
     /*
-     * PORTABLE 1BHK HOME (owner's page copy and images, 2026-12-17). A 40 × 12 ft, 480 sq ft home with a
+     * PORTABLE 1BHK HOUSE (owner's page copy and images, 2026-12-17). A 40 × 12 ft, 480 sq ft home with a
      * private bedroom, a separate living room, a kitchenette and a bathroom, for extended farmhouse stays,
      * homestay guests or a private living space on a family plot. ENQUIRY-ONLY: productCommerce.ts has
      * kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item).
      * The owner approved showing ONE GST-inclusive ex-works base price and the standard fit-out as page
      * content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under Prefab Homes, beside
      * the Family Prefab Home 2BHK that its closing line links to. Id 58: 57 is the 30 × 12 ft Portable
-     * Studio Home on its own unmerged branch. Appended last, so every existing product keeps its position
+     * Studio House on its own unmerged branch. Appended last, so every existing product keeps its position
      * in the array.
      */
     id: "58",
     sku: "POC-P1BHK-4012",
-    name: "Portable 1BHK Home",
+    name: "Portable 1BHK House, 40 × 12 ft",
     slug: "portable-1bhk-home",
     category: "Prefab Homes",
     categorySlug: "prefab-homes",

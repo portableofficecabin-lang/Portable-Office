@@ -6,7 +6,7 @@ import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
- * Portable 1BHK Home (id 58, POC-P1BHK-4012): the owner's page copy, 2026-12-17, below the gallery.
+ * Portable 1BHK House, 40 × 12 ft (id 58, POC-P1BHK-4012): the owner's page copy, 2026-12-17, below the gallery.
  *
  * The introduction is the product description, and the base price is also in the price box beside the
  * gallery (quoteOnlyPackagePrices.ts), so this component holds the rest of the owner's copy, word for
@@ -143,7 +143,7 @@ export const Portable1BhkHomeContent = () => {
         {/* On phones the row stacks as size, floor area, layout and price, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Portable 1BHK Home: size, floor area, layout and base price</caption>
+            <caption className="sr-only">The Portable 1BHK House: size, floor area, layout and base price</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Size</th>
@@ -179,7 +179,7 @@ export const Portable1BhkHomeContent = () => {
         </div>
         <Link
           href="/contact"
-          aria-label="Request a Site Quote for the Portable 1BHK Home"
+          aria-label="Request a Site Quote for the Portable 1BHK House"
           data-site-quote="portable-1bhk-home"
           className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
         >
@@ -222,7 +222,7 @@ export const Portable1BhkHomeContent = () => {
         {/* On phones each row stacks as the upgrade and what can be added, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">Optional upgrades for the Portable 1BHK Home, each quoted on request</caption>
+            <caption className="sr-only">Optional upgrades for the Portable 1BHK House, each quoted on request</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Upgrade</th>

@@ -31,7 +31,9 @@ import {
 } from "@/components/products/Portable1BhkHomeContent";
 
 /**
- * Portable 1BHK Home (id 58, POC-P1BHK-4012): the owner's page copy and images, 2026-12-17.
+ * Portable 1BHK House, 40 × 12 ft (id 58, POC-P1BHK-4012): the owner's page copy and images, 2026-12-17.
+ * Listed as "Portable 1BHK Home" until the owner approved its keyword-led name, title and lead keyword
+ * the same day (slug unchanged).
  *
  * Owner decisions the page rests on (2026-12-17):
  *   - "Approve, show ₹8,36,620": enquiry-only with "Request a Site Quote" (no cart, no JSON-LD offer, no
@@ -81,12 +83,12 @@ const view = read("src/views/ProductDetailServer.tsx");
 /** The JSX of the rendered component (from its `export const`), so headings can be checked in page order. */
 const jsx = content.slice(content.indexOf("export const Portable1BhkHomeContent"));
 
-describe("Portable 1BHK Home (POC-P1BHK-4012): an enquiry-only listing", () => {
+describe("Portable 1BHK House (POC-P1BHK-4012): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the prefab homes", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
       sku: SKU,
-      name: "Portable 1BHK Home",
+      name: "Portable 1BHK House, 40 × 12 ft",
       category: PREFAB_HOMES,
     });
     expect(getProductDetailPath(product)).toBe(`/products/${SLUG}`);
@@ -122,13 +124,13 @@ describe("Portable 1BHK Home (POC-P1BHK-4012): an enquiry-only listing", () => {
   it("uses one H1, a <title> that matches the commerce title, and the owner's introduction as its description", () => {
     const c = getCommerce(ID)!;
     const seo = getProductSEO(ID, product.name);
-    expect(c.h1Title).toBe("Portable 1BHK Home");
+    expect(c.h1Title).toBe("Portable 1BHK House, 40 × 12 ft");
     expect(seo.h1).toBe(c.h1Title);
     expect(product.name).toBe(c.h1Title);
-    // The rendered <title> is the commerce title: no brand suffix, within 65 characters.
+    // The rendered <title> is the commerce title: no brand suffix, within 60 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("Portable 1BHK Home: 40 × 12 ft, 480 sq ft, with Private Bedroom");
-    expect(seo.title.length).toBeLessThanOrEqual(65);
+    expect(seo.title).toBe("Portable 1BHK House 40 × 12 ft, Ready to Move");
+    expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(product.description).toBe(INTRO);
     // The meta and JSON-LD description: the introduction's first sentence, word for word, within the snippet.
     expect(INTRO.startsWith(INTRO_FIRST_SENTENCE)).toBe(true);
@@ -136,18 +138,29 @@ describe("Portable 1BHK Home (POC-P1BHK-4012): an enquiry-only listing", () => {
     expect(seo.description.length).toBeLessThanOrEqual(160);
   });
 
-  it("leaves the prefab home, 2BHK, villa, farmhouse prefab and studio terms to the pages that own them (no keyword cannibalisation)", () => {
+  it("leaves the prefab home, 2BHK, villa, farmhouse prefab, studio and farm stay terms to the pages that own them (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
     const keywords = seo.keywords.split(",").map((k) => k.trim());
-    expect(keywords[0]).toBe("portable 1bhk home");
+    expect(keywords[0]).toBe("portable 1bhk house");
     for (const k of keywords) {
-      expect({ k, oneBhk: /\b1bhk\b/i.test(k) }).toEqual({ k, oneBhk: true });
-      expect({ k, otherTerm: /\b2\s?bhk\b|\b3\s?bhk\b|\bvilla\b|\bstudio\b|farmhouse prefab|^prefab homes?$/i.test(k) }).toEqual({
+      expect({ k, oneBhk: /\b1\s?bhk\b/i.test(k) }).toEqual({ k, oneBhk: true });
+      expect({ k, otherTerm: /\b2\s?bhk\b|\b3\s?bhk\b|\bvilla\b|\bstudio\b|farm\s?stay|cottage|farmhouse prefab|^prefab homes?$/i.test(k) }).toEqual({
         k,
         otherTerm: false,
       });
     }
-    // No other product page targets a 1BHK home.
+    // Owner, 2026-12-17: every place the page names the listing says "House" ("the Portable 1BHK House");
+    // generic words such as "home" in the owner's prose stay, and so do the search variants "portable 1 bhk
+    // home" and "1bhk portable home" in the keywords (not checked here).
+    const named = [
+      JSON.stringify({ n: product.name, d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
+      JSON.stringify({ t: seo.title, h: seo.h1, d: seo.description }),
+      JSON.stringify(getCommerce(ID)),
+      content.replace(/\/\*[\s\S]*?\*\//g, ""),
+    ].join(" ");
+    expect(named).not.toMatch(/1\s?BHK Home/i);
+    expect(content).toContain("the Portable 1BHK House");
+    // No other product page targets a 1BHK house.
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);
       const text = `${other.title} ${other.keywords} ${other.h1 ?? ""}`;
@@ -191,7 +204,7 @@ describe("Portable 1BHK Home (POC-P1BHK-4012): an enquiry-only listing", () => {
   });
 });
 
-describe("Portable 1BHK Home: the owner-approved base price (display only)", () => {
+describe("Portable 1BHK House: the owner-approved base price (display only)", () => {
   const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
 
   it("shows ONE GST-inclusive price, ₹8,36,620", () => {
@@ -247,10 +260,10 @@ describe("Portable 1BHK Home: the owner-approved base price (display only)", () 
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
       price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split(`"${SKU}"`)[0].split("Portable 1BHK Home (id 58)")[1] ?? "",
-      commerceRecordComment: read("src/data/productCommerce.ts").split(`id: "58", sku: "${SKU}"`)[0].split("PORTABLE 1BHK HOME")[1] ?? "",
-      productRecordComment: read("src/data/products.ts").split('id: "58",')[0].split("PORTABLE 1BHK HOME")[1] ?? "",
-      seoRecordComment: read("src/data/productSEO.ts").split('"58": {')[0].split("Portable 1BHK Home (id 58)")[1] ?? "",
+      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split(`"${SKU}"`)[0].split("Portable 1BHK House (id 58)")[1] ?? "",
+      commerceRecordComment: read("src/data/productCommerce.ts").split(`id: "58", sku: "${SKU}"`)[0].split("PORTABLE 1BHK HOUSE")[1] ?? "",
+      productRecordComment: read("src/data/products.ts").split('id: "58",')[0].split("PORTABLE 1BHK HOUSE")[1] ?? "",
+      seoRecordComment: read("src/data/productSEO.ts").split('"58": {')[0].split("Portable 1BHK House (id 58)")[1] ?? "",
       galleryNote: getProductGalleryNote(SLUG) ?? "",
     };
     expect(sources.priceRecordComment.length).toBeGreaterThan(100);
@@ -266,7 +279,7 @@ describe("Portable 1BHK Home: the owner-approved base price (display only)", () 
   });
 });
 
-describe("Portable 1BHK Home: the owner's copy below the gallery", () => {
+describe("Portable 1BHK House: the owner's copy below the gallery", () => {
   it("keeps the owner's sections in order, with the quote button and the ex-works note after the size table", () => {
     const marks = [
       "Size and price",
@@ -382,7 +395,7 @@ describe("Portable 1BHK Home: the owner's copy below the gallery", () => {
   });
 });
 
-describe("Portable 1BHK Home: images", () => {
+describe("Portable 1BHK House: images", () => {
   it("shows the owner's four views in the owner's order, whole (they are 3:1 and 2:1)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
@@ -453,7 +466,7 @@ describe("Prefab Homes category: the 1BHK is listed as supplied on enquiry", () 
     const row = rows.find((m) => m.id === ID)!;
     expect(row).toBeDefined();
     expect({ name: row.name, price: row.priceLabel, size: row.size }).toEqual({
-      name: "Portable 1BHK Home",
+      name: "Portable 1BHK House, 40 × 12 ft",
       price: undefined,
       size: "40 × 12 ft (480 sq ft)",
     });
@@ -462,7 +475,7 @@ describe("Prefab Homes category: the 1BHK is listed as supplied on enquiry", () 
   });
 
   it("names it in the intro without counting it as sold online", () => {
-    expect(quotedNames).toContain("Portable 1BHK Home");
+    expect(quotedNames).toContain("Portable 1BHK House, 40 × 12 ft");
     const intro = landing.intro.join(" ");
     expect(intro).toContain(
       "Two home designs are sold online at a fixed price that includes 18% GST for the configuration shown below. " +
@@ -482,7 +495,7 @@ describe("Prefab Homes category: the 1BHK is listed as supplied on enquiry", () 
 
   it("marks it as supplied on enquiry in the FAQ that compares the designs, and nowhere else changes", () => {
     const faq = (l: typeof landing) => l.faqs.find((f) => f.question === "What is the difference between the home designs listed here?")!.answer;
-    expect(faq(landing)).toContain("Portable 1BHK Home is listed as 40 × 12 ft (480 sq ft), supplied on enquiry");
+    expect(faq(landing)).toContain("Portable 1BHK House, 40 × 12 ft is listed as 40 × 12 ft (480 sq ft), supplied on enquiry");
     expect(faq(withoutIt)).not.toContain("supplied on enquiry");
     // Every other FAQ is word for word the same with and without the enquiry-only homes.
     const others = (l: typeof landing) => l.faqs.filter((f) => !f.question.startsWith("What is the difference")).map((f) => [f.question, f.answer]);

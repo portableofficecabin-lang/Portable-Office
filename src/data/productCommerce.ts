@@ -1123,7 +1123,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); the seating layout is confirmed in the written quotation, and transport, unloading, placement and the cooler's external water connection are quoted per site.",
   },
   {
-    /* PORTABLE 1BHK HOME (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a Site Quote".
+    /* PORTABLE 1BHK HOUSE (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a Site Quote".
      * kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false: no Add to
      * Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's fixed
      * delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the sheet-steel
@@ -1135,8 +1135,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * page <title> (this SKU is never fed) and must stay byte-identical to productSEO "58".title; no brand
      * suffix, within the 65 characters the site inventory allows. */
     id: "58", sku: "POC-P1BHK-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "Portable 1BHK Home",
-    feedTitle: "Portable 1BHK Home: 40 × 12 ft, 480 sq ft, with Private Bedroom",
+    h1Title: "Portable 1BHK House, 40 × 12 ft",
+    feedTitle: "Portable 1BHK House 40 × 12 ft, Ready to Move",
     size: "40 × 12 ft (480 sq ft)",
     material: "Insulated sandwich panels",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
