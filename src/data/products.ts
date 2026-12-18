@@ -2021,7 +2021,9 @@ export const products: Product[] = [
       "Recyclable steel and relocatable modular structures",
       "Turnkey delivery including bunk beds, sanitary fittings, electrical systems, and plumbing connections",
       "Container-based dormitory units for ultra-fast deployment at remote highway and solar project sites",
-      "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards",
+      // Was "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards". Removed 2026-12-18
+      // (owner): no record supports the compliance claim (docs/claims/sitewide-claims-2026-11-26.md).
+      "Written specification for every configuration, for your site safety team to check against its requirements",
       "Pan-India delivery across Mumbai, Ahmedabad, Hyderabad, Kanpur, and 20+ states with after-sales support",
     ],
     // Only the image that represents the block sold (owner, 1 Dec 2026): the owner-approved Google
