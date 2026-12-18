@@ -90,6 +90,9 @@ jobs:
       # red test does not hide the others.
       - name: Unit tests — cart, order totals, commerce identity (src/**/*.test.ts)
         run: npm test
+      - name: Page-branch auto-update rules (update-page-branches.yml safeguards)
+        if: ${{ !cancelled() }}
+        run: node --test scripts/ci/page-branch-rules.test.mjs
       - name: Robots policy (Merchant Center crawl access)
         if: ${{ !cancelled() }}
         run: npm run robots:test
