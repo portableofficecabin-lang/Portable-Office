@@ -91,7 +91,7 @@ export const UNBADGED_MODEL_IMAGES: Readonly<Record<string, readonly [string, st
   // Prefab Porta Cabin (POC-PC-PPCB). Owner, 2026-12-15: "i dont want any text below my cabin like
   // concept view or reference image its the image of the cabin thats it".
   "23": ["prefab-porta-cabin-exterior.webp", "owner 2026-12-15: the image of the cabin, shown with no badge"],
-  // Site Induction & Training Cabin (POC-SITC-3012), a new card on 2026-12-17. Owner, 2026-12-17: "i dont
+  // Portable Training Room Cabin (POC-SITC-3012), a new card on 2026-12-17. Owner, 2026-12-17: "i dont
   // want any text like ai or real just show the image"; the card alt is the cabin's name.
   "55": ["site-induction-training-cabin-interior.webp", "owner 2026-12-17: show the image with no AI, real or reference wording"],
 };

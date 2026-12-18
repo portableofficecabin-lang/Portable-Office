@@ -24,7 +24,9 @@ import {
 } from "@/components/products/SiteInductionTrainingCabinContent";
 
 /**
- * Site Induction & Training Cabin (id 55, POC-SITC-3012): the owner's page copy and images, 2026-12-17.
+ * Portable Training Room Cabin (id 55, POC-SITC-3012): the owner's page copy and images, 2026-12-17.
+ * Keyword-led name, title and lead keyword approved by the owner the same day ("Apply the names"); it was
+ * "Site Induction & Training Cabin", and the URL keeps that slug.
  *
  * Owner decisions the page rests on (2026-12-17):
  *   - "Approve, show ₹5,77,020": enquiry-only with "Request a Site Quote" (no cart, no JSON-LD offer, no
@@ -40,7 +42,9 @@ import {
 const ID = "55";
 const SKU = "POC-SITC-3012";
 const SLUG = "site-induction-training-cabin";
-const NAME = "Site Induction & Training Cabin";
+const NAME = "Portable Training Room Cabin";
+/** The name before the owner's keyword-led rename (2026-12-17); it must not come back as the name. */
+const OLD_NAME = "Site Induction & Training Cabin";
 
 /** The owner's order: interior, three-quarter, end door, roof. */
 const GALLERY = [
@@ -64,7 +68,7 @@ const prose = (src: string) =>
     .replace(/\{" "\}/g, " ")
     .replace(/\s+/g, " ");
 
-describe("Site Induction & Training Cabin (POC-SITC-3012): an enquiry-only listing", () => {
+describe("Portable Training Room Cabin (POC-SITC-3012): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the portable cabins", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
@@ -111,8 +115,13 @@ describe("Site Induction & Training Cabin (POC-SITC-3012): an enquiry-only listi
     expect(product.name).toBe(c.h1Title);
     // The rendered <title> is the commerce title: no brand suffix, within 65 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("Site Induction & Training Cabin: 30 × 12 ft Insulated Classroom");
-    expect(seo.title.length).toBeLessThanOrEqual(65);
+    expect(seo.title).toBe("Portable Training Room Cabin, 30 × 12 ft, Site Induction");
+    expect(seo.title.length).toBeLessThanOrEqual(60);
+    // The keyword-led name replaced the old one everywhere it is shown (owner, 2026-12-17).
+    for (const shown of [product.name, c.h1Title, c.feedTitle, seo.h1, seo.title]) expect(shown).not.toContain(OLD_NAME);
+    expect(content).not.toMatch(/Site Induction (&amp;|&) Training Cabin/);
+    expect(content).toContain(`<caption className="sr-only">The ${NAME}: `);
+    expect(content).toContain(`aria-label="Request a Site Quote for the ${NAME}"`);
     expect(product.description).toBe(INTRO);
     expect(seo.description).toBe(INTRO);
   });
@@ -120,7 +129,10 @@ describe("Site Induction & Training Cabin (POC-SITC-3012): an enquiry-only listi
   it("leaves the cabin and site-office terms to the pages that own them (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
     const keywords = seo.keywords.split(",").map((k) => k.trim());
-    expect(keywords[0]).toBe("site induction cabin");
+    // The approved name leads, then the owner's approved phrases (2026-12-17).
+    expect(keywords[0]).toBe(NAME.toLowerCase());
+    expect(keywords.slice(1, 4)).toEqual(["portable training room", "prefab training cabin", "induction room cabin"]);
+    expect(new Set(keywords).size).toBe(keywords.length);
     for (const k of keywords) {
       expect({ k, own: /induction|training|toolbox|briefing/i.test(k) }).toEqual({ k, own: true });
       expect({ k, cabinTerm: /portable cabin|porta cabin|site office|office cabin|container/i.test(k) }).toEqual({ k, cabinTerm: false });
@@ -174,7 +186,7 @@ describe("Site Induction & Training Cabin (POC-SITC-3012): an enquiry-only listi
   });
 });
 
-describe("Site Induction & Training Cabin: the owner-approved ex-works base price (display only)", () => {
+describe("Portable Training Room Cabin: the owner-approved ex-works base price (display only)", () => {
   const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
 
   it("shows ONE GST-inclusive price, ₹5,77,020", () => {
@@ -230,9 +242,9 @@ describe("Site Induction & Training Cabin: the owner-approved ex-works base pric
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
       price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-SITC-3012"')[0].split("Site Induction & Training Cabin (id 55)")[1] ?? "",
-      commerceRecordComment: read("src/data/productCommerce.ts").split('id: "55", sku: "POC-SITC-3012"')[0].split("SITE INDUCTION & TRAINING CABIN")[1] ?? "",
-      catalogueRecordComment: read("src/data/products.ts").split('id: "55",')[0].split("SITE INDUCTION & TRAINING CABIN")[1] ?? "",
+      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-SITC-3012"')[0].split("Portable Training Room Cabin (id 55)")[1] ?? "",
+      commerceRecordComment: read("src/data/productCommerce.ts").split('id: "55", sku: "POC-SITC-3012"')[0].split("PORTABLE TRAINING ROOM CABIN")[1] ?? "",
+      catalogueRecordComment: read("src/data/products.ts").split('id: "55",')[0].split("PORTABLE TRAINING ROOM CABIN")[1] ?? "",
     };
     expect(sources.priceRecordComment.length).toBeGreaterThan(100);
     expect(sources.commerceRecordComment.length).toBeGreaterThan(100);
@@ -246,7 +258,7 @@ describe("Site Induction & Training Cabin: the owner-approved ex-works base pric
   });
 });
 
-describe("Site Induction & Training Cabin: the owner's copy below the gallery", () => {
+describe("Portable Training Room Cabin: the owner's copy below the gallery", () => {
   const text = prose(content);
 
   it("keeps the owner's sections, word for word and in order", () => {
@@ -328,7 +340,7 @@ describe("Site Induction & Training Cabin: the owner's copy below the gallery", 
   });
 });
 
-describe("Site Induction & Training Cabin: images", () => {
+describe("Portable Training Room Cabin: images", () => {
   it("shows the owner's four views in the owner's order, whole (they are 16:9 to 5:2)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
@@ -366,7 +378,7 @@ describe("Site Induction & Training Cabin: images", () => {
   });
 });
 
-describe("Site Induction & Training Cabin: the portable cabin range card", () => {
+describe("Portable Training Room Cabin: the portable cabin range card", () => {
   const card = portableCabinRangeModels(withoutRedirectedProducts(products)).find((m) => m.id === ID)!;
 
   it("joins Office & Site as a quote-only card with the commerce name, size and build", () => {

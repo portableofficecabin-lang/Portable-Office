@@ -2850,8 +2850,9 @@ export const products: Product[] = [
   },
   {
     /*
-     * SITE INDUCTION & TRAINING CABIN (owner's page copy and images, 2026-12-17). A 30 × 12 ft insulated
-     * training cabin (360 sq ft gross) with a PPE demonstration area, loose classroom seating and a
+     * PORTABLE TRAINING ROOM CABIN (owner's page copy and images, 2026-12-17; keyword-led name approved by
+     * the owner the same day, slug unchanged; it was "Site Induction & Training Cabin"). A 30 × 12 ft
+     * insulated training cabin (360 sq ft gross) with a PPE demonstration area, loose classroom seating and a
      * trainer's station, for new-worker inductions, contractor briefings, toolbox talks and refresher
      * training. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to
      * Cart, no JSON-LD offer, no Merchant feed item). The owner approved showing ONE GST-inclusive
@@ -2865,7 +2866,7 @@ export const products: Product[] = [
      */
     id: "55",
     sku: "POC-SITC-3012",
-    name: "Site Induction & Training Cabin",
+    name: "Portable Training Room Cabin",
     slug: "site-induction-training-cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",

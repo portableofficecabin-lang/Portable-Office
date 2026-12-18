@@ -236,7 +236,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     // No card image is a verified photograph yet (owner, 2026-12-08): every card is badged, including
     // the Container Site Office (POC-CSO-4010) as a "Reference image" — except the Prefab Porta Cabin,
     // whose image the owner asked to show with no text on it (2026-12-15).
-    // The Site Induction & Training Cabin's new card joined it on 2026-12-17 (owner: no AI, real or
+    // The Portable Training Room Cabin's new card joined it on 2026-12-17 (owner: no AI, real or
     // reference wording).
     expect(Object.keys(UNBADGED_MODEL_IMAGES)).toEqual(["23", "55"]);
     expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual(["POC-PC-PPCB", "POC-SITC-3012"]);

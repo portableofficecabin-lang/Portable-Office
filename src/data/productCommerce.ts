@@ -1148,8 +1148,9 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-18). The base price is display-only page content (quoteOnlyPackagePrices.ts); paving or decking, foundation work, freight and crane hire are quoted per site.",
   },
   {
-    /* SITE INDUCTION & TRAINING CABIN (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
-     * Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+    /* PORTABLE TRAINING ROOM CABIN (owner's page copy, 2026-12-17; keyword-led name, title and lead keyword
+     * approved by the owner the same day, slug unchanged) — ENQUIRY-ONLY, with "Request a Site Quote".
+     * kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
      * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
      * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
      * sheet-steel grade row: the owner's price is ex-works, transport, unloading and placement are quoted
@@ -1160,8 +1161,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * (this SKU is never fed) and must stay byte-identical to productSEO "55".title; no brand suffix,
      * within the 65 characters the site inventory allows. */
     id: "55", sku: "POC-SITC-3012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "Site Induction & Training Cabin",
-    feedTitle: "Site Induction & Training Cabin: 30 × 12 ft Insulated Classroom",
+    h1Title: "Portable Training Room Cabin",
+    feedTitle: "Portable Training Room Cabin, 30 × 12 ft, Site Induction",
     size: "30 × 12 ft (360 sq ft)",
     // The owner's copy names insulation but no frame or panel material, so the chip says only that.
     material: "Insulated cabin",

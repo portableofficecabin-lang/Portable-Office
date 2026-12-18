@@ -6,7 +6,7 @@ import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
- * Site Induction & Training Cabin (id 55, POC-SITC-3012): the owner's page copy, 2026-12-17, below the
+ * Portable Training Room Cabin (id 55, POC-SITC-3012): the owner's page copy, 2026-12-17, below the
  * gallery.
  *
  * The introduction is the product description, and the ex-works base price is also in the price box
@@ -74,7 +74,7 @@ export const SiteInductionTrainingCabinContent = () => {
         {/* On phones the row stacks as size, floor area, seating and price, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Site Induction &amp; Training Cabin: size, gross floor area, seating and base price</caption>
+            <caption className="sr-only">The Portable Training Room Cabin: size, gross floor area, seating and base price</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Size</th>
@@ -141,7 +141,7 @@ export const SiteInductionTrainingCabinContent = () => {
         </div>
         <Link
           href="/contact"
-          aria-label="Request a Site Quote for the Site Induction & Training Cabin"
+          aria-label="Request a Site Quote for the Portable Training Room Cabin"
           data-site-quote="site-induction-training-cabin"
           className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
         >

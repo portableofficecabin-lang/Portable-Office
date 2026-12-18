@@ -157,7 +157,7 @@ export const productImages: Record<string, string | StaticImageData> = {
   "60": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
   "POC-PCH-2x3012": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
   "portable-courtyard-house": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
-  // Site Induction & Training Cabin — the interior with seating facing the display wall (owner, 2026-12-17:
+  // Portable Training Room Cabin — the interior with seating facing the display wall (owner, 2026-12-17:
   // "All 4: order 1, 4, 3, 2"). Must stay identical to products.ts images[0] so the card, the product page
   // and the OG image all show the same primary view. Never fed.
   "55": "/images/products/site-induction-training-cabin/site-induction-training-cabin-interior.webp",

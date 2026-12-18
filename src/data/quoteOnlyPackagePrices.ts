@@ -113,7 +113,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Paving or decking, foundation work, freight and crane hire are quoted separately.",
   },
   /*
-   * Site Induction & Training Cabin (id 55). Owner's page copy, 2026-12-17: one 30 × 12 ft insulated
+   * Portable Training Room Cabin (id 55). Owner's page copy, 2026-12-17: one 30 × 12 ft insulated
    * training cabin, enquiry-only with "Request a Site Quote". The owner approved the price and the
    * included fit-out the same day ("Approve, show ₹5,77,020"), so the draft's word "Proposed" is not
    * shown. The package covers the fitted cabin, seating, trainer's desk, whiteboard, display bracket and

@@ -473,18 +473,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (COURTYARD_HOUSE_PRICE ? ` ${packagePriceInclGst(COURTYARD_HOUSE_PRICE)} incl. GST.` : ""),
     keywords: "portable courtyard house, two-module courtyard house, portable house with covered sit-out, 720 sq ft modular courtyard home, prefab courtyard house, modular courtyard house, courtyard house with two 30 x 12 ft modules, portable courtyard home with sit-out",
   },
-  /* Site Induction & Training Cabin (id 55) — enquiry-only (owner's page copy, 2026-12-17).
-   * `description` is the visible introduction in products.ts, word for word, as the meta and JSON-LD
-   * description. No other page targets "induction", "training cabin" or "toolbox talk"; every keyword
-   * names induction, training or a briefing, and leaves "portable cabin", "porta cabin" and "site office"
-   * to the cabin listings, the range hub and the city pages that own them (no keyword cannibalisation,
-   * owner rule 2026-11-05). `title` must stay byte-identical to productCommerce "55".feedTitle, which is
-   * what renders (no brand suffix, 63 characters). */
+  /* Portable Training Room Cabin (id 55; it was "Site Induction & Training Cabin") — enquiry-only (owner's
+   * page copy, 2026-12-17; keyword-led name, title and lead keyword approved by the owner the same day,
+   * slug unchanged). `description` is the visible introduction in products.ts, word for word, as the meta
+   * and JSON-LD description. No other page targets "induction", "training cabin", "training room" or
+   * "toolbox talk"; every keyword names induction, training or a briefing, and leaves "portable cabin",
+   * "porta cabin" and "site office" to the cabin listings, the range hub and the city pages that own them
+   * (no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to
+   * productCommerce "55".feedTitle, which is what renders (no brand suffix, 56 characters). */
   "55": {
-    title: "Site Induction & Training Cabin: 30 × 12 ft Insulated Classroom",
-    h1: "Site Induction & Training Cabin",
+    title: "Portable Training Room Cabin, 30 × 12 ft, Site Induction",
+    h1: "Portable Training Room Cabin",
     description: "A 30 × 12 ft insulated training cabin with a PPE demonstration area, classroom seating and a trainer’s station. Use it for new-worker inductions, contractor briefings, toolbox talks and refresher training.",
-    keywords: "site induction cabin, site induction and training cabin, safety induction room, training cabin, site training cabin, safety training cabin, toolbox talk cabin, contractor briefing room, induction room for construction site, 30 x 12 ft training cabin",
+    keywords: "portable training room cabin, portable training room, prefab training cabin, induction room cabin, site induction cabin, site induction and training cabin, safety induction room, training cabin, site training cabin, safety training cabin, toolbox talk cabin, contractor briefing room, induction room for construction site, 30 x 12 ft training cabin",
   },
 };
 

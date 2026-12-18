@@ -332,7 +332,7 @@ export const productImageAltText: Record<string, string> = {
     "Front of the house straight on: two single-storey modules with cream panelled walls, timber-look trims and dark metal roofs on either side of a covered sit-out with two cane chairs, a wide glazed sliding window into the living room on the left, a timber door and windows on the right, and tiled steps, on concrete blocks in a gravel yard among palm trees",
   "portable-courtyard-house-aerial.webp":
     "Overhead view of the house: the dark standing-seam metal roofs of the two modules with the lower sit-out roof between them, tiled steps at the front, and a gravel yard among palm trees",
-  // Site Induction & Training Cabin (id 55, POC-SITC-3012): the gallery, in the order the owner chose
+  // Portable Training Room Cabin (id 55, POC-SITC-3012): the gallery, in the order the owner chose
   // ("All 4: order 1, 4, 3, 2", 2026-12-17). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
   // or gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
