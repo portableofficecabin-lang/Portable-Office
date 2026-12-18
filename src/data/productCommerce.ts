@@ -1148,6 +1148,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-18). The base price is display-only page content (quoteOnlyPackagePrices.ts); paving or decking, foundation work, freight and crane hire are quoted per site.",
   },
   {
+    /* PORTABLE STUDIO HOUSE, 30 × 12 FT (owner's page copy, 2026-12-17) — ENQUIRY-ONLY, with "Request a
+     * Site Quote". kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: the owner's price is ex-works, and transport, unloading, placement, the
+     * base, utility connections and upgrades are itemised in the written quotation. basePrice is 0 so no
+     * figure here can ever be charged. The owner approved showing ONE GST-inclusive ex-works price
+     * (₹6,31,300) as page content only (quoteOnlyPackagePrices.ts). Selling online later needs a freight
+     * check and the protected-flow approval. feedTitle is the page <title> (this SKU is never fed) and
+     * must stay byte-identical to productSEO "57".title; no brand suffix, within the 65 characters the
+     * site inventory allows. */
+    id: "57", sku: "POC-PSH-3012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Studio House, 30 × 12 ft",
+    feedTitle: "Portable Studio House 30 × 12 ft, Kitchenette & Bathroom",
+    size: "30 × 12 ft (360 sq ft)",
+    material: "Insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Farm stays and guest rooms",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Prefab Homes",
+    note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading, placement, the base, utility connections and upgrades are quoted per site.",
+  },
+  {
     /* RESORT RECEPTION CABIN, 20 × 10 FT, WITH CHECK-IN COUNTER (owner's page copy, 2026-12-18) —
      * ENQUIRY-ONLY, with "Request a Site Quote"; the copy says to keep it enquiry-only and out of the
      * Merchant feed. kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:

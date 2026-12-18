@@ -113,6 +113,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Paving or decking, foundation work, freight and crane hire are quoted separately.",
   },
   /*
+   * Portable Studio House, 30 × 12 ft (id 57). Owner's page copy, 2026-12-17: one factory-finished studio
+   * module, enquiry-only with "Request a Site Quote". The owner approved the price and the standard
+   * fit-out the same day ("Approve, show ₹6,31,300"): "The displayed price covers the standard studio
+   * ex-works. Your written quotation itemises transport to your PIN code, unloading and placement, the
+   * base, utility connections and any upgrades you choose." Only that GST-inclusive figure is published;
+   * the owner's price breakdown and benchmark stay off the page, and the four upgrades are quoted on
+   * request.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹6,31,300 including 18% GST exactly.
+   */
+  "POC-PSH-3012": {
+    label: "Ex-works price",
+    basePrice: 535_000,
+    covers: "The displayed price covers the standard studio ex-works.",
+    quotedSeparately:
+      "Your written quotation itemises transport to your PIN code, unloading and placement, the base, utility connections and any upgrades you choose.",
+  },
+  /*
    * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61). Owner's page copy, 2026-12-18: one
    * fitted reception cabin, enquiry-only with "Request a Site Quote", and the copy's instruction to use
    * the price for display only. "The displayed base price covers the fitted cabin listed above, ex-works
