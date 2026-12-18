@@ -291,18 +291,21 @@ export const productImageAltText: Record<string, string> = {
   // Tool Crib & Issue Counter Container (id 54, POC-TCIC-2008): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 4, 1", 2026-12-17). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
-  // or gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
-  // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size, no cage or shelf count
-  // (the owner kept the copy's two cages and laminated counter as written; the views show one cage and a
-  // steel counter) and never a photograph.
+  // or logo. They are design visualisations made from the owner's image brief, identified as such in the
+  // hidden alt only (owner, 2026-12-18): each alt opens with DESIGN_VISUALISATION_ALT_PREFIX and the hover
+  // tooltip drops it (imageTitleFromAlt), as on the Portable Courtyard House. They are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry; the one visible disclosure is the gallery
+  // note under the thumbnails (productGalleryNotes, owner 2026-12-18). Each alt names only what
+  // is visible: no size, no cage or shelf count (the owner kept the copy's two cages and laminated counter
+  // as written; the views show one cage and a steel counter) and never a photograph.
   "tool-crib-issue-counter-container-three-quarter.webp":
-    "Grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
+    "Design visualisation of a grey steel container seen from a front corner, with a rolling shutter raised along the long side over a steel counter on brackets, steel shelving with hand tools on a pegboard and a padlocked mesh cage inside, and a steel door in the end wall",
   "tool-crib-issue-counter-container-front.webp":
-    "Long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
+    "Design visualisation of the long side of a grey steel container with its rolling shutter raised over a steel counter on brackets, showing steel shelving with tool boxes, a pegboard of spanners and screwdrivers, a padlocked mesh cage and more shelving under tube lights",
   "tool-crib-issue-counter-container-roof.webp":
-    "Overhead view of a grey corrugated steel container roof, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
+    "Design visualisation of a grey corrugated steel container roof from overhead, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
   "tool-crib-issue-counter-container-back.webp":
-    "Plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
+    "Design visualisation of the plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
   // Driver Rest & Dispatch Cabin (id 56, POC-DRDC-2010): the gallery, in the order the owner chose ("All
   // 3: order 3, 1, 2", 2026-12-17). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label, caption or
@@ -584,6 +587,12 @@ export const productGalleryNotes: Record<string, string> = {
   // metadata is on record, so since 2026-12-08 they are called reference images (badge rule).
   "luxury-prefab-villa-g-1-floors":
     "All images on this page are reference images of the villa design, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
+  // Tool Crib & Issue Counter Container (id 54): the owner's discreet gallery-level disclosure, shown as a
+  // line under the thumbnails, outside the images; nothing is overlaid on them (owner, 2026-12-18). The
+  // views show a steel counter and one cage; the specification (laminated counter, two lockable cages, two
+  // high-level ventilators) is what is built, so the note says the images may differ from it.
+  "tool-crib-issue-counter-container":
+    "Images are design visualisations and may differ in detail from the specifications on this page.",
   // Security Cabin (id 26): each gallery image carries its own label (productImageDisclosure.ts), and
   // the listing is enquiry-only (#430), so the buyer's cabin is defined by the written quotation.
   "security-cabin":
