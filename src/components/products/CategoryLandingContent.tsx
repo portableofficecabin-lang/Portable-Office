@@ -46,7 +46,12 @@ export function CategoryLandingContent({ landing }: { landing: ResolvedCategoryL
           {`Compare ${categoryName}: Size, Build and Price`}
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-5 max-w-3xl">
-          {`Each price below includes ${landing.gst} GST and is the same figure shown on the product page, in the cart and at checkout. Transport and optional installation are added at checkout from your delivery PIN code.`}
+          {/* An enquiry-only listing whose card shows its approved price (enquiryCardPrices.ts, owner
+              2026-12-18) shows it here too, marked "ex-works, on enquiry"; it is never charged online,
+              so the sentence then says which prices reach the cart. Word for word as before otherwise. */}
+          {landing.models.some((m) => m.enquiryPriceLabel !== undefined)
+            ? `Each price below includes ${landing.gst} GST. An online price is the same figure shown on the product page, in the cart and at checkout, and transport and optional installation are added at checkout from your delivery PIN code. A price marked "ex-works, on enquiry" is the base price shown on that product's page; its freight, placement and site work are quoted in writing for your site.`
+            : `Each price below includes ${landing.gst} GST and is the same figure shown on the product page, in the cart and at checkout. Transport and optional installation are added at checkout from your delivery PIN code.`}
         </p>
         {/* Focusable + labelled so keyboard users can scroll it when it overflows on a phone. */}
         <div className="overflow-x-auto rounded-xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent" tabIndex={0} role="region" aria-label={`${categoryName} model comparison (scrolls sideways on small screens)`}>
@@ -71,7 +76,15 @@ export function CategoryLandingContent({ landing }: { landing: ResolvedCategoryL
                     </Link>
                   </th>
                   <td className="px-4 py-3 font-semibold tabular-nums whitespace-nowrap">
-                    {m.priceLabel ?? "Price on request"}
+                    {m.priceLabel ??
+                      (m.enquiryPriceLabel !== undefined ? (
+                        <>
+                          {m.enquiryPriceLabel}
+                          <span className="block text-xs font-normal text-muted-foreground">ex-works, on enquiry</span>
+                        </>
+                      ) : (
+                        "Price on request"
+                      ))}
                   </td>
                   <td className="px-4 py-3 text-muted-foreground">
                     {m.size}

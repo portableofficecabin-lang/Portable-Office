@@ -33,6 +33,7 @@ import { getProductDetailPath, type Category, type Product } from "@/data/produc
 import { getCommerce, isOutrightSale, isPurchasable, offerProductIdFor, priceUnitSuffix, isRentalPrice } from "@/data/productCommerce";
 import { cityPageBySlug } from "@/data/cityPages";
 import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES, type ShippingZone } from "@/data/shippingZones";
+import { enquiryCardPrice } from "@/data/enquiryCardPrices";
 import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
 
 /* ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -64,6 +65,12 @@ export interface CategoryModel {
   bestFor: string;
   /** "₹5,66,400" or "₹16,520 / month"; undefined when the SKU cannot be bought online. */
   priceLabel?: string;
+  /**
+   * The owner-approved GST-inclusive ex-works price of an enquiry-only listing whose card shows it
+   * (enquiryCardPrices.ts, owner 2026-12-18), so the table matches the card above it. Never a cart
+   * price: priceLabel stays undefined, so the row still counts as supplied on enquiry, not sold online.
+   */
+  enquiryPriceLabel?: string;
   /** Numeric GST-inclusive figure, for sorting only. */
   priceInr?: number;
   rental: boolean;
@@ -1266,6 +1273,7 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
         bestFor: c?.bestFor || "—",
         priceInr: price,
         priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(offerId)}` : undefined,
+        enquiryPriceLabel: price === undefined ? enquiryCardPrice(p.id) : undefined,
         rental: isRentalPrice(offerId),
       };
     });
