@@ -29,7 +29,7 @@
  *
  * Open content/... PRs labelled auto-update-approved get this automatically, once the owner has switched
  * .github/workflows/update-page-branches.yml on: it runs this (through scripts/ci/update-page-branches.mjs)
- * whenever main or a PR branch changes, and pushes the merge when every file resolves and the result
+ * whenever main changes (and from "Run workflow"), and pushes the merge when every file resolves and the result
  * passed every check. Run it by hand for any other PR, or when that workflow comments that a branch
  * needs it.
  */

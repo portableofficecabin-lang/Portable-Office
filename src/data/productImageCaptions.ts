@@ -378,6 +378,21 @@ export const productImageAltText: Record<string, string> = {
     "Front view of prefab laundry cabin with steel entrance door and glazed window",
   "prefab-laundry-room-cabin-rear.webp":
     "Rear view of insulated laundry room cabin with external water connection",
+  // Prefab Farm Stay Cottage (id 59, POC-PFSR-2012): the gallery, in the order the owner chose ("All 4:
+  // order 2, 1, 3, 4", 2026-12-17). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. Each alt names only what is visible: no size and never a photograph. The views show the
+  // optional covered sit-out, furniture and furnishings; what the price includes is said once, in the
+  // gallery note (productGalleryNotes), not in these alts.
+  "portable-farm-stay-room-front-corner.webp":
+    "Single-storey guest room seen from a front corner, with terracotta profiled-sheet walls in a dark steel frame, a sheet roof running over a timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains, a small high window on the side wall and timber steps, standing on concrete blocks beside a gravel path among palm trees",
+  "portable-farm-stay-room-bedroom.webp":
+    "Inside a guest room from the entrance: a double bed with white linen, a bedside table, a slatted luggage bench with a bag, a wide sliding window with curtains looking out on green trees, light timber-finish wall panels, a grey tiled floor, and an open door to a bathroom with a washbasin, towel ring and frosted window",
+  "portable-farm-stay-room-front.webp":
+    "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
+  "portable-farm-stay-room-back.webp":
+    "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -666,6 +681,11 @@ export const productGalleryNotes: Record<string, string> = {
   // AI-generated originals (content credentials kept in the owner's private files).
   "prefab-laundry-room-cabin":
     "These images are design visualisations of the cabin. The washing machines, stainless-steel table and linen shown are not part of the standard cabin price.",
+  // Prefab Farm Stay Cottage (id 59): the views show the covered sit-out and the furniture, which the copy
+  // lists as optional upgrades, and furnishings. Owner, 2026-12-17 ("Add one included-items note"): this
+  // one sentence, a what-is-included fact, not an image label.
+  "portable-farm-stay-room":
+    "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -742,6 +762,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   "portable-1bhk-home": "contain",
   // The owner's three views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
   "prefab-laundry-room-cabin": "contain",
+  // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
+  // the 4:3 frame.
+  "portable-farm-stay-room": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

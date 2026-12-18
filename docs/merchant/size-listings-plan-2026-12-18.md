@@ -4,6 +4,11 @@ Date: 2026-12-18. Status: **PLAN ONLY.** Nothing here is built yet. Each size li
 purchasable, which is a protected change, so it is built only after the owner approves this plan and
 gives the protected approval phrase.
 
+> **Update, later on 2026-12-18:** the final structure for each product is in §3 of the
+> [final readiness report](readiness-final-2026-12-18.md). Changes since this plan: the Workmen
+> Accommodation sizes stay enquiry-only (owner), and the Security Cabin gets two size listings
+> (4 × 4 and 6 × 6 ft, from company quotations) if the owner approves them.
+
 ## 1. Why sizes need their own listings
 
 Google allows **one price per feed item**, and that price must be the one the landing page shows. A
