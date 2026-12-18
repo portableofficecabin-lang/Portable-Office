@@ -167,7 +167,7 @@ describe("Portable 1BHK House (POC-P1BHK-4012): an enquiry-only listing", () => 
     // <title>, meta keywords and H1): descriptions, body copy and internal links may still name and link
     // the 1BHK House to compare the homes (the Courtyard House's "See the Portable 1BHK House" link, the
     // Farm Stay FAQ), and that is not cannibalisation.
-    const targetsOneBhk = (seoData: { title: string; keywords: string; h1?: string }) =>
+    const targetsOneBhk = (seoData: ReturnType<typeof getProductSEO>) =>
       /\b1\s?bhk\b|one[- ]bedroom/i.test(`${seoData.title} ${seoData.keywords} ${seoData.h1 ?? ""}`);
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);
