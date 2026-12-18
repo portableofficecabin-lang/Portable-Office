@@ -476,6 +476,21 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (COURTYARD_HOUSE_PRICE ? ` ${packagePriceInclGst(COURTYARD_HOUSE_PRICE)} incl. GST.` : ""),
     keywords: "portable courtyard house, two-module courtyard house, portable house with covered sit-out, 720 sq ft modular courtyard home, prefab courtyard house, modular courtyard house, courtyard house with two 30 x 12 ft modules, portable courtyard home with sit-out",
   },
+  /* Portable Studio House, 30 × 12 ft (id 57) — enquiry-only (owner's page copy, 2026-12-17; keyword-led
+   * name, title and lead keyword approved by the owner the same day, slug unchanged).
+   * `description` is the first sentence of the visible introduction in products.ts, word for word, so
+   * the meta and JSON-LD description fit the 160-character snippet. No other page targets a studio
+   * house or home; every keyword names the studio, leaving "prefab home", "prefab house", "2BHK" and "villa" to the Prefab Homes
+   * category and its two home listings, and "farm stay" to the Portable Farm Stay Room listing being
+   * prepared on its own branch (no keyword cannibalisation, owner rule 2026-11-05). `title`
+   * must stay byte-identical to productCommerce "57".feedTitle, which is what renders (no brand suffix,
+   * 56 characters). */
+  "57": {
+    title: "Portable Studio House 30 × 12 ft, Kitchenette & Bathroom",
+    h1: "Portable Studio House, 30 × 12 ft",
+    description: "The 30 × 12 ft Portable Studio House gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.",
+    keywords: "portable studio house, portable studio house 30 x 12 ft, prefab studio house, portable studio home, studio house with kitchenette and bathroom, portable guest studio, guest studio cabin, resort studio unit, 360 sq ft studio house, factory-finished studio house",
+  },
   /* Prefab Laundry Room Cabin (id 62) — enquiry-only (owner's page copy, 2026-12-18). `title`, `h1` and
    * `description` are the owner's meta title, H1 and meta description, word for word; the description's
    * price is read from the same record as the price box and the price section (quoteOnlyPackagePrices.ts),
