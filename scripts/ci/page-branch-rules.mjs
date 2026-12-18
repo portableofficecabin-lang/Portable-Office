@@ -5,8 +5,9 @@
  *
  * The automation only ever finishes ONE kind of merge: main and a product-page branch both added
  * catalogue entries at the same place. Everything else stops with a "needs one update by hand" report:
- *   1. only branches named content/... (APPROVED_BRANCH_PREFIXES), not drafts, not forks, not labelled
- *      no-auto-update;
+ *   1. only PRs labelled auto-update-approved (APPROVAL_LABEL) from branches named content/...
+ *      (APPROVED_BRANCH_PREFIXES), not drafts, not forks; the no-auto-update label (OPT_OUT_LABEL)
+ *      overrides every other setting, including a manual run for that PR;
  *   2. the branch may change only product-content files (CONTENT_FILES, CONTENT_PATTERNS, new src/data
  *      modules), never a path that looks like cart, checkout, payment, GST, shipping, Merchant feed,
  *      database, authentication, admin or security code (PROTECTED_PATTERNS), never delete a file; in
@@ -16,11 +17,19 @@
  *   4. compareSnapshots(): the merged catalogue keeps every entry of main and of the branch exactly,
  *      nothing changed on both sides, no new duplicate id / SKU / slug, the branch leaves every
  *      existing product's SKU, slug, price and images and the cart / checkout / Merchant feed outcome
- *      exactly as they were.
+ *      exactly as they were;
+ *   5. the merge commit is built deterministically (mergeCommitMessage, MERGE_IDENTITY, a timestamp fixed
+ *      by plan), so plan, verify and publish must each arrive at the SAME commit id, and the commit that
+ *      is pushed is byte-for-byte the one that passed verification (checkPublishedCommit afterwards);
+ *   6. publish trusts the verify job's result only if GitHub's own record of that job agrees
+ *      (checkVerifyJob), and reports the PR checks of the pushed commit (checksState).
  */
 
 export const BASE_BRANCH = "main";
 export const APPROVED_BRANCH_PREFIXES = Object.freeze(["content/"]);
+/** The owner's per-PR approval: without this label a PR is never touched. */
+export const APPROVAL_LABEL = "auto-update-approved";
+/** Wins over everything else, the switch, the approval label and a manual run for that PR included. */
 export const OPT_OUT_LABEL = "no-auto-update";
 /** Repository variable (Settings → Secrets and variables → Actions → Variables): off | dry-run | on. */
 export const MODE_VARIABLE = "PAGE_BRANCH_AUTO_UPDATE";
@@ -88,15 +97,23 @@ export const DETAIL_SERVER_LINES = Object.freeze([
 
 const stripCr = (s) => s.replace(/\r$/, "");
 
-/** Why a PR is not considered at all, or null. */
+const labelNames = (pr) => (pr.labels ?? []).map((l) => (typeof l === "string" ? l : l?.name));
+
+/**
+ * Why a PR is not considered at all, or null. Checked at plan, again immediately before a push, and
+ * again before a comment, so a label added or removed meanwhile still counts.
+ */
 export function skipReason(pr, { onlyPr = 0 } = {}) {
+  // First, before anything else: the opt-out label overrides every other setting.
+  if (labelNames(pr).includes(OPT_OUT_LABEL)) return `labelled ${OPT_OUT_LABEL} (overrides every other setting)`;
   if (onlyPr && pr.number !== onlyPr) return "not the requested PR";
+  if (pr.state && pr.state !== "open") return `the PR is ${pr.state}`;
   if (pr.base?.ref !== BASE_BRANCH) return `targets ${pr.base?.ref}, not ${BASE_BRANCH}`;
   if (!pr.head?.repo || pr.head.repo.full_name !== pr.base?.repo?.full_name) return "branch is in a fork";
   if (pr.head.ref === BASE_BRANCH) return `head is ${BASE_BRANCH} itself`;
   if (!APPROVED_BRANCH_PREFIXES.some((p) => pr.head.ref.startsWith(p))) return `not a product-content branch (${APPROVED_BRANCH_PREFIXES.join(", ")})`;
   if (pr.draft) return "draft";
-  if ((pr.labels ?? []).some((l) => l.name === OPT_OUT_LABEL)) return `labelled ${OPT_OUT_LABEL}`;
+  if (!labelNames(pr).includes(APPROVAL_LABEL)) return `not labelled ${APPROVAL_LABEL}`;
   return null;
 }
 
@@ -238,6 +255,99 @@ export function resolveMode({ event, variable, dryRunInput }) {
   if (v === "on") return { mode: "live", why: `${MODE_VARIABLE}=on` };
   if (v === "dry-run") return { mode: "dry-run", why: `${MODE_VARIABLE}=dry-run` };
   return { mode: "off", why: `${MODE_VARIABLE} is ${v ? `"${v}"` : "not set"}: automatic runs are switched off` };
+}
+
+// ------------------------------------------------------------------------------- the merge commit
+/** Author and committer of every automatic merge commit (GitHub's own Actions bot identity). */
+export const MERGE_IDENTITY = Object.freeze({ name: "github-actions[bot]", email: "41898282+github-actions[bot]@users.noreply.github.com" });
+
+/**
+ * Commit-message words that make GitHub skip workflows ("[skip ci]" and its spellings, or a
+ * "skip-checks: true" trailer). The automatic commit must never contain one: it must not dodge the
+ * PR checks.
+ */
+export const SKIP_CHECKS_RE = /\[(?:skip ci|ci skip|no ci|skip actions|actions skip)\]|^skip-checks:\s*true\s*$/im;
+export const skipsChecks = (message) => SKIP_CHECKS_RE.test(String(message));
+
+const short = (sha) => String(sha).slice(0, 8);
+
+/** The message of the automatic merge commit. Fixed text, so the commit id can be recreated exactly. */
+export function mergeCommitMessage({ ref, main, conflicted }) {
+  const message = [
+    `Merge main (${short(main)}) into ${ref}: keep both pages' entries`,
+    "",
+    "Automatic update by .github/workflows/update-page-branches.yml. main and this branch had both",
+    `added catalogue entries at the same places in: ${conflicted.join(", ")}.`,
+    "scripts/merge-main-append.mjs kept both, main's first. This exact commit passed the",
+    "product-integrity check, lint, typecheck, tests and a production build before it was pushed.",
+    "",
+  ].join("\n");
+  if (skipsChecks(message)) throw new Error("the merge commit message would skip the PR checks");
+  return message;
+}
+
+// ---------------------------------------------------------------------------- the verify job
+/**
+ * The verify job's checks, by step id (steps.<id> in the workflow) and step name (what GitHub's API
+ * reports). Every one must have succeeded, both in the job's own record and in GitHub's.
+ */
+export const VERIFY_STEPS = Object.freeze([
+  { id: "fetch", name: "Fetch main and the branches anonymously", what: "fetching the code" },
+  { id: "merge", name: "Recreate the planned merge commit", what: "recreating the merge" },
+  { id: "install", name: "Install dependencies", what: "npm ci" },
+  { id: "integrity", name: "Product integrity", what: "the product-integrity check" },
+  { id: "lint", name: "Lint", what: "lint" },
+  { id: "typecheck", name: "Typecheck", what: "typecheck" },
+  { id: "test", name: "Tests", what: "tests" },
+  { id: "build", name: "Production build", what: "the production build" },
+]);
+export const verifyJobName = (number) => `verify #${number}`;
+
+/**
+ * GitHub's record of the verify job for one PR (an entry of GET /actions/runs/{id}/jobs). Returns the
+ * problems; empty = every verification step finished with success.
+ */
+export function checkVerifyJob(jobs, number) {
+  const job = (jobs ?? []).filter((j) => j.name === verifyJobName(number)).pop();
+  if (!job) return [`GitHub has no "${verifyJobName(number)}" job in this run`];
+  if (job.status !== "completed") return [`GitHub says "${job.name}" is ${job.status}, not completed`];
+  const problems = [];
+  for (const s of VERIFY_STEPS) {
+    const step = (job.steps ?? []).find((x) => x.name === s.name);
+    if (!step) problems.push(`GitHub has no step "${s.name}" in "${job.name}"`);
+    else if (step.conclusion !== "success") problems.push(`GitHub says ${s.what} ended "${step.conclusion ?? step.status}"`);
+  }
+  return problems;
+}
+
+/**
+ * The pushed commit as GitHub stores it (GET /git/commits/{sha}) against what was verified. Returns the
+ * problems; empty = the branch now holds exactly the verified commit.
+ */
+export function checkPublishedCommit(commit, { sha, tree, head, main }) {
+  const problems = [];
+  if (commit?.sha !== sha) problems.push(`GitHub returned commit ${commit?.sha}, not ${sha}`);
+  if (commit?.tree?.sha !== tree) problems.push(`the pushed commit's files (tree ${commit?.tree?.sha}) are not the verified tree ${tree}`);
+  const parents = (commit?.parents ?? []).map((p) => p.sha);
+  if (parents.length !== 2 || parents[0] !== head || parents[1] !== main) problems.push(`the pushed commit's parents (${parents.join(", ")}) are not the branch head ${head} and main ${main}`);
+  return problems;
+}
+
+/**
+ * The PR checks of the pushed commit: run = the pr-checks.yml workflow run started for it (or
+ * undefined), jobs = that run's jobs. Returns { state: "not-started" | "running" | "passed" | "failed",
+ * detail }. Only a run whose commit IS the pushed commit counts.
+ */
+export function checksState(run, jobs, sha) {
+  if (!run || run.head_sha !== sha) return { state: "not-started", detail: "no PR-checks run for this commit yet" };
+  const found = REQUIRED_CHECKS.map((name) => (jobs ?? []).find((j) => j.name === name && j.head_sha === sha));
+  const missing = REQUIRED_CHECKS.filter((_, i) => !found[i]);
+  if (run.status !== "completed" || found.some((j) => j && j.status !== "completed")) {
+    return { state: "running", detail: missing.length ? `waiting for ${missing.join(", ")}` : "running" };
+  }
+  const bad = REQUIRED_CHECKS.filter((_, i) => found[i]?.conclusion !== "success");
+  if (bad.length) return { state: "failed", detail: bad.map((n) => `${n}: ${found[REQUIRED_CHECKS.indexOf(n)]?.conclusion ?? "missing"}`).join(", ") };
+  return { state: "passed", detail: REQUIRED_CHECKS.map((n) => `${n}: success`).join(", ") };
 }
 
 /** The hidden first line of the bot's PR comment, and its parser (to never repeat a report). */

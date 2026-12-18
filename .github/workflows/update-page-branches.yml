@@ -4,22 +4,38 @@
 # are in scripts/ci/page-branch-rules.mjs (unit-tested in page-branch-rules.test.mjs, which runs first in
 # every run) and the steps in scripts/ci/update-page-branches.mjs.
 #
-#   plan     read-only. Open PRs into main from content/... branches of this repo (not drafts, not
-#            labelled no-auto-update) that conflict with main. Stops at once, with a report, when the
-#            branch changes anything but product content (never cart, checkout, payment, GST, shipping,
-#            Merchant feed, database, auth, admin or security code), deletes a file, conflicts outside
-#            the allowlisted catalogue files, needs a person to choose between two edits of the same
-#            lines, or when main changed a workflow file.
-#   verify   read-only, one job per PR, the PR's code runs here only. Recreates the planned merge, then:
-#            the product-integrity check (no product, SKU, URL slug, price, image or content entry of
-#            main or of the branch lost, changed or duplicated; cart, checkout and the Merchant feed
+# WHICH PRs: only open PRs into main, from content/... branches of this repository, not drafts, that
+# carry the label auto-update-approved (the owner's approval for that PR). The label no-auto-update
+# overrides everything: the switch below, the approval label and a manual run for that PR. Both labels
+# are checked when the run plans, again immediately before each push, and again before each comment.
+#
+#   plan     read-only. For each such PR that conflicts with main: stops at once, with a report, when
+#            the branch changes anything but product content (never cart, checkout, payment, GST,
+#            shipping, Merchant feed, database, auth, admin or security code), deletes a file, conflicts
+#            outside the allowlisted catalogue files, needs a person to choose between two edits of the
+#            same lines, or when main changed a workflow file. Otherwise it builds the merge commit,
+#            deterministically, so verify and publish can prove they hold the very same commit id.
+#   verify   one job per PR, the ONLY place the PR's code runs, with NO token scopes (permissions: {}),
+#            no secrets, no stored credentials (the code is fetched anonymously: the repository is
+#            public; if it ever is not, verify fails and nothing is pushed) and no shared cache.
+#            Rebuilds the planned merge commit (must be the same id), then on that commit: the
+#            product-integrity check (no product, SKU, URL slug, price, image or content entry of main
+#            or of the branch lost, changed or duplicated; cart, checkout and the Merchant feed
 #            unchanged), lint, typecheck, tests and a production build.
 #   publish  the ONLY job that can write, and only when the switch below is "on". For each verified PR:
-#            pushes the exact verified merge to the PR branch (fast-forward only, never forced),
-#            starts pr-checks.yml on it, confirms the checks started, and keeps ONE comment on the PR.
-#            Every report that needs a person is posted there too, at most once per (branch, main).
-#   report   read-only: the same table as publish, for dry runs. Nothing is pushed or posted.
-# It never approves or merges a PR, never pushes to main and never force-pushes.
+#            reads GitHub's own record of its verify job (every step must have succeeded), rebuilds the
+#            commit (must be the verified id), rechecks the PR, its labels, main and the branch
+#            immediately before pushing, pushes that commit (fast-forward only, never forced, never to
+#            main), confirms on GitHub that the branch and the PR now hold exactly that commit (files
+#            and parents), starts pr-checks.yml, follows lint, typecheck, test and build ON THAT COMMIT
+#            to the end, and keeps ONE comment on the PR. Every report that needs a person is posted
+#            there too, at most once per (branch, main).
+#   report   dry runs: the same reads and rechecks as publish, GET requests only (the script refuses
+#            any other request outside a live publish). Nothing is pushed, started or posted. The
+#            table is on the run's summary page and in its annotation.
+# It never approves or merges a PR, never pushes to main, never force-pushes, never writes a commit
+# status or check run, never uses "[skip ci]", and never bypasses branch protection or rules: a push
+# GitHub refuses is reported, never retried.
 #
 # SWITCH (emergency off): repository variable PAGE_BRANCH_AUTO_UPDATE, under Settings → Secrets and
 # variables → Actions → Variables.
@@ -27,19 +43,16 @@
 #   dry-run        automatic runs plan and verify, and only report
 #   on             automatic runs push verified merges
 # "Run workflow" is a dry run unless you untick "dry run" AND the variable is "on". To stop a PR being
-# touched: label it no-auto-update. To stop everything: set the variable to off, or Actions → Update
-# page branches → "…" → Disable workflow.
+# touched: label it no-auto-update (or remove auto-update-approved). To stop everything: set the
+# variable to off, or Actions → Update page branches → "…" → Disable workflow.
 #
 # WHY pull_request_target: GitHub does not run pull_request workflows for a PR with a merge conflict,
 # the exact case this is for. pull_request_target runs main's copy of this file and of the scripts.
-# The PR's code runs only in `verify`, which has a read-only token, no stored credentials and no
-# shared npm cache. `publish` runs only git and main's scripts.
 #
 # WHY publish STARTS pr-checks.yml ITSELF: a push made with GITHUB_TOKEN starts no workflow (GitHub's
 # loop guard, which is also what keeps this from ever triggering itself), so the merge commit would
-# get no lint/typecheck/test/build results. workflow_dispatch is the documented exception, and its
-# results attach to the commit, so they show on the PR (as they did for #447). publish waits until
-# lint, typecheck, test and build exist on the new commit, and says so on the PR if they do not.
+# get no lint/typecheck/test/build results. workflow_dispatch is the documented exception. publish
+# then finds the pr-checks run whose commit is the pushed commit and waits for its four jobs.
 #
 # LIMITATION: GITHUB_TOKEN may not push a commit that changes .github/workflows, so a branch that
 # started before main changed a workflow file gets a "needs one update by hand" report. That includes
@@ -53,7 +66,7 @@ on:
     branches: [main]
   pull_request_target:
     branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, unlabeled]
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -121,8 +134,9 @@ jobs:
     if: needs.plan.outputs.has_candidates == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    permissions:
-      contents: read
+    # The PR's code runs in this job, so its token has no scopes at all, it references no secret, and
+    # the code is fetched without any credential.
+    permissions: {}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -130,33 +144,35 @@ jobs:
         pr: ${{ fromJSON(needs.plan.outputs.candidates) }}
     env:
       PR_JSON: ${{ toJSON(matrix.pr) }}
+      MAIN_SHA: ${{ matrix.pr.main }}
     steps:
-      - name: Check out main (no stored credentials; the PR's code runs in this job)
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: false
+      - name: Fetch main and the branches anonymously
+        id: fetch
+        run: |
+          git init --quiet .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --quiet --no-tags origin "+refs/heads/*:refs/remotes/origin/*"
+          git checkout --quiet --detach "$MAIN_SHA"
       # No npm cache on purpose: a cache written while the PR's code runs must not reach other workflows.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Recreate the planned merge (tools copied from main first)
+      - name: Recreate the planned merge commit
         id: merge
         run: node scripts/ci/update-page-branches.mjs prepare
       - name: Install dependencies
         id: install
         run: npm ci
-      - name: Product integrity (merge base, branch, main and merged catalogue)
+      - name: Product integrity
         id: integrity
         run: node "$RUNNER_TEMP/page-branch-tools/scripts/ci/update-page-branches.mjs" integrity
-      - name: Lint (no new ESLint errors)
+      - name: Lint
         id: lint
         run: npm run lint:ratchet
       - name: Typecheck
         id: typecheck
         run: npm run typecheck
-      - name: Tests (unit, robots, product families and variants, SEO static audit)
+      - name: Tests
         id: test
         run: |
           npm test
@@ -185,7 +201,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: read
+      contents: read # read main's ref and the pushed-commit details
+      pull-requests: read # recheck each PR and its labels
+      actions: read # GitHub's record of the verify jobs
     steps:
       - uses: actions/checkout@v4
         with:
@@ -201,8 +219,9 @@ jobs:
           pattern: verify-*
           path: ${{ runner.temp }}/verify-results
           merge-multiple: true
-      - name: Report (dry run, nothing is pushed or posted)
+      - name: Report (dry run, GET requests only; nothing is pushed, started or posted)
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MODE: dry-run
           CANDIDATES: ${{ needs.plan.outputs.candidates }}
           REPORTS: ${{ needs.plan.outputs.reports }}
@@ -214,12 +233,11 @@ jobs:
     needs: [plan, verify]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.mode == 'live'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75 # up to 45 minutes of it waiting for the PR checks of the pushed commits
     permissions:
-      contents: write # push the verified merge to the PR branch (never main: see skipReason)
+      contents: write # push the verified commit to the PR branch (never main: see skipReason)
       pull-requests: write # the one comment per PR
-      actions: write # start pr-checks.yml on the new commit
-      checks: read # confirm lint, typecheck, test and build started
+      actions: write # start pr-checks.yml on the new commit, read the verify jobs and the checks' run
     steps:
       - uses: actions/checkout@v4
         with:
@@ -234,7 +252,7 @@ jobs:
           pattern: verify-*
           path: ${{ runner.temp }}/verify-results
           merge-multiple: true
-      - name: Push verified merges, start their checks, comment
+      - name: Push verified commits, confirm them, run and follow their checks, comment
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MODE: live

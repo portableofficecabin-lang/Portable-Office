@@ -5,29 +5,37 @@
  * Why: every new product page appends its records at the END of the same catalogue files, so when one
  * page PR merges, every other open page PR shows "This branch has conflicts that must be resolved"
  * although the answer is always "keep both" (scripts/merge-main-append.mjs). This finishes that merge
- * automatically, but only when every safeguard in scripts/ci/page-branch-rules.mjs passes, and only
- * after the merged result has passed the product-integrity check, lint, typecheck, tests and a
- * production build. Anything else gets a "needs one update by hand" comment and nothing is pushed.
+ * automatically, but only for PRs the owner labelled auto-update-approved, only when every safeguard in
+ * scripts/ci/page-branch-rules.mjs passes, and only after the merged result passed the
+ * product-integrity check, lint, typecheck, tests and a production build. Anything else gets a "needs
+ * one update by hand" comment and nothing is pushed.
  *
  *   plan       (read-only)  which open PRs conflict with main, and may each be updated automatically?
- *                           Writes the candidates and the reports to $GITHUB_OUTPUT.
- *   prepare    (read-only)  copy the tools from main, then recreate one candidate's merge and check it
- *                           is exactly the planned tree (env PR_JSON).
- *   integrity  (read-only)  catalogue snapshots of the merge base, the branch, main and the merged result,
+ *                           Builds each candidate's merge commit (deterministic: fixed identity, fixed
+ *                           timestamp) and writes the candidates and the reports to $GITHUB_OUTPUT.
+ *   prepare    (verify job, no token scopes)  copy the tools from main, recreate one candidate's merge
+ *                           commit, require the SAME commit id as plan, and check it out (env PR_JSON).
+ *   integrity  (verify job)  catalogue snapshots of the merge base, the branch, main and the merged result,
  *                           compared by compareSnapshots() (run after npm ci).
- *   record     (read-only)  write the candidate's verification result for publish (env STEPS_JSON).
- *   publish    live: push each verified merge to its PR branch (fast-forward only), start pr-checks.yml
- *              on it, confirm the checks started, and upsert ONE comment per PR. dry-run: report only.
+ *   record     (verify job)  write the candidate's verification result for publish (env STEPS_JSON).
+ *   publish    live: for each verified PR, confirm GitHub's own record of its verify job, rebuild the
+ *              merge commit (it must be the verified commit id), recheck the PR, its labels, main and the
+ *              branch immediately before pushing, push (fast-forward only), confirm on GitHub that the
+ *              branch now holds exactly that commit, start pr-checks.yml, follow those checks ON THAT
+ *              COMMIT to the end, and upsert ONE comment per PR. dry-run: the same reads and rechecks,
+ *              GET only: nothing is pushed, started or posted.
  *
  * It never merges or approves a PR, never pushes to main, never force-pushes, never pushes a partial
- * merge, and never runs code from a PR branch in a step that holds a write token (publish only runs git
- * and main's copy of these scripts; the PR's code runs only in the read-only verify job).
+ * merge, never retries a push GitHub refused, never writes a commit status or check run, and never runs
+ * code from a PR branch in a job that holds a token with any scope (the PR's code runs only in the verify
+ * job, which has none).
  *
- * Environment (GitHub Actions sets the first two): GITHUB_TOKEN, GITHUB_REPOSITORY, EVENT_NAME,
- * MODE_VALUE (the PAGE_BRANCH_AUTO_UPDATE variable), DRY_RUN_INPUT, ONLY_PR, MODE, CANDIDATES,
- * REPORTS, RESULTS_DIR, TOOLS_DIR (default $RUNNER_TEMP/page-branch-tools), BASE_REF (default
- * origin/main). Local testing: PRS_JSON=<file> reads the PR list from a file and makes every step
- * offline (no API call, nothing pushed).
+ * Environment (GitHub Actions sets the first four): GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID,
+ * GITHUB_ACTIONS, EVENT_NAME, MODE_VALUE (the PAGE_BRANCH_AUTO_UPDATE variable), DRY_RUN_INPUT, ONLY_PR,
+ * MODE, CANDIDATES, REPORTS, RESULTS_DIR, TOOLS_DIR (default $RUNNER_TEMP/page-branch-tools), BASE_REF
+ * (default origin/main), CHECKS_START_SECONDS (600), CHECKS_FINISH_SECONDS (2700), POLL_SECONDS (30),
+ * PR_HEAD_WAIT_SECONDS (90). Local testing: PRS_JSON=<file> reads the PR list from a file and makes
+ * every step offline (no API call, nothing pushed).
  */
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -37,8 +45,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import * as R from "./page-branch-rules.mjs";
 
 const env = process.env;
+const COMMAND = process.argv[2];
 const REPO = env.GITHUB_REPOSITORY ?? "";
 const TOKEN = env.GITHUB_TOKEN ?? "";
+const RUN_ID = env.GITHUB_RUN_ID ?? "";
 const OFFLINE = Boolean(env.PRS_JSON);
 const BASE_REF = env.BASE_REF || "origin/main";
 const TOOLS = env.TOOLS_DIR || path.join(env.RUNNER_TEMP || os.tmpdir(), "page-branch-tools");
@@ -46,7 +56,7 @@ const WORK = env.RUNNER_TEMP || os.tmpdir();
 const CHECKS_WORKFLOW = "pr-checks.yml";
 const DETAIL_SERVER = "src/views/ProductDetailServer.tsx";
 const COMMERCE = "src/data/productCommerce.ts";
-const BOT = ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"];
+const BOT = ["-c", `user.name=${R.MERGE_IDENTITY.name}`, "-c", `user.email=${R.MERGE_IDENTITY.email}`];
 const TOOL_FILES = [
   "scripts/merge-main-append.mjs",
   "scripts/asset-stub-register.mjs",
@@ -59,27 +69,32 @@ const TOOL_FILES = [
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 256 << 20, stdio: ["ignore", "pipe", "pipe"] });
 const tryGit = (...args) => {
   const r = spawnSync("git", args, { encoding: "utf8", maxBuffer: 256 << 20 });
-  return { ok: r.status === 0, out: `${r.stdout ?? ""}${r.stderr ?? ""}`.trim() };
+  return { ok: r.status === 0, out: `${r.stdout ?? ""}${r.stderr ?? ""}`.trim(), stdout: (r.stdout ?? "").trim() };
 };
 const lines = (s) => s.split("\n").map((l) => l.trim()).filter(Boolean);
 const short = (sha) => String(sha).slice(0, 8);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const readJson = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : fallback);
+const seconds = (name, fallback) => Number(env[name] || fallback) * 1000;
 
 function setOutput(name, value) {
   const text = typeof value === "string" ? value : JSON.stringify(value);
   if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `${name}<<__EOF__\n${text}\n__EOF__\n`);
   else console.log(`[output] ${name}=${text}`);
 }
+/** The run's summary page, and the same text as one notice annotation (readable through the API later). */
 function summary(markdown) {
   console.log(`\n${markdown}`);
   if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, `${markdown}\n`);
+  if (env.GITHUB_ACTIONS === "true") console.log(`::notice title=Update page branches::${markdown.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A")}`);
 }
 const table = (rows) =>
   ["| PR | Branch | Result | Detail |", "|---|---|---|---|", ...rows.map((r) => `| #${r[0]} | \`${r[1]}\` | ${r[2]} | ${String(r[3] ?? "").replace(/\|/g, "\\|").replace(/\n/g, "<br>")} |`)].join("\n");
 
 async function api(method, route, body) {
   if (OFFLINE) throw new Error(`offline: ${method} ${route}`);
+  // Only a live publish ever writes. A plan or a dry run is GET-only, whatever the code below asks for.
+  if (method !== "GET" && !(COMMAND === "publish" && env.MODE === "live")) throw new Error(`refused ${method} ${route}: only a live publish may write`);
   const res = await fetch(`https://api.github.com${route}`, {
     method,
     headers: {
@@ -102,10 +117,11 @@ async function pages(route) {
   }
 }
 const openPullRequests = () => (OFFLINE ? readJson(env.PRS_JSON, []) : pages(`/repos/${REPO}/pulls?state=open&base=${R.BASE_BRANCH}`));
+const getPr = (number) => api("GET", `/repos/${REPO}/pulls/${number}`);
 async function botComment(number) {
   if (OFFLINE) return undefined;
   const comments = await pages(`/repos/${REPO}/issues/${number}/comments`);
-  return comments.filter((c) => c.user?.login === "github-actions[bot]" && String(c.body ?? "").startsWith(R.MARKER_PREFIX)).pop();
+  return comments.filter((c) => c.user?.login === R.MERGE_IDENTITY.name && String(c.body ?? "").startsWith(R.MARKER_PREFIX)).pop();
 }
 async function upsertComment(number, body) {
   const mine = await botComment(number);
@@ -113,6 +129,12 @@ async function upsertComment(number, body) {
   if (mine) await api("PATCH", `/repos/${REPO}/issues/comments/${mine.id}`, { body });
   else await api("POST", `/repos/${REPO}/issues/${number}/comments`, { body });
   return mine ? "edited" : "posted";
+}
+/** The branch's commit on GitHub, asked of git itself (not the API): null = no such branch, undefined = could not ask. */
+function remoteSha(ref) {
+  const r = tryGit("ls-remote", "origin", `refs/heads/${ref}`);
+  if (!r.ok) return undefined;
+  return r.stdout.split(/\s+/)[0] || null;
 }
 
 function copyTools() {
@@ -122,7 +144,7 @@ function copyTools() {
   }
 }
 
-/** Recreate the merge of main into a branch head in the current checkout, resolved by main's merge tool. */
+/** Recreate the merge of main into a branch head, resolved by main's merge tool. Leaves the checkout at the branch head. */
 function recreateMerge(head, main) {
   if (!tryGit("cat-file", "-e", `${head}^{commit}`).ok) return { ok: false, kind: "moved", reasons: ["the branch head is not available (moved or deleted)"] };
   git("checkout", "--quiet", "--force", "--detach", head);
@@ -141,18 +163,29 @@ function recreateMerge(head, main) {
     const reasons = manual.length ? manual : unresolved.length ? unresolved.map((f) => `${f}: not resolved`) : ["conflict markers left in the result"];
     return { ok: false, kind: "needs-person", conflicted, reasons: reasons.map((r) => (/both sides/.test(r) ? r : `${r}: both sides changed the same existing lines`)) };
   }
-  return { ok: true, conflicted, tree: git("write-tree").trim() };
+  const tree = git("write-tree").trim();
+  tryGit("merge", "--abort"); // the tree is stored; mergeCommit() builds the commit from it
+  return { ok: true, conflicted, tree };
 }
 
-const commitMessage = (ref, main, conflicted) =>
-  [
-    `Merge main (${short(main)}) into ${ref}: keep both pages' entries`,
-    "",
-    "Automatic update by .github/workflows/update-page-branches.yml. main and this branch had both",
-    `added catalogue entries at the same places in: ${conflicted.join(", ")}.`,
-    "scripts/merge-main-append.mjs kept both, main's first. Before this was pushed, the merged result",
-    "passed the product-integrity check, lint, typecheck, tests and a production build.",
-  ].join("\n");
+/**
+ * The merge commit, built deterministically: same tree, same parents (branch head, then main), same
+ * identity, same timestamp (fixed by plan) and same message give the same commit id on every machine.
+ * That is how plan, verify and publish prove they hold one and the same commit.
+ */
+function mergeCommit(c, tree, conflicted) {
+  const date = `@${Number(c.stamp)} +0000`;
+  const identity = {
+    GIT_AUTHOR_NAME: R.MERGE_IDENTITY.name,
+    GIT_AUTHOR_EMAIL: R.MERGE_IDENTITY.email,
+    GIT_AUTHOR_DATE: date,
+    GIT_COMMITTER_NAME: R.MERGE_IDENTITY.name,
+    GIT_COMMITTER_EMAIL: R.MERGE_IDENTITY.email,
+    GIT_COMMITTER_DATE: date,
+  };
+  const message = R.mergeCommitMessage({ ref: c.ref, main: c.main, conflicted });
+  return execFileSync("git", ["commit-tree", tree, "-p", c.head, "-p", c.main, "-F", "-"], { input: message, encoding: "utf8", env: { ...env, ...identity } }).trim();
+}
 
 // ------------------------------------------------------------------------------------------------ plan
 async function plan() {
@@ -170,6 +203,7 @@ async function plan() {
   if (!OFFLINE) tryGit("fetch", "--quiet", "--no-tags", "origin", "+refs/heads/*:refs/remotes/origin/*");
   const main = git("rev-parse", "--verify", `${BASE_REF}^{commit}`).trim();
   const onlyPr = env.ONLY_PR ? Number(env.ONLY_PR) : 0;
+  const stamp = Math.floor(Date.now() / 1000); // the merge commits' timestamp, fixed here for verify and publish
   const candidates = [];
   const reports = [];
   const rows = [];
@@ -177,7 +211,7 @@ async function plan() {
   for (const pr of await openPullRequests()) {
     const skip = R.skipReason(pr, { onlyPr });
     if (skip) {
-      if (!(onlyPr && pr.number !== onlyPr)) rows.push([pr.number, pr.head?.ref ?? "?", "skipped", skip]);
+      if (!onlyPr || pr.number === onlyPr) rows.push([pr.number, pr.head?.ref ?? "?", "skipped", skip]);
       continue;
     }
     const { ref, sha: head } = pr.head;
@@ -200,7 +234,6 @@ async function plan() {
 
     const base = git("merge-base", main, head).trim();
     const trial = recreateMerge(head, main);
-    if (trial.ok) tryGit("merge", "--abort");
     if (!trial.ok && trial.kind === "no-conflict") {
       rows.push([pr.number, ref, "no conflict", "GitHub can merge it as it is"]);
       continue;
@@ -226,8 +259,10 @@ async function plan() {
     } else if (candidates.length >= R.MAX_CANDIDATES) {
       rows.push([pr.number, ref, "waits", `more than ${R.MAX_CANDIDATES} PRs to verify: the next run takes it`]);
     } else {
-      candidates.push({ number: pr.number, ref, head, main, base, tree: trial.tree, conflicted: trial.conflicted });
-      rows.push([pr.number, ref, "to verify", `resolves ${trial.conflicted.length} file(s): ${trial.conflicted.join(", ")}`]);
+      const c = { number: pr.number, ref, head, main, base, tree: trial.tree, stamp, conflicted: trial.conflicted };
+      c.commit = mergeCommit(c, trial.tree, trial.conflicted);
+      candidates.push(c);
+      rows.push([pr.number, ref, "to verify", `merge commit ${short(c.commit)} resolves ${trial.conflicted.length} file(s): ${trial.conflicted.join(", ")}`]);
     }
   }
   git("checkout", "--quiet", "--force", "--detach", START);
@@ -241,8 +276,10 @@ function prepare() {
   const rec = recreateMerge(c.head, c.main);
   if (!rec.ok) throw new Error(`the merge could not be recreated: ${rec.kind} ${(rec.reasons ?? []).join("; ")}`);
   if (rec.tree !== c.tree) throw new Error(`the recreated merge ${rec.tree} is not the planned tree ${c.tree}`);
-  git(...BOT, "commit", "--quiet", "-m", commitMessage(c.ref, c.main, rec.conflicted));
-  console.log(`#${c.number}: merged ${short(c.head)} + main ${short(c.main)} -> tree ${short(rec.tree)} (as planned)`);
+  const commit = mergeCommit(c, rec.tree, rec.conflicted);
+  if (commit !== c.commit) throw new Error(`the recreated merge commit ${commit} is not the planned commit ${c.commit}`);
+  git("checkout", "--quiet", "--force", "--detach", commit);
+  console.log(`#${c.number}: ${short(c.head)} + main ${short(c.main)} -> commit ${short(commit)}, tree ${short(rec.tree)} (exactly as planned); every check below runs on this commit`);
 }
 
 // ------------------------------------------------------------------------------------------- integrity
@@ -287,25 +324,17 @@ function integrity() {
 }
 
 // ---------------------------------------------------------------------------------------------- record
-const STEP_NAMES = {
-  merge: "recreating the merge",
-  install: "npm ci",
-  integrity: "the product-integrity check",
-  lint: "lint",
-  typecheck: "typecheck",
-  test: "tests",
-  build: "the production build",
-};
 function record() {
   const c = JSON.parse(env.PR_JSON);
   const steps = JSON.parse(env.STEPS_JSON || "{}");
-  const ids = Object.keys(STEP_NAMES);
-  const failed = ids.filter((id) => steps[id]?.outcome === "failure").map((id) => STEP_NAMES[id]);
-  const notRun = ids.filter((id) => !["success", "failure"].includes(steps[id]?.outcome));
-  if (!failed.length && notRun.length) failed.push(`${STEP_NAMES[notRun[0]]} (the verification did not run to the end)`);
+  const failed = R.VERIFY_STEPS.filter((s) => steps[s.id]?.outcome === "failure").map((s) => s.what);
+  const notRun = R.VERIFY_STEPS.filter((s) => !["success", "failure"].includes(steps[s.id]?.outcome));
+  if (!failed.length && notRun.length) failed.push(`${notRun[0].what} (the verification did not run to the end)`);
   else if (failed.length && notRun.length) failed[failed.length - 1] += " (the checks after it did not run)";
+  const commit = tryGit("rev-parse", "HEAD").stdout;
+  if (!failed.length && commit !== c.commit) failed.push(`running on the planned commit (the checkout is ${short(commit)}, not ${short(c.commit)})`);
   const integrityProblems = readJson(path.join(WORK, "integrity.json"), { problems: [] }).problems;
-  const result = { number: c.number, head: c.head, main: c.main, tree: c.tree, ok: failed.length === 0, failed, integrity: integrityProblems };
+  const result = { number: c.number, head: c.head, main: c.main, tree: c.tree, commit, ok: failed.length === 0, failed, integrity: integrityProblems };
   const out = path.join(WORK, "verify-result", `verify-${c.number}.json`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify(result));
@@ -323,18 +352,26 @@ const HAND_UPDATE = [
   "then resolve anything it lists as MANUAL, run the checks, commit the merge and push.",
 ].join("\n");
 
+const PUSHED_KINDS = ["pushed", "checks-running", "checks-failed", "checks-not-started", "push-unconfirmed"];
+
 function commentBody(kind, d) {
   const marker = R.stateMarker({ head: d.head, main: d.main, result: kind });
   const files = (list) => list.map((f) => `\`${f}\``).join(", ");
-  if (kind === "pushed" || kind === "checks-not-started") {
+  if (PUSHED_KINDS.includes(kind)) {
+    const status = {
+      pushed: `The PR checks (lint, typecheck, test, build) ran on \`${short(d.merged)}\` itself and passed.`,
+      "checks-running": `The PR checks started on \`${short(d.merged)}\` itself and were still running when this update finished: wait for them to pass before merging.`,
+      "checks-failed": `**The PR checks failed on \`${short(d.merged)}\`** (${d.checks?.detail ?? "see the PR checks"}). Do not merge until they pass.`,
+      "checks-not-started": `**The PR checks did not start on \`${short(d.merged)}\`.** Start them from Actions → PR checks → Run workflow, branch \`${d.ref}\`, and wait for them to pass before merging.`,
+      "push-unconfirmed": `**GitHub could not confirm the pushed commit:** ${(d.confirm ?? []).join("; ")}. Check this branch before merging.`,
+    }[kind];
     return [
       marker,
       `**Updated from main automatically.** Main (\`${short(d.main)}\`) and this branch had both added catalogue entries at the same places in ${files(d.conflicted)}. Both were kept, main's first.`,
-      "Before anything was pushed, the merged result passed the product-integrity check (no product, SKU, URL slug, price, image or content entry of main or of this branch lost, changed or duplicated; cart, checkout and Merchant feed unchanged), lint, typecheck, tests and a production build.",
-      `Pushed \`${short(d.merged)}\`. Nothing else in this branch changed.`,
-      kind === "pushed"
-        ? "The PR checks have started on the new commit: wait for them to pass before merging."
-        : `**The PR checks did not start on the new commit.** Start them from Actions → PR checks → Run workflow, branch \`${d.ref}\`, and wait for them to pass before merging.`,
+      "Before anything was pushed, this exact commit passed the product-integrity check (no product, SKU, URL slug, price, image or content entry of main or of this branch lost, changed or duplicated; cart, checkout and Merchant feed unchanged), lint, typecheck, tests and a production build.",
+      `Pushed \`${short(d.merged)}\` (a fast-forward of \`${short(d.head)}\`; nothing else in this branch changed).${kind === "push-unconfirmed" ? "" : " GitHub confirms the branch now holds exactly that commit."}`,
+      status,
+      "This update does not approve or merge the PR.",
     ].join("\n\n");
   }
   const intro =
@@ -346,21 +383,70 @@ function commentBody(kind, d) {
   return [marker, intro, reasons.join("\n"), "Nothing was pushed.", HAND_UPDATE].filter(Boolean).join("\n\n");
 }
 
-async function checksStarted(sha, deadline) {
-  while (Date.now() < deadline) {
-    try {
-      const { check_runs: runs = [] } = await api("GET", `/repos/${REPO}/commits/${sha}/check-runs?per_page=100`);
-      if (R.REQUIRED_CHECKS.every((name) => runs.some((r) => r.name === name))) return true;
-    } catch (e) {
-      console.warn(String(e.message ?? e));
+/** Immediately before a push: the PR, its labels, main and the branch must all be exactly as verified. Returns why not, or null. */
+async function recheck(c) {
+  const pr = await getPr(c.number);
+  const skip = R.skipReason(pr);
+  if (skip) return skip;
+  if (pr.head?.sha !== c.head) return `the branch has new commits (${short(pr.head?.sha)})`;
+  const mainNow = (await api("GET", `/repos/${REPO}/git/ref/heads/${R.BASE_BRANCH}`))?.object?.sha;
+  if (mainNow !== c.main) return `main moved to ${short(mainNow)} since verification (the run that change starts looks again)`;
+  const branchNow = remoteSha(c.ref);
+  if (branchNow !== c.head) return `git sees the branch at ${branchNow ? short(branchNow) : branchNow === null ? "nothing (deleted)" : "an unknown commit"}, not ${short(c.head)}`;
+  return null;
+}
+
+/** After a push: GitHub must hold exactly the verified commit on the branch and as the PR head. Returns the problems. */
+async function confirmPublished(c, commit) {
+  const problems = [];
+  const branchNow = remoteSha(c.ref);
+  if (branchNow !== commit) problems.push(`git sees the branch at ${branchNow ? short(branchNow) : "an unknown commit"}, not ${short(commit)}`);
+  problems.push(...R.checkPublishedCommit(await api("GET", `/repos/${REPO}/git/commits/${commit}`), { sha: commit, tree: c.tree, head: c.head, main: c.main }));
+  const until = Date.now() + seconds("PR_HEAD_WAIT_SECONDS", 90);
+  for (;;) {
+    const pr = await getPr(c.number);
+    if (pr.head?.sha === commit) break;
+    if (Date.now() >= until) {
+      problems.push(`the PR shows head ${short(pr.head?.sha)}, not ${short(commit)}`);
+      break;
     }
-    await sleep(Math.min(15_000, Math.max(1_000, deadline - Date.now())));
+    await sleep(Math.min(seconds("POLL_SECONDS", 30), 10_000));
   }
-  return false;
+  return problems;
+}
+
+/** Follow the pr-checks.yml run of each pushed commit (that commit, nothing else) until it ends or time runs out. */
+async function followChecks(pushedList) {
+  const start = Date.now();
+  for (const p of pushedList) {
+    if (!p.dispatched) p.checks = { state: "not-started", detail: p.dispatchError ? `the PR checks could not be started: ${p.dispatchError}` : "the PR checks were not started, because the branch does not hold the pushed commit" };
+  }
+  while (pushedList.some((p) => !p.checks)) {
+    for (const p of pushedList.filter((x) => !x.checks)) {
+      try {
+        if (!p.run) {
+          const { workflow_runs: runs = [] } = await api("GET", `/repos/${REPO}/actions/workflows/${CHECKS_WORKFLOW}/runs?event=workflow_dispatch&head_sha=${p.merged}&per_page=20`);
+          p.run = runs.filter((r) => r.head_sha === p.merged).sort((a, b) => b.id - a.id)[0];
+        } else p.run = await api("GET", `/repos/${REPO}/actions/runs/${p.run.id}`);
+        if (p.run?.status === "completed") {
+          const { jobs = [] } = await api("GET", `/repos/${REPO}/actions/runs/${p.run.id}/jobs?filter=latest&per_page=100`);
+          const state = R.checksState(p.run, jobs, p.merged);
+          if (state.state !== "running") p.checks = state; // "running" here = jobs not listed yet: ask again
+        }
+      } catch (e) {
+        console.warn(String(e.message ?? e));
+      }
+      const waited = Date.now() - start;
+      if (!p.checks && !p.run && waited >= seconds("CHECKS_START_SECONDS", 600)) p.checks = { state: "not-started", detail: "no PR-checks run for this commit" };
+      if (!p.checks && waited >= seconds("CHECKS_FINISH_SECONDS", 2700)) p.checks = { state: "running", detail: `still running after ${Math.round(waited / 60000)} min` };
+    }
+    if (pushedList.some((p) => !p.checks)) await sleep(seconds("POLL_SECONDS", 30));
+  }
 }
 
 async function publish() {
   const live = env.MODE === "live" && !OFFLINE;
+  const canRead = !OFFLINE && Boolean(TOKEN && REPO);
   const candidates = JSON.parse(env.CANDIDATES || "[]");
   const reports = JSON.parse(env.REPORTS || "[]");
   const results = {};
@@ -374,12 +460,16 @@ async function publish() {
   const rows = [];
   const comments = []; // [number, kind, details]
   const pushed = [];
+  let verifyJobs = null;
+  if (candidates.length && canRead && RUN_ID) verifyJobs = (await api("GET", `/repos/${REPO}/actions/runs/${RUN_ID}/jobs?filter=latest&per_page=100`)).jobs ?? [];
+  if (live && candidates.length && !verifyJobs) throw new Error("a live publish needs GITHUB_RUN_ID to read GitHub's record of the verify jobs");
 
   for (const r of reports) {
     rows.push([r.number, r.ref, "needs a person", r.reasons.join("; ")]);
     comments.push([r.number, "needs-person", r]);
   }
   for (const c of candidates) {
+    // 1. The verify job's own result.
     const v = results[c.number];
     if (!v || !v.ok) {
       const failed = v?.failed?.length ? v.failed : ["verification (no result was recorded)"];
@@ -388,51 +478,95 @@ async function publish() {
       comments.push([c.number, "verify-failed", d]);
       continue;
     }
-    if (v.head !== c.head || v.main !== c.main || v.tree !== c.tree) {
-      rows.push([c.number, c.ref, "error", "the verification result does not match the plan; nothing pushed"]);
+    if (v.head !== c.head || v.main !== c.main || v.tree !== c.tree || v.commit !== c.commit) {
+      rows.push([c.number, c.ref, "error", "the verification result is not for the planned commit; nothing pushed"]);
       continue;
     }
-    if (live) {
-      const pr = await api("GET", `/repos/${REPO}/pulls/${c.number}`);
-      const skip = R.skipReason(pr);
-      if (pr.state !== "open" || pr.head.sha !== c.head || skip) {
-        rows.push([c.number, c.ref, "skipped", `the PR changed since it was verified (${skip ?? (pr.state !== "open" ? pr.state : "new commits")}); the next run looks again`]);
+    // 2. GitHub's own record of that job must agree, step by step.
+    const checked = [];
+    if (verifyJobs) {
+      const jobProblems = R.checkVerifyJob(verifyJobs, c.number);
+      if (jobProblems.length) {
+        rows.push([c.number, c.ref, "error: verification not confirmed by GitHub", `${jobProblems.join("; ")}; nothing pushed`]);
+        comments.push([c.number, "verify-failed", { ...c, failed: ["GitHub's record of the verify job"], reasons: jobProblems }]);
         continue;
       }
-    }
+      checked.push("GitHub confirms every verify step succeeded");
+    } else checked.push("GitHub's record of the verify job not read here");
+    // 3. Rebuild the commit here: it must be the very commit that was verified.
     const rec = recreateMerge(c.head, c.main);
-    if (!rec.ok || rec.tree !== c.tree) {
-      if (rec.ok) tryGit("merge", "--abort");
-      rows.push([c.number, c.ref, "error", "the merge recreated here is not the verified one; nothing pushed"]);
+    const commit = rec.ok && rec.tree === c.tree ? mergeCommit(c, rec.tree, rec.conflicted) : null;
+    if (commit !== c.commit || commit !== v.commit) {
+      rows.push([c.number, c.ref, "error", `the commit rebuilt here (${commit ? short(commit) : rec.kind}) is not the verified commit ${short(c.commit)}; nothing pushed`]);
       continue;
     }
-    git(...BOT, "commit", "--quiet", "-m", commitMessage(c.ref, c.main, rec.conflicted));
-    const merged = git("rev-parse", "HEAD").trim();
+    checked.push(`rebuilt ${short(commit)} = the verified commit`);
+    // 4. Immediately before the push: the PR, its labels, main and the branch are still exactly as verified.
+    if (canRead) {
+      const why = await recheck(c);
+      if (why) {
+        rows.push([c.number, c.ref, "not pushed", `${why}; nothing changed`]);
+        continue;
+      }
+      checked.push("PR, labels, main and branch rechecked: unchanged");
+    } else checked.push("PR, main and branch not rechecked here (no token)");
     if (!live) {
-      rows.push([c.number, c.ref, "would push", `${short(merged)} (tree ${short(rec.tree)}, verified)`]);
+      rows.push([c.number, c.ref, "would push", `${short(commit)} (tree ${short(c.tree)}): ${checked.join("; ")}`]);
       continue;
     }
-    const push = tryGit("push", "--quiet", "origin", `${merged}:refs/heads/${c.ref}`);
+    // 5. Push: fast-forward only. A refusal (branch moved, branch protection, rules) is reported, never retried or bypassed.
+    const push = tryGit("push", "--quiet", "origin", `${commit}:refs/heads/${c.ref}`);
     if (!push.ok) {
-      const moved = /non-fast-forward|fetch first|rejected|stale/i.test(push.out);
-      rows.push([c.number, c.ref, moved ? "skipped" : "error", moved ? "the branch moved while it was being updated; the next run looks again" : `git push failed: ${lines(push.out).pop() ?? ""}`]);
+      const moved = /non-fast-forward|fetch first|stale info/i.test(push.out);
+      const GUARD = /protected branch|GH006|GH013|rule violation|ruleset|required status/i;
+      const said = lines(push.out).find((l) => GUARD.test(l));
+      const why = moved
+        ? "the branch moved during the update; nothing changed"
+        : said
+          ? `GitHub's branch protection or rules refused the push, and nothing was bypassed (${said.replace(/^(remote: )?(error: )?/, "")})`
+          : `git push failed: ${lines(push.out).pop() ?? ""}`;
+      rows.push([c.number, c.ref, moved ? "not pushed" : "error", why]);
       continue;
     }
-    await api("POST", `/repos/${REPO}/actions/workflows/${CHECKS_WORKFLOW}/dispatches`, { ref: c.ref });
-    pushed.push({ ...c, merged });
+    // 6. Confirm on GitHub that the branch now holds exactly the verified commit.
+    const p = { ...c, merged: commit, confirm: await confirmPublished(c, commit) };
+    // 7. Start the PR checks on it (a GITHUB_TOKEN push starts no workflow by itself).
+    if (remoteSha(c.ref) === commit) {
+      try {
+        await api("POST", `/repos/${REPO}/actions/workflows/${CHECKS_WORKFLOW}/dispatches`, { ref: c.ref });
+        p.dispatched = true;
+      } catch (e) {
+        p.dispatchError = String(e.message ?? e).split("\n")[0];
+      }
+    }
+    pushed.push(p);
   }
 
-  const deadline = Date.now() + Number(env.CHECKS_WAIT_SECONDS || 360) * 1000; // how long to wait for the checks to appear
+  // 8. Follow the PR checks of each pushed commit to the end.
+  await followChecks(pushed);
   for (const p of pushed) {
-    const started = await checksStarted(p.merged, deadline);
-    rows.push([p.number, p.ref, started ? "pushed, checks started" : "pushed, CHECKS DID NOT START", `${short(p.merged)}: ${p.conflicted.join(", ")}`]);
-    comments.push([p.number, started ? "pushed" : "checks-not-started", p]);
+    const kind = p.confirm.length ? "push-unconfirmed" : { passed: "pushed", running: "checks-running", failed: "checks-failed", "not-started": "checks-not-started" }[p.checks.state];
+    const result = {
+      pushed: "pushed; checks passed on it",
+      "checks-running": "pushed; checks still running",
+      "checks-failed": "pushed; CHECKS FAILED",
+      "checks-not-started": "pushed; CHECKS DID NOT START",
+      "push-unconfirmed": "pushed; NOT CONFIRMED",
+    }[kind];
+    rows.push([p.number, p.ref, result, `${short(p.merged)}: ${[...p.confirm, p.checks.detail].join("; ")}`]);
+    comments.push([p.number, kind, p]);
   }
 
   let failures = 0;
   if (live) {
     for (const [number, kind, d] of comments) {
       try {
+        // The opt-out label wins here too: a PR labelled no-auto-update meanwhile gets no comment.
+        const pr = await getPr(number);
+        if (pr.state !== "open" || R.skipReason(pr)?.startsWith(`labelled ${R.OPT_OUT_LABEL}`)) {
+          for (const row of rows) if (row[0] === number) row[2] += ` (no comment: ${pr.state !== "open" ? `PR ${pr.state}` : `labelled ${R.OPT_OUT_LABEL}`})`;
+          continue;
+        }
         const how = await upsertComment(number, commentBody(kind, d));
         for (const row of rows) if (row[0] === number) row[2] += ` (comment ${how})`;
       } catch (e) {
@@ -444,27 +578,26 @@ async function publish() {
     for (const [number, kind, d] of comments) console.log(`\n--- comment #${number} would get ---\n${commentBody(kind, { merged: "0000000000", ...d })}`);
   }
   git("checkout", "--quiet", "--force", "--detach", START);
-  summary(`### Update page branches: ${live ? "LIVE" : "dry run, nothing pushed or posted"}\n\n${rows.length ? table(rows) : "Nothing to do."}\n`);
-  if (failures || rows.some((r) => r[2] === "error" || r[2].includes("DID NOT START"))) process.exitCode = 1;
+  summary(`### Update page branches: ${live ? "LIVE" : "dry run: nothing pushed, started or posted"}\n\n${rows.length ? table(rows) : "Nothing to do."}\n`);
+  if (failures || rows.some((r) => /^error|FAILED|DID NOT START|NOT CONFIRMED/.test(r[2]))) process.exitCode = 1;
 }
 
 // ------------------------------------------------------------------------------------------------ main
 const ROOT = git("rev-parse", "--show-toplevel").trim();
 process.chdir(ROOT);
 const START = git("rev-parse", "HEAD").trim(); // plan and publish return here when done
-const command = process.argv[2];
-const needsApi = command === "plan" || (command === "publish" && env.MODE === "live");
+const needsApi = COMMAND === "plan" || (COMMAND === "publish" && env.MODE === "live");
 if (!OFFLINE && needsApi && (!REPO || !TOKEN)) {
   console.error("GITHUB_REPOSITORY and GITHUB_TOKEN are required (or PRS_JSON for an offline run).");
   process.exit(2);
 }
-if (["plan", "prepare", "publish"].includes(command) && lines(git("status", "--porcelain", "--untracked-files=no")).length) {
+if (["plan", "prepare", "publish"].includes(COMMAND) && lines(git("status", "--porcelain", "--untracked-files=no")).length) {
   console.error("The checkout has uncommitted changes: run this in a clean, disposable checkout.");
   process.exit(2);
 }
 const commands = { plan, prepare, integrity, record, publish };
-if (!commands[command]) {
+if (!commands[COMMAND]) {
   console.error(`usage: ${path.basename(fileURLToPath(import.meta.url))} ${Object.keys(commands).join(" | ")}`);
   process.exit(2);
 }
-await commands[command]();
+await commands[COMMAND]();
