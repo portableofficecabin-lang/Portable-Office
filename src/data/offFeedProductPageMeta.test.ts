@@ -35,7 +35,7 @@ const words = (s: string) =>
     .filter(Boolean)
     .map((w) => w.replace(/s$/, ""))
     .join(" ");
-const numbersIn = (s: string) => s.match(/\d+/g) ?? [];
+const numbersIn = (s: string): string[] => s.match(/\d+/g) ?? [];
 
 /** Every place with a city page of its own: its name before any comma ("Mettur, Salem" → "Mettur"). */
 const CITY_NAMES = [...new Set(CITY_PAGES.flatMap((p) => p.city.split(",")[0].split("–").map((s) => s.trim())))];
