@@ -334,11 +334,12 @@ export const productImageAltText: Record<string, string> = {
     "Overhead view of the house: the dark standing-seam metal roofs of the two modules with the lower sit-out roof between them, tiled steps at the front, and a gravel yard among palm trees",
   // Prefab Laundry Room Cabin (id 62, POC-PLR-2010): the owner's three views (2026-12-18) with the owner's
   // own alt text for them, word for word: the main exterior view, the front and the back. The copy's
-  // interior and floor-plan alts are not used, because those views were not supplied. No original of
-  // these views is on record, so the files are served exactly as the owner dropped them, with no source
-  // claimed either way. No visible label or caption (owner rule, 2026-12-15), so they are not in
-  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is
-  // said once, in the gallery note (productGalleryNotes).
+  // interior and floor-plan alts are not used, because those views were not supplied. The files are served
+  // exactly as the owner dropped them; their AI-generated originals (with content credentials) stay in the
+  // owner's private files. Nothing is written on or under any single picture (owner rule, 2026-12-15), so
+  // they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry, and the alts stay the
+  // owner's own. The owner's final corrections (2026-12-18) identify the views as design visualisations
+  // once, in the gallery note (productGalleryNotes), which also says what the price leaves out of them.
   "prefab-laundry-room-cabin-three-quarter.webp":
     "20 × 10 ft prefab laundry and linen room cabin with steel framework and insulated wall panels",
   "prefab-laundry-room-cabin-front.webp":
@@ -608,10 +609,14 @@ export const productGalleryNotes: Record<string, string> = {
     "Furniture, appliances, kitchen cabinets and the sit-out paving and steps shown are not part of the base price.",
   // Prefab Laundry Room Cabin (id 62): the views show two washing machines, a stainless-steel table and
   // folded linen. The standard price has machine connections only and a laminate folding counter (a
-  // stainless-steel counter is an optional extra). One sentence, a what-is-included fact, not an image
-  // label: the note matched to the pictures, which the owner chose on 2026-12-18.
+  // stainless-steel counter is an optional extra). The what-is-included sentence is the note matched to
+  // the pictures, which the owner chose on 2026-12-18. In the final corrections the same day the owner
+  // asked for the generated views to be identified as design visualisations in a separate gallery note,
+  // with nothing on the images, and chose this visible note over alt text: a page-specific exception to
+  // the no-label rule of 2026-12-15, like the hidden alts on the Courtyard House. All three views match
+  // AI-generated originals (content credentials kept in the owner's private files).
   "prefab-laundry-room-cabin":
-    "The washing machines, stainless-steel table and linen shown are not part of the standard cabin price.",
+    "These images are design visualisations of the cabin. The washing machines, stainless-steel table and linen shown are not part of the standard cabin price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */

@@ -27,6 +27,10 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * area", the included list says "Linen shelving area and racks", and the linen FAQ asks about the storage
  * area and offers the enclosed room as an option. The copy's price-section note about machines in the
  * pictures is replaced by the gallery note the owner chose (productGalleryNotes), so it is said once.
+ * Final corrections (owner, 2026-12-18): the open shelving stays the standard configuration, and the
+ * enclosed linen room is listed under "Optional accessories and customisations" (the copy's heading,
+ * extended) as well as in that FAQ. The door ("Wide steel door") and window count ("2 nos.") stay as the
+ * copy wrote them: the owner confirmed both.
  *
  * The copy's development notes ask for links to the Prefab Workers' Camp Package (id 50, still named
  * "Compact Workforce Site" on main), the Farm Stay Cottage (id 59) and the Resort Reception Cabin (id 61).
@@ -126,6 +130,7 @@ const OPTIONAL: readonly string[] = [
   "Geyser.",
   "Additional storage racks.",
   "Commercial laundry equipment connections.",
+  "Enclosed linen room with its own door, in place of the open shelving area.",
 ];
 const QUOTED_SEPARATELY: readonly string[] = [
   "Transportation.",
@@ -325,7 +330,7 @@ export const PrefabLaundryRoomCabinContent = () => {
             <BulletList items={INCLUDED} />
           </div>
           <div>
-            <h3 className={SUBHEADING}>Optional accessories</h3>
+            <h3 className={SUBHEADING}>Optional accessories and customisations</h3>
             <BulletList items={OPTIONAL} />
           </div>
           <div>

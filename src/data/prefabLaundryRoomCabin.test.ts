@@ -8,7 +8,7 @@ import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable }
 import { getProductSEO } from "./productSEO";
 import { getBestProductImage } from "./productImages";
 import { getImageAltText, getImageBadge, getImageLabel, getProductGalleryFit, getProductGalleryNote } from "./productImageCaptions";
-import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES } from "./productImageDisclosure";
+import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, visibleImageCaption } from "./productImageDisclosure";
 import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
@@ -46,7 +46,11 @@ import {
  *   - owner, 2026-12-18, "Note matched to pictures": one gallery note naming what the views show that the
  *     standard price does not include (washing machines, a stainless-steel table and linen);
  *   - the copy's gallery order (main exterior, front, back), with its own alt text; no interior view or
- *     floor plan was supplied, and no visible label (owner rule, 2026-12-15).
+ *     floor plan was supplied, and no visible label (owner rule, 2026-12-15);
+ *   - owner's final corrections, 2026-12-18: publish with the three views (an interior goes fourth once
+ *     supplied); nothing on the images, and the views identified as design visualisations in the gallery
+ *     note (a page-specific exception the owner chose); the enclosed linen room listed as an optional
+ *     customisation; the door ("Wide steel door") and windows ("2 nos.") kept as the copy wrote them.
  * Only the GST-inclusive price is published: the draft's "Proposed", the tax breakdown, the rate per
  * square foot and the competitor benchmark stay off the page.
  */
@@ -55,6 +59,8 @@ const ID = "62";
 const SKU = "POC-PLR-2010";
 const SLUG = "prefab-laundry-room-cabin";
 const NAME = "Prefab Laundry Room Cabin – 20 × 10 ft, with Linen Store";
+/** The enclosed linen room, offered as an optional customisation (owner's final corrections, 2026-12-18). */
+const ENCLOSED_OPTION = "Enclosed linen room with its own door, in place of the open shelving area.";
 
 /** The copy's gallery order: main exterior (front corner), front, back. */
 const GALLERY = [
@@ -274,7 +280,7 @@ describe("Prefab Laundry Room Cabin: the owner's copy below the gallery", () => 
       "Designed for wet-area operations",
       "Price and inclusions",
       "Included in the price",
-      "Optional accessories",
+      "Optional accessories and customisations",
       "Quoted separately",
       "Request a Site Quote",
       "Suitable applications",
@@ -312,7 +318,7 @@ describe("Prefab Laundry Room Cabin: the owner's copy below the gallery", () => 
     );
   });
 
-  it("matches the pictures: open linen shelving, with no enclosed linen room or separate door anywhere on the page", () => {
+  it("matches the pictures: open linen shelving as standard, with the enclosed linen room only as an option", () => {
     expect(PREFAB_LAUNDRY_LINEN_AREA).toEqual([
       "Dedicated 5 × 10 ft linen shelving area, open to the folding area.",
       "Four-tier slatted shelving on both walls.",
@@ -327,11 +333,14 @@ describe("Prefab Laundry Room Cabin: the owner's copy below the gallery", () => 
     const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value;
     expect(spec("Linen Storage")).toBe("5 × 10 ft open shelving area beside the folding counter");
     expect(spec("Configuration")).toBe("Washing area, folding and ironing area, and linen shelving");
-    // Everything a buyer reads, except the FAQ that offers enclosure as an option. (The meta keywords are
-    // search terms, not a description of the cabin, so they are not part of this check.)
+    // Owner's final corrections: the enclosed room is an optional customisation, never the standard build.
+    expect(PREFAB_LAUNDRY_INCLUSIONS.optional.at(-1)).toBe(ENCLOSED_OPTION);
+    expect(PREFAB_LAUNDRY_INCLUSIONS.included.join(" ")).not.toMatch(/enclosed/i);
+    // Everything a buyer reads, except the FAQ and the optional item that offer enclosure. (The meta
+    // keywords are search terms, not a description of the cabin, so they are not part of this check.)
     const seo = getProductSEO(ID, product.name);
     const pageText = [
-      ownSource.replace(linenFaq.a, ""),
+      ownSource.replace(linenFaq.a, "").replace(ENCLOSED_OPTION, ""),
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       `${seo.title} ${seo.h1} ${seo.description}`,
       getProductGalleryNote(SLUG) ?? "",
@@ -344,6 +353,9 @@ describe("Prefab Laundry Room Cabin: the owner's copy below the gallery", () => 
     expect(PREFAB_LAUNDRY_WET_AREA).toHaveLength(8);
     expect(PREFAB_LAUNDRY_WET_AREA[0]).toBe("Two washing machine bays.");
     expect(PREFAB_LAUNDRY_WET_AREA[7]).toBe("Wide steel entrance door for equipment movement.");
+    // Owner confirmed on 2026-12-18 (final corrections): keep the copy's door and window count as written.
+    const specValue = (label: string) => product.specifications.find((s) => s.label === label)?.value;
+    expect({ door: specValue("Main Door"), windows: specValue("Windows") }).toEqual({ door: "Wide steel door", windows: "2 nos." });
     expect(PREFAB_LAUNDRY_FOLDING_AREA).toEqual([
       "6 ft laminate folding counter.",
       "Counter height of approximately 36 inches.",
@@ -365,6 +377,7 @@ describe("Prefab Laundry Room Cabin: the owner's copy below the gallery", () => 
       "Geyser.",
       "Additional storage racks.",
       "Commercial laundry equipment connections.",
+      ENCLOSED_OPTION,
     ]);
     expect(PREFAB_LAUNDRY_INCLUSIONS.quotedSeparately).toEqual([
       "Transportation.",
@@ -428,7 +441,7 @@ describe("Prefab Laundry Room Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files as the owner dropped them, with no source claimed either way", () => {
+  it("serves the files as the owner dropped them, with no embedded metadata (the originals stay private)", () => {
     for (const src of GALLERY) {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
@@ -456,12 +469,26 @@ describe("Prefab Laundry Room Cabin: images", () => {
     }
   });
 
-  it("carries the one included-items note the owner chose, which is not an image label", () => {
+  it("identifies the views as design visualisations in a separate gallery note, shown in full, and keeps the included-items note", () => {
     const note = getProductGalleryNote(SLUG);
-    expect(note).toBe("The washing machines, stainless-steel table and linen shown are not part of the standard cabin price.");
-    expect(note).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|visuali[sz]ation/i);
-    // Said once: the price section does not repeat a note about the pictures.
-    expect(ownSource).not.toMatch(/shown in the (product )?images|illustrative/i);
+    expect(note).toBe(
+      "These images are design visualisations of the cabin. The washing machines, stainless-steel table and linen shown are not part of the standard cabin price.",
+    );
+    // The label filter keeps every word, so both sentences render under the gallery.
+    expect(visibleImageCaption(note)).toBe(note);
+    // Said once, in the note: no alt, label, badge or page text repeats it, and no other provenance word appears.
+    expect(note!.match(/visualisation/gi)).toHaveLength(1);
+    expect(note).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|generated/i);
+    expect(ownSource).not.toMatch(/visuali[sz]ation|shown in the (product )?images|illustrative/i);
+  });
+
+  it("shows the three views until an interior is supplied (owner, 2026-12-18: publish with three)", () => {
+    expect(GALLERY).toHaveLength(3);
+    expect(GALLERY.map((src) => basename(src))).toEqual([
+      "prefab-laundry-room-cabin-three-quarter.webp",
+      "prefab-laundry-room-cabin-front.webp",
+      "prefab-laundry-room-cabin-rear.webp",
+    ]);
   });
 });
 
