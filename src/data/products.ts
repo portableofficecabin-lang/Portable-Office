@@ -2848,6 +2848,99 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PREFAB LAUNDRY ROOM CABIN (owner's page copy and images, 2026-12-18). A 20 × 10 ft (200 sq ft)
+     * prefabricated laundry room with a wet area (two washer bays, a dryer bay and a utility sink), a
+     * folding and ironing area and a linen shelving area, for resorts, hostels, workforce accommodation
+     * and healthcare facilities. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed
+     * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner's copy shows ONE
+     * GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * The copy specified an enclosed linen room with its own door; the owner chose to match the pictures
+     * instead (2026-12-18), so the linen shelving is open to the folding area. Filed under Portable
+     * Cabins, so it joins Office & Site in the portable cabin range (portableCabinRange.ts), as the copy
+     * says. Id 62 and the SKU are the ones the copy sets; 59 and 61 are the Farm Stay Cottage and the
+     * Resort Reception Cabin, each on its own unmerged branch. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "62",
+    sku: "POC-PLR-2010",
+    name: "Prefab Laundry Room Cabin – 20 × 10 ft, with Linen Store",
+    slug: "prefab-laundry-room-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The first paragraph of the owner's introduction, word for word: the page's introduction beside the
+    // gallery. The other two paragraphs open the copy below the gallery (PrefabLaundryRoomCabinContent).
+    description:
+      "The 20 × 10 ft Prefab Laundry Room Cabin provides a dedicated space for washing, drying, folding, ironing and storing linen within a single 200 sq ft prefabricated structure.",
+    // The copy's category-table description, as a sentence. Shown on related-product tiles on other pages
+    // too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft prefab laundry room with washer connections, a dryer provision, a folding counter and dedicated linen shelving for hospitality and workforce facilities. Supplied on enquiry.",
+    // The owner's technical specification table, row for row, plus the layout from the copy's product
+    // details. No price. "Dimensions" in the first label: the page's "Size:" line shows the first row
+    // whose label names dimensions, size or floor area (ProductDetailServer sizeSpec). The two linen rows
+    // follow the pictures (owner, 2026-12-18): open shelving beside the folding counter, not a separate room.
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq ft" },
+      { label: "Configuration", value: "Washing area, folding and ironing area, and linen shelving" },
+      { label: "External Height", value: "9 ft 6 in" },
+      { label: "Internal Clear Height", value: "Approx. 8 ft 6 in" },
+      { label: "Structural Framework", value: "MS tubular steel frame" },
+      { label: "Steel Surface Finish", value: "Primer and enamel paint" },
+      { label: "Wall Panels", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Roof Panels", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Wet-area Wall Lining", value: "Washable PVC lining up to 4 ft" },
+      { label: "Flooring", value: "Steel tray with seamless anti-slip vinyl" },
+      { label: "Floor Drainage", value: "One floor drain" },
+      { label: "Main Door", value: "Wide steel door" },
+      { label: "Windows", value: "2 nos." },
+      { label: "Washing Machine Provisions", value: "2 nos." },
+      { label: "Dryer Provision", value: "1 no. with wall vent sleeve" },
+      { label: "Utility Sink", value: "1 no." },
+      { label: "Folding Counter", value: "6 ft laminate counter" },
+      { label: "Ironing Provision", value: "Electrical point and shelf" },
+      { label: "Hanging Rail", value: "Included" },
+      { label: "Linen Storage", value: "5 × 10 ft open shelving area beside the folding counter" },
+      { label: "Storage Shelving", value: "Four-tier slatted racks" },
+      { label: "Water Supply", value: "CPVC piping with isolation valves" },
+      { label: "Drainage", value: "75 mm PVC outlet" },
+      { label: "Geyser Provision", value: "25-litre geyser point" },
+      { label: "Electrical Distribution", value: "MCB distribution board with RCD protection" },
+      { label: "Machine Sockets", value: "3 nos., 16 A" },
+      { label: "General Sockets", value: "4 nos., 6 A" },
+      { label: "Lighting", value: "LED lights" },
+      { label: "Exhaust Fans", value: "2 nos." },
+      { label: "Foundation", value: "Concrete base or plinth blocks as per approved drawing" },
+    ],
+    // Drawn from the owner's copy only.
+    features: [
+      "20 × 10 ft cabin with 200 sq ft of floor area",
+      "Two washing machine bays with hot and cold water connections and individual isolation valves",
+      "One dryer bay with an external vent sleeve",
+      "Deep utility washing sink and floor drainage provision",
+      "6 ft laminate folding counter with an ironing point, shelf and hanging rail",
+      "5 × 10 ft linen shelving area with four-tier slatted racks",
+      "Steel floor tray with seamless anti-slip vinyl and washable PVC wall lining up to 4 ft in the wet area",
+      "Dedicated machine circuits with RCD protection and two exhaust fans",
+    ],
+    // The owner's three views (2026-12-18), in the copy's gallery order: the main exterior view (the front
+    // corner), the front straight on and the back. The copy also lists an interior view and a floor plan;
+    // neither was supplied. No original of these views is on record, so the files are served exactly as
+    // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+    // 2026-12-15); the alts are the owner's (productImageCaptions.ts). The views show washing machines, a
+    // stainless-steel table and linen that the standard price does not include, so the gallery carries the
+    // one included-items note the owner chose (productGalleryNotes). They are 16:9, so the gallery shows
+    // them whole ("contain").
+    images: [
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-front.webp",
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

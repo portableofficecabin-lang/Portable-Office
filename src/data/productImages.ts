@@ -157,6 +157,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "60": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
   "POC-PCH-2x3012": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
   "portable-courtyard-house": "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
+  // Prefab Laundry Room Cabin — the front corner, the copy's main exterior view (2026-12-18). Must stay
+  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "62": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  "POC-PLR-2010": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  "prefab-laundry-room-cabin": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",

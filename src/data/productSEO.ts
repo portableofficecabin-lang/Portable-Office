@@ -7,6 +7,9 @@ const DOOR_TO_DOOR = `${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max
 /** The Portable Courtyard House's display-only base price (id 60, enquiry-only), for its meta description below. */
 const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 
+/** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
+const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -472,6 +475,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "Two 30 × 12 ft modules with 720 sq ft of enclosed space and a covered sit-out. Includes living, kitchen, two bedrooms and a bathroom." +
       (COURTYARD_HOUSE_PRICE ? ` ${packagePriceInclGst(COURTYARD_HOUSE_PRICE)} incl. GST.` : ""),
     keywords: "portable courtyard house, two-module courtyard house, portable house with covered sit-out, 720 sq ft modular courtyard home, prefab courtyard house, modular courtyard house, courtyard house with two 30 x 12 ft modules, portable courtyard home with sit-out",
+  },
+  /* Prefab Laundry Room Cabin (id 62) — enquiry-only (owner's page copy, 2026-12-18). `title`, `h1` and
+   * `description` are the owner's meta title, H1 and meta description, word for word; the description's
+   * price is read from the same record as the price box and the price section (quoteOnlyPackagePrices.ts),
+   * so they can never differ, and the SKU is never fed and has no JSON-LD Offer. `keywords` are the copy's
+   * primary and secondary keywords: each names a laundry or linen room, the terms the copy reserves for
+   * this page, and none uses a term it reserves for another page (toilet, washroom, shower block, bathroom
+   * block, canteen, store container, tool store, workmen accommodation, labour camp, hostel cabin or the
+   * broad portable cabin terms; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
+   * byte-identical to productCommerce "62".feedTitle, which is what renders (no brand suffix). */
+  "62": {
+    title: "Prefab Laundry Room Cabin, 20 × 10 ft, with Linen Store",
+    h1: "Prefab Laundry Room Cabin – 20 × 10 ft, with Linen Store",
+    description:
+      "A 20 × 10 ft prefab laundry room with two washer connections, a dryer point, a folding counter and a shelved linen store." +
+      (LAUNDRY_ROOM_PRICE ? ` ${packagePriceInclGst(LAUNDRY_ROOM_PRICE)} incl. GST.` : ""),
+    keywords: "prefab laundry room cabin, portable laundry cabin, prefab laundry room, laundry and linen room, linen room cabin, resort laundry cabin, laundry cabin with washer connections, 20 x 10 ft laundry cabin, site laundry room for workers, modular laundry room, prefabricated linen storage room",
   },
 };
 
