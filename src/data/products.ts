@@ -2816,7 +2816,9 @@ export const products: Product[] = [
       { label: "Windows", value: "UPVC sliding windows with mesh" },
       { label: "Electrical", value: "Concealed wiring, MCB distribution board in each module, fan and light points" },
       { label: "Plumbing", value: "CPVC supply and PVC drainage for the kitchen and bathroom, with site connection points" },
-      { label: "Included Fit-out", value: "Kitchen counter and sink, bathroom sanitaryware and wardrobes in both bedrooms" },
+      // Base cabinets under the kitchen counter and a wardrobe in each bedroom are included; upper kitchen
+      // cabinets are not (owner, 2026-12-18).
+      { label: "Included Fit-out", value: "Kitchen counter with base cabinets and sink, bathroom sanitaryware and wardrobes in both bedrooms" },
       { label: "Foundation", value: "Site-prepared plinth blocks or a concrete base, coordinated using the foundation drawing" },
       { label: "Included in the Price", value: "Both fitted modules and the covered sit-out roof" },
       { label: "Quoted Separately", value: "Paving or decking, foundation work, freight and crane hire" },
@@ -2825,25 +2827,26 @@ export const products: Product[] = [
       "Two 30 × 12 ft modules with 720 sq ft of enclosed space",
       "Covered sit-out between the modules, typically 10–12 ft wide and open at both ends",
       "Living and dining area of approximately 18 × 12 ft, with a glazed door opening onto the sit-out",
-      "Kitchen of approximately 12 × 12 ft with a granite counter, sink, two-burner provision and exhaust fan",
+      "Kitchen of approximately 12 × 12 ft with a granite counter over base cabinets, sink, two-burner provision and exhaust fan",
       "Two bedrooms, each with a window and wardrobe",
       "Bathroom with a Western WC, wash basin, shower, geyser point and exhaust fan",
       "Mild-steel tubular frame with 50 mm PUF-insulated sandwich-panel walls and roof",
       "Concealed wiring with an MCB distribution board in each module",
     ],
-    // The owner's four views (2026-12-18), in the order dropped: the front corner, the living room and
-    // kitchen looking out to the sit-out, the front straight on and an overhead view of the roofs. The copy
-    // also lists a bedroom view and a floor plan; neither was supplied, so the alts describe the views
-    // that were. No original of these views is on record, so the files are served exactly as the owner
-    // dropped them, with no source claimed either way. No visible label or caption (owner rule,
-    // 2026-12-15); alts in productImageCaptions.ts. The views show furniture, appliances, kitchen cabinets
-    // and a paved sit-out with steps that the base price does not include, so the gallery carries one
-    // included-items note (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain").
+    // The owner's four views, in the owner's gallery order (corrections, 2026-12-18): the exterior
+    // perspective (front corner), the front view, the top view, then the living room and kitchen looking
+    // out to the sit-out. A bedroom interior goes after them once one is supplied; no bedroom view or floor
+    // plan has been supplied yet. The files are served exactly as the owner dropped them. They are design
+    // visualisations, and the owner chose to say so in each hidden alt text only ("Design visualisation of
+    // …", productImageCaptions.ts): no visible label, caption or tooltip wording (owner, 2026-12-18). The
+    // views show loose furniture, curtains, appliances, upper kitchen cabinets and a paved sit-out with steps
+    // that the base price does not include, so the gallery carries one included-items note
+    // (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain").
     images: [
       "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
-      "/images/products/portable-courtyard-house/portable-courtyard-house-living-kitchen.webp",
       "/images/products/portable-courtyard-house/portable-courtyard-house-front.webp",
       "/images/products/portable-courtyard-house/portable-courtyard-house-aerial.webp",
+      "/images/products/portable-courtyard-house/portable-courtyard-house-living-kitchen.webp",
     ],
     featured: false,
     inStock: true,

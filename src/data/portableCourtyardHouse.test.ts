@@ -8,7 +8,16 @@ import { categories, getProductById, getProductDetailPath, products } from "./pr
 import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable } from "./productCommerce";
 import { getProductSEO } from "./productSEO";
 import { getBestProductImage } from "./productImages";
-import { getImageAltText, getImageBadge, getImageLabel, getProductGalleryFit, getProductGalleryNote } from "./productImageCaptions";
+import {
+  DESIGN_VISUALISATION_ALT_PREFIX,
+  getImageAltText,
+  getImageBadge,
+  getImageLabel,
+  getProductGalleryFit,
+  getProductGalleryNote,
+  imageTitleFromAlt,
+  productImageAltText,
+} from "./productImageCaptions";
 import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, visibleImageCaption } from "./productImageDisclosure";
 import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
@@ -45,10 +54,14 @@ import {
  *   - the copy's ONE GST-inclusive base price, shown as page content only; the tax breakdown and the
  *     benchmark stay internal;
  *   - the owner's meta title and meta description, word for word (the description names the price);
- *   - "Fabrication takes place at our Bangalore yard" kept as written (owner, 2026-12-18);
- *   - the four views dropped, in that order, with alt text naming what each shows and no label; the copy
- *     also lists a bedroom view and a floor plan, which were not supplied;
- *   - one included-items gallery note, as the owner chose for each of the other new prefab homes.
+ *   - fabrication "at our factory near Hosur", the one manufacturing facility named across the site
+ *     (owner's correction, 2026-12-18);
+ *   - the four views in the owner's gallery order (exterior perspective, front view, top view, living room
+ *     and kitchen; a bedroom interior goes last once supplied), each identified as a design visualisation
+ *     in its hidden alt text only, with no visible label and no such wording in its hover tooltip;
+ *   - one included-items gallery note that agrees with the specifications: base kitchen cabinets and a
+ *     wardrobe in each bedroom are included, upper kitchen cabinets and loose furniture are not (owner,
+ *     2026-12-18).
  */
 
 const ID = "60";
@@ -57,20 +70,23 @@ const SLUG = "portable-courtyard-house";
 const PREFAB_HOMES = "prefab-homes";
 const NAME = "Portable Courtyard House, Two 30 × 12 ft Modules";
 
-/** The order dropped: front corner, living room and kitchen, front straight on, overhead. */
+/** The owner's gallery order (2026-12-18): exterior perspective, front view, top view, living room and kitchen. */
 const GALLERY = [
   "/images/products/portable-courtyard-house/portable-courtyard-house-front-corner.webp",
-  "/images/products/portable-courtyard-house/portable-courtyard-house-living-kitchen.webp",
   "/images/products/portable-courtyard-house/portable-courtyard-house-front.webp",
   "/images/products/portable-courtyard-house/portable-courtyard-house-aerial.webp",
+  "/images/products/portable-courtyard-house/portable-courtyard-house-living-kitchen.webp",
 ];
 
-/** sha256 of the files the owner dropped (cabin (1) to (4)): served byte for byte, never re-encoded. */
+/**
+ * sha256 of the files the owner dropped, in gallery order (cabin (1), (3), (4) and (2)): served byte for
+ * byte, never re-encoded.
+ */
 const DROPPED_SHA256 = [
   "0e36ad035b15c3b737775e8f527ec2b33ff8fb16e9c17962c51234754c3cc549",
-  "b595a8196c95f454f85daa351d041d4963b3b94f4aca58142de2a54c86f85d39",
   "5d8c2db2cce245eec19b51859048522d2e66bcafdb8249f4f840984b2fe116d7",
   "f410211c38930abb0ce54e1b26d27831e61c51e5d64103eabe8cb6bd6ad3c990",
+  "b595a8196c95f454f85daa351d041d4963b3b94f4aca58142de2a54c86f85d39",
 ];
 
 const INTRO =
@@ -78,7 +94,8 @@ const INTRO =
 const META_TITLE = "Portable Courtyard House | Two 30 × 12 ft Modules";
 const META_DESCRIPTION =
   "Two 30 × 12 ft modules with 720 sq ft of enclosed space and a covered sit-out. Includes living, kitchen, two bedrooms and a bathroom. ₹12,85,020 incl. GST.";
-const GALLERY_NOTE = "Furniture, appliances, kitchen cabinets and the sit-out paving and steps shown are not part of the base price.";
+const GALLERY_NOTE =
+  "Loose furniture, curtains, appliances, upper kitchen cabinets and the sit-out paving and steps shown are not part of the base price.";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
@@ -200,10 +217,12 @@ describe("Portable Courtyard House (POC-PCH-2x3012): an enquiry-only listing", (
     expect(own).not.toMatch(/\b(certif\w*|warrant\w*|guarantee\w*|lifespan|life span|service life|years?)\b/i);
     // Standards codes in capitals only ("is 12 ft wide" is not a code).
     expect(own).not.toMatch(/\b(BIS|NBC|ISO|IS \d+)\b/);
-    // The copy names one place, the yard (kept as written, owner 2026-12-18), and one indicative build window.
+    // The copy names one place, the factory near Hosur (owner's correction, 2026-12-18), and one indicative
+    // build window.
     const distinct = (m: RegExpMatchArray | null) => [...new Set(m ?? [])];
-    expect(distinct(own.match(/Bengaluru|Bangalore|Chennai|Mumbai|Hyderabad|Pune|Delhi|Kolkata|Hosur|Mysuru|Kerala|Karnataka|Tamil Nadu/gi))).toEqual(["Bangalore"]);
-    expect(own).toContain("Fabrication takes place at our Bangalore yard.");
+    expect(distinct(own.match(/Bengaluru|Bangalore|Chennai|Mumbai|Hyderabad|Pune|Delhi|Kolkata|Hosur|Mysuru|Kerala|Karnataka|Tamil Nadu/gi))).toEqual(["Hosur"]);
+    expect(own).toContain("Fabrication takes place at our factory near Hosur.");
+    expect(own).not.toMatch(/\byard\b/i);
     expect(distinct(own.match(/\d+\s*(?:–|-|to)?\s*\d*\s*(?:days?|weeks?|months?)\b/gi))).toEqual(["6–8 weeks"]);
     expect(own).toContain("The indicative build window is 6–8 weeks, subject to the agreed specification and schedule.");
     // Nothing promises free delivery, a dispatch window, an installation time or a standard trailer load
@@ -326,7 +345,8 @@ describe("Portable Courtyard House: the owner's copy", () => {
       ["Windows", "UPVC sliding windows with mesh"],
       ["Electrical", "Concealed wiring, MCB distribution board in each module, fan and light points"],
       ["Plumbing", "CPVC supply and PVC drainage for the kitchen and bathroom, with site connection points"],
-      ["Included fit-out", "Kitchen counter and sink, bathroom sanitaryware and wardrobes in both bedrooms"],
+      // Base cabinets confirmed by the owner, 2026-12-18.
+      ["Included fit-out", "Kitchen counter with base cabinets and sink, bathroom sanitaryware and wardrobes in both bedrooms"],
       ["Foundation", "Site-prepared plinth blocks or a concrete base, coordinated using the foundation drawing"],
     ];
     const specs = product.specifications ?? [];
@@ -363,7 +383,7 @@ describe("Portable Courtyard House: the owner's copy", () => {
     });
     expect(PORTABLE_COURTYARD_MODULE_A).toEqual([
       { text: "Open living and dining area, approximately 18 × 12 ft.", bold: ["18 × 12 ft"] },
-      { text: "Kitchen area, approximately 12 × 12 ft, with a granite counter, sink, two-burner provision and exhaust fan.", bold: ["12 × 12 ft"] },
+      { text: "Kitchen area, approximately 12 × 12 ft, with a granite counter over base cabinets, sink, two-burner provision and exhaust fan.", bold: ["12 × 12 ft"] },
       { text: "Full-height glazed door opening onto the sit-out, with windows on the outer long wall for cross-ventilation.", bold: [] },
       { text: "Wiring for fans, lights, a refrigerator point and a 16 A kitchen point.", bold: [] },
     ]);
@@ -406,7 +426,7 @@ describe("Portable Courtyard House: the owner's copy", () => {
     expect(PORTABLE_COURTYARD_DELIVERY_STEPS.map((s) => `${s.lead} ${s.para.text}`)).toEqual([
       "Review the plot and access. Share the site dimensions and approach-road photos.",
       "Confirm the drawings. We provide the module layout, sit-out dimensions and foundation drawing.",
-      "Build the modules. Fabrication takes place at our Bangalore yard. The indicative build window is 6–8 weeks, subject to the agreed specification and schedule.",
+      "Build the modules. Fabrication takes place at our factory near Hosur. The indicative build window is 6–8 weeks, subject to the agreed specification and schedule.",
       "Place and connect. The modules arrive on separate trailers. Crane placement, roof-link assembly and utility connections follow the agreed site schedule.",
     ]);
     expect(PORTABLE_COURTYARD_DELIVERY_STEPS[2].para.bold).toEqual(["6–8 weeks"]);
@@ -465,7 +485,7 @@ describe("Portable Courtyard House: the owner's copy", () => {
 });
 
 describe("Portable Courtyard House: images", () => {
-  it("shows the owner's four views in the order dropped, whole (they are 16:9)", () => {
+  it("shows the owner's four views in the owner's gallery order, whole (they are 16:9)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
@@ -483,15 +503,16 @@ describe("Portable Courtyard House: images", () => {
     });
   });
 
-  it("gives each view alt text that names only what it shows, never a photo or a size, with no label", () => {
+  it("identifies each view as a design visualisation in its hidden alt text, naming only what it shows, never a photo or a size", () => {
     expect(GALLERY.map((src) => getImageAltText(src))).toEqual([
-      "Two single-storey modules seen from a front corner, with cream panelled walls, timber-look trims and dark standing-seam metal roofs, joined by a covered sit-out with a timber-look ceiling, two cane chairs and a side table on a tiled floor with steps, a wide glazed sliding window looking into a living room and kitchen, and a timber door and windows on the second module, standing on concrete blocks in a gravel yard among palm trees",
-      "Inside the living and kitchen module: a sofa and coffee table, a round dining table with four chairs, a fridge, a kitchen with wood-finish upper and lower cabinets, a hob and a sink, and a wide glazed sliding door with curtains looking out onto the covered sit-out and a garden",
-      "Front of the house straight on: two single-storey modules with cream panelled walls, timber-look trims and dark metal roofs on either side of a covered sit-out with two cane chairs, a wide glazed sliding window into the living room on the left, a timber door and windows on the right, and tiled steps, on concrete blocks in a gravel yard among palm trees",
-      "Overhead view of the house: the dark standing-seam metal roofs of the two modules with the lower sit-out roof between them, tiled steps at the front, and a gravel yard among palm trees",
+      "Design visualisation of the house from a front corner: two single-storey modules with cream panelled walls, timber-look trims and dark standing-seam metal roofs, joined by a covered sit-out with a timber-look ceiling, two cane chairs and a side table on a tiled floor with steps, a wide glazed sliding window looking into a living room and kitchen, and a timber door and windows on the second module, standing on concrete blocks in a gravel yard among palm trees",
+      "Design visualisation of the front of the house straight on: two single-storey modules with cream panelled walls, timber-look trims and dark metal roofs on either side of a covered sit-out with two cane chairs, a wide glazed sliding window into the living room on the left, a timber door and windows on the right, and tiled steps, on concrete blocks in a gravel yard among palm trees",
+      "Design visualisation of the house from overhead: the dark standing-seam metal roofs of the two modules with the lower sit-out roof between them, tiled steps at the front, and a gravel yard among palm trees",
+      "Design visualisation of the inside of the living and kitchen module: a sofa and coffee table, a round dining table with four chairs, a fridge, a kitchen with wood-finish upper and lower cabinets, a hob and a sink, and a wide glazed sliding door with curtains looking out onto the covered sit-out and a garden",
     ]);
     for (const src of GALLERY) {
       const alt = getImageAltText(src)!;
+      expect({ src, opens: alt.startsWith(DESIGN_VISUALISATION_ALT_PREFIX) }).toEqual({ src, opens: true });
       expect({ src, photoOrLabel: /photo|concept|reference|illustrat|render|\bAI\b|\breal\b|generated|floor plan|bedroom/i.test(alt) }).toEqual({
         src,
         photoOrLabel: false,
@@ -503,11 +524,58 @@ describe("Portable Courtyard House: images", () => {
     }
   });
 
+  it("shows no visualisation wording on the page: the hover tooltips drop it and the gallery note never has it", () => {
+    // The gallery's tooltips are built from the alt by imageTitleFromAlt (ProductDetailServer imageMetaFor).
+    expect(view).toContain("return { alt: altText, title: imageTitleFromAlt(altText) };");
+    expect(GALLERY.map((src) => imageTitleFromAlt(getImageAltText(src)!))).toEqual([
+      "The house from a front corner: two single-storey modules with cream panelled walls, timber-look trims and dark standing-seam metal roofs, joined by a covered sit-out with a timber-look ceiling, two cane chairs and a side table on a tiled floor with steps, a wide glazed sliding window looking into a living room and kitchen, and a timber door and windows on the second module, standing on concrete blocks in a gravel yard among palm trees",
+      "The front of the house straight on: two single-storey modules with cream panelled walls, timber-look trims and dark metal roofs on either side of a covered sit-out with two cane chairs, a wide glazed sliding window into the living room on the left, a timber door and windows on the right, and tiled steps, on concrete blocks in a gravel yard among palm trees",
+      "The house from overhead: the dark standing-seam metal roofs of the two modules with the lower sit-out roof between them, tiled steps at the front, and a gravel yard among palm trees",
+      "The inside of the living and kitchen module: a sofa and coffee table, a round dining table with four chairs, a fridge, a kitchen with wood-finish upper and lower cabinets, a hob and a sink, and a wide glazed sliding door with curtains looking out onto the covered sit-out and a garden",
+    ]);
+    for (const src of GALLERY) {
+      const title = imageTitleFromAlt(getImageAltText(src)!);
+      expect({ src, wording: /visuali[sz]|design view/i.test(title) }).toEqual({ src, wording: false });
+      // OptimizedImage and the thumbnails pass the tooltip through visibleImageCaption(); it survives unchanged.
+      expect({ src, shown: visibleImageCaption(title) }).toEqual({ src, shown: title });
+    }
+    // No other recorded alt opens with the prefix, so the tooltip rule changes no other page.
+    const others = Object.entries(productImageAltText).filter(
+      ([file, alt]) => alt.startsWith(DESIGN_VISUALISATION_ALT_PREFIX) && !file.startsWith(`${SLUG}-`),
+    );
+    expect(others).toEqual([]);
+    expect(imageTitleFromAlt("Reference image of a cabin")).toBe("Reference image of a cabin");
+  });
+
   it("carries one included-items note, shown unchanged, with no label wording", () => {
     expect(getProductGalleryNote(SLUG)).toBe(GALLERY_NOTE);
     // The visible gallery note goes through visibleImageCaption(); this sentence survives it word for word.
     expect(visibleImageCaption(GALLERY_NOTE)).toBe(GALLERY_NOTE);
-    expect(GALLERY_NOTE).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|\breal\b|generated/i);
+    expect(GALLERY_NOTE).not.toMatch(/photo|concept|reference|illustrat|render|visuali[sz]|\bAI\b|\breal\b|generated/i);
+  });
+
+  it("says the same about what the base price includes in the note, the specifications, the features and the copy", () => {
+    // Owner, 2026-12-18: base kitchen cabinets and a wardrobe in each bedroom are included; upper kitchen
+    // cabinets are not. The note excludes LOOSE furniture, so it never contradicts the fitted wardrobes.
+    const spec = (label: string) => product.specifications?.find((s) => s.label === label)?.value;
+    expect(spec("Included Fit-out")).toBe("Kitchen counter with base cabinets and sink, bathroom sanitaryware and wardrobes in both bedrooms");
+    expect(spec("Included in the Price")).toBe("Both fitted modules and the covered sit-out roof");
+    expect(spec("Quoted Separately")).toBe("Paving or decking, foundation work, freight and crane hire");
+    expect(product.features).toContain("Kitchen of approximately 12 × 12 ft with a granite counter over base cabinets, sink, two-burner provision and exhaust fan");
+    expect(product.features).toContain("Two bedrooms, each with a window and wardrobe");
+    expect(PORTABLE_COURTYARD_MODULE_A[1].text).toContain("granite counter over base cabinets");
+    expect(PORTABLE_COURTYARD_MODULE_B[0].text).toContain("each with a window and wardrobe");
+    expect(GALLERY_NOTE).toMatch(/^Loose furniture, /);
+    expect(GALLERY_NOTE).toContain("upper kitchen cabinets");
+    expect(GALLERY_NOTE).not.toMatch(/wardrobe|base cabinet|(?<!upper )kitchen cabinets/i);
+    expect(GALLERY_NOTE).toContain("sit-out paving");
+    expect(PORTABLE_COURTYARD_PRICE_TEXT.quotedSeparately).toBe("Paving or decking, foundation work, freight and crane hire are quoted separately.");
+    // Nothing published says the upper cabinets are included (the interior view's alt only describes the picture).
+    const published = [
+      JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
+      stripComments(content),
+    ].join(" ");
+    expect(published).not.toMatch(/upper (kitchen )?cabinets|wall cabinets/i);
   });
 
   it("stays out of the portable cabin range (prefab homes are not part of it)", () => {
