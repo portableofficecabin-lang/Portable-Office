@@ -12,6 +12,7 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 import { useCart } from "@/contexts/CartContext";
 import { COMPANY } from "@/lib/company";
 import { getCardImageDisclosure, visibleImageLabel } from "@/data/productImageDisclosure";
+import { ENQUIRY_CARD_PRICE_NOTE, enquiryCardPrice } from "@/data/enquiryCardPrices";
 
 interface ProductCardProps {
   product: Product;
@@ -39,13 +40,17 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
 
   // Same commerce catalog, same isPurchasable() gate as the product page and the JSON-LD, so
   // the card price is the identical GST-inclusive integer the product page shows. Quote-only
-  // SKUs show no price and no cart CTA.
+  // SKUs show no cart CTA, and no price unless the owner approved showing their display price
+  // on the card (enquiryCardPrices.ts: the three enquiry-only Prefab Homes houses).
   // offerId is product.id for every product except a location page that sells another
   // product's offer (offerProductIdFor): its card shows and adds that product, at its price.
   const offerId = offerProductIdFor(product.id);
   const commerce = getCommerce(offerId);
   const purchasable = isPurchasable(offerId);
   const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
+  // Display only: the same figure as the product page's price box. The WhatsApp and Call
+  // buttons below stay, because the listing still cannot be bought online.
+  const enquiryPrice = purchasable ? undefined : enquiryCardPrice(product.id);
 
   // Struck-through "was" price — only where the unit genuinely sold at it (no SKU today).
   // Same helper, same sellPrice(), so the card can never disagree with the product page.
@@ -159,6 +164,13 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
                 </div>
               </div>
               <span className="text-xs text-muted-foreground">Incl. taxes</span>
+            </div>
+          ) : enquiryPrice !== undefined ? (
+            <div>
+              <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
+                {enquiryPrice}
+              </div>
+              <span className="text-xs text-muted-foreground">{ENQUIRY_CARD_PRICE_NOTE}</span>
             </div>
           ) : (
             <span className="text-muted-foreground text-sm font-medium">Contact us for pricing</span>

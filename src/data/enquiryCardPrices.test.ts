@@ -1,0 +1,114 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
+import { products } from "./products";
+import { feedEligible, getCommerce, isPurchasable, offerProductIdFor } from "./productCommerce";
+import { packagePriceInclGst, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { CATEGORY_LANDING_SLUGS, categoryModels } from "./categoryLandings";
+import { ENQUIRY_CARD_PRICE_NOTE, enquiryCardPrice, skusWithEnquiryCardPrice } from "./enquiryCardPrices";
+
+/**
+ * The approved price on the listing cards of the three enquiry-only Prefab Homes houses (owner,
+ * 2026-12-18: "i want the price to show up there before view details just like starting 2 products";
+ * scope "The 3 Prefab Homes houses"). Display only: the cards keep WhatsApp and Call, and nothing
+ * becomes purchasable, priced in JSON-LD or fed.
+ */
+const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
+
+/** id → the figure each product page already shows in its price box (owner-approved). */
+const HOUSES: Record<string, { sku: string; price: string }> = {
+  "57": { sku: "POC-PSH-3012", price: "₹6,31,300" }, // Portable Studio House, 30 × 12 ft
+  "58": { sku: "POC-P1BHK-4012", price: "₹8,36,620" }, // Portable 1BHK House, 40 × 12 ft
+  "60": { sku: "POC-PCH-2x3012", price: "₹12,85,020" }, // Portable Courtyard House, Two 30 × 12 ft Modules
+};
+
+describe("Enquiry-only card prices: the three Prefab Homes houses", () => {
+  it("covers exactly the three houses the owner chose", () => {
+    expect(skusWithEnquiryCardPrice().sort()).toEqual(Object.values(HOUSES).map((h) => h.sku).sort());
+  });
+
+  it("shows on each house's card the same GST-inclusive figure as its product page", () => {
+    for (const [id, { sku, price }] of Object.entries(HOUSES)) {
+      expect({ id, sku: getCommerce(id)?.sku }).toEqual({ id, sku });
+      const pagePrice = quoteOnlyPackagePrice(sku, isPurchasable(id));
+      expect(pagePrice).toBeDefined();
+      expect({ id, card: enquiryCardPrice(id), page: packagePriceInclGst(pagePrice!) }).toEqual({ id, card: price, page: price });
+    }
+    expect(ENQUIRY_CARD_PRICE_NOTE).toBe("Incl. GST · ex-works");
+  });
+
+  it("keeps every house enquiry-only: not purchasable, no online price, not in the Merchant feed", async () => {
+    const xml = await merchantFeedGET().text();
+    for (const [id, { sku }] of Object.entries(HOUSES)) {
+      const c = getCommerce(id)!;
+      expect({ id, purchasable: isPurchasable(id), priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({
+        id,
+        purchasable: false,
+        priceConfirmed: false,
+        basePrice: 0,
+      });
+      expect(feedEligible().some((x) => x.id === id || x.sku === sku)).toBe(false);
+      expect(xml).not.toContain(sku);
+    }
+  });
+
+  it("changes no other card: every other product keeps its online price or 'Contact us for pricing'", () => {
+    for (const p of products) {
+      if (HOUSES[p.id]) continue;
+      expect({ id: p.id, card: enquiryCardPrice(p.id) }).toEqual({ id: p.id, card: undefined });
+    }
+    // A purchasable product never takes this path, even if its SKU were listed.
+    const sold = products.find((p) => isPurchasable(offerProductIdFor(p.id)))!;
+    expect(sold).toBeDefined();
+    expect(enquiryCardPrice(sold.id)).toBeUndefined();
+  });
+
+  it("renders the figure in the card's price slot and keeps the WhatsApp and Call buttons", () => {
+    const card = read("src/components/products/ProductCard.tsx");
+    expect(card).toContain("const enquiryPrice = purchasable ? undefined : enquiryCardPrice(product.id);");
+    expect(card).toContain(") : enquiryPrice !== undefined ? (");
+    expect(card).toContain("{ENQUIRY_CARD_PRICE_NOTE}");
+    // The buttons still follow `purchasable` only: Buy Now / Add to Cart never appear for an enquiry price.
+    expect(card).toMatch(/\{purchasable \? \(\s*<div className="grid grid-cols-2 gap-3 mt-5">\s*<Button\s+variant="accent"\s+onClick=\{async \(\) => \{\s*await addToCart\(offerId\);/);
+    expect(card).not.toMatch(/enquiryPrice[^\n]*addToCart|addToCart[^\n]*enquiryPrice/);
+  });
+});
+
+describe("Category comparison table: the house rows show the same price as the cards", () => {
+  it("shows the card figure on the three house rows of Prefab Homes, still counted as supplied on enquiry", () => {
+    const rows = categoryModels("prefab-homes", products);
+    for (const [id, { price }] of Object.entries(HOUSES)) {
+      const row = rows.find((m) => m.id === id)!;
+      expect({ id, priceLabel: row.priceLabel, enquiryPriceLabel: row.enquiryPriceLabel }).toEqual({
+        id,
+        priceLabel: undefined,
+        enquiryPriceLabel: price,
+      });
+    }
+    // The homes sold online keep their one fixed price and no enquiry price.
+    for (const row of rows.filter((m) => !HOUSES[m.id])) {
+      expect({ id: row.id, enquiry: row.enquiryPriceLabel }).toEqual({ id: row.id, enquiry: undefined });
+    }
+  });
+
+  it("changes no other category's table", () => {
+    for (const slug of CATEGORY_LANDING_SLUGS.filter((s) => s !== "prefab-homes")) {
+      for (const m of categoryModels(slug, products)) {
+        expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: undefined });
+      }
+    }
+  });
+
+  it("marks the figure 'ex-works, on enquiry' and says so above the table, word for word as before elsewhere", () => {
+    const view = read("src/components/products/CategoryLandingContent.tsx");
+    expect(view).toContain('<span className="block text-xs font-normal text-muted-foreground">ex-works, on enquiry</span>');
+    expect(view).toContain(
+      'A price marked "ex-works, on enquiry" is the base price shown on that product\'s page; its freight, placement and site work are quoted in writing for your site.',
+    );
+    // Categories with no such row keep the original sentence.
+    expect(view).toContain(
+      "`Each price below includes ${landing.gst} GST and is the same figure shown on the product page, in the cart and at checkout. Transport and optional installation are added at checkout from your delivery PIN code.`",
+    );
+  });
+});
