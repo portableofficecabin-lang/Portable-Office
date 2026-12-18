@@ -7,6 +7,7 @@ import { hasExactProductPhoto } from "@/data/productImageDisclosure";
 import { getCommerce, isPurchasable, priceUnitSuffix, type ProductCommerce } from "@/data/productCommerce";
 import { productPageTitleFor } from "@/data/productPageTitles";
 import { heldProductPageMetaFor } from "@/data/heldProductPageMeta";
+import { offFeedProductPageMetaFor } from "@/data/offFeedProductPageMeta";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -135,18 +136,24 @@ export function buildProductPageMetadata(product: Product, path: string): Metada
   // feed's <g:title> and the Product JSON-LD name still read `feedTitle` and are unchanged.
   // A SKU held OUT of the feed may have its own website title (src/data/heldProductPageMeta.ts,
   // owner brief 2026-12-04); a fed SKU never does, so the Merchant rules above are unaffected.
-  // Any other SKU keeps its feed title, and a product with no commerce row falls back to the SEO title.
+  // Any other SKU outside the feed may have a search-snippet title (src/data/offFeedProductPageMeta.ts,
+  // owner brief 2026-12-18), again never a fed SKU. Any other SKU keeps its feed title, and a product
+  // with no commerce row falls back to the SEO title.
   const held = heldProductPageMetaFor(commerce?.sku);
-  const title = productPageTitleFor(commerce?.sku) || held?.title || commerce?.feedTitle || seo.title || product.name;
+  const offFeed = offFeedProductPageMetaFor(commerce?.sku);
+  const title =
+    productPageTitleFor(commerce?.sku) || held?.title || offFeed?.title || commerce?.feedTitle || seo.title || product.name;
 
   // Purchasable → a price-bearing description. Quote-only SKUs (custom/rental/service/guide/
-  // location, or priceConfirmed:false) keep the existing description and mention NO price.
+  // location, or priceConfirmed:false) mention NO price: they use their ≤ 160-character snippet from
+  // offFeedProductPageMeta.ts where one exists, else the existing SEO description. Either way the
+  // Product/Service JSON-LD description is still productSEO `description` (ProductDetailServer).
   const description =
     commerce && isPurchasable(product.id)
       ? held
         ? buildHeldDescription(commerce, held.descriptionLead)
         : buildCommerceDescription(commerce)
-      : seo.description || product.shortDescription;
+      : offFeed?.description || seo.description || product.shortDescription;
 
   return buildPageMetadata({
     absoluteTitle: title,
