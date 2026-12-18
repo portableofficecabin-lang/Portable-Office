@@ -811,11 +811,16 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   // POC-SC-KRMG's unit is defined (owner, 2026-12-03) but stays held until a verified photo of that unit
   // is in its gallery (owner, 2026-12-15; merchantFeedPolicy.ts). The other five stay held.
   {
-    id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: true, kind: "product", inStock: true,
+    // 2026-12-18 owner: the price of this container is ₹1,40,000, with GST extra and transport extra.
+    // basePrice is ex-GST, so the customer pays sellPrice(140000) = ₹1,65,200 incl. 18% GST (was
+    // ₹50,000 + GST = ₹59,000). Transport stays the PIN-code zone charge added at checkout.
+    id: "29", sku: "POC-SC-KRMG", basePrice: 140000, priceConfirmed: true, kind: "product", inStock: true,
     // Aug 2026 owner GMC correction: the six city SKUs were near-identical "Shipping Container
     // in <city>" listings at six prices — Google reads that as one product duplicated with
-    // conflicting offers. Each is now a DISTINCT configuration (grade ascends with price);
-    // the city names the delivery area, not the product.
+    // conflicting offers. Each is now a DISTINCT configuration; the city names the delivery
+    // area, not the product. (They were priced so that grade rose with price. Since the
+    // 2026-12-18 owner price above, this as-is unit costs more than the used WWT (CHN) and
+    // refurbished (NRSP) listings.)
     // 2026-11-15 owner decision: "Koramangala Bangalore Delivery" dropped from the title (the same
     // correction as POC-SC-KRSH below). The city page /cities-we-serve/shipping-container-koramangala
     // now owns "shipping container in Koramangala"; this title (= the page <title>, 65 chars) names the

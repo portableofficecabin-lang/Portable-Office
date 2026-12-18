@@ -87,7 +87,8 @@ describe("Per-product condition (feed + JSON-LD)", () => {
     const c = PRODUCT_COMMERCE.find((x) => x.sku === "POC-SC-KRMG")!;
     expect(c.size).toBe("20 ft × 8 ft × 8 ft 6 in — used, as-is grade");
     expect(getKeySpecs(c).find((s) => s.label === "Warranty")).toEqual({ label: "Warranty", value: "12 months, structure" });
-    expect(offerFor("POC-SC-KRMG")?.price).toBe("59000.00");
+    // Owner 2026-12-18: ₹1,40,000 + 18% GST = ₹1,65,200 (was ₹59,000).
+    expect(offerFor("POC-SC-KRMG")?.price).toBe("165200.00");
   });
 
   it("Cargo Container for Sale says what its price buys: one used, cargo-worthy 20 ft container (owner, 2026-12-03)", async () => {

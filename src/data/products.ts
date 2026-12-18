@@ -1568,7 +1568,9 @@ export const products: Product[] = [
       "/images/products/used-20ft-shipping-container-as-is-concept-rear-wall.webp",
       "/images/products/used-20ft-shipping-container-as-is-concept-interior-doors-open.webp",
     ],
-    price: 50000,
+    // Owner 2026-12-18: ₹1,40,000 + GST, transport extra. Mirrors productCommerce.ts basePrice (the
+    // admin product list shows this field); the site and checkout price comes from sellPrice(basePrice).
+    price: 140000,
     priceLabel: "Starting Price (Used Container, GST & Transport Extra)",
     featured: false,
     inStock: true,
