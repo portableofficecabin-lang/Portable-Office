@@ -1,7 +1,16 @@
 import { DELIVERY_WORKING_DAYS } from "@/data/shippingZones";
+import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /** Door-to-door window (dispatch + zone transit), the same 8–20 the Delivery chip shows. Was a hand-typed 7–21. */
 const DOOR_TO_DOOR = `${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} working days`;
+
+/**
+ * The Resort Reception Cabin's display-only price (id 61), as its own meta description states it, read
+ * from the one record the price box and the size table also read (quoteOnlyPackagePrices.ts), so the
+ * three can never differ. The SKU is enquiry-only, so the "not purchasable" lookup always finds it.
+ */
+const RESORT_RECEPTION_PRICE = quoteOnlyPackagePrice("POC-RRC-2010", false);
+const RESORT_RECEPTION_PRICE_SENTENCE = RESORT_RECEPTION_PRICE ? ` ${packagePriceInclGst(RESORT_RECEPTION_PRICE)} incl. GST.` : "";
 
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
@@ -452,6 +461,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Driver Rest & Dispatch Cabin",
     description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
     keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
+  },
+  /* Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61) — enquiry-only (owner's page copy,
+   * 2026-12-18). `title` and `h1` are the owner's meta title and heading; `title` must stay
+   * byte-identical to productCommerce "61".feedTitle, which is what renders (no brand suffix, 56
+   * characters). `description` is the owner's meta description (also the JSON-LD description), with the
+   * seat count matched to the pictures (owner, 2026-12-18) and the price read from the price record. The
+   * keywords are the copy's search focus; every one names a reception or check-in cabin. No other product
+   * page targets "reception cabin" or "check-in cabin" (city pages only list them among uses), and the
+   * keywords leave "portable cabin", "studio", "1BHK", "cottage" and "courtyard" to the listings that own
+   * them; "farm stay reception cabin" is a reception building, not the Farm Stay Cottage's guest room
+   * (its guard test leaves "farm stay reception" out of its ban). No keyword cannibalisation, owner rule
+   * 2026-11-05. */
+  "61": {
+    title: "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    h1: "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    description: `20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.${RESORT_RECEPTION_PRICE_SENTENCE} Request a site quote.`,
+    keywords: "resort reception cabin, check-in cabin, reception cabin with counter, campsite reception cabin, farm stay reception cabin, resort check-in cabin, reception cabin with check-in counter, guest check-in cabin, 20 x 10 ft reception cabin",
   },
 };
 

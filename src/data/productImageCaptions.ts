@@ -316,6 +316,22 @@ export const productImageAltText: Record<string, string> = {
     "Inside a cabin with wood-finish wall panels: a perforated steel bench, a wall shelf below socket and USB outlets, barred sliding windows looking out on a truck in a warehouse yard, a ceiling fan, a tube light, and a desk with a computer monitor at the far end",
   "driver-rest-dispatch-cabin-entrance.webp":
     "End wall of a green corrugated cabin straight on, with an open door under a small sheet awning, steel chequer-plate steps and a steel bench against a wood-finish wall inside, in a warehouse yard",
+  // Resort Reception Cabin, 20 × 10 ft (id 61, POC-RRC-2010): the gallery, in the order the owner chose
+  // ("All 4: order 2, 3, 1, 4", 2026-12-18). No original of these views is on record, so the files are
+  // served exactly as the owner dropped them, with no source claimed either way. No visible label or
+  // caption (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. The owner's copy gives the exterior and interior alts; each is matched to
+  // the view it is used on (two front windows, as the pictures show), and the two extra views get alts
+  // that name only what is visible, never a photograph. What the price includes is said once, in the
+  // gallery note (productGalleryNotes), not in these alts.
+  "resort-reception-cabin-three-quarter.webp":
+    "20 × 10 ft resort reception cabin with a glazed entrance and wide front windows, seen from a front corner",
+  "resort-reception-cabin-interior.webp":
+    "Check-in counter and guest waiting seats inside the reception cabin",
+  "resort-reception-cabin-front.webp":
+    "Front of the reception cabin straight on, with a glazed entrance door between two wide windows, timber-look cladding at each end, wooden steps and two potted plants",
+  "resort-reception-cabin-back.webp":
+    "Plain back wall of the reception cabin with cream panels and no openings, standing on concrete blocks on gravel",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -571,6 +587,12 @@ export const productGalleryNotes: Record<string, string> = {
   // not confirmed as the 40 × 14 ft unit sold. Furniture is a paid add-on (products.ts).
   "vip-container-office":
     "All images on this page are reference images, not photographs of a delivered unit. Size, layout, glazing and finish may differ from the 40 × 14 ft unit sold on this page, and furniture shown is a paid add-on.",
+  // Resort Reception Cabin, 20 × 10 ft (id 61): the views show timber-look cladding (an option in the
+  // copy), wooden entrance steps, potted plants and a computer, none of which the standard fit-out
+  // includes. Owner, 2026-12-18 ("Add one note"): this one sentence, a what-is-included fact, not an
+  // image label.
+  "resort-reception-cabin":
+    "The timber-look cladding, entrance steps, plants and computer equipment shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -639,6 +661,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's three views are 16:9, 2:1 and 3:2; "cover" would trim the cabin's ends and the far desk in
   // the 4:3 frame.
   "driver-rest-dispatch-cabin": "contain",
+  // The owner's four views are 3:2 and 2:1; "cover" would trim the cabin's ends and the counter in the 4:3
+  // frame.
+  "resort-reception-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
