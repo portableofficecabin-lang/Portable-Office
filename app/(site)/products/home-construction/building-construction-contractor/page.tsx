@@ -73,7 +73,10 @@ const DESCRIPTION =
 const HERO_IMAGE = `${SITE}/images/products/building-construction-contractor/building-construction-contractor-bangalore-front-elevation.webp`;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: H1,
+  /* Absolute (owner brief 2026-12-18): through the site template this title read "… | Portable Office
+   * Cabin", 69 characters, cut short in results. The H1 alone is 45 and carries the page's whole search
+   * term. og:title and twitter:title were already the H1, so only the <title> changes. */
+  absoluteTitle: H1,
   description: DESCRIPTION,
   keywords:
     "building construction contractor in Bangalore, house construction contractor Bangalore, " +

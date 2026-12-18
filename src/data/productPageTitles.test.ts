@@ -4,6 +4,7 @@ import { PRODUCT_PAGE_TITLES, productPageTitleFor } from "./productPageTitles";
 import { PRODUCT_COMMERCE, feedEligible } from "./productCommerce";
 import { feedExclusionFor } from "./merchantFeedPolicy";
 import { heldProductPageMetaFor } from "./heldProductPageMeta";
+import { offFeedProductPageMetaFor } from "./offFeedProductPageMeta";
 import { products, getProductDetailPath } from "./products";
 import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 
@@ -78,9 +79,14 @@ describe("product page titles separate from Shopping titles", () => {
 
   it("a product with a commerce row but no listed SKU keeps its feed title as the page title", () => {
     // Held-out SKUs with their own website title (heldProductPageMeta.ts, 2026-12-04) are covered by
-    // heldProductPageMeta.test.ts.
+    // heldProductPageMeta.test.ts, and off-feed SKUs with a search-snippet title (offFeedProductPageMeta.ts,
+    // 2026-12-18) by offFeedProductPageMeta.test.ts.
     const unlisted = PRODUCT_COMMERCE.filter(
-      (c) => !PRODUCT_PAGE_TITLES[c.sku] && !heldProductPageMetaFor(c.sku)?.title && c.feedTitle.trim().length > 0,
+      (c) =>
+        !PRODUCT_PAGE_TITLES[c.sku] &&
+        !heldProductPageMetaFor(c.sku)?.title &&
+        !offFeedProductPageMetaFor(c.sku)?.title &&
+        c.feedTitle.trim().length > 0,
     );
     expect(unlisted.length).toBeGreaterThan(0);
     for (const c of unlisted) {
