@@ -175,6 +175,10 @@ export const productImages: Record<string, string | StaticImageData> = {
   "62": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
   "POC-PLR-2010": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
   "prefab-laundry-room-cabin": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  // WORKFLOW TEST FIXTURE (id 995): an existing image reused; never merged.
+  "995": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  "POC-TEST-FIXTURE": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  "workflow-test-fixture-unit": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",

@@ -1219,6 +1219,20 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-18). The base price is display-only page content (quoteOnlyPackagePrices.ts); washing machines and dryers are optional, and transportation, crane hire and placement, the civil foundation and the external water, drainage and electrical connections are quoted per site.",
   },
+  {
+    /* WORKFLOW TEST FIXTURE (id 995): enquiry-only like every new page; kind "custom" and priceConfirmed
+     * false keep isPurchasable() and feedEligible() false. NEVER TO BE MERGED (dry-run fixture, 2026-12-18). */
+    id: "995", sku: "POC-TEST-FIXTURE", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Workflow Test Fixture Unit",
+    feedTitle: "Workflow Test Fixture Unit, Not for Sale",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Insulated sandwich panels",
+    bestFor: "Workflow dry-run test",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Prefab Homes",
+    note: "Workflow test fixture (2026-12-18). Never merged, never sold, never fed.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

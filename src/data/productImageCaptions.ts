@@ -666,6 +666,8 @@ export const productGalleryNotes: Record<string, string> = {
   // AI-generated originals (content credentials kept in the owner's private files).
   "prefab-laundry-room-cabin":
     "These images are design visualisations of the cabin. The washing machines, stainless-steel table and linen shown are not part of the standard cabin price.",
+  // WORKFLOW TEST FIXTURE (id 995): dry-run fixture, never merged.
+  "workflow-test-fixture-unit": "This is a catalogue test entry for the page-branch update dry run, not a product for sale.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */

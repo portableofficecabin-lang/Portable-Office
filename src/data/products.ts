@@ -3088,6 +3088,40 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /* WORKFLOW TEST FIXTURE (owner, 2026-12-18: "Prepare a controlled GitHub dry-run test using a dedicated
+     * non-production test PR with the auto-update-approved label and a known catalogue append conflict").
+     * A catalogue entry appended at the same points as every real page, so the PR conflicts with main the
+     * way page PRs do. NEVER TO BE MERGED: the PR is closed after the dry run. Enquiry-only like every new
+     * page (productCommerce "995": kind "custom", priceConfirmed false, basePrice 0), no price anywhere, an
+     * existing image reused, no new files. */
+    id: "995",
+    sku: "POC-TEST-FIXTURE",
+    name: "Workflow Test Fixture Unit",
+    slug: "workflow-test-fixture-unit",
+    category: "Prefab Homes",
+    categorySlug: "prefab-homes",
+    description:
+      "A catalogue test entry that verifies the automatic page-branch update workflow in a dry run; it is not a product and is never for sale.",
+    shortDescription: "A catalogue test entry for the page-branch update dry run, not a product for sale.",
+    specifications: [
+      { label: "Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq ft" },
+      { label: "Layout", value: "Test entry only" },
+      { label: "Walls and Roof", value: "Insulated sandwich panels" },
+      { label: "Floor", value: "Finished flooring" },
+      { label: "Door", value: "A lockable entrance door" },
+      { label: "Electrical", value: "Lights, fan, switches, sockets and an MCB distribution board" },
+    ],
+    features: [
+      "A catalogue test entry for the automatic page-branch update dry run",
+      "Appended at the same catalogue points as every real product page",
+      "Never merged: the test PR is closed after the dry run",
+    ],
+    images: ["/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp"],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

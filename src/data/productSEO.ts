@@ -522,6 +522,13 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (LAUNDRY_ROOM_PRICE ? ` ${packagePriceInclGst(LAUNDRY_ROOM_PRICE)} incl. GST.` : ""),
     keywords: "prefab laundry room cabin, portable laundry cabin, prefab laundry room, laundry and linen room, linen room cabin, resort laundry cabin, laundry cabin with washer connections, 20 x 10 ft laundry cabin, site laundry room for workers, modular laundry room, prefabricated linen storage room",
   },
+  /* WORKFLOW TEST FIXTURE (id 995): dry-run fixture, never merged. title = productCommerce "995".feedTitle. */
+  "995": {
+    title: "Workflow Test Fixture Unit, Not for Sale",
+    h1: "Workflow Test Fixture Unit",
+    description: "A catalogue test entry that verifies the automatic page-branch update workflow in a dry run; it is not a product and is never for sale.",
+    keywords: "workflow test fixture, page-branch update dry run",
+  },
 };
 
 export function getProductSEO(productId: string, productName: string): ProductSEOData {
