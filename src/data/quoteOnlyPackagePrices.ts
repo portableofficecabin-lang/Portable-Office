@@ -148,6 +148,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transport, unloading and placement, foundation, site utility connections, and optional upgrades are quoted separately.",
   },
+  /*
+   * Prefab Laundry Room Cabin (id 62). Owner's page copy, 2026-12-18: one 20 × 10 ft laundry room with a
+   * wet area, a folding and ironing area and linen shelving, enquiry-only with "Request a Site Quote" and
+   * kept out of the Merchant feed. The copy's pricing rule: "Display only [the GST-inclusive price].
+   * Keep the listing enquiry-only, without online checkout." `covers` is the copy's own line under the
+   * price, word for word; `quotedSeparately` is its "Quoted separately" list as one sentence. Only the
+   * GST-inclusive figure is published: the draft's word "Proposed", the owner's tax breakdown, rate per
+   * square foot and competitor benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-PLR-2010": {
+    label: "Base price",
+    basePrice: 319_000,
+    covers: "Includes cabin, plumbing, electrical provisions, folding counter and linen storage. Washing machines and dryer are optional.",
+    quotedSeparately:
+      "Transportation, crane hire and placement, the civil foundation, and the external water supply, drainage and electrical connections are quoted separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

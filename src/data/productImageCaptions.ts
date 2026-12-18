@@ -364,6 +364,20 @@ export const productImageAltText: Record<string, string> = {
     "Front of a single-storey home straight on, with slate-blue vertical profiled-sheet walls, a covered deck with two rattan chairs at one end, a timber-clad entrance door, a wide sliding window looking into a living room, a smaller curtained window and a wall-mounted utility box, on concrete blocks in a gravel yard",
   "portable-1bhk-home-back.webp":
     "Plain long wall of a single-storey home with slate-blue vertical profiled-sheet cladding, a dark metal roof and downpipes at both ends, and no openings, standing on concrete blocks in a gravel yard among palm trees",
+  // Prefab Laundry Room Cabin (id 62, POC-PLR-2010): the owner's three views (2026-12-18) with the owner's
+  // own alt text for them, word for word: the main exterior view, the front and the back. The copy's
+  // interior and floor-plan alts are not used, because those views were not supplied. The files are served
+  // exactly as the owner dropped them; their AI-generated originals (with content credentials) stay in the
+  // owner's private files. Nothing is written on or under any single picture (owner rule, 2026-12-15), so
+  // they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry, and the alts stay the
+  // owner's own. The owner's final corrections (2026-12-18) identify the views as design visualisations
+  // once, in the gallery note (productGalleryNotes), which also says what the price leaves out of them.
+  "prefab-laundry-room-cabin-three-quarter.webp":
+    "20 × 10 ft prefab laundry and linen room cabin with steel framework and insulated wall panels",
+  "prefab-laundry-room-cabin-front.webp":
+    "Front view of prefab laundry cabin with steel entrance door and glazed window",
+  "prefab-laundry-room-cabin-rear.webp":
+    "Rear view of insulated laundry room cabin with external water connection",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -642,6 +656,16 @@ export const productGalleryNotes: Record<string, string> = {
   // ("One note covering all"): this one sentence, a what-is-included fact, not an image label.
   "portable-1bhk-home":
     "Furniture, appliances, kitchen cabinets and the front deck shown are not part of the standard price.",
+  // Prefab Laundry Room Cabin (id 62): the views show two washing machines, a stainless-steel table and
+  // folded linen. The standard price has machine connections only and a laminate folding counter (a
+  // stainless-steel counter is an optional extra). The what-is-included sentence is the note matched to
+  // the pictures, which the owner chose on 2026-12-18. In the final corrections the same day the owner
+  // asked for the generated views to be identified as design visualisations in a separate gallery note,
+  // with nothing on the images, and chose this visible note over alt text: a page-specific exception to
+  // the no-label rule of 2026-12-15, like the hidden alts on the Courtyard House. All three views match
+  // AI-generated originals (content credentials kept in the owner's private files).
+  "prefab-laundry-room-cabin":
+    "These images are design visualisations of the cabin. The washing machines, stainless-steel table and linen shown are not part of the standard cabin price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -716,6 +740,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "portable-studio-home-30x12": "contain",
   // The owner's four views are 3:1 and 2:1; "cover" would trim the home's ends and the deck in the 4:3 frame.
   "portable-1bhk-home": "contain",
+  // The owner's three views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "prefab-laundry-room-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
