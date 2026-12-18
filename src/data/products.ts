@@ -2851,6 +2851,77 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE STUDIO HOUSE, 30 × 12 FT (owner's page copy and images, 2026-12-17; keyword-led name
+     * approved by the owner the same day, slug unchanged). A 360 sq ft studio
+     * finished at our factory and delivered as one module: an open living and sleeping area, a
+     * kitchenette and a separate bathroom, for farm stays, guest rooms and a first resort unit.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
+     * JSON-LD offer, no Merchant feed item). The owner approved showing ONE GST-inclusive ex-works price
+     * as page content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under Prefab Homes
+     * (owner, 2026-12-17), beside the Family Prefab Home 2BHK that its FAQ links to. Id 57: 55 and 56
+     * are the Site Induction & Training Cabin and the Driver Rest & Dispatch Cabin on their own
+     * unmerged branches. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "57",
+    sku: "POC-PSH-3012",
+    name: "Portable Studio House, 30 × 12 ft",
+    slug: "portable-studio-home-30x12",
+    category: "Prefab Homes",
+    categorySlug: "prefab-homes",
+    // The owner's introduction, word for word. Its first sentence is the meta and JSON-LD description (productSEO.ts).
+    description:
+      "The 30 × 12 ft Portable Studio House gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom. It suits overnight stays on a farm, a guest room beside the family home, or a first unit for a resort property. We finish it at our factory and deliver it as one module.",
+    // Shown on related-product tiles on other pages too (the other prefab homes), so it carries no price.
+    shortDescription:
+      "A 30 × 12 ft factory-finished studio with an open living and sleeping area, a kitchenette and a separate bathroom, supplied on enquiry.",
+    // Only what the owner's copy states; no price (the Prefab Homes comparison table shows these rows
+    // too). "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "30 × 12 ft" },
+      { label: "Floor Area", value: "360 sq ft" },
+      { label: "Layout", value: "An open living and sleeping area, a kitchenette and a separate bathroom" },
+      { label: "Bathroom", value: "At one end, tiled and plumbed, with a WC, shower and washbasin" },
+      { label: "Kitchenette", value: "Beside the bathroom: a counter, sink, hob provision, countertop sockets and a window above the counter" },
+      { label: "Walls and Roof", value: "Insulated sandwich panels" },
+      { label: "Floor", value: "Finished flooring over a cement-board deck" },
+      { label: "Windows and Door", value: "Windows with mesh screens and grilles, and a lockable entrance door" },
+      { label: "Electrical", value: "Lights, fans, switches and sockets, fitted and wired to an MCB distribution board" },
+      { label: "Site Services Needed", value: "A level prepared base, a water supply, a drain or septic connection and single-phase power" },
+      { label: "Delivery", value: "One module on one truck, lifted into place" },
+      { label: "Included in the Price", value: "The standard studio, ex-works" },
+      { label: "Quoted Separately", value: "Transport to your PIN code, unloading and placement, the base, utility connections and any upgrades you choose" },
+      { label: "Optional Upgrades", value: "Upper and lower kitchen cabinets, an air-conditioning unit, a furniture package and a timber or composite front deck" },
+    ],
+    features: [
+      "30 × 12 ft studio with 360 sq ft of floor area, finished at our factory",
+      "Open living and sleeping area, a kitchenette and a separate bathroom",
+      "Tiled and plumbed bathroom with a WC, shower and washbasin",
+      "Kitchenette with a counter, sink, hob provision, countertop sockets and a window above the counter",
+      "Insulated sandwich-panel walls and roof, and finished flooring over a cement-board deck",
+      "Windows with mesh screens and grilles, and a lockable entrance door",
+      "Lights, fans, switches and sockets wired to an MCB distribution board",
+      "Delivered as one module on one truck and lifted into place",
+    ],
+    // The owner's four views (2026-12-17), in the order the owner chose ("All 4: order 1, 2, 4, 3"): the
+    // front corner, the living area looking toward the kitchen, the front straight on and the plain back
+    // wall. No original of these views is on record, so the files are served exactly as the owner dropped
+    // them, with no source claimed either way. No visible label or caption (owner rule, 2026-12-15); alts
+    // in productImageCaptions.ts. The interior view shows furniture, appliances and upper kitchen cabinets
+    // that the standard price does not include, so the gallery carries one included-items note (owner,
+    // 2026-12-17: "Add one included-items note"; productGalleryNotes). They are 2:1, so the gallery shows
+    // them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front-corner.webp",
+      "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-living-kitchenette.webp",
+      "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front.webp",
+      "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
