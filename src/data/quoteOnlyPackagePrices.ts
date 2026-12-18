@@ -21,7 +21,7 @@ import { formatINR, GST_PERCENT_LABEL, sellPrice } from "@/lib/pricing/gst";
 export interface QuoteOnlyPackagePrice {
   /** Shown before the figure, e.g. "Base package price". */
   label: string;
-  /** Package price before GST, in whole rupees. */
+  /** Package price before GST, in whole rupees (POC-PMO-165 is the one documented exception). */
   basePrice: number;
   /** What the package price covers (owner's wording). */
   covers: string;
@@ -129,6 +129,32 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The displayed price covers the standard studio ex-works.",
     quotedSeparately:
       "Your written quotation itemises transport to your PIN code, unloading and placement, the base, utility connections and any upgrades you choose.",
+  },
+  /*
+   * Marketing Office (id 43) and Prefab Marketing Office (id 44). Owner, 2026-12-18: convert both to
+   * enquiry-only listings; multi-module buildings stay enquiry-only until their complete delivery costs
+   * are confirmed. Both were sold online at the owner's GST-inclusive prices (2026-08-16), ₹84,00,000 and
+   * ₹1,16,00,000. The pages keep showing those same figures, now as display-only content, so no price on
+   * the site changes.
+   *
+   * basePrice is the commerce record's own base (productCommerce.ts ids 43 and 44), so the shown figure
+   * is exactly the figure the product was sold at. POC-PMO-165 is the one record here that is not whole
+   * rupees: no whole-rupee base gives ₹1,16,00,000 under sellPrice() (9,830,508 → ₹1,15,99,999;
+   * 9,830,509 → ₹1,16,00,001), so it carries the same deliberate fraction as its commerce record.
+   */
+  "POC-MO-CNTR": {
+    label: "Listed price",
+    basePrice: 7_118_644,
+    covers: "The listed price is for the 40 ft × 65 ft compound as specified on this page.",
+    quotedSeparately:
+      "Transport, unloading, crane placement and installation are priced for your site in your written quotation.",
+  },
+  "POC-PMO-165": {
+    label: "Listed price",
+    basePrice: 9_830_508.47,
+    covers: "The listed price is for the 165 ft × 58 ft building as specified on this page.",
+    quotedSeparately:
+      "Transport, foundations, on-site assembly and site services are priced for your site in your written quotation.",
   },
 };
 

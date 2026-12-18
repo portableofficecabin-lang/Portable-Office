@@ -21,6 +21,10 @@ const QUOTE_ONLY_DELIVERY_NOTES: Readonly<Record<string, string>> = {
   // Prefab Workmen Dining Hall (owner's page copy, 2026-12-17): enquiry-only; transport, unloading and
   // placement, and site water and drain connections are quoted for each site, so no delivery window.
   "POC-WDH": "Dispatch and delivery estimates are confirmed in your quotation.",
+  // Marketing Office and Prefab Marketing Office (owner, 2026-12-18): enquiry-only multi-module
+  // buildings; loads, crane placement or on-site assembly are planned for each site, so no window.
+  "POC-MO-CNTR": "Dispatch, delivery and installation timelines are confirmed in your quotation.",
+  "POC-PMO-165": "Dispatch, delivery and assembly timelines are confirmed in your quotation.",
 };
 
 /** The note that replaces the delivery window for `sku`, or undefined (show the normal line). */

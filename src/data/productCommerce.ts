@@ -771,11 +771,22 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // automated Merchant feed via FEED_IMAGE_POLICY until the per-SKU spec/image review passes.
     // size = the 40 ft × 65 ft compound the listed price buys (owner-supplied, 2026-08-16) —
     // NOT the generic size menu; the fixed price must name one exact configuration.
-    id: "43", sku: "POC-MO-CNTR", basePrice: 7118644, priceConfirmed: true, kind: "product", inStock: true,
+    //
+    // ENQUIRY-ONLY (owner, 2026-12-18: "Prepare a separate draft PR to convert Marketing Office and
+    // Prefab Marketing Office into enquiry-only listings"; also "Retain oversized, multi-module, G+1
+    // and G+2 products as enquiry-only until their complete delivery costs are confirmed"). The
+    // compound is several modules: delivery is several loads plus crane placement, which the flat
+    // per-order PIN-zone charge cannot cover (docs/merchant/marketing-office-delivery-risk-2026-12-18.md).
+    // priceConfirmed is false, so isPurchasable() and feedEligible() refuse this SKU: no Add to Cart,
+    // no JSON-LD offer, no Merchant feed item, and a stale cart line is refused by computeTotals.
+    // id, sku and basePrice are unchanged; the page shows the same ₹84,00,000 as display-only content
+    // (quoteOnlyPackagePrices.ts).
+    id: "43", sku: "POC-MO-CNTR", basePrice: 7118644, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Marketing Office",
     feedTitle: "Portable Marketing Office Container - Sales Gallery for Project Launches | Portable Office Cabin",
     size: "40 ft × 65 ft", material: "MS container modules, insulated PUF/rockwool panels", bestFor: "Project Sales Galleries & Launches",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Container Offices",
+    note: "Enquiry-only from 2026-12-18 (owner: multi-module buildings stay enquiry-only until complete delivery costs are confirmed). The listed price is display-only page content (quoteOnlyPackagePrices.ts); transport, crane placement and installation are quoted per site.",
   },
   {
     // PRODUCT CHILD of Marketing Office (id 43) — prefab building system, not a container.
@@ -786,11 +797,18 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // never leaks. Never "correct" the base — the customer price is the spec. size = the
     // 165 ft × 58 ft build the listed price buys. Purchasable on-site; kept OUT of the
     // automated Merchant feed via FEED_IMAGE_POLICY until the per-SKU spec/image review.
-    id: "44", sku: "POC-PMO-165", basePrice: 9830508.47, priceConfirmed: true, kind: "product", inStock: true,
+    //
+    // ENQUIRY-ONLY (owner, 2026-12-18; same instruction as id 43). A 165 ft × 58 ft knock-down
+    // building is several truck loads plus days of on-site assembly, none of which the flat
+    // per-order PIN-zone charge or the ₹15,000 installation line covers. priceConfirmed is false,
+    // so it is not purchasable and not fed. id, sku and basePrice (still the fractional base, see
+    // above) are unchanged; the page shows the same ₹1,16,00,000 as display-only content.
+    id: "44", sku: "POC-PMO-165", basePrice: 9830508.47, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Prefab Marketing Office",
     feedTitle: "Prefabricated Marketing Office Cabin - Sales Gallery Built to Plan | Portable Office Cabin",
     size: "165 ft × 58 ft", material: "Steel truss-roof frame, insulated PUF/rockwool sandwich panels", bestFor: "Township & Large-Launch Sales Galleries",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Container Offices",
+    note: "Enquiry-only from 2026-12-18 (owner: multi-module buildings stay enquiry-only until complete delivery costs are confirmed). The listed price is display-only page content (quoteOnlyPackagePrices.ts); transport, on-site assembly and foundations are quoted per site.",
   },
   {
     // Container Site Office — base ₹6,20,000 + 18% GST = ₹7,31,600 total (owner-supplied, 2026-07-29).
