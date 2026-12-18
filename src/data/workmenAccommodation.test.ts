@@ -27,6 +27,7 @@ import {
 } from "./workmenAccommodationSizes";
 import { computeTotals } from "@/lib/pricing/orderTotals";
 import { buildProductPageMetadata, primaryImageFor } from "@/lib/seo/productPageMeta";
+import { OFF_FEED_PRODUCT_PAGE_META } from "./offFeedProductPageMeta";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
 import { getProductSEO } from "./productSEO";
 import { optionAreaPerFloorSqFt, optionGrossAreaSqFt, optionLabel, quoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
@@ -181,7 +182,9 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     // 120 × 24 ft copy, both 2026-12-16).
     expect(commerce.h1Title).toBe("G+1 Workmen Accommodation");
     expect(commerce.feedTitle).toBe("G+1 Workmen Accommodation: 40, 60, 80, 90, 100 and 120 × 24 ft | Portable Office Cabin");
-    expect(titleText(meta().title)).toBe(commerce.feedTitle);
+    // The page <title> names the same six sizes in ≤ 60 characters, without the brand suffix (owner brief
+    // 2026-12-18, offFeedProductPageMeta.ts); the Shopping feedTitle above is unchanged.
+    expect(titleText(meta().title)).toBe("G+1 Workmen Accommodation: 40, 60, 80, 90, 100, 120 × 24 ft");
     expect(commerce.size).toBe("40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft or 120 × 24 ft, G+1 (two-storey)");
     const specs = Object.fromEntries((product.specifications ?? []).map((s) => [s.label, s.value]));
     // The page's "Size:" line takes the first row whose label names dimensions, size or floor area
@@ -854,9 +857,11 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     for (const [where, text] of Object.entries(texts)) {
       expect({ where, range: WORKER_RANGE.test(text) }).toEqual({ where, range: false });
     }
-    // The JSON-LD description (and, for this quote-only SKU, the meta description) is the visible description.
+    // The JSON-LD description is the visible description. The meta description is its ≤ 160-character
+    // snippet (owner brief 2026-12-18, offFeedProductPageMeta.ts), still with no price.
     expect(jsonLdDescription).toBe(product.description);
-    expect(String(m.description)).toBe(product.description);
+    expect(String(m.description)).toBe(OFF_FEED_PRODUCT_PAGE_META[SKU].description);
+    expect(String(m.description).length).toBeLessThanOrEqual(160);
   });
 
   it("puts worker ranges and turnkey camp contents only in the quoted-separately section", () => {
