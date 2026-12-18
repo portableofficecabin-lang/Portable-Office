@@ -153,4 +153,5 @@ Nothing about the live items changes without the owner's separate approval.
 | R3 | Band A: keep delivery free for new products (as for the live items), or charge it. |
 | R4 | Charge per load, not per order (same as D4 in the transport calculations). |
 | R5 | The live 29: keep today's zones, or move them to the bands (a separate approval; it changes live prices at checkout). |
-| R6 | Puducherry 605: route it to Zone 3 as its description says, or correct the description. |
+| R6 | Puducherry 605: route it to Zone 3 as its description says, or correct the description. **Draft #513** corrects the description (no charge changes); the owner approves it by number. |
+| R7 | Send the [request for quotation](transporter-rfq-2026-12-18.md) to transporters. Bands C–D and the L, W and permit costs stay unpublished until the replies arrive. The [product delivery structure](product-delivery-structure-2026-12-18.md) applies the rates per product and per vehicle. |

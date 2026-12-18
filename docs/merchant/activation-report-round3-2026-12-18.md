@@ -21,7 +21,23 @@ previous round, which stays the full product-by-product record.
 | 7. Images match the dimensions and specification | §2 | §2 |
 | 8. Size configurations without duplicates or cannibalisation | §3: two conflicts found with live items | §3 |
 | 9. What can be activated | §4 | §4 |
-| PR #503 (round-2 documents) | Updated to main 32dde4de; all four checks pass. **Not merged. Waiting for the owner's go-ahead.** | #503 |
+| PR #503 (round-2 documents) | **Merged 2026-12-18** with the owner's approval (merge 11e9e184; checks 4/4 against main 153095e8). After the deploy: build-info 11e9e184, the live feed byte-identical (29 items), and all 29 landing pages pass (price visible = JSON-LD = feed). | #503 |
+
+**Owner's follow-up of 2026-12-18** (after #503):
+- **Delivery structure per product** (distance, dimensions, load category, vehicles):
+  [product delivery structure](product-delivery-structure-2026-12-18.md).
+- **Transporter quotations before any new freight rate is published:** a
+  [request for quotation](transporter-rfq-2026-12-18.md), ready to send.
+- **Puducherry PIN-code routing:** a separate correction, draft **#513** (description follows routing; no
+  charge changes).
+- **Security Cabin ₹51,920 (4 × 4 ft) and ₹81,420 (6 × 6 ft):** kept as proposed, pending manufacturing cost
+  and specification confirmation.
+- **Container Office 20 × 8 and 40 × 10 ft:**
+  [specification comparison](container-office-20x8-40x10-spec-comparison-2026-12-18.md).
+- **Priority (Driver Rest, Sleeping Cabin 20 × 10, Dining Hall 20 × 10):**
+  [readiness pack](priority-three-readiness-2026-12-18.md).
+- **Unsupported BOCW wording:** a separate correction, draft **#512**.
+- **#508** stays a draft and is not merged.
 
 Private files on the office laptop, kept out of this repository (`private-merchant-evidence/`):
 - `transport-rates-calculation-2026-12-18.md`: rates per band and class, the comparison with amounts, and
