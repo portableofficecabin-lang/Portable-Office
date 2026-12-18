@@ -2922,6 +2922,172 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE 1BHK HOUSE (owner's page copy and images, 2026-12-17). A 40 × 12 ft, 480 sq ft home with a
+     * private bedroom, a separate living room, a kitchenette and a bathroom, for extended farmhouse stays,
+     * homestay guests or a private living space on a family plot. ENQUIRY-ONLY: productCommerce.ts has
+     * kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item).
+     * The owner approved showing ONE GST-inclusive ex-works base price and the standard fit-out as page
+     * content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under Prefab Homes, beside
+     * the Family Prefab Home 2BHK that its closing line links to. Id 58: 57 is the 30 × 12 ft Portable
+     * Studio House on its own unmerged branch. Appended last, so every existing product keeps its position
+     * in the array.
+     */
+    id: "58",
+    sku: "POC-P1BHK-4012",
+    name: "Portable 1BHK House, 40 × 12 ft",
+    slug: "portable-1bhk-home",
+    category: "Prefab Homes",
+    categorySlug: "prefab-homes",
+    // The owner's introduction, word for word. Its first sentence is the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A 40 × 12 ft portable home with a private bedroom, a separate living room, a kitchenette, and a bathroom. With 480 sq ft of floor area, it suits extended farmhouse stays, homestay guests, or a private living space on a family plot.",
+    // Shown on related-product tiles on other pages too (the other prefab homes), so it carries no price.
+    shortDescription:
+      "A 40 × 12 ft, 480 sq ft portable home with a private bedroom, a separate living room, a kitchenette, and a bathroom. Supplied on enquiry.",
+    // Only what the owner's copy states; no price (the Prefab Homes comparison table shows these rows
+    // too). "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec). No delivery method: the owner's copy
+    // confirms the placement method per site.
+    specifications: [
+      { label: "Dimensions", value: "40 × 12 ft" },
+      { label: "Floor Area", value: "480 sq ft" },
+      { label: "Layout", value: "1 private bedroom, living room, kitchenette, and bathroom; final room dimensions are confirmed on the approved layout" },
+      { label: "Living Room", value: "Approximately 16 ft long, with a kitchenette along one long wall" },
+      { label: "Bedroom", value: "Approximately 12 × 11 ft, with its own door, windows on two walls for cross-ventilation, and space for a double bed and wardrobe" },
+      { label: "Kitchenette", value: "Counter with sink, hob provision, and countertop sockets" },
+      { label: "Bathroom", value: "Tiled, with a WC, shower, washbasin, and internal plumbing" },
+      { label: "Walls and Roof", value: "Insulated sandwich panels" },
+      { label: "Floor", value: "Finished flooring over a cement-board deck" },
+      { label: "Windows and Door", value: "Lockable entrance door, and windows with mesh screens and grilles" },
+      { label: "Electrical", value: "Lights, fans, switches, and sockets wired to an MCB distribution board, plus an AC provision in the bedroom" },
+      { label: "Site Services Needed", value: "A prepared level base, water supply, a drain or septic connection, and single-phase power" },
+      { label: "Included in the Price", value: "The standard fit-out, ex-works" },
+      { label: "Quoted Separately", value: "Transport, unloading and placement, foundation, site utility connections, and optional upgrades" },
+      { label: "Optional Upgrades", value: "Kitchen cabinetry, bedroom AC, a furniture package, and a front deck, each quoted on request" },
+    ],
+    features: [
+      "40 × 12 ft portable home with 480 sq ft of floor area",
+      "Private bedroom of approximately 12 × 11 ft, with its own door and windows on two walls",
+      "Living room approximately 16 ft long, with a kitchenette along one long wall",
+      "Kitchenette counter with sink, hob provision, and countertop sockets",
+      "Tiled bathroom with WC, shower, washbasin, and internal plumbing",
+      "Insulated sandwich-panel walls and roof, with finished flooring over a cement-board deck",
+      "Lockable entrance door and windows with mesh screens and grilles",
+      "Lights, fans, switches, and sockets wired to an MCB distribution board, plus an AC provision in the bedroom",
+    ],
+    // The owner's four views (2026-12-17), in the order the owner chose ("All 4: order 2, 3, 1, 4"): the
+    // front corner, the living room looking toward the kitchenette and the bedroom, the front straight on
+    // and the plain back wall. The copy also asks for bedroom, bathroom and floor-plan views; none was
+    // supplied. No original of these views is on record, so the files are served exactly as the owner
+    // dropped them, with no source claimed either way. No visible label or caption (owner rule,
+    // 2026-12-15); alts in productImageCaptions.ts. The views show furniture, appliances, kitchen cabinets
+    // and a front deck that the standard price does not include, so the gallery carries one
+    // included-items note (owner, 2026-12-17: "One note covering all"; productGalleryNotes). They are 3:1
+    // and 2:1, so the gallery shows them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-1bhk-home/portable-1bhk-home-front-corner.webp",
+      "/images/products/portable-1bhk-home/portable-1bhk-home-living-kitchenette.webp",
+      "/images/products/portable-1bhk-home/portable-1bhk-home-front.webp",
+      "/images/products/portable-1bhk-home/portable-1bhk-home-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PREFAB LAUNDRY ROOM CABIN (owner's page copy and images, 2026-12-18). A 20 × 10 ft (200 sq ft)
+     * prefabricated laundry room with a wet area (two washer bays, a dryer bay and a utility sink), a
+     * folding and ironing area and a linen shelving area, for resorts, hostels, workforce accommodation
+     * and healthcare facilities. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed
+     * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner's copy shows ONE
+     * GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * The copy specified an enclosed linen room with its own door; the owner chose to match the pictures
+     * instead (2026-12-18), so the linen shelving is open to the folding area. Filed under Portable
+     * Cabins, so it joins Office & Site in the portable cabin range (portableCabinRange.ts), as the copy
+     * says. Id 62 and the SKU are the ones the copy sets; 59 and 61 are the Farm Stay Cottage and the
+     * Resort Reception Cabin, each on its own unmerged branch. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "62",
+    sku: "POC-PLR-2010",
+    name: "Prefab Laundry Room Cabin – 20 × 10 ft, with Linen Store",
+    slug: "prefab-laundry-room-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The first paragraph of the owner's introduction, word for word: the page's introduction beside the
+    // gallery. The other two paragraphs open the copy below the gallery (PrefabLaundryRoomCabinContent).
+    description:
+      "The 20 × 10 ft Prefab Laundry Room Cabin provides a dedicated space for washing, drying, folding, ironing and storing linen within a single 200 sq ft prefabricated structure.",
+    // The copy's category-table description, as a sentence. Shown on related-product tiles on other pages
+    // too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft prefab laundry room with washer connections, a dryer provision, a folding counter and dedicated linen shelving for hospitality and workforce facilities. Supplied on enquiry.",
+    // The owner's technical specification table, row for row, plus the layout from the copy's product
+    // details. No price. "Dimensions" in the first label: the page's "Size:" line shows the first row
+    // whose label names dimensions, size or floor area (ProductDetailServer sizeSpec). The two linen rows
+    // follow the pictures (owner, 2026-12-18): open shelving beside the folding counter, not a separate room.
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq ft" },
+      { label: "Configuration", value: "Washing area, folding and ironing area, and linen shelving" },
+      { label: "External Height", value: "9 ft 6 in" },
+      { label: "Internal Clear Height", value: "Approx. 8 ft 6 in" },
+      { label: "Structural Framework", value: "MS tubular steel frame" },
+      { label: "Steel Surface Finish", value: "Primer and enamel paint" },
+      { label: "Wall Panels", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Roof Panels", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Wet-area Wall Lining", value: "Washable PVC lining up to 4 ft" },
+      { label: "Flooring", value: "Steel tray with seamless anti-slip vinyl" },
+      { label: "Floor Drainage", value: "One floor drain" },
+      { label: "Main Door", value: "Wide steel door" },
+      { label: "Windows", value: "2 nos." },
+      { label: "Washing Machine Provisions", value: "2 nos." },
+      { label: "Dryer Provision", value: "1 no. with wall vent sleeve" },
+      { label: "Utility Sink", value: "1 no." },
+      { label: "Folding Counter", value: "6 ft laminate counter" },
+      { label: "Ironing Provision", value: "Electrical point and shelf" },
+      { label: "Hanging Rail", value: "Included" },
+      { label: "Linen Storage", value: "5 × 10 ft open shelving area beside the folding counter" },
+      { label: "Storage Shelving", value: "Four-tier slatted racks" },
+      { label: "Water Supply", value: "CPVC piping with isolation valves" },
+      { label: "Drainage", value: "75 mm PVC outlet" },
+      { label: "Geyser Provision", value: "25-litre geyser point" },
+      { label: "Electrical Distribution", value: "MCB distribution board with RCD protection" },
+      { label: "Machine Sockets", value: "3 nos., 16 A" },
+      { label: "General Sockets", value: "4 nos., 6 A" },
+      { label: "Lighting", value: "LED lights" },
+      { label: "Exhaust Fans", value: "2 nos." },
+      { label: "Foundation", value: "Concrete base or plinth blocks as per approved drawing" },
+    ],
+    // Drawn from the owner's copy only.
+    features: [
+      "20 × 10 ft cabin with 200 sq ft of floor area",
+      "Two washing machine bays with hot and cold water connections and individual isolation valves",
+      "One dryer bay with an external vent sleeve",
+      "Deep utility washing sink and floor drainage provision",
+      "6 ft laminate folding counter with an ironing point, shelf and hanging rail",
+      "5 × 10 ft linen shelving area with four-tier slatted racks",
+      "Steel floor tray with seamless anti-slip vinyl and washable PVC wall lining up to 4 ft in the wet area",
+      "Dedicated machine circuits with RCD protection and two exhaust fans",
+    ],
+    // The owner's three views (2026-12-18), in the copy's gallery order: the main exterior view (the front
+    // corner), the front straight on and the back. The copy also lists an interior view and a floor plan;
+    // neither was supplied. No original of these views is on record, so the files are served exactly as
+    // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+    // 2026-12-15); the alts are the owner's (productImageCaptions.ts). The views show washing machines, a
+    // stainless-steel table and linen that the standard price does not include, so the gallery carries the
+    // one included-items note the owner chose (productGalleryNotes). They are 16:9, so the gallery shows
+    // them whole ("contain").
+    images: [
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-front.webp",
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
