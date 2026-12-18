@@ -488,6 +488,20 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "The 30 × 12 ft Portable Studio House gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.",
     keywords: "portable studio house, portable studio house 30 x 12 ft, prefab studio house, portable studio home, studio house with kitchenette and bathroom, portable guest studio, guest studio cabin, resort studio unit, 360 sq ft studio house, factory-finished studio house",
   },
+  /* Portable 1BHK House (id 58) — enquiry-only (owner's page copy, 2026-12-17; keyword-led name, title
+   * and lead keyword approved by the owner the same day, slug unchanged). `description` is the first
+   * sentence of the visible introduction in products.ts, word for word, so the meta and JSON-LD
+   * description fit the 160-character snippet. No other product page targets a 1BHK house (four
+   * content pages mention 1BHK layouts in passing); every keyword names the 1BHK, leaving "prefab home",
+   * "2BHK", "villa", "farmhouse prefab", "studio" and "farm stay" to the pages that own them (no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "58".feedTitle, which is what renders (no brand suffix, 45 characters). */
+  "58": {
+    title: "Portable 1BHK House 40 × 12 ft, Ready to Move",
+    h1: "Portable 1BHK House, 40 × 12 ft",
+    description: "A 40 × 12 ft portable home with a private bedroom, a separate living room, a kitchenette, and a bathroom.",
+    keywords: "portable 1bhk house, portable 1bhk house 40 x 12 ft, prefab 1bhk house, portable 1 bhk home, ready to move 1bhk house, 1bhk portable home, 480 sq ft 1bhk house, 1bhk house with kitchenette and bathroom, factory-built 1bhk house",
+  },
   /* Prefab Farm Stay Cottage (id 59) — enquiry-only (owner's page copy, 2026-12-17). The name, H1 and
    * title are the keyword-led ones the owner approved on 2026-12-17 ("Apply the names"; the page was
    * drafted as "Portable Farm Stay Room"); the slug stays portable-farm-stay-room. `description` is the

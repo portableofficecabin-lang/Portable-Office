@@ -163,6 +163,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "57": "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front-corner.webp",
   "POC-PSH-3012": "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front-corner.webp",
   "portable-studio-home-30x12": "/images/products/portable-studio-home-30x12/portable-studio-home-30x12-front-corner.webp",
+  // Portable 1BHK House — the front corner (owner, 2026-12-17: "All 4: order 2, 3, 1, 4"). Must stay
+  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "58": "/images/products/portable-1bhk-home/portable-1bhk-home-front-corner.webp",
+  "POC-P1BHK-4012": "/images/products/portable-1bhk-home/portable-1bhk-home-front-corner.webp",
+  "portable-1bhk-home": "/images/products/portable-1bhk-home/portable-1bhk-home-front-corner.webp",
   // Prefab Farm Stay Cottage — the front-corner view (owner, 2026-12-17: "All 4: order 2, 1, 3, 4"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.
