@@ -1,27 +1,49 @@
-# UPDATE PAGE BRANCHES: clears the "both pages added entries at the same place" conflicts on open
-# PRs automatically, so a page PR never sits on "This branch has conflicts that must be resolved"
-# just because another page merged first.
+# UPDATE PAGE BRANCHES: finishes the one kind of merge that holds product-page PRs up. Main and a
+# page branch both added catalogue entries at the same place, so GitHub shows "This branch has
+# conflicts" although the answer is always "keep both" (scripts/merge-main-append.mjs). All the rules
+# are in scripts/ci/page-branch-rules.mjs (unit-tested in page-branch-rules.test.mjs, which runs first in
+# every run) and the steps in scripts/ci/update-page-branches.mjs.
 #
-# It runs scripts/ci/update-page-branches.mjs (its header has the full rules). In short: for each
-# open, non-draft PR into main from a branch of this repository that conflicts with main, it merges
-# main and resolves the conflicts with scripts/merge-main-append.mjs. If every file resolves, it
-# pushes the merge commit to the PR branch (fast-forward only, never a force push), starts the PR
-# checks on it and leaves one comment on the PR. Anything it cannot resolve is left untouched, with
-# a comment that gives the commands for a hand update.
-# It NEVER merges a PR and never pushes to main. Opt a PR out with the label "no-auto-update".
+#   plan     read-only. Open PRs into main from content/... branches of this repo (not drafts, not
+#            labelled no-auto-update) that conflict with main. Stops at once, with a report, when the
+#            branch changes anything but product content (never cart, checkout, payment, GST, shipping,
+#            Merchant feed, database, auth, admin or security code), deletes a file, conflicts outside
+#            the allowlisted catalogue files, needs a person to choose between two edits of the same
+#            lines, or when main changed a workflow file.
+#   verify   read-only, one job per PR, the PR's code runs here only. Recreates the planned merge, then:
+#            the product-integrity check (no product, SKU, URL slug, price, image or content entry of
+#            main or of the branch lost, changed or duplicated; cart, checkout and the Merchant feed
+#            unchanged), lint, typecheck, tests and a production build.
+#   publish  the ONLY job that can write, and only when the switch below is "on". For each verified PR:
+#            pushes the exact verified merge to the PR branch (fast-forward only, never forced),
+#            starts pr-checks.yml on it, confirms the checks started, and keeps ONE comment on the PR.
+#            Every report that needs a person is posted there too, at most once per (branch, main).
+#   report   read-only: the same table as publish, for dry runs. Nothing is pushed or posted.
+# It never approves or merges a PR, never pushes to main and never force-pushes.
 #
-# WHY pull_request_target, NOT pull_request: GitHub does not run pull_request workflows for a PR that
-# has a merge conflict, which is exactly the case this exists for. pull_request_target runs main's
-# copy of this file and of the scripts. The PR branch is only fetched and merged as data; none of
-# its code is run.
+# SWITCH (emergency off): repository variable PAGE_BRANCH_AUTO_UPDATE, under Settings → Secrets and
+# variables → Actions → Variables.
+#   not set / off  automatic runs do nothing (the state after this file lands)
+#   dry-run        automatic runs plan and verify, and only report
+#   on             automatic runs push verified merges
+# "Run workflow" is a dry run unless you untick "dry run" AND the variable is "on". To stop a PR being
+# touched: label it no-auto-update. To stop everything: set the variable to off, or Actions → Update
+# page branches → "…" → Disable workflow.
 #
-# WHY IT STARTS pr-checks.yml ITSELF: a push made with GITHUB_TOKEN does not trigger other workflows
-# (GitHub's loop guard), so the merge commit would otherwise get no lint/typecheck/test/build
-# results. workflow_dispatch is the documented exception.
+# WHY pull_request_target: GitHub does not run pull_request workflows for a PR with a merge conflict,
+# the exact case this is for. pull_request_target runs main's copy of this file and of the scripts.
+# The PR's code runs only in `verify`, which has a read-only token, no stored credentials and no
+# shared npm cache. `publish` runs only git and main's scripts.
 #
-# LIMITATION: GITHUB_TOKEN may not push a commit that changes .github/workflows. When main has changed
-# a workflow since a branch started, that branch gets a "needs one update by hand" comment instead.
-# That includes every PR that is open, and conflicting, when this file first lands on main.
+# WHY publish STARTS pr-checks.yml ITSELF: a push made with GITHUB_TOKEN starts no workflow (GitHub's
+# loop guard, which is also what keeps this from ever triggering itself), so the merge commit would
+# get no lint/typecheck/test/build results. workflow_dispatch is the documented exception, and its
+# results attach to the commit, so they show on the PR (as they did for #447). publish waits until
+# lint, typecheck, test and build exist on the new commit, and says so on the PR if they do not.
+#
+# LIMITATION: GITHUB_TOKEN may not push a commit that changes .github/workflows, so a branch that
+# started before main changed a workflow file gets a "needs one update by hand" report. That includes
+# every PR open, and conflicting, when this file first lands.
 #
 # DEPLOYMENT IS UNTOUCHED: production still deploys only from deploy-hostinger.yml on push to main.
 name: Update page branches
@@ -31,11 +53,11 @@ on:
     branches: [main]
   pull_request_target:
     branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review, unlabeled]
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Report only: push nothing, post nothing"
+        description: "Dry run: report only, push nothing, post nothing"
         type: boolean
         default: true
       pr:
@@ -43,36 +65,180 @@ on:
         type: string
         required: false
 
-permissions:
-  contents: write # push the merge commit to the PR branch
-  pull-requests: write # the one status comment per PR
-  actions: write # start pr-checks.yml on the new commit
+# Nothing by default; every job asks for the least it needs.
+permissions: {}
 
-# One run at a time. Every run looks at every open PR, so a queued run that GitHub replaces with a
-# newer one loses nothing.
+# One run at a time, so two runs never race on the same branch. Every run looks at every open PR, so a
+# queued run that GitHub replaces with a newer one loses nothing.
 concurrency:
   group: update-page-branches
   cancel-in-progress: false
 
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
 jobs:
-  update:
-    name: update page branches
+  plan:
+    name: plan
+    if: >-
+      github.actor != 'github-actions[bot]' && (github.event_name == 'workflow_dispatch'
+      || vars.PAGE_BRANCH_AUTO_UPDATE == 'on' || vars.PAGE_BRANCH_AUTO_UPDATE == 'dry-run')
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read # read the branches
+      pull-requests: read # list open PRs and read this workflow's earlier comment
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      candidates: ${{ steps.plan.outputs.candidates }}
+      reports: ${{ steps.plan.outputs.reports }}
+      has_candidates: ${{ steps.plan.outputs.has_candidates }}
     steps:
-      - name: Check out main (tools come from main, never from a PR branch)
+      - name: Check out main (all tools come from main)
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Merge main into PR branches that conflict with it
+      - name: Self-test the rules before using them
+        run: node --test scripts/ci/page-branch-rules.test.mjs
+      - name: Plan
+        id: plan
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+          EVENT_NAME: ${{ github.event_name }}
+          MODE_VALUE: ${{ vars.PAGE_BRANCH_AUTO_UPDATE }}
+          DRY_RUN_INPUT: ${{ inputs.dry_run }}
           ONLY_PR: ${{ inputs.pr }}
-        run: node scripts/ci/update-page-branches.mjs
+        run: node scripts/ci/update-page-branches.mjs plan
+
+  verify:
+    name: "verify #${{ matrix.pr.number }}"
+    needs: plan
+    if: needs.plan.outputs.has_candidates == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        pr: ${{ fromJSON(needs.plan.outputs.candidates) }}
+    env:
+      PR_JSON: ${{ toJSON(matrix.pr) }}
+    steps:
+      - name: Check out main (no stored credentials; the PR's code runs in this job)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      # No npm cache on purpose: a cache written while the PR's code runs must not reach other workflows.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recreate the planned merge (tools copied from main first)
+        id: merge
+        run: node scripts/ci/update-page-branches.mjs prepare
+      - name: Install dependencies
+        id: install
+        run: npm ci
+      - name: Product integrity (merge base, branch, main and merged catalogue)
+        id: integrity
+        run: node "$RUNNER_TEMP/page-branch-tools/scripts/ci/update-page-branches.mjs" integrity
+      - name: Lint (no new ESLint errors)
+        id: lint
+        run: npm run lint:ratchet
+      - name: Typecheck
+        id: typecheck
+        run: npm run typecheck
+      - name: Tests (unit, robots, product families and variants, SEO static audit)
+        id: test
+        run: |
+          npm test
+          npm run robots:test
+          npm run variants:test
+          npm run seo:audit
+      - name: Production build
+        id: build
+        run: npm run build
+      - name: Record the result
+        if: always()
+        env:
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node "$RUNNER_TEMP/page-branch-tools/scripts/ci/update-page-branches.mjs" record
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-${{ matrix.pr.number }}
+          path: ${{ runner.temp }}/verify-result/
+          retention-days: 7
+
+  report:
+    name: dry-run report
+    needs: [plan, verify]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.mode == 'dry-run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.has_candidates == 'true'
+        with:
+          pattern: verify-*
+          path: ${{ runner.temp }}/verify-results
+          merge-multiple: true
+      - name: Report (dry run, nothing is pushed or posted)
+        env:
+          MODE: dry-run
+          CANDIDATES: ${{ needs.plan.outputs.candidates }}
+          REPORTS: ${{ needs.plan.outputs.reports }}
+          RESULTS_DIR: ${{ runner.temp }}/verify-results
+        run: node scripts/ci/update-page-branches.mjs publish
+
+  publish:
+    name: publish
+    needs: [plan, verify]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.mode == 'live'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # push the verified merge to the PR branch (never main: see skipReason)
+      pull-requests: write # the one comment per PR
+      actions: write # start pr-checks.yml on the new commit
+      checks: read # confirm lint, typecheck, test and build started
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.has_candidates == 'true'
+        with:
+          pattern: verify-*
+          path: ${{ runner.temp }}/verify-results
+          merge-multiple: true
+      - name: Push verified merges, start their checks, comment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE: live
+          CANDIDATES: ${{ needs.plan.outputs.candidates }}
+          REPORTS: ${{ needs.plan.outputs.reports }}
+          RESULTS_DIR: ${{ runner.temp }}/verify-results
+        run: node scripts/ci/update-page-branches.mjs publish
