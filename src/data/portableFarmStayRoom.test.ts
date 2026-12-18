@@ -152,11 +152,16 @@ describe("Prefab Farm Stay Cottage (POC-PFSR-2012): an enquiry-only listing", ()
     for (const text of [seo.title, seo.h1 ?? ""]) {
       expect({ text, otherTerm: /\bstudio\b|\b[12]\s?bhk\b|one[- ]bedroom|\bvilla\b/i.test(text) }).toEqual({ text, otherTerm: false });
     }
-    // No other product page targets a farm stay or a cottage.
+    // No other product page targets a farm stay or a cottage. A farm stay's reception or check-in building
+    // is a different search intent (the Resort Reception Cabin, id 61, on its own branch, targets "farm stay
+    // reception cabin"), so "farm stay reception" is left to it.
+    const OWN_TERMS = /farm\s?stay(?!\s+reception)|cottage/i;
+    expect(OWN_TERMS.test("farm stay reception cabin")).toBe(false);
+    expect(OWN_TERMS.test("farm stay room")).toBe(true);
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);
       const text = `${other.title} ${other.keywords} ${other.h1 ?? ""}`;
-      expect({ id: p.id, hit: /farm\s?stay|cottage/i.test(text) }).toEqual({ id: p.id, hit: false });
+      expect({ id: p.id, hit: OWN_TERMS.test(text) }).toEqual({ id: p.id, hit: false });
     }
   });
 
