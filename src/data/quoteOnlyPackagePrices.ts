@@ -96,6 +96,22 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "The ex-works package includes the cabin and the specified dispatch fit-out, including bench seating, charging points, dispatch counter, service windows, fans and shaded outdoor bench.",
     quotedSeparately: "Transport, unloading, placement and the external water connection for the cooler are quoted separately.",
   },
+  /*
+   * Portable Courtyard House (id 60). Owner's page copy, 2026-12-18: two 30 × 12 ft modules (living and
+   * kitchen; two bedrooms and a bathroom) joined by a covered sit-out, enquiry-only with "Request a Site
+   * Quote" and kept out of the Merchant feed. The owner's copy sets ONE GST-inclusive base price and says
+   * what it covers: "The GST-inclusive base price covers both fitted modules and the covered sit-out roof.
+   * Paving or decking, foundation work, freight and crane hire are quoted separately." Only that
+   * GST-inclusive figure is published; the owner's tax breakdown and benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-PCH-2x3012": {
+    label: "Base price",
+    basePrice: 1_089_000,
+    covers: "The base price covers both fitted modules and the covered sit-out roof.",
+    quotedSeparately: "Paving or decking, foundation work, freight and crane hire are quoted separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
