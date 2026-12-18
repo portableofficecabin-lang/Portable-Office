@@ -7,6 +7,9 @@ const DOOR_TO_DOOR = `${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max
 /** The Portable Courtyard House's display-only base price (id 60, enquiry-only), for its meta description below. */
 const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 
+/** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
+const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
+
 /**
  * The Resort Reception Cabin's display-only price (id 61), as its own meta description states it, read
  * from the one record the price box and the size table also read (quoteOnlyPackagePrices.ts), so the
@@ -495,6 +498,37 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Portable Studio House, 30 × 12 ft",
     description: "The 30 × 12 ft Portable Studio House gives you a place to stay on your own plot, with an open living and sleeping area, a kitchenette and a separate bathroom.",
     keywords: "portable studio house, portable studio house 30 x 12 ft, prefab studio house, portable studio home, studio house with kitchenette and bathroom, portable guest studio, guest studio cabin, resort studio unit, 360 sq ft studio house, factory-finished studio house",
+  },
+  /* Portable 1BHK House (id 58) — enquiry-only (owner's page copy, 2026-12-17; keyword-led name, title
+   * and lead keyword approved by the owner the same day, slug unchanged). `description` is the first
+   * sentence of the visible introduction in products.ts, word for word, so the meta and JSON-LD
+   * description fit the 160-character snippet. No other product page targets a 1BHK house (four
+   * content pages mention 1BHK layouts in passing); every keyword names the 1BHK, leaving "prefab home",
+   * "2BHK", "villa", "farmhouse prefab", "studio" and "farm stay" to the pages that own them (no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "58".feedTitle, which is what renders (no brand suffix, 45 characters). */
+  "58": {
+    title: "Portable 1BHK House 40 × 12 ft, Ready to Move",
+    h1: "Portable 1BHK House, 40 × 12 ft",
+    description: "A 40 × 12 ft portable home with a private bedroom, a separate living room, a kitchenette, and a bathroom.",
+    keywords: "portable 1bhk house, portable 1bhk house 40 x 12 ft, prefab 1bhk house, portable 1 bhk home, ready to move 1bhk house, 1bhk portable home, 480 sq ft 1bhk house, 1bhk house with kitchenette and bathroom, factory-built 1bhk house",
+  },
+  /* Prefab Laundry Room Cabin (id 62) — enquiry-only (owner's page copy, 2026-12-18). `title`, `h1` and
+   * `description` are the owner's meta title, H1 and meta description, word for word; the description's
+   * price is read from the same record as the price box and the price section (quoteOnlyPackagePrices.ts),
+   * so they can never differ, and the SKU is never fed and has no JSON-LD Offer. `keywords` are the copy's
+   * primary and secondary keywords: each names a laundry or linen room, the terms the copy reserves for
+   * this page, and none uses a term it reserves for another page (toilet, washroom, shower block, bathroom
+   * block, canteen, store container, tool store, workmen accommodation, labour camp, hostel cabin or the
+   * broad portable cabin terms; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
+   * byte-identical to productCommerce "62".feedTitle, which is what renders (no brand suffix). */
+  "62": {
+    title: "Prefab Laundry Room Cabin, 20 × 10 ft, with Linen Store",
+    h1: "Prefab Laundry Room Cabin – 20 × 10 ft, with Linen Store",
+    description:
+      "A 20 × 10 ft prefab laundry room with two washer connections, a dryer point, a folding counter and a shelved linen store." +
+      (LAUNDRY_ROOM_PRICE ? ` ${packagePriceInclGst(LAUNDRY_ROOM_PRICE)} incl. GST.` : ""),
+    keywords: "prefab laundry room cabin, portable laundry cabin, prefab laundry room, laundry and linen room, linen room cabin, resort laundry cabin, laundry cabin with washer connections, 20 x 10 ft laundry cabin, site laundry room for workers, modular laundry room, prefabricated linen storage room",
   },
   /* Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61) — enquiry-only (owner's page copy,
    * 2026-12-18). `title` and `h1` are the owner's meta title and heading; `title` must stay
