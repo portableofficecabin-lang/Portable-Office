@@ -26,6 +26,10 @@
  *   # resolve any MANUAL file by hand, then: npm run typecheck && npm test, and commit the merge.
  *
  * It never commits, never touches a file that is not in conflict and never runs a destructive git command.
+ *
+ * Open PRs get this automatically: .github/workflows/update-page-branches.yml runs it (through
+ * scripts/ci/update-page-branches.mjs) whenever main or a PR branch changes, and pushes the merge when
+ * every file resolves. Run it by hand only when that workflow comments that a branch needs it.
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";

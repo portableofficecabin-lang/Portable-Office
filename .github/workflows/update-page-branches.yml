@@ -1,0 +1,78 @@
+# UPDATE PAGE BRANCHES: clears the "both pages added entries at the same place" conflicts on open
+# PRs automatically, so a page PR never sits on "This branch has conflicts that must be resolved"
+# just because another page merged first.
+#
+# It runs scripts/ci/update-page-branches.mjs (its header has the full rules). In short: for each
+# open, non-draft PR into main from a branch of this repository that conflicts with main, it merges
+# main and resolves the conflicts with scripts/merge-main-append.mjs. If every file resolves, it
+# pushes the merge commit to the PR branch (fast-forward only, never a force push), starts the PR
+# checks on it and leaves one comment on the PR. Anything it cannot resolve is left untouched, with
+# a comment that gives the commands for a hand update.
+# It NEVER merges a PR and never pushes to main. Opt a PR out with the label "no-auto-update".
+#
+# WHY pull_request_target, NOT pull_request: GitHub does not run pull_request workflows for a PR that
+# has a merge conflict, which is exactly the case this exists for. pull_request_target runs main's
+# copy of this file and of the scripts. The PR branch is only fetched and merged as data; none of
+# its code is run.
+#
+# WHY IT STARTS pr-checks.yml ITSELF: a push made with GITHUB_TOKEN does not trigger other workflows
+# (GitHub's loop guard), so the merge commit would otherwise get no lint/typecheck/test/build
+# results. workflow_dispatch is the documented exception.
+#
+# LIMITATION: GITHUB_TOKEN may not push a commit that changes .github/workflows. When main has changed
+# a workflow since a branch started, that branch gets a "needs one update by hand" comment instead.
+# That includes every PR that is open, and conflicting, when this file first lands on main.
+#
+# DEPLOYMENT IS UNTOUCHED: production still deploys only from deploy-hostinger.yml on push to main.
+name: Update page branches
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only: push nothing, post nothing"
+        type: boolean
+        default: true
+      pr:
+        description: "Only this PR number (leave empty for every open PR)"
+        type: string
+        required: false
+
+permissions:
+  contents: write # push the merge commit to the PR branch
+  pull-requests: write # the one status comment per PR
+  actions: write # start pr-checks.yml on the new commit
+
+# One run at a time. Every run looks at every open PR, so a queued run that GitHub replaces with a
+# newer one loses nothing.
+concurrency:
+  group: update-page-branches
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: update page branches
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main (tools come from main, never from a PR branch)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Merge main into PR branches that conflict with it
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+          ONLY_PR: ${{ inputs.pr }}
+        run: node scripts/ci/update-page-branches.mjs
