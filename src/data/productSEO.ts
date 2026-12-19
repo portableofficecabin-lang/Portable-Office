@@ -10,6 +10,9 @@ const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 /** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
 const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 
+/** The Portable Ticket Counter Cabin's display-only base price (id 70, enquiry-only), for its meta description below. */
+const TICKET_COUNTER_PRICE = quoteOnlyPackagePrice("POC-TCC-1008", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -536,6 +539,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Prefab Farm Stay Cottage",
     description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
     keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
+  /* Portable Ticket Counter Cabin (id 70) — enquiry-only (owner's page copy, 2026-12-19). `title`, `h1` and
+   * `description` are the owner's meta title, H1 and meta description, matched to the pictures (owner,
+   * "Match the pictures", 2026-12-19): one wide service window, so "Two Windows" and "two service windows"
+   * are gone, with one lockable cash drawer and one night shutter. The description's price is read from
+   * the same record as the price box and the size table (quoteOnlyPackagePrices.ts), so they can never
+   * differ, and the SKU is never fed and has no JSON-LD Offer. `keywords` lead with the copy's four focus
+   * terms; each names a ticket or billing counter, terms no other product page targets, and none uses the
+   * security, guard, toll, shop, kiosk, showroom, office or broad portable cabin terms other pages own (no
+   * keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "70".feedTitle, which is what renders (no brand suffix). */
+  "70": {
+    title: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    h1: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    description:
+      "10 × 8 ft portable ticket counter cabin with a wide service window, billing counter, lockable cash drawer and night shutter." +
+      (TICKET_COUNTER_PRICE ? ` ${packagePriceInclGst(TICKET_COUNTER_PRICE)} incl. GST.` : ""),
+    keywords: "portable ticket counter cabin, ticket booth, billing counter cabin, parking ticket cabin, ticket counter cabin 10 x 8 ft, prefab ticket counter cabin, ticket counter cabin with service window, portable billing counter cabin",
   },
 };
 

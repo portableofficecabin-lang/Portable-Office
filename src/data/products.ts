@@ -3161,6 +3161,86 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE TICKET COUNTER CABIN (owner's page copy and images, 2026-12-19). A 10 × 8 ft (80 sq ft) fitted
+     * ticket and billing cabin: a wide sliding service window facing the queue, a full-width billing counter
+     * with lockable cash storage, a night shutter, and a staff door in the end wall. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy described two 3 ft service windows, two staff
+     * positions and a rear door; the pictures show one wide two-panel sliding window with a canopy above
+     * and a stainless-steel ledge below, one staff chair at a counter with a drawer-and-cupboard pedestal,
+     * and the steel door with a louvred window in the end wall. The text follows the pictures; a second
+     * service window and staff position are an option, and the copy's other fittings stay as listed.
+     * The copy said "List under Commercial", which the range does not have; the owner chose Portable
+     * Cabins → Shops (portableCabinRange.ts GROUP_BY_ID). Id 70 and the SKU are the ones the copy sets.
+     * Appended last, so every existing product keeps its position in the array.
+     */
+    id: "70",
+    sku: "POC-TCC-1008",
+    name: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    slug: "portable-ticket-counter-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the page's introduction
+    // beside the gallery.
+    description:
+      "Take payments and issue tickets or receipts from a 10 × 8 ft fitted ticket and billing cabin. A wide sliding service window in the front wall faces the queue, with a canopy above and a stainless-steel ledge below. A door in the end wall lets staff enter away from the queue, and a night shutter closes over the service window after hours.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 10 × 8 ft ticket counter cabin with a wide sliding service window, a fitted billing counter, lockable cash storage and a night shutter. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, with the layout as the pictures show
+    // it (owner, 2026-12-19: "Match the pictures"). No price. "Dimensions" in the first label: the page's
+    // "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "10 × 8 ft" },
+      { label: "Gross Footprint", value: "80 sq ft" },
+      { label: "Height", value: "8 ft 6 in external, approximately 7 ft 8 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
+      { label: "Service Window", value: "Wide two-panel sliding window in the front wall at a 42 in sill height, with a canopy above and a stainless-steel ledge below" },
+      { label: "Billing Counter", value: "Full-width, 24 in-deep laminate counter with a drawer-and-cupboard pedestal and a lockable cash drawer" },
+      { label: "Staff Access and Ventilation", value: "Steel door with a lever lock and a louvred window in the end wall" },
+      { label: "Electrical", value: "MCB board, LED lights, fan, AC point, six sockets and conduits for POS, CCTV and a turnstile or barrier controller" },
+      {
+        label: "Options",
+        value:
+          "Split AC, a second service window and staff position, roller shutters, upgraded service-window glazing, barrier-controller mounting, brand-colour cladding or a 10 × 10 ft version with a toilet",
+      },
+    ],
+    // Drawn from the owner's copy only, with the layout matched to the pictures.
+    features: [
+      "10 × 8 ft fitted cabin with an 80 sq ft footprint",
+      "Wide two-panel sliding service window at a 42 in sill height, with a speech grille, a canopy above and a full-width stainless-steel ledge below",
+      "Full-width, 24 in-deep laminate billing counter with a drawer-and-cupboard pedestal, a lockable cash drawer and a lockable drop box",
+      "Staff chair, coat hook, personal-items shelf and a lockable back-wall cabinet for the float, ticket rolls and registers",
+      "Galvanised-steel night shutter that locks from inside, and a front fascia for the venue name and queue signage",
+      "Steel door with a lever lock and a louvred window in the end wall, away from the queue",
+      "50 mm PUF-insulated wall and roof panels on a mild-steel tubular frame",
+      "Lifts as one unit with the fitted counter and wiring in place",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 4, 3, 1"): the
+    // front corner with the service window and the door end, the interior, the front straight on and the
+    // back. The copy also lists a "shutters closed" view and a floor plan; neither was supplied. No
+    // original of these views is on record, so the files are served exactly as the owner dropped them,
+    // with no source claimed either way. No visible label or caption (owner rule, 2026-12-15); the alts
+    // describe only what each view shows (productImageCaptions.ts). The views show a computer, a receipt
+    // printer and a cash box that the standard price does not include, so the gallery carries one
+    // included-items note (productGalleryNotes). The front and back views are nearly square, so the
+    // gallery shows every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
+      "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-interior.webp",
+      "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front.webp",
+      "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

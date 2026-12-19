@@ -183,6 +183,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The base price is ex-works.",
     quotedSeparately: "Transport, unloading and placement, the foundation, and site utility connections are quoted separately.",
   },
+  /*
+   * Portable Ticket Counter Cabin (id 70). Owner's page copy, 2026-12-19: one 10 × 8 ft fitted ticket and
+   * billing cabin, enquiry-only with "Request a Site Quote" and kept out of the Merchant feed. The owner
+   * approved showing the base price the same day ("Approve, show ₹1,49,860"), after the check the copy
+   * asked for against the security cabins in the Merchant feed. `covers` and `quotedSeparately` are the
+   * copy's "Delivery and site quotation" sentences, for the one service window the pictures show (owner,
+   * "Match the pictures"). Only the GST-inclusive figure is published: the owner's
+   * tax breakdown and price comparisons stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹1,49,860 including 18% GST exactly.
+   */
+  "POC-TCC-1008": {
+    label: "Base price",
+    basePrice: 127_000,
+    covers:
+      "The base price covers the fitted cabin ex-works from our Bangalore yard, including the counter, service window, night shutter and listed fittings. POS equipment, split AC and signage artwork are customer-supplied or quoted as options.",
+    quotedSeparately: "Transport, placement and plinth work are quoted for your location.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
