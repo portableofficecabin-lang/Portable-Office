@@ -10,6 +10,9 @@ const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 /** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
 const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 
+/** The Portable Mobile Repair Shop Cabin's display-only base price (id 71, enquiry-only), for its meta description below. */
+const MOBILE_REPAIR_SHOP_PRICE = quoteOnlyPackagePrice("POC-MRS-1010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -536,6 +539,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Prefab Farm Stay Cottage",
     description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
     keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
+  /* Portable Mobile Repair Shop Cabin (id 71) — enquiry-only (owner's page copy, 2026-12-19). `title` and
+   * `h1` are the owner's meta title and H1, word for word. `description` is the owner's meta description
+   * with the accessory display the pictures show in place of the service counter (owner, "Match the
+   * pictures", 2026-12-19); its price is read from the same record as the price box and the size table
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` lead with the copy's three focus terms; each names phone, mobile or electronics
+   * repair, terms no other page targets, and none uses the shop cabin, kiosk, showroom, workshop or broad
+   * portable cabin terms other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must
+   * stay byte-identical to productCommerce "71".feedTitle, which is what renders (no brand suffix). */
+  "71": {
+    title: "Portable Mobile Repair Shop Cabin, 10 × 10 ft, Glass Front",
+    h1: "Portable Mobile Repair Shop Cabin, 10 × 10 ft",
+    description:
+      "10 × 10 ft portable phone repair shop with a glass front, accessory display, anti-static repair bench and lockable storage." +
+      (MOBILE_REPAIR_SHOP_PRICE ? ` ${packagePriceInclGst(MOBILE_REPAIR_SHOP_PRICE)} incl. GST.` : ""),
+    keywords: "portable mobile repair shop, mobile phone repair cabin, prefab electronics repair shop, phone repair cabin, mobile repair cabin, 10 x 10 ft phone repair cabin, mobile repair and accessories outlet, prefab phone repair outlet, modular phone repair unit, mobile repair service centre",
   },
 };
 

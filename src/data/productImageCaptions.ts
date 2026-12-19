@@ -393,6 +393,24 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Portable Mobile Repair Shop Cabin (id 71, POC-MRS-1010): the owner's four views in the order the owner
+  // chose (2026-12-19, "All 4: order 2, 4, 3, 1"). The front corner carries the copy's exterior alt, word
+  // for word; the interior carries the copy's repair-bench alt matched to the picture (a plain lamp arm, not
+  // a magnifier, below the accessory rail); the front view names the bench and display seen through its
+  // window; the back gets a plain alt. The copy's service-area and floor-plan alts are not used, because
+  // those views were not supplied. No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. Nothing is written on or under any
+  // single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-mobile-repair-shop-cabin-front-corner.webp":
+    "10 × 10 ft mobile phone repair cabin with a glazed entrance and display window",
+  "portable-mobile-repair-shop-cabin-interior.webp":
+    "Phone repair bench with an anti-static mat, lamp arm and lockable handset drawers, below an accessory display rail",
+  "portable-mobile-repair-shop-cabin-front.webp":
+    "Repair bench and accessory display seen through the display window of the 10 × 10 ft phone repair cabin",
+  "portable-mobile-repair-shop-cabin-rear.webp":
+    "Plain rear wall of the 10 × 10 ft mobile phone repair cabin",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -686,6 +704,11 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Portable Mobile Repair Shop Cabin (id 71): the views show screwdrivers, a bench power supply, a board
+  // holder and phone cases. The copy leaves tools and stock to the customer. Owner, 2026-12-19 ("Match the
+  // pictures"): this one sentence, a what-is-included fact, not an image label.
+  "portable-mobile-repair-shop-cabin":
+    "The tools, test equipment and phone cases shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -765,6 +788,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // The owner's views are 4:3 and nearly square; "cover" would trim the canopy and the steps in the 4:3
+  // frame.
+  "portable-mobile-repair-shop-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
