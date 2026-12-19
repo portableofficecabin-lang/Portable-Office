@@ -10,6 +10,9 @@ const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 /** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
 const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 
+/** The Portable Computer Lab's display-only base price (id 74, enquiry-only), for its meta description below. */
+const COMPUTER_LAB_PRICE = quoteOnlyPackagePrice("POC-PCL-4012", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -536,6 +539,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Prefab Farm Stay Cottage",
     description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
     keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
+  /* Portable Computer Lab (id 74) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are the
+   * owner's meta title and H1, and `description` the owner's meta description, within the 160 characters a
+   * description allows. The description's price is read from the same record as the price box and the
+   * "Size and base price" table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never
+   * fed and has no JSON-LD Offer. `keywords` lead with the copy's four focus terms, in order; every keyword
+   * names a computer or IT lab, and none uses a term another page owns (classroom, modular school, library,
+   * reading room, training room; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
+   * byte-identical to productCommerce "74".feedTitle, which is what renders (no brand suffix). */
+  "74": {
+    title: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    h1: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    description:
+      "40 × 12 ft portable computer lab with 20 desks, power and data points, a UPS bay and a teacher’s station." +
+      (COMPUTER_LAB_PRICE ? ` ${packagePriceInclGst(COMPUTER_LAB_PRICE)} incl. GST.` : "") +
+      " Request a site quote.",
+    keywords: "portable computer lab, prefab computer lab, portable IT lab, 20-workstation computer lab, prefabricated computer lab, computer lab cabin, 40 x 12 ft computer lab, modular computer lab, portable computer lab for schools",
   },
 };
 

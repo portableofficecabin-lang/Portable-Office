@@ -393,6 +393,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Portable Computer Lab (id 74, POC-PCL-4012): the gallery, in the order the owner chose ("All 4: order 2,
+  // 4, 1, 3", 2026-12-19). No original of these views is on record, so the files are served exactly as the
+  // owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The first
+  // two alts are the copy's exterior and workstation-area alts, matched to the pictures (owner, 2026-12-19:
+  // "Match the pictures"): four sliding windows with grilles, not high-level windows. The copy's teacher and
+  // equipment view and floor plan were not supplied; the last two alts name only what is visible, and never
+  // a photograph. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes).
+  "portable-computer-lab-front-corner.webp":
+    "40 × 12 ft portable computer lab with four sliding windows with grilles, a steel entrance door with steps and outdoor AC units on the end wall",
+  "portable-computer-lab-interior.webp":
+    "Two rows of workstation desks along the walls of the computer lab with a central aisle and a teacher’s desk at the far end",
+  "portable-computer-lab-front.webp":
+    "Front of the portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
+  "portable-computer-lab-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable computer lab",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -686,6 +703,11 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Portable Computer Lab (id 74): the views show computers, chairs, a cupboard and AC units, which the copy
+  // leaves out of the base price. Owner, 2026-12-19 ("Match the pictures", with one note): this one
+  // sentence, a what-is-included fact, not an image label.
+  "portable-computer-lab":
+    "The computers, chairs, cupboard and AC units shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -765,6 +787,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // The owner's four views are all 3:1; "cover" would cut off both ends of the 40 ft walls in the 4:3 frame.
+  "portable-computer-lab": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
