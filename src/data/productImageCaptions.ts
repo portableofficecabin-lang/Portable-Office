@@ -393,6 +393,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Portable First Aid Room Cabin (id 67, POC-FAR-2010): the owner's four views in the order the owner
+  // chose (2026-12-19, "All 4: order 2, 3, 4, 1"). The front corner carries the copy's exterior alt, word
+  // for word; the interior carries the copy's treatment-area and hand-wash alts as one, with the dressing
+  // trolley the picture shows (owner, "Match the pictures"); the front and the back get plain alts naming
+  // what is visible. The copy's floor-plan alt is not used, because no floor plan was supplied. No original
+  // of these views is on record, so the files are served exactly as the owner dropped them, with no source
+  // claimed either way. Nothing is written on or under any single picture (owner rule, 2026-12-15), so they
+  // are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the
+  // views is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-first-aid-room-cabin-front-corner.webp":
+    "20 × 10 ft portable first aid room cabin with a wide entrance door",
+  "portable-first-aid-room-cabin-interior.webp":
+    "Examination bed, dressing trolley, hand-wash basin, medicine cabinet and attendant’s desk inside the first aid cabin",
+  "portable-first-aid-room-cabin-front.webp":
+    "Front of the 20 × 10 ft portable first aid room cabin with two sliding windows and the entrance door",
+  "portable-first-aid-room-cabin-rear.webp":
+    "Plain rear wall of the 20 × 10 ft portable first aid room cabin",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -686,6 +703,12 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Portable First Aid Room Cabin (id 67): the views show a split AC unit (indoor and outdoor), entrance
+  // steps, and medicines and supplies in the cabinet and on the trolley. The copy lists the split AC as
+  // optional, does not mention steps, and leaves medicines and consumables to the customer. Owner,
+  // 2026-12-19 ("Note incl. steps"): this one sentence, a what-is-included fact, not an image label.
+  "portable-first-aid-room-cabin":
+    "The split AC unit, entrance steps and medical supplies shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -765,6 +788,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-first-aid-room-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
