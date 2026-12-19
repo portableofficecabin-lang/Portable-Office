@@ -40,12 +40,12 @@ Read-only checks as the `deploy` user on 13 Oct 2026 at 12:30 UTC:
 |---|---|
 | `deploy/deploy-portable-office.sh` | `b98d926ad4d393ec457477f31445e0b4d5a3339d9725b3c71aeda2ec6e1fd7ce` |
 | `deploy/nginx/portable-office-upstream.conf` | `100efb227fa1062f0f242fe97e7d981669de259f701ad4591bb7ebf3c59bc53f` (unchanged) |
-| `scripts/deploy/verify-release.mjs` | `ba67eadf02d06defa87d1edf319e80309d87de5bedac8340d29e6d2fd04ccbac` |
+| `scripts/deploy/verify-release.mjs` | `96ab8e98b49aeb27bb365455286f6df924a9347eb3fc9e5f93752b82a1be7a6c` |
 | `scripts/deploy/critical-routes.json` | `d8241c7297213822fcaa6200f39420d77fa3e7f69d8d16218e019b6f5ab7bb29` |
 
 **All four must match, `critical-routes.json` included.** Phase 2 stops on any mismatch, as do the re-checks in Phases 3 and 4.
 - **If any of these files changes before activation:** the change is reviewed, this table is updated in a pull request, and the resulting commit needs a new activation approval. `critical-routes.json` changes as pages change, so this applies to it too.
-- **Updated 2026-12-18:** `scripts/deploy/verify-release.mjs` changed once since the #191 review, in PR #328 (merge `564a230`, 2026-11-26: the ISR stale-build guard and the SEO head check; reviewed, CI-tested and live since). Its row above and the Phase 2 file carry the new hash. The other three files are unchanged. Every `docs/activation-runbook-*` branch pinned before this date still lists the old `59d5bb33…` value and must be regenerated from this table.
+- **Updated 2026-12-18:** `scripts/deploy/verify-release.mjs` changed once since the #191 review, in PR #328 (merge `564a230`, 2026-11-26: the ISR stale-build guard and the SEO head check; reviewed, CI-tested and live since). Its row above and the Phase 2 file carry the new hash. **Updated again 2026-12-19:** the verifier's `DEFAULT_TITLE` still held the layout title from before `befe5a56` (2026-11-26 changed `app/layout.tsx`), so `verify-release.test.mjs` failed on `main` from 2026-12-15 and the not-found-head check compared against a title no page shows any more. With the constant and its test fixtures corrected, the file's hash is the one in the row above (it was `ba67eadf…` for one day). The other three files are unchanged. Every `docs/activation-runbook-*` branch pinned before this date still lists the old `59d5bb33…` value and must be regenerated from this table.
 - **Where to compute hashes:** from git's content (`git show <sha>:<path> | sha256sum`) or on the Linux server. Never use a Windows working copy: Git for Windows converts line endings on checkout, which changes the hash.
 
 Phase 2 writes the table to `/root/activation-sha256.txt` once. Every later check reads that file instead of retyping the values.
@@ -161,7 +161,7 @@ git status --porcelain | wc -l                                 # expect 0: a cle
 cat > /root/activation-sha256.txt <<'EOF'
 b98d926ad4d393ec457477f31445e0b4d5a3339d9725b3c71aeda2ec6e1fd7ce  deploy/deploy-portable-office.sh
 100efb227fa1062f0f242fe97e7d981669de259f701ad4591bb7ebf3c59bc53f  deploy/nginx/portable-office-upstream.conf
-ba67eadf02d06defa87d1edf319e80309d87de5bedac8340d29e6d2fd04ccbac  scripts/deploy/verify-release.mjs
+96ab8e98b49aeb27bb365455286f6df924a9347eb3fc9e5f93752b82a1be7a6c  scripts/deploy/verify-release.mjs
 d8241c7297213822fcaa6200f39420d77fa3e7f69d8d16218e019b6f5ab7bb29  scripts/deploy/critical-routes.json
 EOF
 sha256sum --check --strict /root/activation-sha256.txt && echo "ALL FOUR CHECKSUMS OK" || echo "STOP: checksum mismatch or missing file"
