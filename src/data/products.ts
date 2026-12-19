@@ -3161,6 +3161,96 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE BAKERY OUTLET CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
+     * bakery retail outlet with a glass front along its long side, one display and billing counter run, a
+     * hand-wash basin and preparation top behind the counter and stock shelving at the far end, for bakery
+     * brands, home bakers and township, petrol station and highway sales points.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD
+     * offer, no Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. MATCHED TO THE PICTURES (owner, "Match the
+     * pictures + note", 2026-12-19): the copy's 10 ft glazed front, L-shaped counter, 6 × 10 ft customer area
+     * and 4 × 10 ft rear stock room became the long-side glazing with a canopy, the straight counter run with
+     * a customer aisle along the glass, and stock shelving with a cupboard at the far end that the pictures
+     * show; a partitioned stock room with a rear door is listed as an option. The copy files the cabin under
+     * "Commercial", which the site does not have: the owner chose Portable Cabins, in the Shops group of the
+     * portable cabin range (portableCabinRange.ts GROUP_BY_ID). Id 72 and SKU POC-BKO-2010 are the copy's.
+     * Ids 63–71 are other new pages, each on its own unmerged branch. Appended last, so every existing
+     * product keeps its position.
+     */
+    id: "72",
+    sku: "POC-BKO-2010",
+    name: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    slug: "portable-bakery-outlet-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (glazing along the long side, one straight counter
+    // run, stock shelving at the far end).
+    description:
+      "This 20 × 10 ft bakery outlet gives bakeries and central kitchens a dedicated retail counter for cakes, breads and savouries. The glass frontage along the long side puts the display in view from the street. Inside, one straight counter run brings chilled display provision, dry display, billing and packing together, with a hand-wash basin behind the counter and stock shelving at the far end.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable bakery outlet cabin with a glass front, a display and billing counter, a hand-wash basin and stock shelving. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures. No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Gross Footprint", value: "200 sq ft" },
+      { label: "Standard Layout", value: "Glass frontage, display and billing counter, hand-wash station and stock shelving" },
+      { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      {
+        label: "Walls and Roof",
+        value: "50 mm PUF-insulated sandwich panels with a cream interior finish and washable PVC lining up to 4 ft at the counter and stock shelving",
+      },
+      {
+        label: "Floor",
+        value: "Steel chassis, cement fibre board and washable vinyl, with coved edges along the service side and a floor drain at the basin",
+      },
+      {
+        label: "Frontage",
+        value: "Aluminium-framed toughened-glass door and three fixed display panes along the 20 ft side, door closer, canopy with downlights, signage fascia with a power point and a sliding window in the end wall",
+      },
+      {
+        label: "Electrical and Ventilation",
+        value: "MCB board with RCD protection, ten sockets including a display-counter circuit, warm 3,000 K LED lights, a 1.5-ton AC point and a mesh-screened exhaust fan",
+      },
+      { label: "Plumbing", value: "CPVC supply with isolation valve and a 40 mm drain to a single rear outlet" },
+      {
+        label: "Options",
+        value: "Chilled display unit, split AC, roller shutter, two-seat window bench, coffee-machine point, brand-colour cladding, a partitioned stock room with a rear door or a 30 × 10 ft layout with seating",
+      },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "20 × 10 ft bakery outlet with a 200 sq ft gross footprint",
+      "Three fixed display panes and a glazed entrance along the 20 ft front, under a canopy with downlights",
+      "Counter run with a 5 ft chilled-display bay, a 5 ft glass-fronted dry display and a 4 ft billing counter",
+      "Cash drawer, card-machine shelf and packing shelf at the billing counter",
+      "Stainless-steel preparation top and hand-wash basin with a mixer tap behind the counter",
+      "Wall shelving for bread, trays and packaging, with a storage cupboard at the far end",
+      "Ten sockets including a display-counter circuit, warm 3,000 K LED lights and a 1.5-ton AC point",
+      "Washable vinyl floor with coved edges along the service side and a floor drain at the basin",
+    ],
+    // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 1, 3, 4"): the front
+    // corner, the interior, the front straight on and the back. The copy also lists a service-side view and a
+    // floor plan; neither was supplied. No original of these views is on record, so the files are served
+    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+    // (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views show a
+    // chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
+    // include, so the gallery carries the one included-items note the owner chose (productGalleryNotes). They
+    // are 2:1, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-interior.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

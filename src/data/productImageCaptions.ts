@@ -393,6 +393,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Portable Bakery Outlet Cabin (id 72, POC-BKO-2010): the owner's four views in the order the owner chose
+  // (2026-12-19, "All 4: order 2, 1, 3, 4"). The front corner carries the copy's exterior alt, word for word;
+  // the interior carries the copy's display-and-billing alt without "L-shaped" (the pictured counter runs
+  // straight; owner, "Match the pictures + note"); the front and the back get plain alts naming what is
+  // visible. The copy's service-side and floor-plan alts are not used, because those views were not
+  // supplied. No original of these views is on record, so the files are served exactly as the owner dropped
+  // them, with no source claimed either way. Nothing is written on or under any single picture (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the
+  // price leaves out of the views is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-bakery-outlet-cabin-front-corner.webp":
+    "20 × 10 ft portable bakery outlet cabin with a glass entrance and display frontage",
+  "portable-bakery-outlet-cabin-interior.webp":
+    "Bakery counter showing the cake display bay, dry display and billing point beside the customer aisle",
+  "portable-bakery-outlet-cabin-front.webp":
+    "Front of the 20 × 10 ft portable bakery outlet cabin with three display panes, a glazed entrance door and a canopy",
+  "portable-bakery-outlet-cabin-rear.webp":
+    "Plain rear wall of the 20 × 10 ft portable bakery outlet cabin",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -686,6 +703,12 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Portable Bakery Outlet Cabin (id 72): the views show a curved-glass chilled display unit, a computer, a
+  // receipt printer and baked goods. The copy lists the chilled display unit as an option and includes none
+  // of the others. Owner, 2026-12-19 ("Match the pictures + note"): this one sentence, a what-is-included
+  // fact, not an image label.
+  "portable-bakery-outlet-cabin":
+    "The chilled display unit, computer, receipt printer and baked goods shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -765,6 +788,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // The owner's views are 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-bakery-outlet-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
