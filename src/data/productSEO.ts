@@ -371,7 +371,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "Custom shipping container cafes and restaurants: kiosks, dine-in cafes and stacked designs, with kitchen layout, insulation and branding to your quotation.",
     keywords: "container cafe, container restaurant, shipping container cafe, container cafe design, container cafe manufacturer, container cafe price, 20 ft container cafe, 40 ft container cafe, container kitchen, container coffee kiosk, modular restaurant",
   },
-  /* Standalone Workmen Sleeping Cabin (id 49) — enquiry-only (owner's page copy, 2026-12-15; the owner's
+  /* Portable Worker Sleeping Cabin (id 49) — enquiry-only (owner's page copy, 2026-12-15; the owner's
    * copy of 2026-12-17 renamed it and made both sizes furnished packages). `description` is the visible
    * introduction in products.ts, word for word, as the meta and JSON-LD description. No other page
    * targets "sleeping cabin"; the keywords leave "bunkhouse", "labour hutments" and "workmen
@@ -379,22 +379,22 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * `title` must stay byte-identical to productCommerce "49".feedTitle, which is what renders (no brand
    * suffix, 60 characters). */
   "49": {
-    title: "Standalone Workmen Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
-    h1: "Standalone Workmen Sleeping Cabin",
+    title: "Portable Worker Sleeping Cabin, 20 × 10 & 30 × 10 ft",
+    h1: "Portable Worker Sleeping Cabin",
     description: "A furnished, single-room cabin for small crews that need sleeping space on site. Choose the 20 × 10 ft cabin for six people or the 30 × 10 ft cabin for eight people. Both sizes include steel bunk beds, mattresses, individual lockers, and basic electrical fittings.",
-    keywords: "standalone sleeping cabin, workmen sleeping cabin, furnished sleeping cabin, sleeping cabin, portable sleeping cabin, sleeping cabin with bunk beds, 20 x 10 ft sleeping cabin, 30 x 10 ft sleeping cabin, sleeping cabin for workers, site crew sleeping cabin, sleeping cabin for construction site",
+    keywords: "portable worker sleeping cabin, worker sleeping cabin, portable sleeping cabin for workers, labour rest room cabin, workmen sleeping cabin, furnished sleeping cabin, sleeping cabin, portable sleeping cabin, sleeping cabin with bunk beds, 20 x 10 ft sleeping cabin, 30 x 10 ft sleeping cabin, sleeping cabin for workers, site crew sleeping cabin, sleeping cabin for construction site",
   },
-  /* Compact Workforce Site (id 50) — enquiry-only package (owner's page copy, 2026-12-15). `description`
+  /* Prefab Workers’ Camp Package (id 50) — enquiry-only package (owner's page copy, 2026-12-15). `description`
    * is the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No
    * other page targets "workforce site"; the keywords leave "workmen accommodation", "G+1", "labour
    * colony", "labour camp", "hutments" and "portable toilet" to the pages that own them (no keyword
    * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
    * "50".feedTitle, which is what renders (no brand suffix, 60 characters). */
   "50": {
-    title: "Compact Workforce Site: Sleeping Block, Dining and Washrooms",
-    h1: "Compact Workforce Site",
+    title: "Prefab Workers’ Camp Package: Block, Canteen, Toilets",
+    h1: "Prefab Workers’ Camp Package",
     description: "Bring sleeping rooms, dining and washrooms together in three prefabricated buildings planned around one site layout. The package suits projects setting up accommodation for their first crew, with the building positions, pedestrian routes and utility connections planned before delivery.",
-    keywords: "compact workforce site, workforce site package, workforce accommodation package, site accommodation package, sleeping block dining and washroom package, three-building workforce site, accommodation for a first crew",
+    keywords: "prefab workers camp package, workers camp package, prefab site camp package, ready workers camp, workers camp setup, workforce site package, workforce accommodation package, site accommodation package, sleeping block dining and washroom package, three-building workforce site, accommodation for a first crew",
   },
   /* 120 × 24 ft G+2 Labour Colony (id 51) — enquiry-only listing (owner's copy, 2026-12-16). `description`
    * is the visible introduction in products.ts, word for word, as the meta and JSON-LD description, like
@@ -409,19 +409,19 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "The 120 × 24 ft G+2 is our largest proposed three-storey Labour Colony block. It provides 8,640 sq ft across three floors on a 2,880 sq ft building footprint. It suits projects such as metro depots, ports, refineries and township developments where workforce accommodation must fit alongside plant, storage and other site operations.",
     keywords: "120 × 24 ft G+2 labour colony, 120 x 24 ft G+2 labour colony, 120 ft G+2 labour colony, 120 ft three-storey labour colony block, 120 ft labour colony block",
   },
-  /* Prefab Workmen Dining Hall (id 52) — enquiry-only (owner's page copy, 2026-12-17). `description` is
+  /* Portable Canteen Cabin for Workers (id 52) — enquiry-only (owner's page copy, 2026-12-17). `description` is
    * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
-   * page targets "dining hall" or "mess room"; the Compact Workforce Site sells its dining unit only as
+   * page targets "dining hall" or "mess room"; the Prefab Workers’ Camp Package sells its dining unit only as
    * part of its package, and its keywords name none of these terms (no keyword cannibalisation, owner
    * rule 2026-11-05). `title` must stay byte-identical to productCommerce "52".feedTitle, which is what
    * renders (no brand suffix, 53 characters). */
   "52": {
-    title: "Prefab Workmen Dining Hall: 20 × 10 ft and 40 × 12 ft",
-    h1: "Prefab Workmen Dining Hall",
+    title: "Portable Canteen Cabin for Workers, 20 × 10 & 40 × 12 ft",
+    h1: "Portable Canteen Cabin for Workers",
     description: "A dedicated mess room for construction and industrial crews, with fixed bench seating, a serving counter, and handwash provision. Choose a 20 × 10 ft cabin for a smaller crew or a 40 × 12 ft hall for larger meal sittings.",
-    keywords: "prefab workmen dining hall, workmen dining hall, prefab dining hall, worker dining hall, mess room for workers, site mess room, construction site mess hall, 20 x 10 ft dining cabin, 40 x 12 ft dining hall",
+    keywords: "portable canteen cabin for workers, portable canteen cabin, site canteen cabin, prefab canteen for workers, prefab mess hall, workmen dining hall, prefab dining hall, worker dining hall, mess room for workers, site mess room, construction site mess hall, 20 x 10 ft dining cabin, 40 x 12 ft dining hall",
   },
-  /* 40 × 10 ft Prefab Toilet & Shower Block (id 53) — enquiry-only (owner's page copy, 2026-12-17).
+  /* Prefab Toilet & Bathroom Block for Labour Camps (id 53) — enquiry-only (owner's page copy, 2026-12-17).
    * `description` is the visible introduction in products.ts, word for word, as the meta and JSON-LD
    * description. No other page targets "shower block" or "toilet and shower block"; the keywords leave
    * "portable toilet", "portable toilet block", "toilet cabin" and "4 unit" to the 4-unit block (id 5),
@@ -429,12 +429,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * 2026-11-05). `title` must stay byte-identical to productCommerce "53".feedTitle, which is what
    * renders (no brand suffix, 58 characters). */
   "53": {
-    title: "40 × 10 ft Prefab Toilet & Shower Block for Men and Ladies",
-    h1: "40 × 10 ft Prefab Toilet & Shower Block",
+    title: "Prefab Toilet & Bathroom Block, 40 × 10 ft, Men’s & Ladies’",
+    h1: "Prefab Toilet & Bathroom Block for Labour Camps",
     description: "A single 400 sq ft prefab washroom block with separate men’s and ladies’ sections. Each section has its own entrance at the opposite end of the block, with a full-height partition between the two. Choose a toilet-only layout or a toilet-plus-shower layout for crews that need to wash and change after a shift.",
-    keywords: "prefab toilet and shower block, toilet and shower block, 40 x 10 ft toilet and shower block, prefab washroom block, men and ladies washroom block, toilet block with showers, shower block for construction site, separate men's and ladies' washrooms",
+    keywords: "prefab toilet and bathroom block, toilet and bathroom block, prefab bathroom block, labour camp toilet block, toilet and shower block, 40 x 10 ft toilet and shower block, prefab washroom block, men and ladies washroom block, toilet block with showers, shower block for construction site, separate men's and ladies' washrooms",
   },
-  /* Tool Crib & Issue Counter Container (id 54) — enquiry-only (owner's page copy, 2026-12-17).
+  /* Tool Store Container with Issue Counter (id 54) — enquiry-only (owner's page copy, 2026-12-17).
    * `description` is the visible introduction in products.ts, word for word, as the meta and JSON-LD
    * description. No other page targets "tool crib", "tool room container" or "issue counter"; the
    * keywords leave "shipping container", "storage container" and "cargo container" to the container
@@ -442,12 +442,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * must stay byte-identical to productCommerce "54".feedTitle, which is what renders (no brand suffix,
    * 62 characters). */
   "54": {
-    title: "Tool Crib & Issue Counter Container: 20 × 8 ft Steel Tool Room",
-    h1: "Tool Crib & Issue Counter Container",
+    title: "Tool Store Container, 20 × 8 ft, with Issue Counter",
+    h1: "Tool Store Container with Issue Counter",
     description: "A lockable steel tool room with five-tier shelving, two separately lockable mesh cages and a shuttered counter for issuing and returning tools. Designed for factory maintenance teams and construction sites.",
-    keywords: "tool crib container, tool crib, tool crib with issue counter, tool room container, container tool room, lockable tool room, tool issue counter, tool store room for construction site, factory maintenance tool room, 20 x 8 ft tool room",
+    keywords: "tool store container, site tool store, tool store container with issue counter, tool crib container, tool crib, tool crib with issue counter, tool room container, container tool room, lockable tool room, tool issue counter, tool store room for construction site, factory maintenance tool room, 20 x 8 ft tool room",
   },
-  /* Driver Rest & Dispatch Cabin (id 56) — enquiry-only (owner's page copy, 2026-12-17). `description` is
+  /* Driver Rest Room Cabin for Warehouses (id 56) — enquiry-only (owner's page copy, 2026-12-17). `description` is
    * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
    * product page targets "driver rest", "driver waiting room" or "dispatch cabin" (city pages only list
    * them among uses); the keywords leave "portable cabin", "security cabin" and "site office" to the
@@ -455,10 +455,10 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * must stay byte-identical to productCommerce "56".feedTitle, which is what renders (no brand suffix,
    * 63 characters). */
   "56": {
-    title: "Driver Rest & Dispatch Cabin: 20 × 10 ft Insulated Waiting Room",
-    h1: "Driver Rest & Dispatch Cabin",
+    title: "Driver Rest Room Cabin, 20 × 10 ft, with Dispatch Counter",
+    h1: "Driver Rest Room Cabin for Warehouses",
     description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
-    keywords: "driver rest and dispatch cabin, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
+    keywords: "driver rest room cabin, truck driver rest room cabin, driver rest room for warehouse, warehouse driver waiting room, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
   },
   /* Portable Courtyard House (id 60) — enquiry-only (owner's page copy, 2026-12-18). `title` and
    * `description` are the owner's meta title and meta description, word for word. The description is the

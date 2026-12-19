@@ -2,7 +2,7 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { optionAreaPerFloorSqFt, optionLabel, type QuoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 
 /**
- * The single-storey form of the table (every option has `floors: 1`; owner's Standalone Sleeping Cabin
+ * The single-storey form of the table (every option has `floors: 1`; owner's Portable Worker Sleeping Cabin
  * copy, 2026-12-15): size, floor area, how many people it sleeps with optional bunks, and the base price
  * including GST, followed directly by the owner's note. The owner's suggested layout for each size is a
  * labelled line under the size, not a fifth column, so the table fits the price box beside the gallery
@@ -10,7 +10,7 @@ import { optionAreaPerFloorSqFt, optionLabel, type QuoteOnlyPriceOptions } from 
  * Display only, like the G+1 form (QuoteOnlyPriceOptionsTable.tsx), which renders this one: no Add to
  * Cart, no button, no JSON-LD offer, no Merchant feed item.
  *
- * Owner's Standalone Sleeping Cabin copy, 2026-12-17 ("Sizes and furnished prices"): the columns are
+ * Owner's Portable Worker Sleeping Cabin copy, 2026-12-17 ("Sizes and furnished prices"): the columns are
  * size, floor area, sleeps, furnishings included and "Price incl. 18% GST" (the options' priceLabel).
  * The furnishings column shows only when an option lists furnishings; it is a list, not a one-line
  * value, so it wraps and sits left-aligned. The table is the "Compare sizes" block under the size

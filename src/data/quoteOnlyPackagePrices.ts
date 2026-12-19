@@ -31,7 +31,7 @@ export interface QuoteOnlyPackagePrice {
 
 const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>> = {
   /*
-   * Compact Workforce Site (id 50). Owner's page copy, 2026-12-15: three buildings planned around one
+   * Prefab Workers’ Camp Package (id 50). Owner's page copy, 2026-12-15: three buildings planned around one
    * site layout (a 60 × 24 ft G+1 sleeping block, a 30 × 10 ft dining unit and a 24 × 12 ft washroom
    * unit), shown as ONE GST-inclusive base package price beside "Request a Site Quote", enquiry-only.
    * The owner approved the package price the same day ("Approve, show ₹29,94,840"), so the draft's word
@@ -63,7 +63,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Your written site quotation confirms the room and bed count, fittings, base drawing, installation scope, crane and stacking requirements, and transport charges.",
   },
   /*
-   * Tool Crib & Issue Counter Container (id 54). Owner's page copy, 2026-12-17: one 20 × 8 ft fitted tool
+   * Tool Store Container with Issue Counter (id 54). Owner's page copy, 2026-12-17: one 20 × 8 ft fitted tool
    * room, enquiry-only with "Request a Site Quote". The owner approved the price and the included fit-out
    * the same day ("Approve, show ₹2,93,820"): "The displayed price of ₹2,93,820 including GST is ex-works
    * and covers the container, shelving, cages, counter, shutter and electrical fit-out. Transport and
@@ -79,7 +79,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport and placement are quoted separately.",
   },
   /*
-   * Driver Rest & Dispatch Cabin (id 56). Owner's page copy, 2026-12-17: one 20 × 10 ft insulated cabin
+   * Driver Rest Room Cabin for Warehouses (id 56). Owner's page copy, 2026-12-17: one 20 × 10 ft insulated cabin
    * with a driver waiting room, a dispatch room and a shaded outdoor bench, enquiry-only with "Request a
    * Site Quote". The owner approved the price and the included fit-out the same day ("Approve, show
    * ₹3,39,840"), so the draft's word "Proposed" is not shown. The package covers the cabin and the

@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 /**
- * 40 × 10 ft Prefab Toilet & Shower Block (id 53, POC-PTSB-4010): the owner's page copy, 2026-12-17,
+ * Prefab Toilet & Bathroom Block for Labour Camps (id 53, POC-PTSB-4010): the owner's page copy, 2026-12-17,
  * below the gallery.
  *
  * The introduction is the product description, and "Choose your layout" with its prices, its "Request a

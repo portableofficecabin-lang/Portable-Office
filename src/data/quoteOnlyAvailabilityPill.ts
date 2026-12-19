@@ -11,7 +11,7 @@
  * availability of a product that is sold online. Remove the entry when the SKU is sold online.
  */
 const QUOTE_ONLY_NO_AVAILABILITY_PILL: ReadonlySet<string> = new Set([
-  // Tool Crib & Issue Counter Container (id 54), owner 2026-12-18: "Remove the Made to Order pill from
+  // Tool Store Container with Issue Counter (id 54), owner 2026-12-18: "Remove the Made to Order pill from
   // this product page without affecting other products."
   "POC-TCIC-2008",
 ]);
