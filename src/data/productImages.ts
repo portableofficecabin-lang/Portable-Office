@@ -111,12 +111,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "47": "/images/products/container-cafe-restaurant/container-cafe-restaurant-kitchen.webp",
   "POC-CCR-CUSTOM": "/images/products/container-cafe-restaurant/container-cafe-restaurant-kitchen.webp",
   "container-cafe-restaurant": "/images/products/container-cafe-restaurant/container-cafe-restaurant-kitchen.webp",
-  // Standalone Sleeping Cabin — the front-corner view. Must stay identical to products.ts images[0]
+  // Portable Worker Sleeping Cabin — the front-corner view. Must stay identical to products.ts images[0]
   // so the card, the product page and the OG image all show the same primary view. Never fed.
   "49": "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
   "POC-SSC": "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
   "standalone-sleeping-cabin": "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
-  // Compact Workforce Site — the aerial view of all three buildings. Must stay identical to products.ts
+  // Prefab Workers’ Camp Package — the aerial view of all three buildings. Must stay identical to products.ts
   // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
   "50": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
   "POC-CWS": "/images/products/compact-workforce-site/compact-workforce-site-aerial.webp",
@@ -127,25 +127,25 @@ export const productImages: Record<string, string | StaticImageData> = {
   "51": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
   "POC-LC-120G2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
   "labour-colony-120x24-g2": "/images/products/labour-colony-120x24-g2/labour-colony-120x24-g2-three-quarter.webp",
-  // Prefab Workmen Dining Hall — the 40 × 12 ft hall's three-quarter exterior. Must stay identical to
+  // Portable Canteen Cabin for Workers — the 40 × 12 ft hall's three-quarter exterior. Must stay identical to
   // products.ts images[0] so the card, the product page and the OG image all show the same primary view.
   // Never fed.
   "52": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
   "POC-WDH": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
   "prefab-workmen-dining-hall": "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp",
-  // 40 × 10 ft Prefab Toilet & Shower Block — the long side with the men's and ladies' entrances. Must
+  // Prefab Toilet & Bathroom Block for Labour Camps — the long side with the men's and ladies' entrances. Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.
   "53": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
   "POC-PTSB-4010": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
   "prefab-toilet-shower-block-40x10": "/images/products/prefab-toilet-shower-block/prefab-toilet-shower-block-side.webp",
-  // Tool Crib & Issue Counter Container — the three-quarter view with the shutter open (owner, 2026-12-17:
+  // Tool Store Container with Issue Counter — the three-quarter view with the shutter open (owner, 2026-12-17:
   // "All 4: order 2, 3, 4, 1"). Must stay identical to products.ts images[0] so the card, the product page
   // and the OG image all show the same primary view. Never fed.
   "54": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
   "POC-TCIC-2008": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
   "tool-crib-issue-counter-container": "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp",
-  // Driver Rest & Dispatch Cabin — the outside from a front corner (owner, 2026-12-17: "All 3: order 3,
+  // Driver Rest Room Cabin for Warehouses — the outside from a front corner (owner, 2026-12-17: "All 3: order 3,
   // 1, 2"). Must stay identical to products.ts images[0] so the card, the product page and the OG image
   // all show the same primary view. Never fed.
   "56": "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp",
@@ -181,6 +181,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "59": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
   "POC-PFSR-2012": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
   "portable-farm-stay-room": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
+  // Weighbridge Operator Cabin — the front-corner view beside the weighbridge (owner, 2026-12-19: "All 5:
+  // order 2, 1, 3, 4, 5"). Must stay identical to products.ts images[0] so the card, the product page and
+  // the OG image all show the same primary view. Never fed.
+  "63": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+  "POC-WOC-1008": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+  "weighbridge-operator-cabin": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
   // Portable Retail Showroom — the front-corner view (owner, 2026-12-19: "All 4: order 1, 4, 3, 2"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.

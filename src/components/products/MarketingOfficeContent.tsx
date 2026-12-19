@@ -12,9 +12,10 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 // The product template (ProductDetailServer) already renders the image gallery, the
 // price box, specifications and key features — this component adds the story sections,
 // the sizes table, the buy-vs-rent split, the process, and an FAQ with FAQPage JSON-LD.
-// PRICED (Aug 2026): ₹84,00,000 incl. GST via productCommerce.ts (basePrice 7118644) —
-// the template renders the figure and Buy Now/Add to Cart. This copy still carries NO
-// ₹ figure of its own, so the commerce source of truth can never be contradicted here.
+// ENQUIRY-ONLY (owner, 2026-12-18): the template shows the ₹84,00,000 listed price as
+// display-only content (quoteOnlyPackagePrices.ts) beside the enquiry buttons, with no Add to
+// Cart. This copy still carries NO ₹ figure of its own, so that record can never be
+// contradicted here, and it no longer describes buying online or a fixed dispatch window.
 
 const CONTACT = {
   tel: "+919731897976",
@@ -27,7 +28,7 @@ export const MARKETING_OFFICE_FAQS: { question: string; answer: string }[] = [
   {
     question: "How fast can a marketing office be at my site?",
     answer:
-      "A stock unit bought online is dispatched within 7–10 working days. A branded sales gallery built to your layout follows the timeline in your written quotation. Either way, weeks — not the months a built office takes.",
+      "Your written quotation sets the timeline for fabrication, delivery and crane placement, because the compound travels as several modules. Either way, weeks — not the months a built office takes.",
   },
   {
     question: "Will customers know it's a container?",
@@ -62,8 +63,8 @@ export const MARKETING_OFFICE_FAQS: { question: string; answer: string }[] = [
   {
     question: "How does payment work?",
     answer:
-      // Online orders are paid in full at checkout (refund-policy §2); the advance applies only to a quoted layout.
-      "An online order is paid in full at checkout: the price on this page, the transport charge for your PIN code, and any optional charge you choose there. A layout built to your own plan is quoted separately — advance on order confirmation, balance before dispatch. Rentals are monthly against a refundable deposit.",
+      // Enquiry-only from 2026-12-18: no online checkout; the written quotation's terms apply.
+      "Your written quotation states the listed price, the transport, crane and installation charges for your site, and the payment terms — advance on order confirmation, balance before dispatch. Rentals are monthly against a refundable deposit.",
   },
 ];
 
@@ -136,8 +137,7 @@ export function MarketingOfficeContent() {
             That&apos;s the argument for containers over civil construction, in one line: a built
             marketing office takes three to four months of masonry, plastering, wiring and finishing
             on your most visible corner. Ours is fabricated off-site while your team works on the
-            launch, and lands finished. Stock units bought online are dispatched within 7–10 working days;
-            fully custom builds follow the timeline in your written quotation.
+            launch, and lands finished, on the timeline set out in your written quotation.
           </p>
           <p className="rounded-xl border border-accent/30 bg-accent/5 p-4 text-foreground">
             The maths is blunt. If your marketing office opens two months earlier and books even two

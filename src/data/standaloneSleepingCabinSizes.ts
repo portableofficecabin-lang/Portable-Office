@@ -1,12 +1,12 @@
 /**
- * The size selector at the top of /products/standalone-sleeping-cabin (Standalone Workmen Sleeping Cabin,
+ * The size selector at the top of /products/standalone-sleeping-cabin (Portable Worker Sleeping Cabin,
  * id 49, POC-SSC). Owner's page copy, 2026-12-17: "When customers change size, update the gallery,
  * dimensions, furnishing package, and GST-inclusive price together, and carry the selected size into the
  * enquiry form." Gallery order: "Front corner → full side → bunk-and-locker interior → floor plan. Keep
  * images free of overlaid labels."
  *
  * The page reuses the Workmen Accommodation size selector (WorkmenSizeSelector.tsx) in its single-storey
- * form, as the Prefab Workmen Dining Hall does (workmenDiningHall.ts): one card per size, and one
+ * form, as the Portable Canteen Cabin for Workers does (workmenDiningHall.ts): one card per size, and one
  * selected-size state that drives the card highlight, the gallery, the dimensions, the floor area, how
  * many people the size sleeps, its furnishings, the price and the size sent with the enquiry.
  *

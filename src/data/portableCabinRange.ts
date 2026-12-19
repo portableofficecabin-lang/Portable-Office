@@ -67,8 +67,8 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "7": "worker-accommodation", // Portable Cabin 40ft Bunkhouse
   "22": "worker-accommodation", // Prefabricated Labour Hutments & Staff Accommodation
   "24": "worker-accommodation", // Labor Hutments
-  "49": "worker-accommodation", // Standalone Sleeping Cabin (enquiry only)
-  "52": "worker-accommodation", // Prefab Workmen Dining Hall (enquiry only)
+  "49": "worker-accommodation", // Portable Worker Sleeping Cabin (enquiry only)
+  "52": "worker-accommodation", // Portable Canteen Cabin for Workers (enquiry only)
 };
 
 /**

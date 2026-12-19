@@ -25,7 +25,7 @@ import {
 } from "@/components/products/CompactWorkforceSiteContent";
 
 /**
- * Compact Workforce Site (id 50, POC-CWS): the owner's page copy and three images, 2026-12-15.
+ * Prefab Workers’ Camp Package (id 50, POC-CWS): the owner's page copy and three images, 2026-12-15.
  *
  * Owner decisions the page rests on:
  *   - a package of three prefabricated buildings: a 60 × 24 ft G+1 sleeping block (linked to the Workmen
@@ -67,12 +67,12 @@ const prose = (src: string) =>
     .replace(/\{" "\}/g, " ")
     .replace(/\s+/g, " ");
 
-describe("Compact Workforce Site (POC-CWS): a dedicated, enquiry-only package page", () => {
+describe("Prefab Workers’ Camp Package (POC-CWS): a dedicated, enquiry-only package page", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the sleeping block it is built around", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
       sku: SKU,
-      name: "Compact Workforce Site",
+      name: "Prefab Workers’ Camp Package",
       category: "g1-workmen-accommodation",
     });
     expect(getProductDetailPath(product)).toBe(`/products/${SLUG}`);
@@ -103,11 +103,11 @@ describe("Compact Workforce Site (POC-CWS): a dedicated, enquiry-only package pa
   it("uses one H1, a <title> that matches the commerce title, and the owner's introduction as its description", () => {
     const c = getCommerce(ID)!;
     const seo = getProductSEO(ID, product.name);
-    expect(c.h1Title).toBe("Compact Workforce Site");
+    expect(c.h1Title).toBe("Prefab Workers’ Camp Package");
     expect(seo.h1).toBe(c.h1Title);
     // The rendered <title> is the commerce title: no brand suffix, within the site inventory's 65 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("Compact Workforce Site: Sleeping Block, Dining and Washrooms");
+    expect(seo.title).toBe("Prefab Workers’ Camp Package: Block, Canteen, Toilets");
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(product.description).toBe(INTRO);
     expect(seo.description).toBe(INTRO);
@@ -115,7 +115,7 @@ describe("Compact Workforce Site (POC-CWS): a dedicated, enquiry-only package pa
 
   it("claims only its own search intent (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
-    expect(seo.keywords.split(",")[0].trim()).toBe("compact workforce site");
+    expect(seo.keywords.split(",")[0].trim()).toBe("prefab workers camp package");
     expect(seo.keywords).not.toMatch(/workmen|g\+1|labou?r colony|labou?r camp|hutment|bunk\s*house|portable toilet/i);
     // No other product page targets "workforce site".
     for (const p of products.filter((x) => x.id !== ID)) {
@@ -136,7 +136,7 @@ describe("Compact Workforce Site (POC-CWS): a dedicated, enquiry-only package pa
   });
 });
 
-describe("Compact Workforce Site: the owner-approved package price (display only)", () => {
+describe("Prefab Workers’ Camp Package: the owner-approved package price (display only)", () => {
   const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
 
   it("shows ONE GST-inclusive base package price, ₹29,94,840, without the draft's 'Proposed'", () => {
@@ -218,7 +218,7 @@ describe("Compact Workforce Site: the owner-approved package price (display only
   });
 });
 
-describe("Compact Workforce Site: the owner's copy below the gallery", () => {
+describe("Prefab Workers’ Camp Package: the owner's copy below the gallery", () => {
   const text = prose(content);
 
   it("keeps the owner's sections, word for word and in order", () => {
@@ -287,7 +287,7 @@ describe("Compact Workforce Site: the owner's copy below the gallery", () => {
   });
 });
 
-describe("Compact Workforce Site: images", () => {
+describe("Prefab Workers’ Camp Package: images", () => {
   it("shows the owner's three views in the owner's order, whole (wider than the 4:3 frame)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
@@ -328,7 +328,7 @@ describe("Compact Workforce Site: images", () => {
     expect({ group: model.group, price: model.price, name: model.name, construction: model.construction }).toEqual({
       group: "worker-accommodation",
       price: null,
-      name: "Compact Workforce Site",
+      name: "Prefab Workers’ Camp Package",
       construction: "Prefabricated buildings",
     });
   });

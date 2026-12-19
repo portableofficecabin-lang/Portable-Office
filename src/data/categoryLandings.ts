@@ -543,7 +543,7 @@ function guideSentence(f: CategoryFacts): string {
 }
 
 /**
- * Names the container listings supplied on enquiry (today the Tool Crib & Issue Counter Container, owner's
+ * Names the container listings supplied on enquiry (today the Tool Store Container with Issue Counter, owner's
  * page copy 2026-12-17), which also show "Price on request" in the comparison table: every row without an
  * online price that is not a buying guide. Empty when there is none, so the intro is then word for word
  * what it was; follows isPurchasable() through priceLabel, so a listing later sold online drops out.
@@ -774,7 +774,7 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
     intro: (f) => {
       // Only listings that can actually be bought online are counted as sold online; the count follows
       // isPurchasable() through CategoryModel.priceLabel (it used to be f.modelCount, every listing). A
-      // listing supplied on enquiry (the 40 × 10 ft Prefab Toilet & Shower Block, owner's page copy
+      // listing supplied on enquiry (the Prefab Toilet & Bathroom Block for Labour Camps, owner's page copy
       // 2026-12-17) is named as quoted instead. With no such listing the paragraph is word for word what
       // it was.
       const online = f.models.filter((m) => m.priceLabel !== undefined && !m.rental).length;
