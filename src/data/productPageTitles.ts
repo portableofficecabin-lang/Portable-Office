@@ -60,8 +60,8 @@ export const PRODUCT_PAGE_TITLES: Readonly<Record<string, string>> = {
   "POC-LC-PREFAB": "Prefab Labour Colony G+2, 80 ft x 24 ft",
   "POC-SOC-MFR": "Site Office Container Manufacturers — MS Frame, Insulated",
   "POC-SC-CARGO": "Cargo Shipping Container 20 ft Corten Steel for Storage",
-  "POC-MO-CNTR": "Marketing Office Container Sales Gallery, 40 ft x 65 ft",
-  "POC-PMO-165": "Prefab Marketing Office Sales Gallery, 165 ft x 58 ft",
+  // POC-MO-CNTR and POC-PMO-165 left this list on 2026-12-18 (owner's draft: both enquiry-only and held).
+  // Their website titles moved, unchanged, to heldProductPageMeta.ts, so the pages keep the same <title>.
 };
 
 /** The website <title> for a SKU, or undefined when the page should keep its feed title. */
