@@ -3,7 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { getProductById, getProductDetailPath } from "@/data/products";
 
 /**
- * Standalone Workmen Sleeping Cabin (id 49, POC-SSC): the owner's page copy below the size selector
+ * Portable Worker Sleeping Cabin (id 49, POC-SSC): the owner's page copy below the size selector
  * (2026-12-15, replaced by the owner's copy of 2026-12-17).
  *
  * The introduction is the product description, and "Sizes and furnished prices" (the size, floor area,
