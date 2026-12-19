@@ -393,6 +393,22 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Portable CCTV Monitoring Room Cabin (id 68, POC-CMR-2010): the owner's four views (2026-12-19), in the
+  // order the owner chose (2, 3, 4, 1). The copy asks to "match the alt text to the selected images": the
+  // exterior alt is the copy's with one wide sliding window in place of the "small windows" (the owner
+  // chose to match the pictures); the interior alt is the copy's console alt, word for word, plus the rack
+  // the picture shows beside the desk; the front and back views, which the copy does not list, name only
+  // what each shows. The copy's equipment-bay and floor-plan views were not supplied. Nothing is written
+  // on or under any single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and
+  // have no CARD_IMAGE_DISCLOSURE entry.
+  "portable-cctv-monitoring-room-cabin-three-quarter.webp":
+    "20 × 10 ft portable CCTV monitoring room cabin with a steel entrance door and a wide sliding window",
+  "portable-cctv-monitoring-room-cabin-interior.webp":
+    "Two-seat operator console facing the monitor wall inside the CCTV monitoring cabin, with the equipment rack beside it",
+  "portable-cctv-monitoring-room-cabin-front.webp":
+    "Front of the CCTV monitoring room cabin with a wide sliding window and a steel door with a viewing port",
+  "portable-cctv-monitoring-room-cabin-rear.webp":
+    "Window-free back wall of the CCTV monitoring room cabin",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -686,6 +702,13 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Portable CCTV Monitoring Room Cabin (id 68): the views show monitors, computers, an equipment rack, an
+  // installed split air conditioner (indoor and outdoor units), a dome camera above the door, operator
+  // chairs and steel entrance steps. The copy says the integrator supplies the screens, recorders, rack,
+  // UPS and AC (the rack and AC can be quoted as options), so the owner chose this one included-items note
+  // (2026-12-19): a what-is-included fact, not an image label.
+  "portable-cctv-monitoring-room-cabin":
+    "The monitors, computers, equipment rack, split AC, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -765,6 +788,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-cctv-monitoring-room-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

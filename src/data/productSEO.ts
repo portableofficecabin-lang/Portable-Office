@@ -10,6 +10,9 @@ const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 /** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
 const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 
+/** The Portable CCTV Monitoring Room Cabin's display-only base price (id 68, enquiry-only), for its meta description below. */
+const CCTV_MONITORING_ROOM_PRICE = quoteOnlyPackagePrice("POC-CMR-2010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -536,6 +539,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Prefab Farm Stay Cottage",
     description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
     keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
+  /* Portable CCTV Monitoring Room Cabin (id 68) — enquiry-only (owner's page copy, 2026-12-19). `title`,
+   * `h1` and `description` are the owner's meta title, H1 and meta description, word for word. Its price
+   * is read from the same record as the price box and the size table (quoteOnlyPackagePrices.ts), so they
+   * can never differ, and the SKU is never fed and has no JSON-LD Offer. `keywords` lead with the copy's
+   * three focus terms (portable CCTV monitoring room, CCTV monitoring cabin, camera monitoring room cabin);
+   * each names a CCTV or camera room, and none uses the broad portable cabin, site office, container,
+   * security cabin or control room terms other pages own (no keyword cannibalisation, owner rule
+   * 2026-11-05). `title` must stay byte-identical to productCommerce "68".feedTitle, which is what
+   * renders (no brand suffix). */
+  "68": {
+    title: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft, Two Seats",
+    h1: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft",
+    description:
+      "20 × 10 ft portable CCTV monitoring room with a two-seat console, monitor mounts, a rack bay, UPS shelf and cable ducts." +
+      (CCTV_MONITORING_ROOM_PRICE ? ` ${packagePriceInclGst(CCTV_MONITORING_ROOM_PRICE)} incl. GST.` : ""),
+    keywords: "portable cctv monitoring room, cctv monitoring cabin, camera monitoring room cabin, cctv monitoring room cabin, prefab cctv monitoring room, cctv monitoring room 20 x 10 ft, portable cctv room, cctv surveillance room cabin, camera surveillance room, cctv operator room",
   },
 };
 

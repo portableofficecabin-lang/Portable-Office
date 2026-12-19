@@ -181,6 +181,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "59": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
   "POC-PFSR-2012": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
   "portable-farm-stay-room": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
+  // Portable CCTV Monitoring Room Cabin — the front three-quarter view, first in the owner's chosen order
+  // (2026-12-19: "All 4: order 2, 3, 4, 1"). Must stay identical to products.ts images[0] so the card, the
+  // product page and the OG image all show the same primary view. Never fed.
+  "68": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
+  "POC-CMR-2010": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
+  "portable-cctv-monitoring-room-cabin": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",
