@@ -6,7 +6,7 @@ import { isPurchasable } from "@/data/productCommerce";
 import { packagePriceLine, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
- * Compact Workforce Site (id 50, POC-CWS): the owner's page copy, 2026-12-15, below the gallery.
+ * Prefab Workers’ Camp Package (id 50, POC-CWS): the owner's page copy, 2026-12-15, below the gallery.
  *
  * The introduction is the product description, and the package price is also in the price box beside
  * the gallery (quoteOnlyPackagePrices.ts), so this component holds the rest of the owner's copy, word for
@@ -67,7 +67,7 @@ export const CompactWorkforceSiteContent = () => {
         {/* On phones each building stacks as name, size and purpose, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The three buildings in the Compact Workforce Site package</caption>
+            <caption className="sr-only">The three buildings in the Prefab Workers’ Camp Package</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Building</th>
@@ -144,7 +144,7 @@ export const CompactWorkforceSiteContent = () => {
         </div>
         <Link
           href="/contact"
-          aria-label="Request a Site Quote for the Compact Workforce Site"
+          aria-label="Request a Site Quote for the Prefab Workers’ Camp Package"
           data-site-quote="compact-workforce-site"
           className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
         >

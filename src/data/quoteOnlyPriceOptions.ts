@@ -65,14 +65,14 @@ export interface QuoteOnlyPriceOptions {
   areaNote?: string;
   /**
    * The words before each option's `layout` in the single-storey table; "Suggested layout" when left out
-   * (Standalone Sleeping Cabin). The Prefab Workmen Dining Hall's copy calls its column "Layout": its
+   * (Portable Worker Sleeping Cabin). The Portable Canteen Cabin for Workers's copy calls its column "Layout": its
    * layouts are the fittings the base price includes, not a suggestion.
    */
   layoutLabel?: string;
   /**
    * The price column's heading in the single-storey table and the label over the selected size's price in
    * the size selector; "Base price including GST" when left out (Workmen Accommodation). The Prefab Workmen
-   * Dining Hall's copy heads its column "Base price incl. 18% GST"; the Standalone Workmen Sleeping Cabin's
+   * Dining Hall's copy heads its column "Base price incl. 18% GST"; the Portable Worker Sleeping Cabin's
    * prices a furnished cabin, not a base building: "Price incl. 18% GST".
    */
   priceLabel?: string;
@@ -137,7 +137,7 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
     areaNote: "Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.",
   },
   /*
-   * Standalone Sleeping Cabin (id 49). Owner's page copy, 2026-12-15: a size table (size, floor area,
+   * Portable Worker Sleeping Cabin (id 49). Owner's page copy, 2026-12-15: a size table (size, floor area,
    * sleeps with optional bunks, base price including GST, suggested layout) and a "Request a Site Quote"
    * button; the owner approved showing both prices the same day ("Show both prices"), display only, with
    * the footnote "Ex-works base price including GST. Bunks and lockers are quoted separately." in place
@@ -146,7 +146,7 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
    *
    * Prices then: ₹1,69,920 and ₹2,54,880 including GST for the cabin alone (live from #478).
    *
-   * Owner's page copy, 2026-12-17 ("Standalone Workmen Sleeping Cabin"): both sizes are now FURNISHED
+   * Owner's page copy, 2026-12-17 ("Portable Worker Sleeping Cabin"): both sizes are now FURNISHED
    * packages, "Sizes and furnished prices" (size, floor area, sleeps, furnishings included, price incl.
    * 18% GST), with "Request a Site Quote" and the note "Prices cover the furnished cabin. Transport and
    * placement are quoted separately for your site." The owner approved one furnished price per size the
@@ -187,7 +187,7 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
     priceLabel: "Price incl. 18% GST",
   },
   /*
-   * Prefab Workmen Dining Hall (id 52). Owner's page copy, 2026-12-17: a "Choose your size" table (size,
+   * Portable Canteen Cabin for Workers (id 52). Owner's page copy, 2026-12-17: a "Choose your size" table (size,
    * floor area, base price incl. 18% GST, layout) with "Request a Site Quote", and the footnote "Base
    * prices are ex-works. Transport, unloading and placement, and site water and drain connections are
    * quoted separately." The owner set both prices in that copy: display only, enquiry-only. The two sizes
