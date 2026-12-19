@@ -72,6 +72,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // misdescribe a laundry room; this one is drawn from the copy's "Suitable applications".
   "prefab-laundry-room-cabin": "Laundry and linen rooms for resorts, hostels, workforce accommodation sites and healthcare facilities",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a weighbridge operator's cabin; this one is drawn from the copy's introduction.
+  "weighbridge-operator-cabin": "Operator cabins beside truck weighbridges, with the platform and weighing equipment in the operator’s line of sight",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a first aid room; this one is drawn from the copy's "Where it fits".
   "portable-first-aid-room-cabin": "First aid rooms for construction sites, factories, warehouses, quarries and plantations, and sick rooms for schools, hostels and event venues",
 };
