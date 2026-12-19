@@ -393,6 +393,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Portable Maintenance Workshop (id 69, POC-PMW-4012): the gallery, in the order the owner chose ("All 4:
+  // order 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. The first two alts are the copy's exterior and interior alts, matched to the pictures (owner,
+  // 2026-12-19: "Match pictures: double doors", "Match the pictures"): double steel doors and a ramp, not a
+  // roller shutter, and workbenches with vices beside open parts shelving. The copy's parts-store view and
+  // floor plan were not supplied; the last two alts name only what is visible, and never a photograph.
+  // What the price leaves out of the views is said once, in the gallery note (productGalleryNotes).
+  "portable-maintenance-workshop-three-quarter.webp":
+    "40 × 12 ft portable maintenance workshop with double steel doors open onto a chequer-plate ramp in an industrial yard",
+  "portable-maintenance-workshop-interior.webp":
+    "Portable maintenance workshop interior with workbenches and vices, a wall tool board, open parts shelving and chequer-plate flooring",
+  "portable-maintenance-workshop-front.webp":
+    "Front of the portable maintenance workshop with open double doors and a ramp, two sliding windows with grilles and a personnel door",
+  "portable-maintenance-workshop-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable maintenance workshop in an industrial yard",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -686,6 +703,11 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Portable Maintenance Workshop (id 69): the views show hand tools, tool boxes, a tool trolley and spare
+  // parts, which the copy does not include in the base configuration. Owner, 2026-12-19 ("Add one note"):
+  // this one sentence, a what-is-included fact, not an image label.
+  "portable-maintenance-workshop":
+    "The hand tools, tool boxes, tool trolley and spare parts shown are not part of the standard workshop price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -765,6 +787,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // The owner's front and back views are 3:1 and the other two about 2:1; "cover" would cut off both ends
+  // of the 40 ft walls in the 4:3 frame.
+  "portable-maintenance-workshop": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

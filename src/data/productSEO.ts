@@ -10,6 +10,9 @@ const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 /** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
 const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 
+/** The Portable Maintenance Workshop's display-only base price (id 69, enquiry-only), for its meta description below. */
+const MAINTENANCE_WORKSHOP_PRICE = quoteOnlyPackagePrice("POC-PMW-4012", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -536,6 +539,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Prefab Farm Stay Cottage",
     description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
     keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
+  /* Portable Maintenance Workshop (id 69) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
+   * are the owner's meta title and H1, and `description` the owner's meta description, all matched to the
+   * pictures (owner, 2026-12-19: double doors and a ramp, not a roller shutter; workbenches with vices, not
+   * steel-top benches; an open parts bay), within the 160 characters a description allows. The
+   * description's price is read from the same record as the price box and the price section
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` lead with the copy's primary keyword and keep its secondary keywords in order, less
+   * the roller-shutter one; every keyword names a workshop, and none uses a term another page owns (tool
+   * store, tool crib, issue counter, storage, shipping or cargo container, site office, container office;
+   * no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "69".feedTitle, which is what renders (no brand suffix). */
+  "69": {
+    title: "Portable Maintenance Workshop, 40 × 12 ft, Double Doors",
+    h1: "Portable Maintenance Workshop, 40 × 12 ft, Double Doors",
+    description:
+      "A 40 × 12 ft portable maintenance workshop with double doors and a ramp, two workbenches with vices, a parts bay and a supervisor’s desk." +
+      (MAINTENANCE_WORKSHOP_PRICE ? ` ${packagePriceInclGst(MAINTENANCE_WORKSHOP_PRICE)} incl. GST.` : ""),
+    keywords: "portable maintenance workshop, prefab maintenance workshop, portable workshop cabin, portable workshop container, site maintenance workshop, mobile maintenance workshop, 40 x 12 ft workshop, prefab repair workshop, plant maintenance workshop cabin, industrial portable workshop",
   },
 };
 
