@@ -71,6 +71,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-18): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a laundry room; this one is drawn from the copy's "Suitable applications".
   "prefab-laundry-room-cabin": "Laundry and linen rooms for resorts, hostels, workforce accommodation sites and healthcare facilities",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a glass-front showroom; this one is drawn from the copy's "Where it fits".
+  "portable-retail-showroom": "Roadside showrooms for tiles and sanitaryware, two-wheeler and EV displays, furniture and appliance outlets, and site sales galleries",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */
