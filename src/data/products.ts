@@ -2330,7 +2330,7 @@ export const products: Product[] = [
     id: "49",
     sku: "POC-SSC",
     // The owner's page title (2026-12-17).
-    name: "Standalone Workmen Sleeping Cabin",
+    name: "Portable Worker Sleeping Cabin",
     slug: "standalone-sleeping-cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
@@ -2400,12 +2400,12 @@ export const products: Product[] = [
      * price as page content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under G+1
      * Workmen Accommodation with the sleeping block it is built around, so it also joins Worker
      * Accommodation in the portable cabin range (portableCabinRange.ts). Id 50, not 49: 49 is the
-     * Standalone Sleeping Cabin on its own unmerged branch. Appended last, so every existing product
+     * Portable Worker Sleeping Cabin on its own unmerged branch. Appended last, so every existing product
      * keeps its position in the array.
      */
     id: "50",
     sku: "POC-CWS",
-    name: "Compact Workforce Site",
+    name: "Prefab Workers’ Camp Package",
     slug: "compact-workforce-site",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
@@ -2526,14 +2526,14 @@ export const products: Product[] = [
      * productCommerce.ts has priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed
      * item). The owner's copy sets both GST-inclusive base prices; they are page content only
      * (quoteOnlyPriceOptions.ts), shown in the size selector (workmenDiningHall.ts). No price is stored
-     * here. Filed under Portable Cabins like the Standalone Sleeping Cabin, and grouped with it under
+     * here. Filed under Portable Cabins like the Portable Worker Sleeping Cabin, and grouped with it under
      * Worker Accommodation in the portable cabin range (portableCabinRange.ts). Id 52: 51 is the
      * 120 × 24 ft G+2 Labour Colony (#483). Appended last, so every existing product
      * keeps its position in the array.
      */
     id: "52",
     sku: "POC-WDH",
-    name: "Prefab Workmen Dining Hall",
+    name: "Portable Canteen Cabin for Workers",
     slug: "prefab-workmen-dining-hall",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
@@ -2593,12 +2593,12 @@ export const products: Product[] = [
      * prices as page content only (quoteOnlyLayoutPrices.ts); no price is stored here. Filed under
      * Portable Toilet Cabins beside the 4-unit block (id 5), so it also joins Toilets in the portable
      * cabin range (portableCabinRange.ts). Id 53: 51 is the 120 × 24 ft G+2 Labour Colony and 52 the
-     * Prefab Workmen Dining Hall, each on its own unmerged branch. Appended last, so every existing
+     * Portable Canteen Cabin for Workers, each on its own unmerged branch. Appended last, so every existing
      * product keeps its position in the array.
      */
     id: "53",
     sku: "POC-PTSB-4010",
-    name: "40 × 10 ft Prefab Toilet & Shower Block",
+    name: "Prefab Toilet & Bathroom Block for Labour Camps",
     slug: "prefab-toilet-shower-block-40x10",
     category: "Portable Toilet Cabins",
     categorySlug: "portable-toilet-cabins",
@@ -2654,13 +2654,13 @@ export const products: Product[] = [
      * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved showing ONE
      * GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts); no price is stored
      * here. Filed under Cargo Storage & Shipping Containers, the category of the bare 20 ft storage
-     * containers it is built from. Id 54: 52 is the Prefab Workmen Dining Hall on its own unmerged branch
-     * and 53 the 40 × 10 ft Prefab Toilet & Shower Block. Appended last, so every existing product keeps
+     * containers it is built from. Id 54: 52 is the Portable Canteen Cabin for Workers on its own unmerged branch
+     * and 53 the Prefab Toilet & Bathroom Block for Labour Camps. Appended last, so every existing product keeps
      * its position in the array.
      */
     id: "54",
     sku: "POC-TCIC-2008",
-    name: "Tool Crib & Issue Counter Container",
+    name: "Tool Store Container with Issue Counter",
     slug: "tool-crib-issue-counter-container",
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
@@ -2727,7 +2727,7 @@ export const products: Product[] = [
      */
     id: "56",
     sku: "POC-DRDC-2010",
-    name: "Driver Rest & Dispatch Cabin",
+    name: "Driver Rest Room Cabin for Warehouses",
     slug: "driver-rest-dispatch-cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",

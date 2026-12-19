@@ -1,5 +1,5 @@
 /**
- * The size selector at the top of /products/prefab-workmen-dining-hall (Prefab Workmen Dining Hall,
+ * The size selector at the top of /products/prefab-workmen-dining-hall (Portable Canteen Cabin for Workers,
  * id 52, POC-WDH). Owner's page copy, 2026-12-17: "Use the two sizes as selectable options on one
  * product page. When a customer changes the size, update the image gallery, dimensions, layout summary,
  * and GST-inclusive price together. Pass the selected size into the Request a Site Quote form. Show each

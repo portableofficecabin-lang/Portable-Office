@@ -43,8 +43,8 @@ const NOTE =
 
 describe("quote-only price options", () => {
   it("are set for Workmen Accommodation", () => {
-    // Other enquiry-only pages have options too (the Standalone Sleeping Cabin and the Prefab Workmen Dining
-    // Hall so far); each page's own test guards its options, and quoteOnlyDisplayRules.test.ts holds every
+    // Other enquiry-only pages have options too (the Portable Worker Sleeping Cabin and the Portable Canteen Cabin for Workers, formerly the Prefab Workmen Dining
+    // Hall, so far); each page's own test guards its options, and quoteOnlyDisplayRules.test.ts holds every
     // SKU here to the enquiry-only rule, so a new page never has to edit this list (2026-12-17).
     expect(skusWithQuoteOnlyPriceOptions()).toContain(SKU);
   });
@@ -177,8 +177,8 @@ describe("quote-only price options", () => {
     expect(box.indexOf("<QuoteOnlyPriceOptionsTable")).toBeLessThan(box.indexOf("<QuoteOnlyBasePackage"));
     // Owner's selector brief, 2026-12-15: on the Workmen Accommodation page the size selector replaces
     // the gallery and this price box, and the same table is the "Compare sizes" block under it; the
-    // Prefab Workmen Dining Hall (owner's copy, 2026-12-17) likewise. Both only while the SKU has price
-    // options (never purchasable). The Standalone Sleeping Cabin has no selector: its table is this box.
+    // Portable Canteen Cabin for Workers (owner's copy, 2026-12-17) likewise. Both only while the SKU has price
+    // options (never purchasable). The Portable Worker Sleeping Cabin has no selector: its table is this box.
     expect(src).toMatch(/\{sizeSelector && priceOptions \? \(\s*<WorkmenSizeSelector/);
     expect(src).toMatch(/\{priceBox\}/);
     const compare = src.slice(src.indexOf('<section id="compare-sizes"'), src.indexOf("</section>", src.indexOf('<section id="compare-sizes"')));
