@@ -25,6 +25,35 @@ describe("unsupported compliance claims stay off these product pages", () => {
     expect(getProductSEO("22", product?.name ?? "").keywords).not.toMatch(/BOCW|NBC/);
   });
 
+  /*
+   * Owner, 2026-12-18: "Investigate the unsupported BOCW compliance wording and prepare a separate
+   * correction." No record supports a BOCW Act (or BIS / NBC 2016 / EHS-ESG) compliance claim, or a
+   * "build certificate", for the Executive Portable Cabin 20ft (POC-PC-20EX, id 1) or the Labour Colony
+   * (POC-LC-PREFAB, id 40). Both are live Merchant products.
+   */
+  it("Executive 20ft field notes make no BOCW claim and promise no build certificate", () => {
+    const code = stripComments(readFileSync("src/components/products/FreshInsightSection.tsx", "utf8"));
+    expect(code).not.toMatch(/BOCW/);
+    expect(code).not.toMatch(/build certificate/i);
+    expect(code).toContain("we do not certify it against any particular Act");
+  });
+
+  it("Labour Colony page content states no BIS / NBC 2016 / BOCW / EHS-ESG compliance", () => {
+    const code = stripComments(readFileSync("src/components/products/LabourColonyContent.tsx", "utf8"));
+    expect(code).not.toMatch(/BOCW/);
+    expect(code).not.toMatch(/NBC\s?2016/);
+    expect(code).not.toMatch(/BIS standards/);
+    expect(code).not.toMatch(/EHS\/ESG/);
+    expect(code).not.toMatch(/documentation for tender submissions/);
+  });
+
+  it("Labour Colony catalogue features and SEO keywords carry no BOCW / NBC claim", () => {
+    const product = getProductById("40");
+    expect(product?.sku).toBe("POC-LC-PREFAB");
+    expect((product?.features ?? []).filter((f) => /BOCW|NBC|BIS\b|EHS/.test(f))).toEqual([]);
+    expect(getProductSEO("40", product?.name ?? "").keywords).not.toMatch(/BOCW|NBC/);
+  });
+
   it("Cargo Shipping Container content makes no NBC 2016 conversion claim", () => {
     const code = stripComments(readFileSync("src/components/products/CargoShippingContainerContent.tsx", "utf8"));
     expect(code).not.toMatch(/comply with NBC 2016/);
