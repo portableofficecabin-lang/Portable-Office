@@ -393,6 +393,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Prefabricated Classroom (id 73, POC-PCR-3020): the gallery, in the order the owner chose ("All 4: order
+  // 2, 3, 4, 1", 2026-12-19). No original of these views is on record, so the files are served exactly as
+  // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The copy's
+  // alts are matched to the pictures (owner, 2026-12-19: "Match the pictures"): one door with a vision
+  // panel, eight windows and a teaching board with the teacher's desk at floor level. The copy's separate
+  // teaching-wall and seating views are one interior view here, and its floor plan was not supplied; the
+  // alts name only what is visible, and never a photograph. What the price leaves out of the views is said
+  // once, in the gallery note (productGalleryNotes), not in these alts.
+  "prefabricated-classroom-front-corner.webp":
+    "30 × 20 ft prefabricated classroom with grilled windows and a steel door on its long side, two windows in the end wall and steps up to the entrance, on a paved school ground",
+  "prefabricated-classroom-interior.webp":
+    "Inside the prefabricated classroom, with a teaching board and teacher’s desk at the front and rows of desks and benches beneath ceiling fans, with windows along both sides",
+  "prefabricated-classroom-front.webp":
+    "Long side of the prefabricated classroom straight on, with three grilled sliding windows and a steel door with a vision panel at one end",
+  "prefabricated-classroom-back.webp":
+    "Back wall of the prefabricated classroom with three grilled sliding windows under a pitched roof with gutters and downpipes",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -686,6 +703,12 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Prefabricated Classroom (id 73): the views show desks, benches and a teacher's desk and chair, which the
+  // copy says are supplied by the customer or quoted as options, and the plinth and entrance steps, which
+  // the customer prepares. Owner, 2026-12-19 ("Match the pictures"): this one sentence, a what-is-included
+  // fact, not an image label.
+  "prefabricated-classroom":
+    "The desks, benches and teacher’s furniture shown are not part of the standard price, and the plinth and entrance steps are built by the customer to the agreed drawing.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -765,6 +788,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // Three of the owner's four views are 16:9 and one is 3:2; "cover" would trim the roof and the plinth in
+  // the 4:3 frame.
+  "prefabricated-classroom": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

@@ -10,6 +10,9 @@ const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 /** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
 const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 
+/** The Prefabricated Classroom's display-only base price (id 73, enquiry-only), for its meta description below. */
+const CLASSROOM_PRICE = quoteOnlyPackagePrice("POC-PCR-3020", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -536,6 +539,26 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Prefab Farm Stay Cottage",
     description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
     keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
+  /* Prefabricated Classroom (id 73) — enquiry-only (owner's page copy, 2026-12-19). `title`, `h1` and
+   * `description` are the owner's meta title, H1 and meta description, with the description matched to
+   * the pictures (owner, "Match the pictures", 2026-12-19): a teaching board, not a whiteboard, and eight
+   * windows, not six. The description's price is read from the same record as the price box and the size
+   * table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` lead with the copy's three focus terms; each names a classroom, a term no other
+   * product page targets in its title, H1 or keywords. They leave "portable cabin for school classroom" to
+   * the planning guide /products/portable-cabin/for-schools-and-classrooms, which links here, and use none
+   * of the training room, office, shop or broad portable cabin terms other pages own (no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "73".feedTitle, which is what renders (no brand suffix). */
+  "73": {
+    title: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    h1: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    description:
+      "30 × 20 ft prefabricated classroom planned for up to 40 students, with a teaching board, eight windows and six fans." +
+      (CLASSROOM_PRICE ? ` ${packagePriceInclGst(CLASSROOM_PRICE)} incl. GST.` : "") +
+      " Request a site quote.",
+    keywords: "prefabricated classroom, modular school classroom, 30 x 20 ft prefab classroom, prefab classroom, prefabricated school classroom, modular classroom building, prefab classroom for 40 students, 600 sq ft prefabricated classroom",
   },
 };
 
