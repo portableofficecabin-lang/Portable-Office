@@ -15,7 +15,7 @@ const EnquiryModal = dynamic(
 
 /**
  * The price box of a quote-only product with owner-approved layout prices (quoteOnlyLayoutPrices.ts;
- * today only the 40 × 10 ft Prefab Toilet & Shower Block): "Choose your layout", one card per layout with
+ * today only the Prefab Toilet & Bathroom Block for Labour Camps): "Choose your layout", one card per layout with
  * each section's fixtures and the layout's GST-inclusive base price, the "Request a Site Quote" button and
  * the owner's note directly below. Rendered by ProductDetailServer.tsx in place of "Contact us for pricing".
  *

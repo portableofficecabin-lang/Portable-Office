@@ -297,7 +297,7 @@ export const products: Product[] = [
       { label: "Add-ons", value: "Washroom, pantry, deck/pergola, security cabin, CCTV & networking" },
     ],
     features: [
-      "Fabricated off-site and delivered finished — units bought online are dispatched within 7–10 working days; custom builds follow your written quotation",
+      "Fabricated off-site and delivered finished, on the timeline set out in your written quotation",
       "Insulated panels, canopy roof and split AC as standard — cool the moment buyers enter",
       "Finished like an interior: false ceiling, tiled floor, glass manager cabin, display walls",
       "Exterior painted or vinyl-wrapped in your project branding, end to end",
@@ -2021,7 +2021,9 @@ export const products: Product[] = [
       "Recyclable steel and relocatable modular structures",
       "Turnkey delivery including bunk beds, sanitary fittings, electrical systems, and plumbing connections",
       "Container-based dormitory units for ultra-fast deployment at remote highway and solar project sites",
-      "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards",
+      // Was "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards". Removed 2026-12-18
+      // (owner): no record supports the compliance claim (docs/claims/sitewide-claims-2026-11-26.md).
+      "Written specification for every configuration, for your site safety team to check against its requirements",
       "Pan-India delivery across Mumbai, Ahmedabad, Hyderabad, Kanpur, and 20+ states with after-sales support",
     ],
     // Only the image that represents the block sold (owner, 1 Dec 2026): the owner-approved Google
@@ -2328,7 +2330,7 @@ export const products: Product[] = [
     id: "49",
     sku: "POC-SSC",
     // The owner's page title (2026-12-17).
-    name: "Standalone Workmen Sleeping Cabin",
+    name: "Portable Worker Sleeping Cabin",
     slug: "standalone-sleeping-cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
@@ -2398,12 +2400,12 @@ export const products: Product[] = [
      * price as page content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under G+1
      * Workmen Accommodation with the sleeping block it is built around, so it also joins Worker
      * Accommodation in the portable cabin range (portableCabinRange.ts). Id 50, not 49: 49 is the
-     * Standalone Sleeping Cabin on its own unmerged branch. Appended last, so every existing product
+     * Portable Worker Sleeping Cabin on its own unmerged branch. Appended last, so every existing product
      * keeps its position in the array.
      */
     id: "50",
     sku: "POC-CWS",
-    name: "Compact Workforce Site",
+    name: "Prefab Workers’ Camp Package",
     slug: "compact-workforce-site",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
@@ -2524,14 +2526,14 @@ export const products: Product[] = [
      * productCommerce.ts has priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed
      * item). The owner's copy sets both GST-inclusive base prices; they are page content only
      * (quoteOnlyPriceOptions.ts), shown in the size selector (workmenDiningHall.ts). No price is stored
-     * here. Filed under Portable Cabins like the Standalone Sleeping Cabin, and grouped with it under
+     * here. Filed under Portable Cabins like the Portable Worker Sleeping Cabin, and grouped with it under
      * Worker Accommodation in the portable cabin range (portableCabinRange.ts). Id 52: 51 is the
      * 120 × 24 ft G+2 Labour Colony (#483). Appended last, so every existing product
      * keeps its position in the array.
      */
     id: "52",
     sku: "POC-WDH",
-    name: "Prefab Workmen Dining Hall",
+    name: "Portable Canteen Cabin for Workers",
     slug: "prefab-workmen-dining-hall",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
@@ -2591,12 +2593,12 @@ export const products: Product[] = [
      * prices as page content only (quoteOnlyLayoutPrices.ts); no price is stored here. Filed under
      * Portable Toilet Cabins beside the 4-unit block (id 5), so it also joins Toilets in the portable
      * cabin range (portableCabinRange.ts). Id 53: 51 is the 120 × 24 ft G+2 Labour Colony and 52 the
-     * Prefab Workmen Dining Hall, each on its own unmerged branch. Appended last, so every existing
+     * Portable Canteen Cabin for Workers, each on its own unmerged branch. Appended last, so every existing
      * product keeps its position in the array.
      */
     id: "53",
     sku: "POC-PTSB-4010",
-    name: "40 × 10 ft Prefab Toilet & Shower Block",
+    name: "Prefab Toilet & Bathroom Block for Labour Camps",
     slug: "prefab-toilet-shower-block-40x10",
     category: "Portable Toilet Cabins",
     categorySlug: "portable-toilet-cabins",
@@ -2652,13 +2654,13 @@ export const products: Product[] = [
      * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved showing ONE
      * GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts); no price is stored
      * here. Filed under Cargo Storage & Shipping Containers, the category of the bare 20 ft storage
-     * containers it is built from. Id 54: 52 is the Prefab Workmen Dining Hall on its own unmerged branch
-     * and 53 the 40 × 10 ft Prefab Toilet & Shower Block. Appended last, so every existing product keeps
+     * containers it is built from. Id 54: 52 is the Portable Canteen Cabin for Workers on its own unmerged branch
+     * and 53 the Prefab Toilet & Bathroom Block for Labour Camps. Appended last, so every existing product keeps
      * its position in the array.
      */
     id: "54",
     sku: "POC-TCIC-2008",
-    name: "Tool Crib & Issue Counter Container",
+    name: "Tool Store Container with Issue Counter",
     slug: "tool-crib-issue-counter-container",
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
@@ -2725,7 +2727,7 @@ export const products: Product[] = [
      */
     id: "56",
     sku: "POC-DRDC-2010",
-    name: "Driver Rest & Dispatch Cabin",
+    name: "Driver Rest Room Cabin for Warehouses",
     slug: "driver-rest-dispatch-cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
@@ -3157,6 +3159,88 @@ export const products: Product[] = [
       "/images/products/portable-farm-stay-room/portable-farm-stay-room-bedroom.webp",
       "/images/products/portable-farm-stay-room/portable-farm-stay-room-front.webp",
       "/images/products/portable-farm-stay-room/portable-farm-stay-room-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * WEIGHBRIDGE OPERATOR CABIN (owner's page copy and images, 2026-12-19). A 10 × 8 ft (80 sq ft) fitted
+     * cabin for the operator of a truck weighbridge: a full-width console desk, sliding windows on three
+     * sides with a document tray at the deck-side window, and floor cable ducts for the load-cell and
+     * network cables. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to
+     * Cart, no JSON-LD offer, no Merchant feed item). The owner's copy shows ONE GST-inclusive base price as
+     * page content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy put the console under a deck-facing front window
+     * and the door in the rear wall; the pictures show the desk along the back wall (no window there), a
+     * sliding window onto the deck in the side wall beside it, and the steel door beside a wide sliding
+     * window in the front wall, with a three-drawer pedestal. The layout text follows the pictures; the
+     * copy's fittings (document tray, printer shelf, UPS bay, cable ducts) stay as listed.
+     * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts), as the copy says. Id 63 and the SKU are the ones the copy sets. Appended
+     * last, so every existing product keeps its position in the array.
+     */
+    id: "63",
+    sku: "POC-WOC-1008",
+    name: "Weighbridge Operator Cabin, 10 × 8 ft",
+    slug: "weighbridge-operator-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the page's introduction
+    // beside the gallery.
+    description:
+      "This 10 × 8 ft fitted cabin puts the truck platform and weighing equipment in the operator’s line of sight. A full-width console desk runs along the back wall, a sliding window beside it overlooks the weighing deck, and a stainless-steel tray at that window lets the operator hand weighing slips to drivers.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 10 × 8 ft weighbridge operator cabin with a full-width console desk, sliding windows on three sides, floor cable ducts and a document tray. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, plus the layout as the pictures show
+    // it (owner, 2026-12-19: "Match the pictures"). No price. "Dimensions" in the first label: the page's
+    // "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "10 × 8 ft" },
+      { label: "Gross Footprint", value: "80 sq ft" },
+      { label: "Height", value: "8 ft 6 in external, approximately 7 ft 8 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
+      { label: "Operator Desk", value: "Full-width, 30 in-deep console desk along the back wall, with a three-drawer pedestal" },
+      { label: "Windows", value: "Two-panel sliding windows in the front wall, the deck-side wall and the opposite side wall" },
+      { label: "Entrance", value: "Steel door with a lever lock in the front wall" },
+      { label: "Cable Entry", value: "Two 50 mm floor ducts with a weatherproof gland plate" },
+      { label: "Electrical", value: "MCB board, LED lights, fan, AC point, six sockets and a three-outlet surge-protected strip" },
+      {
+        label: "Options",
+        value:
+          "Split AC, 2 ft 6 in bolt-on steel stand with steps, CCTV monitor bracket, rear-wall traffic-light switch panel, or a 10 × 10 ft configuration with visitor seating",
+      },
+    ],
+    // Drawn from the owner's copy only, with the layout matched to the pictures.
+    features: [
+      "10 × 8 ft fitted cabin with an 80 sq ft footprint",
+      "Full-width, 30 in-deep console desk along the back wall, with cable cut-outs, a printer shelf, a floor-level UPS bay and a three-drawer pedestal",
+      "Toughened-glass sliding window in the deck-side wall, with a stainless-steel document tray for handing weighing slips to drivers",
+      "Sliding windows in the front wall and the opposite side wall",
+      "Steel entrance door with a lever lock",
+      "Two 50 mm floor ducts with a weatherproof gland plate for the load-cell and network cables, and a frame-bonded earth stud",
+      "50 mm PUF-insulated wall and roof panels on a mild-steel tubular frame",
+      "Lifts as one unit with the fitted desk and wiring in place",
+    ],
+    // The owner's five views (2026-12-19), in the order the owner chose ("All 5: order 2, 1, 3, 4, 5"): the
+    // exterior from the front corner beside the weighbridge, the interior, the front straight on, the back
+    // and the roof from above. The copy also lists a floor plan; none was supplied. No original of these
+    // views is on record, so the files are served exactly as the owner dropped them, with no source claimed
+    // either way. No visible label or caption (owner rule, 2026-12-15); the alts describe only what each
+    // view shows (productImageCaptions.ts). The views show a computer, a weighing indicator and an office
+    // chair that the standard price does not include, so the gallery carries the one included-items note
+    // the owner chose (productGalleryNotes). The roof view is a little taller than 4:3, so the gallery shows
+    // every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-interior.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-front.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-rear.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-roof.webp",
     ],
     featured: false,
     inStock: true,
