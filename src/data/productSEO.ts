@@ -10,6 +10,9 @@ const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 /** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
 const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 
+/** The Weighbridge Operator Cabin's display-only base price (id 63, enquiry-only), for its meta description below. */
+const WEIGHBRIDGE_CABIN_PRICE = quoteOnlyPackagePrice("POC-WOC-1008", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -536,6 +539,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Prefab Farm Stay Cottage",
     description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
     keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
+  /* Weighbridge Operator Cabin (id 63) — enquiry-only (owner's page copy, 2026-12-19). `title`, `h1` and
+   * `description` are the owner's meta title, H1 and meta description, word for word; the description's
+   * price is read from the same record as the price box and the size-and-price table
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` lead with the copy's three focus terms (weighbridge operator cabin, weighbridge cabin,
+   * weigh bridge cabin); every keyword names the weighbridge, and none uses a term another page owns
+   * (security cabin, office cabin, site office, portable cabin, porta cabin, container, control room; no
+   * keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "63".feedTitle, which is what renders (no brand suffix). */
+  "63": {
+    title: "Weighbridge Operator Cabin, 10 × 8 ft, with Console Desk",
+    h1: "Weighbridge Operator Cabin, 10 × 8 ft",
+    description:
+      "10 × 8 ft weighbridge operator cabin with a console desk, three-sided glazing, floor cable ducts and a document tray." +
+      (WEIGHBRIDGE_CABIN_PRICE ? ` ${packagePriceInclGst(WEIGHBRIDGE_CABIN_PRICE)} incl. GST.` : ""),
+    keywords: "weighbridge operator cabin, weighbridge cabin, weigh bridge cabin, weighbridge operator room, prefab weighbridge cabin, weighbridge cabin 10 x 8 ft, weighbridge cabin with console desk, insulated weighbridge cabin",
   },
 };
 

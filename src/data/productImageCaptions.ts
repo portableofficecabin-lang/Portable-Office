@@ -393,6 +393,26 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Weighbridge Operator Cabin (id 63, POC-WOC-1008): the gallery, in the order the owner chose ("All 5:
+  // order 2, 1, 3, 4, 5", 2026-12-19). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. The first two alts are the owner's, matched to the pictures (owner, 2026-12-19: "Match the
+  // pictures"): the cabin stands on concrete blocks, not a steel stand, and the console runs along the back
+  // wall beside the side window, which the interior view also shows, so the copy's console and side-window
+  // alts are one. The copy's floor plan was not supplied; the last three alts name only what is visible,
+  // and never a photograph. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "weighbridge-operator-cabin-three-quarter.webp":
+    "10 × 8 ft weighbridge operator cabin on concrete blocks beside a truck weighing platform",
+  "weighbridge-operator-cabin-interior.webp":
+    "Operator console along the back wall with weighing equipment, beside the side window overlooking the weighbridge approach",
+  "weighbridge-operator-cabin-front.webp":
+    "Front of the weighbridge operator cabin with a steel entrance door and a wide sliding window, on concrete blocks beside the weighing platform",
+  "weighbridge-operator-cabin-rear.webp":
+    "Plain back wall of the weighbridge operator cabin on concrete blocks beside the weighing platform",
+  "weighbridge-operator-cabin-roof.webp":
+    "Weighbridge operator cabin seen from above, with a lifting lug at each roof corner, beside the weighing platform",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -686,6 +706,11 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Weighbridge Operator Cabin (id 63): the views show a computer, a weighing indicator and an office chair.
+  // The copy says the weighbridge vendor supplies the indicator, PC, printer and UPS, and lists no chair.
+  // Owner, 2026-12-19 ("Add one note"): this one sentence, a what-is-included fact, not an image label.
+  "weighbridge-operator-cabin":
+    "The computer, weighing indicator and office chair shown are not part of the standard cabin price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -765,6 +790,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // Four of the owner's five views are 4:3 and the roof view is a little taller; "cover" would trim the
+  // roof view's corners and lifting lugs in the 4:3 frame.
+  "weighbridge-operator-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

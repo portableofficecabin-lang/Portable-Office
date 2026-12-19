@@ -1243,6 +1243,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Prefab Homes",
     note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price per unit is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading and placement, the foundation, site utility connections and upgrades are quoted per site.",
   },
+  {
+    /* WEIGHBRIDGE OPERATOR CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy's publishing notes say ("Keep it enquiry-only
+     * and exclude it from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable()
+     * and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: the base price is ex-works, and transport,
+     * lifting, placement and the plinth or steel stand are quoted per site. basePrice is 0 so no figure
+     * here can ever be charged. The owner approved showing ONE GST-inclusive ex-works base price as page
+     * content only (quoteOnlyPackagePrices.ts). feedTitle is the owner's meta title, the page <title>
+     * (this SKU is never fed), and must stay byte-identical to productSEO "63".title; no brand suffix,
+     * within the 65 characters the site inventory allows. h1Title is the owner's H1, word for word. */
+    id: "63", sku: "POC-WOC-1008", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Weighbridge Operator Cabin, 10 × 8 ft",
+    feedTitle: "Weighbridge Operator Cabin, 10 × 8 ft, with Console Desk",
+    size: "10 × 8 ft (80 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Truck weighing operators",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); the weighbridge vendor supplies the indicator, PC, printer and UPS, and transport, lifting, placement and the plinth or steel stand are quoted per site.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

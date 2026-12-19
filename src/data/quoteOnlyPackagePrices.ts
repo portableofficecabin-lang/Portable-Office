@@ -183,6 +183,23 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The base price is ex-works.",
     quotedSeparately: "Transport, unloading and placement, the foundation, and site utility connections are quoted separately.",
   },
+  /*
+   * Weighbridge Operator Cabin (id 63). Owner's page copy, 2026-12-19: one 10 × 8 ft fitted operator cabin
+   * with a console desk, enquiry-only with "Request a Site Quote" and kept out of the Merchant feed. The
+   * owner approved showing the base price the same day ("Approve, show ₹1,52,220"), after the check the
+   * copy asked for against the security cabins in the Merchant feed. `covers` and `quotedSeparately` are
+   * the copy's "Delivery and site quotation" sentences, word for word. Only the GST-inclusive figure is
+   * published: the owner's tax breakdown and benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹1,52,220 including 18% GST exactly.
+   */
+  "POC-WOC-1008": {
+    label: "Base price",
+    basePrice: 129_000,
+    covers:
+      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard. The weighbridge vendor supplies the indicator, PC, printer and UPS.",
+    quotedSeparately: "Transport, lifting, placement and the plinth or steel stand are quoted separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
