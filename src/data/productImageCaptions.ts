@@ -447,6 +447,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of the 20 × 10 ft portable bakery outlet cabin with three display panes, a glazed entrance door and a canopy",
   "portable-bakery-outlet-cabin-rear.webp":
     "Plain rear wall of the 20 × 10 ft portable bakery outlet cabin",
+  // Portable School Library (id 75, POC-PSL-3012): the gallery, in the order the owner chose ("All 4: order
+  // 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served exactly as
+  // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The first
+  // two alts are the owner's, matched to the pictures (owner, 2026-12-19: "Match pictures + note"): grilled
+  // sliding windows and a steel door, not high-level windows and a glazed entrance, and no tier count for
+  // the shelving. The copy's children's-corner and floor-plan views were not supplied; the last two alts
+  // name only what is visible, and never a photograph. What the price leaves out of the views is said once,
+  // in the gallery note (productGalleryNotes), not in these alts.
+  "portable-school-library-front-corner.webp":
+    "30 × 12 ft portable school library with grilled sliding windows and a steel entrance door under a small canopy, with entry steps",
+  "portable-school-library-interior.webp":
+    "Book shelving along the back wall and two reading tables with chairs inside the portable school library, with the librarian’s desk at the far end",
+  "portable-school-library-front.webp":
+    "Front of the portable school library with three grilled sliding windows and a steel entrance door with two steps",
+  "portable-school-library-back.webp":
+    "Plain back wall of the portable school library on steel feet and concrete pads",
   // Portable Maintenance Workshop (id 69, POC-PMW-4012): the gallery, in the order the owner chose ("All 4:
   // order 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
@@ -774,6 +791,13 @@ export const productGalleryNotes: Record<string, string> = {
   // fact, not an image label.
   "portable-bakery-outlet-cabin":
     "The chilled display unit, computer, receipt printer and baked goods shown are not part of the standard price.",
+  // Portable School Library (id 75): the views show books on the shelves and tables, which the copy says are
+  // customer-supplied or quoted as options, and no view shows the entrance end, where the children's corner
+  // and issue counter sit. Owner, 2026-12-19 ("Match pictures + note"): one note of what-is-included facts,
+  // not an image label. The approved wording also named a computer and decor; the views show neither, so
+  // the note names the books only.
+  "portable-school-library":
+    "The books shown are not part of the standard price. The children’s corner and issue counter at the entrance end are not in view.",
   // Portable Maintenance Workshop (id 69): the views show hand tools, tool boxes, a tool trolley and spare
   // parts, which the copy does not include in the base configuration. Owner, 2026-12-19 ("Add one note"):
   // this one sentence, a what-is-included fact, not an image label.
@@ -866,6 +890,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   "prefabricated-classroom": "contain",
   // The owner's views are 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-bakery-outlet-cabin": "contain",
+  // The owner's four views are about 2.5:1; "cover" would trim the cabin's ends and the shelving in the 4:3
+  // frame.
+  "portable-school-library": "contain",
   // The owner's front and back views are 3:1 and the other two about 2:1; "cover" would cut off both ends
   // of the 40 ft walls in the 4:3 frame.
   "portable-maintenance-workshop": "contain",
