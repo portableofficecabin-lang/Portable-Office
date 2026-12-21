@@ -78,6 +78,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // misdescribe a classroom; this one is drawn from the copy's introduction.
   "prefabricated-classroom": "Additional school classrooms for a new section or the next student intake",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a bakery outlet; this one is drawn from the copy's "Where it fits".
+  "portable-bakery-outlet-cabin": "Street-facing bakery counters, first outlets for home bakers, and township, petrol station and highway sales points",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a camera monitoring room; this one is drawn from the copy's "Where it fits".
   "portable-cctv-monitoring-room-cabin": "Camera monitoring rooms for construction sites, factories, warehouses, logistics parks, townships and event venues",
 };
