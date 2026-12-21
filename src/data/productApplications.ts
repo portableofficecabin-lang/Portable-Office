@@ -75,6 +75,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // misdescribe a weighbridge operator's cabin; this one is drawn from the copy's introduction.
   "weighbridge-operator-cabin": "Operator cabins beside truck weighbridges, with the platform and weighing equipment in the operator’s line of sight",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a classroom; this one is drawn from the copy's introduction.
+  "prefabricated-classroom": "Additional school classrooms for a new section or the next student intake",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a maintenance workshop; this one is drawn from the copy's introduction.
   "portable-maintenance-workshop": "Equipment servicing, mechanical repairs and routine maintenance at industrial facilities, construction projects, mining operations and infrastructure sites",
 };
