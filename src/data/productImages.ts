@@ -247,6 +247,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "66": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
   "POC-SLN-2010": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
   "portable-salon-cabin": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
+  // Portable Retail Showroom — the front-corner view (owner, 2026-12-19: "All 4: order 1, 4, 3, 2"). Must
+  // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
+  // same primary view. Never fed.
+  "65": "/images/products/portable-retail-showroom/portable-retail-showroom-three-quarter.webp",
+  "POC-PRS-3012": "/images/products/portable-retail-showroom/portable-retail-showroom-three-quarter.webp",
+  "portable-retail-showroom": "/images/products/portable-retail-showroom/portable-retail-showroom-three-quarter.webp",
   // 20ft Storage Container: three-quarter render (issue #100). Must stay identical to products.ts
   // images[0] so the card, page, OG, JSON-LD and feed all show the same primary image.
   "12": "/images/products/storage-container-corten-steel/20ft-storage-container-corten-steel-three-quarter.webp",

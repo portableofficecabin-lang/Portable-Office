@@ -583,6 +583,22 @@ export const productImageAltText: Record<string, string> = {
     "Plain rear wall of the 20 × 10 ft portable salon cabin",
   "portable-salon-cabin-roof.webp":
     "Roof of the 20 × 10 ft portable salon cabin seen from above",
+  // Portable Retail Showroom (id 65, POC-PRS-3012): the gallery, in the order the owner chose ("All 4:
+  // order 1, 4, 3, 2", 2026-12-19). The copy's exterior alt is used for the front corner, word for word;
+  // its display-area, counter-and-stock-room and floor-plan alts are not used, because those views were
+  // not supplied, so the other three alts name only what each picture shows (owner, 2026-12-19). No
+  // original of these views is on record, so the files are served exactly as the owner dropped them, with
+  // no source claimed either way. No visible label or caption (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry, and never a photograph. What the price
+  // leaves out of the views is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-retail-showroom-three-quarter.webp":
+    "30 × 12 ft portable retail showroom with a full glass front and signage fascia",
+  "portable-retail-showroom-front.webp":
+    "Front of a portable retail showroom straight on, with two glass display panes either side of a central glazed double door, and garment rails, open shelving, display plinths, track lighting and a billing counter facing the entrance inside",
+  "portable-retail-showroom-rear.webp":
+    "Plain rear wall of a portable retail showroom with cream insulated panels in a dark steel frame and no openings, standing on concrete blocks",
+  "portable-retail-showroom-roof.webp":
+    "Portable retail showroom seen from above, with cream roof panels in a dark steel frame and the entrance ramp at the middle of the long side",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -939,6 +955,11 @@ export const productGalleryNotes: Record<string, string> = {
   // not an image label.
   "portable-salon-cabin":
     "The salon chairs, split AC unit, plants and hair products shown are not part of the standard price.",
+  // Portable Retail Showroom (id 65): the views show stock on display, a computer and scanner on the
+  // counter, plants and an entrance ramp (an option in the copy). Owner, 2026-12-19 ("Match the pictures'
+  // fittings"): one note covering those, a what-is-included fact, not an image label.
+  "portable-retail-showroom":
+    "The stock, computer equipment, plants and entrance ramp shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1047,6 +1068,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's views are 3:2 and the roof 2:1; "cover" would trim the cabin's ends and the roof in the 4:3
   // frame.
   "portable-salon-cabin": "contain",
+  // The owner's four views are 3:2 and 2:1; "cover" would trim the showroom's ends and the roof in the 4:3
+  // frame.
+  "portable-retail-showroom": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

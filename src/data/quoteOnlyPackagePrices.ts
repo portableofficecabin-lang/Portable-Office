@@ -410,6 +410,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Freight, crane placement, plinth work and external water, drainage and power connections are quoted separately.",
   },
+  /*
+   * Portable Retail Showroom (id 65). Owner's page copy, 2026-12-19: one 30 × 12 ft glass-front
+   * showroom with a display floor, a billing counter and a stock room, enquiry-only with "Request a Site
+   * Quote" and kept out of the Merchant feed. `covers` and `quotedSeparately` are the copy's "Delivery and
+   * site quotation" lines on what the base price covers, its options and freight, shortened for the price
+   * box; the section itself (PortableRetailShowroomContent) has them in full, so the box does not repeat
+   * the whole paragraph. Only the GST-inclusive figure is published: the owner's tax breakdown and
+   * area-based benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-PRS-3012": {
+    label: "Base price",
+    basePrice: 495_000,
+    covers:
+      "The base price is ex-works and covers the fitted showroom, including the glass frontage, display fittings, billing counter and stock room. The roller shutter, AC units and signage artwork are quoted as options.",
+    quotedSeparately: "Freight, crane placement and plinth work are quoted for your location.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
