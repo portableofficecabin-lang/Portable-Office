@@ -85,7 +85,7 @@ export function isNotFoundPage(body) {
  * verify-release.test.mjs). Every indexable page sets its own title, so a page that shows this one is
  * rendering the not-found metadata (or lost its own metadata), never its intended head.
  */
-export const DEFAULT_TITLE = "Portable Office Cabin | India's Leading Manufacturer";
+export const DEFAULT_TITLE = "Portable Office Cabin | Portable Cabin Manufacturer in India";
 
 /** The site's canonical host; a canonical may also name the --host / --base host (staging, idle port). */
 export const SITE_HOST = "portableofficecabin.com";
