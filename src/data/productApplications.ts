@@ -96,6 +96,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // misdescribe a maintenance workshop; this one is drawn from the copy's introduction.
   "portable-maintenance-workshop": "Equipment servicing, mechanical repairs and routine maintenance at industrial facilities, construction projects, mining operations and infrastructure sites",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a ticket counter; this one is drawn from the copy's "Where it fits".
+  "portable-ticket-counter-cabin": "Ticket sales at parks, resorts and visitor attractions, and payment collection at car parks, exhibitions and event entrances",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a panel room; this one is drawn from the copy's introduction.
   "electrical-control-room-cabin": "Electrical control rooms for LT panels, motor control centres (MCCs) and distribution boards",
 };

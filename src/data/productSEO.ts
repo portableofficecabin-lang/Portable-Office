@@ -34,6 +34,9 @@ const COMPUTER_LAB_PRICE = quoteOnlyPackagePrice("POC-PCL-4012", false);
 /** The Portable Maintenance Workshop's display-only base price (id 69, enquiry-only), for its meta description below. */
 const MAINTENANCE_WORKSHOP_PRICE = quoteOnlyPackagePrice("POC-PMW-4012", false);
 
+/** The Portable Ticket Counter Cabin's display-only base price (id 70, enquiry-only), for its meta description below. */
+const TICKET_COUNTER_PRICE = quoteOnlyPackagePrice("POC-TCC-1008", false);
+
 /** The Electrical Control Room Cabin's display-only base price (id 64, enquiry-only), for its meta description below. */
 const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", false);
 
@@ -706,6 +709,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "A 40 × 12 ft portable maintenance workshop with double doors and a ramp, two workbenches with vices, a parts bay and a supervisor’s desk." +
       (MAINTENANCE_WORKSHOP_PRICE ? ` ${packagePriceInclGst(MAINTENANCE_WORKSHOP_PRICE)} incl. GST.` : ""),
     keywords: "portable maintenance workshop, prefab maintenance workshop, portable workshop cabin, portable workshop container, site maintenance workshop, mobile maintenance workshop, 40 x 12 ft workshop, prefab repair workshop, plant maintenance workshop cabin, industrial portable workshop",
+  },
+  /* Portable Ticket Counter Cabin (id 70) — enquiry-only (owner's page copy, 2026-12-19). `title`, `h1` and
+   * `description` are the owner's meta title, H1 and meta description, matched to the pictures (owner,
+   * "Match the pictures", 2026-12-19): one wide service window, so "Two Windows" and "two service windows"
+   * are gone, with one lockable cash drawer and one night shutter. The description's price is read from
+   * the same record as the price box and the size table (quoteOnlyPackagePrices.ts), so they can never
+   * differ, and the SKU is never fed and has no JSON-LD Offer. `keywords` lead with the copy's four focus
+   * terms; each names a ticket or billing counter, terms no other product page targets, and none uses the
+   * security, guard, toll, shop, kiosk, showroom, office or broad portable cabin terms other pages own (no
+   * keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "70".feedTitle, which is what renders (no brand suffix). */
+  "70": {
+    title: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    h1: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    description:
+      "10 × 8 ft portable ticket counter cabin with a wide service window, billing counter, lockable cash drawer and night shutter." +
+      (TICKET_COUNTER_PRICE ? ` ${packagePriceInclGst(TICKET_COUNTER_PRICE)} incl. GST.` : ""),
+    keywords: "portable ticket counter cabin, ticket booth, billing counter cabin, parking ticket cabin, ticket counter cabin 10 x 8 ft, prefab ticket counter cabin, ticket counter cabin with service window, portable billing counter cabin",
   },
   /* Electrical Control Room Cabin (id 64) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
    * are the owner's meta title and H1, word for word. `description` is the owner's meta description
