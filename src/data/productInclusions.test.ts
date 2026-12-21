@@ -2,11 +2,11 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { INCLUSION_PRODUCT_IDS, PRODUCT_INCLUSIONS, inclusionGroupsFor, type InclusionLine } from "./productInclusions";
+import { INCLUSION_PRODUCT_IDS, PRODUCT_INCLUSIONS, inclusionGroupsFor, shownInclusionGroupsFor, type InclusionLine } from "./productInclusions";
 import { FREE_DELIVERY_LINE, INSTALLATION_OPTIONAL_LINE, OTHER_ZONES_LINE, PRODUCT_DELIVERY_SECTION_IDS } from "./deliveryCopy";
 import { INSTALLATION_NOT_COVERED, INSTALLATION_SCOPE } from "./shippingZones";
 import { SITE_OFFICE_OWN_SECTIONS } from "./siteOfficeOwnSections";
-import { PRODUCT_COMMERCE } from "./productCommerce";
+import { PRODUCT_COMMERCE, isPurchasable } from "./productCommerce";
 import { products } from "./products";
 import { CATEGORY_LANDING_SLUGS } from "./categoryLandings";
 import { getProductImageById } from "./productImages";
@@ -77,6 +77,20 @@ describe("What's included at this price (owner brief, 2026-12-03)", () => {
         else expect({ href: l.href, exists: existsSync(join(process.cwd(), "app/(site)", l.href, "page.tsx")) }).toEqual({ href: l.href, exists: true });
       }
     }
+  });
+
+  it("is shown only while the product is sold online; KRMG is enquiry-only from 2026-12-21, so its page shows none", () => {
+    for (const id of INCLUSION_PRODUCT_IDS) {
+      expect({ id, shown: shownInclusionGroupsFor(id) !== null }).toEqual({ id, shown: isPurchasable(id) });
+    }
+    const krmg = idOf("POC-SC-KRMG");
+    expect(isPurchasable(krmg)).toBe(false);
+    expect(shownInclusionGroupsFor(krmg)).toBeNull();
+    // The verified entry is kept, so the section returns with the online sale.
+    expect(inclusionGroupsFor(krmg)).not.toBeNull();
+    const component = readFileSync(join(process.cwd(), "src/components/products/WhatsIncludedAtThisPrice.tsx"), "utf8");
+    expect(component).toContain("shownInclusionGroupsFor(productId)");
+    expect(/\binclusionGroupsFor\(/.test(component)).toBe(false);
   });
 
   it("KRMG: the section matches the listing checkout sells (owner, 2026-12-03)", () => {

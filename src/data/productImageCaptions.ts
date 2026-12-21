@@ -498,6 +498,40 @@ export const productImageAltText: Record<string, string> = {
     "Repair bench and accessory display seen through the display window of the 10 × 10 ft phone repair cabin",
   "portable-mobile-repair-shop-cabin-rear.webp":
     "Plain rear wall of the 10 × 10 ft mobile phone repair cabin",
+  // Portable Computer Lab (id 74, POC-PCL-4012): the gallery, in the order the owner chose ("All 4: order 2,
+  // 4, 1, 3", 2026-12-19). No original of these views is on record, so the files are served exactly as the
+  // owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The first
+  // two alts are the copy's exterior and workstation-area alts, matched to the pictures (owner, 2026-12-19:
+  // "Match the pictures"): four sliding windows with grilles, not high-level windows. The copy's teacher and
+  // equipment view and floor plan were not supplied; the last two alts name only what is visible, and never
+  // a photograph. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes).
+  "portable-computer-lab-front-corner.webp":
+    "40 × 12 ft portable computer lab with four sliding windows with grilles, a steel entrance door with steps and outdoor AC units on the end wall",
+  "portable-computer-lab-interior.webp":
+    "Two rows of workstation desks along the walls of the computer lab with a central aisle and a teacher’s desk at the far end",
+  "portable-computer-lab-front.webp":
+    "Front of the portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
+  "portable-computer-lab-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable computer lab",
+  // Portable Maintenance Workshop (id 69, POC-PMW-4012): the gallery, in the order the owner chose ("All 4:
+  // order 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. The first two alts are the copy's exterior and interior alts, matched to the pictures (owner,
+  // 2026-12-19: "Match pictures: double doors", "Match the pictures"): double steel doors and a ramp, not a
+  // roller shutter, and workbenches with vices beside open parts shelving. The copy's parts-store view and
+  // floor plan were not supplied; the last two alts name only what is visible, and never a photograph.
+  // What the price leaves out of the views is said once, in the gallery note (productGalleryNotes).
+  "portable-maintenance-workshop-three-quarter.webp":
+    "40 × 12 ft portable maintenance workshop with double steel doors open onto a chequer-plate ramp in an industrial yard",
+  "portable-maintenance-workshop-interior.webp":
+    "Portable maintenance workshop interior with workbenches and vices, a wall tool board, open parts shelving and chequer-plate flooring",
+  "portable-maintenance-workshop-front.webp":
+    "Front of the portable maintenance workshop with open double doors and a ramp, two sliding windows with grilles and a personnel door",
+  "portable-maintenance-workshop-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable maintenance workshop in an industrial yard",
   // Resort Reception Cabin, 20 × 10 ft (id 61, POC-RRC-2010): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 1, 4", 2026-12-18). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label or
@@ -843,6 +877,16 @@ export const productGalleryNotes: Record<string, string> = {
   // pictures"): this one sentence, a what-is-included fact, not an image label.
   "portable-mobile-repair-shop-cabin":
     "The tools, test equipment and phone cases shown are not part of the standard price.",
+  // Portable Computer Lab (id 74): the views show computers, chairs, a cupboard and AC units, which the copy
+  // leaves out of the base price. Owner, 2026-12-19 ("Match the pictures", with one note): this one
+  // sentence, a what-is-included fact, not an image label.
+  "portable-computer-lab":
+    "The computers, chairs, cupboard and AC units shown are not part of the standard price.",
+  // Portable Maintenance Workshop (id 69): the views show hand tools, tool boxes, a tool trolley and spare
+  // parts, which the copy does not include in the base configuration. Owner, 2026-12-19 ("Add one note"):
+  // this one sentence, a what-is-included fact, not an image label.
+  "portable-maintenance-workshop":
+    "The hand tools, tool boxes, tool trolley and spare parts shown are not part of the standard workshop price.",
   // Resort Reception Cabin, 20 × 10 ft (id 61): the views show timber-look cladding (an option in the
   // copy), wooden entrance steps, potted plants and a computer, none of which the standard fit-out
   // includes. Owner, 2026-12-18 ("Add one note"): this one sentence, a what-is-included fact, not an
@@ -944,6 +988,11 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's views are 4:3 and nearly square; "cover" would trim the canopy and the steps in the 4:3
   // frame.
   "portable-mobile-repair-shop-cabin": "contain",
+  // The owner's four views are all 3:1; "cover" would cut off both ends of the 40 ft walls in the 4:3 frame.
+  "portable-computer-lab": "contain",
+  // The owner's front and back views are 3:1 and the other two about 2:1; "cover" would cut off both ends
+  // of the 40 ft walls in the 4:3 frame.
+  "portable-maintenance-workshop": "contain",
   // The owner's four views are 3:2 and 2:1; "cover" would trim the cabin's ends and the counter in the 4:3
   // frame.
   "resort-reception-cabin": "contain",

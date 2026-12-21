@@ -320,6 +320,42 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, lifting, placement and plinth work are quoted for your location.",
   },
   /*
+   * Portable Computer Lab (id 74). Owner's page copy, 2026-12-19: one 40 × 12 ft fitted computer lab with
+   * 20 workstation positions, enquiry-only with "Request a Site Quote" and kept out of the Merchant feed.
+   * The owner approved showing the base price the same day ("Approve, show ₹7,72,900"). `covers` and
+   * `quotedSeparately` are the copy's "Delivery and site quotation" sentences, with the panelled ceiling
+   * the pictures show (owner, "Match the pictures"). Only the GST-inclusive figure is published: the
+   * owner's tax breakdown and price comparison stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹7,72,900 including 18% GST exactly.
+   */
+  "POC-PCL-4012": {
+    label: "Base price",
+    basePrice: 655_000,
+    covers:
+      "The base price covers the fitted lab ex-works from our Bangalore yard, including workstation counters, trunking, sockets, network points, the rack and UPS provisions, the teacher’s station, panelled ceiling and lighting. Computers, active network equipment, UPS, projector and AC units are customer-supplied or quoted separately.",
+    quotedSeparately:
+      "Freight, crane placement and plinth work are quoted for your location. We confirm transport and site access for the 40 ft-long, 12 ft-wide unit with the transporter before accepting the order.",
+  },
+  /*
+   * Portable Maintenance Workshop (id 69). Owner's page copy, 2026-12-19: one 40 × 12 ft fitted maintenance
+   * workshop, enquiry-only with "Request a Quote" and kept out of the Merchant feed. The copy's publication
+   * instructions set the one figure shown: "Display only one GST-inclusive price: ₹7,65,820". `covers`
+   * and `quotedSeparately` are the copy's price-section sentences; the first sentence of `covers` points
+   * to the base configuration the page lists. Only the GST-inclusive figure is published: the owner's tax
+   * breakdown and price comparison stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹7,65,820 including 18% GST exactly.
+   */
+  "POC-PMW-4012": {
+    label: "Base price",
+    basePrice: 649_000,
+    covers:
+      "The base price covers the fitted workshop in the base configuration listed on this page. Machine tools, compressor, chain block and additional optional equipment are quoted separately.",
+    quotedSeparately:
+      "Transportation, crane unloading, placement and foundation work are not included. Freight charges are confirmed with the transporter according to the delivery location and approved transport route before order confirmation.",
+  },
+  /*
    * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61). Owner's page copy, 2026-12-18: one
    * fitted reception cabin, enquiry-only with "Request a Site Quote", and the copy's instruction to use
    * the price for display only. "The displayed base price covers the fitted cabin listed above, ex-works
