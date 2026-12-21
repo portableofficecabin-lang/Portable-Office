@@ -826,10 +826,25 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   // Aug 2026: purchasable on-site (owner confirmed each city's stored price when directing
   // sitewide Buy Now). Feed-blocked until one exact unit is defined per page: feeding six prices
   // for one item is exactly the conflicting-offer mismatch that gets a Merchant account suspended.
-  // POC-SC-KRMG's unit is defined (owner, 2026-12-03) but stays held until a verified photo of that unit
-  // is in its gallery (owner, 2026-12-15; merchantFeedPolicy.ts). The other five stay held.
+  // POC-SC-KRMG's unit is defined (owner, 2026-12-03). It is ENQUIRY-ONLY from 2026-12-21 (below) and stays
+  // held from the feed until a verified photo of that unit is in its gallery (owner, 2026-12-15;
+  // merchantFeedPolicy.ts). The other five stay held.
   {
-    id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * ENQUIRY-ONLY FROM 2026-12-21 (owner, with the protected-flow approval: "Make only the Used 20 ft As-Is
+     * container (POC-SC-KRMG) enquiry-only ... Remove its online purchase option"). basePrice 50000
+     * (₹59,000 incl. GST) is NOT the owner's price: on 2026-12-18 the owner gave "the price of this
+     * container is 1,40,000 and gst is extra and also the transportation". priceConfirmed is false, so
+     * isPurchasable() and feedEligible() both refuse this SKU: the page shows no price, Buy Now or Add to
+     * Cart, its JSON-LD carries no offer, and a cart line saved earlier is never charged (Cart, Checkout and
+     * the Razorpay order route all price through computeTotals, which refuses it; the buyer removes it and
+     * pays for the rest). It also stays in FEED_EXCLUSIONS (merchantFeedPolicy.ts).
+     *
+     * basePrice is unchanged only because nothing shows it while priceConfirmed is false. Never set
+     * priceConfirmed back to true with basePrice 50000: restore the sale only with the owner's confirmed
+     * price and transport terms, in its own approved PR (src/data/krmgEnquiryOnly.test.ts guards this).
+     */
+    id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: false, kind: "product", inStock: true,
     // Aug 2026 owner GMC correction: the six city SKUs were near-identical "Shipping Container
     // in <city>" listings at six prices — Google reads that as one product duplicated with
     // conflicting offers. Each is now a DISTINCT configuration (grade ascends with price);
@@ -1404,6 +1419,31 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     googleProductCategory: CAT_CONSTRUCTION,
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); tools, soldering equipment, the POS machine and split AC are customer-supplied or optional, and transport, lifting, placement and plinth work are quoted per site.",
+  },
+  {
+    /* PORTABLE COMPUTER LAB (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site Quote" and
+     * kept out of the Merchant feed, as the copy's publishing notes say ("exclude the enquiry-only listing
+     * from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and
+     * feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the dispatch window and the shipping-terms modal)
+     * and the sheet-steel grade row: the base price is ex-works, transport and site access for a 40 ft-long,
+     * 12 ft-wide unit are confirmed with the transporter before the order is accepted, and crane placement
+     * and plinth work are quoted per site. basePrice is 0 so no figure here can ever be charged. The owner
+     * approved showing ONE GST-inclusive ex-works base price as page content only
+     * (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "74".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title is the owner's H1. */
+    id: "74", sku: "POC-PCL-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    feedTitle: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    size: "40 × 12 ft (480 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Schools and colleges",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); computers, active network equipment, UPS, projector and AC units are customer-supplied or quoted separately, and freight, crane placement and plinth work are quoted per site.",
   },
   {
     /* PORTABLE FIRST AID ROOM CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site

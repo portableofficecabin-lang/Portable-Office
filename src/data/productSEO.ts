@@ -28,6 +28,9 @@ const CCTV_MONITORING_ROOM_PRICE = quoteOnlyPackagePrice("POC-CMR-2010", false);
 /** The Portable Mobile Repair Shop Cabin's display-only base price (id 71, enquiry-only), for its meta description below. */
 const MOBILE_REPAIR_SHOP_PRICE = quoteOnlyPackagePrice("POC-MRS-1010", false);
 
+/** The Portable Computer Lab's display-only base price (id 74, enquiry-only), for its meta description below. */
+const COMPUTER_LAB_PRICE = quoteOnlyPackagePrice("POC-PCL-4012", false);
+
 /** The Portable First Aid Room Cabin's display-only base price (id 67, enquiry-only), for its meta description below. */
 const FIRST_AID_ROOM_PRICE = quoteOnlyPackagePrice("POC-FAR-2010", false);
 
@@ -278,8 +281,9 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * unit, not the place. `title` mirrors productCommerce "29".feedTitle, which is what renders. */
   "29": {
     title: "Used 20 ft Shipping Container As-Is Grade | Portable Office Cabin",
-    description: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included. Corten steel unit for storage and offices.",
-    keywords: "used 20 ft shipping container, as-is grade shipping container, used shipping container for sale, 20 ft container for storage, buy used container online",
+    // 2026-12-21 owner: enquiry-only (productCommerce.ts), so no online sale and no price here.
+    description: "Used 20 ft shipping container in as-is grade: one Corten steel unit for storage and offices. Price, transport and unloading confirmed in your written quotation.",
+    keywords: "used 20 ft shipping container, as-is grade shipping container, used shipping container for sale, 20 ft container for storage, used shipping container price",
   },
   "30": {
     title: "Shipping Container in Krishnagiri | Portable Office Cabin",
@@ -663,6 +667,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "10 × 10 ft portable phone repair shop with a glass front, accessory display, anti-static repair bench and lockable storage." +
       (MOBILE_REPAIR_SHOP_PRICE ? ` ${packagePriceInclGst(MOBILE_REPAIR_SHOP_PRICE)} incl. GST.` : ""),
     keywords: "portable mobile repair shop, mobile phone repair cabin, prefab electronics repair shop, phone repair cabin, mobile repair cabin, 10 x 10 ft phone repair cabin, mobile repair and accessories outlet, prefab phone repair outlet, modular phone repair unit, mobile repair service centre",
+  },
+  /* Portable Computer Lab (id 74) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are the
+   * owner's meta title and H1, and `description` the owner's meta description, within the 160 characters a
+   * description allows. The description's price is read from the same record as the price box and the
+   * "Size and base price" table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never
+   * fed and has no JSON-LD Offer. `keywords` lead with the copy's four focus terms, in order; every keyword
+   * names a computer or IT lab, and none uses a term another page owns (classroom, modular school, library,
+   * reading room, training room; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
+   * byte-identical to productCommerce "74".feedTitle, which is what renders (no brand suffix). */
+  "74": {
+    title: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    h1: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    description:
+      "40 × 12 ft portable computer lab with 20 desks, power and data points, a UPS bay and a teacher’s station." +
+      (COMPUTER_LAB_PRICE ? ` ${packagePriceInclGst(COMPUTER_LAB_PRICE)} incl. GST.` : "") +
+      " Request a site quote.",
+    keywords: "portable computer lab, prefab computer lab, portable IT lab, 20-workstation computer lab, prefabricated computer lab, computer lab cabin, 40 x 12 ft computer lab, modular computer lab, portable computer lab for schools",
   },
   /* Portable First Aid Room Cabin (id 67) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
    * are the owner's meta title and H1, word for word. `description` is the owner's meta description with

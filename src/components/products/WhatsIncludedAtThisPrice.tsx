@@ -1,11 +1,11 @@
 // SERVER COMPONENT — "What's included at this price" and, separately, the product's other sizes, grades,
-// upgrades and custom packages. Renders only for products with a verified entry in src/data/productInclusions.ts;
-// for every other product it renders nothing. Delivery and installation lines come from deliveryCopy.ts
+// upgrades and custom packages. Renders only for products with a verified entry in src/data/productInclusions.ts
+// that are sold online (shownInclusionGroupsFor); for every other product it renders nothing. Delivery and installation lines come from deliveryCopy.ts
 // (= shippingZones.ts, what checkout charges). No ₹ figure: the price box carries the page's one price.
 import Link from "next/link";
 import { CheckCircle2, MinusCircle, ShieldCheck, Truck, Wrench, type LucideIcon } from "lucide-react";
 
-import { PRODUCT_INCLUSIONS, inclusionGroupsFor, type InclusionGroup, type InclusionLine } from "@/data/productInclusions";
+import { PRODUCT_INCLUSIONS, shownInclusionGroupsFor, type InclusionGroup, type InclusionLine } from "@/data/productInclusions";
 
 const ICONS: Record<InclusionGroup["kind"], LucideIcon> = {
   included: CheckCircle2,
@@ -29,7 +29,7 @@ function Line({ line }: { line: InclusionLine }) {
 const lineKey = (line: InclusionLine) => (typeof line === "string" ? line : line.href + line.text);
 
 export function WhatsIncludedAtThisPrice({ productId }: { productId: string }) {
-  const groups = inclusionGroupsFor(productId);
+  const groups = shownInclusionGroupsFor(productId);
   const entry = PRODUCT_INCLUSIONS[productId];
   if (!groups || !entry) return null;
   return (
