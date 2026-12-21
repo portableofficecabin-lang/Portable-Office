@@ -264,6 +264,23 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transport, crane placement, plinth work and external water and drainage connections are quoted for your location.",
   },
+  /*
+   * Portable School Library (id 75). Owner's page copy, 2026-12-19: one 30 × 12 ft fitted library with
+   * shelving, reading tables, a librarian's desk and counter and a children's corner, enquiry-only with
+   * "Request a Site Quote" and kept out of the Merchant feed. The owner approved showing the base price the
+   * same day ("Approve, show ₹5,80,560"). `covers` and `quotedSeparately` are the copy's "Delivery and site
+   * quotation" sentences, word for word. Only the GST-inclusive figure is published: the owner's tax
+   * breakdown and benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹5,80,560 including 18% GST exactly.
+   */
+  "POC-PSL-3012": {
+    label: "Base price",
+    basePrice: 492_000,
+    covers:
+      "The base price covers the fitted library ex-works from our Bangalore yard, including the shelving, reading furniture, librarian’s desk and counter, children’s fittings, windows, lighting and wiring. Books, catalogue equipment, AC and dehumidification equipment can be customer-supplied or quoted as options.",
+    quotedSeparately: "Transport, crane placement and plinth work are quoted separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
