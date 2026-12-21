@@ -13,6 +13,7 @@ import { useCart } from "@/contexts/CartContext";
 import { COMPANY } from "@/lib/company";
 import { getCardImageDisclosure, visibleImageLabel } from "@/data/productImageDisclosure";
 import { ENQUIRY_CARD_PRICE_NOTE, enquiryCardPrice } from "@/data/enquiryCardPrices";
+import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
 
 interface ProductCardProps {
   product: Product;
@@ -90,13 +91,14 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
               ⭐ Featured
             </span>
           )}
-          {/* A standard fixed-price SKU (purchasable) shows "Available to Order" — it can be bought
-              and paid for online, so the card must not imply it is unavailable. A quote-only SKU
-              keeps "Made to Order": accurate for a built-to-brief unit that is not sold online. The
-              `inStock` flag still gates the badge; the ✓ tick was dropped as it connoted on-hand stock. */}
+          {/* Every product reads "Available to Order" (AVAILABILITY_PILL_LABEL, owner 2026-12-21),
+              whether it is bought online or ordered on enquiry; a quote-only SKU no longer reads
+              "Made to Order". The wording changes nothing else: the buttons below still follow
+              isPurchasable(). The `inStock` flag still gates the badge; the ✓ tick was dropped as it
+              connoted on-hand stock. */}
           {product.inStock && (
             <span className="bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
-              {purchasable ? "Available to Order" : "Made to Order"}
+              {AVAILABILITY_PILL_LABEL}
             </span>
           )}
           {imageLabel && (

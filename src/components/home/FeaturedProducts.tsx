@@ -169,7 +169,7 @@ export async function FeaturedProducts() {
                     </div>
                   ) : (
                     <div>
-                      <span className="text-xs text-muted-foreground">Made to order</span>
+                      <span className="text-xs text-muted-foreground">Available to order</span>
                       <div className="font-display font-bold text-lg text-foreground">Contact us for pricing</div>
                     </div>
                   )}
