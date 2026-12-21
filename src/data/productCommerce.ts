@@ -1471,6 +1471,31 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); machine tools, the compressor and the chain block are optional equipment, and transport, crane unloading, placement and the foundation are quoted per site.",
   },
   {
+    /* PORTABLE TICKET COUNTER CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy's publishing notes say ("exclude the
+     * enquiry-only listing from the Merchant feed"). kind "custom" and priceConfirmed false make
+     * isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item.
+     * "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: the base price is ex-works, and transport,
+     * placement and plinth work are quoted per site. basePrice is 0 so no figure here can ever be charged.
+     * The owner approved showing ONE GST-inclusive ex-works base price as page content only
+     * (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "70".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title and feedTitle are the owner's H1 and meta title without "Two Windows": the pictures
+     * show one service window, and the owner chose "Match the pictures" (2026-12-19). */
+    id: "70", sku: "POC-TCC-1008", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    feedTitle: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    size: "10 × 8 ft (80 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Ticket and billing counters",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); POS equipment, split AC and signage artwork are customer-supplied or quoted as options, and transport, placement and plinth work are quoted per site.",
+  },
+  {
     /* PORTABLE RETAIL SHOWROOM (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
      * Quote" and kept out of the Merchant feed, as the copy says ("Keep it enquiry-only and outside the
      * Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and feedEligible()
