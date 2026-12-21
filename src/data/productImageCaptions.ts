@@ -925,9 +925,11 @@ export const productGalleryNotes: Record<string, string> = {
   // installed split air conditioner (indoor and outdoor units), a dome camera above the door, operator
   // chairs and steel entrance steps. The copy says the integrator supplies the screens, recorders, rack,
   // UPS and AC (the rack and AC can be quoted as options), so the owner chose this one included-items note
-  // (2026-12-19): a what-is-included fact, not an image label.
+  // (2026-12-19): a what-is-included fact, not an image label. Owner, 2026-12-21: the note also says the
+  // interior view shows the layout, the written specification lists the included fittings (some sit
+  // outside the frame) and the split AC shown is optional. "Shows", not "illustrates": no label wording.
   "portable-cctv-monitoring-room-cabin":
-    "The monitors, computers, equipment rack, split AC, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.",
+    "The interior view shows the layout; the written specification lists the included fittings. The split AC shown is optional, and the monitors, computers, equipment rack, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.",
   // Portable Mobile Repair Shop Cabin (id 71): the views show screwdrivers, a bench power supply, a board
   // holder and phone cases. The copy leaves tools and stock to the customer. Owner, 2026-12-19 ("Match the
   // pictures"): this one sentence, a what-is-included fact, not an image label.

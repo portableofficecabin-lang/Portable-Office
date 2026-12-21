@@ -41,7 +41,9 @@ import {
  *     wood-finish walls, the rack bay and a two-door cupboard in a corner beside the console, and a desk
  *     with no drawer pedestals;
  *   - owner, 2026-12-19, "Add the note": the monitors, computers, rack, split AC, dome camera, operator
- *     chairs and entrance steps in the views are not part of the standard price.
+ *     chairs and entrance steps in the views are not part of the standard price;
+ *   - owner, 2026-12-21: the note also says the interior view shows the layout, the written specification
+ *     lists the included fittings, and the split AC shown is optional.
  * Only the GST-inclusive price is published: the tax breakdown, the benchmark and the price comparison
  * stay internal.
  */
@@ -71,7 +73,7 @@ const GALLERY_SHA = ["c5c1b83ddb5e334b", "42d351783ac86845", "0653be370f87d9ea",
 const UNMIRRORED_INTERIOR = "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp";
 
 const NOTE =
-  "The monitors, computers, equipment rack, split AC, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.";
+  "The interior view shows the layout; the written specification lists the included fittings. The split AC shown is optional, and the monitors, computers, equipment rack, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const product = getProductById(ID)!;
@@ -489,6 +491,11 @@ describe("Portable CCTV Monitoring Room Cabin: images", () => {
     // The label filter keeps every word, so the whole sentence renders under the gallery.
     expect(visibleImageCaption(note)).toBe(note);
     expect(note).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|generated|visuali[sz]ation/i);
+    // Owner, 2026-12-21: the picture shows the layout, the written specification lists the fittings, and
+    // the AC is an option, matching the Options row.
+    expect(note).toMatch(/^The interior view shows the layout; the written specification lists the included fittings\./);
+    expect(note).toContain("The split AC shown is optional");
+    expect(product.specifications?.find((s) => s.label === "Options")?.value).toMatch(/^Split AC\b/);
     expect(ownSource).not.toMatch(/visuali[sz]ation|shown in the (product )?images|illustrative/i);
   });
 });
