@@ -102,6 +102,13 @@ test("a product-page branch passes; anything else, any deletion or any other cod
   }
 });
 
+test("plan takes the oldest PRs first, so a busy day of merges cannot leave one waiting run after run", () => {
+  const listed = [pr({ number: 527 }), pr({ number: 502 }), pr({ number: 525 }), pr({ number: 518 })]; // GitHub: newest first
+  assert.deepEqual(R.oldestFirst(listed).map((p) => p.number), [502, 518, 525, 527]);
+  assert.deepEqual(listed.map((p) => p.number), [527, 502, 525, 518], "the PR list itself is left as it was");
+  assert.match(read("./update-page-branches.mjs"), /for \(const pr of R\.oldestFirst\(await openPullRequests\(\)\)\) \{/);
+});
+
 test("conflicts are resolved only in the allowlisted catalogue files", () => {
   assert.deepEqual(R.unresolvableConflicts(["src/data/products.ts", "src/views/ProductDetailServer.tsx"]), []);
   assert.deepEqual(R.unresolvableConflicts(["src/data/portableCabinRange.ts"]), []); // only after checkRangeDiff()

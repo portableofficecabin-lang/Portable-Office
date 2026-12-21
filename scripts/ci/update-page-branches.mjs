@@ -209,7 +209,7 @@ async function plan() {
   const reports = [];
   const rows = [];
 
-  for (const pr of await openPullRequests()) {
+  for (const pr of R.oldestFirst(await openPullRequests())) {
     const skip = R.skipReason(pr, { onlyPr });
     if (skip) {
       if (!onlyPr || pr.number === onlyPr) rows.push([pr.number, pr.head?.ref ?? "?", "skipped", skip]);

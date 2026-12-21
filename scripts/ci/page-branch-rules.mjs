@@ -38,6 +38,11 @@ export const MODE_VARIABLE = "PAGE_BRANCH_AUTO_UPDATE";
 export const REQUIRED_CHECKS = Object.freeze(["lint", "typecheck", "test", "build"]);
 /** At most this many PRs are verified per run; the rest wait for the next run. */
 export const MAX_CANDIDATES = 6;
+/**
+ * The order plan looks at open PRs: oldest (lowest number) first. GitHub lists the newest first, and with
+ * that order a busy day of merges left the oldest PRs (#502, #518) "waiting" run after run.
+ */
+export const oldestFirst = (prs) => [...prs].sort((a, b) => a.number - b.number);
 export const MARKER_PREFIX = "<!-- auto-update-from-main";
 
 /** The only files whose conflicts may be resolved automatically. */
