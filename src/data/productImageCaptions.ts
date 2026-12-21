@@ -474,7 +474,9 @@ export const productImageAltText: Record<string, string> = {
   // have no CARD_IMAGE_DISCLOSURE entry.
   "portable-cctv-monitoring-room-cabin-three-quarter.webp":
     "20 × 10 ft portable CCTV monitoring room cabin with a steel entrance door and a wide sliding window",
-  "portable-cctv-monitoring-room-cabin-interior.webp":
+  // The interior is the owner's view mirrored (-v2, 2026-12-21) so the door and window match the exterior
+  // views; the alt is unchanged.
+  "portable-cctv-monitoring-room-cabin-interior-v2.webp":
     "Two-seat operator console facing the monitor wall inside the CCTV monitoring cabin, with the equipment rack beside it",
   "portable-cctv-monitoring-room-cabin-front.webp":
     "Front of the CCTV monitoring room cabin with a wide sliding window and a steel door with a viewing port",

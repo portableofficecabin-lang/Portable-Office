@@ -3581,15 +3581,18 @@ export const products: Product[] = [
     ],
     // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 3, 4, 1"): the
     // front three-quarter view, the interior with the console and monitor wall, the front straight on and
-    // the back. The copy's equipment-bay and floor-plan views were not supplied. The files are served
-    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
-    // (owner rule, 2026-12-15); the alts name only what each view shows (productImageCaptions.ts). The
+    // the back. The copy's equipment-bay and floor-plan views were not supplied. The originals were found
+    // with their content credentials, so each file is the owner's picture plus the IPTC AI source type
+    // (2026-12-21). No visible label or caption (owner rule, 2026-12-15); the alts name only what each view
+    // shows (productImageCaptions.ts). The
     // views show monitors, computers, a rack, a split AC, a dome camera, operator chairs and entrance steps
     // that the standard price does not include, so the gallery carries the one included-items note the
-    // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain").
+    // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain"). The
+    // interior is the owner's view mirrored (-v2, 2026-12-21) so its door, hinges and window sit where both
+    // exterior views put them; the unmirrored file stays in place, unreferenced.
     images: [
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
-      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior-v2.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-front.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-rear.webp",
     ],
