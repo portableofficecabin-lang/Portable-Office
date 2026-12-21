@@ -373,6 +373,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "The base price covers the fitted cabin ex-works from our Bangalore yard, including the counter, service window, night shutter and listed fittings. POS equipment, split AC and signage artwork are customer-supplied or quoted as options.",
     quotedSeparately: "Transport, placement and plinth work are quoted for your location.",
   },
+  /*
+   * Portable First Aid Room Cabin (id 67). Owner's page copy, 2026-12-19: one 20 × 10 ft fitted first aid
+   * room with a treatment area, a hand-wash station, an attendant's desk and rear storage (matched to the
+   * pictures, owner, 2026-12-19), enquiry-only with "Request a Site Quote" and kept out of the Merchant
+   * feed. `covers` is the copy's "Delivery and site quotation" sentences on what the base price covers and
+   * on what is customer-supplied or optional, word for word but for the dressing trolley in place of the
+   * dressing counter; `quotedSeparately` is its next sentence, word for word. Only the GST-inclusive figure
+   * is published: the owner's tax breakdown and pricing notes stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-FAR-2010": {
+    label: "Base price",
+    basePrice: 312_000,
+    covers:
+      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional.",
+    quotedSeparately: "Transport, crane placement, plinth work and external utility connections are quoted for your location.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
