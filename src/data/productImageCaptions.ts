@@ -532,6 +532,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of the portable maintenance workshop with open double doors and a ramp, two sliding windows with grilles and a personnel door",
   "portable-maintenance-workshop-rear.webp":
     "Plain back wall of the 40 × 12 ft portable maintenance workshop in an industrial yard",
+  // Portable Ticket Counter Cabin (id 70, POC-TCC-1008): the gallery, in the order the owner chose ("All 4:
+  // order 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. The copy's exterior and counter alts are matched to the pictures (owner, 2026-12-19: "Match the
+  // pictures"): one wide sliding service window, not two, and a counter with a drawer-and-cupboard
+  // pedestal. The copy's "shutters closed" and floor-plan views were not supplied; the front and back alts
+  // name only what is visible, and never a photograph. What the price leaves out of the views is said
+  // once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-ticket-counter-cabin-front-corner.webp":
+    "10 × 8 ft portable ticket counter cabin with a wide sliding service window under a canopy and a steel door in the end wall",
+  "portable-ticket-counter-cabin-interior.webp":
+    "Fitted billing counter under the sliding service window, with a drawer-and-cupboard pedestal and a staff chair, beside the steel door and louvred window",
+  "portable-ticket-counter-cabin-front.webp":
+    "Front of the ticket counter cabin straight on, with the sliding service window, the canopy above it and the stainless-steel ledge below",
+  "portable-ticket-counter-cabin-back.webp":
+    "Plain back wall of the ticket counter cabin in a green steel frame, standing on steel feet",
   // Resort Reception Cabin, 20 × 10 ft (id 61, POC-RRC-2010): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 1, 4", 2026-12-18). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label or
@@ -887,6 +904,11 @@ export const productGalleryNotes: Record<string, string> = {
   // this one sentence, a what-is-included fact, not an image label.
   "portable-maintenance-workshop":
     "The hand tools, tool boxes, tool trolley and spare parts shown are not part of the standard workshop price.",
+  // Portable Ticket Counter Cabin (id 70): the views show a computer, a receipt printer and a cash box. The
+  // copy says POS equipment is customer-supplied or quoted as an option. Owner, 2026-12-19 ("Match the
+  // pictures"): this one sentence, a what-is-included fact, not an image label.
+  "portable-ticket-counter-cabin":
+    "The computer, receipt printer and cash box shown are not part of the standard cabin price.",
   // Resort Reception Cabin, 20 × 10 ft (id 61): the views show timber-look cladding (an option in the
   // copy), wooden entrance steps, potted plants and a computer, none of which the standard fit-out
   // includes. Owner, 2026-12-18 ("Add one note"): this one sentence, a what-is-included fact, not an
@@ -993,6 +1015,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's front and back views are 3:1 and the other two about 2:1; "cover" would cut off both ends
   // of the 40 ft walls in the 4:3 frame.
   "portable-maintenance-workshop": "contain",
+  // Two of the owner's four views are 4:3 and the front and back views are nearly square; "cover" would trim
+  // the roof edge and the steel feet of those two in the 4:3 frame.
+  "portable-ticket-counter-cabin": "contain",
   // The owner's four views are 3:2 and 2:1; "cover" would trim the cabin's ends and the counter in the 4:3
   // frame.
   "resort-reception-cabin": "contain",
