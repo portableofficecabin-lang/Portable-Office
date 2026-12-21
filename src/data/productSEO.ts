@@ -13,6 +13,9 @@ const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 /** The Weighbridge Operator Cabin's display-only base price (id 63, enquiry-only), for its meta description below. */
 const WEIGHBRIDGE_CABIN_PRICE = quoteOnlyPackagePrice("POC-WOC-1008", false);
 
+/** The Portable School Library's display-only base price (id 75, enquiry-only), for its meta description below. */
+const SCHOOL_LIBRARY_PRICE = quoteOnlyPackagePrice("POC-PSL-3012", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -556,6 +559,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "10 × 8 ft weighbridge operator cabin with a console desk, three-sided glazing, floor cable ducts and a document tray." +
       (WEIGHBRIDGE_CABIN_PRICE ? ` ${packagePriceInclGst(WEIGHBRIDGE_CABIN_PRICE)} incl. GST.` : ""),
     keywords: "weighbridge operator cabin, weighbridge cabin, weigh bridge cabin, weighbridge operator room, prefab weighbridge cabin, weighbridge cabin 10 x 8 ft, weighbridge cabin with console desk, insulated weighbridge cabin",
+  },
+  /* Portable School Library (id 75) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are
+   * the owner's meta title and H1, word for word. `description` is the owner's meta description matched to
+   * the pictures (owner, 2026-12-19: "Match pictures + note"): 8 reading seats, the two tables of four the
+   * interior view shows, not 12. Its price is read from the same record as the price box and the
+   * size-and-price table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and
+   * has no JSON-LD Offer. `keywords` lead with the copy's three focus terms (portable school library, prefab
+   * library cabin, portable reading room); every keyword names a library or a reading room, and none uses a
+   * term another page owns (classroom, computer lab, training room, portable cabin, porta cabin, office
+   * cabin, container; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical
+   * to productCommerce "75".feedTitle, which is what renders (no brand suffix). */
+  "75": {
+    title: "Portable School Library, 30 × 12 ft, Approx. 2,500 Books",
+    h1: "Portable School Library, 30 × 12 ft, Approx. 2,500 Books",
+    description:
+      "30 × 12 ft portable school library with shelving for about 2,500 books, 8 reading seats, a librarian’s counter and a children’s corner." +
+      (SCHOOL_LIBRARY_PRICE ? ` ${packagePriceInclGst(SCHOOL_LIBRARY_PRICE)} incl. GST.` : ""),
+    keywords: "portable school library, prefab library cabin, portable reading room, school library cabin, prefab school library, portable library 30 x 12 ft, modular library room, community library cabin",
   },
 };
 

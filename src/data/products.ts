@@ -3245,6 +3245,103 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE SCHOOL LIBRARY (owner's page copy and images, 2026-12-19). A 30 × 12 ft (360 sq ft) fitted
+     * library for schools: adjustable book shelving planned for approximately 2,500 books, two reading tables
+     * with eight chairs, a librarian's desk and issue counter, and a children's corner with low picture-book
+     * shelves. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
+     * JSON-LD offer, no Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page
+     * content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19: "Match pictures + note"). The copy described high-level
+     * windows with mesh, a glazed entrance door, a 20 ft and a 12 ft shelving run, and two tables with six
+     * chairs each. The pictures show two-panel sliding windows with security grilles (three in the front wall,
+     * one in each end wall), a steel door with a vision panel and a closer under a small canopy with two steel
+     * steps, shelving along the windowless back wall with a bookcase at the far end, two tables with four
+     * chairs each, and the librarian's desk at the far end. The text follows the pictures. The capacity
+     * (approximately 2,500 books) and the fittings the views do not show (the children's corner, issue
+     * counter, periodicals rack and notice board at the entrance end, and the ceiling fans) stay as listed.
+     * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts) by the category default (owner, 2026-12-19; the copy's "Institutional" group
+     * does not exist). Id 75 and the SKU are the ones the copy sets. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "75",
+    sku: "POC-PSL-3012",
+    name: "Portable School Library, 30 × 12 ft, Approx. 2,500 Books",
+    slug: "portable-school-library",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the page's introduction
+    // beside the gallery.
+    description:
+      "This 30 × 12 ft fitted library gives schools a dedicated room for lending books, quiet reading and younger readers. It combines adjustable shelving for approximately 2,500 books, two reading tables with eight chairs, a librarian’s desk and issue counter, and a children’s corner with low picture-book shelves.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 30 × 12 ft portable school library with shelving for approximately 2,500 books, eight reading seats, a librarian’s desk and issue counter, and a children’s corner. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, plus the layout as the pictures show
+    // it (owner, 2026-12-19: "Match pictures + note"). No price. "Dimensions" in the first label: the page's
+    // "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "30 × 12 ft" },
+      { label: "Gross Footprint", value: "360 sq ft" },
+      { label: "Height", value: "10 ft external, approximately 9 ft internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish, with floor stiffening beneath the shelving runs" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a light interior finish" },
+      {
+        label: "Floor",
+        value: "Steel chassis with cement fibre board and vinyl finish. The final drawing confirms the shelving loads and support positions.",
+      },
+      {
+        label: "Shelving",
+        value:
+          "Adjustable shelving along the windowless back wall and a bookcase at the far end, in 18 mm pre-laminated boards fixed back to the frame. Includes low picture-book shelves and a periodicals rack.",
+      },
+      { label: "Reading Area", value: "Two reading tables with four chairs each" },
+      { label: "Librarian’s Station", value: "Desk with drawers at the far end, and an issue counter with a returns slot near the entrance" },
+      { label: "Windows", value: "Two-panel sliding windows with security grilles: three in the front wall and one in each end wall" },
+      { label: "Entrance", value: "Steel door with a vision panel and a closer, under a small canopy, with two steel steps" },
+      {
+        label: "Electrical",
+        value: "MCB board, LED lighting, three ceiling fans, AC point, dehumidifier point, six sockets and a data point for the catalogue computer",
+      },
+      {
+        label: "Options",
+        value:
+          "Split AC, glass-fronted reference shelving, an additional 20 ft shelving run, catalogue computer and scanner, or a 40 × 12 ft version with a planned 24-seat reading area",
+      },
+    ],
+    // Drawn from the owner's copy only, with the layout matched to the pictures.
+    features: [
+      "30 × 12 ft fitted library with a 360 sq ft footprint",
+      "Adjustable shelving along the windowless back wall and a bookcase at the far end, planned for approximately 2,500 books",
+      "Two reading tables with four chairs each in the central reading area",
+      "Librarian’s desk with drawers at the far end, and an issue counter with a returns slot, a scanner shelf and a new-arrivals stand near the entrance",
+      "Children’s corner at the entrance end with two tiers of low, front-facing picture-book shelves",
+      "Two-panel sliding windows with security grilles: three in the front wall and one in each end wall",
+      "Steel entrance door with a vision panel and a closer, under a small canopy, with two steel steps",
+      "50 mm PUF-insulated wall and roof panels on a mild-steel tubular frame",
+      "AC and dehumidifier points, and a data point for the catalogue computer",
+      "Lifts as one unit once the books are removed",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 4, 3, 1"): the
+    // exterior from the front corner, the interior, the front straight on and the back. The copy also lists
+    // a children's-corner view and a floor plan; neither was supplied. No original of these views is on
+    // record, so the files are served exactly as the owner dropped them, with no source claimed either way.
+    // No visible label or caption (owner rule, 2026-12-15); the alts describe only what each view shows
+    // (productImageCaptions.ts). The views show books the standard price does not include, and no view
+    // shows the entrance end, so the gallery carries the one note the owner chose (productGalleryNotes). The
+    // views are about 2.5:1, so the gallery shows every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-school-library/portable-school-library-front-corner.webp",
+      "/images/products/portable-school-library/portable-school-library-interior.webp",
+      "/images/products/portable-school-library/portable-school-library-front.webp",
+      "/images/products/portable-school-library/portable-school-library-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
