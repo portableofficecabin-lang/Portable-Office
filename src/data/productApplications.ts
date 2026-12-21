@@ -84,6 +84,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // misdescribe a library; this one is drawn from the copy's "Where it fits".
   "portable-school-library": "School libraries, departmental reading rooms and community libraries for villages, residential developments and clubs",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a camera monitoring room; this one is drawn from the copy's "Where it fits".
+  "portable-cctv-monitoring-room-cabin": "Camera monitoring rooms for construction sites, factories, warehouses, logistics parks, townships and event venues",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a salon; this one is drawn from the copy's "Where it fits".
   "portable-salon-cabin": "First salons, neighbourhood grooming outlets, resort and club salons, and township services",
 };
