@@ -22,6 +22,12 @@ const BAKERY_OUTLET_PRICE = quoteOnlyPackagePrice("POC-BKO-2010", false);
 /** The Portable School Library's display-only base price (id 75, enquiry-only), for its meta description below. */
 const SCHOOL_LIBRARY_PRICE = quoteOnlyPackagePrice("POC-PSL-3012", false);
 
+/** The Portable CCTV Monitoring Room Cabin's display-only base price (id 68, enquiry-only), for its meta description below. */
+const CCTV_MONITORING_ROOM_PRICE = quoteOnlyPackagePrice("POC-CMR-2010", false);
+
+/** The Portable Mobile Repair Shop Cabin's display-only base price (id 71, enquiry-only), for its meta description below. */
+const MOBILE_REPAIR_SHOP_PRICE = quoteOnlyPackagePrice("POC-MRS-1010", false);
+
 /**
  * The Resort Reception Cabin's display-only price (id 61), as its own meta description states it, read
  * from the one record the price box and the size table also read (quoteOnlyPackagePrices.ts), so the
@@ -628,6 +634,40 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "30 × 12 ft portable school library with shelving for about 2,500 books, 8 reading seats, a librarian’s counter and a children’s corner." +
       (SCHOOL_LIBRARY_PRICE ? ` ${packagePriceInclGst(SCHOOL_LIBRARY_PRICE)} incl. GST.` : ""),
     keywords: "portable school library, prefab library cabin, portable reading room, school library cabin, prefab school library, portable library 30 x 12 ft, modular library room, community library cabin",
+  },
+  /* Portable CCTV Monitoring Room Cabin (id 68) — enquiry-only (owner's page copy, 2026-12-19). `title`,
+   * `h1` and `description` are the owner's meta title, H1 and meta description, word for word. Its price
+   * is read from the same record as the price box and the size table (quoteOnlyPackagePrices.ts), so they
+   * can never differ, and the SKU is never fed and has no JSON-LD Offer. `keywords` lead with the copy's
+   * three focus terms (portable CCTV monitoring room, CCTV monitoring cabin, camera monitoring room cabin);
+   * each names a CCTV or camera room, and none uses the broad portable cabin, site office, container,
+   * security cabin or control room terms other pages own (no keyword cannibalisation, owner rule
+   * 2026-11-05). `title` must stay byte-identical to productCommerce "68".feedTitle, which is what
+   * renders (no brand suffix). */
+  "68": {
+    title: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft, Two Seats",
+    h1: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft",
+    description:
+      "20 × 10 ft portable CCTV monitoring room with a two-seat console, monitor mounts, a rack bay, UPS shelf and cable ducts." +
+      (CCTV_MONITORING_ROOM_PRICE ? ` ${packagePriceInclGst(CCTV_MONITORING_ROOM_PRICE)} incl. GST.` : ""),
+    keywords: "portable cctv monitoring room, cctv monitoring cabin, camera monitoring room cabin, cctv monitoring room cabin, prefab cctv monitoring room, cctv monitoring room 20 x 10 ft, portable cctv room, cctv surveillance room cabin, camera surveillance room, cctv operator room",
+  },
+  /* Portable Mobile Repair Shop Cabin (id 71) — enquiry-only (owner's page copy, 2026-12-19). `title` and
+   * `h1` are the owner's meta title and H1, word for word. `description` is the owner's meta description
+   * with the accessory display the pictures show in place of the service counter (owner, "Match the
+   * pictures", 2026-12-19); its price is read from the same record as the price box and the size table
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` lead with the copy's three focus terms; each names phone, mobile or electronics
+   * repair, terms no other page targets, and none uses the shop cabin, kiosk, showroom, workshop or broad
+   * portable cabin terms other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must
+   * stay byte-identical to productCommerce "71".feedTitle, which is what renders (no brand suffix). */
+  "71": {
+    title: "Portable Mobile Repair Shop Cabin, 10 × 10 ft, Glass Front",
+    h1: "Portable Mobile Repair Shop Cabin, 10 × 10 ft",
+    description:
+      "10 × 10 ft portable phone repair shop with a glass front, accessory display, anti-static repair bench and lockable storage." +
+      (MOBILE_REPAIR_SHOP_PRICE ? ` ${packagePriceInclGst(MOBILE_REPAIR_SHOP_PRICE)} incl. GST.` : ""),
+    keywords: "portable mobile repair shop, mobile phone repair cabin, prefab electronics repair shop, phone repair cabin, mobile repair cabin, 10 x 10 ft phone repair cabin, mobile repair and accessories outlet, prefab phone repair outlet, modular phone repair unit, mobile repair service centre",
   },
   /* Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61) — enquiry-only (owner's page copy,
    * 2026-12-18). `title` and `h1` are the owner's meta title and heading; `title` must stay
