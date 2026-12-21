@@ -1532,27 +1532,32 @@ export const products: Product[] = [
     categorySlug: "cargo-storage-shipping-containers",
     // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
     // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
-    shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–10 working days when bought online.",
+    // 2026-12-21 owner: ENQUIRY-ONLY (productCommerce.ts, priceConfirmed false). The listing states no price and
+    // offers no online sale: the price, transport, and unloading and positioning are confirmed in the buyer's
+    // written quotation. `price` below is a record only (nothing shows it while priceConfirmed is false) and is
+    // not the owner's price (see productCommerce.ts).
+    shortDescription: "Used 20 ft shipping container in as-is grade for storage and offices; price, transport and unloading confirmed in your written quotation.",
     // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; 12-month warranty on the
     // structure; delivery per the site rule. Once the SKU is fed (held until a verified photo of the unit,
     // merchantFeedPolicy.ts), the description and the first spec rows become the feed's description,
     // highlights and details. (The old feature list described the Koramangala service range.)
-    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. The price includes GST. Transport is charged by delivery PIN code at checkout; crane or hydra unloading and positioning are an optional checkout line, otherwise arranged by the buyer. Fitted offices, cafés, homes and other conversions are quoted separately.",
+    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. It is not sold online: the price, transport to your site, and crane or hydra unloading and positioning are confirmed in your written quotation. Fitted offices, cafés, homes and other conversions are quoted separately.",
     specifications: [
       { label: "Size", value: "20 ft × 8 ft × 8 ft 6 in (standard height)" },
       { label: "Condition", value: "Used, as-is grade" },
       { label: "Warranty", value: "12 months from delivery on the structure (frame, corner posts and rails)" },
       { label: "Material", value: "Corten steel" },
-      { label: "Delivery", value: "Transport charged by PIN code at checkout; crane or hydra unloading is an optional checkout line" },
-      { label: "Dispatch Time", value: "7–10 working days (bought online); custom builds per written quotation" },
+      { label: "Price", value: "Confirmed in your written quotation" },
+      { label: "Delivery", value: "Transport, unloading and positioning quoted for your site" },
+      { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "One used 20 ft × 8 ft × 8 ft 6 in Corten steel container in as-is grade, sold in its current condition",
       "12-month warranty from delivery on the structure: frame, corner posts and rails",
-      "Price includes GST: the amount shown is what you pay for the container at checkout",
-      "Transport charged by delivery PIN code and shown at checkout before you pay",
-      "Crane or hydra unloading and positioning: the optional installation line at checkout; without it, the buyer arranges unloading",
-      "Dispatched within 7–10 working days when bought online",
+      "Enquiry only: the price is confirmed in your written quotation",
+      "Transport to your site quoted by delivery PIN code",
+      "Crane or hydra unloading and positioning quoted on request; without it, the buyer arranges unloading",
+      "Dispatch date confirmed in your written quotation",
       "Fitted offices, cafés, homes and other conversions are quoted separately",
     ],
     /* 2026-12-08 owner decision: the gallery is the four images supplied for #408, in this order:
