@@ -19,6 +19,7 @@
 import { FREE_DELIVERY_LINE, INSTALLATION_OPTIONAL_LINE, OTHER_ZONES_LINE } from "@/data/deliveryCopy";
 import { INSTALLATION_NOT_COVERED, INSTALLATION_SCOPE } from "@/data/shippingZones";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
+import { isPurchasable } from "@/data/productCommerce";
 
 /** A line of text, or a line that links to another page on this site. */
 export type InclusionLine = string | { text: string; href: string };
@@ -78,6 +79,16 @@ export const PRODUCT_INCLUSIONS: Readonly<Record<string, ProductInclusions>> = {
 
 /** The ids of products that show the section. */
 export const INCLUSION_PRODUCT_IDS: readonly string[] = Object.keys(PRODUCT_INCLUSIONS);
+
+/**
+ * The groups the product page shows: only while the product is sold online (isPurchasable), because the
+ * section states what checkout sells (the listed price, the zone transport line, the optional installation
+ * line). An enquiry-only product shows no section, and its entry is kept so the section returns with the
+ * online sale (POC-SC-KRMG, enquiry-only from 2026-12-21).
+ */
+export function shownInclusionGroupsFor(productId: string): InclusionGroup[] | null {
+  return isPurchasable(productId) ? inclusionGroupsFor(productId) : null;
+}
 
 /** The section's groups for one product, or null when the product has no verified entry. */
 export function inclusionGroupsFor(productId: string): InclusionGroup[] | null {
