@@ -71,6 +71,7 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "72": "shops", // Portable Bakery Outlet Cabin (enquiry only; owner chose Shops for the copy's "Commercial", 2026-12-19)
   "49": "worker-accommodation", // Portable Worker Sleeping Cabin (enquiry only)
   "52": "worker-accommodation", // Portable Canteen Cabin for Workers (enquiry only)
+  "66": "shops", // Portable Salon Cabin (enquiry only; owner, 2026-12-19)
 };
 
 /**
