@@ -6,7 +6,7 @@ import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
- * Driver Rest & Dispatch Cabin (id 56, POC-DRDC-2010): the owner's page copy, 2026-12-17, below the
+ * Driver Rest Room Cabin for Warehouses (id 56, POC-DRDC-2010): the owner's page copy, 2026-12-17, below the
  * gallery.
  *
  * The introduction is the product description, and the ex-works price is also in the price box beside
@@ -74,7 +74,7 @@ export const DriverRestDispatchCabinContent = () => {
         {/* On phones the row stacks as size, floor area and price, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Driver Rest &amp; Dispatch Cabin: size, floor area and price</caption>
+            <caption className="sr-only">The Driver Rest Room Cabin for Warehouses: size, floor area and price</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Size</th>
@@ -135,7 +135,7 @@ export const DriverRestDispatchCabinContent = () => {
         </div>
         <Link
           href="/contact"
-          aria-label="Request a Site Quote for the Driver Rest & Dispatch Cabin"
+          aria-label="Request a Site Quote for the Driver Rest Room Cabin for Warehouses"
           data-site-quote="driver-rest-dispatch-cabin"
           className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
         >
