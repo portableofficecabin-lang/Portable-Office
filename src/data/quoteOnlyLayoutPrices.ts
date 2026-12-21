@@ -51,7 +51,7 @@ export interface QuoteOnlyLayoutPrices {
 
 const QUOTE_ONLY_LAYOUT_PRICES: Readonly<Record<string, QuoteOnlyLayoutPrices>> = {
   /*
-   * 40 × 10 ft Prefab Toilet & Shower Block (id 53). Owner's page copy, 2026-12-17: one 400 sq ft block
+   * Prefab Toilet & Bathroom Block for Labour Camps (id 53). Owner's page copy, 2026-12-17: one 400 sq ft block
    * with separate men's and ladies' sections, in a toilet-only or a toilet-plus-shower layout, shown as
    * "Choose your layout" with each section's fixtures and the base price including 18% GST, then the
    * "Request a Site Quote" button and the note. The owner approved both prices and the fixture schedule

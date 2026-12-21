@@ -21,7 +21,7 @@ import { formatINR, GST_PERCENT_LABEL, sellPrice } from "@/lib/pricing/gst";
 export interface QuoteOnlyPackagePrice {
   /** Shown before the figure, e.g. "Base package price". */
   label: string;
-  /** Package price before GST, in whole rupees. */
+  /** Package price before GST, in whole rupees (POC-PMO-165 is the one documented exception). */
   basePrice: number;
   /** What the package price covers (owner's wording). */
   covers: string;
@@ -31,7 +31,7 @@ export interface QuoteOnlyPackagePrice {
 
 const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>> = {
   /*
-   * Compact Workforce Site (id 50). Owner's page copy, 2026-12-15: three buildings planned around one
+   * Prefab Workers’ Camp Package (id 50). Owner's page copy, 2026-12-15: three buildings planned around one
    * site layout (a 60 × 24 ft G+1 sleeping block, a 30 × 10 ft dining unit and a 24 × 12 ft washroom
    * unit), shown as ONE GST-inclusive base package price beside "Request a Site Quote", enquiry-only.
    * The owner approved the package price the same day ("Approve, show ₹29,94,840"), so the draft's word
@@ -63,7 +63,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Your written site quotation confirms the room and bed count, fittings, base drawing, installation scope, crane and stacking requirements, and transport charges.",
   },
   /*
-   * Tool Crib & Issue Counter Container (id 54). Owner's page copy, 2026-12-17: one 20 × 8 ft fitted tool
+   * Tool Store Container with Issue Counter (id 54). Owner's page copy, 2026-12-17: one 20 × 8 ft fitted tool
    * room, enquiry-only with "Request a Site Quote". The owner approved the price and the included fit-out
    * the same day ("Approve, show ₹2,93,820"): "The displayed price of ₹2,93,820 including GST is ex-works
    * and covers the container, shelving, cages, counter, shutter and electrical fit-out. Transport and
@@ -79,7 +79,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport and placement are quoted separately.",
   },
   /*
-   * Driver Rest & Dispatch Cabin (id 56). Owner's page copy, 2026-12-17: one 20 × 10 ft insulated cabin
+   * Driver Rest Room Cabin for Warehouses (id 56). Owner's page copy, 2026-12-17: one 20 × 10 ft insulated cabin
    * with a driver waiting room, a dispatch room and a shaded outdoor bench, enquiry-only with "Request a
    * Site Quote". The owner approved the price and the included fit-out the same day ("Approve, show
    * ₹3,39,840"), so the draft's word "Proposed" is not shown. The package covers the cabin and the
@@ -129,6 +129,32 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The displayed price covers the standard studio ex-works.",
     quotedSeparately:
       "Your written quotation itemises transport to your PIN code, unloading and placement, the base, utility connections and any upgrades you choose.",
+  },
+  /*
+   * Marketing Office (id 43) and Prefab Marketing Office (id 44). Owner, 2026-12-18: convert both to
+   * enquiry-only listings; multi-module buildings stay enquiry-only until their complete delivery costs
+   * are confirmed. Both were sold online at the owner's GST-inclusive prices (2026-08-16), ₹84,00,000 and
+   * ₹1,16,00,000. The pages keep showing those same figures, now as display-only content, so no price on
+   * the site changes.
+   *
+   * basePrice is the commerce record's own base (productCommerce.ts ids 43 and 44), so the shown figure
+   * is exactly the figure the product was sold at. POC-PMO-165 is the one record here that is not whole
+   * rupees: no whole-rupee base gives ₹1,16,00,000 under sellPrice() (9,830,508 → ₹1,15,99,999;
+   * 9,830,509 → ₹1,16,00,001), so it carries the same deliberate fraction as its commerce record.
+   */
+  "POC-MO-CNTR": {
+    label: "Listed price",
+    basePrice: 7_118_644,
+    covers: "The listed price is for the 40 ft × 65 ft compound as specified on this page.",
+    quotedSeparately:
+      "Transport, unloading, crane placement and installation are priced for your site in your written quotation.",
+  },
+  "POC-PMO-165": {
+    label: "Listed price",
+    basePrice: 9_830_508.47,
+    covers: "The listed price is for the 165 ft × 58 ft building as specified on this page.",
+    quotedSeparately:
+      "Transport, foundations, on-site assembly and site services are priced for your site in your written quotation.",
   },
   /*
    * Portable 1BHK House (id 58). Owner's page copy, 2026-12-17: one 40 × 12 ft home with a private
@@ -182,6 +208,41 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     basePrice: 359_000,
     covers: "The base price is ex-works.",
     quotedSeparately: "Transport, unloading and placement, the foundation, and site utility connections are quoted separately.",
+  },
+  /*
+   * Weighbridge Operator Cabin (id 63). Owner's page copy, 2026-12-19: one 10 × 8 ft fitted operator cabin
+   * with a console desk, enquiry-only with "Request a Site Quote" and kept out of the Merchant feed. The
+   * owner approved showing the base price the same day ("Approve, show ₹1,52,220"), after the check the
+   * copy asked for against the security cabins in the Merchant feed. `covers` and `quotedSeparately` are
+   * the copy's "Delivery and site quotation" sentences, word for word. Only the GST-inclusive figure is
+   * published: the owner's tax breakdown and benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹1,52,220 including 18% GST exactly.
+   */
+  "POC-WOC-1008": {
+    label: "Base price",
+    basePrice: 129_000,
+    covers:
+      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard. The weighbridge vendor supplies the indicator, PC, printer and UPS.",
+    quotedSeparately: "Transport, lifting, placement and the plinth or steel stand are quoted separately.",
+  },
+  /*
+   * Prefabricated Classroom (id 73). Owner's page copy, 2026-12-19: one 30 × 20 ft classroom building
+   * planned for up to 40 students, enquiry-only with "Request a Site Quote" and kept out of the Merchant
+   * feed, with "₹4,82,620 including GST as the single customer-facing price". `covers` and
+   * `quotedSeparately` are the copy's "Delivery and site quotation" sentences, for the one door and the
+   * teaching board the pictures show (owner, "Match the pictures"). Only the GST-inclusive figure is
+   * published: the owner's tax breakdown and price comparison stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹4,82,620 including 18% GST exactly.
+   */
+  "POC-PCR-3020": {
+    label: "Base price",
+    basePrice: 409_000,
+    covers:
+      "The base price covers the classroom building and listed fit-out ex-works from our Bangalore yard, including the teaching board, storage shelf, windows, door, fans, lights and wiring. Desks, benches, projector and AC can be supplied by you or quoted as options.",
+    quotedSeparately:
+      "The customer prepares the plinth to the agreed drawing. Transport and on-site assembly are quoted separately for your location.",
   },
   /*
    * Portable Mobile Repair Shop Cabin (id 71). Owner's page copy, 2026-12-19: one 10 × 10 ft fitted phone

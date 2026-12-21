@@ -122,6 +122,8 @@ import { PortableStudioHomeContent } from "@/components/products/PortableStudioH
 import { Portable1BhkHomeContent } from "@/components/products/Portable1BhkHomeContent";
 import { PrefabLaundryRoomCabinContent } from "@/components/products/PrefabLaundryRoomCabinContent";
 import { PortableFarmStayRoomContent } from "@/components/products/PortableFarmStayRoomContent";
+import { WeighbridgeOperatorCabinContent } from "@/components/products/WeighbridgeOperatorCabinContent";
+import { PrefabricatedClassroomContent } from "@/components/products/PrefabricatedClassroomContent";
 import { PortableMobileRepairShopCabinContent } from "@/components/products/PortableMobileRepairShopCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -471,7 +473,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     priceOptions,
     galleryImages,
   })?.map(withSizeImageMeta);
-  /* The Prefab Workmen Dining Hall's two sizes (owner's page copy, 2026-12-17; workmenDiningHall.ts), in
+  /* The Portable Canteen Cabin for Workers's two sizes (owner's page copy, 2026-12-17; workmenDiningHall.ts), in
    * the same selector, named by the same rule. Undefined on every other page and whenever the SKU has no
    * price options. */
   const diningHallSizeViews: WorkmenSizeView[] | undefined = diningHallSizeOptions({
@@ -479,7 +481,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     priceOptions,
     galleryImages,
   })?.map(withSizeImageMeta);
-  /* The Standalone Workmen Sleeping Cabin's two furnished sizes (owner's page copy, 2026-12-17;
+  /* The Portable Worker Sleeping Cabin's two furnished sizes (owner's page copy, 2026-12-17;
    * standaloneSleepingCabinSizes.ts), in the same selector, named by the same rule. Undefined on every
    * other page and whenever the SKU has no price options. */
   const sleepingCabinSizeViews: WorkmenSizeView[] | undefined = sleepingCabinSizeOptions({
@@ -724,7 +726,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
         <QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />
       ) : layoutPrices ? (
         /* QUOTE-ONLY with owner-approved layout prices (quoteOnlyLayoutPrices.ts; today only the 40 × 10 ft
-           Prefab Toilet & Shower Block): "Choose your layout", one card per layout with each section's
+           Prefab Toilet & Bathroom Block for Labour Camps): "Choose your layout", one card per layout with each section's
            fixtures and its GST-inclusive base price, the "Request a Site Quote" button, which carries the
            selected layout into the enquiry form, and the owner's note. Display only: no Add to Cart, no
            JSON-LD offer, no Merchant feed item. The chooser is a client component, so it gets display
@@ -933,9 +935,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {/* The Workmen Accommodation page (POC-WA-G1) shows the owner's size selector here (owner's
               brief, 2026-12-15): the gallery on the left; the size cards, the selected size's details,
               price and "Request a Site Quote" on the right, then the rest of the info column; on
-              mobile the size cards come above the image. The Prefab Workmen Dining Hall page (POC-WDH)
+              mobile the size cards come above the image. The Portable Canteen Cabin for Workers page (POC-WDH)
               shows the same selector for its two sizes (owner's page copy, 2026-12-17), and so does the
-              Standalone Workmen Sleeping Cabin (POC-SSC) for its two furnished sizes (owner's page copy,
+              Portable Worker Sleeping Cabin (POC-SSC) for its two furnished sizes (owner's page copy,
               2026-12-17). Every other product page renders the gallery and the info column exactly as before. */}
           {sizeSelector && priceOptions ? (
             <WorkmenSizeSelector
@@ -996,7 +998,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {/* Compare sizes: the owner's comparison table (2026-12-14), one row per size, each linking to
               its section below. On the Workmen Accommodation page it sits under the size selector,
               which shows the selected size's price beside the gallery (owner's brief, 2026-12-15); the
-              Prefab Workmen Dining Hall's two sizes likewise (owner's size table, 2026-12-17). */}
+              Portable Canteen Cabin for Workers's two sizes likewise (owner's size table, 2026-12-17). */}
           {sizeSelector && priceOptions && (
             <section id="compare-sizes" aria-labelledby="compare-sizes-heading" className="mt-16">
               <h2 id="compare-sizes-heading" className="font-display text-2xl font-bold text-foreground mb-6">
@@ -1094,6 +1096,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefab-laundry-room-cabin" && <div className="mt-16"><PrefabLaundryRoomCabinContent /></div>}
           {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "portable-farm-stay-room" && <div className="mt-16"><PortableFarmStayRoomContent /></div>}
+          {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
+          {slug === "weighbridge-operator-cabin" && <div className="mt-16"><WeighbridgeOperatorCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
+          {slug === "prefabricated-classroom" && <div className="mt-16"><PrefabricatedClassroomContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "portable-mobile-repair-shop-cabin" && <div className="mt-16"><PortableMobileRepairShopCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —

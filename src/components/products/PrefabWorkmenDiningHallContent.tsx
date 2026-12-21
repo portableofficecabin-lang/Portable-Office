@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 /**
- * Prefab Workmen Dining Hall (id 52, POC-WDH): the owner's page copy, 2026-12-17, below the size selector.
+ * Portable Canteen Cabin for Workers (id 52, POC-WDH): the owner's page copy, 2026-12-17, below the size selector.
  *
  * The introduction is the product description, and the "Choose your size" table, its "Request a Site
  * Quote" button and its footnote are the size selector beside the gallery and the "Compare sizes" block
