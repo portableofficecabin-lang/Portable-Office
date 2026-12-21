@@ -89,6 +89,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a phone repair cabin; this one is drawn from the copy's "Where it fits".
   "portable-mobile-repair-shop-cabin": "First mobile phone repair outlets, service points beside electronics stores, and repair-and-accessories outlets at malls, markets, tech parks and bus stands",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a computer lab; this one is drawn from the copy's introduction.
+  "portable-computer-lab": "Fitted computer labs with 20 workstations for schools, colleges and skill centres",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */

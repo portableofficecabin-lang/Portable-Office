@@ -1420,6 +1420,31 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); tools, soldering equipment, the POS machine and split AC are customer-supplied or optional, and transport, lifting, placement and plinth work are quoted per site.",
   },
+  {
+    /* PORTABLE COMPUTER LAB (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site Quote" and
+     * kept out of the Merchant feed, as the copy's publishing notes say ("exclude the enquiry-only listing
+     * from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and
+     * feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the dispatch window and the shipping-terms modal)
+     * and the sheet-steel grade row: the base price is ex-works, transport and site access for a 40 ft-long,
+     * 12 ft-wide unit are confirmed with the transporter before the order is accepted, and crane placement
+     * and plinth work are quoted per site. basePrice is 0 so no figure here can ever be charged. The owner
+     * approved showing ONE GST-inclusive ex-works base price as page content only
+     * (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "74".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title is the owner's H1. */
+    id: "74", sku: "POC-PCL-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    feedTitle: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    size: "40 × 12 ft (480 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Schools and colleges",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); computers, active network equipment, UPS, projector and AC units are customer-supplied or quoted separately, and freight, crane placement and plinth work are quoted per site.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));
