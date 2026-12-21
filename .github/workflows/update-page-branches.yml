@@ -46,8 +46,14 @@
 # touched: label it no-auto-update (or remove auto-update-approved). To stop everything: set the
 # variable to off, or Actions → Update page branches → "…" → Disable workflow.
 #
-# WHY pull_request_target: GitHub does not run pull_request workflows for a PR with a merge conflict,
-# the exact case this is for. pull_request_target runs main's copy of this file and of the scripts.
+# WHEN IT RUNS: on every push to main (a PR merged into main is what makes the other page branches
+# conflict) and from "Run workflow". Every run looks at every open PR, so a PR opened, or labelled
+# auto-update-approved, after main last changed is picked up at the next push to main or manual run.
+# There is deliberately no pull_request or pull_request_target trigger: GitHub restricts
+# pull_request_target on public repositories by default (each PR event only produced a "Startup
+# failure" run), that policy stays as it is, and pull_request workflows do not run for a PR with a
+# merge conflict, the exact case this is for. Both remaining triggers run main's copy of this file
+# and of the scripts, never a PR's.
 #
 # WHY publish STARTS pr-checks.yml ITSELF: a push made with GITHUB_TOKEN starts no workflow (GitHub's
 # loop guard, which is also what keeps this from ever triggering itself), so the merge commit would
@@ -64,9 +70,6 @@ name: Update page branches
 on:
   push:
     branches: [main]
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
   workflow_dispatch:
     inputs:
       dry_run:

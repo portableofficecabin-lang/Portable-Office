@@ -80,13 +80,13 @@ interface WorkmenSizeSelectorProps {
  * (EnquiryModal), recorded against the product with the selected size as its design option, so the
  * admin Enquiries, Leads and CRM screens show which size was asked about.
  *
- * The Prefab Workmen Dining Hall (owner's page copy, 2026-12-17; workmenDiningHall.ts) uses the same
+ * The Portable Canteen Cabin for Workers (owner's page copy, 2026-12-17; workmenDiningHall.ts) uses the same
  * selector for its two single-storey sizes. A size without `totalArea` is single-storey: in place of the
  * G+1 rows (dimensions as the outside footprint, floors, area per floor and in total) it shows its
  * dimensions, its floor area and the owner's layout sentence. Two sizes get two cards side by side at
  * every width. Workmen Accommodation's six G+1 sizes render exactly as before.
  *
- * The Standalone Sleeping Cabin (owner's page copy, 2026-12-17; standaloneSleepingCabinSizes.ts) uses it
+ * The Portable Worker Sleeping Cabin (owner's page copy, 2026-12-17; standaloneSleepingCabinSizes.ts) uses it
  * for its two furnished single-storey sizes: after the floor area, a "Sleeps" row and a "Furnishings
  * included" list (both optional, so the dining hall renders as before), and the owner's price label
  * "Price incl. 18% GST" (`priceLabel`, set per product; it defaults to "Base price including GST").
@@ -252,7 +252,7 @@ export function WorkmenSizeSelector({
               </dd>
             </dl>
           ) : (
-            /* A single-storey size (Prefab Workmen Dining Hall): its dimensions, floor area and the owner's
+            /* A single-storey size (Portable Canteen Cabin for Workers): its dimensions, floor area and the owner's
                layout sentence, as the owner's size table gives them. */
             <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
               <dt className="text-muted-foreground">Dimensions</dt>

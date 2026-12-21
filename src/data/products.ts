@@ -297,7 +297,7 @@ export const products: Product[] = [
       { label: "Add-ons", value: "Washroom, pantry, deck/pergola, security cabin, CCTV & networking" },
     ],
     features: [
-      "Fabricated off-site and delivered finished — units bought online are dispatched within 7–10 working days; custom builds follow your written quotation",
+      "Fabricated off-site and delivered finished, on the timeline set out in your written quotation",
       "Insulated panels, canopy roof and split AC as standard — cool the moment buyers enter",
       "Finished like an interior: false ceiling, tiled floor, glass manager cabin, display walls",
       "Exterior painted or vinyl-wrapped in your project branding, end to end",
@@ -2023,7 +2023,9 @@ export const products: Product[] = [
       "Recyclable steel and relocatable modular structures",
       "Turnkey delivery including bunk beds, sanitary fittings, electrical systems, and plumbing connections",
       "Container-based dormitory units for ultra-fast deployment at remote highway and solar project sites",
-      "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards",
+      // Was "Compliance with BIS, NBC 2016, BOCW Act, and client EHS/ESG audit standards". Removed 2026-12-18
+      // (owner): no record supports the compliance claim (docs/claims/sitewide-claims-2026-11-26.md).
+      "Written specification for every configuration, for your site safety team to check against its requirements",
       "Pan-India delivery across Mumbai, Ahmedabad, Hyderabad, Kanpur, and 20+ states with after-sales support",
     ],
     // Only the image that represents the block sold (owner, 1 Dec 2026): the owner-approved Google
@@ -2330,7 +2332,7 @@ export const products: Product[] = [
     id: "49",
     sku: "POC-SSC",
     // The owner's page title (2026-12-17).
-    name: "Standalone Workmen Sleeping Cabin",
+    name: "Portable Worker Sleeping Cabin",
     slug: "standalone-sleeping-cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
@@ -2400,12 +2402,12 @@ export const products: Product[] = [
      * price as page content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under G+1
      * Workmen Accommodation with the sleeping block it is built around, so it also joins Worker
      * Accommodation in the portable cabin range (portableCabinRange.ts). Id 50, not 49: 49 is the
-     * Standalone Sleeping Cabin on its own unmerged branch. Appended last, so every existing product
+     * Portable Worker Sleeping Cabin on its own unmerged branch. Appended last, so every existing product
      * keeps its position in the array.
      */
     id: "50",
     sku: "POC-CWS",
-    name: "Compact Workforce Site",
+    name: "Prefab Workers’ Camp Package",
     slug: "compact-workforce-site",
     category: "G+1 Workmen Accommodation",
     categorySlug: "g1-workmen-accommodation",
@@ -2526,14 +2528,14 @@ export const products: Product[] = [
      * productCommerce.ts has priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed
      * item). The owner's copy sets both GST-inclusive base prices; they are page content only
      * (quoteOnlyPriceOptions.ts), shown in the size selector (workmenDiningHall.ts). No price is stored
-     * here. Filed under Portable Cabins like the Standalone Sleeping Cabin, and grouped with it under
+     * here. Filed under Portable Cabins like the Portable Worker Sleeping Cabin, and grouped with it under
      * Worker Accommodation in the portable cabin range (portableCabinRange.ts). Id 52: 51 is the
      * 120 × 24 ft G+2 Labour Colony (#483). Appended last, so every existing product
      * keeps its position in the array.
      */
     id: "52",
     sku: "POC-WDH",
-    name: "Prefab Workmen Dining Hall",
+    name: "Portable Canteen Cabin for Workers",
     slug: "prefab-workmen-dining-hall",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
@@ -2593,12 +2595,12 @@ export const products: Product[] = [
      * prices as page content only (quoteOnlyLayoutPrices.ts); no price is stored here. Filed under
      * Portable Toilet Cabins beside the 4-unit block (id 5), so it also joins Toilets in the portable
      * cabin range (portableCabinRange.ts). Id 53: 51 is the 120 × 24 ft G+2 Labour Colony and 52 the
-     * Prefab Workmen Dining Hall, each on its own unmerged branch. Appended last, so every existing
+     * Portable Canteen Cabin for Workers, each on its own unmerged branch. Appended last, so every existing
      * product keeps its position in the array.
      */
     id: "53",
     sku: "POC-PTSB-4010",
-    name: "40 × 10 ft Prefab Toilet & Shower Block",
+    name: "Prefab Toilet & Bathroom Block for Labour Camps",
     slug: "prefab-toilet-shower-block-40x10",
     category: "Portable Toilet Cabins",
     categorySlug: "portable-toilet-cabins",
@@ -2654,13 +2656,13 @@ export const products: Product[] = [
      * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved showing ONE
      * GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts); no price is stored
      * here. Filed under Cargo Storage & Shipping Containers, the category of the bare 20 ft storage
-     * containers it is built from. Id 54: 52 is the Prefab Workmen Dining Hall on its own unmerged branch
-     * and 53 the 40 × 10 ft Prefab Toilet & Shower Block. Appended last, so every existing product keeps
+     * containers it is built from. Id 54: 52 is the Portable Canteen Cabin for Workers on its own unmerged branch
+     * and 53 the Prefab Toilet & Bathroom Block for Labour Camps. Appended last, so every existing product keeps
      * its position in the array.
      */
     id: "54",
     sku: "POC-TCIC-2008",
-    name: "Tool Crib & Issue Counter Container",
+    name: "Tool Store Container with Issue Counter",
     slug: "tool-crib-issue-counter-container",
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
@@ -2727,7 +2729,7 @@ export const products: Product[] = [
      */
     id: "56",
     sku: "POC-DRDC-2010",
-    name: "Driver Rest & Dispatch Cabin",
+    name: "Driver Rest Room Cabin for Warehouses",
     slug: "driver-rest-dispatch-cabin",
     category: "Portable Cabins",
     categorySlug: "portable-cabins",
@@ -2993,6 +2995,685 @@ export const products: Product[] = [
       "/images/products/portable-1bhk-home/portable-1bhk-home-living-kitchenette.webp",
       "/images/products/portable-1bhk-home/portable-1bhk-home-front.webp",
       "/images/products/portable-1bhk-home/portable-1bhk-home-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PREFAB LAUNDRY ROOM CABIN (owner's page copy and images, 2026-12-18). A 20 × 10 ft (200 sq ft)
+     * prefabricated laundry room with a wet area (two washer bays, a dryer bay and a utility sink), a
+     * folding and ironing area and a linen shelving area, for resorts, hostels, workforce accommodation
+     * and healthcare facilities. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed
+     * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner's copy shows ONE
+     * GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * The copy specified an enclosed linen room with its own door; the owner chose to match the pictures
+     * instead (2026-12-18), so the linen shelving is open to the folding area. Filed under Portable
+     * Cabins, so it joins Office & Site in the portable cabin range (portableCabinRange.ts), as the copy
+     * says. Id 62 and the SKU are the ones the copy sets; 59 and 61 are the Farm Stay Cottage and the
+     * Resort Reception Cabin, each on its own unmerged branch. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "62",
+    sku: "POC-PLR-2010",
+    name: "Prefab Laundry Room Cabin – 20 × 10 ft, with Linen Store",
+    slug: "prefab-laundry-room-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The first paragraph of the owner's introduction, word for word: the page's introduction beside the
+    // gallery. The other two paragraphs open the copy below the gallery (PrefabLaundryRoomCabinContent).
+    description:
+      "The 20 × 10 ft Prefab Laundry Room Cabin provides a dedicated space for washing, drying, folding, ironing and storing linen within a single 200 sq ft prefabricated structure.",
+    // The copy's category-table description, as a sentence. Shown on related-product tiles on other pages
+    // too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft prefab laundry room with washer connections, a dryer provision, a folding counter and dedicated linen shelving for hospitality and workforce facilities. Supplied on enquiry.",
+    // The owner's technical specification table, row for row, plus the layout from the copy's product
+    // details. No price. "Dimensions" in the first label: the page's "Size:" line shows the first row
+    // whose label names dimensions, size or floor area (ProductDetailServer sizeSpec). The two linen rows
+    // follow the pictures (owner, 2026-12-18): open shelving beside the folding counter, not a separate room.
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq ft" },
+      { label: "Configuration", value: "Washing area, folding and ironing area, and linen shelving" },
+      { label: "External Height", value: "9 ft 6 in" },
+      { label: "Internal Clear Height", value: "Approx. 8 ft 6 in" },
+      { label: "Structural Framework", value: "MS tubular steel frame" },
+      { label: "Steel Surface Finish", value: "Primer and enamel paint" },
+      { label: "Wall Panels", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Roof Panels", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Wet-area Wall Lining", value: "Washable PVC lining up to 4 ft" },
+      { label: "Flooring", value: "Steel tray with seamless anti-slip vinyl" },
+      { label: "Floor Drainage", value: "One floor drain" },
+      { label: "Main Door", value: "Wide steel door" },
+      { label: "Windows", value: "2 nos." },
+      { label: "Washing Machine Provisions", value: "2 nos." },
+      { label: "Dryer Provision", value: "1 no. with wall vent sleeve" },
+      { label: "Utility Sink", value: "1 no." },
+      { label: "Folding Counter", value: "6 ft laminate counter" },
+      { label: "Ironing Provision", value: "Electrical point and shelf" },
+      { label: "Hanging Rail", value: "Included" },
+      { label: "Linen Storage", value: "5 × 10 ft open shelving area beside the folding counter" },
+      { label: "Storage Shelving", value: "Four-tier slatted racks" },
+      { label: "Water Supply", value: "CPVC piping with isolation valves" },
+      { label: "Drainage", value: "75 mm PVC outlet" },
+      { label: "Geyser Provision", value: "25-litre geyser point" },
+      { label: "Electrical Distribution", value: "MCB distribution board with RCD protection" },
+      { label: "Machine Sockets", value: "3 nos., 16 A" },
+      { label: "General Sockets", value: "4 nos., 6 A" },
+      { label: "Lighting", value: "LED lights" },
+      { label: "Exhaust Fans", value: "2 nos." },
+      { label: "Foundation", value: "Concrete base or plinth blocks as per approved drawing" },
+    ],
+    // Drawn from the owner's copy only.
+    features: [
+      "20 × 10 ft cabin with 200 sq ft of floor area",
+      "Two washing machine bays with hot and cold water connections and individual isolation valves",
+      "One dryer bay with an external vent sleeve",
+      "Deep utility washing sink and floor drainage provision",
+      "6 ft laminate folding counter with an ironing point, shelf and hanging rail",
+      "5 × 10 ft linen shelving area with four-tier slatted racks",
+      "Steel floor tray with seamless anti-slip vinyl and washable PVC wall lining up to 4 ft in the wet area",
+      "Dedicated machine circuits with RCD protection and two exhaust fans",
+    ],
+    // The owner's three views (2026-12-18), in the copy's gallery order: the main exterior view (the front
+    // corner), the front straight on and the back. The copy also lists an interior view and a floor plan;
+    // neither was supplied. No original of these views is on record, so the files are served exactly as
+    // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+    // 2026-12-15); the alts are the owner's (productImageCaptions.ts). The views show washing machines, a
+    // stainless-steel table and linen that the standard price does not include, so the gallery carries the
+    // one included-items note the owner chose (productGalleryNotes). They are 16:9, so the gallery shows
+    // them whole ("contain").
+    images: [
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-front.webp",
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PREFAB FARM STAY COTTAGE (owner's page copy and images, 2026-12-17). A private 20 × 12 ft guest room
+     * (240 sq ft) with an attached bathroom, for farm stays, homestays and small resorts, ordered as one
+     * room or as several matching units. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and
+     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved
+     * showing ONE GST-inclusive ex-works price per unit as page content only (quoteOnlyPackagePrices.ts);
+     * no price is stored here. Filed under Prefab Homes (owner, 2026-12-17), beside the Portable Studio
+     * Home and the Portable 1BHK Home that its FAQ links to. Id 59: 57 is the Portable Studio Home and 58
+     * the Portable 1BHK Home, each on its own unmerged branch. Appended last, so every existing product
+     * keeps its position in the array. Named for the phrase buyers search (owner, 2026-12-17: "Apply the
+     * names"; drafted as "Portable Farm Stay Room"); the slug keeps the draft's words.
+     */
+    id: "59",
+    sku: "POC-PFSR-2012",
+    name: "Prefab Farm Stay Cottage",
+    slug: "portable-farm-stay-room",
+    category: "Prefab Homes",
+    categorySlug: "prefab-homes",
+    // The owner's introduction, word for word. Its first sentence is the meta and JSON-LD description (productSEO.ts).
+    description:
+      "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts. Order one room to start or plan several matching units with the same exterior finish, doors, and windows.",
+    // Shown on related-product tiles on other pages too (the other prefab homes), so it carries no price.
+    shortDescription:
+      "A 20 × 12 ft guest room with an attached bathroom for farm stays, homestays and small resorts, supplied on enquiry.",
+    // Only what the owner's copy states; no price (the Prefab Homes comparison table shows these rows
+    // too). "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Dimensions", value: "20 × 12 ft" },
+      { label: "Floor Area", value: "240 sq ft" },
+      { label: "Layout", value: "Private guest room with attached bathroom" },
+      { label: "Sleeping Area", value: "Approximately 14 × 12 ft, with space for a double bed, bedside tables, a wardrobe and a luggage bench" },
+      { label: "Windows", value: "A large window facing the view and a smaller opposite window for cross-ventilation, with mesh screens and grilles" },
+      { label: "Bathroom", value: "Attached and tiled, with a WC, shower, washbasin, frosted window and exhaust fan; factory-fitted plumbing with a designated water inlet and waste outlet" },
+      { label: "Walls and Roof", value: "Insulated sandwich panels" },
+      { label: "Floor", value: "Finished flooring" },
+      { label: "Door", value: "A lockable entrance door, with a room-number plate holder beside it" },
+      { label: "Electrical", value: "Lights, fan, switches, sockets and an MCB distribution board, with provision for AC" },
+      { label: "Site Services Needed", value: "A prepared level base, a water supply, a drain or septic connection and single-phase power" },
+      { label: "Included in the Price", value: "One room with the standard fit-out, ex-works" },
+      { label: "Quoted Separately", value: "Transport, unloading and placement, the foundation, and site utility connections" },
+      { label: "Optional Upgrades", value: "A covered sit-out, air conditioning and a furniture package, quoted on request" },
+    ],
+    features: [
+      "20 × 12 ft guest room with 240 sq ft of floor area and an attached bathroom",
+      "Sleeping area of approximately 14 × 12 ft, with space for a double bed, bedside tables, a wardrobe and a luggage bench",
+      "A large window facing the view and a smaller opposite window for cross-ventilation",
+      "Tiled bathroom with a WC, shower, washbasin, frosted window and exhaust fan, and factory-fitted plumbing",
+      "Insulated sandwich-panel walls and roof, finished flooring and a lockable entrance door",
+      "Windows with mesh screens and grilles, and a room-number plate holder beside the entrance",
+      "Lights, fan, switches, sockets and an MCB distribution board, with provision for AC",
+      "Order one room or several matching units with the same exterior finish, doors and windows",
+    ],
+    // The owner's four views (2026-12-17), in the order the owner chose ("All 4: order 2, 1, 3, 4"): the
+    // front corner with the optional covered sit-out, the guest room from the entrance with the bathroom
+    // door open, the front straight on and the plain back wall. The copy also names a three-unit view, a
+    // bathroom view and a floor plan; none was supplied, so the gallery has four views. No original of
+    // these views is on record, so the files are served exactly as the owner dropped them, with no source
+    // claimed either way. No visible label or caption (owner rule, 2026-12-15); alts in
+    // productImageCaptions.ts. The views show the optional sit-out, furniture and furnishings, so the
+    // gallery carries one included-items note (owner, 2026-12-17: "Add one included-items note";
+    // productGalleryNotes). They are about 5:3 and 16:9, so the gallery shows them whole ("contain",
+    // productGalleryFit).
+    images: [
+      "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
+      "/images/products/portable-farm-stay-room/portable-farm-stay-room-bedroom.webp",
+      "/images/products/portable-farm-stay-room/portable-farm-stay-room-front.webp",
+      "/images/products/portable-farm-stay-room/portable-farm-stay-room-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * WEIGHBRIDGE OPERATOR CABIN (owner's page copy and images, 2026-12-19). A 10 × 8 ft (80 sq ft) fitted
+     * cabin for the operator of a truck weighbridge: a full-width console desk, sliding windows on three
+     * sides with a document tray at the deck-side window, and floor cable ducts for the load-cell and
+     * network cables. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to
+     * Cart, no JSON-LD offer, no Merchant feed item). The owner's copy shows ONE GST-inclusive base price as
+     * page content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy put the console under a deck-facing front window
+     * and the door in the rear wall; the pictures show the desk along the back wall (no window there), a
+     * sliding window onto the deck in the side wall beside it, and the steel door beside a wide sliding
+     * window in the front wall, with a three-drawer pedestal. The layout text follows the pictures; the
+     * copy's fittings (document tray, printer shelf, UPS bay, cable ducts) stay as listed.
+     * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts), as the copy says. Id 63 and the SKU are the ones the copy sets. Appended
+     * last, so every existing product keeps its position in the array.
+     */
+    id: "63",
+    sku: "POC-WOC-1008",
+    name: "Weighbridge Operator Cabin, 10 × 8 ft",
+    slug: "weighbridge-operator-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the page's introduction
+    // beside the gallery.
+    description:
+      "This 10 × 8 ft fitted cabin puts the truck platform and weighing equipment in the operator’s line of sight. A full-width console desk runs along the back wall, a sliding window beside it overlooks the weighing deck, and a stainless-steel tray at that window lets the operator hand weighing slips to drivers.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 10 × 8 ft weighbridge operator cabin with a full-width console desk, sliding windows on three sides, floor cable ducts and a document tray. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, plus the layout as the pictures show
+    // it (owner, 2026-12-19: "Match the pictures"). No price. "Dimensions" in the first label: the page's
+    // "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "10 × 8 ft" },
+      { label: "Gross Footprint", value: "80 sq ft" },
+      { label: "Height", value: "8 ft 6 in external, approximately 7 ft 8 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
+      { label: "Operator Desk", value: "Full-width, 30 in-deep console desk along the back wall, with a three-drawer pedestal" },
+      { label: "Windows", value: "Two-panel sliding windows in the front wall, the deck-side wall and the opposite side wall" },
+      { label: "Entrance", value: "Steel door with a lever lock in the front wall" },
+      { label: "Cable Entry", value: "Two 50 mm floor ducts with a weatherproof gland plate" },
+      { label: "Electrical", value: "MCB board, LED lights, fan, AC point, six sockets and a three-outlet surge-protected strip" },
+      {
+        label: "Options",
+        value:
+          "Split AC, 2 ft 6 in bolt-on steel stand with steps, CCTV monitor bracket, rear-wall traffic-light switch panel, or a 10 × 10 ft configuration with visitor seating",
+      },
+    ],
+    // Drawn from the owner's copy only, with the layout matched to the pictures.
+    features: [
+      "10 × 8 ft fitted cabin with an 80 sq ft footprint",
+      "Full-width, 30 in-deep console desk along the back wall, with cable cut-outs, a printer shelf, a floor-level UPS bay and a three-drawer pedestal",
+      "Toughened-glass sliding window in the deck-side wall, with a stainless-steel document tray for handing weighing slips to drivers",
+      "Sliding windows in the front wall and the opposite side wall",
+      "Steel entrance door with a lever lock",
+      "Two 50 mm floor ducts with a weatherproof gland plate for the load-cell and network cables, and a frame-bonded earth stud",
+      "50 mm PUF-insulated wall and roof panels on a mild-steel tubular frame",
+      "Lifts as one unit with the fitted desk and wiring in place",
+    ],
+    // The owner's five views (2026-12-19), in the order the owner chose ("All 5: order 2, 1, 3, 4, 5"): the
+    // exterior from the front corner beside the weighbridge, the interior, the front straight on, the back
+    // and the roof from above. The copy also lists a floor plan; none was supplied. No original of these
+    // views is on record, so the files are served exactly as the owner dropped them, with no source claimed
+    // either way. No visible label or caption (owner rule, 2026-12-15); the alts describe only what each
+    // view shows (productImageCaptions.ts). The views show a computer, a weighing indicator and an office
+    // chair that the standard price does not include, so the gallery carries the one included-items note
+    // the owner chose (productGalleryNotes). The roof view is a little taller than 4:3, so the gallery shows
+    // every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-interior.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-front.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-rear.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-roof.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PREFABRICATED CLASSROOM (owner's page copy and images, 2026-12-19). A 30 × 20 ft (600 sq ft) classroom
+     * building planned for up to 40 students: a teaching wall, a student area, windows on both long walls,
+     * six ceiling fans and a rear shelf run, assembled on a customer-prepared plinth. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy described two doors, six windows, a 12 ft
+     * whiteboard with pin-up boards and a projector screen bracket, and a teacher's platform; the pictures
+     * show one steel door with a vision panel at the rear of the front long wall, eight grilled sliding
+     * windows (three on each long wall and two in the rear end wall), a green chalkboard and the teacher's
+     * desk at floor level. The text follows the pictures; the second door, platform, pin-up boards and
+     * projector screen bracket are options, and the copy's other fittings stay as listed.
+     * The copy said "List under Institutional", which the range does not have; the owner chose Portable
+     * Cabins → Office & Site, the category's default group (portableCabinRange.ts). Id 73 and the SKU are
+     * the ones the copy sets. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "73",
+    sku: "POC-PCR-3020",
+    name: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    slug: "prefabricated-classroom",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the page's introduction
+    // beside the gallery.
+    description:
+      "Add a 600 sq ft classroom for a new section or the next student intake. The 30 × 20 ft building uses an insulated panel system on a steel frame, assembled on a prepared plinth at your site. The layout includes a dedicated teaching wall, windows on both long sides and in the rear end wall, and a steel door at the rear of the room.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 30 × 20 ft prefabricated classroom for up to 40 students, with a teaching wall, eight windows, six ceiling fans and a rear storage shelf. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, with the doors, windows and teaching
+    // wall as the pictures show them (owner, 2026-12-19: "Match the pictures"). No price. "Dimensions" in
+    // the first label: the page's "Size:" line shows the first row whose label names dimensions, size or
+    // floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "30 × 20 ft" },
+      { label: "Gross Footprint", value: "600 sq ft" },
+      { label: "Planned Seating", value: "Up to 40 students, subject to the final furniture and aisle layout" },
+      { label: "Height", value: "10 ft at the eaves, approximately 9 ft internal clear height" },
+      { label: "Structure", value: "Mild-steel portal frame with primer and enamel finish, bolted to the prepared plinth" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a light-coloured interior finish, pitched roof with gutters and downpipes along both long walls" },
+      { label: "Floor", value: "Steel floor frame with cement fibre board and washable vinyl finish" },
+      { label: "Teaching Wall", value: "Wall-mounted teaching board on the front end wall, with space and a socket for the teacher’s desk" },
+      { label: "Windows", value: "Eight UPVC sliding windows with clear glazing, mesh and grilles: three on each long wall and two in the rear end wall" },
+      { label: "Door", value: "One 3 ft-wide outward-opening steel door with a vision panel and a lever lock, at the rear of the room" },
+      { label: "Electrical", value: "MCB board with RCD protection, six ceiling fans, two rows of LED tube lights, projector point, teacher’s socket and two spare sockets" },
+      {
+        label: "Options",
+        value:
+          "Second door, pin-up boards, projector screen bracket, raised teacher’s platform, split AC, false ceiling, smart-board power and conduit, veranda, attached toilet block, 40 × 20 ft classroom or two classrooms with a shared veranda",
+      },
+    ],
+    // Drawn from the owner's copy only, with the doors, windows and teaching wall matched to the pictures.
+    features: [
+      "30 × 20 ft classroom building with a 600 sq ft footprint, planned for up to 40 students",
+      "Teaching wall with a wall-mounted board, space and a socket for the teacher’s desk, and a projector point",
+      "Approximately 24 × 20 ft student area for five rows of eight or four rows of ten, confirmed on the final drawing",
+      "Eight sliding windows with grilles, three on each long wall and two in the rear end wall, for daylight and cross-ventilation",
+      "Six ceiling fans and two rows of LED tube lights on an MCB board with RCD protection",
+      "10 ft rear shelf run for bags and books, a notice board and space for a wall clock",
+      "Outward-opening steel door with a vision panel and a lever lock at the rear of the room",
+      "50 mm PUF-insulated panels on a bolted mild-steel portal frame that can be dismantled and reassembled",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 3, 4, 1"): the
+    // front corner with the door and the rear end wall, the interior, the front long wall straight on and
+    // the back long wall. The copy also lists a floor plan; none was supplied. No original of these views
+    // is on record, so the files are served exactly as the owner dropped them, with no source claimed
+    // either way. No visible label or caption (owner rule, 2026-12-15); the alts describe only what each
+    // view shows (productImageCaptions.ts). The views show desks, benches and teacher's furniture that the
+    // standard price does not include, and the customer-built plinth and steps, so the gallery carries one
+    // included-items note (productGalleryNotes). The views are 16:9 and 3:2, so the gallery shows every
+    // view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-interior.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-front.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PORTABLE BAKERY OUTLET CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
+     * bakery retail outlet with a glass front along its long side, one display and billing counter run, a
+     * hand-wash basin and preparation top behind the counter and stock shelving at the far end, for bakery
+     * brands, home bakers and township, petrol station and highway sales points.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD
+     * offer, no Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. MATCHED TO THE PICTURES (owner, "Match the
+     * pictures + note", 2026-12-19): the copy's 10 ft glazed front, L-shaped counter, 6 × 10 ft customer area
+     * and 4 × 10 ft rear stock room became the long-side glazing with a canopy, the straight counter run with
+     * a customer aisle along the glass, and stock shelving with a cupboard at the far end that the pictures
+     * show; a partitioned stock room with a rear door is listed as an option. The copy files the cabin under
+     * "Commercial", which the site does not have: the owner chose Portable Cabins, in the Shops group of the
+     * portable cabin range (portableCabinRange.ts GROUP_BY_ID). Id 72 and SKU POC-BKO-2010 are the copy's.
+     * Ids 63–71 are other new pages, each on its own unmerged branch. Appended last, so every existing
+     * product keeps its position.
+     */
+    id: "72",
+    sku: "POC-BKO-2010",
+    name: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    slug: "portable-bakery-outlet-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (glazing along the long side, one straight counter
+    // run, stock shelving at the far end).
+    description:
+      "This 20 × 10 ft bakery outlet gives bakeries and central kitchens a dedicated retail counter for cakes, breads and savouries. The glass frontage along the long side puts the display in view from the street. Inside, one straight counter run brings chilled display provision, dry display, billing and packing together, with a hand-wash basin behind the counter and stock shelving at the far end.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable bakery outlet cabin with a glass front, a display and billing counter, a hand-wash basin and stock shelving. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures. No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Gross Footprint", value: "200 sq ft" },
+      { label: "Standard Layout", value: "Glass frontage, display and billing counter, hand-wash station and stock shelving" },
+      { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      {
+        label: "Walls and Roof",
+        value: "50 mm PUF-insulated sandwich panels with a cream interior finish and washable PVC lining up to 4 ft at the counter and stock shelving",
+      },
+      {
+        label: "Floor",
+        value: "Steel chassis, cement fibre board and washable vinyl, with coved edges along the service side and a floor drain at the basin",
+      },
+      {
+        label: "Frontage",
+        value: "Aluminium-framed toughened-glass door and three fixed display panes along the 20 ft side, door closer, canopy with downlights, signage fascia with a power point and a sliding window in the end wall",
+      },
+      {
+        label: "Electrical and Ventilation",
+        value: "MCB board with RCD protection, ten sockets including a display-counter circuit, warm 3,000 K LED lights, a 1.5-ton AC point and a mesh-screened exhaust fan",
+      },
+      { label: "Plumbing", value: "CPVC supply with isolation valve and a 40 mm drain to a single rear outlet" },
+      {
+        label: "Options",
+        value: "Chilled display unit, split AC, roller shutter, two-seat window bench, coffee-machine point, brand-colour cladding, a partitioned stock room with a rear door or a 30 × 10 ft layout with seating",
+      },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "20 × 10 ft bakery outlet with a 200 sq ft gross footprint",
+      "Three fixed display panes and a glazed entrance along the 20 ft front, under a canopy with downlights",
+      "Counter run with a 5 ft chilled-display bay, a 5 ft glass-fronted dry display and a 4 ft billing counter",
+      "Cash drawer, card-machine shelf and packing shelf at the billing counter",
+      "Stainless-steel preparation top and hand-wash basin with a mixer tap behind the counter",
+      "Wall shelving for bread, trays and packaging, with a storage cupboard at the far end",
+      "Ten sockets including a display-counter circuit, warm 3,000 K LED lights and a 1.5-ton AC point",
+      "Washable vinyl floor with coved edges along the service side and a floor drain at the basin",
+    ],
+    // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 1, 3, 4"): the front
+    // corner, the interior, the front straight on and the back. The copy also lists a service-side view and a
+    // floor plan; neither was supplied. No original of these views is on record, so the files are served
+    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+    // (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views show a
+    // chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
+    // include, so the gallery carries the one included-items note the owner chose (productGalleryNotes). They
+    // are 2:1, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-interior.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PORTABLE SCHOOL LIBRARY (owner's page copy and images, 2026-12-19). A 30 × 12 ft (360 sq ft) fitted
+     * library for schools: adjustable book shelving planned for approximately 2,500 books, two reading tables
+     * with eight chairs, a librarian's desk and issue counter, and a children's corner with low picture-book
+     * shelves. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
+     * JSON-LD offer, no Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page
+     * content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19: "Match pictures + note"). The copy described high-level
+     * windows with mesh, a glazed entrance door, a 20 ft and a 12 ft shelving run, and two tables with six
+     * chairs each. The pictures show two-panel sliding windows with security grilles (three in the front wall,
+     * one in each end wall), a steel door with a vision panel and a closer under a small canopy with two steel
+     * steps, shelving along the windowless back wall with a bookcase at the far end, two tables with four
+     * chairs each, and the librarian's desk at the far end. The text follows the pictures. The capacity
+     * (approximately 2,500 books) and the fittings the views do not show (the children's corner, issue
+     * counter, periodicals rack and notice board at the entrance end, and the ceiling fans) stay as listed.
+     * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts) by the category default (owner, 2026-12-19; the copy's "Institutional" group
+     * does not exist). Id 75 and the SKU are the ones the copy sets. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "75",
+    sku: "POC-PSL-3012",
+    name: "Portable School Library, 30 × 12 ft, Approx. 2,500 Books",
+    slug: "portable-school-library",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the page's introduction
+    // beside the gallery.
+    description:
+      "This 30 × 12 ft fitted library gives schools a dedicated room for lending books, quiet reading and younger readers. It combines adjustable shelving for approximately 2,500 books, two reading tables with eight chairs, a librarian’s desk and issue counter, and a children’s corner with low picture-book shelves.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 30 × 12 ft portable school library with shelving for approximately 2,500 books, eight reading seats, a librarian’s desk and issue counter, and a children’s corner. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, plus the layout as the pictures show
+    // it (owner, 2026-12-19: "Match pictures + note"). No price. "Dimensions" in the first label: the page's
+    // "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "30 × 12 ft" },
+      { label: "Gross Footprint", value: "360 sq ft" },
+      { label: "Height", value: "10 ft external, approximately 9 ft internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish, with floor stiffening beneath the shelving runs" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a light interior finish" },
+      {
+        label: "Floor",
+        value: "Steel chassis with cement fibre board and vinyl finish. The final drawing confirms the shelving loads and support positions.",
+      },
+      {
+        label: "Shelving",
+        value:
+          "Adjustable shelving along the windowless back wall and a bookcase at the far end, in 18 mm pre-laminated boards fixed back to the frame. Includes low picture-book shelves and a periodicals rack.",
+      },
+      { label: "Reading Area", value: "Two reading tables with four chairs each" },
+      { label: "Librarian’s Station", value: "Desk with drawers at the far end, and an issue counter with a returns slot near the entrance" },
+      { label: "Windows", value: "Two-panel sliding windows with security grilles: three in the front wall and one in each end wall" },
+      { label: "Entrance", value: "Steel door with a vision panel and a closer, under a small canopy, with two steel steps" },
+      {
+        label: "Electrical",
+        value: "MCB board, LED lighting, three ceiling fans, AC point, dehumidifier point, six sockets and a data point for the catalogue computer",
+      },
+      {
+        label: "Options",
+        value:
+          "Split AC, glass-fronted reference shelving, an additional 20 ft shelving run, catalogue computer and scanner, or a 40 × 12 ft version with a planned 24-seat reading area",
+      },
+    ],
+    // Drawn from the owner's copy only, with the layout matched to the pictures.
+    features: [
+      "30 × 12 ft fitted library with a 360 sq ft footprint",
+      "Adjustable shelving along the windowless back wall and a bookcase at the far end, planned for approximately 2,500 books",
+      "Two reading tables with four chairs each in the central reading area",
+      "Librarian’s desk with drawers at the far end, and an issue counter with a returns slot, a scanner shelf and a new-arrivals stand near the entrance",
+      "Children’s corner at the entrance end with two tiers of low, front-facing picture-book shelves",
+      "Two-panel sliding windows with security grilles: three in the front wall and one in each end wall",
+      "Steel entrance door with a vision panel and a closer, under a small canopy, with two steel steps",
+      "50 mm PUF-insulated wall and roof panels on a mild-steel tubular frame",
+      "AC and dehumidifier points, and a data point for the catalogue computer",
+      "Lifts as one unit once the books are removed",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 4, 3, 1"): the
+    // exterior from the front corner, the interior, the front straight on and the back. The copy also lists
+    // a children's-corner view and a floor plan; neither was supplied. No original of these views is on
+    // record, so the files are served exactly as the owner dropped them, with no source claimed either way.
+    // No visible label or caption (owner rule, 2026-12-15); the alts describe only what each view shows
+    // (productImageCaptions.ts). The views show books the standard price does not include, and no view
+    // shows the entrance end, so the gallery carries the one note the owner chose (productGalleryNotes). The
+    // views are about 2.5:1, so the gallery shows every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-school-library/portable-school-library-front-corner.webp",
+      "/images/products/portable-school-library/portable-school-library-interior.webp",
+      "/images/products/portable-school-library/portable-school-library-front.webp",
+      "/images/products/portable-school-library/portable-school-library-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PORTABLE CCTV MONITORING ROOM CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft
+     * (200 sq ft) room for watching camera feeds: a two-seat operator console below a monitor wall on one
+     * 10 ft end wall, an equipment corner beside the console with a rack bay, a UPS shelf and a cable
+     * tray, a supervisor's area and pre-fitted cable routes. ENQUIRY-ONLY: productCommerce.ts has kind
+     * "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The
+     * owner's copy shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts); no
+     * price is stored here. The copy also specified a rear entrance with a lobby strip, two small windows,
+     * a mid-grey interior, a 3 × 10 ft equipment bay along a side wall and a 10 ft-wide console with drawer
+     * pedestals; the owner chose to match the pictures instead (2026-12-19): a steel door with a viewing
+     * port on the front long wall beside one wide sliding window with a blackout blind, light wood-finish
+     * walls, and the rack bay and a two-door cupboard beside the desk. Filed under Portable Cabins, so it
+     * joins Office & Site in the portable cabin range (portableCabinRange.ts), as the copy says. Id 68 and
+     * the SKU are the ones the copy suggests; 63 to 67 are the other new pages on their own unmerged
+     * branches. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "68",
+    sku: "POC-CMR-2010",
+    name: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft",
+    slug: "portable-cctv-monitoring-room-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the equipment sits in a corner
+    // beside the console, and the walls are a light wood finish, not mid-grey. The page's introduction
+    // beside the gallery.
+    description:
+      "Give your operators a dedicated room to watch camera feeds, log incidents and coordinate responses. This 20 × 10 ft CCTV monitoring cabin pairs a two-seat console with a monitor wall and an equipment corner beside it. A blackout blind and dimmable lights help reduce glare. Internal wiring and cable routes are fitted before delivery so your integrator can connect the equipment on site.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable CCTV monitoring room with a two-seat console, a monitor wall, a rack bay with a UPS shelf and pre-fitted cable ducts. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures (owner,
+    // 2026-12-19): light wood-finish walls, and a window row for the one wide sliding window. No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Gross Footprint", value: "200 sq ft" },
+      { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a light wood-finish interior" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and anti-static vinyl, with a floor duct to the rack bay" },
+      { label: "Lighting and Power", value: "MCB board, separate RCD-protected equipment circuit, twelve sockets, dimmable LED ceiling lights and a desk light strip" },
+      { label: "Cooling and Ventilation", value: "AC connection point and an exhaust fan above the equipment corner. AC capacity is confirmed against the selected equipment’s heat load." },
+      { label: "Door and Access Provision", value: "Steel door with lever lock, hasp and viewing port, plus conduit for an access-control reader" },
+      { label: "Window", value: "One wide two-panel sliding window with a blackout blind" },
+      { label: "Options", value: "Split AC, 24U or 42U equipment rack, UPS, second rack bay, raised floor, toilet in place of the supervisor’s area or a 30 × 10 ft configuration" },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "20 × 10 ft cabin with a 200 sq ft gross footprint",
+      "Two-seat operator console below the monitor wall",
+      "VESA mounts for up to six 32 in monitors or two 55 in screens",
+      "Equipment corner with a rack bay, UPS shelf and cable tray",
+      "Floor duct from the rear cable entry, with a gland plate for 50 mm conduits",
+      "Separate RCD-protected equipment circuit and twelve sockets",
+      "Blackout blind and dimmable LED lighting to help reduce glare",
+      "Steel door with a viewing port and conduit for an access-control reader",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 3, 4, 1"): the
+    // front three-quarter view, the interior with the console and monitor wall, the front straight on and
+    // the back. The copy's equipment-bay and floor-plan views were not supplied. The files are served
+    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+    // (owner rule, 2026-12-15); the alts name only what each view shows (productImageCaptions.ts). The
+    // views show monitors, computers, a rack, a split AC, a dome camera, operator chairs and entrance steps
+    // that the standard price does not include, so the gallery carries the one included-items note the
+    // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-front.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PORTABLE MOBILE REPAIR SHOP CABIN (owner's page copy and images, 2026-12-19). A 10 × 10 ft (100 sq ft)
+     * fitted phone repair cabin with an L-shaped repair bench, lockable handset storage and an accessory
+     * display behind a glass front, for first mobile phone repair outlets, service points beside electronics
+     * stores and repair-and-accessories outlets at malls, markets, tech parks and bus stands. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. MATCHED TO THE PICTURES (owner, "Match the
+     * pictures", 2026-12-19): the pictures show an L-shaped bench, a four-drawer pedestal, a hook rail for
+     * phone cases, a display window and glazed door under a bracketed canopy, two chequer-plate steps, a
+     * sliding side window, a wood-grain interior and a swivel chair, and none of the copy's customer service
+     * counter, slatwall with track lighting, roller shutter or white interior. Those three fittings became
+     * options, and the side window and steps the pictures show are standard. The copy files the cabin under
+     * "Commercial", which the site does not have: the owner chose Portable Cabins, in the Shops group of the
+     * portable cabin range (portableCabinRange.ts GROUP_BY_ID), beside the Portable Shop Cabin. Id 71 and SKU
+     * POC-MRS-1010 are the copy's. Ids 63 to 70 are other new pages, each on its own unmerged branch.
+     * Appended last, so every existing product keeps its position.
+     */
+    id: "71",
+    sku: "POC-MRS-1010",
+    name: "Portable Mobile Repair Shop Cabin, 10 × 10 ft",
+    slug: "portable-mobile-repair-shop-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures: lockable handset storage where the copy had a
+    // service counter, and the glazed door locking after hours where it had a roller shutter.
+    description:
+      "This 10 × 10 ft fitted cabin combines an accessory display, lockable handset storage and a dedicated phone repair bench. Customers can drop off handsets and browse accessories inside the glazed door while the technician works at the L-shaped bench. The glazed door locks after hours.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 10 × 10 ft portable mobile repair shop cabin with an L-shaped repair bench, lockable handset storage, an accessory display and a glass front. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures. No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "10 × 10 ft" },
+      { label: "Gross Footprint", value: "100 sq ft" },
+      { label: "Standard Layout", value: "One technician’s L-shaped repair bench, accessory display and lockable storage" },
+      { label: "Height", value: "9 ft external, approximately 8 ft internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a wood-grain interior finish" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
+      {
+        label: "Frontage",
+        value: "Aluminium-framed toughened-glass display window and full-height glazed door under a bracketed canopy, with two chequer-plate entrance steps",
+      },
+      { label: "Side Window", value: "Sliding aluminium window in the side wall" },
+      {
+        label: "Lighting and Power",
+        value: "4,000 K LED ceiling panel, fan, AC point, eight sockets, MCB board with RCD protection and a surge-protected bench strip",
+      },
+      { label: "Cabling Provision", value: "CCTV conduit at the front and POS conduit to the bench" },
+      {
+        label: "Options",
+        value: "Split AC, a glass-top service counter, a 7 ft slatwall with track lighting, a full-width roller shutter, a second technician’s chair, brand-colour cladding, a laptop bench extension or a 10 × 12 ft configuration",
+      },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "10 × 10 ft phone repair cabin with a 100 sq ft gross footprint",
+      "Toughened-glass display window and full-height glazed door under a bracketed canopy, with power provision for signage",
+      "L-shaped repair bench with an anti-static mat and earth point, an articulated lamp and a parts organiser",
+      "Socket on a dedicated circuit for a soldering station and a surge-protected bench strip",
+      "Lockable handset drawers under the bench and a four-drawer pedestal",
+      "Accessory hook rail for cases, chargers, cables and earphones",
+      "Sliding side window and two chequer-plate entrance steps",
+      "CCTV and POS conduit provision",
+    ],
+    // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 4, 3, 1"): the front
+    // corner, the interior, the front straight on and the back. The copy also lists a service-and-display
+    // view and a floor plan; neither was supplied. No original of these views is on record, so the files
+    // are served exactly as the owner dropped them, with no source claimed either way. No visible label or
+    // caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The
+    // views show tools, test equipment and phone cases that the standard price does not include, so the
+    // gallery carries the one included-items note the owner chose (productGalleryNotes). They are 4:3 and
+    // nearly square, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner.webp",
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-interior.webp",
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front.webp",
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-rear.webp",
     ],
     featured: false,
     inStock: true,

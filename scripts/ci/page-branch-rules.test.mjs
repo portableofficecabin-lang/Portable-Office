@@ -237,7 +237,8 @@ test("switched off by default: the plan job does not even start for automatic ev
   const plan = between(yml, "\n  plan:", "\n    runs-on:");
   assert.match(plan, /github\.event_name == 'workflow_dispatch'\s+\|\| vars\.PAGE_BRANCH_AUTO_UPDATE == 'on' \|\| vars\.PAGE_BRANCH_AUTO_UPDATE == 'dry-run'/);
   assert.match(plan, /github\.actor != 'github-actions\[bot\]'/); // its own pushes never start it
-  for (const event of ["push", "pull_request_target"]) assert.equal(R.resolveMode({ event, variable: undefined }).mode, "off");
+  // Any event other than a manual run is automatic, including ones the workflow does not listen to.
+  for (const event of ["push", "pull_request_target", "pull_request"]) assert.equal(R.resolveMode({ event, variable: undefined }).mode, "off");
   assert.equal(R.resolveMode({ event: "workflow_dispatch", variable: undefined, dryRunInput: "false" }).mode, "dry-run");
 });
 
@@ -389,7 +390,16 @@ test("the workflow asks for no permission by default and writes only in publish"
   assert.match(report, /MODE: dry-run/);
   assert.match(yml, /concurrency:\n  group: update-page-branches\n  cancel-in-progress: false/);
   assert.match(yml, /dry_run:[\s\S]*?default: true/);
-  assert.match(yml, /types: \[[^\]]*\blabeled\b[^\]]*\bunlabeled\b[^\]]*\]/); // adding or removing a label is seen at once
+});
+
+test("triggers: only a push to main and the manual \"Run workflow\"; no PR-event trigger of any kind", () => {
+  const yml = read("../../.github/workflows/update-page-branches.yml");
+  const on = between(yml, "\non:\n", "\n\n");
+  const triggers = [...on.matchAll(/^  ([a-z_]+):/gm)].map((m) => m[1]);
+  assert.deepEqual(triggers, ["push", "workflow_dispatch"]);
+  assert.match(on, /\n  push:\n    branches: \[main\]\n/);
+  const code = yml.split("\n").filter((line) => !line.trimStart().startsWith("#")).join("\n");
+  assert.doesNotMatch(code, /pull_request_target|pull_request:|workflow_run|schedule:|repository_dispatch/);
 });
 
 test("the verify job, where the PR's code runs, has no token scopes, no secret, no credential and no cache", () => {

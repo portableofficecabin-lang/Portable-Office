@@ -33,7 +33,7 @@ import {
 } from "@/components/products/ToolCribIssueCounterContainerContent";
 
 /**
- * Tool Crib & Issue Counter Container (id 54, POC-TCIC-2008): the owner's page copy and images, 2026-12-17.
+ * Tool Store Container with Issue Counter (id 54, POC-TCIC-2008): the owner's page copy and images, 2026-12-17.
  *
  * Owner decisions the page rests on (2026-12-17):
  *   - "Approve, show ₹2,93,820": enquiry-only with "Request a Site Quote" (no cart, no JSON-LD offer, no
@@ -81,19 +81,19 @@ const prose = (src: string) =>
     .replace(/\{" "\}/g, " ")
     .replace(/\s+/g, " ");
 
-describe("Tool Crib & Issue Counter Container (POC-TCIC-2008): an enquiry-only listing", () => {
+describe("Tool Store Container with Issue Counter (POC-TCIC-2008): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the cargo and storage containers", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
       sku: SKU,
-      name: "Tool Crib & Issue Counter Container",
+      name: "Tool Store Container with Issue Counter",
       category: CARGO,
     });
     expect(getProductDetailPath(product)).toBe(`/products/${SLUG}`);
     expect(products.filter((p) => p.sku === SKU)).toHaveLength(1);
     expect(products.filter((p) => p.id === ID)).toHaveLength(1);
     expect(products.filter((p) => p.slug === SLUG)).toHaveLength(1);
-    // Appended after the 40 × 10 ft Prefab Toilet & Shower Block (id 53), so every existing product keeps
+    // Appended after the Prefab Toilet & Bathroom Block for Labour Camps (id 53), so every existing product keeps
     // its position. Relative, not "last": id 52 (on its own branch) is placed before 53 when it merges.
     expect(products.findIndex((p) => p.id === ID)).toBeGreaterThan(products.findIndex((p) => p.id === "53"));
     expect(products.findIndex((p) => p.id === "53")).toBeGreaterThan(-1);
@@ -122,12 +122,12 @@ describe("Tool Crib & Issue Counter Container (POC-TCIC-2008): an enquiry-only l
   it("uses one H1, a <title> that matches the commerce title, and the owner's introduction as its description", () => {
     const c = getCommerce(ID)!;
     const seo = getProductSEO(ID, product.name);
-    expect(c.h1Title).toBe("Tool Crib & Issue Counter Container");
+    expect(c.h1Title).toBe("Tool Store Container with Issue Counter");
     expect(seo.h1).toBe(c.h1Title);
     expect(product.name).toBe(c.h1Title);
     // The rendered <title> is the commerce title: no brand suffix, within 65 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("Tool Crib & Issue Counter Container: 20 × 8 ft Steel Tool Room");
+    expect(seo.title).toBe("Tool Store Container, 20 × 8 ft, with Issue Counter");
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(product.description).toBe(INTRO);
     expect(seo.description).toBe(INTRO);
@@ -136,7 +136,7 @@ describe("Tool Crib & Issue Counter Container (POC-TCIC-2008): an enquiry-only l
   it("leaves the container terms to the container listings (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
     const keywords = seo.keywords.split(",").map((k) => k.trim());
-    expect(keywords[0]).toBe("tool crib container");
+    expect(keywords[0]).toBe("tool store container");
     for (const k of keywords) {
       expect({ k, toolTerm: /\btool\b/i.test(k) }).toEqual({ k, toolTerm: true });
       expect({ k, containerTerm: /shipping container|storage container|cargo container/i.test(k) }).toEqual({ k, containerTerm: false });
@@ -185,7 +185,7 @@ describe("Tool Crib & Issue Counter Container (POC-TCIC-2008): an enquiry-only l
   });
 });
 
-describe("Tool Crib & Issue Counter Container: the owner-approved ex-works price (display only)", () => {
+describe("Tool Store Container with Issue Counter: the owner-approved ex-works price (display only)", () => {
   const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
 
   it("shows ONE GST-inclusive price, ₹2,93,820", () => {
@@ -237,7 +237,7 @@ describe("Tool Crib & Issue Counter Container: the owner-approved ex-works price
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
       price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-TCIC-2008"')[0].split("Tool Crib & Issue Counter Container (id 54)")[1] ?? "",
+      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-TCIC-2008"')[0].split("Tool Store Container with Issue Counter (id 54)")[1] ?? "",
       commerceRecordComment: read("src/data/productCommerce.ts").split('id: "54", sku: "POC-TCIC-2008"')[0].split("TOOL CRIB & ISSUE COUNTER CONTAINER")[1] ?? "",
     };
     expect(sources.priceRecordComment.length).toBeGreaterThan(100);
@@ -251,7 +251,7 @@ describe("Tool Crib & Issue Counter Container: the owner-approved ex-works price
   });
 });
 
-describe("Tool Crib & Issue Counter Container: the owner's copy below the gallery", () => {
+describe("Tool Store Container with Issue Counter: the owner's copy below the gallery", () => {
   const text = prose(content);
 
   it("keeps the owner's sections, word for word and in order", () => {
@@ -332,7 +332,7 @@ describe("Tool Crib & Issue Counter Container: the owner's copy below the galler
   });
 });
 
-describe("Tool Crib & Issue Counter Container: images", () => {
+describe("Tool Store Container with Issue Counter: images", () => {
   it("shows the owner's four views in the owner's order, whole (they are 16:9 to 5:2)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
@@ -393,7 +393,7 @@ describe("Cargo Storage & Shipping Containers category: the tool crib is listed 
     const row = rows.find((m) => m.id === ID)!;
     expect(row).toBeDefined();
     expect({ name: row.name, price: row.priceLabel, size: row.size }).toEqual({
-      name: "Tool Crib & Issue Counter Container",
+      name: "Tool Store Container with Issue Counter",
       price: undefined,
       size: "20 × 8 ft (160 sq ft)",
     });
@@ -404,7 +404,7 @@ describe("Cargo Storage & Shipping Containers category: the tool crib is listed 
   it("names it in the intro without changing the count of listings sold online", () => {
     const intro = landing.intro.join(" ");
     expect(intro).toContain(
-      "The Tool Crib & Issue Counter Container is supplied on enquiry, with transport and placement quoted for your site.",
+      "The Tool Store Container with Issue Counter is supplied on enquiry, with transport and placement quoted for your site.",
     );
     // The outright-sale count follows isOutrightSale(), so the tool crib is not counted as sold online:
     // the count is the same with and without it.
