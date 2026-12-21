@@ -245,7 +245,13 @@ export function ProductVariantView({
                 <span className="flex items-center gap-1.5 text-muted-foreground">
                   <Truck className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span className="font-medium text-foreground">Pan-India Delivery</span>
+                  {/* The dispatch window is stated only for a size sold online, where it matches the
+                      "Dispatch:" line below, the feed's handling time and the JSON-LD. An enquiry-only
+                      size says "Delivery: <deliveryDays>" below (its quotation sets the timeline), so
+                      it states no window here (2026-12-21). */}
+                  {purchasable && (
                   <span>{`· Dispatch ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days + transit`}</span>
+                  )}
                 </span>
               </div>
 
