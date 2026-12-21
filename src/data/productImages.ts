@@ -187,6 +187,18 @@ export const productImages: Record<string, string | StaticImageData> = {
   "63": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
   "POC-WOC-1008": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
   "weighbridge-operator-cabin": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+  // Prefabricated Classroom — the front-corner view with the door and the rear end wall (owner, 2026-12-19:
+  // "All 4: order 2, 3, 4, 1"). Must stay identical to products.ts images[0] so the card, the product page
+  // and the OG image all show the same primary view. Never fed.
+  "73": "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
+  "POC-PCR-3020": "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
+  "prefabricated-classroom": "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
+  // Portable Bakery Outlet Cabin — the front corner (owner, 2026-12-19: "All 4: order 2, 1, 3, 4"). Must
+  // stay identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "72": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
+  "POC-BKO-2010": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
+  "portable-bakery-outlet-cabin": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
   // Portable Computer Lab — the front three-quarter view with the AC end wall (owner, 2026-12-19: "All 4:
   // order 2, 4, 1, 3"). Must stay identical to products.ts images[0] so the card, the product page and the
   // OG image all show the same primary view. Never fed.
