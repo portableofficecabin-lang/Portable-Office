@@ -107,7 +107,11 @@ export const SHIPPING_ZONES: ShippingZone[] = [
   {
     id: "zone-2",
     name: "Zone 2 — Karnataka & Tamil Nadu",
-    description: "Rest of Karnataka and Tamil Nadu.",
+    // Display text only (2026-12-18, owner: "Prepare a separate correction for Puducherry PIN-code
+    // routing"). Puducherry (605xxx) and Karaikal (609xxx) PIN codes share their prefixes with Tamil
+    // Nadu, so the "60" prefix below has always routed them here. The text now says so. Rate, prefixes
+    // and transit days are unchanged, so no customer is charged differently.
+    description: "Rest of Karnataka and Tamil Nadu, including Puducherry and Karaikal.",
     rate: 18000,
     transitDaysMin: 2,
     transitDaysMax: 4,
@@ -116,7 +120,10 @@ export const SHIPPING_ZONES: ShippingZone[] = [
   {
     id: "zone-3",
     name: "Zone 3 — South India",
-    description: "Andhra Pradesh, Telangana, Kerala and Puducherry.",
+    // Was "Andhra Pradesh, Telangana, Kerala and Puducherry.", but Puducherry and Karaikal PIN codes
+    // resolve to Zone 2 (see above). Only Mahe (673310, a Kerala prefix) and Yanam (533464, an Andhra
+    // Pradesh prefix) of the Union Territory resolve here. Display text only (2026-12-18).
+    description: "Andhra Pradesh, Telangana and Kerala, including Mahe and Yanam.",
     rate: 28000,
     transitDaysMin: 3,
     transitDaysMax: 5,

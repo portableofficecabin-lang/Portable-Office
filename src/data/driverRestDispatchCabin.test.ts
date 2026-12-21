@@ -23,7 +23,7 @@ import {
 } from "@/components/products/DriverRestDispatchCabinContent";
 
 /**
- * Driver Rest & Dispatch Cabin (id 56, POC-DRDC-2010): the owner's page copy and images, 2026-12-17.
+ * Driver Rest Room Cabin for Warehouses (id 56, POC-DRDC-2010): the owner's page copy and images, 2026-12-17.
  *
  * Owner decisions the page rests on (2026-12-17):
  *   - "Approve, show ₹3,39,840": enquiry-only with "Request a Site Quote" (no cart, no JSON-LD offer, no
@@ -64,19 +64,19 @@ const prose = (src: string) =>
 /** The component's own text, without its doc comments. */
 const ownProse = prose(content.replace(/\/\*[\s\S]*?\*\//g, ""));
 
-describe("Driver Rest & Dispatch Cabin (POC-DRDC-2010): an enquiry-only listing", () => {
+describe("Driver Rest Room Cabin for Warehouses (POC-DRDC-2010): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the portable cabins", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
       sku: SKU,
-      name: "Driver Rest & Dispatch Cabin",
+      name: "Driver Rest Room Cabin for Warehouses",
       category: "portable-cabins",
     });
     expect(getProductDetailPath(product)).toBe(`/products/${SLUG}`);
     expect(products.filter((p) => p.sku === SKU)).toHaveLength(1);
     expect(products.filter((p) => p.id === ID)).toHaveLength(1);
     expect(products.filter((p) => p.slug === SLUG)).toHaveLength(1);
-    // Appended after the 40 × 10 ft Prefab Toilet & Shower Block (id 53), so every existing product keeps
+    // Appended after the Prefab Toilet & Bathroom Block for Labour Camps (id 53), so every existing product keeps
     // its position. Relative, not "last": ids 54 and 55 (each on its own branch) may merge either side.
     expect(products.findIndex((p) => p.id === ID)).toBeGreaterThan(products.findIndex((p) => p.id === "53"));
     expect(products.findIndex((p) => p.id === "53")).toBeGreaterThan(-1);
@@ -105,12 +105,12 @@ describe("Driver Rest & Dispatch Cabin (POC-DRDC-2010): an enquiry-only listing"
   it("uses one H1, a <title> that matches the commerce title, and the owner's introduction as its description", () => {
     const c = getCommerce(ID)!;
     const seo = getProductSEO(ID, product.name);
-    expect(c.h1Title).toBe("Driver Rest & Dispatch Cabin");
+    expect(c.h1Title).toBe("Driver Rest Room Cabin for Warehouses");
     expect(seo.h1).toBe(c.h1Title);
     expect(product.name).toBe(c.h1Title);
     // The rendered <title> is the commerce title: no brand suffix, within 65 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("Driver Rest & Dispatch Cabin: 20 × 10 ft Insulated Waiting Room");
+    expect(seo.title).toBe("Driver Rest Room Cabin, 20 × 10 ft, with Dispatch Counter");
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(product.description).toBe(INTRO);
     expect(seo.description).toBe(INTRO);
@@ -119,7 +119,7 @@ describe("Driver Rest & Dispatch Cabin (POC-DRDC-2010): an enquiry-only listing"
   it("targets driver and dispatch terms only, which no other product page targets (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
     const keywords = seo.keywords.split(",").map((k) => k.trim());
-    expect(keywords[0]).toBe("driver rest and dispatch cabin");
+    expect(keywords[0]).toBe("driver rest room cabin");
     for (const k of keywords) {
       expect({ k, ownTerm: /\bdriver\b|\bdispatch\b/i.test(k) }).toEqual({ k, ownTerm: true });
       expect({ k, otherTerm: /portable cabin|porta cabin|security cabin|gate cabin|site office|container office/i.test(k) }).toEqual({
@@ -174,7 +174,7 @@ describe("Driver Rest & Dispatch Cabin (POC-DRDC-2010): an enquiry-only listing"
   });
 });
 
-describe("Driver Rest & Dispatch Cabin: the owner-approved ex-works price (display only)", () => {
+describe("Driver Rest Room Cabin for Warehouses: the owner-approved ex-works price (display only)", () => {
   const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
 
   it("shows ONE GST-inclusive price, ₹3,39,840", () => {
@@ -229,7 +229,7 @@ describe("Driver Rest & Dispatch Cabin: the owner-approved ex-works price (displ
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
       price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-DRDC-2010"')[0].split("Driver Rest & Dispatch Cabin (id 56)")[1] ?? "",
+      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-DRDC-2010"')[0].split("Driver Rest Room Cabin for Warehouses (id 56)")[1] ?? "",
       commerceRecordComment: read("src/data/productCommerce.ts").split('id: "56", sku: "POC-DRDC-2010"')[0].split("DRIVER REST & DISPATCH CABIN")[1] ?? "",
       productRecordComment: read("src/data/products.ts").split('id: "56",')[0].split("DRIVER REST & DISPATCH CABIN")[1] ?? "",
     };
@@ -245,7 +245,7 @@ describe("Driver Rest & Dispatch Cabin: the owner-approved ex-works price (displ
   });
 });
 
-describe("Driver Rest & Dispatch Cabin: the owner's copy below the gallery", () => {
+describe("Driver Rest Room Cabin for Warehouses: the owner's copy below the gallery", () => {
   it("keeps the owner's sections, word for word and in order", () => {
     const sentences = [
       "Size and price",
@@ -323,7 +323,7 @@ describe("Driver Rest & Dispatch Cabin: the owner's copy below the gallery", () 
   });
 });
 
-describe("Driver Rest & Dispatch Cabin: images", () => {
+describe("Driver Rest Room Cabin for Warehouses: images", () => {
   it("shows the owner's three views in the owner's order, whole (they are 16:9, 2:1 and 3:2)", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
@@ -360,13 +360,13 @@ describe("Driver Rest & Dispatch Cabin: images", () => {
   });
 });
 
-describe("Driver Rest & Dispatch Cabin: the portable cabin range card", () => {
+describe("Driver Rest Room Cabin for Warehouses: the portable cabin range card", () => {
   it("joins Office & Site with no online price, linking to its own page", () => {
     expect(rangeGroupOf(product)).toBe("office-site");
     const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
     expect(card).toBeDefined();
     expect({ name: card.name, size: card.size, construction: card.construction, price: card.price, href: card.href }).toEqual({
-      name: "Driver Rest & Dispatch Cabin",
+      name: "Driver Rest Room Cabin for Warehouses",
       size: "20 × 10 ft (200 sq ft)",
       construction: "Mild-steel frame with insulated sandwich panels",
       price: null,
