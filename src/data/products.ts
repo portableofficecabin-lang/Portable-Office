@@ -4147,6 +4147,87 @@ export const products: Product[] = [
   },
   {
     /*
+     * PORTABLE RETAIL SHOWROOM (owner's page copy and images, 2026-12-19). A 30 × 12 ft (360 sq ft)
+     * glass-front showroom: a display floor behind a glazed frontage, a billing counter and a stock room,
+     * for roadside product displays, vehicle displays beside a service yard, furniture or appliance
+     * outlets and site sales galleries. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and
+     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner's copy
+     * shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts); no price is
+     * stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy described a 12 ft-wide glass end with the
+     * counter near the entrance, a rear stock room and a rear service door; the pictures show the glazing
+     * along the 30 ft side with a central double door, the counter on the back wall facing it and a plain
+     * rear wall, so the frontage, counter, stock room and service door follow the pictures, and the 12 ft
+     * glass end becomes the FAQ option. The owner also chose the pictures' fittings (garment rails, open
+     * display shelving and three plinths in place of the copy's slatwall, shelf run and two plinths).
+     * Filed under Portable Cabins; the copy's "Commercial" listing is the range's Shops group
+     * (portableCabinRange.ts), as the owner chose. Id 65 and the SKU are the ones the copy sets; 63 and
+     * 64 (Weighbridge Operator Cabin, Electrical Control Room Cabin) are on their own unmerged branches.
+     * Appended last, so every existing product keeps its position in the array.
+     */
+    id: "65",
+    sku: "POC-PRS-3012",
+    name: "Portable Retail Showroom, 30 × 12 ft, Glass Front",
+    slug: "portable-retail-showroom",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the glazing is on the 30 ft
+    // side, the counter faces the entrance, and the stock room and its service door are at one end.
+    description:
+      "This 30 × 12 ft showroom gives customers a clear view of your products from the road. A full-height glazed frontage along the 30 ft side opens onto the display floor, with a billing counter facing the entrance and a separate stock room at one end. A service door in the stock room's end wall lets staff bring in stock without taking deliveries through the customer entrance.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 30 × 12 ft portable retail showroom with a glass frontage, track lighting, a billing counter and a separate stock room. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, with the layout from the copy's
+    // "Layout and included fit-out" matched to the pictures. No price. "Dimensions" in the first label: the
+    // page's "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec). No floor-load figure: the owner confirms the rating first.
+    specifications: [
+      { label: "External Dimensions", value: "30 × 12 ft" },
+      { label: "Gross Footprint", value: "360 sq ft" },
+      { label: "Configuration", value: "Display floor, billing counter and stock room" },
+      { label: "Glass Frontage", value: "Along the 30 ft side: four fixed toughened-glass display panes and a central glazed double door" },
+      { label: "Display Floor", value: "Approx. 24 × 12 ft" },
+      { label: "Stock Room", value: "Approx. 6 × 12 ft at one end, with an internal door and a service door" },
+      { label: "Height", value: "10 ft external, approximately 9 ft internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a white interior face" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl plank finish" },
+      { label: "Electrical", value: "MCB board, LED ceiling panels, track lights, ten sockets and provision for two 1.5-ton split AC units" },
+      { label: "Low-voltage Provision", value: "Conduits for CCTV, POS and audio cabling" },
+      { label: "Front Shutter Provision", value: "Roller-shutter track above the glass frontage" },
+      { label: "Options", value: "Roller shutter, split AC units, changing cubicle, pantry corner, entrance ramp, brand-colour cladding or a 40 × 12 ft configuration" },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "30 × 12 ft showroom with a 360 sq ft gross footprint",
+      "Aluminium-framed toughened-glass frontage along the 30 ft side, with a central glazed double door",
+      "Approximately 24 × 12 ft display floor with garment rails, open display shelving and three display plinths",
+      "Two track-lighting circuits, so the window display can be lit on its own",
+      "5 ft billing counter facing the entrance, with a drawer, a card-machine shelf and two nearby sockets",
+      "Approximately 6 × 12 ft stock room with three-tier shelving and a service door for deliveries",
+      "50 mm PUF-insulated sandwich panels, a vinyl plank floor and provision for two 1.5-ton split AC units",
+      "Conduits for CCTV, POS and audio cabling, and a roller-shutter track above the frontage",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 1, 4, 3, 2"): the
+    // front corner, the front straight on, the plain rear wall and the roof from above. No interior-only,
+    // counter, stock-room or floor-plan view was supplied. No original of these views is on record, so the
+    // files are served exactly as the owner dropped them, with no source claimed either way. No visible
+    // label or caption (owner rule, 2026-12-15); alts in productImageCaptions.ts, each naming only what is
+    // visible. The views show stock, computer equipment, plants and the optional entrance ramp, so the
+    // gallery carries one included-items note (productGalleryNotes). They are 3:2 and 2:1, so the gallery
+    // shows them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-retail-showroom/portable-retail-showroom-three-quarter.webp",
+      "/images/products/portable-retail-showroom/portable-retail-showroom-front.webp",
+      "/images/products/portable-retail-showroom/portable-retail-showroom-rear.webp",
+      "/images/products/portable-retail-showroom/portable-retail-showroom-roof.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * ELECTRICAL CONTROL ROOM CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
      * prefabricated panel room for LT panels, motor control centres (MCCs) and distribution boards: a
      * window-free panel wall, an outward-opening 5 × 7 ft double equipment-entry door with a sliding

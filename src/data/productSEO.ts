@@ -43,6 +43,9 @@ const FIRST_AID_ROOM_PRICE = quoteOnlyPackagePrice("POC-FAR-2010", false);
 /** The Portable Salon Cabin's display-only base price (id 66, enquiry-only), for its meta description below. */
 const SALON_CABIN_PRICE = quoteOnlyPackagePrice("POC-SLN-2010", false);
 
+/** The Portable Retail Showroom's display-only base price (id 65, enquiry-only), for its meta description below. */
+const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
+
 /** The Electrical Control Room Cabin's display-only base price (id 64, enquiry-only), for its meta description below. */
 const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", false);
 
@@ -768,6 +771,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (SALON_CABIN_PRICE ? ` ${packagePriceInclGst(SALON_CABIN_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable salon cabin, prefab salon cabin, modular salon unit, prefab parlour cabin, portable beauty parlour cabin, 20 x 10 ft salon cabin, two-station salon cabin, salon cabin with shampoo basin, modular beauty salon, portable barber salon",
+  },
+  /* Portable Retail Showroom (id 65) — enquiry-only (owner's page copy, 2026-12-19). `title`, `h1` and
+   * `description` are the owner's meta title, H1 and meta description, word for word; the description's
+   * price is read from the same record as the price box and the size table (quoteOnlyPackagePrices.ts),
+   * so they can never differ, and the SKU is never fed and has no JSON-LD Offer. `keywords` open with the
+   * copy's three focus terms (portable retail showroom, glass-front showroom, prefab display showroom);
+   * every keyword names a showroom, a term no other product page targets (no keyword cannibalisation,
+   * owner rule 2026-11-05), and none uses another page's reserved terms (shop cabin, café, kiosk, the
+   * broad portable cabin terms, or a peer page's weighbridge, control room or salon terms). `title` must
+   * stay byte-identical to productCommerce "65".feedTitle, which is what renders (no brand suffix). */
+  "65": {
+    title: "Portable Retail Showroom, 30 × 12 ft, Glass Front",
+    h1: "Portable Retail Showroom, 30 × 12 ft, Glass Front",
+    description:
+      "30 × 12 ft portable retail showroom with a glass frontage, track lighting, billing counter and separate stock room." +
+      (RETAIL_SHOWROOM_PRICE ? ` ${packagePriceInclGst(RETAIL_SHOWROOM_PRICE)} incl. GST.` : "") +
+      " Request a site quote.",
+    keywords: "portable retail showroom, glass-front showroom, prefab display showroom, portable showroom 30 x 12 ft, glass front showroom cabin, prefab retail showroom, roadside display showroom, modular showroom with stock room",
   },
   /* Electrical Control Room Cabin (id 64) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
    * are the owner's meta title and H1, word for word. `description` is the owner's meta description
