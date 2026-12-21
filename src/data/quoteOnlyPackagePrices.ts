@@ -301,6 +301,25 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Your integrator supplies the monitors, recorders, switches, rack, UPS and AC. The rack, UPS and AC can also be quoted as options. Transport, crane placement and plinth work are quoted for your location.",
   },
   /*
+   * Portable Mobile Repair Shop Cabin (id 71). Owner's page copy, 2026-12-19: one 10 × 10 ft fitted phone
+   * repair cabin with an L-shaped repair bench, lockable storage and an accessory display (matched to the
+   * pictures, owner, 2026-12-19), enquiry-only with "Request a Site Quote" and kept out of the Merchant
+   * feed. `covers` is the copy's "Delivery and site quotation" sentences on what the base price covers and
+   * on the options, word for word but for the fittings the pictures show (canopy, side window and entrance
+   * steps) in place of the roller shutter and service counter; `quotedSeparately` is its next sentence,
+   * word for word. Only the GST-inclusive figure is published: the owner's tax breakdown and price
+   * comparison stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-MRS-1010": {
+    label: "Base price",
+    basePrice: 159_000,
+    covers:
+      "The base price covers the fitted cabin ex-works from our Bangalore yard, including the glass front, canopy, side window, entrance steps, accessory display, repair bench and storage. Tools, soldering equipment, POS machine and split AC are customer-supplied or quoted as options.",
+    quotedSeparately: "Transport, lifting, placement and plinth work are quoted for your location.",
+  },
+  /*
    * Portable Ticket Counter Cabin (id 70). Owner's page copy, 2026-12-19: one 10 × 8 ft fitted ticket and
    * billing cabin, enquiry-only with "Request a Site Quote" and kept out of the Merchant feed. The owner
    * approved showing the base price the same day ("Approve, show ₹1,49,860"), after the check the copy

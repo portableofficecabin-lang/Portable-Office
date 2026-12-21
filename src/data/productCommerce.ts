@@ -1382,6 +1382,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); the monitors, recorders, switches, rack, UPS and AC come from the customer’s integrator or are quoted as options, and transport, crane placement and plinth work are quoted for the customer’s location.",
   },
   {
+    /* PORTABLE MOBILE REPAIR SHOP CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy says ("exclude the enquiry-only listing from the
+     * Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: transport, lifting, placement and plinth work are quoted per site. basePrice is
+     * 0 so no figure here can ever be charged. The owner's copy shows ONE GST-inclusive base price as page
+     * content only (quoteOnlyPackagePrices.ts). SKU POC-MRS-1010 is the copy's; it shares no prefix with the
+     * fed Portable Shop Cabin (POC-PSC-1010). feedTitle is the owner's meta title, the page <title> (this SKU
+     * is never fed), and must stay byte-identical to productSEO "71".title; no brand suffix, within the 65
+     * characters the site inventory allows. h1Title is the owner's H1, word for word. */
+    id: "71", sku: "POC-MRS-1010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Mobile Repair Shop Cabin, 10 × 10 ft",
+    feedTitle: "Portable Mobile Repair Shop Cabin, 10 × 10 ft, Glass Front",
+    size: "10 × 10 ft (100 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Phone repair shops",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); tools, soldering equipment, the POS machine and split AC are customer-supplied or optional, and transport, lifting, placement and plinth work are quoted per site.",
+  },
+  {
     /* PORTABLE TICKET COUNTER CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
      * Quote" and kept out of the Merchant feed, as the copy's publishing notes say ("exclude the
      * enquiry-only listing from the Merchant feed"). kind "custom" and priceConfirmed false make
