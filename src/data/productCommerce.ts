@@ -1496,6 +1496,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); POS equipment, split AC and signage artwork are customer-supplied or quoted as options, and transport, placement and plinth work are quoted per site.",
   },
   {
+    /* PORTABLE FIRST AID ROOM CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy says ("exclude the enquiry-only listing from the
+     * Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: transport, crane placement, plinth work and the external utility connections
+     * are quoted per site. basePrice is 0 so no figure here can ever be charged. The owner's copy shows ONE
+     * GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts). feedTitle is the owner's
+     * meta title, the page <title> (this SKU is never fed), and must stay byte-identical to productSEO
+     * "67".title; no brand suffix, within the 65 characters the site inventory allows. h1Title is the
+     * owner's H1, word for word. */
+    id: "67", sku: "POC-FAR-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable First Aid Room Cabin, 20 × 10 ft",
+    feedTitle: "Portable First Aid Room Cabin, 20 × 10 ft | Medical Room",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Site first aid rooms",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); medicines, consumables and the oxygen set are customer-supplied or separately quoted, the split AC and geyser are optional, and transport, crane placement, plinth work and the external utility connections are quoted per site.",
+  },
+  {
     /* RESORT RECEPTION CABIN, 20 × 10 FT, WITH CHECK-IN COUNTER (owner's page copy, 2026-12-18) —
      * ENQUIRY-ONLY, with "Request a Site Quote"; the copy says to keep it enquiry-only and out of the
      * Merchant feed. kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:

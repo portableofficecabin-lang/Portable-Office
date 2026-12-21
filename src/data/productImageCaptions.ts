@@ -549,6 +549,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of the ticket counter cabin straight on, with the sliding service window, the canopy above it and the stainless-steel ledge below",
   "portable-ticket-counter-cabin-back.webp":
     "Plain back wall of the ticket counter cabin in a green steel frame, standing on steel feet",
+  // Portable First Aid Room Cabin (id 67, POC-FAR-2010): the owner's four views in the order the owner
+  // chose (2026-12-19, "All 4: order 2, 3, 4, 1"). The front corner carries the copy's exterior alt, word
+  // for word; the interior carries the copy's treatment-area and hand-wash alts as one, with the dressing
+  // trolley the picture shows (owner, "Match the pictures"); the front and the back get plain alts naming
+  // what is visible. The copy's floor-plan alt is not used, because no floor plan was supplied. No original
+  // of these views is on record, so the files are served exactly as the owner dropped them, with no source
+  // claimed either way. Nothing is written on or under any single picture (owner rule, 2026-12-15), so they
+  // are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the
+  // views is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-first-aid-room-cabin-front-corner.webp":
+    "20 × 10 ft portable first aid room cabin with a wide entrance door",
+  "portable-first-aid-room-cabin-interior.webp":
+    "Examination bed, dressing trolley, hand-wash basin, medicine cabinet and attendant’s desk inside the first aid cabin",
+  "portable-first-aid-room-cabin-front.webp":
+    "Front of the 20 × 10 ft portable first aid room cabin with two sliding windows and the entrance door",
+  "portable-first-aid-room-cabin-rear.webp":
+    "Plain rear wall of the 20 × 10 ft portable first aid room cabin",
   // Resort Reception Cabin, 20 × 10 ft (id 61, POC-RRC-2010): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 1, 4", 2026-12-18). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label or
@@ -909,6 +926,12 @@ export const productGalleryNotes: Record<string, string> = {
   // pictures"): this one sentence, a what-is-included fact, not an image label.
   "portable-ticket-counter-cabin":
     "The computer, receipt printer and cash box shown are not part of the standard cabin price.",
+  // Portable First Aid Room Cabin (id 67): the views show a split AC unit (indoor and outdoor), entrance
+  // steps, and medicines and supplies in the cabinet and on the trolley. The copy lists the split AC as
+  // optional, does not mention steps, and leaves medicines and consumables to the customer. Owner,
+  // 2026-12-19 ("Note incl. steps"): this one sentence, a what-is-included fact, not an image label.
+  "portable-first-aid-room-cabin":
+    "The split AC unit, entrance steps and medical supplies shown are not part of the standard price.",
   // Resort Reception Cabin, 20 × 10 ft (id 61): the views show timber-look cladding (an option in the
   // copy), wooden entrance steps, potted plants and a computer, none of which the standard fit-out
   // includes. Owner, 2026-12-18 ("Add one note"): this one sentence, a what-is-included fact, not an
@@ -1018,6 +1041,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // Two of the owner's four views are 4:3 and the front and back views are nearly square; "cover" would trim
   // the roof edge and the steel feet of those two in the 4:3 frame.
   "portable-ticket-counter-cabin": "contain",
+  // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-first-aid-room-cabin": "contain",
   // The owner's four views are 3:2 and 2:1; "cover" would trim the cabin's ends and the counter in the 4:3
   // frame.
   "resort-reception-cabin": "contain",
