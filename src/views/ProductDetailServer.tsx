@@ -124,6 +124,7 @@ import { PrefabLaundryRoomCabinContent } from "@/components/products/PrefabLaund
 import { PortableFarmStayRoomContent } from "@/components/products/PortableFarmStayRoomContent";
 import { WeighbridgeOperatorCabinContent } from "@/components/products/WeighbridgeOperatorCabinContent";
 import { PrefabricatedClassroomContent } from "@/components/products/PrefabricatedClassroomContent";
+import { PortableBakeryOutletCabinContent } from "@/components/products/PortableBakeryOutletCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
@@ -1099,6 +1100,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "weighbridge-operator-cabin" && <div className="mt-16"><WeighbridgeOperatorCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "prefabricated-classroom" && <div className="mt-16"><PrefabricatedClassroomContent /></div>}
+          {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
+          {slug === "portable-bakery-outlet-cabin" && <div className="mt-16"><PortableBakeryOutletCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}

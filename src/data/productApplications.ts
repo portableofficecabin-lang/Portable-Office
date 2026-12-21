@@ -77,6 +77,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a classroom; this one is drawn from the copy's introduction.
   "prefabricated-classroom": "Additional school classrooms for a new section or the next student intake",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a bakery outlet; this one is drawn from the copy's "Where it fits".
+  "portable-bakery-outlet-cabin": "Street-facing bakery counters, first outlets for home bakers, and township, petrol station and highway sales points",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */
