@@ -3394,11 +3394,12 @@ export const products: Product[] = [
         value: "Chilled display unit, split AC, roller shutter, two-seat window bench, coffee-machine point, brand-colour cladding, a partitioned stock room with a rear door or a 30 × 10 ft layout with seating",
       },
     ],
-    // Drawn from the owner's copy only, matched to the pictures.
+    // Drawn from the owner's copy only, matched to the pictures. The counter run is listed in the order the
+    // pictures show it, from the far end: dry display, chilled-display bay, billing counter (2026-12-21).
     features: [
       "20 × 10 ft bakery outlet with a 200 sq ft gross footprint",
       "Three fixed display panes and a glazed entrance along the 20 ft front, under a canopy with downlights",
-      "Counter run with a 5 ft chilled-display bay, a 5 ft glass-fronted dry display and a 4 ft billing counter",
+      "Counter run with a 5 ft glass-fronted dry display, a 5 ft chilled-display bay and a 4 ft billing counter by the entrance",
       "Cash drawer, card-machine shelf and packing shelf at the billing counter",
       "Stainless-steel preparation top and hand-wash basin with a mixer tap behind the counter",
       "Wall shelving for bread, trays and packaging, with a storage cupboard at the far end",
@@ -3407,10 +3408,10 @@ export const products: Product[] = [
     ],
     // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 1, 3, 4"): the front
     // corner, the interior, the front straight on and the back. The copy also lists a service-side view and a
-    // floor plan; neither was supplied. No original of these views is on record, so the files are served
-    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
-    // (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views show a
-    // chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
+    // floor plan; neither was supplied. The originals were found with their content credentials, so each
+    // file is the owner's picture byte for byte plus the IPTC AI source type (2026-12-21). No visible label or
+    // caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views
+    // show a chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
     // include, so the gallery carries the one included-items note the owner chose (productGalleryNotes). They
     // are 2:1, so the gallery shows them whole ("contain").
     images: [
