@@ -9,7 +9,16 @@ import { feedExclusionFor } from "./merchantFeedPolicy";
 import { getProductSEO } from "./productSEO";
 import { shownInclusionGroupsFor } from "./productInclusions";
 import { bangaloreContainerRows } from "./bangaloreContainerPrices";
+import { enquiryCardPrice } from "./enquiryCardPrices";
+import {
+  PACKAGE_PRICE_INCL_GST_SHORT,
+  packagePriceGstBreakdown,
+  packagePriceInclGst,
+  packagePriceNote,
+  quoteOnlyPackagePrice,
+} from "./quoteOnlyPackagePrices";
 import { computeTotals } from "@/lib/pricing/orderTotals";
+import { gstAmount, sellPrice } from "@/lib/pricing/gst";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
 import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 
@@ -17,9 +26,15 @@ import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
  * Used 20 ft Shipping Container, As-Is Grade (id 29, POC-SC-KRMG) is ENQUIRY-ONLY from 2026-12-21 (owner,
  * with the protected-flow approval). It was sold online at ₹59,000 incl. GST (basePrice 50000), which is
  * not the owner's price (2026-12-18: 1,40,000 with GST and transport extra). Until the owner confirms the
- * price and transport terms in an approved PR: no online sale, no price on the page, no JSON-LD offer, no
- * Merchant feed item, and a cart line saved before the change is never charged. Restoring the online sale
- * means changing this test on purpose.
+ * price and transport terms in an approved PR: no online sale, no JSON-LD offer, no Merchant feed item, and
+ * a cart line saved before the change is never charged. Restoring the online sale means changing this test
+ * on purpose.
+ *
+ * Owner brief, later on 2026-12-21: the page SHOWS the owner's price as display-only content, in the
+ * enquiry-only price box (quoteOnlyPackagePrices.ts): "₹1,65,200 incl. GST", "₹1,40,000 base price +
+ * ₹25,200 GST (18%)", "Availability, dispatch date, transport and unloading are confirmed in your written
+ * quotation." No copy says the price comes only with the quotation any more. Call and WhatsApp stay; Add to
+ * Cart, Buy Now, checkout and a structured-data price stay off.
  */
 const ID = "29";
 const SKU = "POC-SC-KRMG";
@@ -35,6 +50,12 @@ const ONLINE_SALE =
   /buy online|bought online|sold online at|price shown|price includes|amount shown|add (?:it )?to (?:the |your )?cart|pay (?:the full price )?online|paid in full online|at checkout|checkout line/i;
 /** The old online price in any form: ₹59,000 / 59000 (incl. GST) or ₹50,000 / 50000 (before GST). */
 const OLD_PRICE = /59,?000|50,?000/;
+/** The owner's price, as the page shows it (owner brief, 2026-12-21). */
+const SHOWN = { inclGst: "₹1,65,200", base: "₹1,40,000", gst: "₹25,200" };
+const SHOWN_NOTE = "Availability, dispatch date, transport and unloading are confirmed in your written quotation.";
+/** Copy that says the price itself is only available by quotation, which is no longer true. */
+const PRICE_BY_QUOTATION =
+  /\bprice(?:,|\sis|\sand)[^.]*(?:confirmed in|by|on) (?:your )?(?:written )?quotation|priced per requirement|contact us for pricing/i;
 
 describe("Used 20 ft As-Is container (POC-SC-KRMG) is enquiry-only", () => {
   it("keeps its static commerce identity, SKU and URL", () => {
@@ -73,6 +94,8 @@ describe("Used 20 ft As-Is container (POC-SC-KRMG) is enquiry-only", () => {
     }) as Record<string, unknown>;
     expect(ld.offers).toBeUndefined();
     expect(JSON.stringify(ld)).not.toMatch(/"price"|"availability"|59000|50000/);
+    // The display-only price stays out of the structured data too, in any form.
+    expect(JSON.stringify(ld)).not.toMatch(/₹|165200|140000|25200|1,65,200|1,40,000/);
   });
 
   it("a cart line saved before the change is never charged, and the rest of the order stays payable once it is removed", () => {
@@ -102,13 +125,59 @@ describe("Used 20 ft As-Is container (POC-SC-KRMG) is enquiry-only", () => {
     expect(refuse).toBeLessThan(route.indexOf("fetch(RAZORPAY_ORDERS_URL"));
   });
 
-  it("tells the buyer the price, transport and unloading are quoted, and shows no price", () => {
-    expect(krmg.specifications.find((s) => s.label === "Price")?.value).toBe(QUOTED);
-    expect(krmg.specifications.find((s) => s.label === "Dispatch Time")?.value).toBe(QUOTED);
-    expect(krmg.features).toContain("Enquiry only: the price is confirmed in your written quotation");
-    expect(krmg.description).toContain("It is not sold online");
-    expect(listingText).not.toContain("₹");
+  it("shows the owner's price as display-only content: ₹1,65,200 incl. GST, ₹1,40,000 + ₹25,200 GST (18%)", () => {
+    const shown = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
+    expect(shown).toBeDefined();
+    expect(shown.basePrice).toBe(140_000);
+    expect(sellPrice(shown.basePrice)).toBe(165_200);
+    expect(gstAmount(shown.basePrice)).toBe(25_200);
+    // The three lines of the price box, exactly as the owner wrote them.
+    expect(`${packagePriceInclGst(shown)} ${PACKAGE_PRICE_INCL_GST_SHORT}`).toBe(`${SHOWN.inclGst} incl. GST`);
+    expect(shown.gstBreakdown).toBe(true);
+    expect(packagePriceGstBreakdown(shown)).toBe(`${SHOWN.base} base price + ${SHOWN.gst} GST (18%)`);
+    expect(packagePriceNote(shown)).toBe(SHOWN_NOTE);
+    expect(shown.label).toBeUndefined();
+    // Display only: were the SKU ever sold online, the box would give way to that one fixed price.
+    expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
+  });
+
+  it("repeats that price word for word in its Price row, and nowhere else in the listing names another ₹ amount", () => {
+    const shown = quoteOnlyPackagePrice(SKU, false)!;
+    expect(krmg.specifications.find((s) => s.label === "Price")?.value).toBe(
+      `${packagePriceInclGst(shown)} ${PACKAGE_PRICE_INCL_GST_SHORT}: ${packagePriceGstBreakdown(shown)}`,
+    );
+    const amounts = listingText.match(/₹[\d,]+/g) ?? [];
+    expect(new Set(amounts)).toEqual(new Set([SHOWN.inclGst, SHOWN.base, SHOWN.gst]));
     expect(listingText).not.toMatch(OLD_PRICE);
+    expect(content).not.toMatch(/₹|59,?000|50,?000/);
+  });
+
+  it("no longer says the price comes only with the quotation; availability, dispatch, transport and unloading still do", () => {
+    expect(krmg.specifications.find((s) => s.label === "Dispatch Time")?.value).toBe(QUOTED);
+    expect(krmg.features).toContain("Enquiry only, not sold online: availability is confirmed in your written quotation");
+    expect(krmg.description).toContain("It is not sold online");
+    expect(content).toContain("availability, the dispatch date, transport to your site");
+    expect(listingText).not.toMatch(PRICE_BY_QUOTATION);
+    expect(content).not.toMatch(PRICE_BY_QUOTATION);
+    expect(getProductSEO(ID, krmg.name).description).not.toMatch(PRICE_BY_QUOTATION);
+    expect(String(buildProductPageMetadata(krmg, PATH).description)).not.toMatch(PRICE_BY_QUOTATION);
+  });
+
+  it("keeps the Call and WhatsApp enquiry buttons and no Buy Now", () => {
+    expect(content).toContain("tel:${primaryPhone.e164}");
+    expect(content).toContain("COMPANY.whatsapp.url");
+    // BuyNowCTA renders nothing for a SKU that is not purchasable (checked above).
+    expect(content).toContain('<BuyNowCTA productId="29" />');
+  });
+
+  it("if the online sale is ever restored, it charges the price the page shows, never another", () => {
+    const c = getCommerce(ID)!;
+    const shown = quoteOnlyPackagePrice(SKU, false)!;
+    expect(c.priceConfirmed === true && c.basePrice !== shown.basePrice).toBe(false);
+  });
+
+  it("changes only this page: the listing card still shows no price", () => {
+    expect(enquiryCardPrice(ID)).toBeUndefined();
   });
 
   it("offers no online sale in the listing, the page copy, the meta description or a What's-included section", () => {
