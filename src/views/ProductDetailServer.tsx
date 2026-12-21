@@ -128,6 +128,7 @@ import { PortableBakeryOutletCabinContent } from "@/components/products/Portable
 import { PortableSchoolLibraryContent } from "@/components/products/PortableSchoolLibraryContent";
 import { PortableCctvMonitoringRoomCabinContent } from "@/components/products/PortableCctvMonitoringRoomCabinContent";
 import { PortableMobileRepairShopCabinContent } from "@/components/products/PortableMobileRepairShopCabinContent";
+import { PortableComputerLabContent } from "@/components/products/PortableComputerLabContent";
 import { PortableTicketCounterCabinContent } from "@/components/products/PortableTicketCounterCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -1112,6 +1113,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "portable-cctv-monitoring-room-cabin" && <div className="mt-16"><PortableCctvMonitoringRoomCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "portable-mobile-repair-shop-cabin" && <div className="mt-16"><PortableMobileRepairShopCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
+          {slug === "portable-computer-lab" && <div className="mt-16"><PortableComputerLabContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "portable-ticket-counter-cabin" && <div className="mt-16"><PortableTicketCounterCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
