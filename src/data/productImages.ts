@@ -223,6 +223,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "74": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
   "POC-PCL-4012": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
   "portable-computer-lab": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
+  // Portable Maintenance Workshop — the front three-quarter view with the double doors open (owner,
+  // 2026-12-19: "All 4: order 2, 4, 3, 1"). Must stay identical to products.ts images[0] so the card, the
+  // product page and the OG image all show the same primary view. Never fed.
+  "69": "/images/products/portable-maintenance-workshop/portable-maintenance-workshop-three-quarter.webp",
+  "POC-PMW-4012": "/images/products/portable-maintenance-workshop/portable-maintenance-workshop-three-quarter.webp",
+  "portable-maintenance-workshop": "/images/products/portable-maintenance-workshop/portable-maintenance-workshop-three-quarter.webp",
   // Electrical Control Room Cabin — the front three-quarter view, first in the owner's chosen order
   // (2026-12-19: "All 5: order 2, 3, 4, 5, 1"). Must stay identical to products.ts images[0] so the card,
   // the product page and the OG image all show the same primary view. Never fed.
