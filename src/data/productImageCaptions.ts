@@ -464,6 +464,22 @@ export const productImageAltText: Record<string, string> = {
     "Front of the portable school library with three grilled sliding windows and a steel entrance door with two steps",
   "portable-school-library-back.webp":
     "Plain back wall of the portable school library on steel feet and concrete pads",
+  // Portable CCTV Monitoring Room Cabin (id 68, POC-CMR-2010): the owner's four views (2026-12-19), in the
+  // order the owner chose (2, 3, 4, 1). The copy asks to "match the alt text to the selected images": the
+  // exterior alt is the copy's with one wide sliding window in place of the "small windows" (the owner
+  // chose to match the pictures); the interior alt is the copy's console alt, word for word, plus the rack
+  // the picture shows beside the desk; the front and back views, which the copy does not list, name only
+  // what each shows. The copy's equipment-bay and floor-plan views were not supplied. Nothing is written
+  // on or under any single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and
+  // have no CARD_IMAGE_DISCLOSURE entry.
+  "portable-cctv-monitoring-room-cabin-three-quarter.webp":
+    "20 × 10 ft portable CCTV monitoring room cabin with a steel entrance door and a wide sliding window",
+  "portable-cctv-monitoring-room-cabin-interior.webp":
+    "Two-seat operator console facing the monitor wall inside the CCTV monitoring cabin, with the equipment rack beside it",
+  "portable-cctv-monitoring-room-cabin-front.webp":
+    "Front of the CCTV monitoring room cabin with a wide sliding window and a steel door with a viewing port",
+  "portable-cctv-monitoring-room-cabin-rear.webp":
+    "Window-free back wall of the CCTV monitoring room cabin",
   // Portable Computer Lab (id 74, POC-PCL-4012): the gallery, in the order the owner chose ("All 4: order 2,
   // 4, 1, 3", 2026-12-19). No original of these views is on record, so the files are served exactly as the
   // owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
@@ -798,6 +814,13 @@ export const productGalleryNotes: Record<string, string> = {
   // the note names the books only.
   "portable-school-library":
     "The books shown are not part of the standard price. The children’s corner and issue counter at the entrance end are not in view.",
+  // Portable CCTV Monitoring Room Cabin (id 68): the views show monitors, computers, an equipment rack, an
+  // installed split air conditioner (indoor and outdoor units), a dome camera above the door, operator
+  // chairs and steel entrance steps. The copy says the integrator supplies the screens, recorders, rack,
+  // UPS and AC (the rack and AC can be quoted as options), so the owner chose this one included-items note
+  // (2026-12-19): a what-is-included fact, not an image label.
+  "portable-cctv-monitoring-room-cabin":
+    "The monitors, computers, equipment rack, split AC, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.",
   // Portable Computer Lab (id 74): the views show computers, chairs, a cupboard and AC units, which the copy
   // leaves out of the base price. Owner, 2026-12-19 ("Match the pictures", with one note): this one
   // sentence, a what-is-included fact, not an image label.
@@ -893,6 +916,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 2.5:1; "cover" would trim the cabin's ends and the shelving in the 4:3
   // frame.
   "portable-school-library": "contain",
+  // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-cctv-monitoring-room-cabin": "contain",
   // The owner's four views are all 3:1; "cover" would cut off both ends of the 40 ft walls in the 4:3 frame.
   "portable-computer-lab": "contain",
 };
