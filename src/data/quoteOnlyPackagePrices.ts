@@ -227,6 +227,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, lifting, placement and the plinth or steel stand are quoted separately.",
   },
   /*
+   * Prefabricated Classroom (id 73). Owner's page copy, 2026-12-19: one 30 × 20 ft classroom building
+   * planned for up to 40 students, enquiry-only with "Request a Site Quote" and kept out of the Merchant
+   * feed, with "₹4,82,620 including GST as the single customer-facing price". `covers` and
+   * `quotedSeparately` are the copy's "Delivery and site quotation" sentences, for the one door and the
+   * teaching board the pictures show (owner, "Match the pictures"). Only the GST-inclusive figure is
+   * published: the owner's tax breakdown and price comparison stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹4,82,620 including 18% GST exactly.
+   */
+  "POC-PCR-3020": {
+    label: "Base price",
+    basePrice: 409_000,
+    covers:
+      "The base price covers the classroom building and listed fit-out ex-works from our Bangalore yard, including the teaching board, storage shelf, windows, door, fans, lights and wiring. Desks, benches, projector and AC can be supplied by you or quoted as options.",
+    quotedSeparately:
+      "The customer prepares the plinth to the agreed drawing. Transport and on-site assembly are quoted separately for your location.",
+  },
+  /*
    * Portable School Library (id 75). Owner's page copy, 2026-12-19: one 30 × 12 ft fitted library with
    * shelving, reading tables, a librarian's desk and counter and a children's corner, enquiry-only with
    * "Request a Site Quote" and kept out of the Merchant feed. The owner approved showing the base price the
