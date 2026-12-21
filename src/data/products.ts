@@ -3796,6 +3796,111 @@ export const products: Product[] = [
   },
   {
     /*
+     * PORTABLE MAINTENANCE WORKSHOP (owner's page copy and images, 2026-12-19). A 40 × 12 ft (480 sq ft)
+     * prefabricated workshop for equipment servicing, mechanical repairs and routine maintenance: an
+     * equipment bay behind wide double steel doors with a chequer-plate ramp, two workbenches with vices, a
+     * spare parts bay with open shelving, a supervisor's area and a designated welding corner. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy named a 10 ft-wide roller shutter, a
+     * mesh-enclosed parts store, high-level windows and steel-top benches; the pictures show hinged double
+     * steel doors with a ramp, open shelving with bins, two sliding windows with security grilles and
+     * hardwood-top benches on steel frames. The owner chose "Match pictures: double doors" and "Match the
+     * pictures", so the name, layout and specifications follow the pictures, and the roller shutter and the
+     * mesh enclosure are options. The copy's other fittings (runway beam, supervisor's desk, welding corner,
+     * exhaust fans, compressed air) stay as listed, although the pictures do not show them.
+     * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts), as the copy says. Id 69 and the SKU are the ones the copy sets (68 is the
+     * CCTV Monitoring Room Cabin, on its own branch). Appended last, so every existing product keeps its
+     * position in the array.
+     */
+    id: "69",
+    sku: "POC-PMW-4012",
+    name: "Portable Maintenance Workshop, 40 × 12 ft, Double Doors",
+    slug: "portable-maintenance-workshop",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The copy's first two introduction paragraphs, matched to the pictures (owner, 2026-12-19): the page's
+    // introduction beside the gallery. The third paragraph opens the page's own copy below the gallery.
+    description:
+      "A purpose-built, prefabricated maintenance workshop designed for industrial facilities, construction projects, mining operations and infrastructure sites. This 480 sq ft workshop provides a dedicated enclosed workspace for equipment servicing, mechanical repairs and routine maintenance. Wide double steel doors with a chequer-plate ramp allow suitable machinery and components to be brought inside, while two heavy-duty workbenches with vices provide organised working areas for maintenance personnel.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 40 × 12 ft portable maintenance workshop with wide double steel doors and a ramp, two workbenches with vices, an open-shelved parts bay, a supervisor’s area and a welding corner. Supplied on enquiry.",
+    // The copy's technical specification table, row for row, matched to the pictures (owner, 2026-12-19):
+    // "Main Entrance" replaces the copy's shutter rows, and the windows, workbenches and parts store follow
+    // the pictures. No price. "Dimensions" in the first label: the page's "Size:" line shows the first row
+    // whose label names dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "40 × 12 ft" },
+      { label: "Floor Area", value: "480 sq ft" },
+      { label: "External Height", value: "10 ft 6 in" },
+      { label: "Internal Clear Height", value: "Approx. 9 ft 6 in" },
+      { label: "Structure", value: "Heavy-duty MS tubular steel frame with stiffened chassis" },
+      { label: "Paint Finish", value: "Primer and enamel finish" },
+      { label: "Wall Insulation", value: "50 mm PUF sandwich panels" },
+      { label: "Roof Insulation", value: "50 mm PUF sandwich panels" },
+      { label: "Internal Wall Protection", value: "Steel sheet facing up to 5 ft in designated working areas" },
+      { label: "Flooring", value: "5 mm chequered steel plate" },
+      { label: "Proposed Floor Loading", value: "500 kg/m² UDL, subject to structural verification" },
+      { label: "Floor Upstand", value: "3 inches" },
+      {
+        label: "Main Entrance",
+        value: "Wide hinged double steel doors with a chequer-plate access ramp; opening width confirmed in the approved layout",
+      },
+      { label: "Personnel Access", value: "Separate personnel door" },
+      { label: "Windows", value: "Two sliding windows with security grilles" },
+      { label: "Lifting Beam", value: "Proposed 1-ton rated runway beam, subject to engineering and load testing" },
+      { label: "Workbenches", value: "2 nos., each 8 ft long and 34 in high, with hardwood tops on steel frames" },
+      { label: "Workbench Accessories", value: "Vices, drawer units, shadow boards and shelves" },
+      { label: "Spare Parts Store", value: "8 × 12 ft bay with heavy-duty open shelving" },
+      { label: "Storage Fittings", value: "Four-tier shelving and component bin rack" },
+      { label: "Supervisor Furniture", value: "Desk, chair, manuals shelf and PC bracket" },
+      { label: "Electrical Distribution", value: "Separate lighting and machine power boards" },
+      { label: "Power Outlets", value: "16 A and 32 A with suitable protection" },
+      { label: "Lighting", value: "LED lights, target 500 lux over workbenches" },
+      { label: "Ventilation", value: "2 exhaust fans" },
+      { label: "Compressed Air", value: "Pipework with 2 outlet provisions" },
+      { label: "Drainage", value: "Floor drain provision" },
+    ],
+    // The copy's key features, in order, matched to the pictures (owner, 2026-12-19).
+    features: [
+      "Heavy-duty MS steel structural frame",
+      "Wide hinged double steel doors with a chequer-plate access ramp",
+      "Two 8 ft hardwood-top workbenches on steel frames, with engineer’s vices",
+      "Spare parts bay with heavy-duty open shelving and component bins",
+      "Proposed 1-ton chain-block runway beam",
+      "5 mm chequered steel plate flooring",
+      "Separate lighting and machine power distribution boards",
+      "16 A and 32 A electrical outlet provisions",
+      "Compressed air pipework with two outlets",
+      "LED lighting and two exhaust fans",
+      "Floor drainage provision",
+      "Supervisor’s desk and documentation area",
+      "Eye-wash station and fire extinguisher mounting brackets",
+      "Dedicated oil-spill kit storage provision",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 4, 3, 1"): the
+    // front three-quarter view with the double doors open, the interior, the front straight on and the
+    // plain back wall. The copy also lists a parts-store view and a floor plan; neither was supplied. No
+    // original of these views is on record, so the files are served exactly as the owner dropped them,
+    // with no source claimed either way. No visible label or caption (owner rule, 2026-12-15); the alts
+    // describe only what each view shows (productImageCaptions.ts). The views show hand tools, tool boxes,
+    // a tool trolley and spare parts that the standard price does not include, so the gallery carries the
+    // one included-items note the owner chose (productGalleryNotes). The views are 3:1 and about 2:1, so
+    // the gallery shows every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-maintenance-workshop/portable-maintenance-workshop-three-quarter.webp",
+      "/images/products/portable-maintenance-workshop/portable-maintenance-workshop-interior.webp",
+      "/images/products/portable-maintenance-workshop/portable-maintenance-workshop-front.webp",
+      "/images/products/portable-maintenance-workshop/portable-maintenance-workshop-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * PORTABLE RETAIL SHOWROOM (owner's page copy and images, 2026-12-19). A 30 × 12 ft (360 sq ft)
      * glass-front showroom: a display floor behind a glazed frontage, a billing counter and a stock room,
      * for roadside product displays, vehicle displays beside a service yard, furniture or appliance
