@@ -413,6 +413,23 @@ export const productImageAltText: Record<string, string> = {
     "Plain back wall of the weighbridge operator cabin on concrete blocks beside the weighing platform",
   "weighbridge-operator-cabin-roof.webp":
     "Weighbridge operator cabin seen from above, with a lifting lug at each roof corner, beside the weighing platform",
+  // Prefabricated Classroom (id 73, POC-PCR-3020): the gallery, in the order the owner chose ("All 4: order
+  // 2, 3, 4, 1", 2026-12-19). No original of these views is on record, so the files are served exactly as
+  // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The copy's
+  // alts are matched to the pictures (owner, 2026-12-19: "Match the pictures"): one door with a vision
+  // panel, eight windows and a teaching board with the teacher's desk at floor level. The copy's separate
+  // teaching-wall and seating views are one interior view here, and its floor plan was not supplied; the
+  // alts name only what is visible, and never a photograph. What the price leaves out of the views is said
+  // once, in the gallery note (productGalleryNotes), not in these alts.
+  "prefabricated-classroom-front-corner.webp":
+    "30 × 20 ft prefabricated classroom with grilled windows and a steel door on its long side, two windows in the end wall and steps up to the entrance, on a paved school ground",
+  "prefabricated-classroom-interior.webp":
+    "Inside the prefabricated classroom, with a teaching board and teacher’s desk at the front and rows of desks and benches beneath ceiling fans, with windows along both sides",
+  "prefabricated-classroom-front.webp":
+    "Long side of the prefabricated classroom straight on, with three grilled sliding windows and a steel door with a vision panel at one end",
+  "prefabricated-classroom-back.webp":
+    "Back wall of the prefabricated classroom with three grilled sliding windows under a pitched roof with gutters and downpipes",
   // Portable Retail Showroom (id 65, POC-PRS-3012): the gallery, in the order the owner chose ("All 4:
   // order 1, 4, 3, 2", 2026-12-19). The copy's exterior alt is used for the front corner, word for word;
   // its display-area, counter-and-stock-room and floor-plan alts are not used, because those views were
@@ -727,6 +744,12 @@ export const productGalleryNotes: Record<string, string> = {
   // Owner, 2026-12-19 ("Add one note"): this one sentence, a what-is-included fact, not an image label.
   "weighbridge-operator-cabin":
     "The computer, weighing indicator and office chair shown are not part of the standard cabin price.",
+  // Prefabricated Classroom (id 73): the views show desks, benches and a teacher's desk and chair, which the
+  // copy says are supplied by the customer or quoted as options, and the plinth and entrance steps, which
+  // the customer prepares. Owner, 2026-12-19 ("Match the pictures"): this one sentence, a what-is-included
+  // fact, not an image label.
+  "prefabricated-classroom":
+    "The desks, benches and teacher’s furniture shown are not part of the standard price, and the plinth and entrance steps are built by the customer to the agreed drawing.",
   // Portable Retail Showroom (id 65): the views show stock on display, a computer and scanner on the
   // counter, plants and an entrance ramp (an option in the copy). Owner, 2026-12-19 ("Match the pictures'
   // fittings"): one note covering those, a what-is-included fact, not an image label.
@@ -814,6 +837,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   // Four of the owner's five views are 4:3 and the roof view is a little taller; "cover" would trim the
   // roof view's corners and lifting lugs in the 4:3 frame.
   "weighbridge-operator-cabin": "contain",
+  // Three of the owner's four views are 16:9 and one is 3:2; "cover" would trim the roof and the plinth in
+  // the 4:3 frame.
+  "prefabricated-classroom": "contain",
   // The owner's four views are 3:2 and 2:1; "cover" would trim the showroom's ends and the roof in the 4:3
   // frame.
   "portable-retail-showroom": "contain",
