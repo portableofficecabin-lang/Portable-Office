@@ -282,6 +282,25 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, crane placement and plinth work are quoted separately.",
   },
   /*
+   * Portable CCTV Monitoring Room Cabin (id 68). Owner's page copy, 2026-12-19: one 20 × 10 ft room with a
+   * two-seat console, monitor mounts, a rack bay, a UPS shelf and cable ducts, enquiry-only with "Request
+   * a Site Quote" and kept out of the Merchant feed. The copy's rule: display the GST-inclusive figure as
+   * the only customer-facing price and exclude the listing from the Merchant feed. `covers` and
+   * `quotedSeparately` are the copy's "Delivery and site quotation" paragraph, word for word. Only the
+   * GST-inclusive figure is published: the owner's tax breakdown, benchmark and price comparison stay
+   * internal, as the copy asks.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-CMR-2010": {
+    label: "Base price",
+    basePrice: 298_000,
+    covers:
+      "The base price covers the cabin, fitted console, monitor mounts, rack bay, UPS shelf, cable ducts and internal wiring ex-works from our Bangalore yard.",
+    quotedSeparately:
+      "Your integrator supplies the monitors, recorders, switches, rack, UPS and AC. The rack, UPS and AC can also be quoted as options. Transport, crane placement and plinth work are quoted for your location.",
+  },
+  /*
    * Portable Maintenance Workshop (id 69). Owner's page copy, 2026-12-19: one 40 × 12 ft fitted maintenance
    * workshop, enquiry-only with "Request a Quote" and kept out of the Merchant feed. The copy's publication
    * instructions set the one figure shown: "Display only one GST-inclusive price: ₹7,65,820". `covers`
