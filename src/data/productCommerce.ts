@@ -826,10 +826,25 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   // Aug 2026: purchasable on-site (owner confirmed each city's stored price when directing
   // sitewide Buy Now). Feed-blocked until one exact unit is defined per page: feeding six prices
   // for one item is exactly the conflicting-offer mismatch that gets a Merchant account suspended.
-  // POC-SC-KRMG's unit is defined (owner, 2026-12-03) but stays held until a verified photo of that unit
-  // is in its gallery (owner, 2026-12-15; merchantFeedPolicy.ts). The other five stay held.
+  // POC-SC-KRMG's unit is defined (owner, 2026-12-03). It is ENQUIRY-ONLY from 2026-12-21 (below) and stays
+  // held from the feed until a verified photo of that unit is in its gallery (owner, 2026-12-15;
+  // merchantFeedPolicy.ts). The other five stay held.
   {
-    id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * ENQUIRY-ONLY FROM 2026-12-21 (owner, with the protected-flow approval: "Make only the Used 20 ft As-Is
+     * container (POC-SC-KRMG) enquiry-only ... Remove its online purchase option"). basePrice 50000
+     * (₹59,000 incl. GST) is NOT the owner's price: on 2026-12-18 the owner gave "the price of this
+     * container is 1,40,000 and gst is extra and also the transportation". priceConfirmed is false, so
+     * isPurchasable() and feedEligible() both refuse this SKU: the page shows no price, Buy Now or Add to
+     * Cart, its JSON-LD carries no offer, and a cart line saved earlier is never charged (Cart, Checkout and
+     * the Razorpay order route all price through computeTotals, which refuses it; the buyer removes it and
+     * pays for the rest). It also stays in FEED_EXCLUSIONS (merchantFeedPolicy.ts).
+     *
+     * basePrice is unchanged only because nothing shows it while priceConfirmed is false. Never set
+     * priceConfirmed back to true with basePrice 50000: restore the sale only with the owner's confirmed
+     * price and transport terms, in its own approved PR (src/data/krmgEnquiryOnly.test.ts guards this).
+     */
+    id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: false, kind: "product", inStock: true,
     // Aug 2026 owner GMC correction: the six city SKUs were near-identical "Shipping Container
     // in <city>" listings at six prices — Google reads that as one product duplicated with
     // conflicting offers. Each is now a DISTINCT configuration (grade ascends with price);

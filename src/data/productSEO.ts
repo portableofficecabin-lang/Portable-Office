@@ -275,8 +275,9 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * unit, not the place. `title` mirrors productCommerce "29".feedTitle, which is what renders. */
   "29": {
     title: "Used 20 ft Shipping Container As-Is Grade | Portable Office Cabin",
-    description: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included. Corten steel unit for storage and offices.",
-    keywords: "used 20 ft shipping container, as-is grade shipping container, used shipping container for sale, 20 ft container for storage, buy used container online",
+    // 2026-12-21 owner: enquiry-only (productCommerce.ts), so no online sale and no price here.
+    description: "Used 20 ft shipping container in as-is grade: one Corten steel unit for storage and offices. Price, transport and unloading confirmed in your written quotation.",
+    keywords: "used 20 ft shipping container, as-is grade shipping container, used shipping container for sale, 20 ft container for storage, used shipping container price",
   },
   "30": {
     title: "Shipping Container in Krishnagiri | Portable Office Cabin",
