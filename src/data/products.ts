@@ -3592,6 +3592,92 @@ export const products: Product[] = [
   },
   {
     /*
+     * PORTABLE MOBILE REPAIR SHOP CABIN (owner's page copy and images, 2026-12-19). A 10 × 10 ft (100 sq ft)
+     * fitted phone repair cabin with an L-shaped repair bench, lockable handset storage and an accessory
+     * display behind a glass front, for first mobile phone repair outlets, service points beside electronics
+     * stores and repair-and-accessories outlets at malls, markets, tech parks and bus stands. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. MATCHED TO THE PICTURES (owner, "Match the
+     * pictures", 2026-12-19): the pictures show an L-shaped bench, a four-drawer pedestal, a hook rail for
+     * phone cases, a display window and glazed door under a bracketed canopy, two chequer-plate steps, a
+     * sliding side window, a wood-grain interior and a swivel chair, and none of the copy's customer service
+     * counter, slatwall with track lighting, roller shutter or white interior. Those three fittings became
+     * options, and the side window and steps the pictures show are standard. The copy files the cabin under
+     * "Commercial", which the site does not have: the owner chose Portable Cabins, in the Shops group of the
+     * portable cabin range (portableCabinRange.ts GROUP_BY_ID), beside the Portable Shop Cabin. Id 71 and SKU
+     * POC-MRS-1010 are the copy's. Ids 63 to 70 are other new pages, each on its own unmerged branch.
+     * Appended last, so every existing product keeps its position.
+     */
+    id: "71",
+    sku: "POC-MRS-1010",
+    name: "Portable Mobile Repair Shop Cabin, 10 × 10 ft",
+    slug: "portable-mobile-repair-shop-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures: lockable handset storage where the copy had a
+    // service counter, and the glazed door locking after hours where it had a roller shutter.
+    description:
+      "This 10 × 10 ft fitted cabin combines an accessory display, lockable handset storage and a dedicated phone repair bench. Customers can drop off handsets and browse accessories inside the glazed door while the technician works at the L-shaped bench. The glazed door locks after hours.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 10 × 10 ft portable mobile repair shop cabin with an L-shaped repair bench, lockable handset storage, an accessory display and a glass front. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures. No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "10 × 10 ft" },
+      { label: "Gross Footprint", value: "100 sq ft" },
+      { label: "Standard Layout", value: "One technician’s L-shaped repair bench, accessory display and lockable storage" },
+      { label: "Height", value: "9 ft external, approximately 8 ft internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a wood-grain interior finish" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
+      {
+        label: "Frontage",
+        value: "Aluminium-framed toughened-glass display window and full-height glazed door under a bracketed canopy, with two chequer-plate entrance steps",
+      },
+      { label: "Side Window", value: "Sliding aluminium window in the side wall" },
+      {
+        label: "Lighting and Power",
+        value: "4,000 K LED ceiling panel, fan, AC point, eight sockets, MCB board with RCD protection and a surge-protected bench strip",
+      },
+      { label: "Cabling Provision", value: "CCTV conduit at the front and POS conduit to the bench" },
+      {
+        label: "Options",
+        value: "Split AC, a glass-top service counter, a 7 ft slatwall with track lighting, a full-width roller shutter, a second technician’s chair, brand-colour cladding, a laptop bench extension or a 10 × 12 ft configuration",
+      },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "10 × 10 ft phone repair cabin with a 100 sq ft gross footprint",
+      "Toughened-glass display window and full-height glazed door under a bracketed canopy, with power provision for signage",
+      "L-shaped repair bench with an anti-static mat and earth point, an articulated lamp and a parts organiser",
+      "Socket on a dedicated circuit for a soldering station and a surge-protected bench strip",
+      "Lockable handset drawers under the bench and a four-drawer pedestal",
+      "Accessory hook rail for cases, chargers, cables and earphones",
+      "Sliding side window and two chequer-plate entrance steps",
+      "CCTV and POS conduit provision",
+    ],
+    // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 4, 3, 1"): the front
+    // corner, the interior, the front straight on and the back. The copy also lists a service-and-display
+    // view and a floor plan; neither was supplied. No original of these views is on record, so the files
+    // are served exactly as the owner dropped them, with no source claimed either way. No visible label or
+    // caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The
+    // views show tools, test equipment and phone cases that the standard price does not include, so the
+    // gallery carries the one included-items note the owner chose (productGalleryNotes). They are 4:3 and
+    // nearly square, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner.webp",
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-interior.webp",
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front.webp",
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * PORTABLE COMPUTER LAB (owner's page copy and images, 2026-12-19). A 40 × 12 ft (480 sq ft) fitted
      * computer lab for schools, colleges and skill centres: 20 workstation positions on two counter runs
      * along the long walls, a central aisle, separate power and data trunking, a teacher's station and a
