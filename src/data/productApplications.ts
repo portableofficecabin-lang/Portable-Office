@@ -102,6 +102,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // misdescribe a first aid room; this one is drawn from the copy's "Where it fits".
   "portable-first-aid-room-cabin": "First aid rooms for construction sites, factories, warehouses, quarries and plantations, and sick rooms for schools, hostels and event venues",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a salon; this one is drawn from the copy's "Where it fits".
+  "portable-salon-cabin": "First salons, neighbourhood grooming outlets, resort and club salons, and township services",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a glass-front showroom; this one is drawn from the copy's "Where it fits".
   "portable-retail-showroom": "Roadside showrooms for tiles and sanitaryware, two-wheeler and EV displays, furniture and appliance outlets, and site sales galleries",
 };
