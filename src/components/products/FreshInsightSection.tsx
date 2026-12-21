@@ -56,7 +56,11 @@ const INSIGHTS: Record<string, InsightContent> = {
         paragraphs: [
           "How long does this cabin last on a real site? The steel base frame is engineered for 10 to 12 relocations, and the floor and paint can be refurbished between projects.",
           "Can it be locked up for the monsoon and left vacant? Yes. Close the slider windows, leave the AC off, and we recommend placing a small bowl of silica gel inside. Reopen it in October and it is ready to use.",
-          "Will the unit pass a labour department inspection? The Executive 20ft, when used as a site office, meets the BOCW rest-shelter clauses for spaces below 200 sq ft. We can provide a build certificate for any site inspection.",
+          // Was: "…meets the BOCW rest-shelter clauses for spaces below 200 sq ft. We can provide a build
+          // certificate for any site inspection." Removed 2026-12-18 (owner: "Investigate the unsupported
+          // BOCW compliance wording and prepare a separate correction"). No record supports a BOCW
+          // compliance claim or a build certificate for this cabin (docs/claims/sitewide-claims-2026-11-26.md).
+          "Will the unit pass a labour department inspection? What an inspector checks depends on the site, the state and how the cabin is used, so we do not certify it against any particular Act. We can share the cabin's written specification for your inspector or safety officer to review.",
         ],
       },
     ],

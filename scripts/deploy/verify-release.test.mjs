@@ -41,7 +41,7 @@ const appRouterHtml = (id) =>
  *  layout's default title, noindex, no canonical. */
 const NOT_FOUND_HEAD =
   `<head><meta charSet="utf-8"/><meta name="robots" content="noindex"/>` +
-  `<title>Portable Office Cabin | India&#x27;s Leading Manufacturer</title>` +
+  `<title>${DEFAULT_TITLE.replace("'", "&#x27;")}</title>` +
   `<meta name="description" content="India&#x27;s leading manufacturer of portable office cabins"/></head>`;
 const SHA = "a835e86a552f92ac59be861bf116dd3e452083a9";
 const OTHER_SHA = "64dfddaf70ee64f02e805aa2970ad10b0a84019c";
@@ -222,7 +222,7 @@ async function fakeRelease({
   let botRequest = false; // set per request by the server below (responses are built synchronously)
   const head = (p) => {
     if (faults.notFoundHead === p || (botRequest && faults.botNotFoundHead === p)) return NOT_FOUND_HEAD;
-    const title = faults.defaultTitle === p ? "Portable Office Cabin | India&#x27;s Leading Manufacturer" : `Page ${p} | Portable Office Cabin`;
+    const title = faults.defaultTitle === p ? DEFAULT_TITLE.replace("'", "&#x27;") : `Page ${p} | Portable Office Cabin`;
     return (
       `<head><meta charSet="utf-8"/><title>${title}</title>` +
       (faults.noDescription === p ? "" : `<meta name="description" content="About ${p}"/>`) +

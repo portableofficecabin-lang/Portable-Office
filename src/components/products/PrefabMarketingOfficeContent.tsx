@@ -15,10 +15,10 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 // this component adds the owner's narrative: why prefab over containers, the assembly
 // story, the spec-from-the-customer's-chair section, configurations, relocation, buy vs
 // rent, the process and an FAQ with FAQPage JSON-LD.
-// PRICED (Aug 2026): ₹1,16,00,000 incl. GST via productCommerce.ts (basePrice
-// 9830508.47) — the template renders the figure and Buy Now/Add to Cart. This copy
-// carries NO ₹ figure of its own, so the commerce source of truth can never be
-// contradicted here.
+// ENQUIRY-ONLY (owner, 2026-12-18): the template shows the ₹1,16,00,000 listed price as
+// display-only content (quoteOnlyPackagePrices.ts) beside the enquiry buttons, with no Add
+// to Cart. This copy carries NO ₹ figure of its own, so that record can never be
+// contradicted here, and it no longer describes buying online or a fixed dispatch window.
 
 const CONTACT = {
   tel: "+919731897976",
@@ -36,7 +36,7 @@ export const PREFAB_MARKETING_OFFICE_FAQS: { question: string; answer: string }[
   {
     question: "How long does assembly take?",
     answer:
-      "On-site assembly time depends on the layout — a single hall or a full multi-room gallery — and on site readiness. Units bought online are dispatched within 7–10 working days; other specifications follow the timeline in your written quotation.",
+      "On-site assembly time depends on the layout — a single hall or a full multi-room gallery — and on site readiness. Your written quotation sets the fabrication, delivery and assembly timeline.",
   },
   {
     question: "Does it need a foundation?",
@@ -66,8 +66,8 @@ export const PREFAB_MARKETING_OFFICE_FAQS: { question: string; answer: string }[
   {
     question: "How does payment work?",
     answer:
-      // Online orders are paid in full at checkout (refund-policy §2); the advance applies only to a quoted layout.
-      "An online order is paid in full at checkout: the price on this page, the transport charge for your PIN code, and any optional charge you choose there. A layout built to your own plan is quoted separately — advance on order confirmation, balance against delivery and assembly milestones. Rentals are monthly against a refundable deposit.",
+      // Enquiry-only from 2026-12-18: no online checkout; the written quotation's terms apply.
+      "Your written quotation states the listed price, the transport, foundation and assembly charges for your site, and the payment terms — advance on order confirmation, balance against delivery and assembly milestones. Rentals are monthly against a refundable deposit.",
   },
 ];
 

@@ -27,11 +27,11 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { STANDALONE_SLEEPING_CABIN_FAQS } from "@/components/products/StandaloneSleepingCabinContent";
 
 /**
- * Standalone Workmen Sleeping Cabin (id 49, POC-SSC): the owner's page copy and images of 2026-12-15
+ * Portable Worker Sleeping Cabin (id 49, POC-SSC): the owner's page copy and images of 2026-12-15
  * (live since #478), replaced by the owner's copy of 2026-12-17.
  *
  * Owner decisions the page rests on:
- *   - a dedicated page, titled "Standalone Workmen Sleeping Cabin"; the Labour Hutments range is linked
+ *   - a dedicated page, titled "Portable Worker Sleeping Cabin"; the Labour Hutments range is linked
  *     once for larger crews; the URL is unchanged;
  *   - enquiry-only: "Request a Site Quote" (no cart, no JSON-LD offer, no feed item);
  *   - both sizes are furnished packages, one approved GST-inclusive price per size (2026-12-17, "Approve
@@ -85,12 +85,12 @@ const prose = (src: string) =>
     .replace(/\{" "\}/g, " ")
     .replace(/\s+/g, " ");
 
-describe("Standalone Workmen Sleeping Cabin (POC-SSC): a dedicated, enquiry-only page", () => {
+describe("Portable Worker Sleeping Cabin (POC-SSC): a dedicated, enquiry-only page", () => {
   it("is its own catalogue product with a stable identity and URL", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
       sku: SKU,
-      name: "Standalone Workmen Sleeping Cabin",
+      name: "Portable Worker Sleeping Cabin",
       category: "portable-cabins",
     });
     // The slug is unchanged since #478, so the live URL stays.
@@ -122,11 +122,11 @@ describe("Standalone Workmen Sleeping Cabin (POC-SSC): a dedicated, enquiry-only
   it("uses the owner's page title as its one H1, a <title> that matches the commerce title, and the owner's introduction", () => {
     const c = getCommerce(ID)!;
     const seo = getProductSEO(ID, product.name);
-    expect(c.h1Title).toBe("Standalone Workmen Sleeping Cabin");
+    expect(c.h1Title).toBe("Portable Worker Sleeping Cabin");
     expect(seo.h1).toBe(c.h1Title);
     // The rendered <title> is the commerce title: no brand suffix, within the site inventory's 65 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("Standalone Workmen Sleeping Cabin: 20 × 10 ft and 30 × 10 ft");
+    expect(seo.title).toBe("Portable Worker Sleeping Cabin, 20 × 10 & 30 × 10 ft");
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(product.description).toBe(INTRO);
     expect(seo.description).toBe(INTRO);
@@ -136,7 +136,7 @@ describe("Standalone Workmen Sleeping Cabin (POC-SSC): a dedicated, enquiry-only
 
   it("claims only its own search intent (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
-    expect(seo.keywords.split(",")[0].trim()).toBe("standalone sleeping cabin");
+    expect(seo.keywords.split(",")[0].trim()).toBe("portable worker sleeping cabin");
     expect(seo.keywords).not.toMatch(/bunk\s*house|hutment|workmen accommodation|labour colony|labor colony|dining/i);
     // No other product page targets "sleeping cabin".
     for (const p of products.filter((x) => x.id !== ID)) {
@@ -167,7 +167,7 @@ describe("Standalone Workmen Sleeping Cabin (POC-SSC): a dedicated, enquiry-only
   });
 });
 
-describe("Standalone Workmen Sleeping Cabin: the owner's furnished sizes and approved prices (display only)", () => {
+describe("Portable Worker Sleeping Cabin: the owner's furnished sizes and approved prices (display only)", () => {
   it("lists both sizes with the owner's figures and the approved GST-inclusive furnished prices", () => {
     expect(isSingleStorey(priceOptions)).toBe(true);
     expect(
@@ -226,12 +226,12 @@ describe("Standalone Workmen Sleeping Cabin: the owner's furnished sizes and app
     expect({ group: model.group, price: model.price, name: model.name }).toEqual({
       group: "worker-accommodation",
       price: null,
-      name: "Standalone Workmen Sleeping Cabin",
+      name: "Portable Worker Sleeping Cabin",
     });
   });
 });
 
-describe("Standalone Workmen Sleeping Cabin: the size selector", () => {
+describe("Portable Worker Sleeping Cabin: the size selector", () => {
   it("offers the two sizes in the owner's order, each with its dimensions, floor area, sleeps, furnishings and price", () => {
     expect(
       sizes.map(({ id, label, footprint, floors, totalArea, areaPerFloor, sleeps, furnishings, layoutSummary, price }) => ({
@@ -288,7 +288,7 @@ describe("Standalone Workmen Sleeping Cabin: the size selector", () => {
   });
 
   it("shows the selected size's sleeps and furnishings after its floor area, the owner's price label, and sends the size with the enquiry", () => {
-    const single = selectorSource.slice(selectorSource.indexOf("A single-storey size (Prefab Workmen Dining Hall)"));
+    const single = selectorSource.slice(selectorSource.indexOf("A single-storey size (Portable Canteen Cabin for Workers)"));
     expect(single).toMatch(/<dt[^>]*>Sleeps<\/dt>\s*<dd[^>]*>\s*\{selected\.sleeps\}\s*<\/dd>/);
     expect(single).toMatch(/<dt[^>]*>Furnishings included<\/dt>\s*<dd[^>]*>\s*<ul[^>]*>\s*\{selected\.furnishings\.map/);
     expect(single.indexOf("Floor area")).toBeLessThan(single.indexOf("Sleeps"));
@@ -300,7 +300,7 @@ describe("Standalone Workmen Sleeping Cabin: the size selector", () => {
   });
 });
 
-describe("Standalone Workmen Sleeping Cabin: the owner's copy below the selector", () => {
+describe("Portable Worker Sleeping Cabin: the owner's copy below the selector", () => {
   const text = prose(content);
 
   it("keeps the owner's sections, word for word and in order", () => {
@@ -355,7 +355,7 @@ describe("Standalone Workmen Sleeping Cabin: the owner's copy below the selector
   });
 });
 
-describe("Standalone Workmen Sleeping Cabin: images", () => {
+describe("Portable Worker Sleeping Cabin: images", () => {
   const ALL = [...GALLERY_20X10, ...GALLERY_30X10];
 
   it("serves each view with the AI source type in its XMP", () => {

@@ -1,0 +1,102 @@
+PIN prefix,State,Main areas,Approx. road km from the Shoolagiri factory (estimate),Proposed band,Today's zone,Note
+403,Goa,Goa,600-660,D,4,
+500,Telangana,Hyderabad,600-650,D,3,
+501,Telangana,"Rangareddy, Vikarabad",600-680,D,3,
+502,Telangana,"Sangareddy, Medak",660-720,D,3,
+503,Telangana,"Nizamabad, Kamareddy",740-820,E,3,quoted per order
+504,Telangana,"Adilabad, Nirmal, Mancherial",820-950,E,3,quoted per order
+505,Telangana,"Karimnagar, Peddapalli, Siddipet",760-820,E,3,quoted per order
+506,Telangana,"Warangal, Jangaon",740-800,D,3,
+507,Telangana,"Khammam, Bhadradri",780-850,E,3,quoted per order
+508,Telangana,"Nalgonda, Suryapet",650-720,D,3,
+509,Telangana,"Mahabubnagar, Wanaparthy, Nagarkurnool",480-560,D,3,spans two bands; placed in the farther band
+515,Andhra Pradesh,"Anantapur, Hindupur",170-330,C,3,spans two bands; placed in the farther band
+516,Andhra Pradesh,Kadapa,300-380,C,3,spans two bands; placed in the farther band
+517,Andhra Pradesh,"Chittoor, Tirupati, Madanapalle",150-260,B,3,
+518,Andhra Pradesh,"Kurnool, Nandyal",400-480,C,3,
+520,Andhra Pradesh,Vijayawada city,700-730,D,3,
+521,Andhra Pradesh,Krishna district,680-760,D,3,
+522,Andhra Pradesh,Guntur,660-720,D,3,
+523,Andhra Pradesh,Prakasam (Ongole),540-600,D,3,
+524,Andhra Pradesh,Nellore,420-470,C,3,
+530,Andhra Pradesh,Visakhapatnam city,1000-1080,E,3,quoted per order
+531,Andhra Pradesh,"Anakapalli, Vizianagaram district",980-1100,E,3,quoted per order
+532,Andhra Pradesh,Srikakulam,1100-1200,E,3,quoted per order
+533,Andhra Pradesh and Puducherry,"East Godavari, Kakinada, Yanam",860-950,E,3,quoted per order
+534,Andhra Pradesh,"West Godavari, Eluru",760-830,E,3,quoted per order
+535,Andhra Pradesh,Vizianagaram,1050-1120,E,3,quoted per order
+560,Karnataka,Bengaluru city,40-90,A,1,
+561,Karnataka,"Chikkaballapur district (Gauribidanur, Bagepalli)",130-170,B,2,
+562,Karnataka,"Bengaluru Rural, Ramanagara, Hoskote, Anekal",40-130,A,1,
+563,Karnataka,"Kolar, KGF, Chikkaballapur, Chintamani",60-130,A,1,
+570,Karnataka,Mysuru city,200-220,B,2,
+571,Karnataka,"Mysuru, Mandya, Chamarajanagar and Kodagu districts",170-330,C,2,spans two bands; placed in the farther band
+572,Karnataka,Tumakuru,140-220,B,2,
+573,Karnataka,Hassan,230-300,B,2,
+574,Karnataka,"Dakshina Kannada (Puttur, Bantwal)",370-430,C,2,
+575,Karnataka,Mangaluru city,410-430,C,2,
+576,Karnataka,Udupi,430-480,C,2,
+577,Karnataka,"Shivamogga, Davanagere, Chitradurga, Chikkamagaluru",270-400,C,2,spans two bands; placed in the farther band
+580,Karnataka,Hubballi-Dharwad,470-500,C,2,
+581,Karnataka,"Uttara Kannada, Haveri",400-600,D,2,spans two bands; placed in the farther band
+582,Karnataka,"Gadag, Koppal",430-480,C,2,
+583,Karnataka,"Ballari, Vijayanagara",330-430,C,2,
+584,Karnataka,Raichur,450-520,D,2,spans two bands; placed in the farther band
+585,Karnataka,"Kalaburagi, Bidar, Yadgir",600-760,D,2,
+586,Karnataka,Vijayapura,560-620,D,2,
+587,Karnataka,Bagalkot,520-580,D,2,
+590,Karnataka,Belagavi city,560-600,D,2,
+591,Karnataka,"Belagavi district (Chikkodi, Gokak)",560-650,D,2,
+600,Tamil Nadu,Chennai city,260-290,B,2,
+601,Tamil Nadu,"Thiruvallur north (Ponneri, Gummidipoondi)",280-310,C,2,spans two bands; placed in the farther band
+602,Tamil Nadu,"Thiruvallur, Sriperumbudur",230-260,B,2,
+603,Tamil Nadu,"Chengalpattu, Kanchipuram south",260-300,B,2,
+604,Tamil Nadu,"Villupuram north, Tindivanam, Gingee",200-260,B,2,
+605,Tamil Nadu and Puducherry,"Villupuram, Puducherry",230-290,B,2,"Puducherry PINs here resolve to Zone 2 today, although Zone 3's description names Puducherry"
+606,Tamil Nadu,"Tiruvannamalai, Kallakurichi",150-230,B,2,
+607,Tamil Nadu,"Cuddalore, Neyveli",260-310,C,2,spans two bands; placed in the farther band
+608,Tamil Nadu,"Cuddalore south, Chidambaram",300-340,C,2,spans two bands; placed in the farther band
+609,Tamil Nadu and Puducherry,"Nagapattinam, Mayiladuthurai, Karaikal",350-400,C,2,
+610,Tamil Nadu,Thiruvarur,370-400,C,2,
+611,Tamil Nadu,Nagapattinam,380-400,C,2,
+612,Tamil Nadu,Kumbakonam,330-360,C,2,
+613,Tamil Nadu,Thanjavur,330-360,C,2,
+614,Tamil Nadu,"Pattukottai, Pudukkottai east",360-400,C,2,
+620,Tamil Nadu,Tiruchirappalli city,280-300,B,2,
+621,Tamil Nadu,"Tiruchirappalli district, Perambalur, Ariyalur",250-320,C,2,spans two bands; placed in the farther band
+622,Tamil Nadu,Pudukkottai,320-350,C,2,
+623,Tamil Nadu,"Ramanathapuram, Sivaganga",420-480,C,2,
+624,Tamil Nadu,Dindigul,290-350,C,2,spans two bands; placed in the farther band
+625,Tamil Nadu,"Madurai, Theni",360-420,C,2,
+626,Tamil Nadu,"Virudhunagar, Sivakasi",410-450,C,2,
+627,Tamil Nadu,"Tirunelveli, Tenkasi",500-560,D,2,spans two bands; placed in the farther band
+628,Tamil Nadu,Thoothukudi,500-560,D,2,spans two bands; placed in the farther band
+629,Tamil Nadu,Kanyakumari,600-650,D,2,
+630,Tamil Nadu,"Sivaganga, Karaikudi",360-400,C,2,
+631,Tamil Nadu,"Kanchipuram, Arakkonam, Tiruttani",190-250,B,2,
+632,Tamil Nadu,"Vellore, Ranipet, Arcot",130-170,B,2,
+635,Tamil Nadu,"Krishnagiri, Dharmapuri, Hosur, Tirupattur",0-110,A,1,
+636,Tamil Nadu,"Salem, Dharmapuri south",100-160,B,2,
+637,Tamil Nadu,"Namakkal, Rasipuram",170-210,B,2,
+638,Tamil Nadu,"Erode, Gobichettipalayam",210-270,B,2,
+639,Tamil Nadu,"Karur, Kulithalai",240-290,B,2,E1 delivery destination (Kulithalai taluk)
+641,Tamil Nadu,"Coimbatore, Tiruppur",300-340,C,2,spans two bands; placed in the farther band
+642,Tamil Nadu,"Pollachi, Udumalaipettai",340-380,C,2,
+643,Tamil Nadu,"Nilgiris (Ooty, Coonoor)",330-380,C,2,
+670,Kerala,Kannur,420-470,C,3,
+671,Kerala,Kasaragod,470-520,D,3,spans two bands; placed in the farther band
+673,Kerala and Puducherry,"Kozhikode, Wayanad, Mahe",330-420,C,3,
+676,Kerala,Malappuram,400-440,C,3,
+678,Kerala,Palakkad,360-410,C,3,
+679,Kerala,"Ottapalam, Perinthalmanna",400-440,C,3,
+680,Kerala,Thrissur,430-470,C,3,
+682,Kerala,Kochi (Ernakulam),490-520,D,3,spans two bands; placed in the farther band
+683,Kerala,"Aluva, Perumbavoor",480-510,D,3,spans two bands; placed in the farther band
+685,Kerala,Idukki,480-560,D,3,spans two bands; placed in the farther band
+686,Kerala,Kottayam,530-570,D,3,
+688,Kerala,Alappuzha,550-580,D,3,
+689,Kerala,Pathanamthitta,570-600,D,3,
+690,Kerala,"Kollam north, Pathanamthitta south",590-630,D,3,
+691,Kerala,Kollam,610-640,D,3,
+695,Kerala,Thiruvananthapuram,640-690,D,3,
+all other prefixes,Rest of India,,over 800,E,4,quoted per order

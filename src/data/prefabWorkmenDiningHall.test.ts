@@ -23,7 +23,7 @@ import {
 } from "@/components/products/PrefabWorkmenDiningHallContent";
 
 /**
- * Prefab Workmen Dining Hall (id 52, POC-WDH): the owner's page copy and images, 2026-12-17.
+ * Portable Canteen Cabin for Workers (id 52, POC-WDH): the owner's page copy and images, 2026-12-17.
  *
  * What the page rests on, from the owner's copy:
  *   - two sizes, a 20 × 10 ft cabin and a 40 × 12 ft hall, as selectable options on one product page;
@@ -76,12 +76,12 @@ const prose = (src: string) =>
     .replace(/\{" "\}/g, " ")
     .replace(/\s+/g, " ");
 
-describe("Prefab Workmen Dining Hall (POC-WDH): a dedicated, enquiry-only page", () => {
+describe("Portable Canteen Cabin for Workers (POC-WDH): a dedicated, enquiry-only page", () => {
   it("is its own catalogue product with a stable identity and URL", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
       sku: SKU,
-      name: "Prefab Workmen Dining Hall",
+      name: "Portable Canteen Cabin for Workers",
       category: "portable-cabins",
     });
     expect(getProductDetailPath(product)).toBe(`/products/${SLUG}`);
@@ -113,11 +113,11 @@ describe("Prefab Workmen Dining Hall (POC-WDH): a dedicated, enquiry-only page",
   it("uses the owner's heading as its H1, a <title> that matches the commerce title, and the owner's introduction", () => {
     const c = getCommerce(ID)!;
     const seo = getProductSEO(ID, product.name);
-    expect(c.h1Title).toBe("Prefab Workmen Dining Hall");
+    expect(c.h1Title).toBe("Portable Canteen Cabin for Workers");
     expect(seo.h1).toBe(c.h1Title);
     // The rendered <title> is the commerce title: no brand suffix, within the site inventory's 65 characters.
     expect(c.feedTitle).toBe(seo.title);
-    expect(seo.title).toBe("Prefab Workmen Dining Hall: 20 × 10 ft and 40 × 12 ft");
+    expect(seo.title).toBe("Portable Canteen Cabin for Workers, 20 × 10 & 40 × 12 ft");
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(product.description).toBe(INTRO);
     expect(seo.description).toBe(INTRO);
@@ -125,8 +125,8 @@ describe("Prefab Workmen Dining Hall (POC-WDH): a dedicated, enquiry-only page",
 
   it("claims only its own search intent (no keyword cannibalisation)", () => {
     const seo = getProductSEO(ID, product.name);
-    expect(seo.keywords.split(",")[0].trim()).toBe("prefab workmen dining hall");
-    expect(seo.keywords).not.toMatch(/bunk\s*house|hutment|accommodation|labour colony|labor colony|sleeping|canteen|workforce/i);
+    expect(seo.keywords.split(",")[0].trim()).toBe("portable canteen cabin for workers");
+    expect(seo.keywords).not.toMatch(/bunk\s*house|hutment|accommodation|labour colony|labor colony|sleeping|workforce/i);
     // No other product page targets "dining hall" or "mess room".
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);
@@ -146,7 +146,7 @@ describe("Prefab Workmen Dining Hall (POC-WDH): a dedicated, enquiry-only page",
   });
 });
 
-describe("Prefab Workmen Dining Hall: the owner's size table and prices (display only)", () => {
+describe("Portable Canteen Cabin for Workers: the owner's size table and prices (display only)", () => {
   it("lists both sizes with the owner's floor areas, layouts and GST-inclusive base prices", () => {
     expect(isSingleStorey(priceOptions)).toBe(true);
     expect(
@@ -184,7 +184,7 @@ describe("Prefab Workmen Dining Hall: the owner's size table and prices (display
   });
 });
 
-describe("Prefab Workmen Dining Hall: the size selector", () => {
+describe("Portable Canteen Cabin for Workers: the size selector", () => {
   it("offers the two sizes in the owner's order, each with its dimensions, floor area, layout and price", () => {
     expect(
       sizes.map(({ id, label, footprint, floors, configuration, areaPerFloor, totalArea, layoutSummary, price }) => ({
@@ -242,7 +242,7 @@ describe("Prefab Workmen Dining Hall: the size selector", () => {
   it("shows a single-storey size's dimensions, floor area and layout, and sends the size with the enquiry", () => {
     // A size without a total area takes the single-storey branch; the G+1 rows stay as they were.
     expect(selectorSource).toContain("{selected.totalArea !== undefined ? (");
-    const single = selectorSource.slice(selectorSource.indexOf("A single-storey size (Prefab Workmen Dining Hall)"));
+    const single = selectorSource.slice(selectorSource.indexOf("A single-storey size (Portable Canteen Cabin for Workers)"));
     expect(single).toMatch(/<dt[^>]*>Dimensions<\/dt>\s*<dd[^>]*>\s*\{selected\.footprint\}\s*<\/dd>/);
     expect(single).toMatch(/<dt[^>]*>Floor area<\/dt>\s*<dd[^>]*>\s*\{selected\.areaPerFloor\}\s*<\/dd>/);
     expect(single).toMatch(/<dt[^>]*>Layout<\/dt>\s*<dd[^>]*>\s*\{selected\.layoutSummary\}\s*<\/dd>/);
@@ -265,7 +265,7 @@ describe("Prefab Workmen Dining Hall: the size selector", () => {
   });
 });
 
-describe("Prefab Workmen Dining Hall: the owner's copy below the selector", () => {
+describe("Portable Canteen Cabin for Workers: the owner's copy below the selector", () => {
   const text = prose(content);
 
   it("keeps the owner's sections, word for word and in order", () => {
@@ -321,7 +321,7 @@ describe("Prefab Workmen Dining Hall: the owner's copy below the selector", () =
   });
 });
 
-describe("Prefab Workmen Dining Hall: images", () => {
+describe("Portable Canteen Cabin for Workers: images", () => {
   it("shows the views whole in the 4:3 frame (16:9, 3:2 and 3:1 views)", () => {
     expect(getProductGalleryFit(SLUG)).toBe("contain");
     expect(selectorSource).toMatch(/<ProductGallery[\s\S]*?fit="contain"/);
@@ -367,7 +367,7 @@ describe("Prefab Workmen Dining Hall: images", () => {
     expect({ group: model.group, price: model.price, name: model.name }).toEqual({
       group: "worker-accommodation",
       price: null,
-      name: "Prefab Workmen Dining Hall",
+      name: "Portable Canteen Cabin for Workers",
     });
   });
 });

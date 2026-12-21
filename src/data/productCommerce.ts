@@ -771,11 +771,22 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // automated Merchant feed via FEED_IMAGE_POLICY until the per-SKU spec/image review passes.
     // size = the 40 ft × 65 ft compound the listed price buys (owner-supplied, 2026-08-16) —
     // NOT the generic size menu; the fixed price must name one exact configuration.
-    id: "43", sku: "POC-MO-CNTR", basePrice: 7118644, priceConfirmed: true, kind: "product", inStock: true,
+    //
+    // ENQUIRY-ONLY (owner, 2026-12-18: "Prepare a separate draft PR to convert Marketing Office and
+    // Prefab Marketing Office into enquiry-only listings"; also "Retain oversized, multi-module, G+1
+    // and G+2 products as enquiry-only until their complete delivery costs are confirmed"). The
+    // compound is several modules: delivery is several loads plus crane placement, which the flat
+    // per-order PIN-zone charge cannot cover (docs/merchant/marketing-office-delivery-risk-2026-12-18.md).
+    // priceConfirmed is false, so isPurchasable() and feedEligible() refuse this SKU: no Add to Cart,
+    // no JSON-LD offer, no Merchant feed item, and a stale cart line is refused by computeTotals.
+    // id, sku and basePrice are unchanged; the page shows the same ₹84,00,000 as display-only content
+    // (quoteOnlyPackagePrices.ts).
+    id: "43", sku: "POC-MO-CNTR", basePrice: 7118644, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Marketing Office",
     feedTitle: "Portable Marketing Office Container - Sales Gallery for Project Launches | Portable Office Cabin",
     size: "40 ft × 65 ft", material: "MS container modules, insulated PUF/rockwool panels", bestFor: "Project Sales Galleries & Launches",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Container Offices",
+    note: "Enquiry-only from 2026-12-18 (owner: multi-module buildings stay enquiry-only until complete delivery costs are confirmed). The listed price is display-only page content (quoteOnlyPackagePrices.ts); transport, crane placement and installation are quoted per site.",
   },
   {
     // PRODUCT CHILD of Marketing Office (id 43) — prefab building system, not a container.
@@ -786,11 +797,18 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // never leaks. Never "correct" the base — the customer price is the spec. size = the
     // 165 ft × 58 ft build the listed price buys. Purchasable on-site; kept OUT of the
     // automated Merchant feed via FEED_IMAGE_POLICY until the per-SKU spec/image review.
-    id: "44", sku: "POC-PMO-165", basePrice: 9830508.47, priceConfirmed: true, kind: "product", inStock: true,
+    //
+    // ENQUIRY-ONLY (owner, 2026-12-18; same instruction as id 43). A 165 ft × 58 ft knock-down
+    // building is several truck loads plus days of on-site assembly, none of which the flat
+    // per-order PIN-zone charge or the ₹15,000 installation line covers. priceConfirmed is false,
+    // so it is not purchasable and not fed. id, sku and basePrice (still the fractional base, see
+    // above) are unchanged; the page shows the same ₹1,16,00,000 as display-only content.
+    id: "44", sku: "POC-PMO-165", basePrice: 9830508.47, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Prefab Marketing Office",
     feedTitle: "Prefabricated Marketing Office Cabin - Sales Gallery Built to Plan | Portable Office Cabin",
     size: "165 ft × 58 ft", material: "Steel truss-roof frame, insulated PUF/rockwool sandwich panels", bestFor: "Township & Large-Launch Sales Galleries",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Container Offices",
+    note: "Enquiry-only from 2026-12-18 (owner: multi-module buildings stay enquiry-only until complete delivery costs are confirmed). The listed price is display-only page content (quoteOnlyPackagePrices.ts); transport, on-site assembly and foundations are quoted per site.",
   },
   {
     // Container Site Office — base ₹6,20,000 + 18% GST = ₹7,31,600 total (owner-supplied, 2026-07-29).
@@ -808,10 +826,25 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   // Aug 2026: purchasable on-site (owner confirmed each city's stored price when directing
   // sitewide Buy Now). Feed-blocked until one exact unit is defined per page: feeding six prices
   // for one item is exactly the conflicting-offer mismatch that gets a Merchant account suspended.
-  // POC-SC-KRMG's unit is defined (owner, 2026-12-03) but stays held until a verified photo of that unit
-  // is in its gallery (owner, 2026-12-15; merchantFeedPolicy.ts). The other five stay held.
+  // POC-SC-KRMG's unit is defined (owner, 2026-12-03). It is ENQUIRY-ONLY from 2026-12-21 (below) and stays
+  // held from the feed until a verified photo of that unit is in its gallery (owner, 2026-12-15;
+  // merchantFeedPolicy.ts). The other five stay held.
   {
-    id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: true, kind: "product", inStock: true,
+    /**
+     * ENQUIRY-ONLY FROM 2026-12-21 (owner, with the protected-flow approval: "Make only the Used 20 ft As-Is
+     * container (POC-SC-KRMG) enquiry-only ... Remove its online purchase option"). basePrice 50000
+     * (₹59,000 incl. GST) is NOT the owner's price: on 2026-12-18 the owner gave "the price of this
+     * container is 1,40,000 and gst is extra and also the transportation". priceConfirmed is false, so
+     * isPurchasable() and feedEligible() both refuse this SKU: the page shows no price, Buy Now or Add to
+     * Cart, its JSON-LD carries no offer, and a cart line saved earlier is never charged (Cart, Checkout and
+     * the Razorpay order route all price through computeTotals, which refuses it; the buyer removes it and
+     * pays for the rest). It also stays in FEED_EXCLUSIONS (merchantFeedPolicy.ts).
+     *
+     * basePrice is unchanged only because nothing shows it while priceConfirmed is false. Never set
+     * priceConfirmed back to true with basePrice 50000: restore the sale only with the owner's confirmed
+     * price and transport terms, in its own approved PR (src/data/krmgEnquiryOnly.test.ts guards this).
+     */
+    id: "29", sku: "POC-SC-KRMG", basePrice: 50000, priceConfirmed: false, kind: "product", inStock: true,
     // Aug 2026 owner GMC correction: the six city SKUs were near-identical "Shipping Container
     // in <city>" listings at six prices — Google reads that as one product duplicated with
     // conflicting offers. Each is now a DISTINCT configuration (grade ascends with price);
@@ -961,7 +994,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * feedEligible() are false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. basePrice is 0
      * so no figure here can ever be charged. The owner approved showing the two GST-inclusive base prices
      * (20 × 10 ft ₹1,69,920 and 30 × 10 ft ₹2,54,880) as page content only, in quoteOnlyPriceOptions.ts.
-     * Owner's copy of 2026-12-17: the page is the "Standalone Workmen Sleeping Cabin" and both sizes are
+     * Owner's copy of 2026-12-17: the page is the "Portable Worker Sleeping Cabin" and both sizes are
      * furnished packages; the owner approved one furnished price per size the same day (20 × 10 ft
      * ₹1,99,420 for six people, 30 × 10 ft ₹2,53,700 for eight), still page content only.
      * Selling online later needs one SKU per size, a freight check for both 10 ft-wide models and the
@@ -969,8 +1002,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * byte-identical to productSEO "49".title. No brand suffix, like the Container Cafe and Restaurant
      * (id 47): with it the title would run past the 65 characters the site inventory allows. */
     id: "49", sku: "POC-SSC", basePrice: 0, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "Standalone Workmen Sleeping Cabin",
-    feedTitle: "Standalone Workmen Sleeping Cabin: 20 × 10 ft and 30 × 10 ft",
+    h1Title: "Portable Worker Sleeping Cabin",
+    feedTitle: "Portable Worker Sleeping Cabin, 20 × 10 & 30 × 10 ft",
     size: "20 × 10 ft or 30 × 10 ft",
     material: "MS frame with insulated sandwich panels",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -991,8 +1024,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * byte-identical to productSEO "50".title; no brand suffix, within the 65 characters the site
      * inventory allows. */
     id: "50", sku: "POC-CWS", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "Compact Workforce Site",
-    feedTitle: "Compact Workforce Site: Sleeping Block, Dining and Washrooms",
+    h1Title: "Prefab Workers’ Camp Package",
+    feedTitle: "Prefab Workers’ Camp Package: Block, Canteen, Toilets",
     size: "60 × 24 ft G+1 sleeping block, 30 × 10 ft dining unit and 24 × 12 ft washroom unit",
     material: "Prefabricated buildings",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1040,8 +1073,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * byte-identical to productSEO "52".title; no brand suffix, within the 65 characters the site
      * inventory allows. Id 52: 51 is the 120 × 24 ft G+2 Labour Colony (#483). */
     id: "52", sku: "POC-WDH", basePrice: 0, priceConfirmed: false, kind: "product", inStock: true,
-    h1Title: "Prefab Workmen Dining Hall",
-    feedTitle: "Prefab Workmen Dining Hall: 20 × 10 ft and 40 × 12 ft",
+    h1Title: "Portable Canteen Cabin for Workers",
+    feedTitle: "Portable Canteen Cabin for Workers, 20 × 10 & 40 × 12 ft",
     size: "20 × 10 ft or 40 × 12 ft",
     material: "Mild steel frame with insulated sandwich panels",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1064,8 +1097,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * byte-identical to productSEO "53".title; no brand suffix, within the 65 characters the site
      * inventory allows. */
     id: "53", sku: "POC-PTSB-4010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "40 × 10 ft Prefab Toilet & Shower Block",
-    feedTitle: "40 × 10 ft Prefab Toilet & Shower Block for Men and Ladies",
+    h1Title: "Prefab Toilet & Bathroom Block for Labour Camps",
+    feedTitle: "Prefab Toilet & Bathroom Block, 40 × 10 ft, Men’s & Ladies’",
     size: "40 × 10 ft (400 sq ft)",
     material: "Prefabricated washroom block",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1087,8 +1120,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * approval. feedTitle is the page <title> (this SKU is never fed) and must stay byte-identical to
      * productSEO "54".title; no brand suffix, within the 65 characters the site inventory allows. */
     id: "54", sku: "POC-TCIC-2008", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "Tool Crib & Issue Counter Container",
-    feedTitle: "Tool Crib & Issue Counter Container: 20 × 8 ft Steel Tool Room",
+    h1Title: "Tool Store Container with Issue Counter",
+    feedTitle: "Tool Store Container, 20 × 8 ft, with Issue Counter",
     size: "20 × 8 ft (160 sq ft)",
     material: "New steel container",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1111,8 +1144,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * the page <title> (this SKU is never fed) and must stay byte-identical to productSEO "56".title; no
      * brand suffix, within the 65 characters the site inventory allows. */
     id: "56", sku: "POC-DRDC-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
-    h1Title: "Driver Rest & Dispatch Cabin",
-    feedTitle: "Driver Rest & Dispatch Cabin: 20 × 10 ft Insulated Waiting Room",
+    h1Title: "Driver Rest Room Cabin for Warehouses",
+    feedTitle: "Driver Rest Room Cabin, 20 × 10 ft, with Dispatch Counter",
     size: "20 × 10 ft (200 sq ft)",
     material: "Mild-steel frame with insulated sandwich panels",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
@@ -1242,6 +1275,274 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     googleProductCategory: CAT_CONSTRUCTION,
     productType: "Prefab Homes",
     note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price per unit is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading and placement, the foundation, site utility connections and upgrades are quoted per site.",
+  },
+  {
+    /* WEIGHBRIDGE OPERATOR CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy's publishing notes say ("Keep it enquiry-only
+     * and exclude it from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable()
+     * and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: the base price is ex-works, and transport,
+     * lifting, placement and the plinth or steel stand are quoted per site. basePrice is 0 so no figure
+     * here can ever be charged. The owner approved showing ONE GST-inclusive ex-works base price as page
+     * content only (quoteOnlyPackagePrices.ts). feedTitle is the owner's meta title, the page <title>
+     * (this SKU is never fed), and must stay byte-identical to productSEO "63".title; no brand suffix,
+     * within the 65 characters the site inventory allows. h1Title is the owner's H1, word for word. */
+    id: "63", sku: "POC-WOC-1008", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Weighbridge Operator Cabin, 10 × 8 ft",
+    feedTitle: "Weighbridge Operator Cabin, 10 × 8 ft, with Console Desk",
+    size: "10 × 8 ft (80 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Truck weighing operators",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); the weighbridge vendor supplies the indicator, PC, printer and UPS, and transport, lifting, placement and the plinth or steel stand are quoted per site.",
+  },
+  {
+    /* PREFABRICATED CLASSROOM (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site Quote"
+     * and kept out of the Merchant feed, as the copy's publishing notes say ("exclude the enquiry-only
+     * listing from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and
+     * feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: the base price is ex-works, the customer
+     * prepares the plinth, and transport and on-site assembly are quoted per site. basePrice is 0 so no
+     * figure here can ever be charged. The owner's copy shows ONE GST-inclusive ex-works base price as page
+     * content only (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and
+     * must stay byte-identical to productSEO "73".title; no brand suffix, within the 65 characters the site
+     * inventory allows. h1Title and feedTitle are the owner's H1 and meta title, as written. */
+    id: "73", sku: "POC-PCR-3020", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    feedTitle: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    size: "30 × 20 ft (600 sq ft)",
+    material: "Mild-steel portal frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "School classes",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); desks, benches, projector and AC are customer-supplied or quoted as options, the customer prepares the plinth, and transport and on-site assembly are quoted per site.",
+  },
+  {
+    /* PORTABLE BAKERY OUTLET CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy says ("exclude the enquiry-only listing from the
+     * Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: transport, crane placement, plinth work and the external water and drainage
+     * connections are quoted for the location. basePrice is 0 so no figure here can ever be charged. The
+     * owner's copy shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts).
+     * feedTitle is the owner's meta title, the page <title> (this SKU is never fed), and must stay
+     * byte-identical to productSEO "72".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title is the owner's H1, word for word. */
+    id: "72", sku: "POC-BKO-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    feedTitle: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Bakery and cake outlets",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); the chilled display unit, oven, coffee machine and AC are optional, and transport, crane placement, plinth work and the external water and drainage connections are quoted for the location.",
+  },
+  {
+    /* PORTABLE SCHOOL LIBRARY (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site Quote"
+     * and kept out of the Merchant feed, as the copy's publishing notes say ("exclude the enquiry-only
+     * listing from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and
+     * feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the Pan-India dispatch window and the shipping-terms
+     * modal) and the sheet-steel grade row: the base price is ex-works, and transport, crane placement and
+     * plinth work are quoted per site. basePrice is 0 so no figure here can ever be charged. The owner
+     * approved showing ONE GST-inclusive ex-works base price as page content only
+     * (quoteOnlyPackagePrices.ts). feedTitle is the owner's meta title, the page <title> (this SKU is never
+     * fed), and must stay byte-identical to productSEO "75".title; no brand suffix, within the 65 characters
+     * the site inventory allows. h1Title is the owner's H1, word for word (the copy gives both the same). */
+    id: "75", sku: "POC-PSL-3012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable School Library, 30 × 12 ft, Approx. 2,500 Books",
+    feedTitle: "Portable School Library, 30 × 12 ft, Approx. 2,500 Books",
+    size: "30 × 12 ft (360 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "School and community libraries",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); books, catalogue equipment, AC and dehumidification equipment are customer-supplied or quoted as options, and transport, crane placement and plinth work are quoted per site.",
+  },
+  {
+    /* PORTABLE CCTV MONITORING ROOM CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a
+     * Site Quote" and kept out of the Merchant feed, as the copy says ("exclude the enquiry-only listing
+     * from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and
+     * feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: transport, crane placement and plinth work are
+     * quoted for the customer's location. basePrice is 0 so no figure here can ever be charged. The
+     * owner's copy shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts).
+     * feedTitle is the owner's meta title, the page <title> (this SKU is never fed), and must stay
+     * byte-identical to productSEO "68".title; no brand suffix, within the 65 characters the site
+     * inventory allows. h1Title is the owner's H1, word for word. */
+    id: "68", sku: "POC-CMR-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft",
+    feedTitle: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft, Two Seats",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Site and plant CCTV rooms",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); the monitors, recorders, switches, rack, UPS and AC come from the customer’s integrator or are quoted as options, and transport, crane placement and plinth work are quoted for the customer’s location.",
+  },
+  {
+    /* PORTABLE MOBILE REPAIR SHOP CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy says ("exclude the enquiry-only listing from the
+     * Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: transport, lifting, placement and plinth work are quoted per site. basePrice is
+     * 0 so no figure here can ever be charged. The owner's copy shows ONE GST-inclusive base price as page
+     * content only (quoteOnlyPackagePrices.ts). SKU POC-MRS-1010 is the copy's; it shares no prefix with the
+     * fed Portable Shop Cabin (POC-PSC-1010). feedTitle is the owner's meta title, the page <title> (this SKU
+     * is never fed), and must stay byte-identical to productSEO "71".title; no brand suffix, within the 65
+     * characters the site inventory allows. h1Title is the owner's H1, word for word. */
+    id: "71", sku: "POC-MRS-1010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Mobile Repair Shop Cabin, 10 × 10 ft",
+    feedTitle: "Portable Mobile Repair Shop Cabin, 10 × 10 ft, Glass Front",
+    size: "10 × 10 ft (100 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Phone repair shops",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); tools, soldering equipment, the POS machine and split AC are customer-supplied or optional, and transport, lifting, placement and plinth work are quoted per site.",
+  },
+  {
+    /* PORTABLE COMPUTER LAB (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site Quote" and
+     * kept out of the Merchant feed, as the copy's publishing notes say ("exclude the enquiry-only listing
+     * from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and
+     * feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the dispatch window and the shipping-terms modal)
+     * and the sheet-steel grade row: the base price is ex-works, transport and site access for a 40 ft-long,
+     * 12 ft-wide unit are confirmed with the transporter before the order is accepted, and crane placement
+     * and plinth work are quoted per site. basePrice is 0 so no figure here can ever be charged. The owner
+     * approved showing ONE GST-inclusive ex-works base price as page content only
+     * (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "74".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title is the owner's H1. */
+    id: "74", sku: "POC-PCL-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    feedTitle: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    size: "40 × 12 ft (480 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Schools and colleges",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); computers, active network equipment, UPS, projector and AC units are customer-supplied or quoted separately, and freight, crane placement and plinth work are quoted per site.",
+  },
+  {
+    /* PORTABLE MAINTENANCE WORKSHOP (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Quote"
+     * and kept out of the Merchant feed, as the copy's publication instructions say ("Keep the product
+     * enquiry-only", "Do not enable Buy Now or Add to Cart", "Exclude from the Google Merchant feed").
+     * kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false: no Add to Cart,
+     * no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's fixed delivery
+     * promises (the dispatch window and the shipping-terms modal) and the sheet-steel grade row: freight for
+     * a 40 × 12 ft unit is confirmed with the transporter per route, and crane unloading, placement and the
+     * foundation are not included. basePrice is 0 so no figure here can ever be charged. The owner's copy
+     * shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts). feedTitle is the
+     * page <title> (this SKU is never fed) and must stay byte-identical to productSEO "69".title; no brand
+     * suffix, within the 65 characters the site inventory allows. h1Title is the owner's H1, matched to the
+     * pictures (owner, 2026-12-19: "Match pictures: double doors", not a roller shutter). */
+    id: "69", sku: "POC-PMW-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Maintenance Workshop, 40 × 12 ft, Double Doors",
+    feedTitle: "Portable Maintenance Workshop, 40 × 12 ft, Double Doors",
+    size: "40 × 12 ft (480 sq ft)",
+    material: "Heavy-duty MS steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Equipment servicing",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); machine tools, the compressor and the chain block are optional equipment, and transport, crane unloading, placement and the foundation are quoted per site.",
+  },
+  {
+    /* PORTABLE TICKET COUNTER CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy's publishing notes say ("exclude the
+     * enquiry-only listing from the Merchant feed"). kind "custom" and priceConfirmed false make
+     * isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item.
+     * "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: the base price is ex-works, and transport,
+     * placement and plinth work are quoted per site. basePrice is 0 so no figure here can ever be charged.
+     * The owner approved showing ONE GST-inclusive ex-works base price as page content only
+     * (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "70".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title and feedTitle are the owner's H1 and meta title without "Two Windows": the pictures
+     * show one service window, and the owner chose "Match the pictures" (2026-12-19). */
+    id: "70", sku: "POC-TCC-1008", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    feedTitle: "Portable Ticket Counter Cabin, 10 × 8 ft",
+    size: "10 × 8 ft (80 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Ticket and billing counters",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); POS equipment, split AC and signage artwork are customer-supplied or quoted as options, and transport, placement and plinth work are quoted per site.",
+  },
+  {
+    /* PORTABLE FIRST AID ROOM CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy says ("exclude the enquiry-only listing from the
+     * Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: transport, crane placement, plinth work and the external utility connections
+     * are quoted per site. basePrice is 0 so no figure here can ever be charged. The owner's copy shows ONE
+     * GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts). feedTitle is the owner's
+     * meta title, the page <title> (this SKU is never fed), and must stay byte-identical to productSEO
+     * "67".title; no brand suffix, within the 65 characters the site inventory allows. h1Title is the
+     * owner's H1, word for word. */
+    id: "67", sku: "POC-FAR-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable First Aid Room Cabin, 20 × 10 ft",
+    feedTitle: "Portable First Aid Room Cabin, 20 × 10 ft | Medical Room",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Site first aid rooms",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); medicines, consumables and the oxygen set are customer-supplied or separately quoted, the split AC and geyser are optional, and transport, crane placement, plinth work and the external utility connections are quoted per site.",
+  },
+  {
+    /* PORTABLE SALON CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site Quote" and
+     * kept out of the Merchant feed, as the copy says ("Keep the listing enquiry-only and outside the
+     * Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: freight, crane placement, plinth work and the external water, drainage and
+     * power connections are quoted per site. basePrice is 0 so no figure here can ever be charged. The
+     * owner's copy shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts).
+     * SKU POC-SLN-2010 (owner, 2026-12-19), not POC-PSC-2010: POC-PSC-1010 is the fed Portable Shop Cabin.
+     * feedTitle is the owner's meta title, the page <title> (this SKU is never fed), and must stay
+     * byte-identical to productSEO "66".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title is the owner's H1, word for word. */
+    id: "66", sku: "POC-SLN-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Salon Cabin, 20 × 10 ft, Two Styling Stations",
+    feedTitle: "Portable Salon Cabin, 20 × 10 ft, Two Styling Stations",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Salons and grooming outlets",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); salon chairs, the geyser and split AC units are optional, and freight, crane placement, plinth work and the external water, drainage and power connections are quoted per site.",
   },
   {
     /* PORTABLE TRAINING ROOM CABIN (owner's page copy, 2026-12-17; keyword-led name, title and lead keyword

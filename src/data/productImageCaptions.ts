@@ -196,7 +196,7 @@ export const productImageAltText: Record<string, string> = {
     "Sleeping area inside a prefab bunkhouse cabin, with double steel bunks along one wall, grilled sliding windows and doors along the other and a pitched panelled ceiling",
   "portable-cabin-40ft-bunkhouse-view-roof.webp":
     "Top-down view of a long prefab cabin's pitched roof in blue-grey profiled sheet, standing on a gravel yard",
-  // Standalone Workmen Sleeping Cabin (id 49, POC-SSC): the gallery, in the owner's order (2026-12-15). All
+  // Portable Worker Sleeping Cabin (id 49, POC-SSC): the gallery, in the owner's order (2026-12-15). All
   // three are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each
   // served file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked
   // for alt text and no visible caption, so they are not in CONCEPT_VIEW_IMAGES and have no
@@ -222,7 +222,7 @@ export const productImageAltText: Record<string, string> = {
     "Single-room sleeping cabin seen from one corner, with cream ribbed wall panels in a dark steel frame, four grilled sliding windows along the long side and an open steel door with a two-step steel stair in the end wall, standing on steel feet at a construction site",
   "standalone-sleeping-cabin-30x10-interior.webp":
     "Inside a long sleeping cabin: rows of two-tier steel bunks with mattresses along both long walls, eight grey steel lockers on the end wall, grilled sliding windows, LED tube lights and a grey floor",
-  // Compact Workforce Site (id 50, POC-CWS): the gallery, in the owner's numbering (2026-12-15). All three
+  // Prefab Workers’ Camp Package (id 50, POC-CWS): the gallery, in the owner's numbering (2026-12-15). All three
   // are AI-generated (ChatGPT gpt-image, signed C2PA in each original, created 2026-12-15); each served
   // file carries the IPTC digital source type "trainedAlgorithmicMedia" in its XMP. The owner asked for
   // no visible label and chose no gallery note ("All 3, no note"), so they are not in CONCEPT_VIEW_IMAGES
@@ -250,7 +250,7 @@ export const productImageAltText: Record<string, string> = {
     "Rear wall of a three-storey prefabricated block in white wall panels within a dark steel frame, with a row of grilled windows on each floor and an external steel staircase at each end",
   "labour-colony-120x24-g2-room.webp":
     "Sleeping room with two steel double bunks, folded blankets, a grilled sliding window, a grey steel locker and a tube light on the panelled ceiling",
-  // Prefab Workmen Dining Hall (id 52, POC-WDH): both sizes' views (owner, 2026-12-17). The four 20 × 10 ft
+  // Portable Canteen Cabin for Workers (id 52, POC-WDH): both sizes' views (owner, 2026-12-17). The four 20 × 10 ft
   // views (three exteriors added later the same day, then the interior) are AI-generated (ChatGPT
   // gpt-image, signed C2PA in each original, created 2026-12-17), and each served file carries the IPTC
   // digital source type "trainedAlgorithmicMedia" in its XMP. No original of
@@ -275,7 +275,7 @@ export const productImageAltText: Record<string, string> = {
     "Plain rear end wall of a small prefab dining cabin, with sage-green profiled-sheet panels in a dark steel frame under the roof overhang, on concrete blocks",
   "prefab-workmen-dining-hall-20x10-interior.webp":
     "Inside a small prefab dining cabin: two wood-finish tables with fixed benches along one wall, a stainless-steel counter at the far end, a wall-mounted steel handwash basin beside the door, grilled sliding windows and a ceiling fan",
-  // 40 × 10 ft Prefab Toilet & Shower Block (id 53, POC-PTSB-4010): the gallery, in the order the owner chose
+  // Prefab Toilet & Bathroom Block for Labour Camps (id 53, POC-PTSB-4010): the gallery, in the order the owner chose
   // ("Use all 3", 2026-12-17). All three are AI-generated (ChatGPT gpt-image, signed C2PA in each original,
   // created 2026-12-17); each served file carries the IPTC digital source type "trainedAlgorithmicMedia" in
   // its XMP. No visible label, caption or gallery note (owner rule, 2026-12-15), so they are not in
@@ -288,7 +288,7 @@ export const productImageAltText: Record<string, string> = {
     "Inside the men’s section of a prefab washroom block: two washbasins with mirrors and urinals with privacy screens along one wall, a row of enclosed cubicles with doors along the other, a shower cubicle at the far end, high-level louvres and floor drains",
   "prefab-toilet-shower-block-roof.webp":
     "Overhead view of a long prefab washroom block's profiled-sheet roof, with a covered entrance canopy and steel steps at each end, on a gravel yard beside a fence",
-  // Tool Crib & Issue Counter Container (id 54, POC-TCIC-2008): the gallery, in the order the owner chose
+  // Tool Store Container with Issue Counter (id 54, POC-TCIC-2008): the gallery, in the order the owner chose
   // ("All 4: order 2, 3, 4, 1", 2026-12-17). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
   // or logo. They are design visualisations made from the owner's image brief, identified as such in the
@@ -306,7 +306,7 @@ export const productImageAltText: Record<string, string> = {
     "Design visualisation of a grey corrugated steel container roof from overhead, with a steel counter projecting along one long side, on a concrete pad in a gravel yard",
   "tool-crib-issue-counter-container-back.webp":
     "Design visualisation of the plain corrugated long wall of a grey steel container with no openings, standing on concrete blocks in a gravel yard",
-  // Driver Rest & Dispatch Cabin (id 56, POC-DRDC-2010): the gallery, in the order the owner chose ("All
+  // Driver Rest Room Cabin for Warehouses (id 56, POC-DRDC-2010): the gallery, in the order the owner chose ("All
   // 3: order 3, 1, 2", 2026-12-17). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label, caption or
   // gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
@@ -393,6 +393,196 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Weighbridge Operator Cabin (id 63, POC-WOC-1008): the gallery, in the order the owner chose ("All 5:
+  // order 2, 1, 3, 4, 5", 2026-12-19). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. The first two alts are the owner's, matched to the pictures (owner, 2026-12-19: "Match the
+  // pictures"): the cabin stands on concrete blocks, not a steel stand, and the console runs along the back
+  // wall beside the side window, which the interior view also shows, so the copy's console and side-window
+  // alts are one. The copy's floor plan was not supplied; the last three alts name only what is visible,
+  // and never a photograph. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "weighbridge-operator-cabin-three-quarter.webp":
+    "10 × 8 ft weighbridge operator cabin on concrete blocks beside a truck weighing platform",
+  "weighbridge-operator-cabin-interior.webp":
+    "Operator console along the back wall with weighing equipment, beside the side window overlooking the weighbridge approach",
+  "weighbridge-operator-cabin-front.webp":
+    "Front of the weighbridge operator cabin with a steel entrance door and a wide sliding window, on concrete blocks beside the weighing platform",
+  "weighbridge-operator-cabin-rear.webp":
+    "Plain back wall of the weighbridge operator cabin on concrete blocks beside the weighing platform",
+  "weighbridge-operator-cabin-roof.webp":
+    "Weighbridge operator cabin seen from above, with a lifting lug at each roof corner, beside the weighing platform",
+  // Prefabricated Classroom (id 73, POC-PCR-3020): the gallery, in the order the owner chose ("All 4: order
+  // 2, 3, 4, 1", 2026-12-19). No original of these views is on record, so the files are served exactly as
+  // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The copy's
+  // alts are matched to the pictures (owner, 2026-12-19: "Match the pictures"): one door with a vision
+  // panel, eight windows and a teaching board with the teacher's desk at floor level. The copy's separate
+  // teaching-wall and seating views are one interior view here, and its floor plan was not supplied; the
+  // alts name only what is visible, and never a photograph. What the price leaves out of the views is said
+  // once, in the gallery note (productGalleryNotes), not in these alts.
+  "prefabricated-classroom-front-corner.webp":
+    "30 × 20 ft prefabricated classroom with grilled windows and a steel door on its long side, two windows in the end wall and steps up to the entrance, on a paved school ground",
+  "prefabricated-classroom-interior.webp":
+    "Inside the prefabricated classroom, with a teaching board and teacher’s desk at the front and rows of desks and benches beneath ceiling fans, with windows along both sides",
+  "prefabricated-classroom-front.webp":
+    "Long side of the prefabricated classroom straight on, with three grilled sliding windows and a steel door with a vision panel at one end",
+  "prefabricated-classroom-back.webp":
+    "Back wall of the prefabricated classroom with three grilled sliding windows under a pitched roof with gutters and downpipes",
+  // Portable Bakery Outlet Cabin (id 72, POC-BKO-2010): the owner's four views in the order the owner chose
+  // (2026-12-19, "All 4: order 2, 1, 3, 4"). The front corner carries the copy's exterior alt, word for word;
+  // the interior carries the copy's display-and-billing alt without "L-shaped" (the pictured counter runs
+  // straight; owner, "Match the pictures + note"); the front and the back get plain alts naming what is
+  // visible. The copy's service-side and floor-plan alts are not used, because those views were not
+  // supplied. No original of these views is on record, so the files are served exactly as the owner dropped
+  // them, with no source claimed either way. Nothing is written on or under any single picture (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the
+  // price leaves out of the views is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-bakery-outlet-cabin-front-corner.webp":
+    "20 × 10 ft portable bakery outlet cabin with a glass entrance and display frontage",
+  "portable-bakery-outlet-cabin-interior.webp":
+    "Bakery counter showing the cake display bay, dry display and billing point beside the customer aisle",
+  "portable-bakery-outlet-cabin-front.webp":
+    "Front of the 20 × 10 ft portable bakery outlet cabin with three display panes, a glazed entrance door and a canopy",
+  "portable-bakery-outlet-cabin-rear.webp":
+    "Plain rear wall of the 20 × 10 ft portable bakery outlet cabin",
+  // Portable School Library (id 75, POC-PSL-3012): the gallery, in the order the owner chose ("All 4: order
+  // 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served exactly as
+  // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The first
+  // two alts are the owner's, matched to the pictures (owner, 2026-12-19: "Match pictures + note"): grilled
+  // sliding windows and a steel door, not high-level windows and a glazed entrance, and no tier count for
+  // the shelving. The copy's children's-corner and floor-plan views were not supplied; the last two alts
+  // name only what is visible, and never a photograph. What the price leaves out of the views is said once,
+  // in the gallery note (productGalleryNotes), not in these alts.
+  "portable-school-library-front-corner.webp":
+    "30 × 12 ft portable school library with grilled sliding windows and a steel entrance door under a small canopy, with entry steps",
+  "portable-school-library-interior.webp":
+    "Book shelving along the back wall and two reading tables with chairs inside the portable school library, with the librarian’s desk at the far end",
+  "portable-school-library-front.webp":
+    "Front of the portable school library with three grilled sliding windows and a steel entrance door with two steps",
+  "portable-school-library-back.webp":
+    "Plain back wall of the portable school library on steel feet and concrete pads",
+  // Portable CCTV Monitoring Room Cabin (id 68, POC-CMR-2010): the owner's four views (2026-12-19), in the
+  // order the owner chose (2, 3, 4, 1). The copy asks to "match the alt text to the selected images": the
+  // exterior alt is the copy's with one wide sliding window in place of the "small windows" (the owner
+  // chose to match the pictures); the interior alt is the copy's console alt, word for word, plus the rack
+  // the picture shows beside the desk; the front and back views, which the copy does not list, name only
+  // what each shows. The copy's equipment-bay and floor-plan views were not supplied. Nothing is written
+  // on or under any single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and
+  // have no CARD_IMAGE_DISCLOSURE entry.
+  "portable-cctv-monitoring-room-cabin-three-quarter.webp":
+    "20 × 10 ft portable CCTV monitoring room cabin with a steel entrance door and a wide sliding window",
+  "portable-cctv-monitoring-room-cabin-interior.webp":
+    "Two-seat operator console facing the monitor wall inside the CCTV monitoring cabin, with the equipment rack beside it",
+  "portable-cctv-monitoring-room-cabin-front.webp":
+    "Front of the CCTV monitoring room cabin with a wide sliding window and a steel door with a viewing port",
+  "portable-cctv-monitoring-room-cabin-rear.webp":
+    "Window-free back wall of the CCTV monitoring room cabin",
+  // Portable Mobile Repair Shop Cabin (id 71, POC-MRS-1010): the owner's four views in the order the owner
+  // chose (2026-12-19, "All 4: order 2, 4, 3, 1"). The front corner carries the copy's exterior alt, word
+  // for word; the interior carries the copy's repair-bench alt matched to the picture (a plain lamp arm, not
+  // a magnifier, below the accessory rail); the front view names the bench and display seen through its
+  // window; the back gets a plain alt. The copy's service-area and floor-plan alts are not used, because
+  // those views were not supplied. No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. Nothing is written on or under any
+  // single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-mobile-repair-shop-cabin-front-corner.webp":
+    "10 × 10 ft mobile phone repair cabin with a glazed entrance and display window",
+  "portable-mobile-repair-shop-cabin-interior.webp":
+    "Phone repair bench with an anti-static mat, lamp arm and lockable handset drawers, below an accessory display rail",
+  "portable-mobile-repair-shop-cabin-front.webp":
+    "Repair bench and accessory display seen through the display window of the 10 × 10 ft phone repair cabin",
+  "portable-mobile-repair-shop-cabin-rear.webp":
+    "Plain rear wall of the 10 × 10 ft mobile phone repair cabin",
+  // Portable Computer Lab (id 74, POC-PCL-4012): the gallery, in the order the owner chose ("All 4: order 2,
+  // 4, 1, 3", 2026-12-19). No original of these views is on record, so the files are served exactly as the
+  // owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The first
+  // two alts are the copy's exterior and workstation-area alts, matched to the pictures (owner, 2026-12-19:
+  // "Match the pictures"): four sliding windows with grilles, not high-level windows. The copy's teacher and
+  // equipment view and floor plan were not supplied; the last two alts name only what is visible, and never
+  // a photograph. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes).
+  "portable-computer-lab-front-corner.webp":
+    "40 × 12 ft portable computer lab with four sliding windows with grilles, a steel entrance door with steps and outdoor AC units on the end wall",
+  "portable-computer-lab-interior.webp":
+    "Two rows of workstation desks along the walls of the computer lab with a central aisle and a teacher’s desk at the far end",
+  "portable-computer-lab-front.webp":
+    "Front of the portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
+  "portable-computer-lab-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable computer lab",
+  // Portable Maintenance Workshop (id 69, POC-PMW-4012): the gallery, in the order the owner chose ("All 4:
+  // order 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. The first two alts are the copy's exterior and interior alts, matched to the pictures (owner,
+  // 2026-12-19: "Match pictures: double doors", "Match the pictures"): double steel doors and a ramp, not a
+  // roller shutter, and workbenches with vices beside open parts shelving. The copy's parts-store view and
+  // floor plan were not supplied; the last two alts name only what is visible, and never a photograph.
+  // What the price leaves out of the views is said once, in the gallery note (productGalleryNotes).
+  "portable-maintenance-workshop-three-quarter.webp":
+    "40 × 12 ft portable maintenance workshop with double steel doors open onto a chequer-plate ramp in an industrial yard",
+  "portable-maintenance-workshop-interior.webp":
+    "Portable maintenance workshop interior with workbenches and vices, a wall tool board, open parts shelving and chequer-plate flooring",
+  "portable-maintenance-workshop-front.webp":
+    "Front of the portable maintenance workshop with open double doors and a ramp, two sliding windows with grilles and a personnel door",
+  "portable-maintenance-workshop-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable maintenance workshop in an industrial yard",
+  // Portable Ticket Counter Cabin (id 70, POC-TCC-1008): the gallery, in the order the owner chose ("All 4:
+  // order 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. The copy's exterior and counter alts are matched to the pictures (owner, 2026-12-19: "Match the
+  // pictures"): one wide sliding service window, not two, and a counter with a drawer-and-cupboard
+  // pedestal. The copy's "shutters closed" and floor-plan views were not supplied; the front and back alts
+  // name only what is visible, and never a photograph. What the price leaves out of the views is said
+  // once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-ticket-counter-cabin-front-corner.webp":
+    "10 × 8 ft portable ticket counter cabin with a wide sliding service window under a canopy and a steel door in the end wall",
+  "portable-ticket-counter-cabin-interior.webp":
+    "Fitted billing counter under the sliding service window, with a drawer-and-cupboard pedestal and a staff chair, beside the steel door and louvred window",
+  "portable-ticket-counter-cabin-front.webp":
+    "Front of the ticket counter cabin straight on, with the sliding service window, the canopy above it and the stainless-steel ledge below",
+  "portable-ticket-counter-cabin-back.webp":
+    "Plain back wall of the ticket counter cabin in a green steel frame, standing on steel feet",
+  // Portable First Aid Room Cabin (id 67, POC-FAR-2010): the owner's four views in the order the owner
+  // chose (2026-12-19, "All 4: order 2, 3, 4, 1"). The front corner carries the copy's exterior alt, word
+  // for word; the interior carries the copy's treatment-area and hand-wash alts as one, with the dressing
+  // trolley the picture shows (owner, "Match the pictures"); the front and the back get plain alts naming
+  // what is visible. The copy's floor-plan alt is not used, because no floor plan was supplied. No original
+  // of these views is on record, so the files are served exactly as the owner dropped them, with no source
+  // claimed either way. Nothing is written on or under any single picture (owner rule, 2026-12-15), so they
+  // are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the
+  // views is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-first-aid-room-cabin-front-corner.webp":
+    "20 × 10 ft portable first aid room cabin with a wide entrance door",
+  "portable-first-aid-room-cabin-interior.webp":
+    "Examination bed, dressing trolley, hand-wash basin, medicine cabinet and attendant’s desk inside the first aid cabin",
+  "portable-first-aid-room-cabin-front.webp":
+    "Front of the 20 × 10 ft portable first aid room cabin with two sliding windows and the entrance door",
+  "portable-first-aid-room-cabin-rear.webp":
+    "Plain rear wall of the 20 × 10 ft portable first aid room cabin",
+  // Portable Salon Cabin (id 66, POC-SLN-2010): the owner's four views in the order the owner chose
+  // (2026-12-19, "All 4: order 2, 3, 4, 1"). The front corner carries the copy's exterior alt, word for
+  // word; the front view carries the copy's styling-area alt, since the two stations show through its
+  // display window; the back and the roof get plain alts naming what is visible. The copy's shampoo-area
+  // and floor-plan alts are not used, because those views were not supplied. No original of these views
+  // is on record, so the files are served exactly as the owner dropped them, with no source claimed either
+  // way. Nothing is written on or under any single picture (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is
+  // said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-salon-cabin-front-corner.webp":
+    "20 × 10 ft portable salon cabin with a glazed entrance and display window",
+  "portable-salon-cabin-front.webp":
+    "Two styling stations with mirrors and station lighting inside the salon cabin, seen through its display window",
+  "portable-salon-cabin-rear.webp":
+    "Plain rear wall of the 20 × 10 ft portable salon cabin",
+  "portable-salon-cabin-roof.webp":
+    "Roof of the 20 × 10 ft portable salon cabin seen from above",
   // Portable Training Room Cabin (id 55, POC-SITC-3012): the gallery, in the order the owner chose
   // ("All 4: order 1, 4, 3, 2", 2026-12-17). No original of these views is on record, so the files are
   // served exactly as the owner dropped them, with no source claimed either way. No visible label, caption
@@ -647,7 +837,7 @@ export const productGalleryNotes: Record<string, string> = {
   // metadata is on record, so since 2026-12-08 they are called reference images (badge rule).
   "luxury-prefab-villa-g-1-floors":
     "All images on this page are reference images of the villa design, not photographs of a completed home. The landscaping, pool and furniture shown are not part of the listed specification.",
-  // Tool Crib & Issue Counter Container (id 54): the owner's discreet gallery-level disclosure, shown as a
+  // Tool Store Container with Issue Counter (id 54): the owner's discreet gallery-level disclosure, shown as a
   // line under the thumbnails, outside the images; nothing is overlaid on them (owner, 2026-12-18). The
   // views show a steel counter and one cage; the specification (laminated counter, two lockable cages, two
   // high-level ventilators) is what is built, so the note says the images may differ from it.
@@ -702,6 +892,69 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Weighbridge Operator Cabin (id 63): the views show a computer, a weighing indicator and an office chair.
+  // The copy says the weighbridge vendor supplies the indicator, PC, printer and UPS, and lists no chair.
+  // Owner, 2026-12-19 ("Add one note"): this one sentence, a what-is-included fact, not an image label.
+  "weighbridge-operator-cabin":
+    "The computer, weighing indicator and office chair shown are not part of the standard cabin price.",
+  // Prefabricated Classroom (id 73): the views show desks, benches and a teacher's desk and chair, which the
+  // copy says are supplied by the customer or quoted as options, and the plinth and entrance steps, which
+  // the customer prepares. Owner, 2026-12-19 ("Match the pictures"): this one sentence, a what-is-included
+  // fact, not an image label.
+  "prefabricated-classroom":
+    "The desks, benches and teacher’s furniture shown are not part of the standard price, and the plinth and entrance steps are built by the customer to the agreed drawing.",
+  // Portable Bakery Outlet Cabin (id 72): the views show a curved-glass chilled display unit, a computer, a
+  // receipt printer and baked goods. The copy lists the chilled display unit as an option and includes none
+  // of the others. Owner, 2026-12-19 ("Match the pictures + note"): this one sentence, a what-is-included
+  // fact, not an image label.
+  "portable-bakery-outlet-cabin":
+    "The chilled display unit, computer, receipt printer and baked goods shown are not part of the standard price.",
+  // Portable School Library (id 75): the views show books on the shelves and tables, which the copy says are
+  // customer-supplied or quoted as options, and no view shows the entrance end, where the children's corner
+  // and issue counter sit. Owner, 2026-12-19 ("Match pictures + note"): one note of what-is-included facts,
+  // not an image label. The approved wording also named a computer and decor; the views show neither, so
+  // the note names the books only.
+  "portable-school-library":
+    "The books shown are not part of the standard price. The children’s corner and issue counter at the entrance end are not in view.",
+  // Portable CCTV Monitoring Room Cabin (id 68): the views show monitors, computers, an equipment rack, an
+  // installed split air conditioner (indoor and outdoor units), a dome camera above the door, operator
+  // chairs and steel entrance steps. The copy says the integrator supplies the screens, recorders, rack,
+  // UPS and AC (the rack and AC can be quoted as options), so the owner chose this one included-items note
+  // (2026-12-19): a what-is-included fact, not an image label.
+  "portable-cctv-monitoring-room-cabin":
+    "The monitors, computers, equipment rack, split AC, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.",
+  // Portable Mobile Repair Shop Cabin (id 71): the views show screwdrivers, a bench power supply, a board
+  // holder and phone cases. The copy leaves tools and stock to the customer. Owner, 2026-12-19 ("Match the
+  // pictures"): this one sentence, a what-is-included fact, not an image label.
+  "portable-mobile-repair-shop-cabin":
+    "The tools, test equipment and phone cases shown are not part of the standard price.",
+  // Portable Computer Lab (id 74): the views show computers, chairs, a cupboard and AC units, which the copy
+  // leaves out of the base price. Owner, 2026-12-19 ("Match the pictures", with one note): this one
+  // sentence, a what-is-included fact, not an image label.
+  "portable-computer-lab":
+    "The computers, chairs, cupboard and AC units shown are not part of the standard price.",
+  // Portable Maintenance Workshop (id 69): the views show hand tools, tool boxes, a tool trolley and spare
+  // parts, which the copy does not include in the base configuration. Owner, 2026-12-19 ("Add one note"):
+  // this one sentence, a what-is-included fact, not an image label.
+  "portable-maintenance-workshop":
+    "The hand tools, tool boxes, tool trolley and spare parts shown are not part of the standard workshop price.",
+  // Portable Ticket Counter Cabin (id 70): the views show a computer, a receipt printer and a cash box. The
+  // copy says POS equipment is customer-supplied or quoted as an option. Owner, 2026-12-19 ("Match the
+  // pictures"): this one sentence, a what-is-included fact, not an image label.
+  "portable-ticket-counter-cabin":
+    "The computer, receipt printer and cash box shown are not part of the standard cabin price.",
+  // Portable First Aid Room Cabin (id 67): the views show a split AC unit (indoor and outdoor), entrance
+  // steps, and medicines and supplies in the cabinet and on the trolley. The copy lists the split AC as
+  // optional, does not mention steps, and leaves medicines and consumables to the customer. Owner,
+  // 2026-12-19 ("Note incl. steps"): this one sentence, a what-is-included fact, not an image label.
+  "portable-first-aid-room-cabin":
+    "The split AC unit, entrance steps and medical supplies shown are not part of the standard price.",
+  // Portable Salon Cabin (id 66): the views show two salon chairs, a wall-mounted split AC unit, plants and
+  // hair products. The copy lists the chairs and AC units as options and does not include plants or
+  // products. Owner, 2026-12-19 ("Match the pictures + note"): this one sentence, a what-is-included fact,
+  // not an image label.
+  "portable-salon-cabin":
+    "The salon chairs, split AC unit, plants and hair products shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -781,6 +1034,35 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // Four of the owner's five views are 4:3 and the roof view is a little taller; "cover" would trim the
+  // roof view's corners and lifting lugs in the 4:3 frame.
+  "weighbridge-operator-cabin": "contain",
+  // Three of the owner's four views are 16:9 and one is 3:2; "cover" would trim the roof and the plinth in
+  // the 4:3 frame.
+  "prefabricated-classroom": "contain",
+  // The owner's views are 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-bakery-outlet-cabin": "contain",
+  // The owner's four views are about 2.5:1; "cover" would trim the cabin's ends and the shelving in the 4:3
+  // frame.
+  "portable-school-library": "contain",
+  // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-cctv-monitoring-room-cabin": "contain",
+  // The owner's views are 4:3 and nearly square; "cover" would trim the canopy and the steps in the 4:3
+  // frame.
+  "portable-mobile-repair-shop-cabin": "contain",
+  // The owner's four views are all 3:1; "cover" would cut off both ends of the 40 ft walls in the 4:3 frame.
+  "portable-computer-lab": "contain",
+  // The owner's front and back views are 3:1 and the other two about 2:1; "cover" would cut off both ends
+  // of the 40 ft walls in the 4:3 frame.
+  "portable-maintenance-workshop": "contain",
+  // Two of the owner's four views are 4:3 and the front and back views are nearly square; "cover" would trim
+  // the roof edge and the steel feet of those two in the 4:3 frame.
+  "portable-ticket-counter-cabin": "contain",
+  // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-first-aid-room-cabin": "contain",
+  // The owner's views are 3:2 and the roof 2:1; "cover" would trim the cabin's ends and the roof in the 4:3
+  // frame.
+  "portable-salon-cabin": "contain",
   // The owner's four views are 16:9, 3:2 and 5:2; "cover" would trim the cabin's ends and the seating rows
   // in the 4:3 frame.
   "site-induction-training-cabin": "contain",

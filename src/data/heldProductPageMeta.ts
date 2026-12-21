@@ -69,6 +69,18 @@ export const HELD_PRODUCT_PAGE_META: Readonly<Record<string, HeldProductPageMeta
     title: "Security Guard Cabin in MS Steel with PUF Insulation",
     descriptionLead: "Portable security guard cabin in MS steel with PUF insulation, for gates and watchman posts.",
   },
+  // Enquiry-only and held from 2026-12-18 (owner's draft: multi-module buildings stay enquiry-only until
+  // their complete delivery costs are confirmed). The titles are the website titles they had while fed
+  // (productPageTitles.ts), unchanged, so the pages keep the same <title>. An enquiry-only page uses its
+  // own SEO description, not the lead below; the lead is kept for the day either is sold online again.
+  "POC-MO-CNTR": {
+    title: "Marketing Office Container Sales Gallery, 40 ft x 65 ft",
+    descriptionLead: "Container marketing office for project launches: a 40 ft x 65 ft branded sales gallery compound.",
+  },
+  "POC-PMO-165": {
+    title: "Prefab Marketing Office Sales Gallery, 165 ft x 58 ft",
+    descriptionLead: "Prefabricated marketing office for large launches: a 165 ft x 58 ft sales gallery built to plan.",
+  },
 
   /* ── Location container pages (each owns "shipping container" × its own place) ───────────── */
   "POC-SC-KRSH": {

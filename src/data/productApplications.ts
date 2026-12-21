@@ -71,6 +71,39 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-18): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a laundry room; this one is drawn from the copy's "Suitable applications".
   "prefab-laundry-room-cabin": "Laundry and linen rooms for resorts, hostels, workforce accommodation sites and healthcare facilities",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a weighbridge operator's cabin; this one is drawn from the copy's introduction.
+  "weighbridge-operator-cabin": "Operator cabins beside truck weighbridges, with the platform and weighing equipment in the operator’s line of sight",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a classroom; this one is drawn from the copy's introduction.
+  "prefabricated-classroom": "Additional school classrooms for a new section or the next student intake",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a bakery outlet; this one is drawn from the copy's "Where it fits".
+  "portable-bakery-outlet-cabin": "Street-facing bakery counters, first outlets for home bakers, and township, petrol station and highway sales points",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a library; this one is drawn from the copy's "Where it fits".
+  "portable-school-library": "School libraries, departmental reading rooms and community libraries for villages, residential developments and clubs",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a camera monitoring room; this one is drawn from the copy's "Where it fits".
+  "portable-cctv-monitoring-room-cabin": "Camera monitoring rooms for construction sites, factories, warehouses, logistics parks, townships and event venues",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a phone repair cabin; this one is drawn from the copy's "Where it fits".
+  "portable-mobile-repair-shop-cabin": "First mobile phone repair outlets, service points beside electronics stores, and repair-and-accessories outlets at malls, markets, tech parks and bus stands",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a computer lab; this one is drawn from the copy's introduction.
+  "portable-computer-lab": "Fitted computer labs with 20 workstations for schools, colleges and skill centres",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a maintenance workshop; this one is drawn from the copy's introduction.
+  "portable-maintenance-workshop": "Equipment servicing, mechanical repairs and routine maintenance at industrial facilities, construction projects, mining operations and infrastructure sites",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a ticket counter; this one is drawn from the copy's "Where it fits".
+  "portable-ticket-counter-cabin": "Ticket sales at parks, resorts and visitor attractions, and payment collection at car parks, exhibitions and event entrances",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a first aid room; this one is drawn from the copy's "Where it fits".
+  "portable-first-aid-room-cabin": "First aid rooms for construction sites, factories, warehouses, quarries and plantations, and sick rooms for schools, hostels and event venues",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a salon; this one is drawn from the copy's "Where it fits".
+  "portable-salon-cabin": "First salons, neighbourhood grooming outlets, resort and club salons, and township services",
   // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins…) would
   // misdescribe a training cabin; this one is drawn from the copy.
   "site-induction-training-cabin": "New-worker inductions, contractor briefings, toolbox talks and refresher training",

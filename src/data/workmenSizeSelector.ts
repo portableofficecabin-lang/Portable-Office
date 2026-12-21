@@ -66,7 +66,7 @@ const SIZE_LAYOUT: Readonly<Record<string, string>> = {
 
 /**
  * One size in the selector (WorkmenSizeSelector.tsx). Workmen Accommodation's sizes are G+1 blocks and
- * set every field. A single-storey size (the Prefab Workmen Dining Hall, workmenDiningHall.ts) leaves
+ * set every field. A single-storey size (the Portable Canteen Cabin for Workers, workmenDiningHall.ts) leaves
  * out `floors`, `configuration` and `totalArea`: the selector then shows its dimensions, floor area and
  * `layoutSummary` instead of the G+1 rows.
  */
@@ -94,12 +94,12 @@ export interface WorkmenSizeOption {
   layoutSummary?: string;
   /**
    * How many people a single-storey size sleeps, as the owner words it, e.g. "6 people", shown as its own
-   * "Sleeps" row (the Standalone Sleeping Cabin, standaloneSleepingCabinSizes.ts).
+   * "Sleeps" row (the Portable Worker Sleeping Cabin, standaloneSleepingCabinSizes.ts).
    */
   sleeps?: string;
   /**
    * The furnishings a single-storey size's price includes, as the owner lists them, shown as a list in a
-   * "Furnishings included" row (the Standalone Sleeping Cabin).
+   * "Furnishings included" row (the Portable Worker Sleeping Cabin).
    */
   furnishings?: readonly string[];
   /**
