@@ -93,6 +93,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // misdescribe a computer lab; this one is drawn from the copy's introduction.
   "portable-computer-lab": "Fitted computer labs with 20 workstations for schools, colleges and skill centres",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a maintenance workshop; this one is drawn from the copy's introduction.
+  "portable-maintenance-workshop": "Equipment servicing, mechanical repairs and routine maintenance at industrial facilities, construction projects, mining operations and infrastructure sites",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a salon; this one is drawn from the copy's "Where it fits".
   "portable-salon-cabin": "First salons, neighbourhood grooming outlets, resort and club salons, and township services",
 };

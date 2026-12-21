@@ -338,6 +338,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Freight, crane placement and plinth work are quoted for your location. We confirm transport and site access for the 40 ft-long, 12 ft-wide unit with the transporter before accepting the order.",
   },
   /*
+   * Portable Maintenance Workshop (id 69). Owner's page copy, 2026-12-19: one 40 × 12 ft fitted maintenance
+   * workshop, enquiry-only with "Request a Quote" and kept out of the Merchant feed. The copy's publication
+   * instructions set the one figure shown: "Display only one GST-inclusive price: ₹7,65,820". `covers`
+   * and `quotedSeparately` are the copy's price-section sentences; the first sentence of `covers` points
+   * to the base configuration the page lists. Only the GST-inclusive figure is published: the owner's tax
+   * breakdown and price comparison stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹7,65,820 including 18% GST exactly.
+   */
+  "POC-PMW-4012": {
+    label: "Base price",
+    basePrice: 649_000,
+    covers:
+      "The base price covers the fitted workshop in the base configuration listed on this page. Machine tools, compressor, chain block and additional optional equipment are quoted separately.",
+    quotedSeparately:
+      "Transportation, crane unloading, placement and foundation work are not included. Freight charges are confirmed with the transporter according to the delivery location and approved transport route before order confirmation.",
+  },
+  /*
    * Portable Salon Cabin (id 66). Owner's page copy, 2026-12-19: one 20 × 10 ft fitted salon with two
    * styling stations, a shampoo basin and a reception counter (matched to the pictures, owner, 2026-12-19),
    * enquiry-only with "Request a Site Quote" and kept out of the Merchant feed. `covers` is the copy's

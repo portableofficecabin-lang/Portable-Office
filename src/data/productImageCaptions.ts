@@ -515,6 +515,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of the portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
   "portable-computer-lab-rear.webp":
     "Plain back wall of the 40 × 12 ft portable computer lab",
+  // Portable Maintenance Workshop (id 69, POC-PMW-4012): the gallery, in the order the owner chose ("All 4:
+  // order 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+  // (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. The first two alts are the copy's exterior and interior alts, matched to the pictures (owner,
+  // 2026-12-19: "Match pictures: double doors", "Match the pictures"): double steel doors and a ramp, not a
+  // roller shutter, and workbenches with vices beside open parts shelving. The copy's parts-store view and
+  // floor plan were not supplied; the last two alts name only what is visible, and never a photograph.
+  // What the price leaves out of the views is said once, in the gallery note (productGalleryNotes).
+  "portable-maintenance-workshop-three-quarter.webp":
+    "40 × 12 ft portable maintenance workshop with double steel doors open onto a chequer-plate ramp in an industrial yard",
+  "portable-maintenance-workshop-interior.webp":
+    "Portable maintenance workshop interior with workbenches and vices, a wall tool board, open parts shelving and chequer-plate flooring",
+  "portable-maintenance-workshop-front.webp":
+    "Front of the portable maintenance workshop with open double doors and a ramp, two sliding windows with grilles and a personnel door",
+  "portable-maintenance-workshop-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable maintenance workshop in an industrial yard",
   // Portable Salon Cabin (id 66, POC-SLN-2010): the owner's four views in the order the owner chose
   // (2026-12-19, "All 4: order 2, 3, 4, 1"). The front corner carries the copy's exterior alt, word for
   // word; the front view carries the copy's styling-area alt, since the two stations show through its
@@ -866,6 +883,11 @@ export const productGalleryNotes: Record<string, string> = {
   // sentence, a what-is-included fact, not an image label.
   "portable-computer-lab":
     "The computers, chairs, cupboard and AC units shown are not part of the standard price.",
+  // Portable Maintenance Workshop (id 69): the views show hand tools, tool boxes, a tool trolley and spare
+  // parts, which the copy does not include in the base configuration. Owner, 2026-12-19 ("Add one note"):
+  // this one sentence, a what-is-included fact, not an image label.
+  "portable-maintenance-workshop":
+    "The hand tools, tool boxes, tool trolley and spare parts shown are not part of the standard workshop price.",
   // Portable Salon Cabin (id 66): the views show two salon chairs, a wall-mounted split AC unit, plants and
   // hair products. The copy lists the chairs and AC units as options and does not include plants or
   // products. Owner, 2026-12-19 ("Match the pictures + note"): this one sentence, a what-is-included fact,
@@ -969,6 +991,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   "portable-mobile-repair-shop-cabin": "contain",
   // The owner's four views are all 3:1; "cover" would cut off both ends of the 40 ft walls in the 4:3 frame.
   "portable-computer-lab": "contain",
+  // The owner's front and back views are 3:1 and the other two about 2:1; "cover" would cut off both ends
+  // of the 40 ft walls in the 4:3 frame.
+  "portable-maintenance-workshop": "contain",
   // The owner's views are 3:2 and the roof 2:1; "cover" would trim the cabin's ends and the roof in the 4:3
   // frame.
   "portable-salon-cabin": "contain",

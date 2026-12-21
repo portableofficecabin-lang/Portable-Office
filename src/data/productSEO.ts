@@ -31,6 +31,9 @@ const MOBILE_REPAIR_SHOP_PRICE = quoteOnlyPackagePrice("POC-MRS-1010", false);
 /** The Portable Computer Lab's display-only base price (id 74, enquiry-only), for its meta description below. */
 const COMPUTER_LAB_PRICE = quoteOnlyPackagePrice("POC-PCL-4012", false);
 
+/** The Portable Maintenance Workshop's display-only base price (id 69, enquiry-only), for its meta description below. */
+const MAINTENANCE_WORKSHOP_PRICE = quoteOnlyPackagePrice("POC-PMW-4012", false);
+
 /** The Portable Salon Cabin's display-only base price (id 66, enquiry-only), for its meta description below. */
 const SALON_CABIN_PRICE = quoteOnlyPackagePrice("POC-SLN-2010", false);
 
@@ -684,6 +687,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (COMPUTER_LAB_PRICE ? ` ${packagePriceInclGst(COMPUTER_LAB_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable computer lab, prefab computer lab, portable IT lab, 20-workstation computer lab, prefabricated computer lab, computer lab cabin, 40 x 12 ft computer lab, modular computer lab, portable computer lab for schools",
+  },
+  /* Portable Maintenance Workshop (id 69) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
+   * are the owner's meta title and H1, and `description` the owner's meta description, all matched to the
+   * pictures (owner, 2026-12-19: double doors and a ramp, not a roller shutter; workbenches with vices, not
+   * steel-top benches; an open parts bay), within the 160 characters a description allows. The
+   * description's price is read from the same record as the price box and the price section
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` lead with the copy's primary keyword and keep its secondary keywords in order, less
+   * the roller-shutter one; every keyword names a workshop, and none uses a term another page owns (tool
+   * store, tool crib, issue counter, storage, shipping or cargo container, site office, container office;
+   * no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "69".feedTitle, which is what renders (no brand suffix). */
+  "69": {
+    title: "Portable Maintenance Workshop, 40 × 12 ft, Double Doors",
+    h1: "Portable Maintenance Workshop, 40 × 12 ft, Double Doors",
+    description:
+      "A 40 × 12 ft portable maintenance workshop with double doors and a ramp, two workbenches with vices, a parts bay and a supervisor’s desk." +
+      (MAINTENANCE_WORKSHOP_PRICE ? ` ${packagePriceInclGst(MAINTENANCE_WORKSHOP_PRICE)} incl. GST.` : ""),
+    keywords: "portable maintenance workshop, prefab maintenance workshop, portable workshop cabin, portable workshop container, site maintenance workshop, mobile maintenance workshop, 40 x 12 ft workshop, prefab repair workshop, plant maintenance workshop cabin, industrial portable workshop",
   },
   /* Portable Salon Cabin (id 66) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are the
    * owner's meta title and H1, word for word. `description` is the owner's meta description with the
