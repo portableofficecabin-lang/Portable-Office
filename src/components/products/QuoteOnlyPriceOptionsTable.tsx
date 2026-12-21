@@ -25,7 +25,7 @@ import { SingleStoreyPriceOptionsTable } from "@/components/products/SingleStore
  *
  * Display only: no Add to Cart, no button, no JSON-LD offer, no Merchant feed item.
  *
- * A product whose options are all single-storey (the Standalone Sleeping Cabin) gets the single-storey
+ * A product whose options are all single-storey (the Portable Worker Sleeping Cabin) gets the single-storey
  * form instead (SingleStoreyPriceOptionsTable.tsx); the markup below is unchanged for the G+1 options.
  */
 export function QuoteOnlyPriceOptionsTable({ priceOptions }: { priceOptions: QuoteOnlyPriceOptions }) {

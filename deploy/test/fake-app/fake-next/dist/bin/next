@@ -62,7 +62,7 @@ const ownHead = (title, p) =>
   `<title>${title} | Portable Office Cabin</title><meta name="description" content="About ${title}"/>` +
   `<meta name="robots" content="index, follow"/><link rel="canonical" href="https://${siteHost}${p === "/" ? "" : p}"/>`;
 // The not-found page's head (production, 2026-11-25): the layout's default title, noindex, no canonical.
-const NOT_FOUND_HEAD = `<meta name="robots" content="noindex"/><title>Portable Office Cabin | India&#x27;s Leading Manufacturer</title>`;
+const NOT_FOUND_HEAD = `<meta name="robots" content="noindex"/><title>Portable Office Cabin | Portable Cabin Manufacturer in India</title>`;
 
 const page = (title, p, head = ownHead(title, p)) =>
   `<!DOCTYPE html><html><head>${head}` +

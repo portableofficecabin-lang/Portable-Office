@@ -58,7 +58,9 @@ const highlights = [
   { icon: Clock, title: "Quick Installation", desc: "Factory-built units mean far less time on site than conventional construction" },
   { icon: IndianRupee, title: "Cost Effective", desc: "Savings versus RCC from recyclable steel structures and relocatable modules" },
   { icon: Users, title: "Scalable Capacity", desc: "From 50-bed single-storey to 500+ bed G+2 configurations with modular expansion" },
-  { icon: Shield, title: "Compliance Ready", desc: "Designs aligned with BIS standards, NBC 2016, BOCW Act, and client EHS/ESG audits" },
+  // Was "Compliance Ready": "Designs aligned with BIS standards, NBC 2016, BOCW Act, and client EHS/ESG audits".
+  // Removed 2026-12-18 (owner): no record supports the compliance claim (docs/claims/sitewide-claims-2026-11-26.md).
+  { icon: Shield, title: "Documented Specification", desc: "Every configuration comes with a written specification your site safety team can check against its own requirements" },
   { icon: Truck, title: "Pan-India Delivery", desc: "Turnkey installation across 20+ states — Mumbai, Ahmedabad, Hyderabad, Kanpur, and remote sites" },
   { icon: Leaf, title: "Sustainable Build", desc: "Recyclable steel, factory-controlled fabrication, reduced construction waste, and solar-ready rooftops" },
 ];
@@ -78,7 +80,9 @@ const faqs = [
   { q: "What materials are used for labour colony construction?", a: "We use mild steel structural frames with PUF/EPS sandwich panels, PPGI sheets, or Aerocon panels for walls and roofs. All materials are corrosion-resistant with anti-rust coatings for coastal and humid locations." },
   { q: "Can labour colonies be relocated to another project site?", a: "Yes. Prefab labour colonies are designed for disassembly and relocation. Modular panels and steel frames can be transported and reinstalled at new sites, so the materials are reused rather than demolished." },
   { q: "What is the cost of a prefab labour colony?", a: `The listed 80 ft × 24 ft G+2 labour colony configuration has a fixed price of ${listedPrice} including 18% GST and can be purchased online with secure payment. Custom capacities, configurations, insulation, and fit-out levels are priced separately — contact us for a tailored proposal.` },
-  { q: "What compliance standards do your labour colonies meet?", a: "Our designs comply with BIS standards, NBC 2016, BOCW Act guidelines, and client-specified EHS/ESG audit requirements. We provide documentation for tender submissions and third-party inspections." },
+  // Was "What compliance standards do your labour colonies meet?" answered with a BIS / NBC 2016 / BOCW Act /
+  // EHS-ESG compliance claim and a documentation promise. Removed 2026-12-18 (owner): no record supports either.
+  { q: "Can your labour colonies meet our site's compliance requirements?", a: "Labour, fire and safety requirements differ by state, site and client, and we do not claim certification against any particular standard. Share your requirements before ordering: the specification on this page, or your written quotation for a custom configuration, states exactly what is built, so your safety team can check it." },
   { q: "Do you provide integrated facilities like kitchens and toilets?", a: "Yes. We deliver complete labour colony ecosystems including dormitories, prefab canteens, portable toilets, kitchens, dining halls, recreation rooms, first-aid cabins, and security cabins." },
   { q: "What is the lifespan of a prefab labour colony?", a: "Service life depends on the panel system, the site and maintenance, including periodic repainting and fastener checks." },
 ];

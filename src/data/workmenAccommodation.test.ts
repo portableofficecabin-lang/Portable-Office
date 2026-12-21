@@ -950,9 +950,9 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     const landing = resolveCategoryLanding("g1-workmen-accommodation", products, categories)!;
     const intro = landing.intro.join(" ");
     // The category copy reads the H1 and size chip (owner, 2026-12-14: H1 "G+1 Workmen Accommodation").
-    // The Compact Workforce Site package (owner's page copy, 2026-12-15) joined the category, enquiry-only too,
+    // The Prefab Workers’ Camp Package (owner's page copy, 2026-12-15) joined the category, enquiry-only too,
     // and so did the 120 × 24 ft G+2 Labour Colony (owner's listing copy, 2026-12-16), so the names are a list.
-    expect(intro).toContain("G+1 Workmen Accommodation, Compact Workforce Site and 120 × 24 ft G+2 Labour Colony are supplied on enquiry: the room and bed layout, fittings and installation are confirmed in a written quotation.");
+    expect(intro).toContain("G+1 Workmen Accommodation, Prefab Workers’ Camp Package and 120 × 24 ft G+2 Labour Colony are supplied on enquiry: the room and bed layout, fittings and installation are confirmed in a written quotation.");
     expect(intro).not.toMatch(/Both listings are|dimensions, capacity/);
     const faq = landing.faqs.map((f) => f.answer).join(" ");
     expect(faq).toContain("G+1 Workmen Accommodation is listed as 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft or 120 × 24 ft, G+1 (two-storey), supplied on enquiry");
