@@ -3981,6 +3981,92 @@ export const products: Product[] = [
   },
   {
     /*
+     * PORTABLE FIRST AID ROOM CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
+     * fitted first aid room with a treatment area, a hand-wash station, an attendant's desk and rear
+     * equipment storage, for construction sites, factories, warehouses, quarries and plantations, and as a
+     * sick room at schools, hostels and event venues. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and
+     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner's copy shows
+     * ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts); no price is stored
+     * here. Matched to the pictures (owner, 2026-12-19, "Match the pictures"): two sliding windows with
+     * frosted lower panes on the entrance side instead of one window at each end, an entrance door with a
+     * frosted vision panel, a stainless-steel dressing trolley instead of the dressing counter, and a
+     * visitor chair at the attendant's desk instead of the two-seat waiting bench and the stool. Filed under
+     * Portable Cabins, so it joins Office & Site in the portable cabin range (portableCabinRange.ts), as the
+     * copy says. Id 67 and the SKU are the copy's; ids 63–66 are the Weighbridge Operator Cabin, the
+     * Electrical Control Room Cabin, the Portable Retail Showroom and the Portable Salon Cabin, each on its
+     * own unmerged branch. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "67",
+    sku: "POC-FAR-2010",
+    name: "Portable First Aid Room Cabin, 20 × 10 ft",
+    slug: "portable-first-aid-room-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (a dressing trolley and an attendant's desk with a
+    // visitor chair where the copy had a dressing counter and a two-seat waiting bench).
+    description:
+      "This 20 × 10 ft fitted first aid room gives site teams a dedicated space to assess an injury, provide first aid and record the incident. It includes an examination bed with provision for a privacy curtain, a stainless-steel dressing trolley, a hand-wash basin and an attendant’s desk with a visitor chair. The cabin arrives with internal plumbing and wiring ready for connection to site services.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable first aid room with an examination bed, a hand-wash basin, a lockable medicine cabinet and an attendant’s desk. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures. No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Gross Footprint", value: "200 sq ft" },
+      { label: "Standard Layout", value: "Treatment area, hand-wash station, attendant’s desk, visitor chair and storage" },
+      { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      {
+        label: "Walls and Roof",
+        value: "50 mm PUF-insulated sandwich panels, with washable PVC lining up to 4 ft behind the bed and around the basin",
+      },
+      { label: "Floor", value: "Steel chassis, cement fibre board and seamless vinyl with coved edges" },
+      {
+        label: "Door and Windows",
+        value: "3 ft 6 in steel entrance door with a lever lock and a frosted vision panel, and two sliding windows with frosted lower panes on the entrance side",
+      },
+      {
+        label: "Electrical",
+        value: "MCB board, 4,000 K LED panels, exhaust fan, six sockets, provision for a 1.5-ton split AC and a geyser point",
+      },
+      { label: "Plumbing", value: "CPVC water supply with an isolation valve and a 40 mm drain to a single rear outlet" },
+      {
+        label: "Options",
+        value: "Split AC, geyser, second examination bed, attached toilet or a 30 × 10 ft layout with a separate consultation room",
+      },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "20 × 10 ft first aid room with a 200 sq ft gross footprint",
+      "Treatment area with a steel examination bed, wipe-clean mattress and privacy curtain rail",
+      "Stainless-steel dressing trolley and a lockable medicine cabinet",
+      "Hand-wash station with a stainless-steel basin and an elbow-operated tap",
+      "Attendant’s desk near the entrance with a visitor chair, register shelf and emergency-contact notice board",
+      "Rear equipment storage with shelving, stretcher hooks and an oxygen cylinder bracket",
+      "Seamless vinyl floor with coved edges, and washable PVC lining behind the bed and around the basin",
+      "Internal CPVC plumbing to a single rear 40 mm drain, with split AC and geyser provisions",
+    ],
+    // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 3, 4, 1"): the front
+    // corner, the interior, the front straight on and the back. The copy also lists a floor plan; none was
+    // supplied. No original of these views is on record, so the files are served exactly as the owner
+    // dropped them, with no source claimed either way. No visible label or caption (owner rule, 2026-12-15);
+    // the alts follow the copy's wording (productImageCaptions.ts). The views show a split AC unit, entrance
+    // steps and medical supplies that the standard price does not include, so the gallery carries the one
+    // included-items note the owner chose (productGalleryNotes). They are 16:9, so the gallery shows them
+    // whole ("contain").
+    images: [
+      "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp",
+      "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior.webp",
+      "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front.webp",
+      "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * PORTABLE SALON CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft) fitted salon
      * with two styling stations, a shampoo area, a reception counter and a utility corner behind a glazed
      * front, for first salons, neighbourhood grooming outlets, resort and club salons and township services.

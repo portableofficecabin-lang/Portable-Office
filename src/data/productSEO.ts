@@ -37,6 +37,9 @@ const MAINTENANCE_WORKSHOP_PRICE = quoteOnlyPackagePrice("POC-PMW-4012", false);
 /** The Portable Ticket Counter Cabin's display-only base price (id 70, enquiry-only), for its meta description below. */
 const TICKET_COUNTER_PRICE = quoteOnlyPackagePrice("POC-TCC-1008", false);
 
+/** The Portable First Aid Room Cabin's display-only base price (id 67, enquiry-only), for its meta description below. */
+const FIRST_AID_ROOM_PRICE = quoteOnlyPackagePrice("POC-FAR-2010", false);
+
 /** The Portable Salon Cabin's display-only base price (id 66, enquiry-only), for its meta description below. */
 const SALON_CABIN_PRICE = quoteOnlyPackagePrice("POC-SLN-2010", false);
 
@@ -727,6 +730,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "10 × 8 ft portable ticket counter cabin with a wide service window, billing counter, lockable cash drawer and night shutter." +
       (TICKET_COUNTER_PRICE ? ` ${packagePriceInclGst(TICKET_COUNTER_PRICE)} incl. GST.` : ""),
     keywords: "portable ticket counter cabin, ticket booth, billing counter cabin, parking ticket cabin, ticket counter cabin 10 x 8 ft, prefab ticket counter cabin, ticket counter cabin with service window, portable billing counter cabin",
+  },
+  /* Portable First Aid Room Cabin (id 67) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
+   * are the owner's meta title and H1, word for word. `description` is the owner's meta description with
+   * the attendant's desk the pictures show in place of the waiting bench (owner, "Match the pictures",
+   * 2026-12-19); its price is read from the same record as the price box and the size table
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` lead with the copy's three focus terms; each names a first aid or medical room, terms
+   * no other product page targets, and none uses the office, container, toilet, clinic or broad portable
+   * cabin terms other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
+   * byte-identical to productCommerce "67".feedTitle, which is what renders (no brand suffix). */
+  "67": {
+    title: "Portable First Aid Room Cabin, 20 × 10 ft | Medical Room",
+    h1: "Portable First Aid Room Cabin, 20 × 10 ft",
+    description:
+      "20 × 10 ft portable first aid room with an examination bed, hand-wash basin, lockable medicine cabinet and attendant’s desk." +
+      (FIRST_AID_ROOM_PRICE ? ` ${packagePriceInclGst(FIRST_AID_ROOM_PRICE)} incl. GST.` : ""),
+    keywords: "portable first aid room cabin, prefab medical room, site first aid room, first aid cabin, portable medical room, prefab first aid room, first aid room for construction site, factory first aid room, 20 x 10 ft first aid cabin, first aid room with examination bed",
   },
   /* Portable Salon Cabin (id 66) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are the
    * owner's meta title and H1, word for word. `description` is the owner's meta description with the
