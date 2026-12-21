@@ -56,6 +56,7 @@ const WORK = env.RUNNER_TEMP || os.tmpdir();
 const CHECKS_WORKFLOW = "pr-checks.yml";
 const DETAIL_SERVER = "src/views/ProductDetailServer.tsx";
 const COMMERCE = "src/data/productCommerce.ts";
+const RANGE = "src/data/portableCabinRange.ts";
 const BOT = ["-c", `user.name=${R.MERGE_IDENTITY.name}`, "-c", `user.email=${R.MERGE_IDENTITY.email}`];
 const TOOL_FILES = [
   "scripts/merge-main-append.mjs",
@@ -247,6 +248,7 @@ async function plan() {
     problems.push(...R.checkBranchFiles(changed));
     if (changed.some((c) => c.path === DETAIL_SERVER)) problems.push(...R.checkDetailServerDiff(git("diff", "-U0", base, head, "--", DETAIL_SERVER)));
     if (changed.some((c) => c.path === COMMERCE)) problems.push(...R.checkCommerceDiff(git("show", `${base}:${COMMERCE}`), git("diff", "-U0", base, head, "--", COMMERCE)));
+    if ((trial.conflicted ?? []).includes(RANGE)) problems.push(...R.checkRangeDiff(git("show", `${base}:${RANGE}`), git("diff", "-U0", base, head, "--", RANGE)));
     for (const f of R.unresolvableConflicts(trial.conflicted ?? [])) problems.push(`conflict in ${f}, which is never resolved automatically`);
     if (!trial.ok) problems.push(...(trial.reasons ?? []));
     // The branch itself may not touch .github (checkBranchFiles), so these are main's changes since the branch started.

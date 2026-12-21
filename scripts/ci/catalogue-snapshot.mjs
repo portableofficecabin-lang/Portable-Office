@@ -15,6 +15,7 @@
  *   seo:<id>      getProductSEO()            image:<key>   productImages entry
  *   alt|caption|label|note|fit|concept|application:<key>  image and gallery text maps
  *   quote:<sku>   display-only enquiry prices (package, size options, layouts)
+ *   range:<id>    the range-page group of the product's card (portableCabinRange.ts rangeGroupOf())
  *   outcome:purchasable / outcome:feedEligible / outcome:feed   what the cart, checkout and the
  *                 Merchant feed see: the purchasable ids, the feed-eligible ids and the SHA-256 of the
  *                 feed XML that app/api/merchant-feed serves (it carries no date, so it is stable).
@@ -48,6 +49,7 @@ const A = await load("src/data/productApplications.ts");
 const Q1 = await load("src/data/quoteOnlyPackagePrices.ts");
 const Q2 = await load("src/data/quoteOnlyPriceOptions.ts");
 const Q3 = await load("src/data/quoteOnlyLayoutPrices.ts");
+const G = await load("src/data/portableCabinRange.ts");
 const F = await load("app/api/merchant-feed/route.ts");
 
 const entries = {};
@@ -82,6 +84,8 @@ for (const sku of new Set([...products.map((p) => p.sku), ...commerce.map((c) =>
   };
   if (Object.values(quote).some((v) => v !== undefined)) put(`quote:${sku}`, quote);
 }
+
+if (G.rangeGroupOf) for (const p of products) put(`range:${p.id}`, G.rangeGroupOf(p));
 
 const ids = [...new Set(commerce.map((c) => c.id))];
 put("outcome:purchasable", C.isPurchasable ? ids.filter((id) => C.isPurchasable(id)).sort() : []);

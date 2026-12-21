@@ -104,6 +104,10 @@ test("a product-page branch passes; anything else, any deletion or any other cod
 
 test("conflicts are resolved only in the allowlisted catalogue files", () => {
   assert.deepEqual(R.unresolvableConflicts(["src/data/products.ts", "src/views/ProductDetailServer.tsx"]), []);
+  assert.deepEqual(R.unresolvableConflicts(["src/data/portableCabinRange.ts"]), []); // only after checkRangeDiff()
+  const script = read("./update-page-branches.mjs");
+  assert.match(script, /if \(\(trial\.conflicted \?\? \[\]\)\.includes\(RANGE\)\) problems\.push\(\.\.\.R\.checkRangeDiff\(/, "a conflicted portableCabinRange.ts must pass checkRangeDiff()");
+  assert.match(script, /const RANGE = "src\/data\/portableCabinRange\.ts";/);
   assert.deepEqual(R.unresolvableConflicts(["src/data/products.ts", "src/data/portableFarmStayRoom.test.ts", "src/views/Checkout.tsx"]), [
     "src/data/portableFarmStayRoom.test.ts",
     "src/views/Checkout.tsx",
@@ -128,6 +132,47 @@ test("ProductDetailServer.tsx: only a page's import, comment and render lines (t
   ]) {
     assert.equal(R.checkDetailServerDiff(bad).length, 1, bad);
   }
+});
+
+test("portableCabinRange.ts: only new GROUP_BY_ID lines (the lines #519, #520, #523, #524 and #525 added)", () => {
+  const base = [
+    "export type RangeGroupId = \"office-site\" | \"shops\" | \"worker-accommodation\";", // 1
+    "", // 2
+    "/** Portable-cabins products that are not offices (catalogue id → group). */", // 3
+    "const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {", // 4
+    "  \"48\": \"shops\", // Portable Shop Cabin — 10 ft × 10 ft", // 5
+    "  \"47\": \"shops\", // Container Cafe and Restaurant (quote only)", // 6
+    "  \"52\": \"worker-accommodation\", // Prefab Workmen Dining Hall (enquiry only)", // 7
+    "};", // 8
+    "", // 9
+    "export const VERIFIED_MODEL_PHOTOS: Readonly<Record<string, readonly [string, string]>> = {};", // 10
+  ].join("\r\n");
+  const add = (after, ...lines) => [`--- a/src/data/portableCabinRange.ts`, `+++ b/src/data/portableCabinRange.ts`, `@@ -${after},0 +${after + 1},${lines.length} @@`, ...lines.map((l) => `+${l}\r`)].join("\n");
+  // The five real additions, at the top, in the middle and at the end of the object.
+  assert.deepEqual(R.checkRangeDiff(base, add(4, "  \"70\": \"shops\", // Portable Ticket Counter Cabin (enquiry only; owner, 2026-12-19)")), []);
+  assert.deepEqual(R.checkRangeDiff(base, add(5, "  \"71\": \"shops\", // Portable Mobile Repair Shop Cabin (enquiry only; owner, 2026-12-19)")), []);
+  assert.deepEqual(R.checkRangeDiff(base, add(6, "  \"65\": \"shops\", // Portable Retail Showroom (enquiry only; owner chose Shops for the copy's \"Commercial\", 2026-12-19)")), []);
+  assert.deepEqual(R.checkRangeDiff(base, add(7, "  \"66\": \"shops\", // Portable Salon Cabin (enquiry only; owner, 2026-12-19)", "  \"72\": \"shops\",")), []);
+  // Anything else needs a person.
+  for (const bad of [
+    add(8, "  \"73\": \"shops\","), // after the closing "};"
+    add(3, "  \"73\": \"shops\","), // before the object
+    add(9, "export const EXTRA = 1;"),
+    add(7, "  \"73\": \"shops\", ...OTHER_GROUPS,"),
+    add(7, "  \"73\": SHOPS,"),
+    add(7, "  [\"73\"]: \"shops\","),
+    add(7, "  \"7a\": \"shops\","),
+    add(7, "  \"73\": \"shops\", /* block */"),
+    add(7, "  \"73\": \"shops\" // no comma"),
+    ["@@ -6 +6 @@", "-  \"47\": \"shops\", // Container Cafe and Restaurant (quote only)", "+  \"47\": \"worker-accommodation\","].join("\n"), // edits an existing entry
+    ["@@ -5 +4,0 @@", "-  \"48\": \"shops\", // Portable Shop Cabin — 10 ft × 10 ft"].join("\n"), // removes one
+  ]) {
+    assert.ok(R.checkRangeDiff(base, bad).length >= 1, bad);
+  }
+  assert.match(R.checkRangeDiff("const OTHER = {\n};", add(1, "  \"73\": \"shops\",")).join(), /GROUP_BY_ID object was not found/);
+  // The rule must match the real file's opening and closing lines.
+  const real = read("../../src/data/portableCabinRange.ts");
+  assert.match(real, /\nconst GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = \{\n(?: {2}"\d+": "[a-z-]+",(?: \/\/ .*)?\n)+\};\n/);
 });
 
 test("productCommerce.ts: only changes inside the PRODUCT_COMMERCE records", () => {
@@ -167,6 +212,19 @@ test("integrity: two pages appended on both sides merge cleanly", () => {
   const ours = snap({ "product:1": p1, "product:59": p59, "commerce:59": c("59") }, lists(p1, p59));
   const merged = snap({ "product:1": p1, "product:60": p60, "commerce:60": c("60"), "product:59": p59, "commerce:59": c("59") }, lists(p1, p60, p59));
   assert.deepEqual(R.compareSnapshots({ base, ours, theirs, merged }), []);
+});
+
+test("integrity: range groups of main and of the branch are both kept", () => {
+  const base = snap({ "range:47": "shops", "range:52": "worker-accommodation" });
+  const theirs = snap({ "range:47": "shops", "range:52": "worker-accommodation", "range:63": "office-site" });
+  const ours = snap({ "range:47": "shops", "range:52": "worker-accommodation", "range:72": "shops" });
+  const merged = snap({ "range:47": "shops", "range:52": "worker-accommodation", "range:63": "office-site", "range:72": "shops" });
+  assert.deepEqual(R.compareSnapshots({ base, ours, theirs, merged }), []);
+  const lost = snap({ "range:47": "shops", "range:52": "worker-accommodation", "range:63": "office-site" });
+  assert.match(R.compareSnapshots({ base, ours, theirs, merged: lost }).join(), /range:72: the merged result loses/);
+  const moved = snap({ "range:47": "shops", "range:52": "shops", "range:63": "office-site", "range:72": "shops" });
+  assert.match(R.compareSnapshots({ base, ours, theirs, merged: moved }).join(), /range:52: the merged result changes/);
+  assert.match(read("./catalogue-snapshot.mjs"), /put\(`range:\$\{p\.id\}`, G\.rangeGroupOf\(p\)\)/);
 });
 
 test("integrity: a merge that loses or changes main's entry, or adds one nobody added, is refused", () => {

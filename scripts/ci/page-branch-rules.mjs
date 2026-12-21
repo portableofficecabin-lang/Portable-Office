@@ -13,7 +13,8 @@
  *      database, authentication, admin or security code (PROTECTED_PATTERNS), never delete a file; in
  *      productCommerce.ts only the PRODUCT_COMMERCE records, in ProductDetailServer.tsx only a page's
  *      import, comment and render lines;
- *   3. conflicts may be resolved only in RESOLVABLE_FILES;
+ *   3. conflicts may be resolved only in RESOLVABLE_FILES; in portableCabinRange.ts only when the branch
+ *      did nothing there but add GROUP_BY_ID lines (checkRangeDiff);
  *   4. compareSnapshots(): the merged catalogue keeps every entry of main and of the branch exactly,
  *      nothing changed on both sides, no new duplicate id / SKU / slug, the branch leaves every
  *      existing product's SKU, slug, price and images and the cart / checkout / Merchant feed outcome
@@ -53,12 +54,13 @@ export const RESOLVABLE_FILES = Object.freeze([
   "src/data/quoteOnlyLayoutPrices.ts",
   "src/data/categoryLandings.ts",
   "src/views/ProductDetailServer.tsx",
+  // Range-page group of a product (Shops, Worker Accommodation, ...): only when checkRangeDiff() passes.
+  "src/data/portableCabinRange.ts",
 ]);
 
 /** Existing files a product-content branch may change (the resolvable ones plus per-page size data). */
 export const CONTENT_FILES = Object.freeze([
   ...RESOLVABLE_FILES,
-  "src/data/portableCabinRange.ts",
   "src/data/workmenAccommodationSizes.ts",
   "src/data/workmenSizeSelector.ts",
   "src/data/workmenDiningHall.ts",
@@ -94,6 +96,9 @@ export const DETAIL_SERVER_LINES = Object.freeze([
   /^\s*\{(?:cs === "[a-z0-9-]+" && )?slug === "[a-z0-9-]+" && <div className="[a-z0-9 -]+"><[A-Z][A-Za-z0-9]*Content \/><\/div>\}$/,
   /^\s*$/,
 ]);
+
+/** A line a page may add to GROUP_BY_ID in portableCabinRange.ts: `"<catalogue id>": "<group id>",` and an optional comment. */
+export const RANGE_GROUP_LINE = /^ {2}"\d+": "[a-z]+(?:-[a-z]+)*",(?: \/\/ .*)?$/;
 
 const stripCr = (s) => s.replace(/\r$/, "");
 
@@ -184,6 +189,34 @@ export function checkCommerceDiff(baseText, diffText) {
   for (const h of parseHunks(diffText)) {
     const inside = h.on === 0 ? h.os >= start && h.os < end : h.os > start && h.os + h.on - 1 < end;
     if (!inside) problems.push(`productCommerce.ts: changes line ${h.os}, outside the PRODUCT_COMMERCE records (commerce rules are never updated automatically)`);
+  }
+  return problems;
+}
+
+/**
+ * portableCabinRange.ts puts each range-page card in its group (Shops, Worker Accommodation, ...). A page
+ * in a non-default group adds one line to GROUP_BY_ID, so two such pages, or a page and a main change next
+ * to its line, conflict there. Called only when that file conflicts: it is resolved automatically only if
+ * the branch did nothing in it but add GROUP_BY_ID lines (RANGE_GROUP_LINE): no removed or edited line,
+ * nothing outside that object. baseText = the file at the merge base, diffText = git diff -U0 <merge base>
+ * <branch> -- the file.
+ */
+export function checkRangeDiff(baseText, diffText) {
+  const lines = baseText.split("\n").map(stripCr);
+  const start = lines.findIndex((l) => /^const GROUP_BY_ID\b.*= \{$/.test(l)) + 1; // 1-based line of the opening
+  const endIdx = start > 0 ? lines.findIndex((l, i) => i >= start && l === "};") : -1;
+  if (start === 0 || endIdx < 0) return ["portableCabinRange.ts: the GROUP_BY_ID object was not found at the merge base"];
+  const end = endIdx + 1; // 1-based line of the closing "};"
+  const problems = [];
+  for (const h of parseHunks(diffText)) {
+    if (h.on !== 0) problems.push(`portableCabinRange.ts: removes or edits line ${h.os} (only new GROUP_BY_ID lines are resolved automatically)`);
+    else if (h.os < start || h.os >= end) problems.push(`portableCabinRange.ts: adds lines after line ${h.os}, outside GROUP_BY_ID`);
+  }
+  for (const raw of diffText.split("\n")) {
+    const line = stripCr(raw);
+    if (line.startsWith("+") && !line.startsWith("+++") && !RANGE_GROUP_LINE.test(line.slice(1))) {
+      problems.push(`portableCabinRange.ts: adds a line that is not a GROUP_BY_ID entry (${line.slice(1, 90).trim()})`);
+    }
   }
   return problems;
 }
