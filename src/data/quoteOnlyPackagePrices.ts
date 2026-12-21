@@ -245,6 +245,26 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "The customer prepares the plinth to the agreed drawing. Transport and on-site assembly are quoted separately for your location.",
   },
   /*
+   * Portable Bakery Outlet Cabin (id 72). Owner's page copy, 2026-12-19: one 20 × 10 ft bakery outlet with
+   * a glass front, a display and billing counter, a hand-wash basin and stock shelving (matched to the
+   * pictures, owner, 2026-12-19), enquiry-only with "Request a Site Quote" and kept out of the Merchant
+   * feed. `covers` is the copy's "Delivery and site quotation" sentences on what the base price covers and
+   * on the optional equipment, word for word but for the canopy the pictures show and the stock shelving in
+   * place of the stock room; `quotedSeparately` is its next sentence, word for word. Only the
+   * GST-inclusive figure is published: the owner's tax breakdown, benchmarks and price comparison stay off
+   * the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-BKO-2010": {
+    label: "Base price",
+    basePrice: 315_000,
+    covers:
+      "The base price covers the fitted cabin ex-works from our Bangalore yard, including the glass front, canopy, counter run, dry display, preparation top, basin, stock shelving, internal plumbing and wiring. The chilled display unit, oven, coffee machine and AC can be customer-supplied or quoted separately.",
+    quotedSeparately:
+      "Transport, crane placement, plinth work and external water and drainage connections are quoted for your location.",
+  },
+  /*
    * Portable Ticket Counter Cabin (id 70). Owner's page copy, 2026-12-19: one 10 × 8 ft fitted ticket and
    * billing cabin, enquiry-only with "Request a Site Quote" and kept out of the Merchant feed. The owner
    * approved showing the base price the same day ("Approve, show ₹1,49,860"), after the check the copy
