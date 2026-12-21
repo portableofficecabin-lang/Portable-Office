@@ -4065,6 +4065,86 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE SALON CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft) fitted salon
+     * with two styling stations, a shampoo area, a reception counter and a utility corner behind a glazed
+     * front, for first salons, neighbourhood grooming outlets, resort and club salons and township services.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD
+     * offer, no Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy's waiting bench and sized mirrors became
+     * the reception counter and backlit mirrors the pictures show (owner, "Match the pictures + note",
+     * 2026-12-19). The copy files the cabin under "Commercial", which the site does not have: the owner chose
+     * Portable Cabins, in the Shops group of the portable cabin range (portableCabinRange.ts GROUP_BY_ID),
+     * beside the Portable Shop Cabin and the Container Cafe and Restaurant. Id 66 is the copy's; the SKU is
+     * POC-SLN-2010 rather than the copy's suggested POC-PSC-2010, so it cannot be read as a size of the
+     * Portable Shop Cabin (POC-PSC-1010, which is in the Merchant feed; owner, 2026-12-19). Ids 63, 64 and 65
+     * are the Weighbridge Operator Cabin, the Electrical Control Room Cabin and the Portable Retail Showroom,
+     * each on its own unmerged branch. Appended last, so every existing product keeps its position.
+     */
+    id: "66",
+    sku: "POC-SLN-2010",
+    name: "Portable Salon Cabin, 20 × 10 ft, Two Styling Stations",
+    slug: "portable-salon-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (a reception counter where the copy had guest
+    // seating). Its first sentence opens the meta description's wording (productSEO.ts).
+    description:
+      "This 20 × 10 ft fitted salon cabin brings two styling stations, a shampoo area and a reception counter into one unit. The glazed front brings daylight into the salon and makes the styling area visible from the approach. The cabin comes with internal wiring and plumbing for connection to your site services.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable salon cabin with two styling stations, a shampoo basin, a reception counter and a glazed front. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row. No price. "Dimensions" in the first label:
+    // the page's "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Gross Footprint", value: "200 sq ft" },
+      { label: "Standard Layout", value: "Two styling stations, one shampoo basin and a reception counter" },
+      { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a white interior face" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and waterproof vinyl" },
+      { label: "Frontage", value: "Aluminium-framed toughened-glass door and display pane, with a signage fascia" },
+      {
+        label: "Electrical",
+        value: "MCB board with RCD, 4,000 K ceiling and station lighting, eight sockets, a dedicated 16 A styling circuit, two AC points and an exhaust fan",
+      },
+      { label: "Plumbing", value: "CPVC supply with an isolation valve and a single 50 mm rear drainage outlet" },
+      {
+        label: "Options",
+        value: "Split ACs, a third styling station, pedicure point, facial-bed layout, roller shutter, brand-colour cladding or a 30 × 10 ft configuration",
+      },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "20 × 10 ft salon cabin with a 200 sq ft gross footprint",
+      "Two styling stations with backlit mirrors, a shared styling counter and a dryer socket each",
+      "Shampoo area with a backwash basin, hot-and-cold mixer, geyser point and towel shelf",
+      "Glazed entrance and display pane below a fascia with power provision for signage",
+      "Curved reception counter with retail display shelving",
+      "Waterproof vinyl wet area with coved edges, a floor drain and an exhaust fan",
+      "Dedicated 16 A styling circuit, eight sockets and two AC points",
+      "Single 50 mm rear drainage outlet for connection to your site drainage",
+    ],
+    // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 3, 4, 1"): the front
+    // corner, the front straight on, the back and the roof from above. The copy also lists a styling-area
+    // view, a shampoo-area view and a floor plan; none was supplied. No original of these views is on
+    // record, so the files are served exactly as the owner dropped them, with no source claimed either way.
+    // No visible label or caption (owner rule, 2026-12-15); the alts follow the copy's wording
+    // (productImageCaptions.ts). The views show salon chairs, a split AC unit, plants and hair products that
+    // the standard price does not include, so the gallery carries the one included-items note the owner
+    // chose (productGalleryNotes). They are 3:2 and 2:1, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
+      "/images/products/portable-salon-cabin/portable-salon-cabin-front.webp",
+      "/images/products/portable-salon-cabin/portable-salon-cabin-rear.webp",
+      "/images/products/portable-salon-cabin/portable-salon-cabin-roof.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

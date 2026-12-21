@@ -101,6 +101,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a first aid room; this one is drawn from the copy's "Where it fits".
   "portable-first-aid-room-cabin": "First aid rooms for construction sites, factories, warehouses, quarries and plantations, and sick rooms for schools, hostels and event venues",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a salon; this one is drawn from the copy's "Where it fits".
+  "portable-salon-cabin": "First salons, neighbourhood grooming outlets, resort and club salons, and township services",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */

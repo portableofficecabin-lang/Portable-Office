@@ -566,6 +566,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of the 20 × 10 ft portable first aid room cabin with two sliding windows and the entrance door",
   "portable-first-aid-room-cabin-rear.webp":
     "Plain rear wall of the 20 × 10 ft portable first aid room cabin",
+  // Portable Salon Cabin (id 66, POC-SLN-2010): the owner's four views in the order the owner chose
+  // (2026-12-19, "All 4: order 2, 3, 4, 1"). The front corner carries the copy's exterior alt, word for
+  // word; the front view carries the copy's styling-area alt, since the two stations show through its
+  // display window; the back and the roof get plain alts naming what is visible. The copy's shampoo-area
+  // and floor-plan alts are not used, because those views were not supplied. No original of these views
+  // is on record, so the files are served exactly as the owner dropped them, with no source claimed either
+  // way. Nothing is written on or under any single picture (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is
+  // said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-salon-cabin-front-corner.webp":
+    "20 × 10 ft portable salon cabin with a glazed entrance and display window",
+  "portable-salon-cabin-front.webp":
+    "Two styling stations with mirrors and station lighting inside the salon cabin, seen through its display window",
+  "portable-salon-cabin-rear.webp":
+    "Plain rear wall of the 20 × 10 ft portable salon cabin",
+  "portable-salon-cabin-roof.webp":
+    "Roof of the 20 × 10 ft portable salon cabin seen from above",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -916,6 +933,12 @@ export const productGalleryNotes: Record<string, string> = {
   // 2026-12-19 ("Note incl. steps"): this one sentence, a what-is-included fact, not an image label.
   "portable-first-aid-room-cabin":
     "The split AC unit, entrance steps and medical supplies shown are not part of the standard price.",
+  // Portable Salon Cabin (id 66): the views show two salon chairs, a wall-mounted split AC unit, plants and
+  // hair products. The copy lists the chairs and AC units as options and does not include plants or
+  // products. Owner, 2026-12-19 ("Match the pictures + note"): this one sentence, a what-is-included fact,
+  // not an image label.
+  "portable-salon-cabin":
+    "The salon chairs, split AC unit, plants and hair products shown are not part of the standard price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1021,6 +1044,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   "portable-ticket-counter-cabin": "contain",
   // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-first-aid-room-cabin": "contain",
+  // The owner's views are 3:2 and the roof 2:1; "cover" would trim the cabin's ends and the roof in the 4:3
+  // frame.
+  "portable-salon-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
