@@ -1532,27 +1532,32 @@ export const products: Product[] = [
     categorySlug: "cargo-storage-shipping-containers",
     // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
     // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
-    shortDescription: "Used 20 ft shipping container in as-is grade, sold online at one fixed price with GST included, for storage and offices; dispatched within 7–10 working days when bought online.",
+    // 2026-12-21 owner: ENQUIRY-ONLY (productCommerce.ts, priceConfirmed false). The listing states no price and
+    // offers no online sale: the price, transport, and unloading and positioning are confirmed in the buyer's
+    // written quotation. `price` below is a record only (nothing shows it while priceConfirmed is false) and is
+    // not the owner's price (see productCommerce.ts).
+    shortDescription: "Used 20 ft shipping container in as-is grade for storage and offices; price, transport and unloading confirmed in your written quotation.",
     // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; 12-month warranty on the
     // structure; delivery per the site rule. Once the SKU is fed (held until a verified photo of the unit,
     // merchantFeedPolicy.ts), the description and the first spec rows become the feed's description,
     // highlights and details. (The old feature list described the Koramangala service range.)
-    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. The price includes GST. Transport is charged by delivery PIN code at checkout; crane or hydra unloading and positioning are an optional checkout line, otherwise arranged by the buyer. Fitted offices, cafés, homes and other conversions are quoted separately.",
+    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. It is not sold online: the price, transport to your site, and crane or hydra unloading and positioning are confirmed in your written quotation. Fitted offices, cafés, homes and other conversions are quoted separately.",
     specifications: [
       { label: "Size", value: "20 ft × 8 ft × 8 ft 6 in (standard height)" },
       { label: "Condition", value: "Used, as-is grade" },
       { label: "Warranty", value: "12 months from delivery on the structure (frame, corner posts and rails)" },
       { label: "Material", value: "Corten steel" },
-      { label: "Delivery", value: "Transport charged by PIN code at checkout; crane or hydra unloading is an optional checkout line" },
-      { label: "Dispatch Time", value: "7–10 working days (bought online); custom builds per written quotation" },
+      { label: "Price", value: "Confirmed in your written quotation" },
+      { label: "Delivery", value: "Transport, unloading and positioning quoted for your site" },
+      { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "One used 20 ft × 8 ft × 8 ft 6 in Corten steel container in as-is grade, sold in its current condition",
       "12-month warranty from delivery on the structure: frame, corner posts and rails",
-      "Price includes GST: the amount shown is what you pay for the container at checkout",
-      "Transport charged by delivery PIN code and shown at checkout before you pay",
-      "Crane or hydra unloading and positioning: the optional installation line at checkout; without it, the buyer arranges unloading",
-      "Dispatched within 7–10 working days when bought online",
+      "Enquiry only: the price is confirmed in your written quotation",
+      "Transport to your site quoted by delivery PIN code",
+      "Crane or hydra unloading and positioning quoted on request; without it, the buyer arranges unloading",
+      "Dispatch date confirmed in your written quotation",
       "Fitted offices, cafés, homes and other conversions are quoted separately",
     ],
     /* 2026-12-08 owner decision: the gallery is the four images supplied for #408, in this order:
@@ -3672,6 +3677,119 @@ export const products: Product[] = [
       "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-interior.webp",
       "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front.webp",
       "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PORTABLE COMPUTER LAB (owner's page copy and images, 2026-12-19). A 40 × 12 ft (480 sq ft) fitted
+     * computer lab for schools, colleges and skill centres: 20 workstation positions on two counter runs
+     * along the long walls, a central aisle, separate power and data trunking, a teacher's station and a
+     * network and UPS bay. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no
+     * Add to Cart, no JSON-LD offer, no Merchant feed item). The owner approved showing ONE GST-inclusive
+     * ex-works base price as page content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19: "Match the pictures"). The copy named high-level windows
+     * with mesh over both workstation runs, a 3 ft door at each end, a grid false ceiling with LED panels
+     * and a keyboard shelf at each position. The pictures show four sliding windows with security grilles
+     * in the front long wall only (the back long wall is solid), one steel entrance door with a vision
+     * panel, a door closer and steel steps, a white panelled ceiling with LED batten lights, light
+     * wood-grain walls and keyboards on the counter top. So the specifications follow the pictures, and a
+     * second door and keyboard shelves are options. The copy's other fittings (the teacher's station with
+     * its whiteboard, projector point and master switches, the rack and UPS bay, the trunking and the
+     * student circuits) stay as written, although the pictures do not show them all.
+     * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts) by the category default: the copy's "Institutional" group does not exist,
+     * and the owner chose Office & Site (2026-12-19). Id 74 and the SKU are the ones the copy suggests
+     * (70 to 73 are on other branches). Appended last, so every existing product keeps its position.
+     */
+    id: "74",
+    sku: "POC-PCL-4012",
+    name: "Portable Computer Lab, 40 × 12 ft, 20 Workstations",
+    slug: "portable-computer-lab",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The copy's introduction, as written (nothing in it differs from the pictures): the page's
+    // introduction beside the gallery.
+    description:
+      "This 40 × 12 ft portable computer lab gives schools, colleges and skill centres a fitted space for 20 workstations. Desks run along both long walls, leaving a central aisle for the teacher to reach each student. Separate power and data trunking keeps cables off the floor, and a dedicated bay beside the teacher’s station provides space for network equipment and a UPS.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 40 × 12 ft portable computer lab with 20 workstation positions along both long walls, a central aisle, separate power and data trunking, a teacher’s station and a network and UPS bay. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures (owner,
+    // 2026-12-19): the ceiling, lighting and finish rows follow the pictures, the copy's "Layout and
+    // included fit-out" items give the workstation, aisle, teacher, rack, entrance and window rows, and
+    // its "Options" row is the page's options list. No price. "Dimensions" in the first label: the
+    // page's "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "40 × 12 ft" },
+      { label: "Gross Footprint", value: "480 sq ft" },
+      { label: "Standard Layout", value: "20 workstation positions, teacher’s station, network rack provision and UPS bay" },
+      {
+        label: "Height",
+        value: "10 ft external, approximately 9 ft internal before the panelled ceiling, with a finished ceiling height of approximately 8 ft 6 in",
+      },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      {
+        label: "Walls and Roof",
+        value: "50 mm PUF-insulated sandwich panels with a light wood-grain interior finish and a white panelled ceiling",
+      },
+      { label: "Floor", value: "Steel chassis with cement fibre board and anti-static vinyl" },
+      {
+        label: "Workstations",
+        value: "Ten positions along each long wall on continuous 29 in-high counters, with approximately 2 × 2 ft of desk space, a CPU bay, one socket pair and one RJ45 point per position",
+      },
+      { label: "Central Aisle", value: "Proposed 5 ft clear aisle, confirmed in the final drawing with the selected chairs and equipment" },
+      {
+        label: "Teacher’s Station",
+        value: "Desk with space for a monitor, a whiteboard, a projector power point and master switches for the student socket circuits",
+      },
+      {
+        label: "Network and UPS Bay",
+        value: "Provision for a wall-mounted 9U rack and a shelf for the proposed 10 kVA UPS, with a dedicated 32 A feed",
+      },
+      { label: "Entrance", value: "One 3 ft steel door with a vision panel and door closer, with steel steps" },
+      { label: "Windows", value: "Four sliding windows with security grilles along the front long wall; the back long wall is solid" },
+      {
+        label: "Cable Management",
+        value: "Separate power and data compartments in the wall trunking, with 20 socket pairs and 20 RJ45 points routed to the rack bay",
+      },
+      {
+        label: "Electrical",
+        value: "Distribution board, four RCD-protected student circuits, LED batten lighting and provision for two 2-ton split AC units",
+      },
+    ],
+    // The copy's included fit-out as Key Features, matched to the pictures (owner, 2026-12-19).
+    features: [
+      "20 workstation positions, ten along each long wall",
+      "Continuous 29 in-high counters with a CPU bay at each position",
+      "One socket pair and one RJ45 point at every position",
+      "Separate power and data compartments in the wall trunking",
+      "Proposed 5 ft clear central aisle",
+      "Teacher’s station with monitor space, whiteboard, projector power point and master switches",
+      "Network and UPS bay with 9U rack provision and a dedicated 32 A feed",
+      "Four RCD-protected student socket circuits",
+      "Four sliding windows with security grilles",
+      "Steel entrance door with a vision panel, door closer and steel steps",
+      "50 mm PUF-insulated walls and roof",
+      "Anti-static vinyl flooring",
+      "LED batten lighting and provision for two 2-ton split AC units",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 4, 1, 3"): the
+    // front three-quarter view with the AC end wall, the interior, the front straight on and the plain
+    // back wall. The copy also lists a teacher and equipment view and a floor plan; neither was supplied.
+    // No original of these views is on record, so the files are served exactly as the owner dropped them,
+    // with no source claimed either way. No visible label or caption (owner rule, 2026-12-15); the alts
+    // describe only what each view shows (productImageCaptions.ts). The views show computers, chairs, a
+    // cupboard and AC units that the standard price does not include, so the gallery carries the one
+    // included-items note the owner chose (productGalleryNotes). The views are 3:1, so the gallery shows
+    // every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
+      "/images/products/portable-computer-lab/portable-computer-lab-interior.webp",
+      "/images/products/portable-computer-lab/portable-computer-lab-front.webp",
+      "/images/products/portable-computer-lab/portable-computer-lab-rear.webp",
     ],
     featured: false,
     inStock: true,

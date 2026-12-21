@@ -498,6 +498,23 @@ export const productImageAltText: Record<string, string> = {
     "Repair bench and accessory display seen through the display window of the 10 × 10 ft phone repair cabin",
   "portable-mobile-repair-shop-cabin-rear.webp":
     "Plain rear wall of the 10 × 10 ft mobile phone repair cabin",
+  // Portable Computer Lab (id 74, POC-PCL-4012): the gallery, in the order the owner chose ("All 4: order 2,
+  // 4, 1, 3", 2026-12-19). No original of these views is on record, so the files are served exactly as the
+  // owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The first
+  // two alts are the copy's exterior and workstation-area alts, matched to the pictures (owner, 2026-12-19:
+  // "Match the pictures"): four sliding windows with grilles, not high-level windows. The copy's teacher and
+  // equipment view and floor plan were not supplied; the last two alts name only what is visible, and never
+  // a photograph. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes).
+  "portable-computer-lab-front-corner.webp":
+    "40 × 12 ft portable computer lab with four sliding windows with grilles, a steel entrance door with steps and outdoor AC units on the end wall",
+  "portable-computer-lab-interior.webp":
+    "Two rows of workstation desks along the walls of the computer lab with a central aisle and a teacher’s desk at the far end",
+  "portable-computer-lab-front.webp":
+    "Front of the portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
+  "portable-computer-lab-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable computer lab",
   // Portable Retail Showroom (id 65, POC-PRS-3012): the gallery, in the order the owner chose ("All 4:
   // order 1, 4, 3, 2", 2026-12-19). The copy's exterior alt is used for the front corner, word for word;
   // its display-area, counter-and-stock-room and floor-plan alts are not used, because those views were
@@ -843,6 +860,11 @@ export const productGalleryNotes: Record<string, string> = {
   // pictures"): this one sentence, a what-is-included fact, not an image label.
   "portable-mobile-repair-shop-cabin":
     "The tools, test equipment and phone cases shown are not part of the standard price.",
+  // Portable Computer Lab (id 74): the views show computers, chairs, a cupboard and AC units, which the copy
+  // leaves out of the base price. Owner, 2026-12-19 ("Match the pictures", with one note): this one
+  // sentence, a what-is-included fact, not an image label.
+  "portable-computer-lab":
+    "The computers, chairs, cupboard and AC units shown are not part of the standard price.",
   // Portable Retail Showroom (id 65): the views show stock on display, a computer and scanner on the
   // counter, plants and an entrance ramp (an option in the copy). Owner, 2026-12-19 ("Match the pictures'
   // fittings"): one note covering those, a what-is-included fact, not an image label.
@@ -943,6 +965,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's views are 4:3 and nearly square; "cover" would trim the canopy and the steps in the 4:3
   // frame.
   "portable-mobile-repair-shop-cabin": "contain",
+  // The owner's four views are all 3:1; "cover" would cut off both ends of the 40 ft walls in the 4:3 frame.
+  "portable-computer-lab": "contain",
   // The owner's four views are 3:2 and 2:1; "cover" would trim the showroom's ends and the roof in the 4:3
   // frame.
   "portable-retail-showroom": "contain",

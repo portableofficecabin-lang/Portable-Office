@@ -90,6 +90,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // misdescribe a phone repair cabin; this one is drawn from the copy's "Where it fits".
   "portable-mobile-repair-shop-cabin": "First mobile phone repair outlets, service points beside electronics stores, and repair-and-accessories outlets at malls, markets, tech parks and bus stands",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a computer lab; this one is drawn from the copy's introduction.
+  "portable-computer-lab": "Fitted computer labs with 20 workstations for schools, colleges and skill centres",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a glass-front showroom; this one is drawn from the copy's "Where it fits".
   "portable-retail-showroom": "Roadside showrooms for tiles and sanitaryware, two-wheeler and EV displays, furniture and appliance outlets, and site sales galleries",
 };

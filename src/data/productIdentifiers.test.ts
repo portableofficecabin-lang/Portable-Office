@@ -45,7 +45,11 @@ describe("Product identifiers (feed + JSON-LD + page)", () => {
       // may stay listed, so its visible row keeps saying "Sold by": the offer it sells must itself
       // be an outright-sale resold unit. For every other SKU this is the original check.
       const offer = PRODUCT_COMMERCE.find((x) => x.id === offerProductIdFor(c!.id))!;
-      expect({ sku, outright: isOutrightSale(offer.id) }).toEqual({ sku, outright: true });
+      // An enquiry-only SKU selling its own offer (priceConfirmed false: POC-SC-KRMG from 2026-12-21) is not
+      // sold online, so it is not an outright sale until the sale returns; it is still a resold unit.
+      if (c!.priceConfirmed !== false || offer.id !== c!.id) {
+        expect({ sku, outright: isOutrightSale(offer.id) }).toEqual({ sku, outright: true });
+      }
       expect({ sku, offerResold: offer.sku in RESOLD_UNITS }).toEqual({ sku, offerResold: true });
       expect({ sku, variant: variantSkus.has(sku) }).toEqual({ sku, variant: false });
       // A unit we resell second-hand is, by definition, not new.
