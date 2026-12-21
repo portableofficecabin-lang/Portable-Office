@@ -16,6 +16,9 @@ const WEIGHBRIDGE_CABIN_PRICE = quoteOnlyPackagePrice("POC-WOC-1008", false);
 /** The Prefabricated Classroom's display-only base price (id 73, enquiry-only), for its meta description below. */
 const CLASSROOM_PRICE = quoteOnlyPackagePrice("POC-PCR-3020", false);
 
+/** The Portable Bakery Outlet Cabin's display-only base price (id 72, enquiry-only), for its meta description below. */
+const BAKERY_OUTLET_PRICE = quoteOnlyPackagePrice("POC-BKO-2010", false);
+
 /** The Portable Maintenance Workshop's display-only base price (id 69, enquiry-only), for its meta description below. */
 const MAINTENANCE_WORKSHOP_PRICE = quoteOnlyPackagePrice("POC-PMW-4012", false);
 
@@ -582,6 +585,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (CLASSROOM_PRICE ? ` ${packagePriceInclGst(CLASSROOM_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "prefabricated classroom, modular school classroom, 30 x 20 ft prefab classroom, prefab classroom, prefabricated school classroom, modular classroom building, prefab classroom for 40 students, 600 sq ft prefabricated classroom",
+  },
+  /* Portable Bakery Outlet Cabin (id 72) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
+   * are the owner's meta title and H1, word for word. `description` is the owner's meta description with
+   * the stock shelving the pictures show in place of the stock room (owner, "Match the pictures + note",
+   * 2026-12-19); its price is read from the same record as the price box and the size table
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` lead with the copy's three focus terms; each names a bakery or cakes, terms no other
+   * page targets, and none uses the shop, kiosk, showroom, cafe, glass-front or broad portable cabin terms
+   * other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical
+   * to productCommerce "72".feedTitle, which is what renders (no brand suffix). */
+  "72": {
+    title: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    h1: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    description:
+      "20 × 10 ft portable bakery outlet with a glass front, cake display bay, billing counter, hand-wash basin and stock shelving." +
+      (BAKERY_OUTLET_PRICE ? ` ${packagePriceInclGst(BAKERY_OUTLET_PRICE)} incl. GST.` : ""),
+    keywords: "portable bakery outlet cabin, prefab bakery outlet, bakery display cabin, portable bakery cabin, 20 x 10 ft bakery outlet, bakery outlet with display counter, modular bakery outlet, cake and bread display cabin, prefab bakery counter cabin, portable cake counter cabin",
   },
   /* Portable Maintenance Workshop (id 69) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
    * are the owner's meta title and H1, and `description` the owner's meta description, all matched to the

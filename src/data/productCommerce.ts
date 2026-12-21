@@ -1310,6 +1310,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); desks, benches, projector and AC are customer-supplied or quoted as options, the customer prepares the plinth, and transport and on-site assembly are quoted per site.",
   },
   {
+    /* PORTABLE BAKERY OUTLET CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and kept out of the Merchant feed, as the copy says ("exclude the enquiry-only listing from the
+     * Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and feedEligible() false:
+     * no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's
+     * fixed delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the
+     * sheet-steel grade row: transport, crane placement, plinth work and the external water and drainage
+     * connections are quoted for the location. basePrice is 0 so no figure here can ever be charged. The
+     * owner's copy shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts).
+     * feedTitle is the owner's meta title, the page <title> (this SKU is never fed), and must stay
+     * byte-identical to productSEO "72".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title is the owner's H1, word for word. */
+    id: "72", sku: "POC-BKO-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    feedTitle: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Bakery and cake outlets",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); the chilled display unit, oven, coffee machine and AC are optional, and transport, crane placement, plinth work and the external water and drainage connections are quoted for the location.",
+  },
+  {
     /* PORTABLE MAINTENANCE WORKSHOP (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Quote"
      * and kept out of the Merchant feed, as the copy's publication instructions say ("Keep the product
      * enquiry-only", "Do not enable Buy Now or Add to Cart", "Exclude from the Google Merchant feed").
