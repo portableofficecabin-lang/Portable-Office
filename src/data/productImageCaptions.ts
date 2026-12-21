@@ -480,6 +480,24 @@ export const productImageAltText: Record<string, string> = {
     "Front of the CCTV monitoring room cabin with a wide sliding window and a steel door with a viewing port",
   "portable-cctv-monitoring-room-cabin-rear.webp":
     "Window-free back wall of the CCTV monitoring room cabin",
+  // Portable Mobile Repair Shop Cabin (id 71, POC-MRS-1010): the owner's four views in the order the owner
+  // chose (2026-12-19, "All 4: order 2, 4, 3, 1"). The front corner carries the copy's exterior alt, word
+  // for word; the interior carries the copy's repair-bench alt matched to the picture (a plain lamp arm, not
+  // a magnifier, below the accessory rail); the front view names the bench and display seen through its
+  // window; the back gets a plain alt. The copy's service-area and floor-plan alts are not used, because
+  // those views were not supplied. No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. Nothing is written on or under any
+  // single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-mobile-repair-shop-cabin-front-corner.webp":
+    "10 × 10 ft mobile phone repair cabin with a glazed entrance and display window",
+  "portable-mobile-repair-shop-cabin-interior.webp":
+    "Phone repair bench with an anti-static mat, lamp arm and lockable handset drawers, below an accessory display rail",
+  "portable-mobile-repair-shop-cabin-front.webp":
+    "Repair bench and accessory display seen through the display window of the 10 × 10 ft phone repair cabin",
+  "portable-mobile-repair-shop-cabin-rear.webp":
+    "Plain rear wall of the 10 × 10 ft mobile phone repair cabin",
   // Portable Maintenance Workshop (id 69, POC-PMW-4012): the gallery, in the order the owner chose ("All 4:
   // order 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
@@ -821,6 +839,11 @@ export const productGalleryNotes: Record<string, string> = {
   // (2026-12-19): a what-is-included fact, not an image label.
   "portable-cctv-monitoring-room-cabin":
     "The monitors, computers, equipment rack, split AC, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.",
+  // Portable Mobile Repair Shop Cabin (id 71): the views show screwdrivers, a bench power supply, a board
+  // holder and phone cases. The copy leaves tools and stock to the customer. Owner, 2026-12-19 ("Match the
+  // pictures"): this one sentence, a what-is-included fact, not an image label.
+  "portable-mobile-repair-shop-cabin":
+    "The tools, test equipment and phone cases shown are not part of the standard price.",
   // Portable Maintenance Workshop (id 69): the views show hand tools, tool boxes, a tool trolley and spare
   // parts, which the copy does not include in the base configuration. Owner, 2026-12-19 ("Add one note"):
   // this one sentence, a what-is-included fact, not an image label.
@@ -918,6 +941,9 @@ export const productGalleryFit: Record<string, "contain"> = {
   "portable-school-library": "contain",
   // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-cctv-monitoring-room-cabin": "contain",
+  // The owner's views are 4:3 and nearly square; "cover" would trim the canopy and the steps in the 4:3
+  // frame.
+  "portable-mobile-repair-shop-cabin": "contain",
   // The owner's front and back views are 3:1 and the other two about 2:1; "cover" would cut off both ends
   // of the 40 ft walls in the 4:3 frame.
   "portable-maintenance-workshop": "contain",
