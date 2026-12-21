@@ -498,6 +498,23 @@ export const productImageAltText: Record<string, string> = {
     "Repair bench and accessory display seen through the display window of the 10 × 10 ft phone repair cabin",
   "portable-mobile-repair-shop-cabin-rear.webp":
     "Plain rear wall of the 10 × 10 ft mobile phone repair cabin",
+  // Portable Computer Lab (id 74, POC-PCL-4012): the gallery, in the order the owner chose ("All 4: order 2,
+  // 4, 1, 3", 2026-12-19). No original of these views is on record, so the files are served exactly as the
+  // owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The first
+  // two alts are the copy's exterior and workstation-area alts, matched to the pictures (owner, 2026-12-19:
+  // "Match the pictures"): four sliding windows with grilles, not high-level windows. The copy's teacher and
+  // equipment view and floor plan were not supplied; the last two alts name only what is visible, and never
+  // a photograph. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes).
+  "portable-computer-lab-front-corner.webp":
+    "40 × 12 ft portable computer lab with four sliding windows with grilles, a steel entrance door with steps and outdoor AC units on the end wall",
+  "portable-computer-lab-interior.webp":
+    "Two rows of workstation desks along the walls of the computer lab with a central aisle and a teacher’s desk at the far end",
+  "portable-computer-lab-front.webp":
+    "Front of the portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
+  "portable-computer-lab-rear.webp":
+    "Plain back wall of the 40 × 12 ft portable computer lab",
   // Electrical Control Room Cabin (id 64, POC-ECR-2010): the owner's five views (2026-12-19), in the order
   // the owner chose (2, 3, 4, 5, 1). The copy asks for "alt text that matches each image": the exterior
   // keeps the copy's own alt, word for word; the panel-wall alt is the copy's without the trench covers and
@@ -844,6 +861,11 @@ export const productGalleryNotes: Record<string, string> = {
   // pictures"): this one sentence, a what-is-included fact, not an image label.
   "portable-mobile-repair-shop-cabin":
     "The tools, test equipment and phone cases shown are not part of the standard price.",
+  // Portable Computer Lab (id 74): the views show computers, chairs, a cupboard and AC units, which the copy
+  // leaves out of the base price. Owner, 2026-12-19 ("Match the pictures", with one note): this one
+  // sentence, a what-is-included fact, not an image label.
+  "portable-computer-lab":
+    "The computers, chairs, cupboard and AC units shown are not part of the standard price.",
   // Electrical Control Room Cabin (id 64): the views show a fitted row of electrical panels and an
   // installed split air conditioner (indoor and outdoor units). The copy says switchgear comes from the
   // customer's electrical contractor and split AC is quoted separately, so the owner chose this one
@@ -945,6 +967,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's views are 4:3 and nearly square; "cover" would trim the canopy and the steps in the 4:3
   // frame.
   "portable-mobile-repair-shop-cabin": "contain",
+  // The owner's four views are all 3:1; "cover" would cut off both ends of the 40 ft walls in the 4:3 frame.
+  "portable-computer-lab": "contain",
   // The owner's five views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "electrical-control-room-cabin": "contain",
 };
