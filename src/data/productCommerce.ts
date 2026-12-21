@@ -1285,6 +1285,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); the weighbridge vendor supplies the indicator, PC, printer and UPS, and transport, lifting, placement and the plinth or steel stand are quoted per site.",
   },
+  {
+    /* PREFABRICATED CLASSROOM (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site Quote"
+     * and kept out of the Merchant feed, as the copy's publishing notes say ("exclude the enquiry-only
+     * listing from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable() and
+     * feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also
+     * withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: the base price is ex-works, the customer
+     * prepares the plinth, and transport and on-site assembly are quoted per site. basePrice is 0 so no
+     * figure here can ever be charged. The owner's copy shows ONE GST-inclusive ex-works base price as page
+     * content only (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and
+     * must stay byte-identical to productSEO "73".title; no brand suffix, within the 65 characters the site
+     * inventory allows. h1Title and feedTitle are the owner's H1 and meta title, as written. */
+    id: "73", sku: "POC-PCR-3020", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    feedTitle: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    size: "30 × 20 ft (600 sq ft)",
+    material: "Mild-steel portal frame with 50 mm PUF sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "School classes",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-19). The ex-works base price is display-only page content (quoteOnlyPackagePrices.ts); desks, benches, projector and AC are customer-supplied or quoted as options, the customer prepares the plinth, and transport and on-site assembly are quoted per site.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

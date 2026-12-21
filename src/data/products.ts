@@ -3245,6 +3245,88 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PREFABRICATED CLASSROOM (owner's page copy and images, 2026-12-19). A 30 × 20 ft (600 sq ft) classroom
+     * building planned for up to 40 students: a teaching wall, a student area, windows on both long walls,
+     * six ceiling fans and a rear shelf run, assembled on a customer-prepared plinth. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy described two doors, six windows, a 12 ft
+     * whiteboard with pin-up boards and a projector screen bracket, and a teacher's platform; the pictures
+     * show one steel door with a vision panel at the rear of the front long wall, eight grilled sliding
+     * windows (three on each long wall and two in the rear end wall), a green chalkboard and the teacher's
+     * desk at floor level. The text follows the pictures; the second door, platform, pin-up boards and
+     * projector screen bracket are options, and the copy's other fittings stay as listed.
+     * The copy said "List under Institutional", which the range does not have; the owner chose Portable
+     * Cabins → Office & Site, the category's default group (portableCabinRange.ts). Id 73 and the SKU are
+     * the ones the copy sets. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "73",
+    sku: "POC-PCR-3020",
+    name: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    slug: "prefabricated-classroom",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the page's introduction
+    // beside the gallery.
+    description:
+      "Add a 600 sq ft classroom for a new section or the next student intake. The 30 × 20 ft building uses an insulated panel system on a steel frame, assembled on a prepared plinth at your site. The layout includes a dedicated teaching wall, windows on both long sides and in the rear end wall, and a steel door at the rear of the room.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 30 × 20 ft prefabricated classroom for up to 40 students, with a teaching wall, eight windows, six ceiling fans and a rear storage shelf. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, with the doors, windows and teaching
+    // wall as the pictures show them (owner, 2026-12-19: "Match the pictures"). No price. "Dimensions" in
+    // the first label: the page's "Size:" line shows the first row whose label names dimensions, size or
+    // floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "30 × 20 ft" },
+      { label: "Gross Footprint", value: "600 sq ft" },
+      { label: "Planned Seating", value: "Up to 40 students, subject to the final furniture and aisle layout" },
+      { label: "Height", value: "10 ft at the eaves, approximately 9 ft internal clear height" },
+      { label: "Structure", value: "Mild-steel portal frame with primer and enamel finish, bolted to the prepared plinth" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a light-coloured interior finish, pitched roof with gutters and downpipes along both long walls" },
+      { label: "Floor", value: "Steel floor frame with cement fibre board and washable vinyl finish" },
+      { label: "Teaching Wall", value: "Wall-mounted teaching board on the front end wall, with space and a socket for the teacher’s desk" },
+      { label: "Windows", value: "Eight UPVC sliding windows with clear glazing, mesh and grilles: three on each long wall and two in the rear end wall" },
+      { label: "Door", value: "One 3 ft-wide outward-opening steel door with a vision panel and a lever lock, at the rear of the room" },
+      { label: "Electrical", value: "MCB board with RCD protection, six ceiling fans, two rows of LED tube lights, projector point, teacher’s socket and two spare sockets" },
+      {
+        label: "Options",
+        value:
+          "Second door, pin-up boards, projector screen bracket, raised teacher’s platform, split AC, false ceiling, smart-board power and conduit, veranda, attached toilet block, 40 × 20 ft classroom or two classrooms with a shared veranda",
+      },
+    ],
+    // Drawn from the owner's copy only, with the doors, windows and teaching wall matched to the pictures.
+    features: [
+      "30 × 20 ft classroom building with a 600 sq ft footprint, planned for up to 40 students",
+      "Teaching wall with a wall-mounted board, space and a socket for the teacher’s desk, and a projector point",
+      "Approximately 24 × 20 ft student area for five rows of eight or four rows of ten, confirmed on the final drawing",
+      "Eight sliding windows with grilles, three on each long wall and two in the rear end wall, for daylight and cross-ventilation",
+      "Six ceiling fans and two rows of LED tube lights on an MCB board with RCD protection",
+      "10 ft rear shelf run for bags and books, a notice board and space for a wall clock",
+      "Outward-opening steel door with a vision panel and a lever lock at the rear of the room",
+      "50 mm PUF-insulated panels on a bolted mild-steel portal frame that can be dismantled and reassembled",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 3, 4, 1"): the
+    // front corner with the door and the rear end wall, the interior, the front long wall straight on and
+    // the back long wall. The copy also lists a floor plan; none was supplied. No original of these views
+    // is on record, so the files are served exactly as the owner dropped them, with no source claimed
+    // either way. No visible label or caption (owner rule, 2026-12-15); the alts describe only what each
+    // view shows (productImageCaptions.ts). The views show desks, benches and teacher's furniture that the
+    // standard price does not include, and the customer-built plinth and steps, so the gallery carries one
+    // included-items note (productGalleryNotes). The views are 16:9 and 3:2, so the gallery shows every
+    // view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-interior.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-front.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
