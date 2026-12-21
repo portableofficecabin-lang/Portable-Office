@@ -464,6 +464,40 @@ export const productImageAltText: Record<string, string> = {
     "Front of the portable school library with three grilled sliding windows and a steel entrance door with two steps",
   "portable-school-library-back.webp":
     "Plain back wall of the portable school library on steel feet and concrete pads",
+  // Portable CCTV Monitoring Room Cabin (id 68, POC-CMR-2010): the owner's four views (2026-12-19), in the
+  // order the owner chose (2, 3, 4, 1). The copy asks to "match the alt text to the selected images": the
+  // exterior alt is the copy's with one wide sliding window in place of the "small windows" (the owner
+  // chose to match the pictures); the interior alt is the copy's console alt, word for word, plus the rack
+  // the picture shows beside the desk; the front and back views, which the copy does not list, name only
+  // what each shows. The copy's equipment-bay and floor-plan views were not supplied. Nothing is written
+  // on or under any single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and
+  // have no CARD_IMAGE_DISCLOSURE entry.
+  "portable-cctv-monitoring-room-cabin-three-quarter.webp":
+    "20 × 10 ft portable CCTV monitoring room cabin with a steel entrance door and a wide sliding window",
+  "portable-cctv-monitoring-room-cabin-interior.webp":
+    "Two-seat operator console facing the monitor wall inside the CCTV monitoring cabin, with the equipment rack beside it",
+  "portable-cctv-monitoring-room-cabin-front.webp":
+    "Front of the CCTV monitoring room cabin with a wide sliding window and a steel door with a viewing port",
+  "portable-cctv-monitoring-room-cabin-rear.webp":
+    "Window-free back wall of the CCTV monitoring room cabin",
+  // Portable Mobile Repair Shop Cabin (id 71, POC-MRS-1010): the owner's four views in the order the owner
+  // chose (2026-12-19, "All 4: order 2, 4, 3, 1"). The front corner carries the copy's exterior alt, word
+  // for word; the interior carries the copy's repair-bench alt matched to the picture (a plain lamp arm, not
+  // a magnifier, below the accessory rail); the front view names the bench and display seen through its
+  // window; the back gets a plain alt. The copy's service-area and floor-plan alts are not used, because
+  // those views were not supplied. No original of these views is on record, so the files are served
+  // exactly as the owner dropped them, with no source claimed either way. Nothing is written on or under any
+  // single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-mobile-repair-shop-cabin-front-corner.webp":
+    "10 × 10 ft mobile phone repair cabin with a glazed entrance and display window",
+  "portable-mobile-repair-shop-cabin-interior.webp":
+    "Phone repair bench with an anti-static mat, lamp arm and lockable handset drawers, below an accessory display rail",
+  "portable-mobile-repair-shop-cabin-front.webp":
+    "Repair bench and accessory display seen through the display window of the 10 × 10 ft phone repair cabin",
+  "portable-mobile-repair-shop-cabin-rear.webp":
+    "Plain rear wall of the 10 × 10 ft mobile phone repair cabin",
   // Electrical Control Room Cabin (id 64, POC-ECR-2010): the owner's five views (2026-12-19), in the order
   // the owner chose (2, 3, 4, 5, 1). The copy asks for "alt text that matches each image": the exterior
   // keeps the copy's own alt, word for word; the panel-wall alt is the copy's without the trench covers and
@@ -798,6 +832,18 @@ export const productGalleryNotes: Record<string, string> = {
   // the note names the books only.
   "portable-school-library":
     "The books shown are not part of the standard price. The children’s corner and issue counter at the entrance end are not in view.",
+  // Portable CCTV Monitoring Room Cabin (id 68): the views show monitors, computers, an equipment rack, an
+  // installed split air conditioner (indoor and outdoor units), a dome camera above the door, operator
+  // chairs and steel entrance steps. The copy says the integrator supplies the screens, recorders, rack,
+  // UPS and AC (the rack and AC can be quoted as options), so the owner chose this one included-items note
+  // (2026-12-19): a what-is-included fact, not an image label.
+  "portable-cctv-monitoring-room-cabin":
+    "The monitors, computers, equipment rack, split AC, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.",
+  // Portable Mobile Repair Shop Cabin (id 71): the views show screwdrivers, a bench power supply, a board
+  // holder and phone cases. The copy leaves tools and stock to the customer. Owner, 2026-12-19 ("Match the
+  // pictures"): this one sentence, a what-is-included fact, not an image label.
+  "portable-mobile-repair-shop-cabin":
+    "The tools, test equipment and phone cases shown are not part of the standard price.",
   // Electrical Control Room Cabin (id 64): the views show a fitted row of electrical panels and an
   // installed split air conditioner (indoor and outdoor units). The copy says switchgear comes from the
   // customer's electrical contractor and split AC is quoted separately, so the owner chose this one
@@ -894,6 +940,11 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 2.5:1; "cover" would trim the cabin's ends and the shelving in the 4:3
   // frame.
   "portable-school-library": "contain",
+  // The owner's four views are 16:9; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-cctv-monitoring-room-cabin": "contain",
+  // The owner's views are 4:3 and nearly square; "cover" would trim the canopy and the steps in the 4:3
+  // frame.
+  "portable-mobile-repair-shop-cabin": "contain",
   // The owner's five views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "electrical-control-room-cabin": "contain",
 };
