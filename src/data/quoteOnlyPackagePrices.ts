@@ -282,6 +282,44 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, crane placement and plinth work are quoted separately.",
   },
   /*
+   * Portable CCTV Monitoring Room Cabin (id 68). Owner's page copy, 2026-12-19: one 20 × 10 ft room with a
+   * two-seat console, monitor mounts, a rack bay, a UPS shelf and cable ducts, enquiry-only with "Request
+   * a Site Quote" and kept out of the Merchant feed. The copy's rule: display the GST-inclusive figure as
+   * the only customer-facing price and exclude the listing from the Merchant feed. `covers` and
+   * `quotedSeparately` are the copy's "Delivery and site quotation" paragraph, word for word. Only the
+   * GST-inclusive figure is published: the owner's tax breakdown, benchmark and price comparison stay
+   * internal, as the copy asks.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-CMR-2010": {
+    label: "Base price",
+    basePrice: 298_000,
+    covers:
+      "The base price covers the cabin, fitted console, monitor mounts, rack bay, UPS shelf, cable ducts and internal wiring ex-works from our Bangalore yard.",
+    quotedSeparately:
+      "Your integrator supplies the monitors, recorders, switches, rack, UPS and AC. The rack, UPS and AC can also be quoted as options. Transport, crane placement and plinth work are quoted for your location.",
+  },
+  /*
+   * Portable Mobile Repair Shop Cabin (id 71). Owner's page copy, 2026-12-19: one 10 × 10 ft fitted phone
+   * repair cabin with an L-shaped repair bench, lockable storage and an accessory display (matched to the
+   * pictures, owner, 2026-12-19), enquiry-only with "Request a Site Quote" and kept out of the Merchant
+   * feed. `covers` is the copy's "Delivery and site quotation" sentences on what the base price covers and
+   * on the options, word for word but for the fittings the pictures show (canopy, side window and entrance
+   * steps) in place of the roller shutter and service counter; `quotedSeparately` is its next sentence,
+   * word for word. Only the GST-inclusive figure is published: the owner's tax breakdown and price
+   * comparison stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-MRS-1010": {
+    label: "Base price",
+    basePrice: 159_000,
+    covers:
+      "The base price covers the fitted cabin ex-works from our Bangalore yard, including the glass front, canopy, side window, entrance steps, accessory display, repair bench and storage. Tools, soldering equipment, POS machine and split AC are customer-supplied or quoted as options.",
+    quotedSeparately: "Transport, lifting, placement and plinth work are quoted for your location.",
+  },
+  /*
    * Portable Retail Showroom (id 65). Owner's page copy, 2026-12-19: one 30 × 12 ft glass-front
    * showroom with a display floor, a billing counter and a stock room, enquiry-only with "Request a Site
    * Quote" and kept out of the Merchant feed. `covers` and `quotedSeparately` are the copy's "Delivery and
