@@ -74,6 +74,12 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a weighbridge operator's cabin; this one is drawn from the copy's introduction.
   "weighbridge-operator-cabin": "Operator cabins beside truck weighbridges, with the platform and weighing equipment in the operator’s line of sight",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a classroom; this one is drawn from the copy's introduction.
+  "prefabricated-classroom": "Additional school classrooms for a new section or the next student intake",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a bakery outlet; this one is drawn from the copy's "Where it fits".
+  "portable-bakery-outlet-cabin": "Street-facing bakery counters, first outlets for home bakers, and township, petrol station and highway sales points",
   // Owner's page copy (2026-12-18): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a guest check-in cabin; this one is drawn from the copy.
   "resort-reception-cabin": "Guest check-in and arrival points for resorts, farm stays, campsites and visitor sites",

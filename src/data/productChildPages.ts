@@ -351,6 +351,8 @@ export const productChildGroups: ProductChildGroup[] = [
         related: [
           { label: "Choosing a cabin size", href: "/guides/portable-cabin-sizes-and-dimensions" },
           { label: "Insulation & cooling", href: "/products/portable-cabin/insulation-and-cooling" },
+          // Owner, 2026-12-19: the classroom product page and this guide link both ways.
+          { label: "30 × 20 ft prefabricated classroom", href: "/products/prefabricated-classroom" },
         ],
       },
       {

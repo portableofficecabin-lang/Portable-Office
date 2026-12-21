@@ -3247,6 +3247,178 @@ export const products: Product[] = [
   },
   {
     /*
+     * PREFABRICATED CLASSROOM (owner's page copy and images, 2026-12-19). A 30 × 20 ft (600 sq ft) classroom
+     * building planned for up to 40 students: a teaching wall, a student area, windows on both long walls,
+     * six ceiling fans and a rear shelf run, assembled on a customer-prepared plinth. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy described two doors, six windows, a 12 ft
+     * whiteboard with pin-up boards and a projector screen bracket, and a teacher's platform; the pictures
+     * show one steel door with a vision panel at the rear of the front long wall, eight grilled sliding
+     * windows (three on each long wall and two in the rear end wall), a green chalkboard and the teacher's
+     * desk at floor level. The text follows the pictures; the second door, platform, pin-up boards and
+     * projector screen bracket are options, and the copy's other fittings stay as listed.
+     * The copy said "List under Institutional", which the range does not have; the owner chose Portable
+     * Cabins → Office & Site, the category's default group (portableCabinRange.ts). Id 73 and the SKU are
+     * the ones the copy sets. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "73",
+    sku: "POC-PCR-3020",
+    name: "Prefabricated Classroom, 30 × 20 ft, for Up to 40 Students",
+    slug: "prefabricated-classroom",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the page's introduction
+    // beside the gallery.
+    description:
+      "Add a 600 sq ft classroom for a new section or the next student intake. The 30 × 20 ft building uses an insulated panel system on a steel frame, assembled on a prepared plinth at your site. The layout includes a dedicated teaching wall, windows on both long sides and in the rear end wall, and a steel door at the rear of the room.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 30 × 20 ft prefabricated classroom for up to 40 students, with a teaching wall, eight windows, six ceiling fans and a rear storage shelf. Supplied on enquiry.",
+    // The owner's size table and specification table, row for row, with the doors, windows and teaching
+    // wall as the pictures show them (owner, 2026-12-19: "Match the pictures"). No price. "Dimensions" in
+    // the first label: the page's "Size:" line shows the first row whose label names dimensions, size or
+    // floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "30 × 20 ft" },
+      { label: "Gross Footprint", value: "600 sq ft" },
+      { label: "Planned Seating", value: "Up to 40 students, subject to the final furniture and aisle layout" },
+      { label: "Height", value: "10 ft at the eaves, approximately 9 ft internal clear height" },
+      { label: "Structure", value: "Mild-steel portal frame with primer and enamel finish, bolted to the prepared plinth" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a light-coloured interior finish, pitched roof with gutters and downpipes along both long walls" },
+      { label: "Floor", value: "Steel floor frame with cement fibre board and washable vinyl finish" },
+      { label: "Teaching Wall", value: "Wall-mounted teaching board on the front end wall, with space and a socket for the teacher’s desk" },
+      { label: "Windows", value: "Eight UPVC sliding windows with clear glazing, mesh and grilles: three on each long wall and two in the rear end wall" },
+      { label: "Door", value: "One 3 ft-wide outward-opening steel door with a vision panel and a lever lock, at the rear of the room" },
+      { label: "Electrical", value: "MCB board with RCD protection, six ceiling fans, two rows of LED tube lights, projector point, teacher’s socket and two spare sockets" },
+      {
+        label: "Options",
+        value:
+          "Second door, pin-up boards, projector screen bracket, raised teacher’s platform, split AC, false ceiling, smart-board power and conduit, veranda, attached toilet block, 40 × 20 ft classroom or two classrooms with a shared veranda",
+      },
+    ],
+    // Drawn from the owner's copy only, with the doors, windows and teaching wall matched to the pictures.
+    features: [
+      "30 × 20 ft classroom building with a 600 sq ft footprint, planned for up to 40 students",
+      "Teaching wall with a wall-mounted board, space and a socket for the teacher’s desk, and a projector point",
+      "Approximately 24 × 20 ft student area for five rows of eight or four rows of ten, confirmed on the final drawing",
+      "Eight sliding windows with grilles, three on each long wall and two in the rear end wall, for daylight and cross-ventilation",
+      "Six ceiling fans and two rows of LED tube lights on an MCB board with RCD protection",
+      "10 ft rear shelf run for bags and books, a notice board and space for a wall clock",
+      "Outward-opening steel door with a vision panel and a lever lock at the rear of the room",
+      "50 mm PUF-insulated panels on a bolted mild-steel portal frame that can be dismantled and reassembled",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 3, 4, 1"): the
+    // front corner with the door and the rear end wall, the interior, the front long wall straight on and
+    // the back long wall. The copy also lists a floor plan; none was supplied. No original of these views
+    // is on record, so the files are served exactly as the owner dropped them, with no source claimed
+    // either way. No visible label or caption (owner rule, 2026-12-15); the alts describe only what each
+    // view shows (productImageCaptions.ts). The views show desks, benches and teacher's furniture that the
+    // standard price does not include, and the customer-built plinth and steps, so the gallery carries one
+    // included-items note (productGalleryNotes). The views are 16:9 and 3:2, so the gallery shows every
+    // view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-interior.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-front.webp",
+      "/images/products/prefabricated-classroom/prefabricated-classroom-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PORTABLE BAKERY OUTLET CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
+     * bakery retail outlet with a glass front along its long side, one display and billing counter run, a
+     * hand-wash basin and preparation top behind the counter and stock shelving at the far end, for bakery
+     * brands, home bakers and township, petrol station and highway sales points.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD
+     * offer, no Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. MATCHED TO THE PICTURES (owner, "Match the
+     * pictures + note", 2026-12-19): the copy's 10 ft glazed front, L-shaped counter, 6 × 10 ft customer area
+     * and 4 × 10 ft rear stock room became the long-side glazing with a canopy, the straight counter run with
+     * a customer aisle along the glass, and stock shelving with a cupboard at the far end that the pictures
+     * show; a partitioned stock room with a rear door is listed as an option. The copy files the cabin under
+     * "Commercial", which the site does not have: the owner chose Portable Cabins, in the Shops group of the
+     * portable cabin range (portableCabinRange.ts GROUP_BY_ID). Id 72 and SKU POC-BKO-2010 are the copy's.
+     * Ids 63–71 are other new pages, each on its own unmerged branch. Appended last, so every existing
+     * product keeps its position.
+     */
+    id: "72",
+    sku: "POC-BKO-2010",
+    name: "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter",
+    slug: "portable-bakery-outlet-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (glazing along the long side, one straight counter
+    // run, stock shelving at the far end).
+    description:
+      "This 20 × 10 ft bakery outlet gives bakeries and central kitchens a dedicated retail counter for cakes, breads and savouries. The glass frontage along the long side puts the display in view from the street. Inside, one straight counter run brings chilled display provision, dry display, billing and packing together, with a hand-wash basin behind the counter and stock shelving at the far end.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable bakery outlet cabin with a glass front, a display and billing counter, a hand-wash basin and stock shelving. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures. No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Gross Footprint", value: "200 sq ft" },
+      { label: "Standard Layout", value: "Glass frontage, display and billing counter, hand-wash station and stock shelving" },
+      { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      {
+        label: "Walls and Roof",
+        value: "50 mm PUF-insulated sandwich panels with a cream interior finish and washable PVC lining up to 4 ft at the counter and stock shelving",
+      },
+      {
+        label: "Floor",
+        value: "Steel chassis, cement fibre board and washable vinyl, with coved edges along the service side and a floor drain at the basin",
+      },
+      {
+        label: "Frontage",
+        value: "Aluminium-framed toughened-glass door and three fixed display panes along the 20 ft side, door closer, canopy with downlights, signage fascia with a power point and a sliding window in the end wall",
+      },
+      {
+        label: "Electrical and Ventilation",
+        value: "MCB board with RCD protection, ten sockets including a display-counter circuit, warm 3,000 K LED lights, a 1.5-ton AC point and a mesh-screened exhaust fan",
+      },
+      { label: "Plumbing", value: "CPVC supply with isolation valve and a 40 mm drain to a single rear outlet" },
+      {
+        label: "Options",
+        value: "Chilled display unit, split AC, roller shutter, two-seat window bench, coffee-machine point, brand-colour cladding, a partitioned stock room with a rear door or a 30 × 10 ft layout with seating",
+      },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "20 × 10 ft bakery outlet with a 200 sq ft gross footprint",
+      "Three fixed display panes and a glazed entrance along the 20 ft front, under a canopy with downlights",
+      "Counter run with a 5 ft chilled-display bay, a 5 ft glass-fronted dry display and a 4 ft billing counter",
+      "Cash drawer, card-machine shelf and packing shelf at the billing counter",
+      "Stainless-steel preparation top and hand-wash basin with a mixer tap behind the counter",
+      "Wall shelving for bread, trays and packaging, with a storage cupboard at the far end",
+      "Ten sockets including a display-counter circuit, warm 3,000 K LED lights and a 1.5-ton AC point",
+      "Washable vinyl floor with coved edges along the service side and a floor drain at the basin",
+    ],
+    // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 1, 3, 4"): the front
+    // corner, the interior, the front straight on and the back. The copy also lists a service-side view and a
+    // floor plan; neither was supplied. No original of these views is on record, so the files are served
+    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+    // (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views show a
+    // chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
+    // include, so the gallery carries the one included-items note the owner chose (productGalleryNotes). They
+    // are 2:1, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-interior.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
      * RESORT RECEPTION CABIN, 20 × 10 FT, WITH CHECK-IN COUNTER (owner's page copy and images,
      * 2026-12-18). A 20 × 10 ft cabin (200 sq ft gross footprint) with a fitted check-in counter, a
      * waiting area and a lockable storeroom, for resorts, farm stays, campsites and visitor sites.
