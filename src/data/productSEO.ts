@@ -19,6 +19,9 @@ const CLASSROOM_PRICE = quoteOnlyPackagePrice("POC-PCR-3020", false);
 /** The Portable Bakery Outlet Cabin's display-only base price (id 72, enquiry-only), for its meta description below. */
 const BAKERY_OUTLET_PRICE = quoteOnlyPackagePrice("POC-BKO-2010", false);
 
+/** The Portable School Library's display-only base price (id 75, enquiry-only), for its meta description below. */
+const SCHOOL_LIBRARY_PRICE = quoteOnlyPackagePrice("POC-PSL-3012", false);
+
 /**
  * The Resort Reception Cabin's display-only price (id 61), as its own meta description states it, read
  * from the one record the price box and the size table also read (quoteOnlyPackagePrices.ts), so the
@@ -607,6 +610,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "20 × 10 ft portable bakery outlet with a glass front, cake display bay, billing counter, hand-wash basin and stock shelving." +
       (BAKERY_OUTLET_PRICE ? ` ${packagePriceInclGst(BAKERY_OUTLET_PRICE)} incl. GST.` : ""),
     keywords: "portable bakery outlet cabin, prefab bakery outlet, bakery display cabin, portable bakery cabin, 20 x 10 ft bakery outlet, bakery outlet with display counter, modular bakery outlet, cake and bread display cabin, prefab bakery counter cabin, portable cake counter cabin",
+  },
+  /* Portable School Library (id 75) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are
+   * the owner's meta title and H1, word for word. `description` is the owner's meta description matched to
+   * the pictures (owner, 2026-12-19: "Match pictures + note"): 8 reading seats, the two tables of four the
+   * interior view shows, not 12. Its price is read from the same record as the price box and the
+   * size-and-price table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and
+   * has no JSON-LD Offer. `keywords` lead with the copy's three focus terms (portable school library, prefab
+   * library cabin, portable reading room); every keyword names a library or a reading room, and none uses a
+   * term another page owns (classroom, computer lab, training room, portable cabin, porta cabin, office
+   * cabin, container; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical
+   * to productCommerce "75".feedTitle, which is what renders (no brand suffix). */
+  "75": {
+    title: "Portable School Library, 30 × 12 ft, Approx. 2,500 Books",
+    h1: "Portable School Library, 30 × 12 ft, Approx. 2,500 Books",
+    description:
+      "30 × 12 ft portable school library with shelving for about 2,500 books, 8 reading seats, a librarian’s counter and a children’s corner." +
+      (SCHOOL_LIBRARY_PRICE ? ` ${packagePriceInclGst(SCHOOL_LIBRARY_PRICE)} incl. GST.` : ""),
+    keywords: "portable school library, prefab library cabin, portable reading room, school library cabin, prefab school library, portable library 30 x 12 ft, modular library room, community library cabin",
   },
   /* Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61) — enquiry-only (owner's page copy,
    * 2026-12-18). `title` and `h1` are the owner's meta title and heading; `title` must stay

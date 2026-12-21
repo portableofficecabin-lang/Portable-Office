@@ -125,6 +125,7 @@ import { PortableFarmStayRoomContent } from "@/components/products/PortableFarmS
 import { WeighbridgeOperatorCabinContent } from "@/components/products/WeighbridgeOperatorCabinContent";
 import { PrefabricatedClassroomContent } from "@/components/products/PrefabricatedClassroomContent";
 import { PortableBakeryOutletCabinContent } from "@/components/products/PortableBakeryOutletCabinContent";
+import { PortableSchoolLibraryContent } from "@/components/products/PortableSchoolLibraryContent";
 import { ResortReceptionCabinContent } from "@/components/products/ResortReceptionCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -1103,6 +1104,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefabricated-classroom" && <div className="mt-16"><PrefabricatedClassroomContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "portable-bakery-outlet-cabin" && <div className="mt-16"><PortableBakeryOutletCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
+          {slug === "portable-school-library" && <div className="mt-16"><PortableSchoolLibraryContent /></div>}
           {/* Owner's page copy, 2026-12-18 (enquiry-only; its ex-works price is also in the price box above). */}
           {slug === "resort-reception-cabin" && <div className="mt-16"><ResortReceptionCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
