@@ -129,6 +129,7 @@ import { PortableSchoolLibraryContent } from "@/components/products/PortableScho
 import { PortableCctvMonitoringRoomCabinContent } from "@/components/products/PortableCctvMonitoringRoomCabinContent";
 import { PortableMobileRepairShopCabinContent } from "@/components/products/PortableMobileRepairShopCabinContent";
 import { PortableComputerLabContent } from "@/components/products/PortableComputerLabContent";
+import { PortableMaintenanceWorkshopContent } from "@/components/products/PortableMaintenanceWorkshopContent";
 import { PortableFirstAidRoomCabinContent } from "@/components/products/PortableFirstAidRoomCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -1115,6 +1116,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "portable-mobile-repair-shop-cabin" && <div className="mt-16"><PortableMobileRepairShopCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "portable-computer-lab" && <div className="mt-16"><PortableComputerLabContent /></div>}
+          {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
+          {slug === "portable-maintenance-workshop" && <div className="mt-16"><PortableMaintenanceWorkshopContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "portable-first-aid-room-cabin" && <div className="mt-16"><PortableFirstAidRoomCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
