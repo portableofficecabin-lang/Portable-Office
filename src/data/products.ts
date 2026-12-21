@@ -3514,6 +3514,82 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE CCTV MONITORING ROOM CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft
+     * (200 sq ft) room for watching camera feeds: a two-seat operator console below a monitor wall on one
+     * 10 ft end wall, an equipment corner beside the console with a rack bay, a UPS shelf and a cable
+     * tray, a supervisor's area and pre-fitted cable routes. ENQUIRY-ONLY: productCommerce.ts has kind
+     * "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The
+     * owner's copy shows ONE GST-inclusive base price as page content only (quoteOnlyPackagePrices.ts); no
+     * price is stored here. The copy also specified a rear entrance with a lobby strip, two small windows,
+     * a mid-grey interior, a 3 × 10 ft equipment bay along a side wall and a 10 ft-wide console with drawer
+     * pedestals; the owner chose to match the pictures instead (2026-12-19): a steel door with a viewing
+     * port on the front long wall beside one wide sliding window with a blackout blind, light wood-finish
+     * walls, and the rack bay and a two-door cupboard beside the desk. Filed under Portable Cabins, so it
+     * joins Office & Site in the portable cabin range (portableCabinRange.ts), as the copy says. Id 68 and
+     * the SKU are the ones the copy suggests; 63 to 67 are the other new pages on their own unmerged
+     * branches. Appended last, so every existing product keeps its position in the array.
+     */
+    id: "68",
+    sku: "POC-CMR-2010",
+    name: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft",
+    slug: "portable-cctv-monitoring-room-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the equipment sits in a corner
+    // beside the console, and the walls are a light wood finish, not mid-grey. The page's introduction
+    // beside the gallery.
+    description:
+      "Give your operators a dedicated room to watch camera feeds, log incidents and coordinate responses. This 20 × 10 ft CCTV monitoring cabin pairs a two-seat console with a monitor wall and an equipment corner beside it. A blackout blind and dimmable lights help reduce glare. Internal wiring and cable routes are fitted before delivery so your integrator can connect the equipment on site.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable CCTV monitoring room with a two-seat console, a monitor wall, a rack bay with a UPS shelf and pre-fitted cable ducts. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures (owner,
+    // 2026-12-19): light wood-finish walls, and a window row for the one wide sliding window. No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Gross Footprint", value: "200 sq ft" },
+      { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels with a light wood-finish interior" },
+      { label: "Floor", value: "Steel chassis, cement fibre board and anti-static vinyl, with a floor duct to the rack bay" },
+      { label: "Lighting and Power", value: "MCB board, separate RCD-protected equipment circuit, twelve sockets, dimmable LED ceiling lights and a desk light strip" },
+      { label: "Cooling and Ventilation", value: "AC connection point and an exhaust fan above the equipment corner. AC capacity is confirmed against the selected equipment’s heat load." },
+      { label: "Door and Access Provision", value: "Steel door with lever lock, hasp and viewing port, plus conduit for an access-control reader" },
+      { label: "Window", value: "One wide two-panel sliding window with a blackout blind" },
+      { label: "Options", value: "Split AC, 24U or 42U equipment rack, UPS, second rack bay, raised floor, toilet in place of the supervisor’s area or a 30 × 10 ft configuration" },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "20 × 10 ft cabin with a 200 sq ft gross footprint",
+      "Two-seat operator console below the monitor wall",
+      "VESA mounts for up to six 32 in monitors or two 55 in screens",
+      "Equipment corner with a rack bay, UPS shelf and cable tray",
+      "Floor duct from the rear cable entry, with a gland plate for 50 mm conduits",
+      "Separate RCD-protected equipment circuit and twelve sockets",
+      "Blackout blind and dimmable LED lighting to help reduce glare",
+      "Steel door with a viewing port and conduit for an access-control reader",
+    ],
+    // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 3, 4, 1"): the
+    // front three-quarter view, the interior with the console and monitor wall, the front straight on and
+    // the back. The copy's equipment-bay and floor-plan views were not supplied. The files are served
+    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
+    // (owner rule, 2026-12-15); the alts name only what each view shows (productImageCaptions.ts). The
+    // views show monitors, computers, a rack, a split AC, a dome camera, operator chairs and entrance steps
+    // that the standard price does not include, so the gallery carries the one included-items note the
+    // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-front.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-rear.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
