@@ -487,9 +487,9 @@ export const productImageAltText: Record<string, string> = {
   // for word; the interior carries the copy's repair-bench alt matched to the picture (a plain lamp arm, not
   // a magnifier, below the accessory rail); the front view names the bench and display seen through its
   // window; the back gets a plain alt. The copy's service-area and floor-plan alts are not used, because
-  // those views were not supplied. No original of these views is on record, so the files are served
-  // exactly as the owner dropped them, with no source claimed either way. Nothing is written on or under any
-  // single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // those views were not supplied. The originals were found with their content credentials, so each file is
+  // the owner's picture byte for byte plus the IPTC AI source type (2026-12-21). Nothing is written on or
+  // under any single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
   // CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is said once, in the gallery note
   // (productGalleryNotes), not in these alts.
   "portable-mobile-repair-shop-cabin-front-corner.webp":

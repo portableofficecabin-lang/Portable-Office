@@ -3670,10 +3670,10 @@ export const products: Product[] = [
     ],
     // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 4, 3, 1"): the front
     // corner, the interior, the front straight on and the back. The copy also lists a service-and-display
-    // view and a floor plan; neither was supplied. No original of these views is on record, so the files
-    // are served exactly as the owner dropped them, with no source claimed either way. No visible label or
-    // caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The
-    // views show tools, test equipment and phone cases that the standard price does not include, so the
+    // view and a floor plan; neither was supplied. The originals were found with their content credentials,
+    // so each file is the owner's picture byte for byte plus the IPTC AI source type (2026-12-21). No visible
+    // label or caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts).
+    // The views show tools, test equipment and phone cases that the standard price does not include, so the
     // gallery carries the one included-items note the owner chose (productGalleryNotes). They are 4:3 and
     // nearly square, so the gallery shows them whole ("contain").
     images: [
