@@ -54,6 +54,7 @@ import { ContainerOfficeContent } from "@/components/products/ContainerOfficeCon
 import { MSContainerOfficeCabinContent } from "@/components/products/MSContainerOfficeCabinContent";
 import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 import { AVAILABILITY_PILL_LABEL, showsAvailabilityPill } from "@/data/quoteOnlyAvailabilityPill";
+import { showsFeaturedBadge } from "@/data/pageOnlyFeaturedBadge";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
@@ -135,6 +136,7 @@ import { PortableFirstAidRoomCabinContent } from "@/components/products/Portable
 import { PortableSalonCabinContent } from "@/components/products/PortableSalonCabinContent";
 import { PortableRetailShowroomContent } from "@/components/products/PortableRetailShowroomContent";
 import { ResortReceptionCabinContent } from "@/components/products/ResortReceptionCabinContent";
+import { ElectricalControlRoomCabinContent } from "@/components/products/ElectricalControlRoomCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
@@ -235,6 +237,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const layoutPrices = quoteOnlyLayoutPrices(commerce?.sku, buyable);
   /** False only for a quote-only SKU whose page shows no "Made to Order" pill (quoteOnlyAvailabilityPill.ts). */
   const availabilityPill = showsAvailabilityPill(commerce?.sku, buyable);
+  /** `product.featured`, or a SKU whose own page alone shows the "Featured" image badge (pageOnlyFeaturedBadge.ts). */
+  const featuredBadge = showsFeaturedBadge(commerce?.sku, product.featured);
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -974,7 +978,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 productName: product.name,
                 productImageAlt: imageAlt,
                 productImageTitle: imageTitle,
-                featured: product.featured,
+                featured: featuredBadge,
                 inStock: product.inStock,
                 purchasable: buyable,
                 note: getProductGalleryNote(slug),
@@ -988,7 +992,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 productImageAlt={imageAlt}
                 productImageTitle={imageTitle}
                 imageMeta={labelledImageMeta}
-                featured={product.featured}
+                featured={featuredBadge}
                 inStock={product.inStock}
                 purchasable={buyable}
                 availabilityPill={availabilityPill}
@@ -1133,6 +1137,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "portable-retail-showroom" && <div className="mt-16"><PortableRetailShowroomContent /></div>}
           {/* Owner's page copy, 2026-12-18 (enquiry-only; its ex-works price is also in the price box above). */}
           {slug === "resort-reception-cabin" && <div className="mt-16"><ResortReceptionCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
+          {slug === "electrical-control-room-cabin" && <div className="mt-16"><ElectricalControlRoomCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}

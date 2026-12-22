@@ -4302,6 +4302,85 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * ELECTRICAL CONTROL ROOM CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
+     * prefabricated panel room for LT panels, motor control centres (MCCs) and distribution boards: a
+     * window-free panel wall, an outward-opening 5 × 7 ft double equipment-entry door with a sliding
+     * window beside it, an operating aisle and one high-level louvred vent. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy also specified a second door and an
+     * operator's area at one end, a covered floor cable trench with an aisle mat, and two exhaust fans
+     * with two low-level inlets; the owner chose to match the pictures instead (2026-12-19), so the
+     * standard build has none of them (the trench is listed as an option, with the copy's own FAQ answer).
+     * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts), as the copy says. Id 64 and the SKU are the ones the copy suggests; 63 is
+     * the Weighbridge Operator Cabin on its own unmerged branch. Appended last, so every existing product
+     * keeps its position in the array.
+     */
+    id: "64",
+    sku: "POC-ECR-2010",
+    name: "Electrical Control Room Cabin, 20 × 10 ft",
+    slug: "electrical-control-room-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-19): the floor cable trench and the
+    // separate operator's area are not part of the standard build, so their words are gone. The page's
+    // introduction beside the gallery.
+    description:
+      "This 20 × 10 ft panel-ready cabin gives LT panels, motor control centres (MCCs) and distribution boards a dedicated room. The layout brings the panel wall and equipment-entry doors together.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft prefab electrical control room with a window-free panel wall, a double equipment-entry door, earthing studs and a louvred vent. Supplied on enquiry.",
+    // The copy's size table and specification table, row for row, matched to the pictures (owner,
+    // 2026-12-19): one double door, a sliding window and one louvred vent; no second door, no operator's
+    // furniture and no trench as standard (the trench moves to the copy's options). No price.
+    // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
+    // dimensions, size or floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Gross Footprint", value: "200 sq ft" },
+      { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish, with two M12 earthing studs bonded to the chassis" },
+      { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels. Rock-wool panels can be quoted to suit the project specification." },
+      { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
+      { label: "Door", value: "Outward-opening 5 × 7 ft double equipment-entry door with panic bar and external hasp. Final hardware follows the agreed access and exit layout." },
+      { label: "Window", value: "One sliding window beside the door" },
+      { label: "Ventilation", value: "One high-level louvred vent with a weather hood in the end wall" },
+      { label: "Electrical", value: "FRLS copper wiring in conduit, MCB board, LED and emergency lighting, four 6 A sockets, one 16 A socket and an AC point" },
+      { label: "Fittings", value: "Extinguisher and first-aid brackets, electrical danger board and shock-treatment chart" },
+      { label: "Options", value: "Split AC, covered floor cable trench, rear cable tray, battery rack bay, alternate louvred opening or a 30 × 10 ft configuration" },
+    ],
+    // Drawn from the owner's copy only, matched to the pictures.
+    features: [
+      "20 × 10 ft cabin with a 200 sq ft gross footprint",
+      "Window-free long wall for LT panels, MCCs and distribution boards",
+      "Outward-opening 5 × 7 ft double door for moving panels into the room",
+      "Proposed 6 ft clear operating aisle, confirmed on the final drawing",
+      "Two M12 earthing studs bonded to the chassis",
+      "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame",
+      "One high-level louvred vent and a pre-wired AC point",
+      "FRLS copper wiring with LED and emergency lighting and socket outlets",
+    ],
+    // The owner's five views (2026-12-19), in the order the owner chose ("All 5: order 2, 3, 4, 5, 1"):
+    // the front three-quarter view, the interior panel wall, the front straight on, the back and the roof
+    // from above. The copy's operator's-area and floor-plan views were not supplied, and the roof view is
+    // not a plan. The files are served exactly as the owner dropped them, with no source claimed either
+    // way. No visible label or caption (owner rule, 2026-12-15); the alts name only what each view shows
+    // (productImageCaptions.ts). The views show electrical panels and a split air conditioner that the
+    // standard price does not include, so the gallery carries the one included-items note the owner chose
+    // (productGalleryNotes). They are 16:9 and 2:1, so the gallery shows them whole ("contain").
+    images: [
+      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp",
+      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior.webp",
+      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-front.webp",
+      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-rear.webp",
+      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-roof.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

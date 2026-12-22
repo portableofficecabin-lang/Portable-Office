@@ -17,6 +17,9 @@ import {
   packagePriceNote,
   quoteOnlyPackagePrice,
 } from "./quoteOnlyPackagePrices";
+import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
+import { AVAILABILITY_PILL_LABEL, showsAvailabilityPill } from "./quoteOnlyAvailabilityPill";
+import { showsFeaturedBadge } from "./pageOnlyFeaturedBadge";
 import { computeTotals } from "@/lib/pricing/orderTotals";
 import { gstAmount, sellPrice } from "@/lib/pricing/gst";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
@@ -32,9 +35,13 @@ import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
  *
  * Owner brief, later on 2026-12-21: the page SHOWS the owner's price as display-only content, in the
  * enquiry-only price box (quoteOnlyPackagePrices.ts): "₹1,65,200 incl. GST", "₹1,40,000 base price +
- * ₹25,200 GST (18%)", "Availability, dispatch date, transport and unloading are confirmed in your written
- * quotation." No copy says the price comes only with the quotation any more. Call and WhatsApp stay; Add to
- * Cart, Buy Now, checkout and a structured-data price stay off.
+ * ₹25,200 GST (18%)", and a note. No copy says the price comes only with the quotation any more. Call and
+ * WhatsApp stay; Add to Cart, Buy Now, checkout and a structured-data price stay off.
+ *
+ * Owner brief, 2026-12-22: the note beside the price reads "Availability is confirmed in your written
+ * quotation." (the delivery note already covers dispatch, transport and unloading), and the main image shows
+ * a "Featured" and an "Available to Order" badge, styled and positioned like the Executive Cabin's. The
+ * badges are display text only: still enquiry-only, no offer, and the stock flag is unchanged.
  */
 const ID = "29";
 const SKU = "POC-SC-KRMG";
@@ -52,7 +59,7 @@ const ONLINE_SALE =
 const OLD_PRICE = /59,?000|50,?000/;
 /** The owner's price, as the page shows it (owner brief, 2026-12-21). */
 const SHOWN = { inclGst: "₹1,65,200", base: "₹1,40,000", gst: "₹25,200" };
-const SHOWN_NOTE = "Availability, dispatch date, transport and unloading are confirmed in your written quotation.";
+const SHOWN_NOTE = "Availability is confirmed in your written quotation.";
 /** Copy that says the price itself is only available by quotation, which is no longer true. */
 const PRICE_BY_QUOTATION =
   /\bprice(?:,|\sis|\sand)[^.]*(?:confirmed in|by|on) (?:your )?(?:written )?quotation|priced per requirement|contact us for pricing/i;
@@ -161,6 +168,31 @@ describe("Used 20 ft As-Is container (POC-SC-KRMG) is enquiry-only", () => {
     expect(content).not.toMatch(PRICE_BY_QUOTATION);
     expect(getProductSEO(ID, krmg.name).description).not.toMatch(PRICE_BY_QUOTATION);
     expect(String(buildProductPageMetadata(krmg, PATH).description)).not.toMatch(PRICE_BY_QUOTATION);
+  });
+
+  it("says each thing once: the price box confirms availability, the delivery note dispatch, transport and unloading", () => {
+    const box = packagePriceNote(quoteOnlyPackagePrice(SKU, false)!);
+    const delivery = quoteOnlyDeliveryNote(SKU, false)!;
+    expect(delivery).toBe("Dispatch date, transport and unloading are confirmed in your written quotation.");
+    expect(box).not.toMatch(/dispatch|transport|unloading/i);
+    expect(delivery).not.toMatch(/availability/i);
+  });
+
+  it("shows the Featured and Available to Order badges over its main image, as display text only", () => {
+    // ProductGallery.tsx draws both top-left badges: "Featured" when `featured`, and
+    // AVAILABILITY_PILL_LABEL when `inStock && availabilityPill`, the same as on the Executive Cabin.
+    expect(showsFeaturedBadge(SKU, krmg.featured)).toBe(true);
+    expect(krmg.inStock && showsAvailabilityPill(SKU, isPurchasable(ID))).toBe(true);
+    expect(AVAILABILITY_PILL_LABEL).toBe("Available to Order");
+    const executive = products.find((p) => p.id === FED_ID)!;
+    expect(showsFeaturedBadge(getCommerce(FED_ID)!.sku, executive.featured)).toBe(true);
+    expect(executive.inStock && showsAvailabilityPill(getCommerce(FED_ID)!.sku, isPurchasable(FED_ID))).toBe(true);
+    // Its own featured flag stays off, so the homepage Featured section and its listing card are unchanged,
+    // and the stock flags are exactly as before (no new "in stock" claim).
+    expect(krmg.featured).toBe(false);
+    expect(krmg.inStock).toBe(true);
+    expect(getCommerce(ID)!.inStock).toBe(true);
+    expect(isPurchasable(ID)).toBe(false);
   });
 
   it("keeps the Call and WhatsApp enquiry buttons and no Buy Now", () => {
