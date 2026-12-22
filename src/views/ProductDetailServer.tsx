@@ -53,7 +53,7 @@ import { SiteOfficeContainerManufacturersContent } from "@/components/products/S
 import { ContainerOfficeContent } from "@/components/products/ContainerOfficeContent";
 import { MSContainerOfficeCabinContent } from "@/components/products/MSContainerOfficeCabinContent";
 import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
-import { showsAvailabilityPill } from "@/data/quoteOnlyAvailabilityPill";
+import { AVAILABILITY_PILL_LABEL, showsAvailabilityPill } from "@/data/quoteOnlyAvailabilityPill";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
@@ -826,8 +826,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           Showing "Made to Order" beside a working Add-to-Cart button is precisely the kind
           of mixed signal ("user cannot complete purchase") that suspended the account.
 
-          A QUOTE-ONLY SKU keeps "Made to Order" and its own deliveryDays window — that is
-          accurate for a built-to-brief unit that is not sold online.
+          A QUOTE-ONLY SKU keeps its own deliveryDays window. Its pill reads "Available to Order"
+          too (AVAILABILITY_PILL_LABEL, owner 2026-12-21: every product is available to order, on
+          enquiry); it no longer reads "Made to Order". Its buttons stay WhatsApp / Call.
 
           The visible wording is decoupled from the JSON-LD availability ENUM by design: the
           schema still emits InStock for `inStock` SKUs (availability answers "can you fulfil
@@ -860,7 +861,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               className={`h-2 w-2 rounded-full ${commerce.inStock ? "bg-green-500" : "bg-amber-500"}`}
               aria-hidden="true"
             />
-            {buyable ? "Available to Order" : "Made to Order"}
+            {AVAILABILITY_PILL_LABEL}
           </span>
           )}
         </div>

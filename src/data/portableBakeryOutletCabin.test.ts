@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createHash } from "node:crypto";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
@@ -57,7 +57,8 @@ const GALLERY = [
   "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-rear.webp",
 ];
 
-/** SHA-256 of the owner's dropped files (cabin (2), (1), (3), (4)), served byte for byte. */
+/** SHA-256 of the owner's dropped files (cabin (2), (1), (3), (4)). The served copies keep their VP8 picture data byte for
+ *  byte and add only the IPTC AI source type (src/test/webpAiSource.ts). */
 const GALLERY_SHA256 = [
   "c5eaf3f1e2d3fda4a271b60e8feab63831b5baae1dc1080ff885da3ed09405b8",
   "36c7486c4b1b419c2f8d674b999efa00c20b0b6a1cc95ed13eb8af92b086fe6d",
@@ -335,7 +336,7 @@ describe("Portable Bakery Outlet Cabin: the owner's copy below the gallery", () 
       "Three fixed display panes and a glazed entrance door run along the 20 ft front, under a canopy with downlights. The fascia has power provision for signage, and the end wall beside the entrance has a sliding window. Inside, a customer aisle runs along the glass, with a menu board, a gift-box shelf and a bin recess.",
     );
     expect(PORTABLE_BAKERY_OUTLET_LAYOUT[1].text).toBe(
-      "One straight counter run faces the glass along the length of the cabin. It includes a 5 ft bay for a chilled cake display, a 5 ft glass-fronted dry display for bread and biscuits, and a 4 ft billing counter near the entrance with a cash drawer, card-machine shelf and packing shelf. Timber wall shelves behind the counter hold packed bread.",
+      "One straight counter run faces the glass along the length of the cabin. From the far end, it has a 5 ft glass-fronted dry display for bread and biscuits, a 5 ft bay for a chilled cake display and a 4 ft billing counter near the entrance with a cash drawer, card-machine shelf and packing shelf. The dry display is included; the chilled display unit that stands in its bay is an option. Timber wall shelves behind the counter hold packed bread.",
     );
     expect(PORTABLE_BAKERY_OUTLET_LAYOUT[3].text).toBe(
       "The far end of the cabin has shelving and a storage cupboard for trays and packaging, an apron rail and space for the electrical board. A partitioned stock room with a rear door for stock deliveries can be quoted as an option.",
@@ -399,8 +400,21 @@ describe("Portable Bakery Outlet Cabin: the owner's copy below the gallery", () 
       "Can the outlet be relocated?",
     ]);
     expect(PORTABLE_BAKERY_OUTLET_FAQS[1].a).toBe(
-      "The base fit-out includes the 5 ft display bay. The chilled unit can be supplied as an option after we confirm its dimensions and power requirements.",
+      "The base fit-out includes the 5 ft glass-fronted dry display at the far end of the counter and the 5 ft bay beside the billing counter. The chilled unit for that bay can be supplied as an option after we confirm its dimensions and power requirements.",
     );
+  });
+
+  it("says which pictured display case is included and which is the chilled option, the same way everywhere", () => {
+    // The views show two cases side by side (2026-12-21): dry goods at the far end, cakes beside the billing
+    // counter. Counter text, FAQ, features and gallery note all put the dry display at the far end (included)
+    // and the chilled unit beside the billing counter (option); none calls the chilled unit included.
+    expect(PORTABLE_BAKERY_OUTLET_LAYOUT[1].text).toMatch(/From the far end, it has a 5 ft glass-fronted dry display .* a 5 ft bay for a chilled cake display and a 4 ft billing counter near the entrance/);
+    expect(PORTABLE_BAKERY_OUTLET_LAYOUT[1].text).toMatch(/The dry display is included; the chilled display unit that stands in its bay is an option\./);
+    expect(PORTABLE_BAKERY_OUTLET_FAQS[1].a).toMatch(/^The base fit-out includes the 5 ft glass-fronted dry display at the far end of the counter and the 5 ft bay beside the billing counter\. The chilled unit for that bay can be supplied as an option/);
+    expect(product.features).toContain("Counter run with a 5 ft glass-fronted dry display, a 5 ft chilled-display bay and a 4 ft billing counter by the entrance");
+    const note = getProductGalleryNote(SLUG) ?? "";
+    expect(note).toMatch(/^The chilled display unit beside the billing counter, .* not part of the standard price; the glass dry display at the far end of the counter is included\.$/);
+    expect(pageText()).not.toMatch(/chilled (cake )?display (unit )?(is|are) included|includes? (a|the) chilled (display )?unit/i);
   });
 
   it("is rendered on this product's page only", () => {
@@ -416,15 +430,22 @@ describe("Portable Bakery Outlet Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files exactly as the owner dropped them, with no embedded metadata", () => {
+  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
       const buf = readFileSync(file);
-      expect({ src, sha256: createHash("sha256").update(buf).digest("hex") }).toEqual({ src, sha256: GALLERY_SHA256[i] });
+      const served = describeServedWebp(buf);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256 }).toEqual({ src, dropped: GALLERY_SHA256[i] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
       const bytes = buf.toString("latin1");
       expect({ src, webp: bytes.slice(0, 4) === "RIFF" && bytes.slice(8, 12) === "WEBP" }).toEqual({ src, webp: true });
-      expect({ src, sourceClaim: /DigitalSourceType|x:xmpmeta|c2pa/i.test(bytes) }).toEqual({ src, sourceClaim: false });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     });
   });
 
@@ -451,7 +472,7 @@ describe("Portable Bakery Outlet Cabin: images", () => {
 
   it("carries one included-items note under the gallery, shown in full, with no label word", () => {
     const note = getProductGalleryNote(SLUG);
-    expect(note).toBe("The chilled display unit, computer, receipt printer and baked goods shown are not part of the standard price.");
+    expect(note).toBe("The chilled display unit beside the billing counter, the computer, receipt printer and baked goods shown are not part of the standard price; the glass dry display at the far end of the counter is included.");
     // The label filter keeps every word, so the sentence renders under the gallery.
     expect(visibleImageCaption(note)).toBe(note);
     expect(note).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|generated|visuali[sz]ation/i);

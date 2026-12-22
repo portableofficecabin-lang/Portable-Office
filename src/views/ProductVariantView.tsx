@@ -32,6 +32,7 @@ import {
 } from "@/data/productFamilies";
 import type { Product } from "@/data/products";
 import { DISPATCH_WORKING_DAYS } from "@/data/shippingZones";
+import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
 import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { generateBreadcrumbSchema } from "@/lib/seo/structured-data";
@@ -245,7 +246,13 @@ export function ProductVariantView({
                 <span className="flex items-center gap-1.5 text-muted-foreground">
                   <Truck className="h-4 w-4 text-accent" aria-hidden="true" />
                   <span className="font-medium text-foreground">Pan-India Delivery</span>
+                  {/* The dispatch window is stated only for a size sold online, where it matches the
+                      "Dispatch:" line below, the feed's handling time and the JSON-LD. An enquiry-only
+                      size says "Delivery: <deliveryDays>" below (its quotation sets the timeline), so
+                      it states no window here (2026-12-21). */}
+                  {purchasable && (
                   <span>{`· Dispatch ${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days + transit`}</span>
+                  )}
                 </span>
               </div>
 
@@ -323,7 +330,8 @@ export function ProductVariantView({
                     className={`h-2 w-2 rounded-full ${variant.availability === "in_stock" ? "bg-green-500" : "bg-amber-500"}`}
                     aria-hidden="true"
                   />
-                  {purchasable ? "Available to Order" : "Made to Order"}
+                  {/* Every size reads "Available to Order" (owner 2026-12-21), sold online or on enquiry. */}
+                  {AVAILABILITY_PILL_LABEL}
                 </span>
               </div>
 

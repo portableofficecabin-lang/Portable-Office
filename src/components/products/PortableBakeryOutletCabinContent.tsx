@@ -27,6 +27,12 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * gallery note (productGalleryNotes) says what the pictures show that the standard price leaves out: the
  * chilled display unit, the computer, the receipt printer and the baked goods.
  *
+ * DISPLAY CASES (checked against all four views, 2026-12-21). The pictured counter carries two curved-glass
+ * display modules side by side, each with its own curved end glass. The far one, toward the stock shelving,
+ * holds bread, buns and pastries: the included 5 ft glass-fronted dry display. The one beside the billing
+ * counter holds the cakes: the chilled display unit, an option, standing in the included 5 ft bay. The
+ * counter text, the second FAQ and the gallery note say which is which.
+ *
  * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
  * the cabin is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
  * published. The copy's internal pricing note and its gallery and publishing notes are instructions, not
@@ -51,7 +57,7 @@ const LAYOUT: readonly { lead: string; text: string }[] = [
   },
   {
     lead: "Display and billing counter",
-    text: "One straight counter run faces the glass along the length of the cabin. It includes a 5 ft bay for a chilled cake display, a 5 ft glass-fronted dry display for bread and biscuits, and a 4 ft billing counter near the entrance with a cash drawer, card-machine shelf and packing shelf. Timber wall shelves behind the counter hold packed bread.",
+    text: "One straight counter run faces the glass along the length of the cabin. From the far end, it has a 5 ft glass-fronted dry display for bread and biscuits, a 5 ft bay for a chilled cake display and a 4 ft billing counter near the entrance with a cash drawer, card-machine shelf and packing shelf. The dry display is included; the chilled display unit that stands in its bay is an option. Timber wall shelves behind the counter hold packed bread.",
   },
   {
     lead: "Service side",
@@ -74,7 +80,7 @@ const DELIVERY =
 const SITE_QUOTE =
   "Share your delivery PIN code, road-facing side, display-unit dimensions and appliance requirements. We’ll confirm the counter layout, equipment connections and exterior colour before fabrication. The indicative fabrication period is 3–4 weeks, subject to the agreed fit-out and production schedule. Placement and utility connection timing are confirmed in the site quotation.";
 
-/** The owner's FAQs, in order, word for word. */
+/** The owner's FAQs, in order, word for word but for the second answer, which names the included case (2026-12-21). */
 const FAQS: readonly { q: string; a: string }[] = [
   {
     q: "Can we bake inside the cabin?",
@@ -82,7 +88,7 @@ const FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "Is the chilled cake display included?",
-    a: "The base fit-out includes the 5 ft display bay. The chilled unit can be supplied as an option after we confirm its dimensions and power requirements.",
+    a: "The base fit-out includes the 5 ft glass-fronted dry display at the far end of the counter and the 5 ft bay beside the billing counter. The chilled unit for that bay can be supplied as an option after we confirm its dimensions and power requirements.",
   },
   {
     q: "Can customers sit inside?",
