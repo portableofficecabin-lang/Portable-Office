@@ -54,6 +54,9 @@ const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
 const RESORT_RECEPTION_PRICE = quoteOnlyPackagePrice("POC-RRC-2010", false);
 const RESORT_RECEPTION_PRICE_SENTENCE = RESORT_RECEPTION_PRICE ? ` ${packagePriceInclGst(RESORT_RECEPTION_PRICE)} incl. GST.` : "";
 
+/** The Electrical Control Room Cabin's display-only base price (id 64, enquiry-only), for its meta description below. */
+const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -813,6 +816,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
     description: `20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.${RESORT_RECEPTION_PRICE_SENTENCE} Request a site quote.`,
     keywords: "resort reception cabin, check-in cabin, reception cabin with counter, campsite reception cabin, farm stay reception cabin, resort check-in cabin, reception cabin with check-in counter, guest check-in cabin, 20 x 10 ft reception cabin",
+  },
+  /* Electrical Control Room Cabin (id 64) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
+   * are the owner's meta title and H1, word for word. `description` is the owner's meta description
+   * matched to the pictures (owner, 2026-12-19): no covered cable trench as standard, and louvred
+   * ventilation in place of exhaust ventilation. Its price is read from the same record as the price box
+   * and the size table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed
+   * and has no JSON-LD Offer. `keywords` lead with the copy's three focus terms (electrical control room
+   * cabin, MCC panel room cabin, prefab switchgear room); each names an electrical, switchgear, MCC or
+   * panel room, and none uses the broad portable cabin, site office, container or project control room
+   * terms other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
+   * byte-identical to productCommerce "64".feedTitle, which is what renders (no brand suffix). */
+  "64": {
+    title: "Electrical Control Room Cabin, 20 × 10 ft | Panel-Ready",
+    h1: "Electrical Control Room Cabin, 20 × 10 ft",
+    description:
+      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation." +
+      (ELECTRICAL_CONTROL_ROOM_PRICE ? ` ${packagePriceInclGst(ELECTRICAL_CONTROL_ROOM_PRICE)} incl. GST.` : ""),
+    keywords: "electrical control room cabin, mcc panel room cabin, prefab switchgear room, prefab electrical control room, portable electrical control room, electrical control room 20 x 10 ft, lt panel room cabin, switchgear room cabin, electrical panel room cabin, prefab electrical panel room",
   },
   /* Portable Training Room Cabin (id 55; it was "Site Induction & Training Cabin") — enquiry-only (owner's
    * page copy, 2026-12-17; keyword-led name, title and lead keyword approved by the owner the same day,
