@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { getProductById, getProductDetailPath, products } from "./products";
@@ -59,7 +59,8 @@ const GALLERY = [
   "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front.webp",
   "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-rear.webp",
 ];
-/** SHA-256 of the owner's dropped files (cabin (2), (3), (4) and (1)), served byte for byte. */
+/** SHA-256 of the owner's dropped files (cabin (2), (3), (4) and (1)). The served copies keep their VP8 picture data byte
+ *  for byte and add only the IPTC AI source type (src/test/webpAiSource.ts). */
 const GALLERY_SHA256 = [
   "d629861df2c466764b95bc0b24db01e1716d65ae0bb7ecd88d5c62323b9ad26a",
   "385e32ddbfd0f246519d98c5d302cbeb29eef7b04abe2fb18b7017adb38cd55c",
@@ -411,15 +412,22 @@ describe("Portable First Aid Room Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files exactly as the owner dropped them, with no embedded metadata", () => {
+  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
       const buffer = readFileSync(file);
-      expect({ src, sha256: createHash("sha256").update(buffer).digest("hex") }).toEqual({ src, sha256: GALLERY_SHA256[i] });
       const bytes = buffer.toString("latin1");
       expect({ src, webp: bytes.slice(0, 4) === "RIFF" && bytes.slice(8, 12) === "WEBP" }).toEqual({ src, webp: true });
-      expect({ src, sourceClaim: /DigitalSourceType|x:xmpmeta|c2pa/i.test(bytes) }).toEqual({ src, sourceClaim: false });
+      const served = describeServedWebp(buffer);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256 }).toEqual({ src, dropped: GALLERY_SHA256[i] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     });
   });
 

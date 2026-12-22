@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { getProductDetailPath, products } from "./products";
@@ -327,10 +328,31 @@ describe("Portable Canteen Cabin for Workers: images", () => {
     expect(selectorSource).toMatch(/<ProductGallery[\s\S]*?fit="contain"/);
   });
 
-  it("serves every view, and every ChatGPT 20 × 10 ft view with the AI source type in its XMP", () => {
+  it("serves every view with the AI source type in its XMP: the 40 × 12 ft views byte for byte plus only that marker", () => {
     for (const src of ALL_IMAGES) {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
+    }
+    // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
+    // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
+    const DROPPED_SHA256: Record<string, string> = {
+      "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-entrance.webp": "2bbea1f24a4f6452763ec4a03138e2ed19ed47a8e2b454e7ce2eeb1754bd6497",
+      "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-interior.webp": "17d287f0dc70d666dbdb12954c5b6370832c6f604946769a59dcc18dc657ef71",
+      "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-three-quarter.webp": "f3ea90f26309a8375b9d20e95c02bcbefc8f13a498342ede28a5c8990af5d19c",
+      "/images/products/prefab-workmen-dining-hall/prefab-workmen-dining-hall-40x12-top.webp": "6fb928fd0004dc5b851eef5c05e63d58466a25ba508bf416a1fbd4a4b69a193a",
+    };
+    expect(Object.keys(DROPPED_SHA256).sort()).toEqual([...GALLERY_40X12].sort());
+    for (const src of GALLERY_40X12) {
+      const buf = readFileSync(join(process.cwd(), "public", src));
+      const served = describeServedWebp(buf);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256 }).toEqual({ src, dropped: DROPPED_SHA256[src] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     }
     for (const src of GALLERY_20X10) {
       const bytes = readFileSync(join(process.cwd(), "public", src)).toString("latin1");

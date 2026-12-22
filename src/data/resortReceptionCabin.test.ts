@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { getProductById, getProductDetailPath, products, type Product } from "./products";
@@ -416,22 +417,32 @@ describe("Resort Reception Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files as the owner dropped them, with no source claimed either way", () => {
+  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+    // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
+    // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
+    // The chunks are read from the RIFF headers, not by scanning the bytes: the compressed image data of the
+    // front view happens to contain the four bytes "C2PA", which is not metadata.
+    const DROPPED_SHA256: Record<string, string> = {
+      "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp": "8d84d338adaef7b39adb461886c644c72981725eb579434a08ca1dcc6fbe4d6e",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp": "f9721372729b90610606efc7de34f154ac08bc715d48ada5377a8ab352c220ac",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp": "84d355e1db486bc4f51fa1a7cf5228d5a99aef736c9bebef8b25d56a865bef96",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp": "aadaa9dab3d17a656abb267f03bc014256ad5e92ea1a8d330275cd6feb69d4f5",
+    };
+    expect(Object.keys(DROPPED_SHA256).sort()).toEqual([...GALLERY].sort());
     for (const src of GALLERY) {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
       const buf = readFileSync(file);
       expect({ src, webp: buf.toString("latin1", 0, 4) === "RIFF" && buf.toString("latin1", 8, 12) === "WEBP" }).toEqual({ src, webp: true });
-      // Image data only: no XMP, EXIF or C2PA chunk, so no source is claimed either way. The chunks are
-      // read from the RIFF headers, not by scanning the bytes: the compressed image data of the front view
-      // happens to contain the four bytes "C2PA", which is not metadata.
-      const chunks: string[] = [];
-      for (let off = 12; off + 8 <= buf.length; ) {
-        const len = buf.readUInt32LE(off + 4);
-        chunks.push(buf.toString("latin1", off, off + 4));
-        off += 8 + len + (len & 1);
-      }
-      expect({ src, chunks }).toEqual({ src, chunks: ["VP8 "] });
+      const served = describeServedWebp(buf);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256 }).toEqual({ src, dropped: DROPPED_SHA256[src] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     }
   });
 
