@@ -52,11 +52,13 @@ const TITLE = "Electrical Control Room Cabin, 20 × 10 ft | Panel-Ready";
 /** The owner's chosen order: front three-quarter, interior panel wall, front, back, roof. */
 const GALLERY = [
   "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp",
-  "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior.webp",
+  "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior-v2.webp",
   "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-front.webp",
   "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-rear.webp",
   "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-roof.webp",
 ];
+/** The owner's interior before it was mirrored (2026-12-22); it stays on disk, unreferenced. */
+const UNMIRRORED_INTERIOR = "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior.webp";
 
 const NOTE = "The electrical panels and split air conditioner shown are not part of the standard cabin price.";
 
@@ -413,12 +415,22 @@ describe("Electrical Control Room Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unmirrored interior, which stays on disk with the AI source type", () => {
+    expect(product.images).not.toContain(UNMIRRORED_INTERIOR);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", UNMIRRORED_INTERIOR)));
+    expect(served.droppedSha256).toBe("cf78c8b51d383e89150120dbcb2146604f08cbc31fb69235848cdb8fc12cf2ba");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the interior mirrored), plus only the IPTC AI source type Google Merchant Center requires", () => {
     // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
     // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
+    // The interior is the owner's view mirrored (2026-12-22): the exterior views put the double door, the
+    // window and the louvre-and-AC end wall the other way round. It was encoded once from the owner's original
+    // at the same size (1672 × 941).
     const DROPPED_SHA256: Record<string, string> = {
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-front.webp": "4b4d6a65812cffb0e3fa5e588b0de408e50d176c4d353712e3cae86d08e796ad",
-      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior.webp": "cf78c8b51d383e89150120dbcb2146604f08cbc31fb69235848cdb8fc12cf2ba",
+      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior-v2.webp": "a129da71a0cd82e2f0f54130352aa15815938456c0ea34761fcd80d2f012d099",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-rear.webp": "374c22c8b457c6f1e1cff30c4b180093205ea736075a99ea6d9d77c95e6002c8",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-roof.webp": "7d63b8f7970ca6c98d59ee6230cc450beaa4720d3a505f997e8fcff9072ac02a",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp": "177f0a84860c5d3992dda24d2a169969c59998b3d246813cdb37e2c5bcb7a8de",

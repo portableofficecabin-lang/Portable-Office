@@ -469,11 +469,13 @@ describe("Prefab Laundry Room Cabin: images", () => {
   });
 
   it("uses the owner's alt text, never calls a view a photo, and shows no label", () => {
+    // The rear alt no longer names the external water connection, which is quoted separately (2026-12-22).
     expect(GALLERY.map((src) => getImageAltText(src))).toEqual([
       "20 × 10 ft prefab laundry and linen room cabin with steel framework and insulated wall panels",
       "Front view of prefab laundry cabin with steel entrance door and glazed window",
-      "Rear view of insulated laundry room cabin with external water connection",
+      "Rear view of insulated laundry room cabin",
     ]);
+    expect(GALLERY.map((src) => getImageAltText(src)).join(" ")).not.toMatch(/external water/i);
     for (const src of GALLERY) {
       const alt = getImageAltText(src)!;
       expect({ src, photoOrLabel: /photo|concept|reference|illustrat|render|\bAI\b|real\b|visuali[sz]ation/i.test(alt) }).toEqual({

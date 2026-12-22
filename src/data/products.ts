@@ -3798,10 +3798,13 @@ export const products: Product[] = [
     // describe only what each view shows (productImageCaptions.ts). The views show computers, chairs, a
     // cupboard and AC units that the standard price does not include, so the gallery carries the one
     // included-items note the owner chose (productGalleryNotes). The views are 3:1, so the gallery shows
-    // every view whole ("contain", productGalleryFit).
+    // every view whole ("contain", productGalleryFit). The originals were later found with their content
+    // credentials, so each file carries the IPTC AI source type (2026-12-22). The interior is the owner's
+    // view mirrored (-v2, 2026-12-22) so the door, its hinges and the four-window wall sit where the outside
+    // views put them; the unmirrored file stays in place, unreferenced.
     images: [
       "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
-      "/images/products/portable-computer-lab/portable-computer-lab-interior.webp",
+      "/images/products/portable-computer-lab/portable-computer-lab-interior-v2.webp",
       "/images/products/portable-computer-lab/portable-computer-lab-front.webp",
       "/images/products/portable-computer-lab/portable-computer-lab-rear.webp",
     ],
@@ -3878,13 +3881,15 @@ export const products: Product[] = [
       { label: "Compressed Air", value: "Pipework with 2 outlet provisions" },
       { label: "Drainage", value: "Floor drain provision" },
     ],
-    // The copy's key features, in order, matched to the pictures (owner, 2026-12-19).
+    // The copy's key features, in order, matched to the pictures (owner, 2026-12-19). The beam line follows
+    // the Lifting Beam row and says the chain block is optional, as the FAQ and the price note do
+    // (2026-12-22); the copy's "chain-block runway beam" read as if the chain block were included.
     features: [
       "Heavy-duty MS steel structural frame",
       "Wide hinged double steel doors with a chequer-plate access ramp",
       "Two 8 ft hardwood-top workbenches on steel frames, with engineer’s vices",
       "Spare parts bay with heavy-duty open shelving and component bins",
-      "Proposed 1-ton chain-block runway beam",
+      "Proposed 1-ton rated runway beam; the chain block is optional",
       "5 mm chequered steel plate flooring",
       "Separate lighting and machine power distribution boards",
       "16 A and 32 A electrical outlet provisions",
@@ -4069,10 +4074,13 @@ export const products: Product[] = [
     // the alts follow the copy's wording (productImageCaptions.ts). The views show a split AC unit, entrance
     // steps and medical supplies that the standard price does not include, so the gallery carries the one
     // included-items note the owner chose (productGalleryNotes). They are 16:9, so the gallery shows them
-    // whole ("contain").
+    // whole ("contain"). The originals were later found with their content credentials, so each file carries
+    // the IPTC AI source type (2026-12-22). The interior is the owner's view mirrored (-v2, 2026-12-22) so the
+    // door, its hinges, the two windows and the AC beside the door sit where the outside views put them; the
+    // unmirrored file stays in place, unreferenced.
     images: [
       "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp",
-      "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior.webp",
+      "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior-v2.webp",
       "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front.webp",
       "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-rear.webp",
     ],
@@ -4126,9 +4134,11 @@ export const products: Product[] = [
         value: "MCB board with RCD, 4,000 K ceiling and station lighting, eight sockets, a dedicated 16 A styling circuit, two AC points and an exhaust fan",
       },
       { label: "Plumbing", value: "CPVC supply with an isolation valve and a single 50 mm rear drainage outlet" },
+      // The salon chairs and the geyser are options too: the page's price note and its "Delivery and site
+      // quotation" paragraph say so (2026-12-22).
       {
         label: "Options",
-        value: "Split ACs, a third styling station, pedicure point, facial-bed layout, roller shutter, brand-colour cladding or a 30 × 10 ft configuration",
+        value: "Salon chairs, a geyser, split ACs, a third styling station, pedicure point, facial-bed layout, roller shutter, brand-colour cladding or a 30 × 10 ft configuration",
       },
     ],
     // Drawn from the owner's copy only, matched to the pictures.
@@ -4376,10 +4386,14 @@ export const products: Product[] = [
     // way. No visible label or caption (owner rule, 2026-12-15); the alts name only what each view shows
     // (productImageCaptions.ts). The views show electrical panels and a split air conditioner that the
     // standard price does not include, so the gallery carries the one included-items note the owner chose
-    // (productGalleryNotes). They are 16:9 and 2:1, so the gallery shows them whole ("contain").
+    // (productGalleryNotes). They are 16:9 and 2:1, so the gallery shows them whole ("contain"). The
+    // originals were later found with their content credentials, so each file carries the IPTC AI source
+    // type (2026-12-22). The interior is the owner's view mirrored (-v2, 2026-12-22) so the double door, the
+    // window and the end wall with the louvre and AC sit where the outside views put them; the unmirrored
+    // file stays in place, unreferenced.
     images: [
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp",
-      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior.webp",
+      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior-v2.webp",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-front.webp",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-rear.webp",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-roof.webp",

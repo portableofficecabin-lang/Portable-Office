@@ -376,8 +376,10 @@ export const productImageAltText: Record<string, string> = {
     "20 × 10 ft prefab laundry and linen room cabin with steel framework and insulated wall panels",
   "prefab-laundry-room-cabin-front.webp":
     "Front view of prefab laundry cabin with steel entrance door and glazed window",
+  // The external water connection is quoted separately (the page's price note and "not included" list),
+  // so the alt no longer names it (2026-12-22).
   "prefab-laundry-room-cabin-rear.webp":
-    "Rear view of insulated laundry room cabin with external water connection",
+    "Rear view of insulated laundry room cabin",
   // Prefab Farm Stay Cottage (id 59, POC-PFSR-2012): the gallery, in the order the owner chose ("All 4:
   // order 2, 1, 3, 4", 2026-12-17). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
@@ -513,7 +515,9 @@ export const productImageAltText: Record<string, string> = {
   // (productGalleryNotes).
   "portable-computer-lab-front-corner.webp":
     "40 × 12 ft portable computer lab with four sliding windows with grilles, a steel entrance door with steps and outdoor AC units on the end wall",
-  "portable-computer-lab-interior.webp":
+  // The interior is the owner's view mirrored (-v2, 2026-12-22) so the door and windows match the outside
+  // views; the alt is unchanged.
+  "portable-computer-lab-interior-v2.webp":
     "Two rows of workstation desks along the walls of the computer lab with a central aisle and a teacher’s desk at the far end",
   "portable-computer-lab-front.webp":
     "Front of the portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
@@ -564,7 +568,9 @@ export const productImageAltText: Record<string, string> = {
   // views is said once, in the gallery note (productGalleryNotes), not in these alts.
   "portable-first-aid-room-cabin-front-corner.webp":
     "20 × 10 ft portable first aid room cabin with a wide entrance door",
-  "portable-first-aid-room-cabin-interior.webp":
+  // The interior is the owner's view mirrored (-v2, 2026-12-22) so the door and windows match the outside
+  // views; the alt is unchanged.
+  "portable-first-aid-room-cabin-interior-v2.webp":
     "Examination bed, dressing trolley, hand-wash basin, medicine cabinet and attendant’s desk inside the first aid cabin",
   "portable-first-aid-room-cabin-front.webp":
     "Front of the 20 × 10 ft portable first aid room cabin with two sliding windows and the entrance door",
@@ -628,7 +634,9 @@ export const productImageAltText: Record<string, string> = {
   // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry.
   "electrical-control-room-cabin-three-quarter.webp":
     "20 × 10 ft electrical control room cabin with double equipment-entry doors",
-  "electrical-control-room-cabin-interior.webp":
+  // The interior is the owner's view mirrored (-v2, 2026-12-22) so the doors, window and end wall match the
+  // outside views; the alt is unchanged.
+  "electrical-control-room-cabin-interior-v2.webp":
     "Interior panel wall with a row of electrical panels opposite the double equipment-entry doors",
   "electrical-control-room-cabin-front.webp":
     "Front of the electrical control room cabin with double equipment-entry doors and a sliding window",
