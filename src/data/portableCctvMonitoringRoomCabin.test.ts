@@ -16,6 +16,7 @@ import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
 import { packagePriceInclGst, packagePriceLine, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
 import { sellPrice } from "@/lib/pricing/gst";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 import {
   CCTV_MONITORING_ROOM_DELIVERY,
   CCTV_MONITORING_ROOM_FAQS,
@@ -40,7 +41,9 @@ import {
  *     wood-finish walls, the rack bay and a two-door cupboard in a corner beside the console, and a desk
  *     with no drawer pedestals;
  *   - owner, 2026-12-19, "Add the note": the monitors, computers, rack, split AC, dome camera, operator
- *     chairs and entrance steps in the views are not part of the standard price.
+ *     chairs and entrance steps in the views are not part of the standard price;
+ *   - owner, 2026-12-21: the note also says the interior view shows the layout, the written specification
+ *     lists the included fittings, and the split AC shown is optional.
  * Only the GST-inclusive price is published: the tax breakdown, the benchmark and the price comparison
  * stay internal.
  */
@@ -54,16 +57,23 @@ const TITLE = "Portable CCTV Monitoring Room Cabin, 20 × 10 ft, Two Seats";
 /** The owner's chosen order: front three-quarter, interior, front, back. */
 const GALLERY = [
   "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
-  "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp",
+  "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior-v2.webp",
   "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-front.webp",
   "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-rear.webp",
 ];
 
-/** First 16 hex digits of each file's SHA-256: the owner's dropped files (2), (3), (4) and (1), byte for byte. */
-const GALLERY_SHA = ["c5c1b83ddb5e334b", "2db6ffc0dbaa0ac0", "0653be370f87d9ea", "4414b76574e818a9"];
+/**
+ * First 16 hex digits of the SHA-256 of each picture's plain VP8 file: the owner's dropped files (2), (4) and
+ * (1), byte for byte, and in second place the owner's interior (3) mirrored (2026-12-21): both exterior views
+ * put the door at one end of the front wall, hinged on the end-wall side, and the interior showed that wall
+ * the other way round. The mirrored file was encoded once from the owner's original at the same size
+ * (1672 × 941); the unmirrored file (2db6ffc0dbaa0ac0) stays in place, unreferenced.
+ */
+const GALLERY_SHA = ["c5c1b83ddb5e334b", "42d351783ac86845", "0653be370f87d9ea", "4414b76574e818a9"];
+const UNMIRRORED_INTERIOR = "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp";
 
 const NOTE =
-  "The monitors, computers, equipment rack, split AC, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.";
+  "The interior view shows the layout; the written specification lists the included fittings. The split AC shown is optional, and the monitors, computers, equipment rack, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const product = getProductById(ID)!;
@@ -428,16 +438,29 @@ describe("Portable CCTV Monitoring Room Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files exactly as the owner dropped them, with no embedded metadata", async () => {
-    const { createHash } = await import("node:crypto");
+  it("no longer shows the unmirrored interior, which still carries the AI source type where it stays on disk", () => {
+    expect(product.images).not.toContain(UNMIRRORED_INTERIOR);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", UNMIRRORED_INTERIOR)));
+    expect(served.droppedSha256?.slice(0, 16)).toBe("2db6ffc0dbaa0ac0");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the interior mirrored) with only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
       const buf = readFileSync(file);
       const bytes = buf.toString("latin1");
       expect({ src, webp: bytes.slice(0, 4) === "RIFF" && bytes.slice(8, 12) === "WEBP" }).toEqual({ src, webp: true });
-      expect({ src, sourceClaim: /DigitalSourceType|x:xmpmeta|c2pa/i.test(bytes) }).toEqual({ src, sourceClaim: false });
-      expect({ src, sha: createHash("sha256").update(buf).digest("hex").slice(0, 16) }).toEqual({ src, sha: GALLERY_SHA[i] });
+      const served = describeServedWebp(buf);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256?.slice(0, 16) }).toEqual({ src, dropped: GALLERY_SHA[i] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     });
   });
 
@@ -468,6 +491,11 @@ describe("Portable CCTV Monitoring Room Cabin: images", () => {
     // The label filter keeps every word, so the whole sentence renders under the gallery.
     expect(visibleImageCaption(note)).toBe(note);
     expect(note).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|generated|visuali[sz]ation/i);
+    // Owner, 2026-12-21: the picture shows the layout, the written specification lists the fittings, and
+    // the AC is an option, matching the Options row.
+    expect(note).toMatch(/^The interior view shows the layout; the written specification lists the included fittings\./);
+    expect(note).toContain("The split AC shown is optional");
+    expect(product.specifications?.find((s) => s.label === "Options")?.value).toMatch(/^Split AC\b/);
     expect(ownSource).not.toMatch(/visuali[sz]ation|shown in the (product )?images|illustrative/i);
   });
 });

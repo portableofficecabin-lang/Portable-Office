@@ -3394,11 +3394,12 @@ export const products: Product[] = [
         value: "Chilled display unit, split AC, roller shutter, two-seat window bench, coffee-machine point, brand-colour cladding, a partitioned stock room with a rear door or a 30 × 10 ft layout with seating",
       },
     ],
-    // Drawn from the owner's copy only, matched to the pictures.
+    // Drawn from the owner's copy only, matched to the pictures. The counter run is listed in the order the
+    // pictures show it, from the far end: dry display, chilled-display bay, billing counter (2026-12-21).
     features: [
       "20 × 10 ft bakery outlet with a 200 sq ft gross footprint",
       "Three fixed display panes and a glazed entrance along the 20 ft front, under a canopy with downlights",
-      "Counter run with a 5 ft chilled-display bay, a 5 ft glass-fronted dry display and a 4 ft billing counter",
+      "Counter run with a 5 ft glass-fronted dry display, a 5 ft chilled-display bay and a 4 ft billing counter by the entrance",
       "Cash drawer, card-machine shelf and packing shelf at the billing counter",
       "Stainless-steel preparation top and hand-wash basin with a mixer tap behind the counter",
       "Wall shelving for bread, trays and packaging, with a storage cupboard at the far end",
@@ -3407,10 +3408,10 @@ export const products: Product[] = [
     ],
     // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 1, 3, 4"): the front
     // corner, the interior, the front straight on and the back. The copy also lists a service-side view and a
-    // floor plan; neither was supplied. No original of these views is on record, so the files are served
-    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
-    // (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views show a
-    // chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
+    // floor plan; neither was supplied. The originals were found with their content credentials, so each
+    // file is the owner's picture byte for byte plus the IPTC AI source type (2026-12-21). No visible label or
+    // caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views
+    // show a chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
     // include, so the gallery carries the one included-items note the owner chose (productGalleryNotes). They
     // are 2:1, so the gallery shows them whole ("contain").
     images: [
@@ -3580,15 +3581,18 @@ export const products: Product[] = [
     ],
     // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 3, 4, 1"): the
     // front three-quarter view, the interior with the console and monitor wall, the front straight on and
-    // the back. The copy's equipment-bay and floor-plan views were not supplied. The files are served
-    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
-    // (owner rule, 2026-12-15); the alts name only what each view shows (productImageCaptions.ts). The
+    // the back. The copy's equipment-bay and floor-plan views were not supplied. The originals were found
+    // with their content credentials, so each file is the owner's picture plus the IPTC AI source type
+    // (2026-12-21). No visible label or caption (owner rule, 2026-12-15); the alts name only what each view
+    // shows (productImageCaptions.ts). The
     // views show monitors, computers, a rack, a split AC, a dome camera, operator chairs and entrance steps
     // that the standard price does not include, so the gallery carries the one included-items note the
-    // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain").
+    // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain"). The
+    // interior is the owner's view mirrored (-v2, 2026-12-21) so its door, hinges and window sit where both
+    // exterior views put them; the unmirrored file stays in place, unreferenced.
     images: [
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
-      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior-v2.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-front.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-rear.webp",
     ],
@@ -3666,10 +3670,10 @@ export const products: Product[] = [
     ],
     // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 4, 3, 1"): the front
     // corner, the interior, the front straight on and the back. The copy also lists a service-and-display
-    // view and a floor plan; neither was supplied. No original of these views is on record, so the files
-    // are served exactly as the owner dropped them, with no source claimed either way. No visible label or
-    // caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The
-    // views show tools, test equipment and phone cases that the standard price does not include, so the
+    // view and a floor plan; neither was supplied. The originals were found with their content credentials,
+    // so each file is the owner's picture byte for byte plus the IPTC AI source type (2026-12-21). No visible
+    // label or caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts).
+    // The views show tools, test equipment and phone cases that the standard price does not include, so the
     // gallery carries the one included-items note the owner chose (productGalleryNotes). They are 4:3 and
     // nearly square, so the gallery shows them whole ("contain").
     images: [
