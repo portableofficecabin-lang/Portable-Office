@@ -617,6 +617,23 @@ export const productImageAltText: Record<string, string> = {
     "Front of the reception cabin straight on, with a glazed entrance door between two wide windows, timber-look cladding at each end, wooden steps and two potted plants",
   "resort-reception-cabin-back.webp":
     "Plain back wall of the reception cabin with cream panels and no openings, standing on concrete blocks on gravel",
+  // Electrical Control Room Cabin (id 64, POC-ECR-2010): the owner's five views (2026-12-19), in the order
+  // the owner chose (2, 3, 4, 5, 1). The copy asks for "alt text that matches each image": the exterior
+  // keeps the copy's own alt, word for word; the panel-wall alt is the copy's without the trench covers and
+  // aisle mat, which the picture does not show (the owner chose to match the pictures); the front, back and
+  // roof views, which the copy does not list, name only what each shows. The copy's operator's-area and
+  // floor-plan views were not supplied. Nothing is written on or under any single picture (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry.
+  "electrical-control-room-cabin-three-quarter.webp":
+    "20 × 10 ft electrical control room cabin with double equipment-entry doors",
+  "electrical-control-room-cabin-interior.webp":
+    "Interior panel wall with a row of electrical panels opposite the double equipment-entry doors",
+  "electrical-control-room-cabin-front.webp":
+    "Front of the electrical control room cabin with double equipment-entry doors and a sliding window",
+  "electrical-control-room-cabin-rear.webp":
+    "Window-free back wall of the electrical control room cabin",
+  "electrical-control-room-cabin-roof.webp":
+    "Roof of the 20 × 10 ft electrical control room cabin seen from above",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -989,6 +1006,12 @@ export const productGalleryNotes: Record<string, string> = {
   // image label.
   "resort-reception-cabin":
     "The timber-look cladding, entrance steps, plants and computer equipment shown are not part of the standard price.",
+  // Electrical Control Room Cabin (id 64): the views show a fitted row of electrical panels and an
+  // installed split air conditioner (indoor and outdoor units). The copy says switchgear comes from the
+  // customer's electrical contractor and split AC is quoted separately, so the owner chose this one
+  // included-items note (2026-12-19): a what-is-included fact, not an image label.
+  "electrical-control-room-cabin":
+    "The electrical panels and split air conditioner shown are not part of the standard cabin price.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1103,6 +1126,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are 3:2 and 2:1; "cover" would trim the cabin's ends and the counter in the 4:3
   // frame.
   "resort-reception-cabin": "contain",
+  // The owner's five views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "electrical-control-room-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

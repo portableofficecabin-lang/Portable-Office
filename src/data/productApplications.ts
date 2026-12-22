@@ -110,6 +110,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-18): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a guest check-in cabin; this one is drawn from the copy.
   "resort-reception-cabin": "Guest check-in and arrival points for resorts, farm stays, campsites and visitor sites",
+  // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a panel room; this one is drawn from the copy's introduction.
+  "electrical-control-room-cabin": "Electrical control rooms for LT panels, motor control centres (MCCs) and distribution boards",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */
