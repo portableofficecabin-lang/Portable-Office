@@ -469,6 +469,25 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "The displayed base price covers the fitted cabin, ex-works from our Bangalore yard.",
     quotedSeparately: "Transport, crane placement and plinth work are quoted separately for your location.",
   },
+  /*
+   * Electrical Control Room Cabin (id 64). Owner's page copy, 2026-12-19: one 20 × 10 ft panel-ready
+   * cabin for LT panels, MCCs and distribution boards, enquiry-only with "Request a Site Quote" and kept
+   * out of the Merchant feed. The copy's rule: use the GST-inclusive figure as the display price, keep the
+   * page enquiry-only and exclude it from the Merchant feed. `covers` and `quotedSeparately` are the first
+   * paragraph of the copy's "Delivery and site quotation", matched to the pictures (owner, 2026-12-19: no
+   * covered trench as standard). Only the GST-inclusive figure is published: the owner's tax breakdown and
+   * competitor benchmark stay internal, as the copy asks.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   */
+  "POC-ECR-2010": {
+    label: "Base price",
+    basePrice: 297_000,
+    covers:
+      "The displayed base price covers the cabin, earthing studs, ventilation and listed fit-out ex-works from our Bangalore yard.",
+    quotedSeparately:
+      "Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Transport, crane placement and plinth work are quoted separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
