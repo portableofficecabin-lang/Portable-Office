@@ -113,15 +113,11 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the u
 
   it("renders the figure in the card's price slot and keeps the WhatsApp and Call buttons", () => {
     const card = read("src/components/products/ProductCard.tsx");
-    // `sellsOnline` is `purchasable`, or a family card whose sizes are all purchasable (productCardSizes.ts,
-    // 2026-12-21). An enquiry price appears only when the card does not sell online.
-    expect(card).toContain("const sellsOnline = choosesSize || purchasable;");
-    expect(card).toContain("const enquiryPrice = sellsOnline ? undefined : enquiryCardPrice(product.id);");
+    expect(card).toContain("const enquiryPrice = purchasable ? undefined : enquiryCardPrice(product.id);");
     expect(card).toContain(") : enquiryPrice !== undefined ? (");
     expect(card).toContain("{enquiryCardPriceNote(product.id)}");
-    // The buttons follow `sellsOnline` only: Buy Now / Add to Cart never appear for an enquiry price.
-    expect(card).toMatch(/\{sellsOnline \? \(\s*<div className="grid grid-cols-2 gap-3 mt-5">\s*<Button\s+variant="accent"\s+disabled=\{!buyId\}\s+onClick=\{async \(\) => \{\s*if \(!buyId\) return;\s*await addToCart\(buyId\);/);
-    expect(card).toContain("const buyId = choosesSize ? selectedSize?.variantId : purchasable ? offerId : undefined;");
+    // The buttons still follow `purchasable` only: Buy Now / Add to Cart never appear for an enquiry price.
+    expect(card).toMatch(/\{purchasable \? \(\s*<div className="grid grid-cols-2 gap-3 mt-5">\s*<Button\s+variant="accent"\s+onClick=\{async \(\) => \{\s*await addToCart\(offerId\);/);
     expect(card).not.toMatch(/enquiryPrice[^\n]*addToCart|addToCart[^\n]*enquiryPrice/);
   });
 });

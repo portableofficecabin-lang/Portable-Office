@@ -1,6 +1,5 @@
 "use client";
 
-import { useId, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Eye, MessageCircle, Phone, ShoppingCart, Zap } from "lucide-react";
@@ -15,7 +14,7 @@ import { COMPANY } from "@/lib/company";
 import { getCardImageDisclosure, visibleImageLabel } from "@/data/productImageDisclosure";
 import { enquiryCardPrice, enquiryCardPriceNote } from "@/data/enquiryCardPrices";
 import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
-import { cardSizeOptions } from "@/data/productCardSizes";
+import { isMerchantCard } from "@/data/merchantLiveOffers";
 
 interface ProductCardProps {
   product: Product;
@@ -51,23 +50,12 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
   const commerce = getCommerce(offerId);
   const purchasable = isPurchasable(offerId);
   const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
-  // A product family sold in several sizes (today Container Office, id 10): the shopper chooses a
-  // size on the card before Buy Now or Add to Cart, and the card shows that size's SKU, price and
-  // page. Nothing is chosen until the shopper chooses (owner, 2026-12-21: "Never pick a size
-  // silently"). Undefined for every other product, which keeps its single-offer behaviour below.
-  const sizeOptions = cardSizeOptions(product.id);
-  const choosesSize = sizeOptions !== undefined;
-  const [selectedSizeId, setSelectedSizeId] = useState("");
-  const selectedSize = sizeOptions?.find((o) => o.variantId === selectedSizeId);
-  const sizeSelectId = useId();
-  // Shows the Buy Now / Add to Cart row; `buyId` is what those buttons add (none until a size is chosen).
-  const sellsOnline = choosesSize || purchasable;
-  const buyId = choosesSize ? selectedSize?.variantId : purchasable ? offerId : undefined;
-  const buyName = selectedSize ? `${product.name}, ${selectedSize.label}` : product.name;
-
   // Display only: the same figure as the product page's price box. The WhatsApp and Call
   // buttons below stay, because the listing still cannot be bought online.
-  const enquiryPrice = sellsOnline ? undefined : enquiryCardPrice(product.id);
+  const enquiryPrice = purchasable ? undefined : enquiryCardPrice(product.id);
+  // The storefront card of one of the 27 live Merchant offers (merchantLiveOffers.ts), including the
+  // Container Office family card: it renders exactly as before the 2026-12-22 card update.
+  const merchantCard = isMerchantCard(product.id);
 
   // Struck-through "was" price — only where the unit genuinely sold at it (no SKU today).
   // Same helper, same sellPrice(), so the card can never disagree with the product page.
@@ -77,9 +65,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
       : undefined;
 
   return (
-    // flex-col + w-full: in a grid row every card is as tall as the tallest, and the price, Details and
-    // buy rows sit at the bottom (mt-auto below), so they line up across the row in every category.
-    <div className="group w-full flex flex-col bg-gradient-to-br from-card via-card to-muted/30 rounded-2xl overflow-hidden shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500 border border-border/50 hover:border-accent/30">
+    <div className="group bg-gradient-to-br from-card via-card to-muted/30 rounded-2xl overflow-hidden shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-500 border border-border/50 hover:border-accent/30">
       {/* Image */}
       <div className="relative aspect-[4/3] bg-muted overflow-hidden">
         <div className="w-full h-full transition-transform duration-700 group-hover:scale-110">
@@ -112,10 +98,11 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
           {/* Every product reads "Available to Order" (AVAILABILITY_PILL_LABEL, owner 2026-12-21),
               whether it is bought online or ordered on enquiry; a quote-only SKU no longer reads
               "Made to Order". The wording changes nothing else: the buttons below still follow
-              isPurchasable(). A card that sells online always shows it (owner, 2026-12-21: every
-              orderable card shows the badge), even if the database's display flag `inStock` is off;
-              any other card keeps the `inStock` gate. The ✓ tick was dropped as it connoted on-hand stock. */}
-          {(sellsOnline || product.inStock) && (
+              isPurchasable(). The `inStock` flag gates the badge, except on a card that is orderable
+              online and outside Merchant: that card always shows it (owner, 2026-12-22: badge, price,
+              Details, Buy Now and Add to Cart on every orderable card outside Merchant). A Merchant card
+              keeps the `inStock` gate unchanged. The ✓ tick was dropped as it connoted on-hand stock. */}
+          {(product.inStock || (purchasable && !merchantCard)) && (
             <span className="bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
               {AVAILABILITY_PILL_LABEL}
             </span>
@@ -142,8 +129,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
               View Details
             </Link>
           </Button>
-          {/* Not on a size-choice card: this button sits over the image, away from the size picker. */}
-          {purchasable && !choosesSize && (
+          {purchasable && (
             <Button size="sm" variant="accent" className="shadow-lg" onClick={() => addToCart(offerId)}>
               <ShoppingCart className="mr-2 h-4 w-4" />
               Add to Cart
@@ -153,7 +139,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
       </div>
 
       {/* Content */}
-      <div className="p-6 flex flex-col flex-1">
+      <div className="p-6">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <div className="w-1 h-4 bg-gradient-to-b from-accent to-amber-light rounded-full" />
@@ -161,9 +147,8 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
               {product.category.toUpperCase()}
             </span>
           </div>
-          {/* The chosen size's own SKU once a size is chosen; until then the card's SKU as before. */}
           <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-1 rounded">
-            SKU: {selectedSize ? selectedSize.sku : offerId !== product.id && commerce ? commerce.sku : product.sku}
+            SKU: {offerId !== product.id && commerce ? commerce.sku : product.sku}
           </span>
         </div>
         <h3 className="font-display font-bold text-xl text-foreground mb-2 group-hover:text-accent transition-colors">
@@ -172,139 +157,90 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
         <p className="text-muted-foreground text-sm mb-5 line-clamp-2">
           {product.shortDescription}
         </p>
-
-        {/* Pinned to the bottom of the card (mt-auto), so this group lines up across a grid row. */}
-        <div className="mt-auto">
-          {/* Size-choice card: only sizes that pass the checkout gates are offered, in the family's
-              order, with no size preselected. Each size's price appears only once it is chosen, so the
-              card never shows a price range or a second size's figure. */}
-          {sizeOptions && (
-            <div className="mb-4">
-              <label htmlFor={sizeSelectId} className="block text-xs font-semibold text-foreground mb-1.5">
-                Size
-              </label>
-              <select
-                id={sizeSelectId}
-                value={selectedSizeId}
-                onChange={(e) => setSelectedSizeId(e.target.value)}
-                className="w-full h-10 rounded-lg border border-border bg-card px-3 text-sm text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-              >
-                <option value="" disabled>
-                  Choose a size
-                </option>
-                {sizeOptions.map((option) => (
-                  <option key={option.variantId} value={option.variantId}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          <div className="flex items-center justify-between gap-3 pt-4 border-t border-border/50">
-            {choosesSize ? (
-              <div aria-live="polite">
-                {selectedSize ? (
-                  <>
-                    <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
-                      {formatINR(selectedSize.price)}
-                    </div>
-                    <span className="text-xs text-muted-foreground">Incl. taxes</span>
-                  </>
-                ) : (
-                  <span className="text-muted-foreground text-sm font-medium">Choose a size to see its price</span>
+        
+        <div className="flex items-center justify-between pt-4 border-t border-border/50">
+          {purchasable && sellingPrice !== undefined ? (
+            <div>
+              <div className="flex items-baseline gap-2">
+                {compareAtPrice !== undefined && (
+                  <span className="text-sm text-muted-foreground line-through">
+                    {formatINR(compareAtPrice)}
+                  </span>
                 )}
-              </div>
-            ) : purchasable && sellingPrice !== undefined ? (
-              <div>
-                <div className="flex items-baseline gap-2">
-                  {compareAtPrice !== undefined && (
-                    <span className="text-sm text-muted-foreground line-through">
-                      {formatINR(compareAtPrice)}
-                    </span>
-                  )}
-                  <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
-                    {formatINR(sellingPrice)}{priceUnitSuffix(offerId)}
-                  </div>
-                </div>
-                <span className="text-xs text-muted-foreground">Incl. taxes</span>
-              </div>
-            ) : enquiryPrice !== undefined ? (
-              <div>
                 <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
-                  {enquiryPrice}
+                  {formatINR(sellingPrice)}{priceUnitSuffix(offerId)}
                 </div>
-                <span className="text-xs text-muted-foreground">{enquiryCardPriceNote(product.id)}</span>
               </div>
-            ) : (
-              <span className="text-muted-foreground text-sm font-medium">Contact us for pricing</span>
-            )}
-            <Link
-              href={selectedSize?.path ?? getProductDetailPath(product)}
-              className="shrink-0 text-accent font-semibold text-sm flex items-center gap-1 hover:gap-3 transition-all bg-accent/10 px-4 py-2 rounded-full hover:bg-accent/20"
-            >
-              Details
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          {/* Purchasable → buying is the primary path (fixed price, payable in full):
-              Buy Now adds the item and goes to the cart; Add to Cart stays on the page.
-              Size-choice card → the same two buttons, disabled until a size is chosen, then adding
-              that size's own id (addToCart refuses anything that is not purchasable).
-              Quote-only → talk to us directly on WhatsApp or by phone (owner-chosen CTA). */}
-          {sellsOnline ? (
-            <div className="grid grid-cols-2 gap-3 mt-5">
-              <Button
-                variant="accent"
-                disabled={!buyId}
-                onClick={async () => {
-                  if (!buyId) return;
-                  await addToCart(buyId);
-                  router.push("/cart");
-                }}
-                aria-label={buyId ? `Buy ${buyName} now` : `Choose a size of ${product.name} to buy it now`}
-              >
-                <Zap className="mr-2 h-4 w-4" />
-                Buy Now
-              </Button>
-              <Button
-                variant="outline"
-                disabled={!buyId}
-                onClick={() => {
-                  if (buyId) addToCart(buyId);
-                }}
-                aria-label={buyId ? `Add ${buyName} to cart` : `Choose a size of ${product.name} to add it to the cart`}
-              >
-                <ShoppingCart className="mr-2 h-4 w-4" />
-                Add to Cart
-              </Button>
+              <span className="text-xs text-muted-foreground">Incl. taxes</span>
+            </div>
+          ) : enquiryPrice !== undefined ? (
+            <div>
+              <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
+                {enquiryPrice}
+              </div>
+              <span className="text-xs text-muted-foreground">{enquiryCardPriceNote(product.id)}</span>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 mt-5">
-              <Button variant="accent" asChild>
-                <a
-                  href={`${COMPANY.whatsapp.url}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`WhatsApp us about ${product.name}`}
-                >
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                  WhatsApp
-                </a>
-              </Button>
-              <Button variant="outline" asChild>
-                <a
-                  href={`tel:${COMPANY.phones[0].e164}`}
-                  aria-label={`Call us about ${product.name}`}
-                >
-                  <Phone className="mr-2 h-4 w-4" />
-                  Call Us
-                </a>
-              </Button>
-            </div>
+            <span className="text-muted-foreground text-sm font-medium">Contact us for pricing</span>
           )}
+          <Link
+            href={getProductDetailPath(product)}
+            className="text-accent font-semibold text-sm flex items-center gap-1 hover:gap-3 transition-all bg-accent/10 px-4 py-2 rounded-full hover:bg-accent/20"
+          >
+            Details
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
+
+        {/* Purchasable → buying is the primary path (fixed price, payable in full):
+            Buy Now adds the item and goes to the cart; Add to Cart stays on the page.
+            Quote-only → talk to us directly on WhatsApp or by phone (owner-chosen CTA). */}
+        {purchasable ? (
+          <div className="grid grid-cols-2 gap-3 mt-5">
+            <Button
+              variant="accent"
+              onClick={async () => {
+                await addToCart(offerId);
+                router.push("/cart");
+              }}
+              aria-label={`Buy ${product.name} now`}
+            >
+              <Zap className="mr-2 h-4 w-4" />
+              Buy Now
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => addToCart(offerId)}
+              aria-label={`Add ${product.name} to cart`}
+            >
+              <ShoppingCart className="mr-2 h-4 w-4" />
+              Add to Cart
+            </Button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 gap-3 mt-5">
+            <Button variant="accent" asChild>
+              <a
+                href={`${COMPANY.whatsapp.url}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp us about ${product.name}`}
+              >
+                <MessageCircle className="mr-2 h-4 w-4" />
+                WhatsApp
+              </a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a
+                href={`tel:${COMPANY.phones[0].e164}`}
+                aria-label={`Call us about ${product.name}`}
+              >
+                <Phone className="mr-2 h-4 w-4" />
+                Call Us
+              </a>
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

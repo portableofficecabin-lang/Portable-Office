@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { getProductById, getProductDetailPath, products } from "./products";
@@ -330,13 +331,29 @@ describe("Driver Rest Room Cabin for Warehouses: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files as the owner dropped them, with no source claimed either way", () => {
+  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+    // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
+    // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
+    const DROPPED_SHA256: Record<string, string> = {
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-entrance.webp": "7d897cc76f960328855497944c0ccc7c45f0f877d5bacbda86d428ad5fb6454e",
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-interior.webp": "1ccf84a425d84be4832774584f84a338214daff94816984093cbebd2a94e52b9",
+      "/images/products/driver-rest-dispatch-cabin/driver-rest-dispatch-cabin-three-quarter.webp": "5946592accfbb276f5f373a8d8d3de0173968d5fd5adf9806529d5c928b8e39e",
+    };
+    expect(Object.keys(DROPPED_SHA256).sort()).toEqual([...GALLERY].sort());
     for (const src of GALLERY) {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
-      const bytes = readFileSync(file).toString("latin1");
-      expect({ src, webp: bytes.slice(0, 4) === "RIFF" && bytes.slice(8, 12) === "WEBP" }).toEqual({ src, webp: true });
-      expect({ src, sourceClaim: /DigitalSourceType|x:xmpmeta|c2pa/i.test(bytes) }).toEqual({ src, sourceClaim: false });
+      const buf = readFileSync(file);
+      expect({ src, webp: buf.toString("latin1", 0, 4) === "RIFF" && buf.toString("latin1", 8, 12) === "WEBP" }).toEqual({ src, webp: true });
+      const served = describeServedWebp(buf);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256 }).toEqual({ src, dropped: DROPPED_SHA256[src] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     }
   });
 
