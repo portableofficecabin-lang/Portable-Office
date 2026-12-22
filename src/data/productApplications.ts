@@ -66,8 +66,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // staffed tool room with an issue counter; this one is drawn from the copy.
   "tool-crib-issue-counter-container": "Tool rooms for factory maintenance teams and construction sites, for issuing, returning and securing tools",
   // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins, kiosks) would
-  // misdescribe a driver waiting and dispatch room; this one is drawn from the copy.
-  "driver-rest-dispatch-cabin": "Driver waiting and dispatch rooms for warehouses, transport yards, depots and freight terminals",
+  // misdescribe a driver waiting room with a dispatch counter; this one is drawn from the copy (matched to
+  // the views, 2026-12-22).
+  "driver-rest-dispatch-cabin": "Driver waiting rooms with a dispatch counter, for warehouses, transport yards, depots and freight terminals",
   // Owner's page copy (2026-12-18): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a laundry room; this one is drawn from the copy's "Suitable applications".
   "prefab-laundry-room-cabin": "Laundry and linen rooms for resorts, hostels, workforce accommodation sites and healthcare facilities",

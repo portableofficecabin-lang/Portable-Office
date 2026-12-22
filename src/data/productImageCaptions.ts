@@ -209,6 +209,8 @@ export const productImageAltText: Record<string, string> = {
     "Single-room sleeping cabin seen from a front corner, with grey corrugated wall panels in a dark steel frame, a dark steel door near one end of the long side and two grilled sliding windows, standing on steel feet at a construction site",
   "standalone-sleeping-cabin-side.webp":
     "Long side of a single-room sleeping cabin, with grey corrugated wall panels in a dark steel frame and two grilled sliding windows, standing on steel feet at a construction site",
+  // Not shown since 2026-12-22 (owner: "Hide interior for 20×10"; the view does not match the furnished
+  // package). Its alt stays with the file in public/ in case the view is shown again.
   "standalone-sleeping-cabin-interior.webp":
     "Inside a sleeping cabin: four double steel bunks with mattresses along the two long walls, four grey steel lockers on the end wall, grilled sliding windows, LED tube lights and a grey vinyl floor",
   // The 30 × 10 ft size's views (owner's drop of 2026-12-17; standaloneSleepingCabinSizes.ts), same rules:
@@ -311,8 +313,8 @@ export const productImageAltText: Record<string, string> = {
   // exactly as the owner dropped them, with no source claimed either way. No visible label, caption or
   // gallery note (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
   // CARD_IMAGE_DISCLOSURE entry. Each alt names only what is visible: no size, no seat count, no outdoor
-  // bench and no separate dispatch room (the owner kept the copy as written; the views show neither),
-  // and never a photograph.
+  // bench and no separate dispatch room (the views show neither; since 2026-12-22 the copy does not claim
+  // them either), and never a photograph.
   "driver-rest-dispatch-cabin-three-quarter.webp":
     "Green corrugated cabin in a grey steel frame, seen from a front corner in a warehouse yard, with two barred sliding windows along the long side and an open door in the end wall under a small sheet awning, with steel steps and a steel bench visible inside",
   "driver-rest-dispatch-cabin-interior.webp":

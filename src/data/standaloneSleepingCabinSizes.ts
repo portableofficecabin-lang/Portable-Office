@@ -19,14 +19,18 @@
  *
  * Which images show which size (the owner, 2026-12-17: "depending on the image you decide what size it
  * is"; all six are ChatGPT views with signed C2PA in each original):
- *   - 20 × 10 ft: the three views live since #478 (2026-12-15). Two windows on the long side, a door near
- *     one end of it, and the proportions of a 20 ft unit; the interior is the shorter room.
+ *   - 20 × 10 ft: the front corner and full side live since #478 (2026-12-15). Two windows on the long
+ *     side, a door near one end of it, and the proportions of a 20 ft unit. Its interior view (the shorter
+ *     room) is no longer shown: owner, 2026-12-22, "Hide interior for 20×10", because it does not match
+ *     the furnished package (below). The file stays in public/.
  *   - 30 × 10 ft: the owner's three views of 2026-12-17. Four windows along the long side, a door in the
  *     end wall, and a longer room with eight lockers.
- * The owner on the interiors ("there are 2 interior so in the smaller size show the interior"): each size
- * shows its own, the shorter room with the 20 × 10 ft cabin. Neither interior is the exact furnished
- * package: the 20 × 10 ft view shows four bunks and four lockers (the package has three and six), the
- * 30 × 10 ft view more bunks than the package's four. No floor plan was supplied for either size.
+ * The owner on the interiors ("there are 2 interior so in the smaller size show the interior",
+ * 2026-12-17) first gave each size its own. Neither interior is the exact furnished package: the
+ * 20 × 10 ft view shows four bunks and four lockers and no table (the package has three bunks, six lockers
+ * and a folding table), the 30 × 10 ft view more bunks than the package's four. On 2026-12-22 the owner
+ * chose to hide the 20 × 10 ft interior; the 30 × 10 ft cabin keeps its own. No floor plan was supplied
+ * for either size.
  *
  * DISPLAY ONLY: no cart, no checkout line, no JSON-LD offer, no Merchant feed item. The SKU stays
  * enquiry-only; both sizes ask for a site quote.

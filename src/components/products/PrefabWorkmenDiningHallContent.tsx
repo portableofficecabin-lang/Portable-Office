@@ -10,10 +10,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
  * copy, word for word and in the owner's order: "What’s included", "Serving and site setup" and the two
  * FAQs. ENQUIRY-ONLY: no price is repeated here, and nothing here makes the product purchasable.
  * src/data/prefabWorkmenDiningHall.test.ts guards it.
+ *
+ * Owner, 2026-12-22 ("Text: stainless steel"): the serving counter is stainless steel, as both sizes'
+ * interiors show it; the copy said "laminated" until then. No price or layout changed with it.
  */
 const INCLUDED = [
   "Factory-built mild steel frame, insulated sandwich panels, and a sloped sheet roof.",
-  "Fixed bench seating, a laminated serving counter, and washable floor and lower-wall finishes.",
+  "Fixed bench seating, a stainless-steel serving counter, and washable floor and lower-wall finishes.",
   "Handwash fittings with taps, basins, and trapped drainage to a common outlet.",
   "Lights, fans, sockets, an MCB distribution board, and mesh-screened windows.",
 ] as const;
