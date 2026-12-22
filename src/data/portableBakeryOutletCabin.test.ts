@@ -39,7 +39,10 @@ import {
  *     the basin and preparation top kept, stock shelving at the far end in place of the rear stock room (a
  *     partitioned stock room becomes an option), and one gallery note naming what the views show that the
  *     standard price leaves out (chilled display unit, computer, receipt printer, baked goods);
- *   - owner, 2026-12-19, "Portable Cabins → Shops": the copy's "Commercial" does not exist on the site.
+ *   - owner, 2026-12-19, "Portable Cabins → Shops": the copy's "Commercial" does not exist on the site;
+ *   - owner, 2026-12-22, version B as the main image: a cleaned copy of the front corner (dry display empty;
+ *     the optional chilled unit, goods, computer, receipt printer and entrance steps removed), served as a new
+ *     -v2 file with the same IPTC AI source type, page copy unchanged.
  * Only the GST-inclusive price is published: the tax breakdown, the benchmarks and the price comparison in
  * the copy's internal pricing note stay off the page.
  */
@@ -49,18 +52,23 @@ const SKU = "POC-BKO-2010";
 const SLUG = "portable-bakery-outlet-cabin";
 const NAME = "Portable Bakery Outlet Cabin, 20 × 10 ft, Display Counter";
 
-/** The owner's order: front corner, interior, front, back. */
+/** The owner's order: front corner (the cleaned -v2 copy since 2026-12-22), interior, front, back. */
 const GALLERY = [
-  "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
+  "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner-v2.webp",
   "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-interior.webp",
   "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front.webp",
   "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-rear.webp",
 ];
 
-/** SHA-256 of the owner's dropped files (cabin (2), (1), (3), (4)). The served copies keep their VP8 picture data byte for
- *  byte and add only the IPTC AI source type (src/test/webpAiSource.ts). */
+/** The unedited front corner: no longer shown, kept on disk so no link to it breaks. */
+const UNEDITED_FRONT_CORNER = "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp";
+
+/** SHA-256 of the simple WebP rebuilt from each served file's VP8 data (src/test/webpAiSource.ts): the owner's dropped
+ *  files (1), (3) and (4), byte for byte, and in first place the cleaned front corner (owner's choice, version B,
+ *  2026-12-22), re-encoded once at the same size. Every served file adds only the IPTC AI source type. */
+const UNEDITED_FRONT_CORNER_SHA256 = "c5eaf3f1e2d3fda4a271b60e8feab63831b5baae1dc1080ff885da3ed09405b8";
 const GALLERY_SHA256 = [
-  "c5eaf3f1e2d3fda4a271b60e8feab63831b5baae1dc1080ff885da3ed09405b8",
+  "241208a80760aa7ea34f1c81ac5a4c8b0e7613ca142f9eb0a917c9b3410ee28b",
   "36c7486c4b1b419c2f8d674b999efa00c20b0b6a1cc95ed13eb8af92b086fe6d",
   "cee30d2991e5771edbb4b9dafe01029e17a32e0ad190dd8339549c5650ab5fd8",
   "03865d9490b2847136d5da1724a6128d287306a1e53e34a5c775a29f8502a6a2",
@@ -430,7 +438,15 @@ describe("Portable Bakery Outlet Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    expect(product.images).not.toContain(UNEDITED_FRONT_CORNER);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(UNEDITED_FRONT_CORNER);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", UNEDITED_FRONT_CORNER)));
+    expect(served.droppedSha256).toBe(UNEDITED_FRONT_CORNER_SHA256);
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the front corner as the cleaned copy) with only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
