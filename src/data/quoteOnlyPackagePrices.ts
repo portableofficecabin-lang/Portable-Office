@@ -442,6 +442,9 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
    * GST", then "₹1,40,000 base price + ₹25,200 GST (18%)", then "Availability, dispatch date, transport and
    * unloading are confirmed in your written quotation.", keeping the Call and WhatsApp enquiry. So, unlike
    * the entries above, it has no label, shows the GST breakdown, and its one note is `quotedSeparately`.
+   * Owner brief, 2026-12-22: the note beside the price reads "Availability is confirmed in your written
+   * quotation." The page's delivery note (quoteOnlyDeliveryNotes.ts) already says that dispatch, transport
+   * and unloading are confirmed in the quotation, so the box no longer repeats it.
    *
    * basePrice here is the owner's price before GST. The commerce record's basePrice (50000, the old ₹59,000
    * online price) is a record only and is never shown (productCommerce.ts; krmgEnquiryOnly.test.ts).
@@ -450,7 +453,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
   "POC-SC-KRMG": {
     basePrice: 140_000,
     gstBreakdown: true,
-    quotedSeparately: "Availability, dispatch date, transport and unloading are confirmed in your written quotation.",
+    quotedSeparately: "Availability is confirmed in your written quotation.",
   },
   /*
    * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61). Owner's page copy, 2026-12-18: one
