@@ -293,8 +293,10 @@ const productSEOMap: Record<string, ProductSEOData> = {
    * unit, not the place. `title` mirrors productCommerce "29".feedTitle, which is what renders. */
   "29": {
     title: "Used 20 ft Shipping Container As-Is Grade | Portable Office Cabin",
-    // 2026-12-21 owner: enquiry-only (productCommerce.ts), so no online sale and no price here.
-    description: "Used 20 ft shipping container in as-is grade: one Corten steel unit for storage and offices. Price, transport and unloading confirmed in your written quotation.",
+    // 2026-12-21 owner: enquiry-only (productCommerce.ts), so no online sale here. The page shows a display-only
+    // price (quoteOnlyPackagePrices.ts), but this is also the JSON-LD description, and the owner's brief of the
+    // same day keeps any price out of this SKU's structured data, so it carries no ₹ figure.
+    description: "Used 20 ft shipping container in as-is grade: one Corten steel unit for storage and offices. Transport and unloading confirmed in your written quotation.",
     keywords: "used 20 ft shipping container, as-is grade shipping container, used shipping container for sale, 20 ft container for storage, used shipping container price",
   },
   "30": {
