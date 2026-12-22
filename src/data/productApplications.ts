@@ -107,6 +107,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a glass-front showroom; this one is drawn from the copy's "Where it fits".
   "portable-retail-showroom": "Roadside showrooms for tiles and sanitaryware, two-wheeler and EV displays, furniture and appliance outlets, and site sales galleries",
+  // Owner's page copy (2026-12-18): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a guest check-in cabin; this one is drawn from the copy.
+  "resort-reception-cabin": "Guest check-in and arrival points for resorts, farm stays, campsites and visitor sites",
   // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins…) would
   // misdescribe a training cabin; this one is drawn from the copy.
   "site-induction-training-cabin": "New-worker inductions, contractor briefings, toolbox talks and refresher training",
