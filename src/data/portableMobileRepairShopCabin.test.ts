@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createHash } from "node:crypto";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
@@ -59,7 +59,8 @@ const GALLERY = [
   "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-rear.webp",
 ];
 
-/** SHA-256 of the owner's dropped files (cabin (2), (4), (3), (1)), served byte for byte. */
+/** SHA-256 of the owner's dropped files (cabin (2), (4), (3), (1)). The served copies keep their VP8 picture data byte for
+ *  byte and add only the IPTC AI source type (src/test/webpAiSource.ts). */
 const GALLERY_SHA256 = [
   "f4a8ccd5609d8b3c106b772857fa56258393b97bdce3cae1c642d6eb72a88519",
   "37de3b4d37f1998b03d51e0f11b28a42046dbbb8906385aed33f20e8803ef53b",
@@ -426,15 +427,22 @@ describe("Portable Mobile Repair Shop Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files byte for byte as the owner dropped them, with no embedded metadata", () => {
+  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
       const buf = readFileSync(file);
-      expect({ src, sha256: createHash("sha256").update(buf).digest("hex") }).toEqual({ src, sha256: GALLERY_SHA256[i] });
+      const served = describeServedWebp(buf);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256 }).toEqual({ src, dropped: GALLERY_SHA256[i] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
       const bytes = buf.toString("latin1");
       expect({ src, webp: bytes.slice(0, 4) === "RIFF" && bytes.slice(8, 12) === "WEBP" }).toEqual({ src, webp: true });
-      expect({ src, sourceClaim: /DigitalSourceType|x:xmpmeta|c2pa/i.test(bytes) }).toEqual({ src, sourceClaim: false });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     });
   });
 
