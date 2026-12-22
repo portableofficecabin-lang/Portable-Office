@@ -3418,8 +3418,14 @@ export const products: Product[] = [
     // show a chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
     // include, so the gallery carries the one included-items note the owner chose (productGalleryNotes). They
     // are 2:1, so the gallery shows them whole ("contain").
+    // Main image since 2026-12-22 (owner's choice, version B): a cleaned copy of the front corner, as a new
+    // file (-v2) so no cached copy of the old URL survives. Same camera, cabin, glazing and canopy; the
+    // included dry display is shown empty, and the optional chilled display unit, the baked goods, the
+    // computer, the receipt printer and the entrance steps are removed (whether the steps are included is
+    // still being confirmed by production). Re-encoded once at the same size with the same IPTC AI source type:
+    // an edited AI picture is still AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
+      "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner-v2.webp",
       "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-interior.webp",
       "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front.webp",
       "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-rear.webp",

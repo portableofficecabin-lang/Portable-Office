@@ -439,7 +439,9 @@ export const productImageAltText: Record<string, string> = {
   // byte for byte plus the IPTC AI source type (2026-12-21). Nothing is written on or under any single
   // picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the
   // price leaves out of the views is said once, in the gallery note (productGalleryNotes), not in these alts.
-  "portable-bakery-outlet-cabin-front-corner.webp":
+  // The front corner is served as the cleaned -v2 copy since 2026-12-22 (owner's choice, version B; see
+  // products.ts); the alt is unchanged, word for word.
+  "portable-bakery-outlet-cabin-front-corner-v2.webp":
     "20 × 10 ft portable bakery outlet cabin with a glass entrance and display frontage",
   "portable-bakery-outlet-cabin-interior.webp":
     "Bakery counter showing the cake display bay, dry display and billing point beside the customer aisle",
