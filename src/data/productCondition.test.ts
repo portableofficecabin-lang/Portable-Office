@@ -48,7 +48,11 @@ describe("Per-product condition (feed + JSON-LD)", () => {
       // page never states a condition the unit actually bought does not have. For every other SKU
       // offerProductIdFor is the SKU itself, so this is the original check.
       const offer = PRODUCT_COMMERCE.find((x) => x.id === offerProductIdFor(c!.id))!;
-      expect({ sku, outright: isOutrightSale(offer.id) }).toEqual({ sku, outright: true });
+      // An enquiry-only SKU selling its own offer (priceConfirmed false: POC-SC-KRMG from 2026-12-21) has no
+      // offer, so its listed condition is dormant until the sale returns; every other SKU must be on sale.
+      if (c!.priceConfirmed !== false || offer.id !== c!.id) {
+        expect({ sku, outright: isOutrightSale(offer.id) }).toEqual({ sku, outright: true });
+      }
       expect({ sku, condition: conditionFor(offer.sku) }).toEqual({ sku, condition: conditionFor(sku) });
       expect({ sku, variant: variantSkus.has(sku) }).toEqual({ sku, variant: false });
     }
@@ -68,7 +72,7 @@ describe("Per-product condition (feed + JSON-LD)", () => {
     expect(notNew).toEqual(["POC-CC-FS", "POC-CSC-PINK"]);
   });
 
-  it("the as-is 20 ft is one used unit with its structural warranty and the site delivery rule, held from the feed until a verified photo (owner, 2026-12-03 and 2026-12-15)", async () => {
+  it("the as-is 20 ft is one used unit with its structural warranty, enquiry-only from 2026-12-21, held from the feed until a verified photo (owner, 2026-12-03 and 2026-12-15)", async () => {
     // A used single unit must be shown as that unit; its gallery is the AI concept views of #441 (website only).
     expect((await feedItems()).has("POC-SC-KRMG")).toBe(false);
     expect(feedExclusionFor("POC-SC-KRMG")?.category).toBe("pending-review");
@@ -76,7 +80,8 @@ describe("Per-product condition (feed + JSON-LD)", () => {
     // Once the hold is lifted, the feed submits this description and these spec rows as its first highlights.
     expect(p.description).toMatch(/^One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade/);
     expect(p.description).toMatch(/12-month warranty from delivery/);
-    expect(p.description).toMatch(/crane or hydra unloading and positioning are an optional checkout line/);
+    // Enquiry-only from 2026-12-21: no online sale, so transport and unloading are quoted (krmgEnquiryOnly.test.ts).
+    expect(p.description).toMatch(/crane or hydra unloading and positioning are confirmed in your written quotation/);
     expect(/includ\w* unloading|unloading (is )?included/i.test(p.description)).toBe(false);
     expect(p.specifications.slice(0, 3).map((s) => `${s.label}: ${s.value}`)).toEqual([
       "Size: 20 ft × 8 ft × 8 ft 6 in (standard height)",
@@ -87,7 +92,9 @@ describe("Per-product condition (feed + JSON-LD)", () => {
     const c = PRODUCT_COMMERCE.find((x) => x.sku === "POC-SC-KRMG")!;
     expect(c.size).toBe("20 ft × 8 ft × 8 ft 6 in — used, as-is grade");
     expect(getKeySpecs(c).find((s) => s.label === "Warranty")).toEqual({ label: "Warranty", value: "12 months, structure" });
-    expect(offerFor("POC-SC-KRMG")?.price).toBe("59000.00");
+    // No JSON-LD offer while enquiry-only; productCondition.ts keeps "used" for when the sale returns.
+    expect(offerFor("POC-SC-KRMG")).toBeUndefined();
+    expect(conditionFor("POC-SC-KRMG")).toBe("used");
   });
 
   it("Cargo Container for Sale says what its price buys: one used, cargo-worthy 20 ft container (owner, 2026-12-03)", async () => {
@@ -124,7 +131,7 @@ describe("Per-product condition (feed + JSON-LD)", () => {
       expect({ sku: c.sku, itemCondition: offers?.itemCondition }).toEqual({ sku: c.sku, itemCondition: schemaOrgConditionFor(c.sku) });
     }
     expect(offerFor("POC-CSC-PINK")?.itemCondition).toBe("https://schema.org/UsedCondition");
-    expect(offerFor("POC-SC-KRMG")?.itemCondition).toBe("https://schema.org/UsedCondition");
+    expect(offerFor("POC-CC-FS")?.itemCondition).toBe("https://schema.org/UsedCondition");
     expect(offerFor("POC-PC-20EX")?.itemCondition).toBe("https://schema.org/NewCondition");
   });
 

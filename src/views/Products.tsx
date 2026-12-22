@@ -336,7 +336,9 @@ export function ProductsPageContent({
                 <>
                   <div className={cn("grid gap-6", viewMode === "grid" ? "sm:grid-cols-2 xl:grid-cols-3" : "grid-cols-1")}>
                     {pagedProducts.map((product, index) => (
-                      <div key={product.id}>
+                      // flex: the card stretches to the row's height, so every card's price and buy
+                      // buttons line up across the row (ProductCard pins them to the bottom).
+                      <div key={product.id} className="flex">
                         {/* First card on the first page is the above-the-fold LCP
                             candidate — load it eagerly at high priority. Cards 2–6
                             (the rest of the first visible rows) eager-load at LOW

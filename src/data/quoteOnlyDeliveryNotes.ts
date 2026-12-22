@@ -15,12 +15,20 @@ const QUOTE_ONLY_DELIVERY_NOTES: Readonly<Record<string, string>> = {
   // Owner, 2026-12-04 (#426): MS Container Office Cabin is enquiry-only until its outside
   // dimensions and fittings are verified, so the page gives no dispatch or delivery window.
   "POC-CO-MSCO": "Dispatch and delivery estimates are confirmed in your quotation.",
-  // Standalone Sleeping Cabin (owner's page copy, 2026-12-15): enquiry-only; transport, unloading,
+  // Portable Worker Sleeping Cabin (owner's page copy, 2026-12-15): enquiry-only; transport, unloading,
   // placement and base preparation are confirmed for each site, so the page states no delivery window.
   "POC-SSC": "Dispatch and delivery estimates are confirmed in your quotation.",
-  // Prefab Workmen Dining Hall (owner's page copy, 2026-12-17): enquiry-only; transport, unloading and
+  // Portable Canteen Cabin for Workers (owner's page copy, 2026-12-17): enquiry-only; transport, unloading and
   // placement, and site water and drain connections are quoted for each site, so no delivery window.
   "POC-WDH": "Dispatch and delivery estimates are confirmed in your quotation.",
+  // Marketing Office and Prefab Marketing Office (owner, 2026-12-18): enquiry-only multi-module
+  // buildings; loads, crane placement or on-site assembly are planned for each site, so no window.
+  "POC-MO-CNTR": "Dispatch, delivery and installation timelines are confirmed in your quotation.",
+  "POC-PMO-165": "Dispatch, delivery and assembly timelines are confirmed in your quotation.",
+  // Used 20 ft As-Is container (owner, 2026-12-21, #530): enquiry-only. Its page says the dispatch date is
+  // confirmed in the written quotation and transport, unloading and positioning are quoted for each site,
+  // so it states no delivery window (the template line and the 8–20 day chip contradicted that).
+  "POC-SC-KRMG": "Dispatch date, transport and unloading are confirmed in your written quotation.",
 };
 
 /** The note that replaces the delivery window for `sku`, or undefined (show the normal line). */

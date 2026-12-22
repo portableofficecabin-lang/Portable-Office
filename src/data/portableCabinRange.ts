@@ -61,13 +61,18 @@ const GROUP_BY_CATEGORY: Readonly<Record<string, RangeGroupId>> = {
 
 /** Portable-cabins products that are not offices (catalogue id → group). */
 const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
+  "70": "shops", // Portable Ticket Counter Cabin (enquiry only; owner, 2026-12-19)
   "48": "shops", // Portable Shop Cabin — 10 ft × 10 ft
+  "71": "shops", // Portable Mobile Repair Shop Cabin (enquiry only; owner, 2026-12-19)
   "47": "shops", // Container Cafe and Restaurant (quote only)
+  "65": "shops", // Portable Retail Showroom (enquiry only; owner chose Shops for the copy's "Commercial", 2026-12-19)
   "7": "worker-accommodation", // Portable Cabin 40ft Bunkhouse
   "22": "worker-accommodation", // Prefabricated Labour Hutments & Staff Accommodation
   "24": "worker-accommodation", // Labor Hutments
-  "49": "worker-accommodation", // Standalone Sleeping Cabin (enquiry only)
-  "52": "worker-accommodation", // Prefab Workmen Dining Hall (enquiry only)
+  "72": "shops", // Portable Bakery Outlet Cabin (enquiry only; owner chose Shops for the copy's "Commercial", 2026-12-19)
+  "49": "worker-accommodation", // Portable Worker Sleeping Cabin (enquiry only)
+  "52": "worker-accommodation", // Portable Canteen Cabin for Workers (enquiry only)
+  "66": "shops", // Portable Salon Cabin (enquiry only; owner, 2026-12-19)
 };
 
 /**
