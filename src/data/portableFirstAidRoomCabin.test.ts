@@ -55,18 +55,23 @@ const TITLE = "Portable First Aid Room Cabin, 20 × 10 ft | Medical Room";
 /** The owner's order: front corner, interior, front, back. */
 const GALLERY = [
   "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp",
-  "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior.webp",
+  "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior-v2.webp",
   "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front.webp",
   "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-rear.webp",
 ];
-/** SHA-256 of the owner's dropped files (cabin (2), (3), (4) and (1)). The served copies keep their VP8 picture data byte
- *  for byte and add only the IPTC AI source type (src/test/webpAiSource.ts). */
+/** SHA-256 of the owner's dropped files (cabin (2), (4) and (1)), and in second place the owner's interior (3)
+ *  mirrored (2026-12-22): both exterior views put the door at the end of the front wall, hinged on the
+ *  end-wall side, with the AC beside it, and the interior showed that wall the other way round. The mirrored
+ *  file was encoded once from the owner's original at the same size (1672 × 941). The served copies keep
+ *  their VP8 picture data and add only the IPTC AI source type (src/test/webpAiSource.ts). */
 const GALLERY_SHA256 = [
   "d629861df2c466764b95bc0b24db01e1716d65ae0bb7ecd88d5c62323b9ad26a",
-  "385e32ddbfd0f246519d98c5d302cbeb29eef7b04abe2fb18b7017adb38cd55c",
+  "96f1e86f8e3d400e1e27d390b75025d315d3acb7f7d3ab608f2bb45d1f4743aa",
   "67fb82372d9b19ffb13e319a7387114b61f57b95ee1e15d435e09f4667827fc9",
   "b36daba28e2c887afb22610edb8a6484068860a2a0c8b3ae2c28ab8fa1acca29",
 ];
+const UNMIRRORED_INTERIOR = "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior.webp";
+const UNMIRRORED_INTERIOR_SHA256 = "385e32ddbfd0f246519d98c5d302cbeb29eef7b04abe2fb18b7017adb38cd55c";
 
 const INTRO =
   "This 20 × 10 ft fitted first aid room gives site teams a dedicated space to assess an injury, provide first aid and record the incident. It includes an examination bed with provision for a privacy curtain, a stainless-steel dressing trolley, a hand-wash basin and an attendant’s desk with a visitor chair. The cabin arrives with internal plumbing and wiring ready for connection to site services.";
@@ -412,7 +417,14 @@ describe("Portable First Aid Room Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unmirrored interior, which stays on disk with the AI source type", () => {
+    expect(product.images).not.toContain(UNMIRRORED_INTERIOR);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", UNMIRRORED_INTERIOR)));
+    expect(served.droppedSha256).toBe(UNMIRRORED_INTERIOR_SHA256);
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the interior mirrored), plus only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });

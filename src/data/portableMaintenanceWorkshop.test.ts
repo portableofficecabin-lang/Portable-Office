@@ -414,7 +414,10 @@ describe("Portable Maintenance Workshop: the owner's copy below the gallery", ()
   it("keeps the copy's qualified (unverified) ratings qualified", () => {
     expect(spec("Proposed Floor Loading")).toBe("500 kg/m² UDL, subject to structural verification");
     expect(spec("Lifting Beam")).toBe("Proposed 1-ton rated runway beam, subject to engineering and load testing");
-    expect(product.features).toContain("Proposed 1-ton chain-block runway beam");
+    // The feature line names the rated beam, not a chain block: the FAQ and the price note make the chain
+    // block optional equipment (2026-12-22).
+    expect(product.features).toContain("Proposed 1-ton rated runway beam; the chain block is optional");
+    expect(product.features.join(" ")).not.toMatch(/chain-block runway beam/i);
   });
 
   it("links the Tool Crib & Issue Counter Container for smaller tool storage, under its current name", () => {

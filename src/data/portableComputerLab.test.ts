@@ -55,16 +55,19 @@ const NAME = "Portable Computer Lab, 40 × 12 ft, 20 Workstations";
 /** The order the owner chose: front three-quarter, interior, front straight on, back. */
 const GALLERY = [
   "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
-  "/images/products/portable-computer-lab/portable-computer-lab-interior.webp",
+  "/images/products/portable-computer-lab/portable-computer-lab-interior-v2.webp",
   "/images/products/portable-computer-lab/portable-computer-lab-front.webp",
   "/images/products/portable-computer-lab/portable-computer-lab-rear.webp",
 ];
 
-/** The owner's dropped files, byte for byte (cabin (2), (4), (1) and (3)). The served copies keep their VP8 picture data byte for byte and add
- *  only the IPTC AI source type (src/test/webpAiSource.ts). */
+/** The owner's dropped files, byte for byte (cabin (2), (1) and (3)), and in second place the owner's interior (4)
+ *  mirrored (2026-12-22): the exterior views put the door at the end of the window wall, hinged on the end-wall
+ *  side, and the interior showed that wall on the other side. The mirrored file was encoded once from the
+ *  owner's original at the same size (2172 × 724). The served copies keep their VP8 picture data and add only
+ *  the IPTC AI source type (src/test/webpAiSource.ts). */
 const GALLERY_SHA256 = [
   "bb9491711bbb15db493d68821fe0163a3a956be603a245d5f3175f10a0e097b5",
-  "92120595e4a6bb05182b06e0dd3250b29e05c07ab73701a9cd00bd85d8c7cd34",
+  "b8f1984183a6bc98a23f8ea535117fc2d0d55dd113d9657e55096961972f89a8",
   "e4f7879d9ff0702885753056028c8fe3608fd884b9f03d770570ef87debc19b5",
   "b2cddcefcda3466408ade04ddcd5706f67f59a5518f4e5eed5b60f5d84d3bc2c",
 ];
@@ -435,7 +438,15 @@ describe("Portable Computer Lab: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unmirrored interior, which stays on disk with the AI source type", () => {
+    const unmirrored = "/images/products/portable-computer-lab/portable-computer-lab-interior.webp";
+    expect(product.images).not.toContain(unmirrored);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", unmirrored)));
+    expect(served.droppedSha256).toBe("92120595e4a6bb05182b06e0dd3250b29e05c07ab73701a9cd00bd85d8c7cd34");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the interior mirrored), plus only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
