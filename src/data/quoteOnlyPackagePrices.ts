@@ -1,4 +1,4 @@
-import { formatINR, GST_PERCENT_LABEL, sellPrice } from "@/lib/pricing/gst";
+import { formatINR, GST_PERCENT_LABEL, gstAmount, sellPrice } from "@/lib/pricing/gst";
 
 /**
  * OWNER-APPROVED PACKAGE PRICE FOR A QUOTE-ONLY PACKAGE OR SINGLE LISTED BLOCK.
@@ -19,14 +19,20 @@ import { formatINR, GST_PERCENT_LABEL, sellPrice } from "@/lib/pricing/gst";
  * sellPrice(basePrice), the same GST arithmetic as every other price on the site.
  */
 export interface QuoteOnlyPackagePrice {
-  /** Shown before the figure, e.g. "Base package price". */
-  label: string;
+  /** Shown before the figure, e.g. "Base package price". Left out where the owner's wording has none (POC-SC-KRMG). */
+  label?: string;
   /** Package price before GST, in whole rupees (POC-PMO-165 is the one documented exception). */
   basePrice: number;
-  /** What the package price covers (owner's wording). */
-  covers: string;
+  /** What the package price covers (owner's wording). Left out where the owner's wording has none (POC-SC-KRMG). */
+  covers?: string;
   /** What is quoted separately, outside the package price (owner's wording). */
   quotedSeparately: string;
+  /**
+   * Show the GST arithmetic on its own line under the figure ("<base> base price + <GST> GST (18%)"), with
+   * the figure itself marked "incl. GST". Set only where the owner asked for the breakdown (POC-SC-KRMG,
+   * 2026-12-21); every other entry keeps its tax breakdown off the page.
+   */
+  gstBreakdown?: boolean;
 }
 
 const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>> = {
@@ -429,6 +435,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Freight, crane placement and plinth work are quoted for your location.",
   },
   /*
+   * Used 20 ft Shipping Container, As-Is Grade (id 29). Enquiry-only since 2026-12-21 (#530): not sold online,
+   * no Add to Cart, no JSON-LD offer and no Merchant feed item. The owner's price, 2026-12-18: "the price of
+   * this container is 1,40,000 and gst is extra and also the transportation"; 2026-12-19: "how much is
+   * 1,40,000 plus 18% gst show that much". Owner brief, 2026-12-21: show it in this box as "₹1,65,200 incl.
+   * GST", then "₹1,40,000 base price + ₹25,200 GST (18%)", then "Availability, dispatch date, transport and
+   * unloading are confirmed in your written quotation.", keeping the Call and WhatsApp enquiry. So, unlike
+   * the entries above, it has no label, shows the GST breakdown, and its one note is `quotedSeparately`.
+   *
+   * basePrice here is the owner's price before GST. The commerce record's basePrice (50000, the old ₹59,000
+   * online price) is a record only and is never shown (productCommerce.ts; krmgEnquiryOnly.test.ts).
+   * Stored before GST in whole rupees; sellPrice() gives ₹1,65,200 including 18% GST exactly.
+   */
+  "POC-SC-KRMG": {
+    basePrice: 140_000,
+    gstBreakdown: true,
+    quotedSeparately: "Availability, dispatch date, transport and unloading are confirmed in your written quotation.",
+  },
+  /*
    * Portable Training Room Cabin (id 55). Owner's page copy, 2026-12-17: one 30 × 12 ft insulated
    * training cabin, enquiry-only with "Request a Site Quote". The owner approved the price and the
    * included fit-out the same day ("Approve, show ₹5,77,020"), so the draft's word "Proposed" is not
@@ -469,4 +493,18 @@ export const packagePriceInclGst = (price: QuoteOnlyPackagePrice): string => for
 
 /** "Base package price · ₹29,94,840 including 18% GST", the owner's one-line wording. */
 export const packagePriceLine = (price: QuoteOnlyPackagePrice): string =>
-  `${price.label} · ${packagePriceInclGst(price)} ${PACKAGE_PRICE_GST_NOTE}`;
+  `${price.label ? `${price.label} · ` : ""}${packagePriceInclGst(price)} ${PACKAGE_PRICE_GST_NOTE}`;
+
+/** The short note beside a figure whose GST breakdown follows on the next line (`gstBreakdown`). */
+export const PACKAGE_PRICE_INCL_GST_SHORT = "incl. GST";
+
+/**
+ * "<base> base price + <GST> GST (18%)": the line under the figure of an entry with `gstBreakdown`, from the
+ * same GST arithmetic as every other price on the site (gstAmount() = sellPrice() − base).
+ */
+export const packagePriceGstBreakdown = (price: QuoteOnlyPackagePrice): string =>
+  `${formatINR(price.basePrice)} base price + ${formatINR(gstAmount(price.basePrice))} GST (${GST_PERCENT_LABEL})`;
+
+/** The note under the figure: what the price covers, then what is quoted separately, as one paragraph. */
+export const packagePriceNote = (price: QuoteOnlyPackagePrice): string =>
+  [price.covers, price.quotedSeparately].filter(Boolean).join(" ");

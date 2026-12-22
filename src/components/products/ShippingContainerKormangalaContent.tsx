@@ -14,8 +14,10 @@ import { COMPANY } from "@/lib/company";
  * Product id 29, /products/used-20ft-shipping-container-as-is-grade (renamed 2026-11 from the misspelt
  * /products/shipping-container-in-kormangala, which 301s here — src/data/productSlugRenames.ts): the used
  * 20 ft container in as-is grade. ENQUIRY-ONLY from 2026-12-21 (owner; productCommerce.ts, priceConfirmed false):
- * not sold online, no price on the page, BuyNowCTA renders nothing, and the buyer calls or WhatsApps for a
- * written quotation of the price, transport, and unloading and positioning.
+ * not sold online and BuyNowCTA renders nothing. The page's price box shows the owner's GST-inclusive price as
+ * display-only content (quoteOnlyPackagePrices.ts, owner brief 2026-12-21; no rupee figure is written here), and
+ * the buyer calls or WhatsApps for a written quotation of availability, the dispatch date, transport, and
+ * unloading and positioning.
  *
  * REFOCUSED 2026-11-15 (owner decision): until then this block was a long "Koramangala local guide"
  * aimed at "shipping container in Koramangala", the query that the city page
@@ -72,9 +74,9 @@ export function ShippingContainerKormangalaContent() {
         <h2 className="mb-4 font-display text-2xl font-bold text-foreground">About this as-is grade container</h2>
         <p className="mb-4 leading-relaxed text-muted-foreground">
           This listing is one used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its
-          current condition. It is not sold online: the price, transport to your site, and unloading and positioning
-          are confirmed in your written quotation. Fitted offices, cafés, homes and other conversions are quoted
-          separately to your specification.
+          current condition. It is not sold online: availability, the dispatch date, transport to your site, and
+          unloading and positioning are confirmed in your written quotation. Fitted offices, cafés, homes and other
+          conversions are quoted separately to your specification.
         </p>
         <p className="mb-6 leading-relaxed text-muted-foreground">
           Planning separately lockable storage bays, restaurant equipment storage or a bicycle room in Koramangala? See{" "}

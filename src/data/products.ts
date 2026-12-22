@@ -1532,29 +1532,33 @@ export const products: Product[] = [
     categorySlug: "cargo-storage-shipping-containers",
     // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
     // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
-    // 2026-12-21 owner: ENQUIRY-ONLY (productCommerce.ts, priceConfirmed false). The listing states no price and
-    // offers no online sale: the price, transport, and unloading and positioning are confirmed in the buyer's
+    // 2026-12-21 owner: ENQUIRY-ONLY (productCommerce.ts, priceConfirmed false), with no online sale. Same day,
+    // owner brief: the page shows the owner's price, ₹1,65,200 incl. GST (₹1,40,000 + ₹25,200 GST at 18%), as
+    // display-only content in its price box (quoteOnlyPackagePrices.ts); the "Price" row below repeats that
+    // figure. Availability, dispatch date, transport, and unloading and positioning are confirmed in the buyer's
     // written quotation. `price` below is a record only (nothing shows it while priceConfirmed is false) and is
     // not the owner's price (see productCommerce.ts).
-    shortDescription: "Used 20 ft shipping container in as-is grade for storage and offices; price, transport and unloading confirmed in your written quotation.",
+    shortDescription: "Used 20 ft shipping container in as-is grade for storage and offices; enquiry only, with transport and unloading confirmed in your written quotation.",
     // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; 12-month warranty on the
     // structure; delivery per the site rule. Once the SKU is fed (held until a verified photo of the unit,
     // merchantFeedPolicy.ts), the description and the first spec rows become the feed's description,
     // highlights and details. (The old feature list described the Koramangala service range.)
-    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. It is not sold online: the price, transport to your site, and crane or hydra unloading and positioning are confirmed in your written quotation. Fitted offices, cafés, homes and other conversions are quoted separately.",
+    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. It is not sold online: availability, the dispatch date, transport to your site, and crane or hydra unloading and positioning are confirmed in your written quotation. Fitted offices, cafés, homes and other conversions are quoted separately.",
     specifications: [
       { label: "Size", value: "20 ft × 8 ft × 8 ft 6 in (standard height)" },
       { label: "Condition", value: "Used, as-is grade" },
       { label: "Warranty", value: "12 months from delivery on the structure (frame, corner posts and rails)" },
       { label: "Material", value: "Corten steel" },
-      { label: "Price", value: "Confirmed in your written quotation" },
+      // The price box's figure and breakdown (quoteOnlyPackagePrices.ts), word for word; krmgEnquiryOnly.test.ts
+      // keeps the two identical.
+      { label: "Price", value: "₹1,65,200 incl. GST: ₹1,40,000 base price + ₹25,200 GST (18%)" },
       { label: "Delivery", value: "Transport, unloading and positioning quoted for your site" },
       { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "One used 20 ft × 8 ft × 8 ft 6 in Corten steel container in as-is grade, sold in its current condition",
       "12-month warranty from delivery on the structure: frame, corner posts and rails",
-      "Enquiry only: the price is confirmed in your written quotation",
+      "Enquiry only, not sold online: availability is confirmed in your written quotation",
       "Transport to your site quoted by delivery PIN code",
       "Crane or hydra unloading and positioning quoted on request; without it, the buyer arranges unloading",
       "Dispatch date confirmed in your written quotation",
