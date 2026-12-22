@@ -54,6 +54,7 @@ import { ContainerOfficeContent } from "@/components/products/ContainerOfficeCon
 import { MSContainerOfficeCabinContent } from "@/components/products/MSContainerOfficeCabinContent";
 import { quoteOnlyDeliveryNote } from "@/data/quoteOnlyDeliveryNotes";
 import { AVAILABILITY_PILL_LABEL, showsAvailabilityPill } from "@/data/quoteOnlyAvailabilityPill";
+import { showsFeaturedBadge } from "@/data/pageOnlyFeaturedBadge";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
@@ -235,6 +236,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   const layoutPrices = quoteOnlyLayoutPrices(commerce?.sku, buyable);
   /** False only for a quote-only SKU whose page shows no "Made to Order" pill (quoteOnlyAvailabilityPill.ts). */
   const availabilityPill = showsAvailabilityPill(commerce?.sku, buyable);
+  /** `product.featured`, or a SKU whose own page alone shows the "Featured" image badge (pageOnlyFeaturedBadge.ts). */
+  const featuredBadge = showsFeaturedBadge(commerce?.sku, product.featured);
   /**
    * TRUE for a SKU that is civil work performed on the customer's site, not a unit we fabricate
    * and ship (today: POC-CIB-RCC, the RCC house build). The shared product template below is
@@ -974,7 +977,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 productName: product.name,
                 productImageAlt: imageAlt,
                 productImageTitle: imageTitle,
-                featured: product.featured,
+                featured: featuredBadge,
                 inStock: product.inStock,
                 purchasable: buyable,
                 note: getProductGalleryNote(slug),
@@ -988,7 +991,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 productImageAlt={imageAlt}
                 productImageTitle={imageTitle}
                 imageMeta={labelledImageMeta}
-                featured={product.featured}
+                featured={featuredBadge}
                 inStock={product.inStock}
                 purchasable={buyable}
                 availabilityPill={availabilityPill}
