@@ -253,6 +253,12 @@ export const productImages: Record<string, string | StaticImageData> = {
   "65": "/images/products/portable-retail-showroom/portable-retail-showroom-three-quarter.webp",
   "POC-PRS-3012": "/images/products/portable-retail-showroom/portable-retail-showroom-three-quarter.webp",
   "portable-retail-showroom": "/images/products/portable-retail-showroom/portable-retail-showroom-three-quarter.webp",
+  // Resort Reception Cabin — the outside from a front corner (owner, 2026-12-18: "All 4: order 2, 3, 1,
+  // 4"). Must stay identical to products.ts images[0] so the card, the product page and the OG image all
+  // show the same primary view. Never fed.
+  "61": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
+  "POC-RRC-2010": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
+  "resort-reception-cabin": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
   // Electrical Control Room Cabin — the front three-quarter view, first in the owner's chosen order
   // (2026-12-19: "All 5: order 2, 3, 4, 5, 1"). Must stay identical to products.ts images[0] so the card,
   // the product page and the OG image all show the same primary view. Never fed.

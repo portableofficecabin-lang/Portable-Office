@@ -453,6 +453,23 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Availability, dispatch date, transport and unloading are confirmed in your written quotation.",
   },
   /*
+   * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61). Owner's page copy, 2026-12-18: one
+   * fitted reception cabin, enquiry-only with "Request a Site Quote", and the copy's instruction to use
+   * the price for display only. "The displayed base price covers the fitted cabin listed above, ex-works
+   * from our Bangalore yard. Transport, crane placement and plinth work are quoted separately for your
+   * location." This box sits beside the gallery, above that list, so it drops "listed above"; the copy
+   * below the gallery keeps the sentence whole. Only that GST-inclusive figure is published; the owner's
+   * price breakdown and benchmark stay off the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹3,52,820 including 18% GST exactly.
+   */
+  "POC-RRC-2010": {
+    label: "Ex-works base price",
+    basePrice: 299_000,
+    covers: "The displayed base price covers the fitted cabin, ex-works from our Bangalore yard.",
+    quotedSeparately: "Transport, crane placement and plinth work are quoted separately for your location.",
+  },
+  /*
    * Electrical Control Room Cabin (id 64). Owner's page copy, 2026-12-19: one 20 × 10 ft panel-ready
    * cabin for LT panels, MCCs and distribution boards, enquiry-only with "Request a Site Quote" and kept
    * out of the Merchant feed. The copy's rule: use the GST-inclusive figure as the display price, keep the
