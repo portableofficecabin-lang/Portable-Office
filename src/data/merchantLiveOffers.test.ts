@@ -1,0 +1,52 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
+import { products } from "./products";
+import { getCommerce, isPurchasable, offerProductIdFor } from "./productCommerce";
+import { MERCHANT_LIVE_SKUS, isMerchantCard } from "./merchantLiveOffers";
+
+describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
+  it("is exactly the set of offers the feed generates, so a feed change cannot pass unnoticed", async () => {
+    const xml = await merchantFeedGET().text();
+    const fed = [...xml.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map((m) => m[1]).sort();
+    expect(fed).toHaveLength(27);
+    expect(fed).toEqual([...MERCHANT_LIVE_SKUS].sort());
+  });
+
+  it("treats every card that sells or stands for a live offer as a Merchant card", () => {
+    const merchantCards = products.filter((p) => isMerchantCard(p.id)).map((p) => p.id);
+    // Each listed product whose own offer is live, plus Peenya (34, sells POC-CC-FS) and the Container
+    // Office family card (10, whose 20 ft × 10 ft size POC-CO-20X10 is live).
+    const ownOffer = products.filter((p) => MERCHANT_LIVE_SKUS.has(getCommerce(p.id)?.sku ?? "")).map((p) => p.id);
+    expect(ownOffer).toHaveLength(26);
+    expect(merchantCards.sort()).toEqual([...ownOffer, "34", "10"].sort());
+  });
+
+  it("leaves exactly these orderable cards outside Merchant for the card update", () => {
+    const orderableOutside = products
+      .filter((p) => isPurchasable(offerProductIdFor(p.id)) && !isMerchantCard(p.id))
+      .map((p) => `${p.id} ${getCommerce(p.id)?.sku}`);
+    expect(orderableOutside.sort()).toEqual(
+      [
+        "9 POC-PC-PORTA",
+        "15 POC-SOC-CSPO",
+        "18 POC-SC-RENT",
+        "30 POC-SC-KRSH",
+        "31 POC-SC-SIPCOT",
+        "32 POC-SC-CHN",
+        "33 POC-SC-NRSP",
+        "41 POC-VIP-40",
+        "46 POC-PC-STEEL",
+      ].sort(),
+    );
+  });
+});
+
+describe("ProductCard: Merchant cards keep their badge rule", () => {
+  const card = readFileSync("src/components/products/ProductCard.tsx", "utf8");
+
+  it("adds the badge only to orderable cards outside Merchant; every other card keeps the inStock gate", () => {
+    expect(card).toContain("const merchantCard = isMerchantCard(product.id);");
+    expect(card).toContain("{(product.inStock || (purchasable && !merchantCard)) && (");
+  });
+});
