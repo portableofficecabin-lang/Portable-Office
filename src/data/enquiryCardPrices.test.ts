@@ -9,36 +9,50 @@ import { CATEGORY_LANDING_SLUGS, categoryModels } from "./categoryLandings";
 import { ENQUIRY_CARD_PRICE_NOTE, enquiryCardPrice, skusWithEnquiryCardPrice } from "./enquiryCardPrices";
 
 /**
- * The approved price on the listing cards of the three enquiry-only Prefab Homes houses (owner,
- * 2026-12-18: "i want the price to show up there before view details just like starting 2 products";
- * scope "The 3 Prefab Homes houses"). Display only: the cards keep WhatsApp and Call, and nothing
- * becomes purchasable, priced in JSON-LD or fed.
+ * The approved price on the listing cards of the enquiry-only Prefab Homes (owner, 2026-12-18: "i want
+ * the price to show up there before view details just like starting 2 products"; scope "The 3 Prefab
+ * Homes houses", then the Prefab Farm Stay Cottage: "Show ₹4,23,620 per unit with 'Incl. GST ·
+ * ex-works'"). Display only: the cards keep WhatsApp and Call, and nothing becomes purchasable, priced
+ * in JSON-LD or fed.
  */
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 
-/** id → the figure each product page already shows in its price box (owner-approved). */
-const HOUSES: Record<string, { sku: string; price: string }> = {
-  "57": { sku: "POC-PSH-3012", price: "₹6,31,300" }, // Portable Studio House, 30 × 12 ft
-  "58": { sku: "POC-P1BHK-4012", price: "₹8,36,620" }, // Portable 1BHK House, 40 × 12 ft
-  "60": { sku: "POC-PCH-2x3012", price: "₹12,85,020" }, // Portable Courtyard House, Two 30 × 12 ft Modules
+/**
+ * id → the figure each product page already shows in its price box (owner-approved), and what the card
+ * puts after it: the Farm Stay Cottage is priced per room, and its page says "per unit".
+ */
+const HOUSES: Record<string, { sku: string; price: string; unit: string }> = {
+  "57": { sku: "POC-PSH-3012", price: "₹6,31,300", unit: "" }, // Portable Studio House, 30 × 12 ft
+  "58": { sku: "POC-P1BHK-4012", price: "₹8,36,620", unit: "" }, // Portable 1BHK House, 40 × 12 ft
+  "60": { sku: "POC-PCH-2x3012", price: "₹12,85,020", unit: "" }, // Portable Courtyard House, Two 30 × 12 ft Modules
+  "59": { sku: "POC-PFSR-2012", price: "₹4,23,620", unit: " per unit" }, // Prefab Farm Stay Cottage
 };
 
-describe("Enquiry-only card prices: the three Prefab Homes houses", () => {
-  it("covers exactly the three houses the owner chose", () => {
+describe("Enquiry-only card prices: the four enquiry-only Prefab Homes", () => {
+  it("covers exactly the four homes the owner chose", () => {
     expect(skusWithEnquiryCardPrice().sort()).toEqual(Object.values(HOUSES).map((h) => h.sku).sort());
+    for (const id of Object.keys(HOUSES)) {
+      expect({ id, category: products.find((p) => p.id === id)?.categorySlug }).toEqual({ id, category: "prefab-homes" });
+    }
   });
 
-  it("shows on each house's card the same GST-inclusive figure as its product page", () => {
-    for (const [id, { sku, price }] of Object.entries(HOUSES)) {
+  it("shows on each home's card the same GST-inclusive figure as its product page", () => {
+    for (const [id, { sku, price, unit }] of Object.entries(HOUSES)) {
       expect({ id, sku: getCommerce(id)?.sku }).toEqual({ id, sku });
       const pagePrice = quoteOnlyPackagePrice(sku, isPurchasable(id));
       expect(pagePrice).toBeDefined();
-      expect({ id, card: enquiryCardPrice(id), page: packagePriceInclGst(pagePrice!) }).toEqual({ id, card: price, page: price });
+      expect({ id, card: enquiryCardPrice(id), page: packagePriceInclGst(pagePrice!) }).toEqual({ id, card: price + unit, page: price });
     }
     expect(ENQUIRY_CARD_PRICE_NOTE).toBe("Incl. GST · ex-works");
   });
 
-  it("keeps every house enquiry-only: not purchasable, no online price, not in the Merchant feed", async () => {
+  it("says 'per unit' for the Farm Stay Cottage, as its product page and price record do", () => {
+    expect(enquiryCardPrice("59")).toBe("₹4,23,620 per unit");
+    expect(quoteOnlyPackagePrice("POC-PFSR-2012", false)?.label).toBe("Base price per unit");
+    expect(read("src/components/products/PortableFarmStayRoomContent.tsx")).toContain("{`${packagePriceInclGst(price)} per unit`}");
+  });
+
+  it("keeps every home enquiry-only: not purchasable, no online price, not in the Merchant feed", async () => {
     const xml = await merchantFeedGET().text();
     for (const [id, { sku }] of Object.entries(HOUSES)) {
       const c = getCommerce(id)!;
@@ -79,15 +93,15 @@ describe("Enquiry-only card prices: the three Prefab Homes houses", () => {
   });
 });
 
-describe("Category comparison table: the house rows show the same price as the cards", () => {
-  it("shows the card figure on the three house rows of Prefab Homes, still counted as supplied on enquiry", () => {
+describe("Category comparison table: the enquiry-only rows show the same price as the cards", () => {
+  it("shows the card figure on the four enquiry-only rows of Prefab Homes, still counted as supplied on enquiry", () => {
     const rows = categoryModels("prefab-homes", products);
-    for (const [id, { price }] of Object.entries(HOUSES)) {
+    for (const [id, { price, unit }] of Object.entries(HOUSES)) {
       const row = rows.find((m) => m.id === id)!;
       expect({ id, priceLabel: row.priceLabel, enquiryPriceLabel: row.enquiryPriceLabel }).toEqual({
         id,
         priceLabel: undefined,
-        enquiryPriceLabel: price,
+        enquiryPriceLabel: price + unit,
       });
     }
     // The homes sold online keep their one fixed price and no enquiry price.

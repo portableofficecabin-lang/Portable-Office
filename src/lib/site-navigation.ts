@@ -114,18 +114,28 @@ export const megaMenuGroups: MegaMenuGroup[] = [
   },
   {
     title: "Worker Accommodation",
-    slugs: ["labour-colony", "g1-workmen-accommodation", "bunker-bed-container-cabin", "prefab-homes"],
+    slugs: ["labour-colony", "g1-workmen-accommodation", "bunker-bed-container-cabin"],
   },
   {
     title: "Sanitation & Storage",
     slugs: ["portable-toilet-cabins", "cargo-storage-shipping-containers", "storage-shed"],
   },
   {
-    // prefab-building leads this column: it is the only slug here with products in the
-    // catalogue. home-construction was added 2026-08-21 on owner request and, like the three
-    // below it, is still a placeholder category awaiting products.
+    // prefab-building leads this column. prefab-homes follows it (moved here from Worker
+    // Accommodation on owner request, 2026-12-18: houses, not worker accommodation), with its four
+    // enquiry-only homes nested beneath it (categoryServiceLinks). home-construction was added
+    // 2026-08-21 on owner request and, like the three below it, is still a placeholder category
+    // awaiting products.
     title: "Buildings & Fit-out",
-    slugs: ["prefab-building", "home-construction", "peb-building", "fabrication", "upvc-windows-doors", "modular-furniture"],
+    slugs: [
+      "prefab-building",
+      "prefab-homes",
+      "home-construction",
+      "peb-building",
+      "fabrication",
+      "upvc-windows-doors",
+      "modular-furniture",
+    ],
   },
 ];
 
@@ -219,6 +229,40 @@ export const categoryServiceLinks: CategoryServiceLink[] = [
     name: "Building Construction Contractor",
     href: "/products/home-construction/building-construction-contractor",
     description: "Houses and villas built on your plot in Bangalore — quote after a site visit",
+  },
+  /* The four enquiry-only Prefab Homes, beneath their category (owner request, 2026-12-18: "Add the four
+   * enquiry-only homes under Prefab Homes in the Products menu"). Like Steel Portable Cabin they are
+   * PRODUCTS, so the category-built columns cannot reach them without an entry here. Smallest first, so
+   * the list reads as a size range: 20 × 12 ft room, 30 × 12 ft studio, 40 × 12 ft 1BHK, two 30 × 12 ft
+   * modules. Each name is the page's own keyword name without its size, which the line below carries.
+   *
+   * NO PRICE in these lines. The menu renders on every page, including the product pages in the Merchant
+   * feed, where a second ₹ figure would conflict with the one fixed price; the price shows on each home's
+   * card and page instead. The wording is condensed from each product's shortDescription and adds nothing
+   * it doesn't say. Added AFTER the earlier entries so they keep their positions. */
+  {
+    parentSlug: "prefab-homes",
+    name: "Prefab Farm Stay Cottage",
+    href: "/products/portable-farm-stay-room",
+    description: "20 × 12 ft guest room with an attached bathroom",
+  },
+  {
+    parentSlug: "prefab-homes",
+    name: "Portable Studio House",
+    href: "/products/portable-studio-home-30x12",
+    description: "30 × 12 ft studio with a kitchenette and bathroom",
+  },
+  {
+    parentSlug: "prefab-homes",
+    name: "Portable 1BHK House",
+    href: "/products/portable-1bhk-home",
+    description: "40 × 12 ft home with a bedroom, living room and kitchenette",
+  },
+  {
+    parentSlug: "prefab-homes",
+    name: "Portable Courtyard House",
+    href: "/products/portable-courtyard-house",
+    description: "Two 30 × 12 ft modules with a covered sit-out between them",
   },
 ];
 
