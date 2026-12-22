@@ -25,6 +25,10 @@ const QUOTE_ONLY_DELIVERY_NOTES: Readonly<Record<string, string>> = {
   // buildings; loads, crane placement or on-site assembly are planned for each site, so no window.
   "POC-MO-CNTR": "Dispatch, delivery and installation timelines are confirmed in your quotation.",
   "POC-PMO-165": "Dispatch, delivery and assembly timelines are confirmed in your quotation.",
+  // Used 20 ft As-Is container (owner, 2026-12-21, #530): enquiry-only. Its page says the dispatch date is
+  // confirmed in the written quotation and transport, unloading and positioning are quoted for each site,
+  // so it states no delivery window (the template line and the 8–20 day chip contradicted that).
+  "POC-SC-KRMG": "Dispatch date, transport and unloading are confirmed in your written quotation.",
 };
 
 /** The note that replaces the delivery window for `sku`, or undefined (show the normal line). */

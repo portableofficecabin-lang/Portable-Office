@@ -1532,29 +1532,33 @@ export const products: Product[] = [
     categorySlug: "cargo-storage-shipping-containers",
     // 2026-11-15 owner decision: both descriptions name the unit, not Koramangala, whose shipping-container
     // query now belongs to /cities-we-serve/shipping-container-koramangala (the page body links there).
-    // 2026-12-21 owner: ENQUIRY-ONLY (productCommerce.ts, priceConfirmed false). The listing states no price and
-    // offers no online sale: the price, transport, and unloading and positioning are confirmed in the buyer's
+    // 2026-12-21 owner: ENQUIRY-ONLY (productCommerce.ts, priceConfirmed false), with no online sale. Same day,
+    // owner brief: the page shows the owner's price, ₹1,65,200 incl. GST (₹1,40,000 + ₹25,200 GST at 18%), as
+    // display-only content in its price box (quoteOnlyPackagePrices.ts); the "Price" row below repeats that
+    // figure. Availability, dispatch date, transport, and unloading and positioning are confirmed in the buyer's
     // written quotation. `price` below is a record only (nothing shows it while priceConfirmed is false) and is
     // not the owner's price (see productCommerce.ts).
-    shortDescription: "Used 20 ft shipping container in as-is grade for storage and offices; price, transport and unloading confirmed in your written quotation.",
+    shortDescription: "Used 20 ft shipping container in as-is grade for storage and offices; enquiry only, with transport and unloading confirmed in your written quotation.",
     // 2026-12-03 owner: one used 20 ft × 8 ft × 8 ft 6 in container in as-is grade; 12-month warranty on the
     // structure; delivery per the site rule. Once the SKU is fed (held until a verified photo of the unit,
     // merchantFeedPolicy.ts), the description and the first spec rows become the feed's description,
     // highlights and details. (The old feature list described the Koramangala service range.)
-    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. It is not sold online: the price, transport to your site, and crane or hydra unloading and positioning are confirmed in your written quotation. Fitted offices, cafés, homes and other conversions are quoted separately.",
+    description: "One used 20 ft × 8 ft × 8 ft 6 in Corten steel shipping container in as-is grade, sold in its current condition for storage and offices. Its structure (frame, corner posts and rails) has a 12-month warranty from delivery. It is not sold online: availability, the dispatch date, transport to your site, and crane or hydra unloading and positioning are confirmed in your written quotation. Fitted offices, cafés, homes and other conversions are quoted separately.",
     specifications: [
       { label: "Size", value: "20 ft × 8 ft × 8 ft 6 in (standard height)" },
       { label: "Condition", value: "Used, as-is grade" },
       { label: "Warranty", value: "12 months from delivery on the structure (frame, corner posts and rails)" },
       { label: "Material", value: "Corten steel" },
-      { label: "Price", value: "Confirmed in your written quotation" },
+      // The price box's figure and breakdown (quoteOnlyPackagePrices.ts), word for word; krmgEnquiryOnly.test.ts
+      // keeps the two identical.
+      { label: "Price", value: "₹1,65,200 incl. GST: ₹1,40,000 base price + ₹25,200 GST (18%)" },
       { label: "Delivery", value: "Transport, unloading and positioning quoted for your site" },
       { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "One used 20 ft × 8 ft × 8 ft 6 in Corten steel container in as-is grade, sold in its current condition",
       "12-month warranty from delivery on the structure: frame, corner posts and rails",
-      "Enquiry only: the price is confirmed in your written quotation",
+      "Enquiry only, not sold online: availability is confirmed in your written quotation",
       "Transport to your site quoted by delivery PIN code",
       "Crane or hydra unloading and positioning quoted on request; without it, the buyer arranges unloading",
       "Dispatch date confirmed in your written quotation",
@@ -3394,11 +3398,12 @@ export const products: Product[] = [
         value: "Chilled display unit, split AC, roller shutter, two-seat window bench, coffee-machine point, brand-colour cladding, a partitioned stock room with a rear door or a 30 × 10 ft layout with seating",
       },
     ],
-    // Drawn from the owner's copy only, matched to the pictures.
+    // Drawn from the owner's copy only, matched to the pictures. The counter run is listed in the order the
+    // pictures show it, from the far end: dry display, chilled-display bay, billing counter (2026-12-21).
     features: [
       "20 × 10 ft bakery outlet with a 200 sq ft gross footprint",
       "Three fixed display panes and a glazed entrance along the 20 ft front, under a canopy with downlights",
-      "Counter run with a 5 ft chilled-display bay, a 5 ft glass-fronted dry display and a 4 ft billing counter",
+      "Counter run with a 5 ft glass-fronted dry display, a 5 ft chilled-display bay and a 4 ft billing counter by the entrance",
       "Cash drawer, card-machine shelf and packing shelf at the billing counter",
       "Stainless-steel preparation top and hand-wash basin with a mixer tap behind the counter",
       "Wall shelving for bread, trays and packaging, with a storage cupboard at the far end",
@@ -3407,10 +3412,10 @@ export const products: Product[] = [
     ],
     // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 1, 3, 4"): the front
     // corner, the interior, the front straight on and the back. The copy also lists a service-side view and a
-    // floor plan; neither was supplied. No original of these views is on record, so the files are served
-    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
-    // (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views show a
-    // chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
+    // floor plan; neither was supplied. The originals were found with their content credentials, so each
+    // file is the owner's picture byte for byte plus the IPTC AI source type (2026-12-21). No visible label or
+    // caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The views
+    // show a chilled display unit, a computer, a receipt printer and baked goods that the standard price does not
     // include, so the gallery carries the one included-items note the owner chose (productGalleryNotes). They
     // are 2:1, so the gallery shows them whole ("contain").
     images: [
@@ -3580,15 +3585,18 @@ export const products: Product[] = [
     ],
     // The owner's four views (2026-12-19), in the order the owner chose ("All 4: order 2, 3, 4, 1"): the
     // front three-quarter view, the interior with the console and monitor wall, the front straight on and
-    // the back. The copy's equipment-bay and floor-plan views were not supplied. The files are served
-    // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
-    // (owner rule, 2026-12-15); the alts name only what each view shows (productImageCaptions.ts). The
+    // the back. The copy's equipment-bay and floor-plan views were not supplied. The originals were found
+    // with their content credentials, so each file is the owner's picture plus the IPTC AI source type
+    // (2026-12-21). No visible label or caption (owner rule, 2026-12-15); the alts name only what each view
+    // shows (productImageCaptions.ts). The
     // views show monitors, computers, a rack, a split AC, a dome camera, operator chairs and entrance steps
     // that the standard price does not include, so the gallery carries the one included-items note the
-    // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain").
+    // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain"). The
+    // interior is the owner's view mirrored (-v2, 2026-12-21) so its door, hinges and window sit where both
+    // exterior views put them; the unmirrored file stays in place, unreferenced.
     images: [
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
-      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior-v2.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-front.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-rear.webp",
     ],
@@ -3666,10 +3674,10 @@ export const products: Product[] = [
     ],
     // The owner's four views in the order the owner chose (2026-12-19, "All 4: order 2, 4, 3, 1"): the front
     // corner, the interior, the front straight on and the back. The copy also lists a service-and-display
-    // view and a floor plan; neither was supplied. No original of these views is on record, so the files
-    // are served exactly as the owner dropped them, with no source claimed either way. No visible label or
-    // caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts). The
-    // views show tools, test equipment and phone cases that the standard price does not include, so the
+    // view and a floor plan; neither was supplied. The originals were found with their content credentials,
+    // so each file is the owner's picture byte for byte plus the IPTC AI source type (2026-12-21). No visible
+    // label or caption (owner rule, 2026-12-15); the alts follow the copy's wording (productImageCaptions.ts).
+    // The views show tools, test equipment and phone cases that the standard price does not include, so the
     // gallery carries the one included-items note the owner chose (productGalleryNotes). They are 4:3 and
     // nearly square, so the gallery shows them whole ("contain").
     images: [

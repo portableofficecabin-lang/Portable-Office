@@ -27,6 +27,13 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * floor duct, gland plate, monitor mounts and supervisor's area, which no picture shows or contradicts,
  * stay as the copy lists them.
  *
+ * INTERIOR VIEW MIRRORED (2026-12-21). Both exterior views put the door at one end of the front wall, hinged
+ * on the end-wall side, with the window towards the other end. The owner's interior was the mirror image of
+ * that: seen from the door end, it put the door and window on the opposite wall, with the hinges on the
+ * window side. The gallery now uses the same picture mirrored (portable-cctv-monitoring-room-cabin-interior-
+ * v2.webp, new URL so no cache keeps the old one): door, hinges and window agree with the outside. Nothing
+ * else in it changed; the room's fittings and the copy are as before.
+ *
  * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
  * the cabin is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
  * published. The copy's gallery and publishing notes and its internal pricing are instructions, not page

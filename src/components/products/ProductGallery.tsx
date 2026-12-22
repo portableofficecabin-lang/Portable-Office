@@ -5,6 +5,7 @@ import Image from "next/image";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { CONCEPT_VIEW_LABEL, visibleImageCaption, visibleImageLabel } from "@/data/productImageDisclosure";
+import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
 
 interface ProductGalleryProps {
   /** Image sources (string paths or static imports). Resolved + filtered here. */
@@ -21,11 +22,11 @@ interface ProductGalleryProps {
   featured?: boolean;
   inStock?: boolean;
   /** True when the SKU is a standard fixed-price product that can be bought online right now
-   *  (isPurchasable). Drives whether the overlay badge reads "Available to Order" (buyable) or
-   *  "Made to Order" (quote-only), so the image does not contradict a working Add-to-Cart. */
+   *  (isPurchasable). It no longer changes the overlay badge: every product reads "Available to Order"
+   *  (AVAILABILITY_PILL_LABEL, owner 2026-12-21). Kept so existing call sites compile unchanged. */
   purchasable?: boolean;
-  /** False leaves the availability pill ("Available to Order" / "Made to Order") off the main image, for a
-   *  quote-only SKU listed in quoteOnlyAvailabilityPill.ts. Unset = shown, so other galleries are unchanged. */
+  /** False leaves the availability pill ("Available to Order") off the main image, for a quote-only
+   *  SKU listed in quoteOnlyAvailabilityPill.ts. Unset = shown, so other galleries are unchanged. */
   availabilityPill?: boolean;
   /** Optional visible line under the gallery, e.g. stating that every image is a render.
    *  Unset = no element, so galleries without one are unchanged. */
@@ -74,7 +75,6 @@ export function ProductGallery({
   imageMeta,
   featured,
   inStock,
-  purchasable,
   availabilityPill = true,
   note,
   fit = "cover",
@@ -217,14 +217,14 @@ export function ProductGallery({
             Featured
           </span>
         )}
-        {/* A standard fixed-price SKU (purchasable) reads "Available to Order" — it can be bought
-            and paid for online right now, so the image must not imply it is unavailable. A
-            quote-only SKU keeps "Made to Order": accurate for a built-to-brief unit. The `inStock`
-            flag still gates the badge — it means "we are currently accepting orders for this".
-            `availabilityPill` is false only for a quote-only SKU listed in quoteOnlyAvailabilityPill.ts. */}
+        {/* Every product reads "Available to Order" (AVAILABILITY_PILL_LABEL, owner 2026-12-21),
+            whether it is bought online or ordered on enquiry; a quote-only SKU no longer reads
+            "Made to Order". The `inStock` flag still gates the badge — it means "we are currently
+            accepting orders for this". `availabilityPill` is false only for a quote-only SKU listed
+            in quoteOnlyAvailabilityPill.ts. */}
         {inStock && availabilityPill && (
           <span className="bg-primary text-primary-foreground text-sm font-semibold px-4 py-1.5 rounded-full">
-            {purchasable ? "Available to Order" : "Made to Order"}
+            {AVAILABILITY_PILL_LABEL}
           </span>
         )}
       </div>
