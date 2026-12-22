@@ -54,9 +54,9 @@ const SLUG = "portable-cctv-monitoring-room-cabin";
 const NAME = "Portable CCTV Monitoring Room Cabin, 20 × 10 ft";
 const TITLE = "Portable CCTV Monitoring Room Cabin, 20 × 10 ft, Two Seats";
 
-/** The owner's chosen order: front three-quarter, interior, front, back. */
+/** The owner's chosen order: front three-quarter (the cleaned -v2 copy since 2026-12-22), interior, front, back. */
 const GALLERY = [
-  "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
+  "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter-v2.webp",
   "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior-v2.webp",
   "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-front.webp",
   "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-rear.webp",
@@ -67,10 +67,13 @@ const GALLERY = [
  * (1), byte for byte, and in second place the owner's interior (3) mirrored (2026-12-21): both exterior views
  * put the door at one end of the front wall, hinged on the end-wall side, and the interior showed that wall
  * the other way round. The mirrored file was encoded once from the owner's original at the same size
- * (1672 × 941); the unmirrored file (2db6ffc0dbaa0ac0) stays in place, unreferenced.
+ * (1672 × 941); the unmirrored file (2db6ffc0dbaa0ac0) stays in place, unreferenced. In first place since
+ * 2026-12-22 is the cleaned front three-quarter view (version B), re-encoded once at the same size from the owner's
+ * original; the unedited file (c5c1b83ddb5e334b) stays in place, unreferenced.
  */
-const GALLERY_SHA = ["c5c1b83ddb5e334b", "42d351783ac86845", "0653be370f87d9ea", "4414b76574e818a9"];
+const GALLERY_SHA = ["8f4f66225065190e", "42d351783ac86845", "0653be370f87d9ea", "4414b76574e818a9"];
 const UNMIRRORED_INTERIOR = "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior.webp";
+const UNEDITED_MAIN = "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp";
 
 const NOTE =
   "The interior view shows the layout; the written specification lists the included fittings. The split AC shown is optional, and the monitors, computers, equipment rack, dome camera, operator chairs and entrance steps shown are not part of the standard cabin price.";
@@ -445,7 +448,15 @@ describe("Portable CCTV Monitoring Room Cabin: images", () => {
     expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
   });
 
-  it("serves the owner's pictures (the interior mirrored) with only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front three-quarter view, which stays on disk with the AI source type", () => {
+    expect(product.images).not.toContain(UNEDITED_MAIN);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(UNEDITED_MAIN);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", UNEDITED_MAIN)));
+    expect(served.droppedSha256?.slice(0, 16)).toBe("c5c1b83ddb5e334b");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the interior mirrored, the front three-quarter view as the cleaned copy) with only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });

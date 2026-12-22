@@ -476,7 +476,9 @@ export const productImageAltText: Record<string, string> = {
   // what each shows. The copy's equipment-bay and floor-plan views were not supplied. Nothing is written
   // on or under any single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and
   // have no CARD_IMAGE_DISCLOSURE entry.
-  "portable-cctv-monitoring-room-cabin-three-quarter.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-22 (see products.ts); the alt is unchanged,
+  // word for word.
+  "portable-cctv-monitoring-room-cabin-three-quarter-v2.webp":
     "20 × 10 ft portable CCTV monitoring room cabin with a steel entrance door and a wide sliding window",
   // The interior is the owner's view mirrored (-v2, 2026-12-21) so the door and window match the exterior
   // views; the alt is unchanged.
@@ -496,7 +498,9 @@ export const productImageAltText: Record<string, string> = {
   // under any single picture (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
   // CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is said once, in the gallery note
   // (productGalleryNotes), not in these alts.
-  "portable-mobile-repair-shop-cabin-front-corner.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-22 (see products.ts); the alt is unchanged,
+  // word for word.
+  "portable-mobile-repair-shop-cabin-front-corner-v2.webp":
     "10 × 10 ft mobile phone repair cabin with a glazed entrance and display window",
   "portable-mobile-repair-shop-cabin-interior.webp":
     "Phone repair bench with an anti-static mat, lamp arm and lockable handset drawers, below an accessory display rail",
@@ -585,7 +589,9 @@ export const productImageAltText: Record<string, string> = {
   // way. Nothing is written on or under any single picture (owner rule, 2026-12-15), so they are not in
   // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the views is
   // said once, in the gallery note (productGalleryNotes), not in these alts.
-  "portable-salon-cabin-front-corner.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-22 (see products.ts); the alt is unchanged,
+  // word for word.
+  "portable-salon-cabin-front-corner-v2.webp":
     "20 × 10 ft portable salon cabin with a glazed entrance and display window",
   "portable-salon-cabin-front.webp":
     "Two styling stations with mirrors and station lighting inside the salon cabin, seen through its display window",
@@ -632,7 +638,9 @@ export const productImageAltText: Record<string, string> = {
   // roof views, which the copy does not list, name only what each shows. The copy's operator's-area and
   // floor-plan views were not supplied. Nothing is written on or under any single picture (owner rule,
   // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry.
-  "electrical-control-room-cabin-three-quarter.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-22 (see products.ts); the alt is unchanged,
+  // word for word.
+  "electrical-control-room-cabin-three-quarter-v2.webp":
     "20 × 10 ft electrical control room cabin with double equipment-entry doors",
   // The interior is the owner's view mirrored (-v2, 2026-12-22) so the doors, window and end wall match the
   // outside views; the alt is unchanged.
