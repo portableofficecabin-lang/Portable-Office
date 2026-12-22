@@ -6,14 +6,21 @@ import { products } from "./products";
 import { feedEligible, getCommerce, isPurchasable, offerProductIdFor } from "./productCommerce";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { CATEGORY_LANDING_SLUGS, categoryModels } from "./categoryLandings";
-import { ENQUIRY_CARD_PRICE_NOTE, enquiryCardPrice, skusWithEnquiryCardPrice } from "./enquiryCardPrices";
+import {
+  ENQUIRY_CARD_PRICE_NOTE,
+  categoryTableEnquiryPrice,
+  enquiryCardPrice,
+  enquiryCardPriceNote,
+  skusWithEnquiryCardPrice,
+} from "./enquiryCardPrices";
 
 /**
  * The approved price on the listing cards of the enquiry-only Prefab Homes (owner, 2026-12-18: "i want
  * the price to show up there before view details just like starting 2 products"; scope "The 3 Prefab
  * Homes houses", then the Prefab Farm Stay Cottage: "Show ₹4,23,620 per unit with 'Incl. GST ·
- * ex-works'"). Display only: the cards keep WhatsApp and Call, and nothing becomes purchasable, priced
- * in JSON-LD or fed.
+ * ex-works'"). Then the Used 20 ft Shipping Container, As-Is Grade (owner, 2026-12-22: "Show ₹1,65,200
+ * incl. GST on its listing card in grid and list views"), on its card only. Display only: the cards keep
+ * WhatsApp and Call, and nothing becomes purchasable, priced in JSON-LD or fed.
  */
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 
@@ -28,12 +35,36 @@ const HOUSES: Record<string, { sku: string; price: string; unit: string }> = {
   "59": { sku: "POC-PFSR-2012", price: "₹4,23,620", unit: " per unit" }, // Prefab Farm Stay Cottage
 };
 
-describe("Enquiry-only card prices: the four enquiry-only Prefab Homes", () => {
-  it("covers exactly the four homes the owner chose", () => {
-    expect(skusWithEnquiryCardPrice().sort()).toEqual(Object.values(HOUSES).map((h) => h.sku).sort());
+/** Used 20 ft Shipping Container, As-Is Grade: the figure of its price box, and the line under it. */
+const CONTAINER = { id: "29", sku: "POC-SC-KRMG", price: "₹1,65,200", note: "Incl. GST" } as const;
+
+describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the used As-Is container", () => {
+  it("covers exactly the four homes and the container the owner chose", () => {
+    expect(skusWithEnquiryCardPrice().sort()).toEqual([...Object.values(HOUSES).map((h) => h.sku), CONTAINER.sku].sort());
     for (const id of Object.keys(HOUSES)) {
       expect({ id, category: products.find((p) => p.id === id)?.categorySlug }).toEqual({ id, category: "prefab-homes" });
     }
+  });
+
+  it("shows ₹1,65,200 with 'Incl. GST' on the container's card, the figure its price box shows, and only there", () => {
+    expect(getCommerce(CONTAINER.id)?.sku).toBe(CONTAINER.sku);
+    const pagePrice = quoteOnlyPackagePrice(CONTAINER.sku, isPurchasable(CONTAINER.id))!;
+    expect(packagePriceInclGst(pagePrice)).toBe(CONTAINER.price);
+    expect(enquiryCardPrice(CONTAINER.id)).toBe(CONTAINER.price);
+    // "incl. GST" as the owner wrote it; no "ex-works" (a yard unit, transport and unloading quoted).
+    expect(enquiryCardPriceNote(CONTAINER.id)).toBe(CONTAINER.note);
+    // The brief is the card only: its row in the cargo-container comparison table is unchanged.
+    expect(categoryTableEnquiryPrice(CONTAINER.id)).toBeUndefined();
+    const row = categoryModels("cargo-storage-shipping-containers", products).find((m) => m.id === CONTAINER.id)!;
+    expect({ priceLabel: row.priceLabel, enquiryPriceLabel: row.enquiryPriceLabel }).toEqual({ priceLabel: undefined, enquiryPriceLabel: undefined });
+  });
+
+  it("keeps the container enquiry-only: not purchasable, no feed item", async () => {
+    const xml = await merchantFeedGET().text();
+    expect(isPurchasable(CONTAINER.id)).toBe(false);
+    expect(getCommerce(CONTAINER.id)?.priceConfirmed).toBe(false);
+    expect(feedEligible().some((x) => x.id === CONTAINER.id || x.sku === CONTAINER.sku)).toBe(false);
+    expect(xml).not.toContain(CONTAINER.sku);
   });
 
   it("shows on each home's card the same GST-inclusive figure as its product page", () => {
@@ -42,6 +73,7 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes", () => {
       const pagePrice = quoteOnlyPackagePrice(sku, isPurchasable(id));
       expect(pagePrice).toBeDefined();
       expect({ id, card: enquiryCardPrice(id), page: packagePriceInclGst(pagePrice!) }).toEqual({ id, card: price + unit, page: price });
+      expect({ id, note: enquiryCardPriceNote(id), table: categoryTableEnquiryPrice(id) }).toEqual({ id, note: ENQUIRY_CARD_PRICE_NOTE, table: price + unit });
     }
     expect(ENQUIRY_CARD_PRICE_NOTE).toBe("Incl. GST · ex-works");
   });
@@ -69,8 +101,9 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes", () => {
 
   it("changes no other card: every other product keeps its online price or 'Contact us for pricing'", () => {
     for (const p of products) {
-      if (HOUSES[p.id]) continue;
+      if (HOUSES[p.id] || p.id === CONTAINER.id) continue;
       expect({ id: p.id, card: enquiryCardPrice(p.id) }).toEqual({ id: p.id, card: undefined });
+      expect({ id: p.id, note: enquiryCardPriceNote(p.id) }).toEqual({ id: p.id, note: ENQUIRY_CARD_PRICE_NOTE });
     }
     // A purchasable product never takes this path, even if its SKU were listed.
     const sold = products.find((p) => isPurchasable(offerProductIdFor(p.id)))!;
@@ -85,7 +118,7 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes", () => {
     expect(card).toContain("const sellsOnline = choosesSize || purchasable;");
     expect(card).toContain("const enquiryPrice = sellsOnline ? undefined : enquiryCardPrice(product.id);");
     expect(card).toContain(") : enquiryPrice !== undefined ? (");
-    expect(card).toContain("{ENQUIRY_CARD_PRICE_NOTE}");
+    expect(card).toContain("{enquiryCardPriceNote(product.id)}");
     // The buttons follow `sellsOnline` only: Buy Now / Add to Cart never appear for an enquiry price.
     expect(card).toMatch(/\{sellsOnline \? \(\s*<div className="grid grid-cols-2 gap-3 mt-5">\s*<Button\s+variant="accent"\s+disabled=\{!buyId\}\s+onClick=\{async \(\) => \{\s*if \(!buyId\) return;\s*await addToCart\(buyId\);/);
     expect(card).toContain("const buyId = choosesSize ? selectedSize?.variantId : purchasable ? offerId : undefined;");

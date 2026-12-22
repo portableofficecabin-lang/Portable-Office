@@ -33,7 +33,7 @@ import { getProductDetailPath, type Category, type Product } from "@/data/produc
 import { getCommerce, isOutrightSale, isPurchasable, offerProductIdFor, priceUnitSuffix, isRentalPrice } from "@/data/productCommerce";
 import { cityPageBySlug } from "@/data/cityPages";
 import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES, type ShippingZone } from "@/data/shippingZones";
-import { enquiryCardPrice } from "@/data/enquiryCardPrices";
+import { categoryTableEnquiryPrice } from "@/data/enquiryCardPrices";
 import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
 
 /* ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -69,6 +69,8 @@ export interface CategoryModel {
    * The owner-approved GST-inclusive ex-works price of an enquiry-only listing whose card shows it
    * (enquiryCardPrices.ts, owner 2026-12-18), so the table matches the card above it. Never a cart
    * price: priceLabel stays undefined, so the row still counts as supplied on enquiry, not sold online.
+   * Only for the listings the owner put in the table (categoryTableEnquiryPrice): the used As-Is
+   * container's card shows its price (owner 2026-12-22), but its row here is unchanged.
    */
   enquiryPriceLabel?: string;
   /** Numeric GST-inclusive figure, for sorting only. */
@@ -1273,7 +1275,7 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
         bestFor: c?.bestFor || "—",
         priceInr: price,
         priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(offerId)}` : undefined,
-        enquiryPriceLabel: price === undefined ? enquiryCardPrice(p.id) : undefined,
+        enquiryPriceLabel: price === undefined ? categoryTableEnquiryPrice(p.id) : undefined,
         rental: isRentalPrice(offerId),
       };
     });

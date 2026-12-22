@@ -13,7 +13,7 @@ import { OptimizedImage } from "@/components/OptimizedImage";
 import { useCart } from "@/contexts/CartContext";
 import { COMPANY } from "@/lib/company";
 import { getCardImageDisclosure, visibleImageLabel } from "@/data/productImageDisclosure";
-import { ENQUIRY_CARD_PRICE_NOTE, enquiryCardPrice } from "@/data/enquiryCardPrices";
+import { enquiryCardPrice, enquiryCardPriceNote } from "@/data/enquiryCardPrices";
 import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
 import { cardSizeOptions } from "@/data/productCardSizes";
 
@@ -44,7 +44,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
   // Same commerce catalog, same isPurchasable() gate as the product page and the JSON-LD, so
   // the card price is the identical GST-inclusive integer the product page shows. Quote-only
   // SKUs show no cart CTA, and no price unless the owner approved showing their display price
-  // on the card (enquiryCardPrices.ts: the four enquiry-only Prefab Homes).
+  // on the card (enquiryCardPrices.ts: four enquiry-only Prefab Homes and the used As-Is container).
   // offerId is product.id for every product except a location page that sells another
   // product's offer (offerProductIdFor): its card shows and adds that product, at its price.
   const offerId = offerProductIdFor(product.id);
@@ -234,7 +234,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
                 <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
                   {enquiryPrice}
                 </div>
-                <span className="text-xs text-muted-foreground">{ENQUIRY_CARD_PRICE_NOTE}</span>
+                <span className="text-xs text-muted-foreground">{enquiryCardPriceNote(product.id)}</span>
               </div>
             ) : (
               <span className="text-muted-foreground text-sm font-medium">Contact us for pricing</span>
