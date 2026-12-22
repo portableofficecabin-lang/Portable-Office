@@ -46,6 +46,14 @@ const SALON_CABIN_PRICE = quoteOnlyPackagePrice("POC-SLN-2010", false);
 /** The Portable Retail Showroom's display-only base price (id 65, enquiry-only), for its meta description below. */
 const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
 
+/**
+ * The Resort Reception Cabin's display-only price (id 61), as its own meta description states it, read
+ * from the one record the price box and the size table also read (quoteOnlyPackagePrices.ts), so the
+ * three can never differ. The SKU is enquiry-only, so the "not purchasable" lookup always finds it.
+ */
+const RESORT_RECEPTION_PRICE = quoteOnlyPackagePrice("POC-RRC-2010", false);
+const RESORT_RECEPTION_PRICE_SENTENCE = RESORT_RECEPTION_PRICE ? ` ${packagePriceInclGst(RESORT_RECEPTION_PRICE)} incl. GST.` : "";
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -788,6 +796,23 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (RETAIL_SHOWROOM_PRICE ? ` ${packagePriceInclGst(RETAIL_SHOWROOM_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable retail showroom, glass-front showroom, prefab display showroom, portable showroom 30 x 12 ft, glass front showroom cabin, prefab retail showroom, roadside display showroom, modular showroom with stock room",
+  },
+  /* Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61) — enquiry-only (owner's page copy,
+   * 2026-12-18). `title` and `h1` are the owner's meta title and heading; `title` must stay
+   * byte-identical to productCommerce "61".feedTitle, which is what renders (no brand suffix, 56
+   * characters). `description` is the owner's meta description (also the JSON-LD description), with the
+   * seat count matched to the pictures (owner, 2026-12-18) and the price read from the price record. The
+   * keywords are the copy's search focus; every one names a reception or check-in cabin. No other product
+   * page targets "reception cabin" or "check-in cabin" (city pages only list them among uses), and the
+   * keywords leave "portable cabin", "studio", "1BHK", "cottage" and "courtyard" to the listings that own
+   * them; "farm stay reception cabin" is a reception building, not the Farm Stay Cottage's guest room
+   * (its guard test leaves "farm stay reception" out of its ban). No keyword cannibalisation, owner rule
+   * 2026-11-05. */
+  "61": {
+    title: "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    h1: "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    description: `20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.${RESORT_RECEPTION_PRICE_SENTENCE} Request a site quote.`,
+    keywords: "resort reception cabin, check-in cabin, reception cabin with counter, campsite reception cabin, farm stay reception cabin, resort check-in cabin, reception cabin with check-in counter, guest check-in cabin, 20 x 10 ft reception cabin",
   },
 };
 
