@@ -63,9 +63,9 @@ const NAME = "Prefab Laundry Room Cabin – 20 × 10 ft, with Linen Store";
 /** The enclosed linen room, offered as an optional customisation (owner's final corrections, 2026-12-18). */
 const ENCLOSED_OPTION = "Enclosed linen room with its own door, in place of the open shelving area.";
 
-/** The copy's gallery order: main exterior (front corner), front, back. */
+/** The copy's gallery order: main exterior (front corner, the cleaned -v2 copy since 2026-12-23), front, back. */
 const GALLERY = [
-  "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp",
   "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-front.webp",
   "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-rear.webp",
 ];
@@ -442,13 +442,22 @@ describe("Prefab Laundry Room Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    const unedited = "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp";
+    expect(product.images).not.toContain(unedited);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(unedited);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", unedited)));
+    expect(served.droppedSha256).toBe("d559300bc0395e3c65e62c76c2c3ceaf11b9b2fe207ad49b88772625f4b0f441");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the front corner as the cleaned copy), plus only the IPTC AI source type Google Merchant Center requires", () => {
     // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
     // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
     const DROPPED_SHA256: Record<string, string> = {
       "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-front.webp": "57edb90caa9482daf542ababbbe2ec7e3bfd16b794cecc1dfe39edf7e145fdae",
       "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-rear.webp": "6be3e90a1f9a9696dc7f3d3c3340a67d13582beeee7d06cd46309e7c03ca1489",
-      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp": "d559300bc0395e3c65e62c76c2c3ceaf11b9b2fe207ad49b88772625f4b0f441",
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp": "929864e13885617746801672e493d8bd28181a4c0ae33e0bcd392acd982f9883",
     };
     expect(Object.keys(DROPPED_SHA256).sort()).toEqual([...GALLERY].sort());
     for (const src of GALLERY) {
@@ -504,7 +513,7 @@ describe("Prefab Laundry Room Cabin: images", () => {
   it("shows the three views until an interior is supplied (owner, 2026-12-18: publish with three)", () => {
     expect(GALLERY).toHaveLength(3);
     expect(GALLERY.map((src) => basename(src))).toEqual([
-      "prefab-laundry-room-cabin-three-quarter.webp",
+      "prefab-laundry-room-cabin-three-quarter-v2.webp",
       "prefab-laundry-room-cabin-front.webp",
       "prefab-laundry-room-cabin-rear.webp",
     ]);
