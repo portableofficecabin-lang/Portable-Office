@@ -77,7 +77,8 @@ export default async function CabinSelectorPage() {
         breadcrumbs={[{ name: "Home", href: "/" }, { name: "Cabin Selector" }]}
       />
       <div className="bg-background">
-        <div className="container mx-auto px-4 py-10 sm:py-14">
+        {/* Same width as the banner above and the footer below. */}
+        <div className="container-custom py-10 sm:py-14">
           <CabinSelector uses={uses} />
         </div>
       </div>

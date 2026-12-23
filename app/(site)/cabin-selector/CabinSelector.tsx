@@ -297,7 +297,8 @@ export function CabinSelector({ uses }: { uses: ResolvedUse[] }) {
                   />
                   <span
                     className={cn(
-                      "flex h-full flex-col overflow-hidden rounded-2xl border-2 bg-card shadow-card transition-colors",
+                      // Phones: a compact row (thumbnail beside the text) so all five fit on one screen.
+                      "flex h-full flex-row overflow-hidden rounded-2xl border-2 bg-card shadow-card transition-colors min-[420px]:flex-col",
                       "border-border group-hover:border-accent/50",
                       "peer-checked:border-accent peer-checked:bg-accent/5",
                       "peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2",
@@ -308,12 +309,12 @@ export function CabinSelector({ uses }: { uses: ResolvedUse[] }) {
                       alt={u.imageAlt}
                       aria-hidden
                       aspectRatio="4/3"
-                      className="w-full"
+                      className="w-28 shrink-0 self-center min-[420px]:w-full"
                       priority={i === 0}
                       prefetch={i > 0}
-                      sizes="(max-width: 420px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                      sizes="(max-width: 420px) 112px, (max-width: 1024px) 50vw, 20vw"
                     />
-                    <span className="flex flex-1 flex-col gap-1 p-4">
+                    <span className="flex min-w-0 flex-1 flex-col justify-center gap-1 py-3 pl-3 pr-12 min-[420px]:justify-start min-[420px]:p-4">
                       <span className="font-display text-base font-bold leading-snug text-foreground">{u.label}</span>
                       <span className="text-sm leading-snug text-muted-foreground">{u.summary}</span>
                     </span>
