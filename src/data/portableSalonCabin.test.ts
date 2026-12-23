@@ -49,13 +49,15 @@ const SKU = "POC-SLN-2010";
 const SLUG = "portable-salon-cabin";
 const NAME = "Portable Salon Cabin, 20 × 10 ft, Two Styling Stations";
 
-/** The owner's order: front corner, front, back, roof. */
+/** The owner's order: front corner (the cleaned -v2 copy since 2026-12-22), front, back, roof. */
 const GALLERY = [
-  "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
+  "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp",
   "/images/products/portable-salon-cabin/portable-salon-cabin-front.webp",
   "/images/products/portable-salon-cabin/portable-salon-cabin-rear.webp",
   "/images/products/portable-salon-cabin/portable-salon-cabin-roof.webp",
 ];
+/** The unedited front corner: no longer shown, kept on disk so no link to it breaks. */
+const UNEDITED_MAIN = "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp";
 
 const INTRO =
   "This 20 × 10 ft fitted salon cabin brings two styling stations, a shampoo area and a reception counter into one unit. The glazed front brings daylight into the salon and makes the styling area visible from the approach. The cabin comes with internal wiring and plumbing for connection to your site services.";
@@ -388,11 +390,20 @@ describe("Portable Salon Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    expect(product.images).not.toContain(UNEDITED_MAIN);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(UNEDITED_MAIN);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", UNEDITED_MAIN)));
+    expect(served.droppedSha256).toBe("67f8ca66dca8798486a3e04df02c7eaa25d201643f04805e1b737767ab125124");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the front corner as the cleaned copy), plus only the IPTC AI source type Google Merchant Center requires", () => {
     // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
     // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
+    // The front corner is the cleaned copy (2026-12-22), re-encoded once at the same size from the owner's original.
     const DROPPED_SHA256: Record<string, string> = {
-      "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp": "67f8ca66dca8798486a3e04df02c7eaa25d201643f04805e1b737767ab125124",
+      "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp": "05c84464741c6d04524aa284c08f727debecf08eabcf91ffddf917c0a6d6c58c",
       "/images/products/portable-salon-cabin/portable-salon-cabin-front.webp": "6d461e5541d9f78b4872d77f13079a4e1ecc554ec4be578f9106a0f50455b091",
       "/images/products/portable-salon-cabin/portable-salon-cabin-rear.webp": "9c0f55ef44b4b642fd39d543df56b88590a4d4b1c05095dd4e2de51e825549f0",
       "/images/products/portable-salon-cabin/portable-salon-cabin-roof.webp": "206b4d302e371839dc28b2b487fea1d2047c39f794b59a879e82d7caa6ca552f",

@@ -3600,8 +3600,14 @@ export const products: Product[] = [
     // owner chose (productGalleryNotes). They are 16:9, so the gallery shows them whole ("contain"). The
     // interior is the owner's view mirrored (-v2, 2026-12-21) so its door, hinges and window sit where both
     // exterior views put them; the unmirrored file stays in place, unreferenced.
+    // Main image since 2026-12-22: a cleaned copy of the front three-quarter view, as a new file (-v2) so no
+    // cached copy of the old URL survives. Same camera, cabin, steel door with its viewing port and sliding
+    // window; the optional split-AC outdoor unit with its pipe and bracket, the dome camera and the entrance
+    // steps with their top landing plate (none of them in the standard price: productGalleryNotes) are
+    // removed. Re-encoded once at the same size with the same IPTC AI source type: an edited AI picture is
+    // still AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
+      "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter-v2.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-interior-v2.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-front.webp",
       "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-rear.webp",
@@ -3686,8 +3692,15 @@ export const products: Product[] = [
     // The views show tools, test equipment and phone cases that the standard price does not include, so the
     // gallery carries the one included-items note the owner chose (productGalleryNotes). They are 4:3 and
     // nearly square, so the gallery shows them whole ("contain").
+    // Main image since 2026-12-22: a cleaned copy of the front corner, as a new file (-v2) so no cached copy
+    // of the old URL survives. Same camera, cabin, canopy and its light, glazing, steps, bench, lamp, parts
+    // organiser, chair and drawers (all included); the phone cases on the accessory hook rail (shown empty),
+    // the loose tools, the board holder, the bench power supply and the boxed stock under the bench
+    // (customer-supplied: productGalleryNotes) are removed. Re-encoded once at the same size with the same
+    // IPTC AI source type: an edited AI picture is still AI-generated. The unedited file stays in place,
+    // unreferenced.
     images: [
-      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner.webp",
+      "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
       "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-interior.webp",
       "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front.webp",
       "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-rear.webp",
@@ -4160,8 +4173,15 @@ export const products: Product[] = [
     // (productImageCaptions.ts). The views show salon chairs, a split AC unit, plants and hair products that
     // the standard price does not include, so the gallery carries the one included-items note the owner
     // chose (productGalleryNotes). They are 3:2 and 2:1, so the gallery shows them whole ("contain").
+    // The originals were later found with their content credentials, so each file carries the IPTC AI source
+    // type (2026-12-22). Main image since 2026-12-22: a cleaned copy of the front corner, as a new file (-v2) so
+    // no cached copy of the old URL survives. Same camera, cabin, glazing, styling stations, mirrors, counters
+    // and shelving (the retail shelving shown empty); the optional salon chairs and split AC, the hair products,
+    // the indoor plants and a loose waste bin (not in the specification; the layout text gives a cupboard
+    // "space for a laundry bin") are removed. Re-encoded once at the same size with the same IPTC AI source
+    // type: an edited AI picture is still AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
+      "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp",
       "/images/products/portable-salon-cabin/portable-salon-cabin-front.webp",
       "/images/products/portable-salon-cabin/portable-salon-cabin-rear.webp",
       "/images/products/portable-salon-cabin/portable-salon-cabin-roof.webp",
@@ -4391,8 +4411,15 @@ export const products: Product[] = [
     // type (2026-12-22). The interior is the owner's view mirrored (-v2, 2026-12-22) so the double door, the
     // window and the end wall with the louvre and AC sit where the outside views put them; the unmirrored
     // file stays in place, unreferenced.
+    // Main image since 2026-12-22: a cleaned copy of the front three-quarter view, as a new file (-v2) so no
+    // cached copy of the old URL survives. Same camera, cabin, double door, sliding window and the one hooded
+    // louvred vent in the end wall; the optional split-AC outdoor unit with its pipe and bracket, and the
+    // switchgear seen through the window (supplied by the customer's electrical contractor; the louvred block
+    // at the left end of that line-up is a switchgear cubicle, not a cabin vent: the specification has one
+    // vent, in the end wall), are removed. Re-encoded once at the same size with the same IPTC AI source type:
+    // an edited AI picture is still AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp",
+      "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter-v2.webp",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-interior-v2.webp",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-front.webp",
       "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-rear.webp",

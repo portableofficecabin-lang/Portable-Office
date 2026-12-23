@@ -51,18 +51,22 @@ const SLUG = "portable-mobile-repair-shop-cabin";
 const H1 = "Portable Mobile Repair Shop Cabin, 10 × 10 ft";
 const TITLE = "Portable Mobile Repair Shop Cabin, 10 × 10 ft, Glass Front";
 
-/** The owner's order: front corner, interior, front, back. */
+/** The owner's order: front corner (the cleaned -v2 copy since 2026-12-22), interior, front, back. */
 const GALLERY = [
-  "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner.webp",
+  "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
   "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-interior.webp",
   "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front.webp",
   "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-rear.webp",
 ];
 
-/** SHA-256 of the owner's dropped files (cabin (2), (4), (3), (1)). The served copies keep their VP8 picture data byte for
- *  byte and add only the IPTC AI source type (src/test/webpAiSource.ts). */
+/** The unedited front corner: no longer shown, kept on disk so no link to it breaks. */
+const UNEDITED_MAIN = "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner.webp";
+
+/** SHA-256 of the simple WebP rebuilt from each served file's VP8 data (src/test/webpAiSource.ts): the owner's dropped
+ *  files (4), (3) and (1), byte for byte, and in first place the cleaned front corner (2026-12-22), re-encoded once at
+ *  the same size from the owner's original (2). Every served file adds only the IPTC AI source type. */
 const GALLERY_SHA256 = [
-  "f4a8ccd5609d8b3c106b772857fa56258393b97bdce3cae1c642d6eb72a88519",
+  "5b3578a6b102184f9db0481efa7bf4a5580226f5d594751b8b072d85239e84c7",
   "37de3b4d37f1998b03d51e0f11b28a42046dbbb8906385aed33f20e8803ef53b",
   "a8e363c639b93c952c74381ae9a012128522f911518c6cf5e556d49c44089640",
   "5cc16723a761d4a642ae809d594f85139ffd39683db32e998565c8f591a84b38",
@@ -427,7 +431,15 @@ describe("Portable Mobile Repair Shop Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    expect(product.images).not.toContain(UNEDITED_MAIN);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(UNEDITED_MAIN);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", UNEDITED_MAIN)));
+    expect(served.droppedSha256).toBe("f4a8ccd5609d8b3c106b772857fa56258393b97bdce3cae1c642d6eb72a88519");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the front corner as the cleaned copy), plus only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
