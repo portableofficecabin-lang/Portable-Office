@@ -14,13 +14,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
  * FAQs.
  *
  * MATCHED TO THE PICTURES (owner, 2026-12-23: "Match the pictures" for the layout and for the front). The
- * copy's floor plan was a 10 × 10 ft meeting room, a 22 × 10 ft open workspace for eight to ten desks and
- * an 8 × 10 ft pantry. The pictures show a meeting room and a private office either side of a recessed
- * glazed double door, so the floor plan lists the meeting room (approx. 16 × 10 ft), the entrance lobby
- * with the pantry (approx. 10 × 10 ft) and the private office (approx. 14 × 10 ft): sizes estimated from
- * the front view, for the owner to confirm. The glass is on the front only, with no front overhang, so the
- * first two FAQs drop the glazed end and the overhang; the last FAQ names the private office in place of
- * the open workspace.
+ * copy's floor plan was a meeting room, an open workspace for eight to ten desks and a pantry. The pictures
+ * show a meeting room and a private office either side of a recessed glazed double door, so the floor plan
+ * lists the meeting room, the entrance lobby with the pantry and the private office. It gives no room
+ * lengths: the owner, finalising the page on 2026-12-23, had them left out until a measured plan confirms
+ * them. The glass is on the front only, with no front overhang, so the first two FAQs drop the glazed end
+ * and the overhang; the last FAQ names the private office in place of the open workspace.
  *
  * ENQUIRY-ONLY: nothing here shows or charges a price, and nothing makes the cabin purchasable. The copy's
  * catalogue setup, publishing notes and alt-text list are instructions, not page copy.
@@ -28,21 +27,21 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
  */
 const SLUG = "portable-glass-office-cabin";
 
-/** "Floor plan": area, size and what each includes, matched to the pictures. */
-const FLOOR_PLAN: readonly { area: string; size: string; includes: string }[] = [
+/**
+ * "Floor plan": each area and what it includes, matched to the pictures. No room lengths until a measured
+ * plan confirms them (owner, 2026-12-23).
+ */
+const FLOOR_PLAN: readonly { area: string; includes: string }[] = [
   {
     area: "Meeting room",
-    size: "Approx. 16 × 10 ft",
     includes: "Floor-to-ceiling glass front, with a glass partition and door to the lobby; room for a table for eight",
   },
   {
     area: "Entrance lobby and pantry",
-    size: "Approx. 10 × 10 ft",
     includes: "Glazed double door, pantry counter, sink, water point and storage cupboard",
   },
   {
     area: "Private office",
-    size: "Approx. 14 × 10 ft",
     includes: "Floor-to-ceiling glass front, with a partition and door to the lobby; room for a desk and two visitor chairs",
   },
 ];
@@ -110,14 +109,13 @@ export const PortableGlassOfficeCabinContent = () => (
       <h2 id="floor-plan-heading" className={HEADING}>
         Floor plan
       </h2>
-      {/* On phones each row stacks as area, size and what it includes, so nothing scrolls sideways. */}
+      {/* On phones each row stacks as area, then what it includes, so nothing scrolls sideways. */}
       <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
         <table className="w-full text-left text-sm sm:text-base">
-          <caption className="sr-only">The Portable Glass Office Cabin’s floor plan: each area, its size and what it includes</caption>
+          <caption className="sr-only">The Portable Glass Office Cabin’s floor plan: each area and what it includes</caption>
           <thead className="hidden sm:table-header-group">
             <tr className="border-b border-border">
               <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Area</th>
-              <th scope="col" className="py-3 px-4 text-right font-semibold text-foreground">Size</th>
               <th scope="col" className="py-3 pl-4 font-semibold text-foreground">What it includes</th>
             </tr>
           </thead>
@@ -127,10 +125,6 @@ export const PortableGlassOfficeCabinContent = () => (
                 <th scope="row" className={`block sm:table-cell sm:py-4 sm:pr-4 sm:align-top ${STRONG}`}>
                   {row.area}
                 </th>
-                <td className={`block mt-1 sm:table-cell sm:mt-0 sm:py-4 sm:px-4 sm:align-top sm:text-right sm:whitespace-nowrap ${STRONG}`}>
-                  <span className="sm:hidden font-normal text-muted-foreground">Size: </span>
-                  {row.size}
-                </td>
                 <td className="block mt-1 text-muted-foreground sm:table-cell sm:mt-0 sm:py-4 sm:pl-4 sm:align-top">
                   <span className="sm:hidden">What it includes: </span>
                   {row.includes}

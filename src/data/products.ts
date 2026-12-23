@@ -4477,13 +4477,13 @@ export const products: Product[] = [
      * ONE GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts); no price is stored
      * here.
      * MATCHED TO THE PICTURES (owner, 2026-12-23: "Match the pictures" for the layout and for the front).
-     * The copy described a 10 × 10 ft meeting room, a 22 × 10 ft open workspace for eight to ten desks and an
-     * 8 × 10 ft pantry, glass across the front and the meeting-room end, a 2 ft band above the glazing, one
+     * The copy described a meeting room, an open workspace for eight to ten desks and a pantry, glass
+     * across the front and the meeting-room end, a 2 ft band above the glazing, one
      * glazed door and a 300 mm front overhang. The pictures show a meeting room and a private office either
      * side of a recessed glazed double door, floor-to-ceiling glass on the front only under a narrow band,
      * wood-finish slat panels beside the entrance, solid end walls and no overhang. The text follows the
-     * pictures: meeting room approx. 16 × 10 ft, entrance lobby approx. 10 × 10 ft and private office approx.
-     * 14 × 10 ft (sizes estimated from the front view, for the owner to confirm). The pantry counter, sink,
+     * pictures: a meeting room, an entrance lobby and a private office, with no room lengths until a
+     * measured plan confirms them (owner, 2026-12-23). The pantry counter, sink,
      * water point and storage cupboard stay in the price, in the lobby, which no view shows (gallery note).
      * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
      * (portableCabinRange.ts) by the category default, as the copy's "Office & Site" asks. Id 76 and the SKU

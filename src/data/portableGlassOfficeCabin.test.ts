@@ -34,10 +34,12 @@ import {
  *     freight confirmed with the transporter per route, the CTA "Request a Site Quote", and the primary
  *     keyword portable glass office cabin with its seven supporting keywords;
  *   - owner, 2026-12-23, "Approve the price": one display-only GST-inclusive ex-works price;
- *   - owner, 2026-12-23, "Match the pictures" (layout): a meeting room (approx. 16 × 10 ft) and a private
- *     office (approx. 14 × 10 ft) either side of a central entrance lobby (approx. 10 × 10 ft) with the
- *     pantry, in place of the copy's open workspace for eight to ten desks; the pantry stays in the price,
- *     out of view;
+ *   - owner, 2026-12-23, "Match the pictures" (layout): a meeting room and a private office either side of
+ *     a central entrance lobby with the pantry, in place of the copy's open workspace for eight to ten
+ *     desks; the pantry stays in the price, out of view;
+ *   - owner, 2026-12-23, finalising the page: no room lengths until a measured plan confirms them; keep
+ *     "LED lighting", the "Cabin Dimensions" row, the introduction beside the gallery and the gallery note
+ *     that the furniture shown is priced separately;
  *   - owner, 2026-12-23, "Match the pictures" (front): floor-to-ceiling glass on the front only, a narrow
  *     band above it, solid end walls, a glazed double door in a recessed entrance between wood-finish slat
  *     panels, no front overhang;
@@ -291,7 +293,6 @@ describe("Portable Glass Office Cabin: the owner's copy below the gallery", () =
     const headings = [
       "Floor plan",
       "Area",
-      "Size",
       "What it includes",
       "Where it fits",
       "From enquiry to handover",
@@ -324,22 +325,48 @@ describe("Portable Glass Office Cabin: the owner's copy below the gallery", () =
     expect(GLASS_OFFICE_FLOOR_PLAN).toEqual([
       {
         area: "Meeting room",
-        size: "Approx. 16 × 10 ft",
         includes: "Floor-to-ceiling glass front, with a glass partition and door to the lobby; room for a table for eight",
       },
       {
         area: "Entrance lobby and pantry",
-        size: "Approx. 10 × 10 ft",
         includes: "Glazed double door, pantry counter, sink, water point and storage cupboard",
       },
       {
         area: "Private office",
-        size: "Approx. 14 × 10 ft",
         includes: "Floor-to-ceiling glass front, with a partition and door to the lobby; room for a desk and two visitor chairs",
       },
     ]);
-    // The three areas add up to the 40 ft length.
-    expect(GLASS_OFFICE_FLOOR_PLAN.map((r) => Number(/(\d+) × 10 ft/.exec(r.size)?.[1])).reduce((a, b) => a + b, 0)).toBe(40);
+  });
+
+  it("gives no room length until a measured plan confirms it (owner, 2026-12-23)", () => {
+    // The floor plan has no size column, and no area carries a length.
+    expect(ownSource).not.toMatch(/>\s*Size\s*</);
+    expect(ownSource).not.toMatch(/Size: |\.size\b|size:/);
+    for (const row of GLASS_OFFICE_FLOOR_PLAN) {
+      expect({ area: row.area, length: /\d\s?(?:ft|feet|m)\b|×|approx/i.test(`${row.area} ${row.includes}`) }).toEqual({
+        area: row.area,
+        length: false,
+      });
+    }
+    // Everywhere a buyer reads (component, product text, SEO, alts, gallery note, and the record comments),
+    // the only sizes left are the cabin's own 40 × 10 ft and the copy's optional 4 × 5 ft washroom; no
+    // "approx." area survives.
+    const seo = getProductSEO(ID, product.name);
+    const productComment = read("src/data/products.ts").split('id: "76",')[0].split("PORTABLE GLASS OFFICE CABIN")[1] ?? "";
+    expect(productComment.length).toBeGreaterThan(100);
+    const text = [
+      content,
+      productComment,
+      JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
+      `${seo.title} ${seo.h1} ${seo.description}`,
+      getProductGalleryNote(SLUG) ?? "",
+      ...GALLERY.map((src) => getImageAltText(src) ?? ""),
+    ].join(" ");
+    const sizes = new Set((text.match(/\d+(?:\.\d+)?\s?×\s?\d+(?:\.\d+)?\s?ft\b/g) ?? []).map((s) => s.replace(/\s+/g, " ")));
+    expect([...sizes].sort()).toEqual(["4 × 5 ft", "40 × 10 ft"]);
+    expect(text).not.toMatch(/approx\.?\s*\d/i);
+    // The card's "Size:" line still reads the Cabin Dimensions row, which is the copy's own.
+    expect(product.specifications[0]).toEqual({ label: "Cabin Dimensions", value: "40 × 10 ft, 400 sq ft, 9 ft clear internal height" });
   });
 
   it("matches the pictures at the front: floor-to-ceiling glass on the front only, double door, solid ends, no overhang", () => {
