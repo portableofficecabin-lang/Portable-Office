@@ -53,6 +53,9 @@ const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
 /** The Electrical Control Room Cabin's display-only base price (id 64, enquiry-only), for its meta description below. */
 const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", false);
 
+/** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
+const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -831,6 +834,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation." +
       (ELECTRICAL_CONTROL_ROOM_PRICE ? ` ${packagePriceInclGst(ELECTRICAL_CONTROL_ROOM_PRICE)} incl. GST.` : ""),
     keywords: "electrical control room cabin, mcc panel room cabin, prefab switchgear room, prefab electrical control room, portable electrical control room, electrical control room 20 x 10 ft, lt panel room cabin, switchgear room cabin, electrical panel room cabin, prefab electrical panel room",
+  },
+  /* Portable Glass Office Cabin (id 76) — enquiry-only (owner's page copy, 2026-12-23). `title` and `h1`
+   * are the owner's meta title and H1, word for word. `description` is the owner's meta description
+   * matched to the pictures (owner, 2026-12-23: "Match the pictures"): a private office in place of the
+   * open workspace the views do not show. Its price is read from the same record as the price box
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` are the copy's primary and supporting keywords, in order; each names a glass office,
+   * and none uses a term another page owns (container office, executive or VIP cabin, site office,
+   * showroom, glass office partition, marketing office, portable office cabin; no keyword cannibalisation,
+   * owner rule 2026-11-05). `title` must stay byte-identical to productCommerce "76".feedTitle, which is
+   * what renders (no brand suffix). */
+  "76": {
+    title: "Portable Glass Office Cabin, 40 × 10 ft | Toughened Glass Front",
+    h1: "Portable Glass Office Cabin, 40 × 10 ft",
+    description:
+      "40 × 10 ft portable glass office cabin with a toughened glass front, meeting room, private office and pantry." +
+      (GLASS_OFFICE_CABIN_PRICE ? ` ${packagePriceInclGst(GLASS_OFFICE_CABIN_PRICE)} incl. GST.` : "") +
+      " Request a site quote.",
+    keywords: "portable glass office cabin, glass office cabin, 40 ft glass office cabin, toughened glass office cabin, prefab glass office, glass front office cabin, portable office with glass wall, 40 x 10 ft glass office cabin",
   },
 };
 

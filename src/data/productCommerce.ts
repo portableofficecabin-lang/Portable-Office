@@ -1613,6 +1613,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-19). The base price is display-only page content (quoteOnlyPackagePrices.ts); switchgear, field cabling, earth pits and the incoming supply come from the customer’s electrical contractor, and transport, crane placement and plinth work are quoted per site.",
   },
+  {
+    /* PORTABLE GLASS OFFICE CABIN (owner's page copy, 2026-12-23) — ENQUIRY-ONLY, with "Request a Site
+     * Quote" and excluded from the Merchant feed, as the copy's catalogue setup says (kind "custom",
+     * priceConfirmed false, basePrice 0). Those make isPurchasable() and feedEligible() false: no Add to
+     * Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's fixed delivery
+     * promises (the Pan-India dispatch window and the shipping-terms modal) and the sheet-steel grade row:
+     * the price is ex-works, and transport, unloading and placement are quoted for the delivery PIN code.
+     * basePrice is 0 so no figure here can ever be charged. The owner approved showing ONE GST-inclusive
+     * ex-works price as page content only (quoteOnlyPackagePrices.ts). feedTitle is the owner's meta title,
+     * the page <title> (this SKU is never fed), and must stay byte-identical to productSEO "76".title; no
+     * brand suffix, within the 65 characters the site inventory allows. h1Title is the owner's H1, word
+     * for word. */
+    id: "76", sku: "POC-PGO-4010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Glass Office Cabin, 40 × 10 ft",
+    feedTitle: "Portable Glass Office Cabin, 40 × 10 ft | Toughened Glass Front",
+    size: "40 × 10 ft (400 sq ft)",
+    material: "Mild-steel frame, 50 mm sandwich panels and 12 mm toughened glass",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Offices with a meeting room",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-23). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); furniture, split AC units, blinds and the washroom option are priced separately, and transport, unloading and placement are quoted for the delivery PIN code.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

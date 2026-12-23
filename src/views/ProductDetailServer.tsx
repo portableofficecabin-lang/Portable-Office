@@ -58,6 +58,7 @@ import { showsFeaturedBadge } from "@/data/pageOnlyFeaturedBadge";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { relatedRailExclusionsFor } from "@/data/relatedRailExclusions";
 import { layoutChooserView, quoteOnlyLayoutPrices } from "@/data/quoteOnlyLayoutPrices";
 import { QuoteOnlyLayoutChooser } from "@/components/products/QuoteOnlyLayoutChooser";
 import { QuoteOnlyPackagePriceBox } from "@/components/products/QuoteOnlyPackagePriceBox";
@@ -138,6 +139,7 @@ import { PortableSalonCabinContent } from "@/components/products/PortableSalonCa
 import { PortableRetailShowroomContent } from "@/components/products/PortableRetailShowroomContent";
 import { ResortReceptionCabinContent } from "@/components/products/ResortReceptionCabinContent";
 import { ElectricalControlRoomCabinContent } from "@/components/products/ElectricalControlRoomCabinContent";
+import { PortableGlassOfficeCabinContent } from "@/components/products/PortableGlassOfficeCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
@@ -172,6 +174,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     return Array.from(new Set(list));
   })();
 
+  /** Products kept off this page's related rail (src/data/relatedRailExclusions.ts, owner 2026-12-23);
+   *  none for most pages. Dropping them from the rotated list leaves the rail it would have without them. */
+  const railExclusions = relatedRailExclusionsFor(product.id);
   /* RELATED PRODUCTS — the three products that FOLLOW this one in its category, wrapping round.
    * The old rule was "the first three products of the category", so every page in a category
    * showed the same trio, and the products at the top of the list were never linked from the ones
@@ -183,7 +188,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     const siblings = allProducts.filter((p) => p.categorySlug === product.categorySlug);
     const index = siblings.findIndex((p) => p.id === product.id);
     const rotated = index >= 0 ? [...siblings.slice(index + 1), ...siblings.slice(0, index)] : siblings;
-    return rotated.filter((p) => p.id !== product.id).slice(0, 3);
+    return rotated.filter((p) => p.id !== product.id && !railExclusions.includes(p.id)).slice(0, 3);
   })();
   /* A category with fewer than three other products left the rail short — the toilet block, the
    * only product in its category, had no related links at all. The gap is filled from the
@@ -194,7 +199,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
       ? []
       : (CATEGORY_LINKS[product.categorySlug]?.crossSellProductIds ?? [])
           .map((id) => allProducts.find((p) => p.id === id))
-          .filter((p): p is Product => !!p && p.id !== product.id && !relatedProducts.some((r) => r.id === p.id))
+          .filter(
+            (p): p is Product =>
+              !!p && p.id !== product.id && !railExclusions.includes(p.id) && !relatedProducts.some((r) => r.id === p.id),
+          )
           .slice(0, 3 - relatedProducts.length);
   const relatedRail = [...relatedProducts, ...crossSellProducts];
   /** Thumbnail for a related card — same order as the gallery: the product's first real image,
@@ -1141,6 +1149,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "resort-reception-cabin" && <div className="mt-16"><ResortReceptionCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "electrical-control-room-cabin" && <div className="mt-16"><ElectricalControlRoomCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-23 (enquiry-only; its ex-works price is also in the price box above). */}
+          {slug === "portable-glass-office-cabin" && <div className="mt-16"><PortableGlassOfficeCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}
