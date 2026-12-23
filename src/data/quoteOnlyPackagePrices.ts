@@ -288,12 +288,6 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, crane placement and plinth work are quoted separately.",
   },
   /*
-   * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23), so no longer quote-only: the CCTV
-   * Monitoring Room (POC-CMR-2010) and Resort Reception (POC-RRC-2010) cabins. Their display-only base prices
-   * moved, unchanged, to productCommerce.ts basePrice (298000, 299000), the one figure the page, cart, checkout,
-   * Razorpay order, JSON-LD and feed now share. The entries are in git history should one return to enquiry-only.
-   */
-  /*
    * Portable Mobile Repair Shop Cabin (id 71). Owner's page copy, 2026-12-19: one 10 × 10 ft fitted phone
    * repair cabin with an L-shaped repair bench, lockable storage and an accessory display (matched to the
    * pictures, owner, 2026-12-19), enquiry-only with "Request a Site Quote" and kept out of the Merchant
@@ -367,44 +361,6 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, placement and plinth work are quoted for your location.",
   },
   /*
-   * Portable First Aid Room Cabin (id 67). Owner's page copy, 2026-12-19: one 20 × 10 ft fitted first aid
-   * room with a treatment area, a hand-wash station, an attendant's desk and rear storage (matched to the
-   * pictures, owner, 2026-12-19), enquiry-only with "Request a Site Quote" and kept out of the Merchant
-   * feed. `covers` is the copy's "Delivery and site quotation" sentences on what the base price covers and
-   * on what is customer-supplied or optional, word for word but for the dressing trolley in place of the
-   * dressing counter, and the outdoor light above the entrance and the green cross on the door, both
-   * included (owner, 2026-12-23); `quotedSeparately` is its next sentence, word for word. Only the
-   * GST-inclusive figure is published: the owner's tax breakdown and pricing notes stay off the page.
-   *
-   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
-   */
-  "POC-FAR-2010": {
-    label: "Base price",
-    basePrice: 312_000,
-    covers:
-      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, outdoor light above the entrance, green cross on the door, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional.",
-    quotedSeparately: "Transport, crane placement, plinth work and external utility connections are quoted for your location.",
-  },
-  /*
-   * Portable Salon Cabin (id 66). Owner's page copy, 2026-12-19: one 20 × 10 ft fitted salon with two
-   * styling stations, a shampoo basin and a reception counter (matched to the pictures, owner, 2026-12-19),
-   * enquiry-only with "Request a Site Quote" and kept out of the Merchant feed. `covers` is the copy's
-   * "Delivery and site quotation" sentences on what the base price covers and on the options, word for
-   * word but for the reception counter in place of the waiting bench; `quotedSeparately` is its next
-   * sentence, word for word. Only the GST-inclusive figure is published: the owner's tax breakdown, area
-   * benchmark and price comparison stay off the page.
-   *
-   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
-   */
-  "POC-SLN-2010": {
-    label: "Base price",
-    basePrice: 325_000,
-    covers:
-      "The base price covers the fitted cabin ex-works from our Bangalore yard, including both styling stations, the shampoo basin, reception counter, internal plumbing and wiring. Salon chairs, the geyser and split AC units can be quoted as options or supplied by you.",
-    quotedSeparately:
-      "Freight, crane placement, plinth work and external water, drainage and power connections are quoted separately.",
-  },
-  /*
    * Portable Retail Showroom (id 65). Owner's page copy, 2026-12-19: one 30 × 12 ft glass-front
    * showroom with a display floor, a billing counter and a stock room, enquiry-only with "Request a Site
    * Quote" and kept out of the Merchant feed. `covers` and `quotedSeparately` are the copy's "Delivery and
@@ -444,24 +400,13 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Availability is confirmed in your written quotation.",
   },
   /*
-   * Electrical Control Room Cabin (id 64). Owner's page copy, 2026-12-19: one 20 × 10 ft panel-ready
-   * cabin for LT panels, MCCs and distribution boards, enquiry-only with "Request a Site Quote" and kept
-   * out of the Merchant feed. The copy's rule: use the GST-inclusive figure as the display price, keep the
-   * page enquiry-only and exclude it from the Merchant feed. `covers` and `quotedSeparately` are the first
-   * paragraph of the copy's "Delivery and site quotation", matched to the pictures (owner, 2026-12-19: no
-   * covered trench as standard). Only the GST-inclusive figure is published: the owner's tax breakdown and
-   * competitor benchmark stay internal, as the copy asks.
-   *
-   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23), so no longer quote-only: the CCTV
+   * Monitoring Room (POC-CMR-2010), First Aid Room (POC-FAR-2010), Salon (POC-SLN-2010), Resort Reception
+   * (POC-RRC-2010) and Electrical Control Room (POC-ECR-2010) cabins. Their display-only base prices moved, unchanged,
+   * to productCommerce.ts basePrice (298000, 312000, 325000, 299000, 297000), the one figure the page, cart,
+   * checkout, Razorpay order, JSON-LD and feed now share. The entries are in git history should one return to
+   * enquiry-only.
    */
-  "POC-ECR-2010": {
-    label: "Base price",
-    basePrice: 297_000,
-    covers:
-      "The displayed base price covers the cabin, earthing studs, ventilation and listed fit-out ex-works from our Bangalore yard.",
-    quotedSeparately:
-      "Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Transport, crane placement and plinth work are quoted separately.",
-  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

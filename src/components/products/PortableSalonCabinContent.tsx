@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { isPurchasable } from "@/data/productCommerce";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
-import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
 
 /**
  * Portable Salon Cabin, 20 × 10 ft, Two Styling Stations (id 66, POC-SLN-2010): the owner's page copy,
  * 2026-12-19, below the gallery.
  *
- * The introduction is the product description (beside the gallery), the base price is also in the price
- * box there (quoteOnlyPackagePrices.ts), and every row of the copy's specification table is in the page's
+ * The introduction is the product description (beside the gallery), the price is also in the buy box
+ * there (productCommerce.ts), and every row of the copy's specification table is in the page's
  * Specifications table (products.ts), which the page template renders above this component. This
  * component holds the rest of the owner's copy, in the owner's order: "Size and base price", "Layout and
  * included fit-out", "Where it fits", "Delivery and site quotation" with "Request a Site Quote", and the
@@ -25,10 +24,13 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * with no size, and one gallery note (productGalleryNotes) says what the pictures show that the standard
  * price leaves out: the salon chairs, the split AC unit, the plants and the hair products.
  *
- * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
- * the cabin is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
- * published. The copy's internal pricing note and its gallery and publishing notes are instructions, not
- * page copy. src/data/portableSalonCabin.test.ts guards it.
+ * SOLD ONLINE (20 × 10 ft Merchant batch, owner brief 2026-12-23; enquiry-only before). The price is read
+ * from the commerce record (fixedPriceText: the buy box, cart, checkout, JSON-LD and feed figure), never
+ * typed here, and only the GST-inclusive figure is published. The delivery paragraph states the shared
+ * online buying terms (ONLINE_CABIN_BUYING_TERMS), so this page cannot promise other terms than checkout;
+ * "Request a Site Quote" stays for layout changes and options. The copy's internal pricing note and its
+ * gallery and publishing notes are instructions, not page copy. src/data/portableSalonCabin.test.ts guards
+ * it.
  */
 const ID = "66";
 const SKU = "POC-SLN-2010";
@@ -66,11 +68,12 @@ const WHERE_IT_FITS: readonly string[] = [
   "Use it as a first salon, a neighbourhood grooming outlet, a resort or club salon, or a convenience service in a township. The entrance, signage fascia and window orientation can be planned around how customers approach your plot.",
 ];
 
-/** "Delivery and site quotation": what the price covers, then the "Request a Site Quote" paragraph. */
+/** "Delivery and site quotation": what the price covers, the online buying terms, then the "Request a Site
+ *  Quote" paragraph for layout changes and options. */
 const DELIVERY =
-  "The base price covers the fitted cabin ex-works from our Bangalore yard, including both styling stations, the shampoo basin, reception counter, internal plumbing and wiring. Salon chairs, the geyser and split AC units can be quoted as options or supplied by you. Freight, crane placement, plinth work and external water, drainage and power connections are quoted separately.";
+  "The price covers the fitted cabin, including both styling stations, the shampoo basin, reception counter, internal plumbing and wiring. Salon chairs, the geyser and split AC units can be quoted as options or supplied by you. Plinth work and external water, drainage and power connections are not part of the price.";
 const SITE_QUOTE =
-  "Share your delivery PIN code, a plot sketch showing the road-facing side and the locations of your water, drainage and power connections. We’ll confirm the layout, exterior colour and site requirements in your written quotation. The indicative fabrication period is 3–4 weeks, subject to the agreed fit-out and production schedule.";
+  "For a different layout, exterior colour or options, share your delivery PIN code, a plot sketch showing the road-facing side and the locations of your water, drainage and power connections. We’ll confirm the layout, exterior colour and site requirements in your written quotation.";
 
 /** The owner's FAQs, in order. The first is matched to the pictures (owner, 2026-12-19). */
 const FAQS: readonly { q: string; a: string }[] = [
@@ -101,17 +104,17 @@ const SUBHEADING = "text-lg font-semibold text-foreground mb-3";
 const STRONG = "font-semibold text-foreground";
 
 export const PortableSalonCabinContent = () => {
-  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID));
+  const price = fixedPriceText(ID);
   return (
     <div className="space-y-16">
       <section id="size-and-base-price" aria-labelledby="size-and-base-price-heading">
         <h2 id="size-and-base-price-heading" className={HEADING}>
-          Size and base price
+          Size and price
         </h2>
         {/* The copy's one-row table, turned on its side so it never runs wider than a 320 px phone. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Portable Salon Cabin’s size, standard layout and base price</caption>
+            <caption className="sr-only">The Portable Salon Cabin’s size, standard layout and price</caption>
             <tbody>
               {SIZE_ROWS.map((row) => (
                 <tr key={row.label} className="border-b border-border">
@@ -121,12 +124,12 @@ export const PortableSalonCabinContent = () => {
               ))}
               <tr>
                 <th scope="row" className="w-2/5 py-3 pr-3 align-top font-normal text-muted-foreground">
-                  Base price incl. {GST_PERCENT_LABEL} GST
+                  Price incl. {GST_PERCENT_LABEL} GST
                 </th>
                 <td className="py-3 pl-3 align-top" data-listed-price-line={SKU}>
                   {price ? (
                     <strong className="font-display text-xl sm:text-2xl font-bold text-foreground" data-listed-price={SKU}>
-                      {packagePriceInclGst(price)}
+                      {price}
                     </strong>
                   ) : (
                     <span className={STRONG}>Price on quotation</span>
@@ -168,6 +171,7 @@ export const PortableSalonCabinContent = () => {
           Delivery and site quotation
         </h2>
         <p className="text-muted-foreground">{DELIVERY}</p>
+        <p className="mt-4 text-muted-foreground" data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
         <h3 className={`mt-8 ${SUBHEADING}`}>Request a Site Quote</h3>
         <p className="text-muted-foreground">{SITE_QUOTE}</p>
         <Link

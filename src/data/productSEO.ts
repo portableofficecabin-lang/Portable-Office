@@ -34,24 +34,16 @@ const MAINTENANCE_WORKSHOP_PRICE = quoteOnlyPackagePrice("POC-PMW-4012", false);
 /** The Portable Ticket Counter Cabin's display-only base price (id 70, enquiry-only), for its meta description below. */
 const TICKET_COUNTER_PRICE = quoteOnlyPackagePrice("POC-TCC-1008", false);
 
-/** The Portable First Aid Room Cabin's display-only base price (id 67, enquiry-only), for its meta description below. */
-const FIRST_AID_ROOM_PRICE = quoteOnlyPackagePrice("POC-FAR-2010", false);
-
-/** The Portable Salon Cabin's display-only base price (id 66, enquiry-only), for its meta description below. */
-const SALON_CABIN_PRICE = quoteOnlyPackagePrice("POC-SLN-2010", false);
-
 /** The Portable Retail Showroom's display-only base price (id 65, enquiry-only), for its meta description below. */
 const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
 
 /*
- * The CCTV Monitoring Room (68) and Resort Reception (61) cabins are sold online since the 20 × 10 ft Merchant
- * batch (2026-12-23), so their display-only price constants are gone: a purchasable page's meta description is
- * built from the commerce record (productPageMeta.ts: price, delivery window and the buy-online line), and the
- * `description` below is the Product JSON-LD description, which carries no price of its own (the Offer does).
+ * The CCTV Monitoring Room (68), First Aid Room (67), Salon (66), Resort Reception (61) and Electrical Control
+ * Room (64) cabins are sold online since the 20 × 10 ft Merchant batch (2026-12-23), so their display-only
+ * price constants are gone: a purchasable page's meta description is built from the commerce record
+ * (productPageMeta.ts: price, delivery window and the buy-online line), and the `description` below is the
+ * Product JSON-LD description, which carries no price of its own (the Offer does).
  */
-
-/** The Electrical Control Room Cabin's display-only base price (id 64, enquiry-only), for its meta description below. */
-const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", false);
 
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
@@ -742,12 +734,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (TICKET_COUNTER_PRICE ? ` ${packagePriceInclGst(TICKET_COUNTER_PRICE)} incl. GST.` : ""),
     keywords: "portable ticket counter cabin, ticket booth, billing counter cabin, parking ticket cabin, ticket counter cabin 10 x 8 ft, prefab ticket counter cabin, ticket counter cabin with service window, portable billing counter cabin",
   },
-  /* Portable First Aid Room Cabin (id 67) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
-   * are the owner's meta title and H1, word for word. `description` is the owner's meta description with
-   * the attendant's desk the pictures show in place of the waiting bench (owner, "Match the pictures",
-   * 2026-12-19); its price is read from the same record as the price box and the size table
-   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
-   * Offer. `keywords` lead with the copy's three focus terms; each names a first aid or medical room, terms
+  /* Portable First Aid Room Cabin (id 67) — owner's page copy, 2026-12-19; sold online since the 20 × 10 ft
+   * Merchant batch (2026-12-23). `title` and `h1` are the owner's meta title and H1, word for word.
+   * `description` is the owner's meta description with the attendant's desk the pictures show in place of
+   * the waiting bench (owner, "Match the pictures", 2026-12-19), less the price sentence: the page's meta
+   * description is now built from the commerce record (productPageMeta.ts) and the Offer carries the
+   * price. `keywords` lead with the copy's three focus terms; each names a first aid or medical room, terms
    * no other product page targets, and none uses the office, container, toilet, clinic or broad portable
    * cabin terms other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
    * byte-identical to productCommerce "67".feedTitle, which is what renders (no brand suffix). */
@@ -755,16 +747,15 @@ const productSEOMap: Record<string, ProductSEOData> = {
     title: "Portable First Aid Room Cabin, 20 × 10 ft | Medical Room",
     h1: "Portable First Aid Room Cabin, 20 × 10 ft",
     description:
-      "20 × 10 ft portable first aid room with an examination bed, hand-wash basin, lockable medicine cabinet and attendant’s desk." +
-      (FIRST_AID_ROOM_PRICE ? ` ${packagePriceInclGst(FIRST_AID_ROOM_PRICE)} incl. GST.` : ""),
+      "20 × 10 ft portable first aid room with an examination bed, hand-wash basin, lockable medicine cabinet and attendant’s desk.",
     keywords: "portable first aid room cabin, prefab medical room, site first aid room, first aid cabin, portable medical room, prefab first aid room, first aid room for construction site, factory first aid room, 20 x 10 ft first aid cabin, first aid room with examination bed",
   },
-  /* Portable Salon Cabin (id 66) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are the
-   * owner's meta title and H1, word for word. `description` is the owner's meta description with the
-   * reception counter the pictures show in place of the waiting bench (owner, "Match the pictures + note",
-   * 2026-12-19); its price is read from the same record as the price box and the size table
-   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
-   * Offer. `keywords` lead with the copy's four focus terms; each names a salon or parlour, terms no other
+  /* Portable Salon Cabin (id 66) — owner's page copy, 2026-12-19; sold online since the 20 × 10 ft Merchant
+   * batch (2026-12-23). `title` and `h1` are the owner's meta title and H1, word for word. `description` is
+   * the owner's meta description with the reception counter the pictures show in place of the waiting bench
+   * (owner, "Match the pictures + note", 2026-12-19), less the price sentence and "Request a site quote.":
+   * the page's meta description is now built from the commerce record (productPageMeta.ts) and the Offer
+   * carries the price. `keywords` lead with the copy's four focus terms; each names a salon or parlour, terms no other
    * page targets, and none uses the shop, showroom, kiosk or broad portable cabin terms other pages own (no
    * keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
    * "66".feedTitle, which is what renders (no brand suffix). */
@@ -772,9 +763,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
     title: "Portable Salon Cabin, 20 × 10 ft, Two Styling Stations",
     h1: "Portable Salon Cabin, 20 × 10 ft, Two Styling Stations",
     description:
-      "20 × 10 ft portable salon cabin with two styling stations, a shampoo basin, a reception counter and a glass front." +
-      (SALON_CABIN_PRICE ? ` ${packagePriceInclGst(SALON_CABIN_PRICE)} incl. GST.` : "") +
-      " Request a site quote.",
+      "20 × 10 ft portable salon cabin with two styling stations, a shampoo basin, a reception counter and a glass front.",
     keywords: "portable salon cabin, prefab salon cabin, modular salon unit, prefab parlour cabin, portable beauty parlour cabin, 20 x 10 ft salon cabin, two-station salon cabin, salon cabin with shampoo basin, modular beauty salon, portable barber salon",
   },
   /* Portable Retail Showroom (id 65) — enquiry-only (owner's page copy, 2026-12-19). `title`, `h1` and
@@ -814,12 +803,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.",
     keywords: "resort reception cabin, check-in cabin, reception cabin with counter, campsite reception cabin, farm stay reception cabin, resort check-in cabin, reception cabin with check-in counter, guest check-in cabin, 20 x 10 ft reception cabin",
   },
-  /* Electrical Control Room Cabin (id 64) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
-   * are the owner's meta title and H1, word for word. `description` is the owner's meta description
-   * matched to the pictures (owner, 2026-12-19): no covered cable trench as standard, and louvred
-   * ventilation in place of exhaust ventilation. Its price is read from the same record as the price box
-   * and the size table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed
-   * and has no JSON-LD Offer. `keywords` lead with the copy's three focus terms (electrical control room
+  /* Electrical Control Room Cabin (id 64) — owner's page copy, 2026-12-19; sold online since the 20 × 10 ft
+   * Merchant batch (2026-12-23). `title` and `h1` are the owner's meta title and H1, word for word.
+   * `description` is the owner's meta description matched to the pictures (owner, 2026-12-19): no covered
+   * cable trench as standard, and louvred ventilation in place of exhaust ventilation, less the price
+   * sentence: the page's meta description is now built from the commerce record (productPageMeta.ts) and
+   * the Offer carries the price. `keywords` lead with the copy's three focus terms (electrical control room
    * cabin, MCC panel room cabin, prefab switchgear room); each names an electrical, switchgear, MCC or
    * panel room, and none uses the broad portable cabin, site office, container or project control room
    * terms other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
@@ -828,8 +817,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
     title: "Electrical Control Room Cabin, 20 × 10 ft | Panel-Ready",
     h1: "Electrical Control Room Cabin, 20 × 10 ft",
     description:
-      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation." +
-      (ELECTRICAL_CONTROL_ROOM_PRICE ? ` ${packagePriceInclGst(ELECTRICAL_CONTROL_ROOM_PRICE)} incl. GST.` : ""),
+      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation.",
     keywords: "electrical control room cabin, mcc panel room cabin, prefab switchgear room, prefab electrical control room, portable electrical control room, electrical control room 20 x 10 ft, lt panel room cabin, switchgear room cabin, electrical panel room cabin, prefab electrical panel room",
   },
 };
