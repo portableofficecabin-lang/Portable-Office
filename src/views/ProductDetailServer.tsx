@@ -58,6 +58,7 @@ import { showsFeaturedBadge } from "@/data/pageOnlyFeaturedBadge";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { relatedRailExclusionsFor } from "@/data/relatedRailExclusions";
 import { layoutChooserView, quoteOnlyLayoutPrices } from "@/data/quoteOnlyLayoutPrices";
 import { QuoteOnlyLayoutChooser } from "@/components/products/QuoteOnlyLayoutChooser";
 import { QuoteOnlyPackagePriceBox } from "@/components/products/QuoteOnlyPackagePriceBox";
@@ -177,9 +178,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * showed the same trio, and the products at the top of the list were never linked from the ones
    * below them. Rotating from the current product's own position gives each product a different,
    * deterministic set of neighbours and links every product in the category at least once. The
-   * order is the merged catalogue order, so an admin re-sort is honoured. */
+   * order is the merged catalogue order, so an admin re-sort is honoured. Products listed for this page
+   * in src/data/relatedRailExclusions.ts are left out first (owner, 2026-12-23), so the rail is what it
+   * would be without them. */
+  const railExclusions = relatedRailExclusionsFor(product.id);
   const relatedProducts = (() => {
-    const siblings = allProducts.filter((p) => p.categorySlug === product.categorySlug);
+    const siblings = allProducts.filter((p) => p.categorySlug === product.categorySlug && !railExclusions.includes(p.id));
     const index = siblings.findIndex((p) => p.id === product.id);
     const rotated = index >= 0 ? [...siblings.slice(index + 1), ...siblings.slice(0, index)] : siblings;
     return rotated.filter((p) => p.id !== product.id).slice(0, 3);
@@ -193,7 +197,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
       ? []
       : (CATEGORY_LINKS[product.categorySlug]?.crossSellProductIds ?? [])
           .map((id) => allProducts.find((p) => p.id === id))
-          .filter((p): p is Product => !!p && p.id !== product.id && !relatedProducts.some((r) => r.id === p.id))
+          .filter(
+            (p): p is Product =>
+              !!p && p.id !== product.id && !railExclusions.includes(p.id) && !relatedProducts.some((r) => r.id === p.id),
+          )
           .slice(0, 3 - relatedProducts.length);
   const relatedRail = [...relatedProducts, ...crossSellProducts];
   /** Thumbnail for a related card — same order as the gallery: the product's first real image,

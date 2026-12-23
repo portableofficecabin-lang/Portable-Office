@@ -16,6 +16,8 @@ import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnl
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
 import { packagePriceInclGst, packagePriceLine, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
+import { RELATED_RAIL_EXCLUSIONS, relatedRailExclusionsFor } from "./relatedRailExclusions";
+import { CATEGORY_LINKS } from "./categoryLandings";
 import { sellPrice } from "@/lib/pricing/gst";
 import {
   GLASS_OFFICE_FAQS,
@@ -510,5 +512,44 @@ describe("Portable Glass Office Cabin: the portable cabin range card", () => {
     });
     expect(card.confirmConfiguration).toBe(false);
     expect(card.image).toBe(GALLERY[0]);
+  });
+});
+
+describe("Portable Glass Office Cabin: related rails (owner, 2026-12-23)", () => {
+  /** The rule ProductDetailServer applies: the three products that follow a page in its category, wrapping
+   *  round, after leaving out the products listed for that page in relatedRailExclusions.ts. */
+  const railOf = (id: string, catalogue = products) => {
+    const page = catalogue.find((p) => p.id === id)!;
+    const excluded = relatedRailExclusionsFor(id);
+    const siblings = catalogue.filter((p) => p.categorySlug === page.categorySlug && !excluded.includes(p.id));
+    const i = siblings.findIndex((p) => p.id === id);
+    return [...siblings.slice(i + 1), ...siblings.slice(0, i)].filter((p) => p.id !== id).slice(0, 3).map((p) => p.id);
+  };
+  const withoutGlassOffice = products.filter((p) => p.id !== ID);
+
+  it("keeps the tile off the Resort Reception and Electrical Control Room pages, whose rails stay as they were", () => {
+    expect(RELATED_RAIL_EXCLUSIONS).toEqual({ "61": ["76"], "64": ["76"] });
+    expect(getProductById("61")?.slug).toBe("resort-reception-cabin");
+    expect(getProductById("64")?.slug).toBe("electrical-control-room-cabin");
+    for (const id of ["61", "64"]) {
+      expect({ id, rail: railOf(id) }).toEqual({ id, rail: railOf(id, withoutGlassOffice) });
+      expect({ id, hasTile: railOf(id).includes(ID) }).toEqual({ id, hasTile: false });
+    }
+  });
+
+  it("changes no other rail except the Retail Showroom's, which gains the tile", () => {
+    for (const p of withoutGlassOffice) {
+      if (p.id === "61" || p.id === "64") continue;
+      expect({ id: p.id, excluded: relatedRailExclusionsFor(p.id) }).toEqual({ id: p.id, excluded: [] });
+    }
+    expect(withoutGlassOffice.filter((p) => railOf(p.id).includes(ID)).map((p) => p.id)).toEqual(["65"]);
+    // Nor is it a hand-picked cross-sell anywhere.
+    expect(Object.values(CATEGORY_LINKS).filter((c) => c.crossSellProductIds.includes(ID))).toEqual([]);
+  });
+
+  it("is applied by the page template to both the category rail and the cross-sell fill", () => {
+    expect(view).toContain("const railExclusions = relatedRailExclusionsFor(product.id);");
+    expect(view).toContain("p.categorySlug === product.categorySlug && !railExclusions.includes(p.id)");
+    expect(view.split("!railExclusions.includes(p.id)")).toHaveLength(3);
   });
 });
