@@ -41,7 +41,10 @@ import {
  *     "waiting bench";
  *   - owner, 2026-12-19, "All 4: order 2, 3, 4, 1": the front corner, the interior, the front and the back;
  *   - owner, 2026-12-19, "Note incl. steps": one gallery note naming the split AC unit, the entrance steps
- *     and the medical supplies the views show, which the standard price leaves out.
+ *     and the medical supplies the views show, which the standard price leaves out;
+ *   - owner, 2026-12-23: the outdoor light above the entrance and the green cross on the door are included,
+ *     so the specifications and the price sentence name them, and the cleaned main image (-v2) keeps both
+ *     while the split-AC outdoor unit and the entrance steps come off it.
  * Only the GST-inclusive price is published: the tax breakdown and the two benchmarks in the copy's
  * internal pricing note stay off the page.
  */
@@ -52,9 +55,9 @@ const SLUG = "portable-first-aid-room-cabin";
 const NAME = "Portable First Aid Room Cabin, 20 × 10 ft";
 const TITLE = "Portable First Aid Room Cabin, 20 × 10 ft | Medical Room";
 
-/** The owner's order: front corner, interior, front, back. */
+/** The owner's order: front corner (the cleaned -v2 copy since 2026-12-23), interior, front, back. */
 const GALLERY = [
-  "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp",
+  "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner-v2.webp",
   "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior-v2.webp",
   "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front.webp",
   "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-rear.webp",
@@ -63,15 +66,20 @@ const GALLERY = [
  *  mirrored (2026-12-22): both exterior views put the door at the end of the front wall, hinged on the
  *  end-wall side, with the AC beside it, and the interior showed that wall the other way round. The mirrored
  *  file was encoded once from the owner's original at the same size (1672 × 941). The served copies keep
- *  their VP8 picture data and add only the IPTC AI source type (src/test/webpAiSource.ts). */
+ *  their VP8 picture data and add only the IPTC AI source type (src/test/webpAiSource.ts). In first place
+ *  since 2026-12-23: the cleaned front corner (-v2), encoded once from the owner's original at the same
+ *  size, with the split-AC outdoor unit and the steps removed. */
 const GALLERY_SHA256 = [
-  "d629861df2c466764b95bc0b24db01e1716d65ae0bb7ecd88d5c62323b9ad26a",
+  "f48d8dcbc28b9c40231ffe2fcf95ff57937a57683243ffeb1f0734b5309d3415",
   "96f1e86f8e3d400e1e27d390b75025d315d3acb7f7d3ab608f2bb45d1f4743aa",
   "67fb82372d9b19ffb13e319a7387114b61f57b95ee1e15d435e09f4667827fc9",
   "b36daba28e2c887afb22610edb8a6484068860a2a0c8b3ae2c28ab8fa1acca29",
 ];
 const UNMIRRORED_INTERIOR = "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior.webp";
 const UNMIRRORED_INTERIOR_SHA256 = "385e32ddbfd0f246519d98c5d302cbeb29eef7b04abe2fb18b7017adb38cd55c";
+/** The owner's front corner as dropped (cabin (2)), no longer the main image since 2026-12-23. */
+const UNEDITED_FRONT_CORNER = "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp";
+const UNEDITED_FRONT_CORNER_SHA256 = "d629861df2c466764b95bc0b24db01e1716d65ae0bb7ecd88d5c62323b9ad26a";
 
 const INTRO =
   "This 20 × 10 ft fitted first aid room gives site teams a dedicated space to assess an injury, provide first aid and record the incident. It includes an examination bed with provision for a privacy curtain, a stainless-steel dressing trolley, a hand-wash basin and an attendant’s desk with a visitor chair. The cabin arrives with internal plumbing and wiring ready for connection to site services.";
@@ -223,7 +231,7 @@ describe("Portable First Aid Room Cabin: the base price (display only)", () => {
 
   it("states what the price covers and what is quoted separately, in the copy's words matched to the pictures", () => {
     expect(price.covers).toBe(
-      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional.",
+      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, outdoor light above the entrance, green cross on the door, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional.",
     );
     expect(price.quotedSeparately).toBe(
       "Transport, crane placement, plinth work and external utility connections are quoted for your location.",
@@ -338,7 +346,7 @@ describe("Portable First Aid Room Cabin: the owner's copy below the gallery", ()
     );
     const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value;
     expect(spec("Door and Windows")).toBe(
-      "3 ft 6 in steel entrance door with a lever lock and a frosted vision panel, and two sliding windows with frosted lower panes on the entrance side",
+      "3 ft 6 in steel entrance door with a lever lock, a frosted vision panel and a green first aid cross, and two sliding windows with frosted lower panes on the entrance side",
     );
     // Everything a buyer reads: none of the copy's lines the pictures do not show survives.
     const seo = getProductSEO(ID, product.name);
@@ -384,7 +392,7 @@ describe("Portable First Aid Room Cabin: the owner's copy below the gallery", ()
     ]);
     const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value;
     expect(spec("Electrical")).toBe(
-      "MCB board, 4,000 K LED panels, exhaust fan, six sockets, provision for a 1.5-ton split AC and a geyser point",
+      "MCB board, 4,000 K LED panels, an outdoor light above the entrance, exhaust fan, six sockets, provision for a 1.5-ton split AC and a geyser point",
     );
     expect(spec("Plumbing")).toBe("CPVC water supply with an isolation valve and a 40 mm drain to a single rear outlet");
     expect(spec("Options")).toBe(
@@ -415,6 +423,23 @@ describe("Portable First Aid Room Cabin: images", () => {
     expect(product.images).toEqual(GALLERY);
     expect(getProductGalleryFit(SLUG)).toBe("contain");
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
+  });
+
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    expect(product.images).not.toContain(UNEDITED_FRONT_CORNER);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(UNEDITED_FRONT_CORNER);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", UNEDITED_FRONT_CORNER)));
+    expect(served.droppedSha256).toBe(UNEDITED_FRONT_CORNER_SHA256);
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("names the included outdoor light and green door cross that the cleaned main image keeps (owner, 2026-12-23)", () => {
+    const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value ?? "";
+    expect(spec("Electrical")).toContain("an outdoor light above the entrance");
+    expect(spec("Door and Windows")).toContain("a green first aid cross");
+    expect(quoteOnlyPackagePrice(SKU, false)?.covers).toContain("outdoor light above the entrance, green cross on the door");
+    // Still out of the price, and still named by the gallery note: the split AC and the steps.
+    expect(getProductGalleryNote(SLUG)).toMatch(/split AC unit, entrance steps/);
   });
 
   it("no longer shows the unmirrored interior, which stays on disk with the AI source type", () => {

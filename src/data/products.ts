@@ -4080,12 +4080,13 @@ export const products: Product[] = [
       },
       { label: "Floor", value: "Steel chassis, cement fibre board and seamless vinyl with coved edges" },
       {
+        // The green cross on the door and the outdoor light above it are included (owner, 2026-12-23).
         label: "Door and Windows",
-        value: "3 ft 6 in steel entrance door with a lever lock and a frosted vision panel, and two sliding windows with frosted lower panes on the entrance side",
+        value: "3 ft 6 in steel entrance door with a lever lock, a frosted vision panel and a green first aid cross, and two sliding windows with frosted lower panes on the entrance side",
       },
       {
         label: "Electrical",
-        value: "MCB board, 4,000 K LED panels, exhaust fan, six sockets, provision for a 1.5-ton split AC and a geyser point",
+        value: "MCB board, 4,000 K LED panels, an outdoor light above the entrance, exhaust fan, six sockets, provision for a 1.5-ton split AC and a geyser point",
       },
       { label: "Plumbing", value: "CPVC water supply with an isolation valve and a 40 mm drain to a single rear outlet" },
       {
@@ -4115,8 +4116,14 @@ export const products: Product[] = [
     // the IPTC AI source type (2026-12-22). The interior is the owner's view mirrored (-v2, 2026-12-22) so the
     // door, its hinges, the two windows and the AC beside the door sit where the outside views put them; the
     // unmirrored file stays in place, unreferenced.
+    // Main image since 2026-12-23: a cleaned copy of the front corner, as a new file (-v2) so no cached copy
+    // of the old URL survives. Same camera, cabin, door, windows, frame, roof, the green cross on the door and
+    // the outdoor light above it (both included: owner, 2026-12-23); the split-AC outdoor unit with its
+    // bracket and pipe (an option) and the entrance steps (not part of the standard price: productGalleryNotes)
+    // are removed. Re-encoded once at the same size with the same IPTC AI source type: an edited AI picture is
+    // still AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp",
+      "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner-v2.webp",
       "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-interior-v2.webp",
       "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front.webp",
       "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-rear.webp",
@@ -4333,7 +4340,8 @@ export const products: Product[] = [
       { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels" },
       { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
       { label: "Front Elevation", value: "Glazed aluminium entrance door between two wide fixed windows" },
-      { label: "Electrical", value: "Concealed wiring, MCB board, LED lights, two fans, six sockets and one AC point" },
+      // The outdoor light above the entrance is included (owner, 2026-12-23).
+      { label: "Electrical", value: "Concealed wiring, MCB board, LED lights, an outdoor light above the entrance, two fans, six sockets and one AC point" },
       { label: "Network Provision", value: "Two conduits with pull wires for LAN and CCTV" },
       { label: "Optional Fit-out", value: "Split AC, exterior signage panel, cladding to match guest units or a compact WC and basin in part of the store" },
     ],
@@ -4344,7 +4352,7 @@ export const products: Product[] = [
       "Desk return with space for a printer and key cabinet",
       "Two wide front windows, one on each side of the entrance, facing the approach",
       "Lockable storeroom behind the counter with a steel door, three shelves and a hanging rail",
-      "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame, with concealed wiring, LED lights, two fans and an AC point",
+      "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame, with concealed wiring, LED lights, an outdoor light above the entrance, two fans and an AC point",
     ],
     // The owner's four views (2026-12-18), in the order the owner chose ("All 4: order 2, 3, 1, 4"): the
     // outside from a front corner, the reception inside, the front straight on and the plain back wall.
@@ -4353,8 +4361,16 @@ export const products: Product[] = [
     // claimed either way. No visible label or caption (owner rule, 2026-12-15); alts in
     // productImageCaptions.ts, and one included-items note under the gallery (productGalleryNotes, owner
     // "Add one note"). They are 3:2 and 2:1, so the gallery shows them whole ("contain").
+    // Main image since 2026-12-23: a cleaned copy of the front corner, as a new file (-v2) so no cached copy
+    // of the old URL survives. Same camera, cabin, glazed door, both front windows, side window, roof, the
+    // outdoor light above the entrance (included: owner, 2026-12-23), and inside the check-in counter,
+    // storeroom door, two armchairs and side table; the timber-look cladding (an option), the entrance steps
+    // and doormat, the potted plants and the computer equipment (not part of the standard price:
+    // productGalleryNotes) and two loose vases are removed, with plain cream panels in place of the cladding.
+    // Re-encoded once at the same size with the same IPTC AI source type: an edited AI picture is still
+    // AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp",
       "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp",
       "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp",
       "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp",

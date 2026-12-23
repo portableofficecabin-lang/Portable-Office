@@ -385,8 +385,9 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
    * pictures, owner, 2026-12-19), enquiry-only with "Request a Site Quote" and kept out of the Merchant
    * feed. `covers` is the copy's "Delivery and site quotation" sentences on what the base price covers and
    * on what is customer-supplied or optional, word for word but for the dressing trolley in place of the
-   * dressing counter; `quotedSeparately` is its next sentence, word for word. Only the GST-inclusive figure
-   * is published: the owner's tax breakdown and pricing notes stay off the page.
+   * dressing counter, and the outdoor light above the entrance and the green cross on the door, both
+   * included (owner, 2026-12-23); `quotedSeparately` is its next sentence, word for word. Only the
+   * GST-inclusive figure is published: the owner's tax breakdown and pricing notes stay off the page.
    *
    * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
    */
@@ -394,7 +395,7 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     label: "Base price",
     basePrice: 312_000,
     covers:
-      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional.",
+      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, outdoor light above the entrance, green cross on the door, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional.",
     quotedSeparately: "Transport, crane placement, plinth work and external utility connections are quoted for your location.",
   },
   /*
