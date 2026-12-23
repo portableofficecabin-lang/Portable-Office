@@ -76,6 +76,7 @@ import { ProductGuidesSection } from "@/components/products/ProductGuidesSection
 import { PortableCabinGuideLinks } from "@/components/products/PortableCabinGuideLinks";
 import { ProductContextLinks } from "@/components/products/ProductContextLinks";
 import { CATEGORY_LINKS } from "@/data/categoryLandings";
+import { pinnedRelatedProducts } from "@/data/merchantRelatedRails";
 import { PortaCabinContent } from "@/components/products/PortaCabinContent";
 import { MSPortableCabinContent } from "@/components/products/MSPortableCabinContent";
 import { SteelPortableCabinContent } from "@/components/products/SteelPortableCabinContent";
@@ -176,8 +177,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
    * showed the same trio, and the products at the top of the list were never linked from the ones
    * below them. Rotating from the current product's own position gives each product a different,
    * deterministic set of neighbours and links every product in the category at least once. The
-   * order is the merged catalogue order, so an admin re-sort is honoured. */
-  const relatedProducts = (() => {
+   * order is the merged catalogue order, so an admin re-sort is honoured. The new Merchant pages keep
+   * their pinned rows instead (merchantRelatedRails.ts), so a later listing cannot move them. */
+  const relatedProducts = pinnedRelatedProducts(product.id, allProducts) ?? (() => {
     const siblings = allProducts.filter((p) => p.categorySlug === product.categorySlug);
     const index = siblings.findIndex((p) => p.id === product.id);
     const rotated = index >= 0 ? [...siblings.slice(index + 1), ...siblings.slice(0, index)] : siblings;
