@@ -3091,8 +3091,13 @@ export const products: Product[] = [
     // stainless-steel table and linen that the standard price does not include, so the gallery carries the
     // one included-items note the owner chose (productGalleryNotes). They are 16:9, so the gallery shows
     // them whole ("contain").
+    // Main image since 2026-12-23: a cleaned copy of the front corner, as a new file (-v2) so no cached copy
+    // of the old URL survives. Same camera, cabin, door, window, vent, roof and linen shelving (shown empty);
+    // the washing machines, the stainless-steel table and the linen (not in the standard price:
+    // productGalleryNotes) are removed. Re-encoded once at the same size with the same IPTC AI source type:
+    // an edited AI picture is still AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+      "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp",
       "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-front.webp",
       "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-rear.webp",
     ],
@@ -3244,8 +3249,14 @@ export const products: Product[] = [
     // chair that the standard price does not include, so the gallery carries the one included-items note
     // the owner chose (productGalleryNotes). The roof view is a little taller than 4:3, so the gallery shows
     // every view whole ("contain", productGalleryFit).
+    // Main image since 2026-12-23: a cleaned copy of the front corner, as a new file (-v2) so no cached copy
+    // of the old URL survives. Same camera, cabin, door, windows and console desk (all included), and the
+    // weighbridge site behind it; the computer, weighing indicator and office chair seen through the
+    // windows (not part of the standard cabin price: productGalleryNotes) are removed.
+    // Re-encoded once at the same size with the same IPTC AI source type: an edited AI picture is still
+    // AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp",
       "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-interior.webp",
       "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-front.webp",
       "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-rear.webp",
@@ -3815,8 +3826,15 @@ export const products: Product[] = [
     // credentials, so each file carries the IPTC AI source type (2026-12-22). The interior is the owner's
     // view mirrored (-v2, 2026-12-22) so the door, its hinges and the four-window wall sit where the outside
     // views put them; the unmirrored file stays in place, unreferenced.
+    // Main image since 2026-12-23: a cleaned copy of the front three-quarter view, as a new file (-v2) so no
+    // cached copy of the old URL survives. Same camera, cabin, windows with grilles, steel door and its steel
+    // steps (included in the specification); the split-AC outdoor units and their pipework on the end wall,
+    // a small dome camera under the fascia (in no list of what the price includes) and the computers, chairs
+    // and cupboard seen through the windows (not part of the standard price: productGalleryNotes) are
+    // removed. Re-encoded once at the same size with the same IPTC AI source type: an edited AI picture is
+    // still AI-generated. The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
+      "/images/products/portable-computer-lab/portable-computer-lab-front-corner-v2.webp",
       "/images/products/portable-computer-lab/portable-computer-lab-interior-v2.webp",
       "/images/products/portable-computer-lab/portable-computer-lab-front.webp",
       "/images/products/portable-computer-lab/portable-computer-lab-rear.webp",
@@ -4002,8 +4020,14 @@ export const products: Product[] = [
     // printer and a cash box that the standard price does not include, so the gallery carries one
     // included-items note (productGalleryNotes). The front and back views are nearly square, so the
     // gallery shows every view whole ("contain", productGalleryFit).
+    // Main image since 2026-12-23: a cleaned copy of the front corner, as a new file (-v2) so no cached copy
+    // of the old URL survives. Same camera, cabin, service window with its canopy and ledge, counter, staff
+    // chair, door and vent (all included); the computer, keyboard, cables and receipt printer seen through
+    // the service window (not part of the standard cabin price: productGalleryNotes) are removed. Re-encoded
+    // once at the same size with the same IPTC AI source type: an edited AI picture is still AI-generated.
+    // The unedited file stays in place, unreferenced.
     images: [
-      "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
+      "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner-v2.webp",
       "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-interior.webp",
       "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front.webp",
       "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-back.webp",

@@ -172,9 +172,10 @@ export const productImages: Record<string, string | StaticImageData> = {
   // Prefab Laundry Room Cabin — the front corner, the copy's main exterior view (2026-12-18). Must stay
   // identical to products.ts images[0] so the card, the product page and the OG image all show the same
   // primary view. Never fed.
-  "62": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
-  "POC-PLR-2010": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
-  "prefab-laundry-room-cabin": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "62": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp",
+  "POC-PLR-2010": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp",
+  "prefab-laundry-room-cabin": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp",
   // Prefab Farm Stay Cottage — the front-corner view (owner, 2026-12-17: "All 4: order 2, 1, 3, 4"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.
@@ -184,9 +185,10 @@ export const productImages: Record<string, string | StaticImageData> = {
   // Weighbridge Operator Cabin — the front-corner view beside the weighbridge (owner, 2026-12-19: "All 5:
   // order 2, 1, 3, 4, 5"). Must stay identical to products.ts images[0] so the card, the product page and
   // the OG image all show the same primary view. Never fed.
-  "63": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
-  "POC-WOC-1008": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
-  "weighbridge-operator-cabin": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "63": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp",
+  "POC-WOC-1008": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp",
+  "weighbridge-operator-cabin": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp",
   // Prefabricated Classroom — the front-corner view with the door and the rear end wall (owner, 2026-12-19:
   // "All 4: order 2, 3, 4, 1"). Must stay identical to products.ts images[0] so the card, the product page
   // and the OG image all show the same primary view. Never fed.
@@ -220,12 +222,13 @@ export const productImages: Record<string, string | StaticImageData> = {
   "71": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
   "POC-MRS-1010": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
   "portable-mobile-repair-shop-cabin": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
-  // Portable Computer Lab — the front three-quarter view with the AC end wall (owner, 2026-12-19: "All 4:
+  // Portable Computer Lab — the front three-quarter view with the end wall (owner, 2026-12-19: "All 4:
   // order 2, 4, 1, 3"). Must stay identical to products.ts images[0] so the card, the product page and the
   // OG image all show the same primary view. Never fed.
-  "74": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
-  "POC-PCL-4012": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
-  "portable-computer-lab": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "74": "/images/products/portable-computer-lab/portable-computer-lab-front-corner-v2.webp",
+  "POC-PCL-4012": "/images/products/portable-computer-lab/portable-computer-lab-front-corner-v2.webp",
+  "portable-computer-lab": "/images/products/portable-computer-lab/portable-computer-lab-front-corner-v2.webp",
   // Portable Maintenance Workshop — the front three-quarter view with the double doors open (owner,
   // 2026-12-19: "All 4: order 2, 4, 3, 1"). Must stay identical to products.ts images[0] so the card, the
   // product page and the OG image all show the same primary view. Never fed.
@@ -235,9 +238,10 @@ export const productImages: Record<string, string | StaticImageData> = {
   // Portable Ticket Counter Cabin — the front-corner view with the service window (owner, 2026-12-19: "All 4:
   // order 2, 4, 3, 1"). Must stay identical to products.ts images[0] so the card, the product page and the
   // OG image all show the same primary view. Never fed.
-  "70": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
-  "POC-TCC-1008": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
-  "portable-ticket-counter-cabin": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "70": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner-v2.webp",
+  "POC-TCC-1008": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner-v2.webp",
+  "portable-ticket-counter-cabin": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner-v2.webp",
   // Portable First Aid Room Cabin — the front corner (owner, 2026-12-19: "All 4: order 2, 3, 4, 1"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.

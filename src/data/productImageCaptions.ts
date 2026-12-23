@@ -372,7 +372,9 @@ export const productImageAltText: Record<string, string> = {
   // they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry, and the alts stay the
   // owner's own. The owner's final corrections (2026-12-18) identify the views as design visualisations
   // once, in the gallery note (productGalleryNotes), which also says what the price leaves out of them.
-  "prefab-laundry-room-cabin-three-quarter.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-23 (see products.ts); the alt is unchanged,
+  // word for word.
+  "prefab-laundry-room-cabin-three-quarter-v2.webp":
     "20 × 10 ft prefab laundry and linen room cabin with steel framework and insulated wall panels",
   "prefab-laundry-room-cabin-front.webp":
     "Front view of prefab laundry cabin with steel entrance door and glazed window",
@@ -405,7 +407,9 @@ export const productImageAltText: Record<string, string> = {
   // alts are one. The copy's floor plan was not supplied; the last three alts name only what is visible,
   // and never a photograph. What the price leaves out of the views is said once, in the gallery note
   // (productGalleryNotes), not in these alts.
-  "weighbridge-operator-cabin-three-quarter.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-23 (see products.ts); the alt is unchanged,
+  // word for word.
+  "weighbridge-operator-cabin-three-quarter-v2.webp":
     "10 × 8 ft weighbridge operator cabin on concrete blocks beside a truck weighing platform",
   "weighbridge-operator-cabin-interior.webp":
     "Operator console along the back wall with weighing equipment, beside the side window overlooking the weighbridge approach",
@@ -517,8 +521,10 @@ export const productImageAltText: Record<string, string> = {
   // equipment view and floor plan were not supplied; the last two alts name only what is visible, and never
   // a photograph. What the price leaves out of the views is said once, in the gallery note
   // (productGalleryNotes).
-  "portable-computer-lab-front-corner.webp":
-    "40 × 12 ft portable computer lab with four sliding windows with grilles, a steel entrance door with steps and outdoor AC units on the end wall",
+  // The main image is served as the cleaned -v2 copy since 2026-12-23 (see products.ts): the outdoor AC units
+  // are no longer in it, so the alt no longer names them.
+  "portable-computer-lab-front-corner-v2.webp":
+    "40 × 12 ft portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
   // The interior is the owner's view mirrored (-v2, 2026-12-22) so the door and windows match the outside
   // views; the alt is unchanged.
   "portable-computer-lab-interior-v2.webp":
@@ -553,7 +559,9 @@ export const productImageAltText: Record<string, string> = {
   // pedestal. The copy's "shutters closed" and floor-plan views were not supplied; the front and back alts
   // name only what is visible, and never a photograph. What the price leaves out of the views is said
   // once, in the gallery note (productGalleryNotes), not in these alts.
-  "portable-ticket-counter-cabin-front-corner.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-23 (see products.ts); the alt is unchanged,
+  // word for word.
+  "portable-ticket-counter-cabin-front-corner-v2.webp":
     "10 × 8 ft portable ticket counter cabin with a wide sliding service window under a canopy and a steel door in the end wall",
   "portable-ticket-counter-cabin-interior.webp":
     "Fitted billing counter under the sliding service window, with a drawer-and-cupboard pedestal and a staff chair, beside the steel door and louvred window",
