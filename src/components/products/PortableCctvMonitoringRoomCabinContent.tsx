@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
+import { ONE_PER_ORDER_TERMS, isSingleUnitOfferSku } from "@/lib/pricing/singleUnitOffers";
 
 /**
  * Portable CCTV Monitoring Room Cabin, 20 × 10 ft (id 68, POC-CMR-2010): the owner's page copy,
@@ -204,6 +205,7 @@ export const PortableCctvMonitoringRoomCabinContent = () => {
             <Emphasis text={DELIVERY} />
           </p>
           <p data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
+          {isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}
           <p>
             <Emphasis text={SITE_QUOTE} />
           </p>
