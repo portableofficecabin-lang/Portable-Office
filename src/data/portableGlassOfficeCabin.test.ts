@@ -517,13 +517,16 @@ describe("Portable Glass Office Cabin: the portable cabin range card", () => {
 
 describe("Portable Glass Office Cabin: related rails (owner, 2026-12-23)", () => {
   /** The rule ProductDetailServer applies: the three products that follow a page in its category, wrapping
-   *  round, after leaving out the products listed for that page in relatedRailExclusions.ts. */
+   *  round, leaving out the products listed for that page in relatedRailExclusions.ts. */
   const railOf = (id: string, catalogue = products) => {
     const page = catalogue.find((p) => p.id === id)!;
     const excluded = relatedRailExclusionsFor(id);
-    const siblings = catalogue.filter((p) => p.categorySlug === page.categorySlug && !excluded.includes(p.id));
+    const siblings = catalogue.filter((p) => p.categorySlug === page.categorySlug);
     const i = siblings.findIndex((p) => p.id === id);
-    return [...siblings.slice(i + 1), ...siblings.slice(0, i)].filter((p) => p.id !== id).slice(0, 3).map((p) => p.id);
+    return [...siblings.slice(i + 1), ...siblings.slice(0, i)]
+      .filter((p) => p.id !== id && !excluded.includes(p.id))
+      .slice(0, 3)
+      .map((p) => p.id);
   };
   const withoutGlassOffice = products.filter((p) => p.id !== ID);
 
@@ -549,7 +552,7 @@ describe("Portable Glass Office Cabin: related rails (owner, 2026-12-23)", () =>
 
   it("is applied by the page template to both the category rail and the cross-sell fill", () => {
     expect(view).toContain("const railExclusions = relatedRailExclusionsFor(product.id);");
-    expect(view).toContain("p.categorySlug === product.categorySlug && !railExclusions.includes(p.id)");
+    expect(view).toContain("return rotated.filter((p) => p.id !== product.id && !railExclusions.includes(p.id)).slice(0, 3);");
     expect(view.split("!railExclusions.includes(p.id)")).toHaveLength(3);
   });
 });

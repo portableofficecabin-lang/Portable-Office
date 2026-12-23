@@ -173,20 +173,20 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     return Array.from(new Set(list));
   })();
 
+  /** Products kept off this page's related rail (src/data/relatedRailExclusions.ts, owner 2026-12-23);
+   *  none for most pages. Dropping them from the rotated list leaves the rail it would have without them. */
+  const railExclusions = relatedRailExclusionsFor(product.id);
   /* RELATED PRODUCTS — the three products that FOLLOW this one in its category, wrapping round.
    * The old rule was "the first three products of the category", so every page in a category
    * showed the same trio, and the products at the top of the list were never linked from the ones
    * below them. Rotating from the current product's own position gives each product a different,
    * deterministic set of neighbours and links every product in the category at least once. The
-   * order is the merged catalogue order, so an admin re-sort is honoured. Products listed for this page
-   * in src/data/relatedRailExclusions.ts are left out first (owner, 2026-12-23), so the rail is what it
-   * would be without them. */
-  const railExclusions = relatedRailExclusionsFor(product.id);
+   * order is the merged catalogue order, so an admin re-sort is honoured. */
   const relatedProducts = (() => {
-    const siblings = allProducts.filter((p) => p.categorySlug === product.categorySlug && !railExclusions.includes(p.id));
+    const siblings = allProducts.filter((p) => p.categorySlug === product.categorySlug);
     const index = siblings.findIndex((p) => p.id === product.id);
     const rotated = index >= 0 ? [...siblings.slice(index + 1), ...siblings.slice(0, index)] : siblings;
-    return rotated.filter((p) => p.id !== product.id).slice(0, 3);
+    return rotated.filter((p) => p.id !== product.id && !railExclusions.includes(p.id)).slice(0, 3);
   })();
   /* A category with fewer than three other products left the rail short — the toilet block, the
    * only product in its category, had no related links at all. The gap is filled from the
