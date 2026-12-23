@@ -578,7 +578,9 @@ export const productImageAltText: Record<string, string> = {
   // claimed either way. Nothing is written on or under any single picture (owner rule, 2026-12-15), so they
   // are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the price leaves out of the
   // views is said once, in the gallery note (productGalleryNotes), not in these alts.
-  "portable-first-aid-room-cabin-front-corner.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-23 (see products.ts); the alt is unchanged,
+  // word for word.
+  "portable-first-aid-room-cabin-front-corner-v2.webp":
     "20 × 10 ft portable first aid room cabin with a wide entrance door",
   // The interior is the owner's view mirrored (-v2, 2026-12-22) so the door and windows match the outside
   // views; the alt is unchanged.
@@ -631,7 +633,9 @@ export const productImageAltText: Record<string, string> = {
   // the view it is used on (two front windows, as the pictures show), and the two extra views get alts
   // that name only what is visible, never a photograph. What the price includes is said once, in the
   // gallery note (productGalleryNotes), not in these alts.
-  "resort-reception-cabin-three-quarter.webp":
+  // The main image is served as the cleaned -v2 copy since 2026-12-23 (see products.ts); the alt is unchanged,
+  // word for word.
+  "resort-reception-cabin-three-quarter-v2.webp":
     "20 × 10 ft resort reception cabin with a glazed entrance and wide front windows, seen from a front corner",
   "resort-reception-cabin-interior.webp":
     "Check-in counter and guest waiting seats inside the reception cabin",
