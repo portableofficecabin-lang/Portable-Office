@@ -4452,6 +4452,100 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE GLASS OFFICE CABIN (owner's page copy and images, 2026-12-23). A 40 × 10 ft (400 sq ft)
+     * office with a floor-to-ceiling toughened glass front: a meeting room and a private office either side
+     * of a central entrance lobby with a pantry. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and
+     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The owner's copy shows
+     * ONE GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts); no price is stored
+     * here.
+     * MATCHED TO THE PICTURES (owner, 2026-12-23: "Match the pictures" for the layout and for the front).
+     * The copy described a 10 × 10 ft meeting room, a 22 × 10 ft open workspace for eight to ten desks and an
+     * 8 × 10 ft pantry, glass across the front and the meeting-room end, a 2 ft band above the glazing, one
+     * glazed door and a 300 mm front overhang. The pictures show a meeting room and a private office either
+     * side of a recessed glazed double door, floor-to-ceiling glass on the front only under a narrow band,
+     * wood-finish slat panels beside the entrance, solid end walls and no overhang. The text follows the
+     * pictures: meeting room approx. 16 × 10 ft, entrance lobby approx. 10 × 10 ft and private office approx.
+     * 14 × 10 ft (sizes estimated from the front view, for the owner to confirm). The pantry counter, sink,
+     * water point and storage cupboard stay in the price, in the lobby, which no view shows (gallery note).
+     * Filed under Portable Cabins, so it joins Office & Site in the portable cabin range
+     * (portableCabinRange.ts) by the category default, as the copy's "Office & Site" asks. Id 76 and the SKU
+     * are the ones the copy suggests. Appended last, so every existing product keeps its position.
+     */
+    id: "76",
+    sku: "POC-PGO-4010",
+    name: "Portable Glass Office Cabin, 40 × 10 ft",
+    slug: "portable-glass-office-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, matched to the pictures (owner, 2026-12-23): the page's introduction
+    // beside the gallery.
+    description:
+      "This 40 × 10 ft portable glass office cabin gives you 400 sq ft of workspace with a floor-to-ceiling glazed front, a meeting room, a private office and a pantry. The glass brings daylight into both rooms, while the insulated rear wall provides privacy and has two sliding windows for ventilation.\n\n" +
+      "The glazed double door opens into a central entrance lobby, with the meeting room on one side and the private office on the other, so visitors can be received without walking through either room. The pantry in the lobby has a counter, sink, water point and storage cupboard.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 40 × 10 ft portable glass office cabin with a floor-to-ceiling toughened glass front, a meeting room, a private office and a pantry. Supplied on enquiry.",
+    // The owner's specification table, row for row, with the front matched to the pictures (owner,
+    // 2026-12-23: "Match the pictures"): glass on the front only, floor to ceiling, a narrow band above it,
+    // the glazed double door in its own row, solid end walls and no front overhang. "LED lighting" in place
+    // of "LED panel lights": the views show linear ceiling lights. No price. "Size" in the first label: the
+    // page's "Size:" line shows the first row whose label names dimensions, size or floor area
+    // (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Cabin Size", value: "40 × 10 ft, 400 sq ft, 9 ft clear internal height" },
+      { label: "Frame", value: "Primed and painted mild steel, with 50 × 50 mm columns and 75 × 40 mm roof members" },
+      {
+        label: "Glazing",
+        value: "12 mm toughened glass, floor to ceiling, in powder-coated aluminium frames across the front, with two openable panels",
+      },
+      { label: "Entrance", value: "Glazed double door in a recessed entrance with downlights, between wood-finish slat panels" },
+      { label: "Upper Band", value: "Narrow insulated band above the glazing, with space to conceal AC pipework" },
+      {
+        label: "Solid Walls",
+        value: "50 mm insulated sandwich panels with pre-painted steel on both faces, on the rear wall and both end walls",
+      },
+      { label: "Rear Windows", value: "Two sliding windows" },
+      { label: "Roof", value: "Profile-sheet roof over an insulated ceiling" },
+      { label: "Floor", value: "18 mm cement board on steel joists, finished in vinyl plank" },
+      { label: "Electrical", value: "Concealed wiring, LED lighting, 12 power points, six data points and a distribution board" },
+      { label: "AC Provision", value: "Space and connections for two 1.5-ton split ACs" },
+      { label: "Glass Finish", value: "Sun film included, blinds available separately" },
+      { label: "Approximate Weight", value: "5.5 tonnes" },
+      { label: "Site Base", value: "Level plinth or six concrete pads, subject to the approved drawing" },
+      { label: "Transport", value: "Planned for one 40 ft trailer, subject to route and access confirmation" },
+    ],
+    // Drawn from the owner's copy only, with the layout and the front matched to the pictures.
+    features: [
+      "40 × 10 ft glass office cabin with 400 sq ft of workspace and 9 ft clear internal height",
+      "Floor-to-ceiling 12 mm toughened glass across the front, in powder-coated aluminium frames, with two openable panels",
+      "Glazed double door in a recessed entrance with downlights, between wood-finish slat panels",
+      "Central entrance lobby with the meeting room on one side and the private office on the other",
+      "Pantry counter with a sink, water point and storage cupboard in the lobby",
+      "Insulated rear and end walls, with two sliding windows in the rear wall for ventilation",
+      "Sun film on the glass, with blinds available separately",
+      "Concealed wiring, 12 power points, six data points and provision for two 1.5-ton split ACs",
+      "Lifts as one unit for relocation",
+    ],
+    // The owner's four views (2026-12-23), in the order the owner chose ("2, 1, 4, 3"): the front
+    // three-quarter view, the front straight on, the view from above and the back. The copy's interior
+    // views were not supplied. Each served file is the owner's dropped picture with its VP8 data kept byte
+    // for byte, plus the IPTC AI source type: the supplied originals carry content credentials recording
+    // AI generation (provenance kept privately). No visible label or caption (owner rule, 2026-12-15); the
+    // alts describe only what each view shows (productImageCaptions.ts). The views show furniture, a wall
+    // screen, lamps and plants that the price does not include, and no view shows the pantry, so the
+    // gallery carries one note of what is included (productGalleryNotes, as the copy asks). The views are
+    // 16:9 and 2:1, so the gallery shows every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front-corner.webp",
+      "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front.webp",
+      "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-aerial.webp",
+      "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
