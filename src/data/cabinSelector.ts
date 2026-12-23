@@ -37,6 +37,8 @@ export interface SelectorPick {
   productId: string;
   /** Why it is recommended, or how an alternative differs. Facts only, from the product's record. */
   note: string;
+  /** Short "who it is for" label shown on the card, in the owner's words (2026-12-23). Only where given. */
+  fitLabel?: string;
   facts: FactSource;
 }
 
@@ -109,8 +111,11 @@ export const SELECTOR_USES: SelectorUse[] = [
     summary: "Bunkhouses, sleeping cabins and G+1 blocks for site crews.",
     recommended: {
       productId: "7", // Portable Cabin 40ft Bunkhouse
-      note: "A 40 ft × 10 ft bunkhouse for 8–12 persons, with 6 double bunks, an attached bathroom with shower, a pantry area and 2 × 1.5 ton split ACs.",
-      facts: { size: ["Dimensions"], capacity: ["Capacity"], fittings: ["Bunks", "Bathroom", "Kitchen", "AC"] },
+      // Owner, 2026-12-23: "For crews of 8–12"; the detailed bunk count stays on the product page, so
+      // neither the note nor the comparison reads the "Bunks" row.
+      note: "A 40 ft × 10 ft bunkhouse with an attached shower bathroom, a pantry area and 2 × 1.5 ton split ACs.",
+      fitLabel: "For crews of 8–12",
+      facts: { size: ["Dimensions"], capacity: ["Capacity"], fittings: ["Bathroom", "Kitchen", "AC"] },
     },
     alternatives: [
       {
@@ -137,6 +142,7 @@ export const SELECTOR_USES: SelectorUse[] = [
     recommended: {
       productId: "48", // Portable Shop Cabin — 10 ft × 10 ft
       note: "A 10 ft × 10 ft (100 sq ft) shop cabin with a glazed display front, a lockable entrance door and LED lights. Shelves, a sales counter and AC are not in the price.",
+      fitLabel: "For a compact retail shop", // owner, 2026-12-23
       facts: { size: ["Size"], area: ["Floor Area"], fittings: ["Front", "Electricals", "Flooring"] },
     },
     alternatives: [
@@ -148,6 +154,7 @@ export const SELECTOR_USES: SelectorUse[] = [
       {
         productId: "47", // Container Cafe and Restaurant
         note: "Built to order from 10 ft, 20 ft or 40 ft containers as a takeaway kiosk, a dine-in café or a restaurant with a full kitchen, planned around your menu.",
+        fitLabel: "For food service", // owner, 2026-12-23
         facts: { size: ["Sizes"], area: ["Approx. Footprint"], layout: ["Formats"], fittings: ["Kitchen Planning", "Container Options"] },
       },
     ],
@@ -206,6 +213,7 @@ export interface SelectorModel {
 export interface ResolvedPick {
   model: SelectorModel;
   note: string;
+  fitLabel?: string;
 }
 
 export interface ResolvedUse {
@@ -276,7 +284,10 @@ export function resolveSelectorUses(
   for (const use of uses) {
     const pick = (p: SelectorPick): ResolvedPick | undefined => {
       const product = findProduct(p.productId);
-      return product ? { model: resolveModel(product, p.facts, lookups), note: p.note } : undefined;
+      if (!product) return undefined;
+      const resolved: ResolvedPick = { model: resolveModel(product, p.facts, lookups), note: p.note };
+      if (p.fitLabel) resolved.fitLabel = p.fitLabel;
+      return resolved;
     };
     const recommended = pick(use.recommended);
     if (!recommended) continue;

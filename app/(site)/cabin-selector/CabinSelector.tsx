@@ -73,7 +73,7 @@ function ModelCard({
   onToggle: (model: SelectorModel) => void;
   priority: boolean;
 }) {
-  const { model, note } = pick;
+  const { model, note, fitLabel } = pick;
   const titleId = useId();
   const quick = (["size", "area", "capacity"] as const).filter((k) => model.facts[k]);
   return (
@@ -106,6 +106,7 @@ function ModelCard({
         <h3 id={titleId} className={cn("font-display text-lg font-bold leading-snug text-foreground", wrap)}>
           {model.name}
         </h3>
+        {fitLabel && <p className="mt-1 text-sm font-semibold text-accent">{fitLabel}</p>}
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{note}</p>
         {quick.length > 0 && (
           <dl className="mt-4 space-y-2 text-sm">

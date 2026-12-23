@@ -128,11 +128,11 @@ describe("cabin selector — every model is a real, linkable catalogue product",
     }
   });
 
-  it("writes no number in a note that the product's own record does not state", () => {
+  it("writes no number in a note or card label that the product's own record does not state", () => {
     for (const { pick } of allPicks) {
       const p = byId(pick.productId);
       const have = numbersIn(recordText(p));
-      const missing = [...numbersIn(pick.note)].filter((n) => !have.has(n));
+      const missing = [...numbersIn(`${pick.note} ${pick.fitLabel ?? ""}`)].filter((n) => !have.has(n));
       expect({ id: p.id, missing }).toEqual({ id: p.id, missing: [] });
     }
   });
@@ -164,6 +164,35 @@ describe("cabin selector — every model is a real, linkable catalogue product",
       }
     }
   });
+
+  it("shows the owner's card labels on exactly three cards (2026-12-23)", () => {
+    const labelled = allPicks.filter(({ pick }) => pick.fitLabel).map(({ use, pick }) => ({ use, id: pick.productId, label: pick.fitLabel }));
+    expect(labelled).toEqual([
+      { use: "accommodation", id: "7", label: "For crews of 8–12" },
+      { use: "shops", id: "48", label: "For a compact retail shop" },
+      { use: "shops", id: "47", label: "For food service" },
+    ]);
+    const resolved = resolveSelectorUses((id) => products.find((p) => p.id === id), lookups);
+    const shown = resolved.flatMap((u) => [u.recommended, ...u.alternatives]).filter((p) => p.fitLabel);
+    expect(shown.map((p) => [p.model.id, p.fitLabel])).toEqual([
+      ["7", "For crews of 8–12"],
+      ["48", "For a compact retail shop"],
+      ["47", "For food service"],
+    ]);
+  });
+
+  it("leaves the bunkhouse's bunk count on its product page", () => {
+    const config = allPicks.find(({ pick }) => pick.productId === "7")!.pick;
+    const configured = [config.note, config.fitLabel ?? "", ...Object.values(config.facts).flat()];
+    // "bunk" or "bunks" as a word (the product type "bunkhouse" is fine).
+    expect(configured.filter((t) => /\bbunks?\b/i.test(t))).toEqual([]);
+    const card = resolveSelectorUses((id) => products.find((p) => p.id === id), lookups).find((u) => u.id === "accommodation")!
+      .recommended;
+    const values = Object.values(card.model.facts).flatMap((f) => f?.parts.map((x) => `${x.label ?? ""} ${x.value}`) ?? []);
+    expect(values.filter((v) => /\bbunks?\b/i.test(v))).toEqual([]);
+    // The product page itself still has its Bunks row (this page never edits product records).
+    expect(Boolean(specValue(byId("7"), "Bunks"))).toBe(true);
+  });
 });
 
 describe("cabin selector — no price, no purchase path, no product schema", () => {
@@ -171,7 +200,11 @@ describe("cabin selector — no price, no purchase path, no product schema", () 
     const texts = [
       CABIN_SELECTOR_TITLE,
       CABIN_SELECTOR_DESCRIPTION,
-      ...SELECTOR_USES.flatMap((u) => [u.label, u.summary, ...[u.recommended, ...u.alternatives].map((p) => p.note)]),
+      ...SELECTOR_USES.flatMap((u) => [
+        u.label,
+        u.summary,
+        ...[u.recommended, ...u.alternatives].flatMap((p) => [p.note, p.fitLabel ?? ""]),
+      ]),
     ];
     for (const t of texts) expect({ t, rupee: /₹|\bRs\.?\s?\d|\bINR\b|lakh/i.test(t) }).toEqual({ t, rupee: false });
     for (const [name, src] of [["page.tsx", pageSource], ["CabinSelector.tsx", componentSource]] as const) {
