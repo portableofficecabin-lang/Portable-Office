@@ -1,18 +1,17 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { isPurchasable } from "@/data/productCommerce";
 import { getProductById, getProductDetailPath, type Product } from "@/data/products";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
-import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
 
 /**
  * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61, POC-RRC-2010): the owner's page copy,
  * 2026-12-18, below the gallery.
  *
  * The introduction is the product description, the specifications table is the product's own
- * specifications (rendered by the page template above this component), and the ex-works price is also in
- * the price box beside the gallery (quoteOnlyPackagePrices.ts). This component holds the rest of the
+ * specifications (rendered by the page template above this component), and the price is also in the buy
+ * box beside the gallery (productCommerce.ts). This component holds the rest of the
  * owner's copy, in the owner's order: the size table row, "Layout and included fit-out" with its four
  * parts, "Where it fits", "Delivery and site quotation" with the "Request a Site Quote" button, and the
  * five FAQs. The copy's "Gallery and publishing notes", search focus and internal pricing are
@@ -26,9 +25,12 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * Farm Stay Cottage (id 59), each built on its own branch. A link appears only while that listing is in
  * the catalogue, under its current name, so the page never names a listing it cannot link to.
  *
- * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
- * the cabin is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
- * published. src/data/resortReceptionCabin.test.ts guards it.
+ * SOLD ONLINE (20 × 10 ft Merchant batch, owner brief 2026-12-23; enquiry-only before). The price is read
+ * from the commerce record (fixedPriceText: the buy box, cart, checkout, JSON-LD and feed figure), never
+ * typed here, and only the GST-inclusive figure is published. The delivery paragraph states the shared
+ * online buying terms (ONLINE_CABIN_BUYING_TERMS), so this page cannot promise other terms than checkout;
+ * "Request a Site Quote" stays for layout changes and options. src/data/resortReceptionCabin.test.ts guards
+ * it.
  */
 const ID = "61";
 const SKU = "POC-RRC-2010";
@@ -40,7 +42,7 @@ const SIZE_ROW = {
   seating: "Two guests",
 } as const;
 
-const PRICE_HEADING = `Base price incl. ${GST_PERCENT_LABEL} GST`;
+const PRICE_HEADING = `Price incl. ${GST_PERCENT_LABEL} GST`;
 
 /** The owner's four parts under "Layout and included fit-out", matched to the pictures (owner, 2026-12-18). */
 const LAYOUT: readonly { title: string; text: string }[] = [
@@ -105,18 +107,18 @@ const SUBHEADING = "text-xl font-display font-semibold text-foreground mb-3";
 const STRONG = "font-semibold text-foreground";
 
 export const ResortReceptionCabinContent = () => {
-  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID));
+  const price = fixedPriceText(ID);
   const related = relatedGuestUnits();
   return (
     <div className="space-y-16">
       <section id="size-and-base-price" aria-labelledby="size-and-base-price-heading">
         <h2 id="size-and-base-price-heading" className={HEADING}>
-          Size and base price
+          Size and price
         </h2>
         {/* On phones the row stacks as size, footprint, seating and price, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Resort Reception Cabin: size, gross footprint, guest seating and base price</caption>
+            <caption className="sr-only">The Resort Reception Cabin: size, gross footprint, guest seating and price</caption>
             <thead className="hidden sm:table-header-group">
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Size</th>
@@ -141,7 +143,7 @@ export const ResortReceptionCabinContent = () => {
                 <td className="block mt-1 text-foreground sm:table-cell sm:mt-0 sm:py-4 sm:pl-4 sm:align-top sm:text-right sm:whitespace-nowrap">
                   <span className="sm:hidden text-muted-foreground">{`${PRICE_HEADING}: `}</span>
                   {price ? (
-                    <strong className={STRONG} data-listed-price={SKU}>{packagePriceInclGst(price)}</strong>
+                    <strong className={STRONG} data-listed-price={SKU}>{price}</strong>
                   ) : (
                     "On quotation"
                   )}
@@ -192,11 +194,11 @@ export const ResortReceptionCabinContent = () => {
         </h2>
         <div className="space-y-4 text-muted-foreground">
           <p>
-            The displayed base price covers the fitted cabin listed above,{" "}
-            <strong className={STRONG}>ex-works from our Bangalore yard</strong>. Transport, crane placement and plinth work are quoted separately for your location. Delivery can be coordinated with your guest units if they are ordered together.
+            The price covers the fitted cabin listed above. Plinth work is not part of the price. Delivery can be coordinated with your guest units if they are ordered together.
           </p>
+          <p data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
           <p>
-            Share your <strong className={STRONG}>delivery PIN code, proposed cabin position and guest arrival direction</strong>. We’ll confirm the layout, vehicle access, placement and utility connection points in your written quotation. The indicative fabrication period is <strong className={STRONG}>3–4 weeks</strong>, subject to the agreed fit-out and production schedule.
+            For a different layout or options, share your <strong className={STRONG}>delivery PIN code, proposed cabin position and guest arrival direction</strong>. We’ll confirm the layout, vehicle access, placement and utility connection points in your written quotation.
           </p>
         </div>
         <Link

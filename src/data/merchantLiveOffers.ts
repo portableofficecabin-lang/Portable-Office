@@ -41,6 +41,21 @@ export const MERCHANT_LIVE_SKUS: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * THE NEW OFFERS THIS RELEASE ADDS TO THE FEED, beside the 27 above (owner brief 2026-12-23: the next Merchant
+ * batch, standard 20 × 10 ft cabins on the site's existing PIN-zone freight). They are NOT in the frozen list:
+ * their cards render by the rule for orderable cards (each is in stock, so the badge, price, Details, Buy Now
+ * and Add to Cart show either way), and nothing about the 27 or the Container Office card depends on them.
+ * merchantLiveOffers.test.ts checks that the feed is exactly the 27 plus these, so no other offer can join.
+ */
+export const MERCHANT_BATCH_SKUS: ReadonlySet<string> = new Set([
+  "POC-CMR-2010",
+  "POC-FAR-2010",
+  "POC-SLN-2010",
+  "POC-RRC-2010",
+  "POC-ECR-2010",
+]);
+
+/**
  * Is this listing card the storefront card of a live Merchant offer? Such a card must render and behave
  * exactly as before any card update.
  *
