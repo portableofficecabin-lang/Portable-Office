@@ -47,15 +47,21 @@ describe("the related-products rows of the new Merchant pages (pinned)", () => {
     }
   });
 
-  it("keeps the rows when a new Portable Cabins listing is appended, where the rotation rule alone would move two", () => {
-    const appended: Product = { ...getProductById("61")!, id: "999", sku: "POC-TEST-999", slug: "test-listing-999", name: "Test listing" };
-    const later = [...products, appended];
+  it("keeps the rows when a new Portable Cabins listing is added after them, where the rotation rule alone would move two", () => {
+    const added: Product = { ...getProductById("61")!, id: "999", sku: "POC-TEST-999", slug: "test-listing-999", name: "Test listing" };
+    // Placed directly after id 64, so the check holds however many listings follow 64 in the catalogue.
+    const at = products.findIndex((p) => p.id === "64") + 1;
+    const later = [...products.slice(0, at), added, ...products.slice(at)];
     for (const id of BATCH_IDS) {
       expect({ id, row: pinnedRelatedProducts(id, later)!.map((p) => p.id) }).toEqual({ id, row: [...PINNED_RELATED_RAILS[id]] });
     }
-    // Without the pins, the two pages at the end of the category would show the new listing.
-    expect(rotationRow(later, "61")).toEqual(["64", "999", "1"]);
-    expect(rotationRow(later, "64")).toEqual(["999", "1", "7"]);
+    // Without the pins, the two pages at the end of the category would show the new listing and lose a
+    // pinned product. Asserted without hard-coding the rest of the category, which other listings change.
+    for (const id of ["61", "64"]) {
+      const plain = rotationRow(later, id);
+      expect({ id, showsNewListing: plain.includes("999") }).toEqual({ id, showsNewListing: true });
+      expect(plain).not.toEqual([...PINNED_RELATED_RAILS[id]]);
+    }
   });
 
   it("drops a pinned product that leaves the catalogue, so the template fills the row from its cross-sell list", () => {
