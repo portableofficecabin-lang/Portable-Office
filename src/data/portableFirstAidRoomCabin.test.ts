@@ -14,12 +14,8 @@ import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
-import { quoteOnlyPackagePrice, skusWithQuoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { packagePriceInclGst, packagePriceLine, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
-import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "./productBuyingFacts";
-import { MERCHANT_BATCH_SKUS } from "./merchantLiveOffers";
-import { DELIVERY_WORKING_DAYS } from "./shippingZones";
-import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 import { sellPrice } from "@/lib/pricing/gst";
 import {
   PORTABLE_FIRST_AID_DELIVERY,
@@ -28,7 +24,6 @@ import {
   PORTABLE_FIRST_AID_SIZE_ROWS,
   PORTABLE_FIRST_AID_WHERE_IT_FITS,
 } from "@/components/products/PortableFirstAidRoomCabinContent";
-import { feedItem, feedShipping } from "../test/merchantFeedItem";
 
 /**
  * Portable First Aid Room Cabin, 20 × 10 ft (id 67, POC-FAR-2010): the owner's page copy and images,
@@ -52,11 +47,6 @@ import { feedItem, feedShipping } from "../test/merchantFeedItem";
  *     while the split-AC outdoor unit and the entrance steps come off it.
  * Only the GST-inclusive price is published: the tax breakdown and the two benchmarks in the copy's
  * internal pricing note stay off the page.
- *
- * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23: the standard 20 × 10 ft cabins use
- * the site's existing PIN-zone freight): the display-only ₹3,68,160 became the commerce price, so the page,
- * buy box, cart, checkout, Razorpay order, JSON-LD and feed carry the one figure, and the page states the
- * shared buying terms (dispatch window, transport by PIN zone, optional installation for unloading).
  */
 
 const ID = "67";
@@ -101,7 +91,7 @@ const view = read("src/views/ProductDetailServer.tsx");
 /** The component's own source, without its doc comments. */
 const ownSource = content.replace(/\/\*[\s\S]*?\*\//g, "");
 
-describe("Portable First Aid Room Cabin (POC-FAR-2010): a listing sold online", () => {
+describe("Portable First Aid Room Cabin (POC-FAR-2010): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the portable cabins", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
@@ -122,36 +112,25 @@ describe("Portable First Aid Room Cabin (POC-FAR-2010): a listing sold online", 
     }
   });
 
-  it("is sold online at ₹3,68,160 and enters the Merchant feed at that price, in stock, with the standard cabin shipping", async () => {
+  it("cannot be bought online and never enters the Merchant feed", async () => {
     const c = getCommerce(ID)!;
-    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice, inStock: c.inStock }).toEqual({
+    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({
       sku: SKU,
-      kind: "product",
-      priceConfirmed: true,
-      basePrice: 312_000,
-      inStock: true,
+      kind: "custom",
+      priceConfirmed: false,
+      basePrice: 0,
     });
     expect(c.showIndicativePrice).toBeUndefined();
-    expect(c.compareAtBasePrice).toBeUndefined();
-    expect(c.priceBasis).toBeUndefined();
-    expect(isPurchasable(ID)).toBe(true);
-    expect(isOutrightSale(ID)).toBe(true);
-    expect(feedEligible().filter((x) => x.id === ID || x.sku === SKU)).toHaveLength(1);
-    expect(MERCHANT_BATCH_SKUS.has(SKU)).toBe(true);
-    // No legacy catalogue price: the one figure is the commerce record's.
+    expect(isPurchasable(ID)).toBe(false);
+    expect(isOutrightSale(ID)).toBe(false);
+    expect(feedEligible().some((x) => x.id === ID || x.sku === SKU)).toBe(false);
+    // No legacy catalogue price either: the one figure on the page comes from quoteOnlyPackagePrices.ts.
     expect(product.price).toBeUndefined();
     expect(product.priceLabel).toBeUndefined();
     const xml = await merchantFeedGET().text();
-    const item = feedItem(xml, SKU);
-    expect(item.price).toBe("368160.00 INR");
-    expect(item.availability).toBe("in_stock");
-    expect(item.title).toBe(TITLE);
-    expect(item.link).toBe(`https://portableofficecabin.com/products/${SLUG}`);
-    expect(item.imageLink).toBe(`https://portableofficecabin.com${GALLERY[0]}`);
-    expect(item.handling).toEqual({ min: "7", max: "10" });
-    // The same zone freight as every 20 × 10 ft cabin already fed (the Executive Portable Cabin, POC-PC-20EX).
-    expect(feedShipping(xml, SKU)).toEqual(feedShipping(xml, "POC-PC-20EX"));
-    expect(feedShipping(xml, SKU).length).toBeGreaterThan(0);
+    expect(xml).not.toContain(SKU);
+    expect(xml).not.toContain(SLUG);
+    expect(xml).not.toMatch(/first aid room cabin|medical room/i);
   });
 
   it("uses the owner's H1 and meta title, the meta description matched to the pictures, and the introduction as its description", () => {
@@ -164,16 +143,10 @@ describe("Portable First Aid Room Cabin (POC-FAR-2010): a listing sold online", 
     expect(c.feedTitle).toBe(seo.title);
     expect(seo.title).toBe(TITLE);
     expect(seo.title.length).toBeLessThanOrEqual(65);
-    // The owner's meta description, now the Product JSON-LD description (the Offer carries the price).
     expect(seo.description).toBe(
-      "20 × 10 ft portable first aid room with an examination bed, hand-wash basin, lockable medicine cabinet and attendant’s desk.",
+      "20 × 10 ft portable first aid room with an examination bed, hand-wash basin, lockable medicine cabinet and attendant’s desk. ₹3,68,160 incl. GST.",
     );
     expect([...seo.description].length).toBeLessThanOrEqual(160);
-    // The page's meta description is built from the commerce record, like every product sold online.
-    const meta = buildProductPageMetadata(product, getProductDetailPath(product));
-    expect(meta.description).toContain("₹3,68,160 (incl. GST)");
-    expect(meta.description).toContain(`Delivery ${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days.`);
-    expect([...String(meta.description)].length).toBeLessThanOrEqual(160);
     expect(product.description).toBe(INTRO);
   });
 
@@ -204,21 +177,14 @@ describe("Portable First Aid Room Cabin (POC-FAR-2010): a listing sold online", 
     }
   });
 
-  it("states the shared delivery terms of a cabin sold online: the delivery window, transport by PIN zone and the optional installation", () => {
+  it("makes no fixed delivery promise: the quotation confirms delivery, and the sheet-steel grade row is withheld", () => {
     const c = getCommerce(ID)!;
-    expect(c.deliveryDays).toBe(`${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days`);
+    expect(c.deliveryDays).toBe("Confirmed in your written quotation");
     expect(c.size).toBe("20 × 10 ft (200 sq ft)");
-    // kind "product": the template shows its delivery line and the shipping-terms modal, as for every cabin sold online.
-    expect(c.kind).not.toBe("custom");
+    // kind "custom" hides the "Pan-India Delivery · Dispatch …" line, the shipping-terms modal and the Steel Grade row.
     expect(view).toContain('const isBuiltToBrief = commerce?.kind === "custom";');
     expect(read("src/components/products/ProductActions.tsx")).toContain('getCommerce(product.id)?.kind !== "custom"');
-    expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
     expect(quoteOnlyDeliveryNote(SKU, false)).toBeUndefined();
-    // The page's own paragraph: the shared terms, with no ₹ figure typed (checkout shows the PIN code's charge).
-    expect(ONLINE_CABIN_BUYING_TERMS).toBe(
-      "Buy it online: the cabin is dispatched within 7–10 working days of your order, plus transit to your PIN code. Free delivery to PIN codes beginning 560, 562, 563 or 635. Other PIN codes: transport is charged by delivery zone and shown at checkout before you pay. Unloading is not part of the transport charge: add the optional on-site installation & positioning at checkout, which includes a crane or hydra for a standard single-unit placement, or arrange unloading at your site.",
-    );
-    expect(content).toContain("{ONLINE_CABIN_BUYING_TERMS}");
     const chips = getKeySpecs(c);
     expect(chips.find((s) => s.label === "Range")?.value).toBe("Portable Cabins");
     // Short words only in the Best For chip (it breaks a long word mid-word on a 320 px phone).
@@ -236,51 +202,56 @@ describe("Portable First Aid Room Cabin (POC-FAR-2010): a listing sold online", 
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       JSON.stringify(getProductSEO(ID, product.name)),
       JSON.stringify({ size: c.size, material: c.material, bestFor: c.bestFor, note: c.note }),
+      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
       ownSource,
     ].join(" ");
     expect(own).not.toMatch(/\b(certif\w*|warrant\w*|guarantee\w*|lifespan|life span|service life)\b/i);
     // The copy leaves statutory suitability to the customer's safety officer: no compliance or medical-grade claim.
     expect(own).not.toMatch(/\b(complian\w*|complies|compliant|statutory|approved by|hospital[- ]grade|sterile|infection[- ]proof)\b/i);
     expect(own).not.toMatch(/factories act|bocw|\bNABH\b/i);
+    // Standards in capitals only: the copy's "period is 3–4 weeks" is not an Indian Standard.
     expect(own).not.toMatch(/\b(BIS|NBC|ISO|IS \d+)\b/);
     expect(own).not.toMatch(/saman|competitor|benchmark|images\.openai/i);
-    // Free delivery is stated only by the shared terms, for the free PIN codes checkout charges nothing for.
     expect(own).not.toMatch(/free (delivery|shipping|transport)|pan-india/i);
-    // Sold online, the price is no longer ex-works from a named yard, and no fabrication period competes with
-    // the shared dispatch window.
-    expect(own).not.toMatch(/Bengaluru|Bangalore|ex-works|3–4 weeks|indicative fabrication/i);
+    // The one place named is the owner's own yard, in the copy's price sentence (price box and delivery section).
+    expect(own.match(/Bengaluru|Bangalore/g)).toEqual(["Bangalore", "Bangalore"]);
   });
 });
 
-describe("Portable First Aid Room Cabin: the price (sold online)", () => {
-  it("shows ONE GST-inclusive price, ₹3,68,160, the figure the page showed while enquiry-only", () => {
-    const c = getCommerce(ID)!;
-    expect(c.basePrice).toBe(312_000);
-    expect(sellPrice(c.basePrice)).toBe(368_160);
-    expect(fixedPriceText(ID)).toBe("₹3,68,160");
+describe("Portable First Aid Room Cabin: the base price (display only)", () => {
+  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
+
+  it("shows ONE GST-inclusive price, ₹3,68,160", () => {
+    expect(price).toBeDefined();
+    expect(price.basePrice).toBe(312_000);
+    expect(sellPrice(price.basePrice)).toBe(368_160);
+    expect(packagePriceInclGst(price)).toBe("₹3,68,160");
+    expect(packagePriceLine(price)).toBe("Base price · ₹3,68,160 including 18% GST");
   });
 
-  it("states what the price covers and what is not part of it, in the copy's words matched to the pictures", () => {
-    expect(PORTABLE_FIRST_AID_DELIVERY.delivery).toBe(
-      "The price covers the fitted cabin, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, outdoor light above the entrance, green cross on the door, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional. Plinth work and external utility connections are not part of the price.",
+  it("states what the price covers and what is quoted separately, in the copy's words matched to the pictures", () => {
+    expect(price.covers).toBe(
+      "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, outdoor light above the entrance, green cross on the door, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional.",
     );
-    expect(PORTABLE_FIRST_AID_DELIVERY.delivery).not.toMatch(/proposed|ex-works|quoted for your location/i);
+    expect(price.quotedSeparately).toBe(
+      "Transport, crane placement, plinth work and external utility connections are quoted for your location.",
+    );
+    // The price box and the delivery section say the same thing.
+    expect(PORTABLE_FIRST_AID_DELIVERY.delivery).toBe(`${price.covers} ${price.quotedSeparately}`);
+    expect(JSON.stringify(price)).not.toMatch(/proposed/i);
   });
 
-  it("is no longer a display-only price, and never a price option or layout", () => {
-    expect(skusWithQuoteOnlyPackagePrice()).not.toContain(SKU);
-    expect(quoteOnlyPackagePrice(SKU, false)).toBeUndefined();
+  it("is shown only while the cabin is not sold online, and never also as price options or layouts", () => {
     expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
     expect(skusWithQuoteOnlyPriceOptions()).not.toContain(SKU);
     expect(quoteOnlyPriceOptions(SKU, false)).toBeUndefined();
     expect(quoteOnlyLayoutPrices(SKU, false)).toBeUndefined();
   });
 
-  it("renders in the size table from the commerce record, beside the template's buy box, and is typed nowhere in the copy", () => {
-    expect(content.match(/fixedPriceText\(ID\)/g)).toHaveLength(1);
-    expect(content).toContain("{price}");
-    expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh|formatINR|sellPrice|quoteOnlyPackagePrice/i);
-    // The buy path is the template's (ProductActions: Buy Now and Add to Cart), not a second one in the copy.
+  it("renders in the price box and the size table with no buy path, and is typed nowhere in the copy", () => {
+    expect(view).toContain("<QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />");
+    expect(content.match(/packagePriceInclGst\(price\)/g)).toHaveLength(1);
+    expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh|formatINR|sellPrice/i);
     expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA/);
   });
 
@@ -303,6 +274,9 @@ describe("Portable First Aid Room Cabin: the price (sold online)", () => {
       product: JSON.stringify(product),
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
+      price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
+      priceRecordComment:
+        read("src/data/quoteOnlyPackagePrices.ts").split('"POC-FAR-2010"')[0].split("Portable First Aid Room Cabin (id 67)")[1] ?? "",
       commerceRecordComment:
         read("src/data/productCommerce.ts").split('id: "67", sku: "POC-FAR-2010"')[0].split("PORTABLE FIRST AID ROOM CABIN")[1] ?? "",
       productRecordComment: read("src/data/products.ts").split('id: "67",')[0].split("PORTABLE FIRST AID ROOM CABIN")[1] ?? "",
@@ -313,6 +287,7 @@ describe("Portable First Aid Room Cabin: the price (sold online)", () => {
           .filter((line) => /first aid room cabin \(id 67|portable-first-aid-room-cabin|first aid/i.test(line))
           .join("\n"),
     };
+    expect(sources.priceRecordComment.length).toBeGreaterThan(100);
     expect(sources.commerceRecordComment.length).toBeGreaterThan(100);
     expect(sources.productRecordComment.length).toBeGreaterThan(100);
     expect(sources.seoRecordComment.length).toBeGreaterThan(100);
@@ -328,7 +303,7 @@ describe("Portable First Aid Room Cabin: the price (sold online)", () => {
 describe("Portable First Aid Room Cabin: the owner's copy below the gallery", () => {
   it("keeps the owner's sections in order, with one quote button to the contact page", () => {
     const headings = [
-      "Size and price",
+      "Size and base price",
       "Layout and included fit-out",
       "Where it fits",
       "Delivery and site quotation",
@@ -379,7 +354,7 @@ describe("Portable First Aid Room Cabin: the owner's copy below the gallery", ()
       ownSource,
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       `${seo.title} ${seo.h1} ${seo.description}`,
-      PORTABLE_FIRST_AID_DELIVERY.delivery,
+      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
       getProductGalleryNote(SLUG) ?? "",
       ...GALLERY.map((src) => getImageAltText(src) ?? ""),
     ].join(" ");
@@ -398,10 +373,8 @@ describe("Portable First Aid Room Cabin: the owner's copy below the gallery", ()
     expect(PORTABLE_FIRST_AID_WHERE_IT_FITS).toEqual([
       "Use it as a first aid room at a construction site, factory, warehouse, quarry or plantation, or as a sick room at a school, hostel or event venue. Share the workforce or visitor headcount and how the room will be staffed so the layout and equipment list can be planned for your site.",
     ]);
-    // The copy's site-quote paragraph, now for layout changes and options; its fabrication period gave way to
-    // the shared dispatch window (ONLINE_CABIN_BUYING_TERMS).
     expect(PORTABLE_FIRST_AID_DELIVERY.siteQuote).toBe(
-      "For a different layout or options, share your delivery PIN code, expected headcount, proposed cabin location and available utility connections. We’ll provide a layout showing the bed, basin and storage, along with a fittings list for your safety team.",
+      "Share your delivery PIN code, expected headcount, proposed cabin location and available utility connections. We’ll provide a layout showing the bed, basin and storage, along with a fittings list for your safety team. The indicative fabrication period is 3–4 weeks, subject to the agreed fit-out and production schedule.",
     );
     // The specification table, row for row (the size table's three rows, then the copy's eight).
     expect(product.specifications.map((s) => s.label)).toEqual([
@@ -464,7 +437,7 @@ describe("Portable First Aid Room Cabin: images", () => {
     const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value ?? "";
     expect(spec("Electrical")).toContain("an outdoor light above the entrance");
     expect(spec("Door and Windows")).toContain("a green first aid cross");
-    expect(PORTABLE_FIRST_AID_DELIVERY.delivery).toContain("outdoor light above the entrance, green cross on the door");
+    expect(quoteOnlyPackagePrice(SKU, false)?.covers).toContain("outdoor light above the entrance, green cross on the door");
     // Still out of the price, and still named by the gallery note: the split AC and the steps.
     expect(getProductGalleryNote(SLUG)).toMatch(/split AC unit, entrance steps/);
   });
@@ -527,7 +500,7 @@ describe("Portable First Aid Room Cabin: images", () => {
 });
 
 describe("Portable First Aid Room Cabin: the portable cabin range card", () => {
-  it("joins Office & Site (the copy's listing) at its online price, linking to its own page", () => {
+  it("joins Office & Site (the copy's listing) with no online price, linking to its own page", () => {
     expect(rangeGroupOf(product)).toBe("office-site");
     const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
     expect(card).toBeDefined();
@@ -535,7 +508,7 @@ describe("Portable First Aid Room Cabin: the portable cabin range card", () => {
       name: NAME,
       size: "20 × 10 ft (200 sq ft)",
       construction: "Mild-steel frame with 50 mm PUF sandwich panels",
-      price: 368_160,
+      price: null,
       href: `/products/${SLUG}`,
     });
     expect(card.confirmConfiguration).toBe(false);

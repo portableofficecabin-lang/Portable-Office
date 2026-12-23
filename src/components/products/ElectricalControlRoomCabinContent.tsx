@@ -2,15 +2,16 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { isPurchasable } from "@/data/productCommerce";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
-import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
+import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
  * Electrical Control Room Cabin, 20 × 10 ft (id 64, POC-ECR-2010): the owner's page copy, 2026-12-19,
  * below the gallery.
  *
- * The introduction is the product description (beside the gallery), the price is also in the buy box
- * there (productCommerce.ts), and every row of the specification table is in the page's
+ * The introduction is the product description (beside the gallery), the base price is also in the price
+ * box there (quoteOnlyPackagePrices.ts), and every row of the specification table is in the page's
  * Specifications table (products.ts), which the page template renders above this component. This
  * component holds the rest of the owner's copy, in the owner's order: "Size and base price" (the size
  * table), "Layout and included fit-out", "Delivery and site quotation" with the "Request a Site Quote"
@@ -26,13 +27,10 @@ import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingF
  * ventilation is the one louvred vent. The trench question in the FAQs now asks whether a trench can be
  * added, with the copy's own answer, and the trench joins the copy's list of options.
  *
- * SOLD ONLINE (20 × 10 ft Merchant batch, owner brief 2026-12-23; enquiry-only before). The price is read
- * from the commerce record (fixedPriceText: the buy box, cart, checkout, JSON-LD and feed figure), never
- * typed here, and only the GST-inclusive figure is published. The delivery paragraph states the shared
- * online buying terms (ONLINE_CABIN_BUYING_TERMS), so this page cannot promise other terms than checkout;
- * "Request a Site Quote" stays for layout changes and options. The copy's gallery and publishing notes and
- * its internal pricing are instructions, not page copy. src/data/electricalControlRoomCabin.test.ts guards
- * it.
+ * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
+ * the cabin is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
+ * published. The copy's gallery and publishing notes and its internal pricing are instructions, not page
+ * copy. src/data/electricalControlRoomCabin.test.ts guards it.
  */
 const ID = "64";
 const SKU = "POC-ECR-2010";
@@ -61,12 +59,11 @@ const LAYOUT: readonly { lead: string; text: string }[] = [
   },
 ];
 
-/** "Delivery and site quotation": what the price covers, then (after the online buying terms) the paragraph
- *  before the quote button, for layout changes and options. */
+/** "Delivery and site quotation": the paragraph before the quote button, and the one after it. */
 const DELIVERY =
-  "The price covers the cabin, earthing studs, ventilation and listed fit-out. Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Plinth work is not part of the price.";
+  "The displayed base price covers the cabin, earthing studs, ventilation and listed fit-out **ex-works from our Bangalore yard**. Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Transport, crane placement and plinth work are quoted separately.";
 const SITE_QUOTE =
-  "For a different layout or options, send your panel schedule with the **number of panels, their widths and depths, the cable-entry side and the delivery PIN code**. We’ll confirm the cable entry, doors and operating aisle on the layout before fabrication.";
+  "Send your panel schedule with the **number of panels, their widths and depths, the cable-entry side and the delivery PIN code**. We’ll confirm the cable entry, doors and operating aisle on the layout before fabrication. The indicative fabrication period is **3–4 weeks**, subject to the agreed specification and production schedule.";
 
 /** The owner's FAQs, in order. The first, third and fourth are matched to the pictures (owner, 2026-12-19). */
 const FAQS: readonly { q: string; a: string }[] = [
@@ -116,22 +113,22 @@ function Emphasis({ text }: { text: string }) {
 }
 
 export const ElectricalControlRoomCabinContent = () => {
-  const price = fixedPriceText(ID);
+  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID));
   return (
     <div className="space-y-16">
       <section id="size-and-base-price" aria-labelledby="size-and-base-price-heading">
         <h2 id="size-and-base-price-heading" className={HEADING}>
-          Size and price
+          Size and base price
         </h2>
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Electrical Control Room Cabin’s size, footprint and price</caption>
+            <caption className="sr-only">The Electrical Control Room Cabin’s size, footprint and base price</caption>
             <thead>
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-3 font-semibold text-foreground">External size</th>
                 <th scope="col" className="py-3 px-3 text-right font-semibold text-foreground">Gross footprint</th>
                 <th scope="col" className="py-3 pl-3 text-right font-semibold text-foreground">
-                  Price incl. {GST_PERCENT_LABEL} GST
+                  Base price incl. {GST_PERCENT_LABEL} GST
                 </th>
               </tr>
             </thead>
@@ -140,7 +137,7 @@ export const ElectricalControlRoomCabinContent = () => {
                 <th scope="row" className={`py-3 pr-3 whitespace-nowrap ${STRONG}`}>{SIZE.externalSize}</th>
                 <td className={`py-3 px-3 text-right whitespace-nowrap ${STRONG}`}>{SIZE.grossFootprint}</td>
                 <td className={`py-3 pl-3 text-right whitespace-nowrap ${STRONG}`} data-listed-price={SKU}>
-                  {price ?? "Price on quotation"}
+                  {price ? packagePriceInclGst(price) : "Price on quotation"}
                 </td>
               </tr>
             </tbody>
@@ -169,7 +166,6 @@ export const ElectricalControlRoomCabinContent = () => {
           <p>
             <Emphasis text={DELIVERY} />
           </p>
-          <p data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
           <p>
             <Emphasis text={SITE_QUOTE} />
           </p>

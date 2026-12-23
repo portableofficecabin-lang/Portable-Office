@@ -14,14 +14,9 @@ import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
-import { quoteOnlyPackagePrice, skusWithQuoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { packagePriceInclGst, packagePriceLine, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
-import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "./productBuyingFacts";
-import { MERCHANT_BATCH_SKUS } from "./merchantLiveOffers";
-import { DELIVERY_WORKING_DAYS } from "./shippingZones";
-import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 import { sellPrice } from "@/lib/pricing/gst";
-import { feedItem, feedShipping } from "../test/merchantFeedItem";
 import {
   ELECTRICAL_CONTROL_ROOM_DELIVERY,
   ELECTRICAL_CONTROL_ROOM_FAQS,
@@ -46,11 +41,6 @@ import {
  *   - owner, 2026-12-19, "Add the included-items note": the panels and split AC in the views are not part
  *     of the standard price.
  * Only the GST-inclusive price is published: the tax breakdown and the competitor benchmark stay internal.
- *
- * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23: the standard 20 × 10 ft cabins use
- * the site's existing PIN-zone freight): the display-only ₹3,50,460 became the commerce price, so the page,
- * buy box, cart, checkout, Razorpay order, JSON-LD and feed carry the one figure, and the page states the
- * shared buying terms (dispatch window, transport by PIN zone, optional installation for unloading).
  */
 
 const ID = "64";
@@ -90,7 +80,7 @@ const view = read("src/views/ProductDetailServer.tsx");
 const ownSource = content.replace(/\/\*[\s\S]*?\*\//g, "");
 const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value;
 
-describe("Electrical Control Room Cabin (POC-ECR-2010): a listing sold online", () => {
+describe("Electrical Control Room Cabin (POC-ECR-2010): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the portable cabins", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
@@ -108,36 +98,24 @@ describe("Electrical Control Room Cabin (POC-ECR-2010): a listing sold online", 
     expect(products.findIndex((p) => p.id === ID)).toBeGreaterThan(products.findIndex((p) => p.id === "62"));
   });
 
-  it("is sold online at ₹3,50,460 and enters the Merchant feed at that price, in stock, with the standard cabin shipping", async () => {
+  it("cannot be bought online and never enters the Merchant feed", async () => {
     const c = getCommerce(ID)!;
-    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice, inStock: c.inStock }).toEqual({
+    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({
       sku: SKU,
-      kind: "product",
-      priceConfirmed: true,
-      basePrice: 297_000,
-      inStock: true,
+      kind: "custom",
+      priceConfirmed: false,
+      basePrice: 0,
     });
     expect(c.showIndicativePrice).toBeUndefined();
-    expect(c.compareAtBasePrice).toBeUndefined();
-    expect(c.priceBasis).toBeUndefined();
-    expect(isPurchasable(ID)).toBe(true);
-    expect(isOutrightSale(ID)).toBe(true);
-    expect(feedEligible().filter((x) => x.id === ID || x.sku === SKU)).toHaveLength(1);
-    expect(MERCHANT_BATCH_SKUS.has(SKU)).toBe(true);
-    // No legacy catalogue price: the one figure is the commerce record's.
+    expect(isPurchasable(ID)).toBe(false);
+    expect(isOutrightSale(ID)).toBe(false);
+    expect(feedEligible().some((x) => x.id === ID || x.sku === SKU)).toBe(false);
+    // No legacy catalogue price either: the one figure on the page comes from quoteOnlyPackagePrices.ts.
     expect(product.price).toBeUndefined();
     expect(product.priceLabel).toBeUndefined();
     const xml = await merchantFeedGET().text();
-    const item = feedItem(xml, SKU);
-    expect(item.price).toBe("350460.00 INR");
-    expect(item.availability).toBe("in_stock");
-    expect(item.title).toBe(TITLE);
-    expect(item.link).toBe(`https://portableofficecabin.com/products/${SLUG}`);
-    expect(item.imageLink).toBe(`https://portableofficecabin.com${GALLERY[0]}`);
-    expect(item.handling).toEqual({ min: "7", max: "10" });
-    // The same zone freight as every 20 × 10 ft cabin already fed (the Executive Portable Cabin, POC-PC-20EX).
-    expect(feedShipping(xml, SKU)).toEqual(feedShipping(xml, "POC-PC-20EX"));
-    expect(feedShipping(xml, SKU).length).toBeGreaterThan(0);
+    expect(xml).not.toContain(SKU);
+    expect(xml).not.toContain(SLUG);
   });
 
   it("uses the owner's H1 and meta title, the meta description matched to the pictures, and the introduction as its description", () => {
@@ -150,16 +128,10 @@ describe("Electrical Control Room Cabin (POC-ECR-2010): a listing sold online", 
     expect(c.feedTitle).toBe(seo.title);
     expect(seo.title).toBe(TITLE);
     expect(seo.title.length).toBeLessThanOrEqual(65);
-    // Now the Product JSON-LD description (the Offer carries the price).
     expect(seo.description).toBe(
-      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation.",
+      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation. ₹3,50,460 incl. GST.",
     );
     expect(seo.description.length).toBeLessThanOrEqual(160);
-    // The page's meta description is built from the commerce record, like every product sold online.
-    const meta = buildProductPageMetadata(product, getProductDetailPath(product));
-    expect(meta.description).toContain("₹3,50,460 (incl. GST)");
-    expect(meta.description).toContain(`Delivery ${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days.`);
-    expect([...String(meta.description)].length).toBeLessThanOrEqual(160);
     expect(product.description).toBe(
       "This 20 × 10 ft panel-ready cabin gives LT panels, motor control centres (MCCs) and distribution boards a dedicated room. The layout brings the panel wall and equipment-entry doors together.",
     );
@@ -193,21 +165,15 @@ describe("Electrical Control Room Cabin (POC-ECR-2010): a listing sold online", 
     }
   });
 
-  it("states the shared delivery terms of a cabin sold online: the delivery window, transport by PIN zone and the optional installation", () => {
+  it("makes no fixed delivery promise: the quotation confirms delivery, and the sheet-steel grade row is withheld", () => {
     const c = getCommerce(ID)!;
-    expect(c.deliveryDays).toBe(`${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days`);
+    expect(c.deliveryDays).toBe("Confirmed in your written quotation");
     expect(c.size).toBe("20 × 10 ft (200 sq ft)");
     expect(c.material).toBe("Mild-steel frame with 50 mm PUF sandwich panels");
-    // kind "product": the template shows its delivery line and the shipping-terms modal, as for every cabin sold online.
-    expect(c.kind).not.toBe("custom");
+    // kind "custom" hides the "Pan-India Delivery · Dispatch …" line, the shipping-terms modal and the Steel Grade row.
     expect(view).toContain('const isBuiltToBrief = commerce?.kind === "custom";');
     expect(read("src/components/products/ProductActions.tsx")).toContain('getCommerce(product.id)?.kind !== "custom"');
-    expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
     expect(quoteOnlyDeliveryNote(SKU, false)).toBeUndefined();
-    // The page's own paragraph: the shared terms, with no ₹ figure typed (checkout shows the PIN code's charge).
-    expect(ONLINE_CABIN_BUYING_TERMS).toMatch(/^Buy it online: the cabin is dispatched within 7–10 working days of your order/);
-    expect(ONLINE_CABIN_BUYING_TERMS).not.toMatch(/₹|\d{2},\d{3}/);
-    expect(content).toContain("{ONLINE_CABIN_BUYING_TERMS}");
     const chips = getKeySpecs(c);
     expect(chips.find((s) => s.label === "Range")?.value).toBe("Portable Cabins");
     // Short words only in the Best For chip (it breaks a long word mid-word on a 320 px phone).
@@ -225,46 +191,51 @@ describe("Electrical Control Room Cabin (POC-ECR-2010): a listing sold online", 
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       JSON.stringify(getProductSEO(ID, product.name)),
       JSON.stringify({ size: c.size, material: c.material, bestFor: c.bestFor, note: c.note }),
+      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
       ownSource,
     ].join(" ");
     expect(own).not.toMatch(/\b(certif\w*|BIS|NBC|IS \d+|ISO|IEC|IEEE|CEA|fire-rated|warrant\w*|guarantee\w*|lifespan|life span|service life)\b/i);
     expect(own).not.toMatch(/saman|competitor|benchmark/i);
     expect(own).not.toMatch(/free (delivery|shipping|transport)|pan-india/i);
-    // Sold online, the price is no longer ex-works from a named yard, and no fabrication period competes with
-    // the shared dispatch window.
-    expect(own).not.toMatch(/Bengaluru|Bangalore|ex-works|3–4 weeks|indicative fabrication/i);
+    // The one place named is the owner's own yard, in the price record and the delivery paragraph, as written.
+    expect([...new Set(own.match(/Bengaluru|Bangalore/g))]).toEqual(["Bangalore"]);
   });
 });
 
-describe("Electrical Control Room Cabin: the price (sold online)", () => {
-  it("shows ONE GST-inclusive price, ₹3,50,460, the figure the page showed while enquiry-only", () => {
-    const c = getCommerce(ID)!;
-    expect(c.basePrice).toBe(297_000);
-    expect(sellPrice(c.basePrice)).toBe(350_460);
-    expect(fixedPriceText(ID)).toBe("₹3,50,460");
+describe("Electrical Control Room Cabin: the base price (display only)", () => {
+  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
+
+  it("shows ONE GST-inclusive price, ₹3,50,460", () => {
+    expect(price).toBeDefined();
+    expect(price.basePrice).toBe(297_000);
+    expect(sellPrice(price.basePrice)).toBe(350_460);
+    expect(packagePriceInclGst(price)).toBe("₹3,50,460");
+    expect(packagePriceLine(price)).toBe("Base price · ₹3,50,460 including 18% GST");
   });
 
-  it("states what the price covers and what the electrical contractor supplies, in the copy's words", () => {
-    expect(ELECTRICAL_CONTROL_ROOM_DELIVERY.price).toBe(
-      "The price covers the cabin, earthing studs, ventilation and listed fit-out. Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Plinth work is not part of the price.",
+  it("states what the price covers and what others supply or is quoted separately, in the copy's words", () => {
+    expect(price.covers).toBe(
+      "The displayed base price covers the cabin, earthing studs, ventilation and listed fit-out ex-works from our Bangalore yard.",
     );
-    expect(ELECTRICAL_CONTROL_ROOM_DELIVERY.price).not.toMatch(/proposed|trench|ex-works|quoted separately/i);
+    expect(price.quotedSeparately).toBe(
+      "Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Transport, crane placement and plinth work are quoted separately.",
+    );
+    // The price box and the delivery paragraph say the same thing.
+    expect(ELECTRICAL_CONTROL_ROOM_DELIVERY.price).toBe(`${price.covers} ${price.quotedSeparately}`);
+    expect(JSON.stringify(price)).not.toMatch(/proposed|trench/i);
   });
 
-  it("is no longer a display-only price, and never a price option or layout", () => {
-    expect(skusWithQuoteOnlyPackagePrice()).not.toContain(SKU);
-    expect(quoteOnlyPackagePrice(SKU, false)).toBeUndefined();
+  it("is shown only while the cabin is not sold online, and never also as price options or layouts", () => {
     expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
     expect(skusWithQuoteOnlyPriceOptions()).not.toContain(SKU);
     expect(quoteOnlyPriceOptions(SKU, false)).toBeUndefined();
     expect(quoteOnlyLayoutPrices(SKU, false)).toBeUndefined();
   });
 
-  it("renders in the size table from the commerce record, beside the template's buy box, and is typed nowhere in the copy", () => {
-    expect(content.match(/fixedPriceText\(ID\)/g)).toHaveLength(1);
-    expect(content).toContain("{price");
-    expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh|formatINR|sellPrice|quoteOnlyPackagePrice/i);
-    // The buy path is the template's (ProductActions: Buy Now and Add to Cart), not a second one in the copy.
+  it("renders in the price box and the size table with no buy path, and is typed nowhere in the copy", () => {
+    expect(view).toContain("<QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />");
+    expect(content.match(/packagePriceInclGst\(price\)/g)).toHaveLength(1);
+    expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh|formatINR|sellPrice/i);
     expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA/);
   });
 
@@ -287,10 +258,13 @@ describe("Electrical Control Room Cabin: the price (sold online)", () => {
       product: JSON.stringify(product),
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
+      price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
+      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-ECR-2010"')[0].split("Electrical Control Room Cabin (id 64)")[1] ?? "",
       commerceRecordComment: read("src/data/productCommerce.ts").split('id: "64", sku: "POC-ECR-2010"')[0].split("ELECTRICAL CONTROL ROOM CABIN")[1] ?? "",
       productRecordComment: read("src/data/products.ts").split('id: "64",')[0].split("ELECTRICAL CONTROL ROOM CABIN")[1] ?? "",
       seoRecordComment: read("src/data/productSEO.ts").split('"64": {')[0].split("Electrical Control Room Cabin (id 64)")[1] ?? "",
     };
+    expect(sources.priceRecordComment.length).toBeGreaterThan(100);
     expect(sources.commerceRecordComment.length).toBeGreaterThan(100);
     expect(sources.productRecordComment.length).toBeGreaterThan(100);
     expect(sources.seoRecordComment.length).toBeGreaterThan(100);
@@ -306,7 +280,7 @@ describe("Electrical Control Room Cabin: the price (sold online)", () => {
 describe("Electrical Control Room Cabin: the owner's copy below the gallery", () => {
   it("keeps the owner's sections in order, with one quote button to the contact page", () => {
     const headings = [
-      "Size and price",
+      "Size and base price",
       "External size",
       "Gross footprint",
       "Layout and included fit-out",
@@ -340,10 +314,8 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
         text: "One high-level louvred vent with a weather hood in the end wall. The cabin has its own lighting circuit, with LED lights, emergency lighting at the door and socket outlets.",
       },
     ]);
-    // The copy's site-quote paragraph, now for layout changes and options; its fabrication period gave way to
-    // the shared dispatch window (ONLINE_CABIN_BUYING_TERMS).
     expect(ELECTRICAL_CONTROL_ROOM_DELIVERY.siteQuote).toBe(
-      "For a different layout or options, send your panel schedule with the number of panels, their widths and depths, the cable-entry side and the delivery PIN code. We’ll confirm the cable entry, doors and operating aisle on the layout before fabrication.",
+      "Send your panel schedule with the number of panels, their widths and depths, the cable-entry side and the delivery PIN code. We’ll confirm the cable entry, doors and operating aisle on the layout before fabrication. The indicative fabrication period is 3–4 weeks, subject to the agreed specification and production schedule.",
     );
   });
 
@@ -371,7 +343,7 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       `${seo.title} ${seo.h1} ${seo.description}`,
       JSON.stringify({ bestFor: c.bestFor, note: c.note }),
-      JSON.stringify(ELECTRICAL_CONTROL_ROOM_DELIVERY),
+      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
       getProductApplication(product.categorySlug, SLUG),
       getProductGalleryNote(SLUG) ?? "",
       ...GALLERY.map((src) => getImageAltText(src) ?? ""),
@@ -524,7 +496,7 @@ describe("Electrical Control Room Cabin: images", () => {
 });
 
 describe("Electrical Control Room Cabin: the portable cabin range card", () => {
-  it("joins Office & Site with its online price, linking to its own page", () => {
+  it("joins Office & Site with no online price, linking to its own page", () => {
     expect(rangeGroupOf(product)).toBe("office-site");
     const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
     expect(card).toBeDefined();
@@ -532,7 +504,7 @@ describe("Electrical Control Room Cabin: the portable cabin range card", () => {
       name: NAME,
       size: "20 × 10 ft (200 sq ft)",
       construction: "Mild-steel frame with 50 mm PUF sandwich panels",
-      price: 350_460,
+      price: null,
       href: `/products/${SLUG}`,
     });
     expect(card.confirmConfiguration).toBe(false);
