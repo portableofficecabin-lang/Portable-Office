@@ -664,6 +664,21 @@ export const productImageAltText: Record<string, string> = {
     "Window-free back wall of the electrical control room cabin",
   "electrical-control-room-cabin-roof.webp":
     "Roof of the 20 × 10 ft electrical control room cabin seen from above",
+  // Portable Glass Office Cabin (id 76, POC-PGO-4010): the gallery, in the order the owner chose ("2, 1, 4,
+  // 3", 2026-12-23). No visible label or caption (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The main view keeps the copy's first alt
+  // and the back view the copy's fourth, word for word. The copy's meeting-room and open-workspace
+  // interiors were not supplied, so the front and top views name only what each shows, never a
+  // photograph. What the price leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-glass-office-cabin-front-corner.webp":
+    "40 × 10 ft portable glass office cabin with full-width front glazing and a glazed entrance",
+  "portable-glass-office-cabin-front.webp":
+    "Front of the portable glass office cabin, with the meeting room on one side of the glazed double door and the private office on the other",
+  "portable-glass-office-cabin-aerial.webp":
+    "Portable glass office cabin seen from above, with its profile-sheet roof and glazed front",
+  "portable-glass-office-cabin-back.webp":
+    "Rear of a portable glass office cabin with a solid insulated wall and two sliding windows",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -1042,6 +1057,13 @@ export const productGalleryNotes: Record<string, string> = {
   // included-items note (2026-12-19): a what-is-included fact, not an image label.
   "electrical-control-room-cabin":
     "The electrical panels and split air conditioner shown are not part of the standard cabin price.",
+  // Portable Glass Office Cabin (id 76): the views show a meeting table and chairs, a desk and chairs, a
+  // wall screen, lamps and plants, and the copy prices furniture separately; no view shows the pantry in
+  // the entrance lobby. The copy asks for a gallery note if the images show furniture, and the owner chose
+  // to keep the pantry in the price, out of view (2026-12-23): one note of what-is-included facts, not an
+  // image label.
+  "portable-glass-office-cabin":
+    "The furniture, wall screen, lamps and plants shown are not part of the standard price. The pantry in the entrance lobby is not in view.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1158,6 +1180,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "resort-reception-cabin": "contain",
   // The owner's five views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "electrical-control-room-cabin": "contain",
+  // The owner's four views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-glass-office-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

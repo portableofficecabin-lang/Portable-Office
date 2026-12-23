@@ -492,6 +492,22 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Transport, crane placement and plinth work are quoted separately.",
   },
+  /*
+   * Portable Glass Office Cabin (id 76). Owner's page copy, 2026-12-23: one 40 × 10 ft office with a
+   * toughened glass front, a meeting room, a private office and a pantry, enquiry-only with "Request a Site
+   * Quote" and excluded from the Merchant feed. The owner approved the price the same day ("Approve the
+   * price"). `label`, `covers` and `quotedSeparately` are the copy's price block, word for word. Only the
+   * GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹7,61,100 including 18% GST exactly.
+   */
+  "POC-PGO-4010": {
+    label: "Ex-works price",
+    basePrice: 645_000,
+    covers: "Ex-works price for the cabin as specified.",
+    quotedSeparately:
+      "Transport, unloading and placement are quoted for your delivery PIN code. Furniture, split AC units, blinds and the washroom option are priced separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
