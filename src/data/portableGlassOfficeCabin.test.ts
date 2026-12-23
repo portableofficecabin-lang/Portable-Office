@@ -372,7 +372,7 @@ describe("Portable Glass Office Cabin: the owner's copy below the gallery", () =
 
   it("has the copy's specification table, row for row, and six FAQs, three matched to the pictures", () => {
     expect(product.specifications.map((s) => s.label)).toEqual([
-      "Cabin Size",
+      "Cabin Dimensions",
       "Frame",
       "Glazing",
       "Entrance",
@@ -388,7 +388,9 @@ describe("Portable Glass Office Cabin: the owner's copy below the gallery", () =
       "Site Base",
       "Transport",
     ]);
-    expect(product.specifications[0]).toEqual({ label: "Cabin Size", value: "40 × 10 ft, 400 sq ft, 9 ft clear internal height" });
+    expect(product.specifications[0]).toEqual({ label: "Cabin Dimensions", value: "40 × 10 ft, 400 sq ft, 9 ft clear internal height" });
+    // The page's "Size:" line reads the first row whose label names dimensions (ProductDetailServer sizeSpec).
+    expect(view).toContain("/dimension|^size|floor area|total area|sq ?ft|carpet area/i");
     expect(GLASS_OFFICE_FAQS.map((f) => f.q)).toEqual([
       "Will the glass front make the cabin hot?",
       "What type of glass is used?",

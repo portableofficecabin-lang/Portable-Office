@@ -4490,11 +4490,11 @@ export const products: Product[] = [
     // The owner's specification table, row for row, with the front matched to the pictures (owner,
     // 2026-12-23: "Match the pictures"): glass on the front only, floor to ceiling, a narrow band above it,
     // the glazed double door in its own row, solid end walls and no front overhang. "LED lighting" in place
-    // of "LED panel lights": the views show linear ceiling lights. No price. "Size" in the first label: the
-    // page's "Size:" line shows the first row whose label names dimensions, size or floor area
-    // (ProductDetailServer sizeSpec).
+    // of "LED panel lights": the views show linear ceiling lights. No price. "Dimensions" in the first
+    // label (the copy's "Cabin size"): the page's "Size:" line shows the first row whose label names
+    // dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec).
     specifications: [
-      { label: "Cabin Size", value: "40 × 10 ft, 400 sq ft, 9 ft clear internal height" },
+      { label: "Cabin Dimensions", value: "40 × 10 ft, 400 sq ft, 9 ft clear internal height" },
       { label: "Frame", value: "Primed and painted mild steel, with 50 × 50 mm columns and 75 × 40 mm roof members" },
       {
         label: "Glazing",
