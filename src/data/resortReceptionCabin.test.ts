@@ -41,7 +41,9 @@ import {
  *     or notice board), and a glazed door between two wide front windows;
  *   - "Two guests everywhere": the intro, the meta description and the size table seat two guests;
  *   - "Keep the storeroom": the storeroom part and its two FAQs stay as written;
- *   - "Add one note": one included-items sentence under the gallery.
+ *   - "Add one note": one included-items sentence under the gallery;
+ *   - owner, 2026-12-23: the outdoor light above the entrance is included, so the specifications and the
+ *     features name it, and the cleaned main image (-v2) keeps it.
  * Only the GST-inclusive price is published; the owner's GST split and benchmark stay off the site.
  */
 
@@ -50,9 +52,9 @@ const SKU = "POC-RRC-2010";
 const SLUG = "resort-reception-cabin";
 const NAME = "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter";
 
-/** The owner's order: front corner, reception inside, front straight on, back wall. */
+/** The owner's order: front corner (the cleaned -v2 copy since 2026-12-23), reception inside, front straight on, back wall. */
 const GALLERY = [
-  "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
+  "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp",
   "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp",
   "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp",
   "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp",
@@ -202,6 +204,15 @@ describe("Resort Reception Cabin (POC-RRC-2010): an enquiry-only listing", () =>
     ]);
     expect(product.specifications?.find((s) => s.label === "Front Elevation")?.value).toBe(
       "Glazed aluminium entrance door between two wide fixed windows",
+    );
+  });
+
+  it("names the included outdoor light above the entrance, which the cleaned main image keeps (owner, 2026-12-23)", () => {
+    expect(product.specifications?.find((s) => s.label === "Electrical")?.value).toBe(
+      "Concealed wiring, MCB board, LED lights, an outdoor light above the entrance, two fans, six sockets and one AC point",
+    );
+    expect(product.features).toContain(
+      "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame, with concealed wiring, LED lights, an outdoor light above the entrance, two fans and an AC point",
     );
   });
 
@@ -417,7 +428,16 @@ describe("Resort Reception Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    const unedited = "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp";
+    expect(product.images).not.toContain(unedited);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(unedited);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", unedited)));
+    expect(served.droppedSha256).toBe("aadaa9dab3d17a656abb267f03bc014256ad5e92ea1a8d330275cd6feb69d4f5");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the front corner as the cleaned copy), plus only the IPTC AI source type Google Merchant Center requires", () => {
     // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
     // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
     // The chunks are read from the RIFF headers, not by scanning the bytes: the compressed image data of the
@@ -426,7 +446,7 @@ describe("Resort Reception Cabin: images", () => {
       "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp": "8d84d338adaef7b39adb461886c644c72981725eb579434a08ca1dcc6fbe4d6e",
       "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp": "f9721372729b90610606efc7de34f154ac08bc715d48ada5377a8ab352c220ac",
       "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp": "84d355e1db486bc4f51fa1a7cf5228d5a99aef736c9bebef8b25d56a865bef96",
-      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp": "aadaa9dab3d17a656abb267f03bc014256ad5e92ea1a8d330275cd6feb69d4f5",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp": "405a6879c9a39392edf9a879eb9fecd8c4ca40d1ce123e8d2ff8c540372f0d52",
     };
     expect(Object.keys(DROPPED_SHA256).sort()).toEqual([...GALLERY].sort());
     for (const src of GALLERY) {
