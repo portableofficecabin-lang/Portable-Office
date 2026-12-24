@@ -29,6 +29,8 @@
  * badge rule 2026-12-08). Images of a different or unconfirmed configuration are always badged.
  * The one other exception is UNBADGED_MODEL_IMAGES: a card image the owner has asked to show with
  * no badge at all (Prefab Porta Cabin, 2026-12-15).
+ * DESCRIBED_MODEL_IMAGES changes a card's alt text only: a description of that card picture in place of
+ * the default "<badge> for the <name>" (Container Coffee Shop, 2026-12-24). Its badge is unchanged.
  */
 import type { Product } from "@/data/products";
 import { getProductDetailPath } from "@/data/products";
@@ -97,6 +99,23 @@ export const UNBADGED_MODEL_IMAGES: Readonly<Record<string, readonly [string, st
   // Prefab Porta Cabin (POC-PC-PPCB). Owner, 2026-12-15: "i dont want any text below my cabin like
   // concept view or reference image its the image of the cabin thats it".
   "23": ["prefab-porta-cabin-exterior.webp", "owner 2026-12-15: the image of the cabin, shown with no badge"],
+};
+
+/**
+ * Models whose card image the owner has asked to describe in its alt text (id → [file basename, alt
+ * text, owner's instruction]). Only the alt text changes: the card keeps its badge (none is shown while
+ * SHOW_IMAGE_LABELS is off), and no other card, page or record changes. Keyed to the file, so if the
+ * card image ever changes, the card goes back to the default alt until the new picture is described.
+ */
+export const DESCRIBED_MODEL_IMAGES: Readonly<Record<string, readonly [string, string, string]>> = {
+  // Container Coffee Shop, 20 × 10 ft (POC-CCS-2010). Owner, 2026-12-24: "Use descriptive, product-specific
+  // alt text for the new range card only." The model's name, then the gallery's own description of the same
+  // picture (productImageCaptions.ts).
+  "77": [
+    "container-coffee-shop-front-corner.webp",
+    "Container Coffee Shop – 20 × 10 ft with an olive-green corrugated exterior, wood-finish front cladding and a takeaway serving hatch under a lift-up canopy",
+    "owner 2026-12-24: descriptive, product-specific alt text for the new range card only",
+  ],
 };
 
 /**
@@ -193,6 +212,8 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
     const isVerifiedPhoto = !!verified && imageFileBasename(image) === verified[0];
     const unbadged = UNBADGED_MODEL_IMAGES[p.id];
     const isUnbadged = !isVerifiedPhoto && !!unbadged && imageFileBasename(image) === unbadged[0];
+    const described = DESCRIBED_MODEL_IMAGES[p.id];
+    const isDescribed = !isVerifiedPhoto && !isUnbadged && !!described && imageFileBasename(image) === described[0];
     const name = c.h1Title || p.name;
     const disclosureAlt = getCardImageDisclosure(image)?.alt;
     const altDetail = disclosureAlt
@@ -216,7 +237,9 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
         ? (disclosureAlt ?? `Photograph of the ${name}`)
         : isUnbadged
           ? `${name}${altDetail}`
-          : `${sourceLabel} for the ${name}${altDetail}`,
+          : isDescribed
+            ? described[1]
+            : `${sourceLabel} for the ${name}${altDetail}`,
       imageLabel: isVerifiedPhoto || isUnbadged ? undefined : sourceLabel,
     });
   }

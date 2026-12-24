@@ -5,6 +5,7 @@ import { join } from "node:path";
 import {
   MAX_COMPARE,
   CONFIRM_CONFIGURATION,
+  DESCRIBED_MODEL_IMAGES,
   RANGE_GROUPS,
   UNCONFIRMED_CONSTRUCTION,
   UNCONFIRMED_SIZE,
@@ -216,6 +217,16 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       expect({ id, card: imageFileBasename(m.image) }).toEqual({ id, card: file });
     }
     for (const id of Object.keys(UNBADGED_MODEL_IMAGES)) expect(id in VERIFIED_MODEL_PHOTOS).toBe(false);
+    for (const [id, [file, alt, source]] of Object.entries(DESCRIBED_MODEL_IMAGES)) {
+      const m = models.find((x) => x.id === id)!;
+      expect(source.length).toBeGreaterThan(10);
+      expect({ id, card: imageFileBasename(m.image) }).toEqual({ id, card: file });
+      expect({ id, verified: id in VERIFIED_MODEL_PHOTOS, unbadged: id in UNBADGED_MODEL_IMAGES }).toEqual({ id, verified: false, unbadged: false });
+      // A description of the picture, after the model's name, that claims nothing about how it was made.
+      expect({ id, alt: m.imageAlt }).toEqual({ id, alt });
+      expect(alt.startsWith(`${m.name} with `)).toBe(true);
+      expect(alt).not.toMatch(/Concept view|Reference image|Photograph|photo|Illustrative|render|AI\b|generated/i);
+    }
     for (const m of models) {
       const verified = m.id in VERIFIED_MODEL_PHOTOS;
       const unbadged = m.id in UNBADGED_MODEL_IMAGES;
@@ -229,7 +240,7 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
         expect(m.imageAlt).not.toMatch(/Concept view|Reference image|Photograph|Illustrative/);
       } else if (!verified) {
         expect([CONCEPT_VIEW_LABEL, REFERENCE_IMAGE_LABEL]).toContain(m.imageLabel);
-        expect(m.imageAlt.startsWith(`${m.imageLabel} for the `)).toBe(true);
+        if (!(m.id in DESCRIBED_MODEL_IMAGES)) expect(m.imageAlt.startsWith(`${m.imageLabel} for the `)).toBe(true);
         expect(m.imageAlt).not.toMatch(/Illustrative/);
       }
     }
@@ -237,6 +248,10 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
     // the Container Site Office (POC-CSO-4010) as a "Reference image" — except the Prefab Porta Cabin,
     // whose image the owner asked to show with no text on it (2026-12-15).
     expect(Object.keys(UNBADGED_MODEL_IMAGES)).toEqual(["23"]);
+    // One card has a described alt (Container Coffee Shop, owner 2026-12-24); every other badged card keeps the
+    // default "<badge> for the <name>".
+    expect(Object.keys(DESCRIBED_MODEL_IMAGES)).toEqual(["77"]);
+    expect(models.filter((m) => m.imageLabel && !m.imageAlt.startsWith(`${m.imageLabel} for the `)).map((m) => m.sku)).toEqual(["POC-CCS-2010"]);
     expect(models.filter((m) => !m.imageLabel).map((m) => m.sku)).toEqual(["POC-PC-PPCB"]);
     expect(models.find((m) => m.sku === "POC-CSO-4010")?.imageLabel).toBe(REFERENCE_IMAGE_LABEL);
   });

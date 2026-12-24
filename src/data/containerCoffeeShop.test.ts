@@ -11,7 +11,7 @@ import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable, 
 import { getProductSEO } from "./productSEO";
 import { getBestProductImage } from "./productImages";
 import { getImageAltText, getImageBadge, getImageLabel, getProductGalleryFit, getProductGalleryNote } from "./productImageCaptions";
-import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, visibleImageCaption } from "./productImageDisclosure";
+import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, getImageSourceLabel, visibleImageCaption, visibleImageLabel } from "./productImageDisclosure";
 import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
@@ -586,6 +586,22 @@ describe("Container Coffee Shop: the portable cabin range card", () => {
     });
     expect(card.confirmConfiguration).toBe(false);
     expect(card.image).toBe(GALLERY[0]);
+  });
+
+  it("describes its card picture in the alt text (owner, 2026-12-24: this range card only)", () => {
+    const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
+    // The model's name, then the gallery's own description of the same picture: nothing new is claimed.
+    const galleryAlt = getImageAltText(GALLERY[0])!;
+    expect(galleryAlt.startsWith("20 × 10 ft container coffee shop with ")).toBe(true);
+    expect(card.imageAlt).toBe(`${NAME} with ${galleryAlt.slice("20 × 10 ft container coffee shop with ".length)}`);
+    expect(card.imageAlt).toBe(
+      "Container Coffee Shop – 20 × 10 ft with an olive-green corrugated exterior, wood-finish front cladding and a takeaway serving hatch under a lift-up canopy",
+    );
+    expect(card.imageAlt).not.toMatch(/Concept view|Reference image|Photograph|photo|Illustrative|render|AI\b|generated/i);
+    expect(card.imageAlt).not.toMatch(/caf[eé]|restaurant|kiosk|kitchen|container shop|portable shop/i);
+    // The badge is unchanged (and is not shown while labels are off).
+    expect(card.imageLabel).toBe(getImageSourceLabel(GALLERY[0]));
+    expect(visibleImageLabel(card.imageLabel)).toBeUndefined();
   });
 });
 
