@@ -29,6 +29,14 @@ const QUOTE_ONLY_DELIVERY_NOTES: Readonly<Record<string, string>> = {
   // confirmed in the written quotation and transport, unloading and positioning are quoted for each site,
   // so it states no delivery window (the template line and the 8–20 day chip contradicted that).
   "POC-SC-KRMG": "Dispatch date, transport and unloading are confirmed in your written quotation.",
+  // Security Cabin (owner, 2026-12-24, P3): enquiry-only since #430, with its size, fittings and price
+  // confirmed in the written quotation. Production has confirmed no dispatch time for it, so the page
+  // states no delivery window (the template printed 7–10 days + transit and an 8–20 day chip).
+  "POC-SC-SECAB": "Dispatch and delivery estimates are confirmed in your quotation.",
+  // Workmen Accommodation G+1 (owner, 2026-12-24, P3): an enquiry-only two-storey block whose freight,
+  // crane lift and stacking are planned for each site; its own copy says the quotation sets the
+  // programme, so the page states no delivery window.
+  "POC-WA-G1": "Dispatch, delivery and installation timelines are confirmed in your quotation.",
 };
 
 /** The note that replaces the delivery window for `sku`, or undefined (show the normal line). */
