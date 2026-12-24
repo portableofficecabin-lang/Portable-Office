@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { packagePriceInclGst, type QuoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { isPurchasable } from "@/data/productCommerce";
+import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
  * Portable Cloud Kitchen, 20 × 10 ft (id 79, POC-PCK-2010): the owner's page copy, 2026-12-24, below the
@@ -16,12 +17,19 @@ import { packagePriceInclGst, type QuoteOnlyPackagePrice } from "@/data/quoteOnl
  * "Pricing", "Manufacturing and Delivery", "Ordering Process", the nine FAQs and "Request a Quote" with its
  * button.
  *
- * PRICE: the first "Pricing" sentence shows the price-box record it is given (`packagePrice`, the same
- * record ProductDetailServer passes to the price box), so the two figures can never differ; this file types
- * no figure. ENQUIRY-ONLY: nothing here charges a price or makes the cloud kitchen purchasable.
- * src/data/portableCloudKitchen.test.ts guards it.
+ * PRICE: the first "Pricing" sentence shows the price box's own record: cloudKitchenPackagePrice() makes the
+ * same call ProductDetailServer makes for the price box (quoteOnlyPackagePrice with the SKU and whether it is
+ * sold online), so the two figures can never differ, and this file types no figure. The page renders the
+ * component with no props, the one render-line form the page-branch auto-updater accepts
+ * (scripts/ci/page-branch-rules.mjs DETAIL_SERVER_LINES). ENQUIRY-ONLY: nothing here charges a price or makes
+ * the cloud kitchen purchasable. src/data/portableCloudKitchen.test.ts guards it.
  */
+const ID = "79";
+const SKU = "POC-PCK-2010";
 const SLUG = "portable-cloud-kitchen";
+
+/** The price box's record for this page (ProductDetailServer: quoteOnlyPackagePrice(sku, purchasable)); none once it is sold online. */
+const cloudKitchenPackagePrice = (): QuoteOnlyPackagePrice | null => quoteOnlyPackagePrice(SKU, isPurchasable(ID)) ?? null;
 
 /** "Proposed Interior Layout": each component and its specification, as written. */
 const INTERIOR_LAYOUT: readonly { component: string; specification: string }[] = [
@@ -225,7 +233,7 @@ const List = ({ items }: { items: readonly string[] }) => (
   </ul>
 );
 
-export const PortableCloudKitchenContent = ({ packagePrice }: { packagePrice?: QuoteOnlyPackagePrice }) => (
+export const PortableCloudKitchenContent = ({ packagePrice = cloudKitchenPackagePrice() }: { packagePrice?: QuoteOnlyPackagePrice | null }) => (
   <div className="space-y-16">
     <section id="interior-layout" aria-labelledby="interior-layout-heading">
       <h2 id="interior-layout-heading" className={HEADING}>

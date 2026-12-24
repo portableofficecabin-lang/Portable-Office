@@ -17,7 +17,7 @@ import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
 import { packagePriceInclGst, packagePriceLine, packagePriceNote, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
-import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
+import { MODEL_CARD_ALTS, portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
 import { RELATED_RAIL_EXCLUSIONS, relatedRailExclusionsFor } from "./relatedRailExclusions";
 import { PINNED_RELATED_RAILS, pinnedRelatedProducts } from "./merchantRelatedRails";
 import { CATEGORY_LINKS } from "./categoryLandings";
@@ -90,6 +90,9 @@ const view = read("src/views/ProductDetailServer.tsx");
 /** The component's own source, without its doc comments. */
 const ownSource = content.replace(/\/\*[\s\S]*?\*\//g, "");
 const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value;
+/** The range card's alt, written for this model (owner, 2026-12-24: descriptive and product-specific). */
+const CARD_ALT =
+  "Portable Cloud Kitchen – 20 × 10 ft: a light-grey corrugated steel cabin with a staff entrance door, a lift-up rider dispatch hatch with a stainless steel shelf, a sliding window and a roof exhaust duct";
 
 describe("Portable Cloud Kitchen (POC-PCK-2010): an enquiry-only listing", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the portable cabins", () => {
@@ -266,18 +269,27 @@ describe("Portable Cloud Kitchen: the ex-works price (display only)", () => {
 
   it("renders in the price box, and the copy's pricing sentence reads the same record, with no buy path", () => {
     expect(view).toContain("<QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />");
-    expect(view).toContain('{slug === "portable-cloud-kitchen" && <div className="mt-16"><PortableCloudKitchenContent packagePrice={packagePrice} /></div>}');
-    // The component types no figure: the one it shows is the record it is given.
+    // No props: the one render-line form the page-branch auto-updater accepts (DETAIL_SERVER_LINES).
+    expect(view).toContain('{slug === "portable-cloud-kitchen" && <div className="mt-16"><PortableCloudKitchenContent /></div>}');
+    expect(view).not.toMatch(/<PortableCloudKitchenContent [a-zA-Z]/);
+    // The component types no figure: it reads the price box's own record, by the same call the page makes.
     expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh/i);
-    expect(ownSource).not.toMatch(/formatINR|sellPrice|quoteOnlyPackagePrice\(|basePrice/);
-    expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA|isPurchasable/);
+    expect(ownSource).not.toMatch(/formatINR|sellPrice|basePrice/);
+    expect(ownSource).toContain(`const ID = "${ID}";`);
+    expect(ownSource).toContain(`const SKU = "${SKU}";`);
+    expect(ownSource.match(/quoteOnlyPackagePrice\(/g)).toEqual(["quoteOnlyPackagePrice("]);
+    expect(ownSource.match(/isPurchasable\(/g)).toEqual(["isPurchasable("]);
+    expect(ownSource).toContain("quoteOnlyPackagePrice(SKU, isPurchasable(ID)) ?? null");
+    expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA|"use client"/);
     const html = renderToStaticMarkup(React.createElement(PortableCloudKitchenContent, { packagePrice: price }));
+    // Rendered with no props, as the page renders it, it shows the same sentence.
+    expect(renderToStaticMarkup(React.createElement(PortableCloudKitchenContent))).toBe(html);
     expect(html).toContain(
       "The standard 20 × 10 ft Portable Cloud Kitchen is available at <strong class=\"font-semibold text-foreground\">₹5,25,100 inclusive of GST</strong>, ex-works.",
     );
     expect(html.match(/₹[\d,]+/g)).toEqual(["₹5,25,100"]);
     // Without a record (for example once the cloud kitchen is sold online) the sentence is left out, never a stale figure.
-    const bare = renderToStaticMarkup(React.createElement(PortableCloudKitchenContent, {}));
+    const bare = renderToStaticMarkup(React.createElement(PortableCloudKitchenContent, { packagePrice: null }));
     expect(bare).not.toContain("₹");
     expect(bare).not.toContain("is available at");
   });
@@ -674,6 +686,88 @@ describe("Portable Cloud Kitchen: the portable cabin range card", () => {
     });
     expect(card.confirmConfiguration).toBe(false);
     expect(card.image).toBe(GALLERY[0]);
+  });
+
+  it("has its own descriptive alt, naming only what the card image shows of the standard cabin", () => {
+    const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
+    expect(MODEL_CARD_ALTS[ID]).toEqual([basename(GALLERY[0]), CARD_ALT]);
+    expect(card.imageAlt).toBe(CARD_ALT);
+    expect(card.imageAlt.startsWith(`${NAME}: `)).toBe(true);
+    // Never a label or a claim about the picture ...
+    expect(card.imageAlt).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|generated|visuali[sz]ation/i);
+    // ... and nothing the standard package leaves out: the sign, food packaging, utensils, equipment, fascia colour.
+    expect(card.imageAlt).not.toMatch(/sign|letter|brand|logo|yellow|bag|packag|utensil|stove|griddle|fryer|oven|cylinder|refrigerator|freezer/i);
+    // Every feature it names is in the standard package.
+    const included = CLOUD_KITCHEN_PACKAGE_INCLUDES.flatMap((g) => g.items).join(" | ");
+    for (const part of ["staff entrance door", "rider dispatch hatch", "stainless steel", "sliding", "roof exhaust duct"]) {
+      expect({ part, included: included.toLowerCase().includes(part) }).toEqual({ part, included: true });
+    }
+  });
+
+  it("changes no other card: the range with the cloud kitchen is the range without it, plus its card", () => {
+    const before = portableCabinRangeModels(products.filter((p) => p.id !== ID));
+    const after = portableCabinRangeModels(products);
+    expect(after.filter((m) => m.id !== ID)).toEqual(before);
+    expect(after.length).toBe(before.length + 1);
+  });
+});
+
+describe("Portable Cloud Kitchen: the standard package, kept apart from what the views show", () => {
+  const included = CLOUD_KITCHEN_PACKAGE_INCLUDES.flatMap((g) => g.items);
+
+  it("lists cooking equipment, utensils, branding and signage as not included, and none of them as included", () => {
+    for (const item of [
+      "Commercial cooking stove",
+      "Griddle, fryer and oven",
+      "Refrigerator and freezer",
+      "Cooking utensils and equipment",
+      "Custom branding and signage lettering",
+    ]) {
+      expect({ item, notIncluded: CLOUD_KITCHEN_NOT_INCLUDED.includes(item) }).toEqual({ item, notIncluded: true });
+    }
+    for (const item of CLOUD_KITCHEN_NOT_INCLUDED) expect({ item, alsoIncluded: included.includes(item) }).toEqual({ item, alsoIncluded: false });
+    // The package's own items name no appliance, utensil, branding or packaging (the refrigerator and
+    // freezer are power provisions only).
+    for (const item of included) {
+      expect({ item, illustrative: /stove|griddle|fryer|oven|utensil|brand|sign|letter|packag|cylinders?(?! cage)/i.test(item) }).toEqual({
+        item,
+        illustrative: false,
+      });
+    }
+    expect(included.filter((i) => /refrigerator|freezer/i.test(i))).toEqual(["Refrigerator and freezer power provisions"]);
+  });
+
+  it("shows the package and the exclusions as separate sections, and the gallery note under the views", () => {
+    const html = renderToStaticMarkup(React.createElement(PortableCloudKitchenContent, { packagePrice: null }));
+    const inc = html.indexOf(">Standard Package Includes</h2>");
+    const exc = html.indexOf(">Items Not Included</h2>");
+    expect(inc).toBeGreaterThan(-1);
+    expect(exc).toBeGreaterThan(inc);
+    expect(html.slice(inc, exc)).not.toContain("Cooking utensils and equipment");
+    expect(html.slice(exc)).toContain("Cooking utensils and equipment");
+    expect(getProductGalleryNote(SLUG)).toBe("The signage lettering, utensils, equipment and food packaging shown are not part of the standard package.");
+  });
+
+  it("keeps upgraded kitchen equipment to a separate quotation, with no second price on the page", () => {
+    expect(CLOUD_KITCHEN_OPTIONAL_CUSTOMISATION).toContain("Additional cooking equipment provisions");
+    expect(CLOUD_KITCHEN_OPTIONAL_CUSTOMISATION).toContain("Modified kitchen layout for specific menus");
+    expect(CLOUD_KITCHEN_PRICING[1]).toContain("additional customisation charges will be quoted separately");
+    const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
+    expect(price.quotedSeparately).toContain("additional customisation charges will be quoted separately");
+    expect(quoteOnlyPriceOptions(SKU, false)).toBeUndefined();
+    expect(quoteOnlyLayoutPrices(SKU, false)).toBeUndefined();
+    const html = renderToStaticMarkup(React.createElement(PortableCloudKitchenContent));
+    expect(html.match(/₹[\d,]+/g)).toEqual(["₹5,25,100"]);
+  });
+
+  it("makes no manufacturing or delivery commitment beyond the copy's proposed period, subject to confirmation", () => {
+    expect(CLOUD_KITCHEN_MANUFACTURING_AND_DELIVERY[0]).toBe(
+      "The proposed manufacturing period is 15–20 working days from advance payment and drawing approval, subject to confirmation at the time of order.",
+    );
+    expect(getCommerce(ID)!.deliveryDays).toBe("Confirmed at the time of order");
+    const records = [ownSource, JSON.stringify(product), JSON.stringify(getCommerce(ID)), JSON.stringify(getProductSEO(ID, product.name))].join(" ");
+    expect(records).not.toMatch(/guarantee|assured|ready stock|in stock now|same[- ]day|next[- ]day|express delivery|free (delivery|shipping|installation)|dispatch(ed)? (with)?in \d/i);
+    expect(records.match(/working days/g)).toEqual(["working days"]);
   });
 });
 
