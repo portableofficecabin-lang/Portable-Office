@@ -32,6 +32,7 @@ import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice 
  * the copy's proposed figure. The Internal Layout, the "Machine Bay Load Capacity" row (products.ts) and the
  * first FAQ state it in the owner's words, always with its conditions (the approved structural design, the
  * machine footprint, load distribution and anchoring), and only for the machine bay, never the whole cabin floor.
+ * The layout's separate "Reinforced floor construction." point repeated it, so the owner had it removed (2026-12-24).
  */
 const ID = "80";
 const SKU = "POC-ATM-0808";
@@ -50,7 +51,6 @@ const INTERNAL_LAYOUT: readonly { area: string; points: readonly string[] }[] = 
     area: "ATM Machine Bay",
     points: [
       "Proposed 3 ft deep machine bay along the rear wall.",
-      "Reinforced floor construction.",
       "Reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements.",
       "Cable conduit and machine anchoring provisions.",
     ],

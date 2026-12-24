@@ -408,7 +408,6 @@ describe("Portable ATM Cabin: the owner's copy", () => {
         area: "ATM Machine Bay",
         points: [
           "Proposed 3 ft deep machine bay along the rear wall.",
-          "Reinforced floor construction.",
           "Reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements.",
           "Cable conduit and machine anchoring provisions.",
         ],
@@ -566,6 +565,13 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       `The cabin includes a reinforced machine bay: a ${bay.charAt(0).toLowerCase()}${bay.slice(1)}. This capacity applies to the machine bay only, not to the rest of the cabin floor.`,
     );
     expect(ATM_CABIN_FAQS.slice(1).some((f) => /1,200|\bkg\b/i.test(`${f.q} ${f.a}`))).toBe(false);
+    // The layout's "Reinforced floor construction." point repeated the bay's sentence; the owner had it removed (2026-12-24).
+    expect(`${html} ${JSON.stringify(product)} ${JSON.stringify(ATM_CABIN_INTERNAL_LAYOUT)}`).not.toMatch(/reinforced floor construction/i);
+    expect(ATM_CABIN_INTERNAL_LAYOUT.find((a) => a.area === "ATM Machine Bay")?.points).toEqual([
+      "Proposed 3 ft deep machine bay along the rear wall.",
+      `${bay}.`,
+      "Cable conduit and machine anchoring provisions.",
+    ]);
     // Every weight in kg is that figure, and every sentence stating it carries all of its conditions, names the
     // machine bay or its reinforced floor section, and never gives the figure to the cabin floor as a whole.
     const kg = own.match(/\d[\d,.]*\s?(?:kg|kilo\w*)/gi) ?? [];
