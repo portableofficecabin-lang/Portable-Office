@@ -13,10 +13,15 @@ import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
-import { packagePriceInclGst, packagePriceLine, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { quoteOnlyPackagePrice, skusWithQuoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
+import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "./productBuyingFacts";
+import { MERCHANT_BATCH_SKUS } from "./merchantLiveOffers";
+import { DELIVERY_WORKING_DAYS } from "./shippingZones";
+import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 import { sellPrice } from "@/lib/pricing/gst";
 import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
+import { feedItem, feedShipping } from "../test/merchantFeedItem";
 import {
   CCTV_MONITORING_ROOM_DELIVERY,
   CCTV_MONITORING_ROOM_FAQS,
@@ -46,6 +51,11 @@ import {
  *     lists the included fittings, and the split AC shown is optional.
  * Only the GST-inclusive price is published: the tax breakdown, the benchmark and the price comparison
  * stay internal.
+ *
+ * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23: the standard 20 × 10 ft cabins use
+ * the site's existing PIN-zone freight): the display-only ₹3,51,640 became the commerce price, so the page,
+ * buy box, cart, checkout, Razorpay order, JSON-LD and feed carry the one figure, and the page states the
+ * shared buying terms (dispatch window, transport by PIN zone, optional installation for unloading).
  */
 
 const ID = "68";
@@ -86,7 +96,7 @@ const view = read("src/views/ProductDetailServer.tsx");
 const ownSource = content.replace(/\/\*[\s\S]*?\*\//g, "");
 const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value;
 
-describe("Portable CCTV Monitoring Room Cabin (POC-CMR-2010): an enquiry-only listing", () => {
+describe("Portable CCTV Monitoring Room Cabin (POC-CMR-2010): a listing sold online", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the portable cabins", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
@@ -104,24 +114,36 @@ describe("Portable CCTV Monitoring Room Cabin (POC-CMR-2010): an enquiry-only li
     expect(products.findIndex((p) => p.id === ID)).toBeGreaterThan(products.findIndex((p) => p.id === "62"));
   });
 
-  it("cannot be bought online and never enters the Merchant feed", async () => {
+  it("is sold online at ₹3,51,640 and enters the Merchant feed at that price, in stock, with the standard cabin shipping", async () => {
     const c = getCommerce(ID)!;
-    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({
+    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice, inStock: c.inStock }).toEqual({
       sku: SKU,
-      kind: "custom",
-      priceConfirmed: false,
-      basePrice: 0,
+      kind: "product",
+      priceConfirmed: true,
+      basePrice: 298_000,
+      inStock: true,
     });
     expect(c.showIndicativePrice).toBeUndefined();
-    expect(isPurchasable(ID)).toBe(false);
-    expect(isOutrightSale(ID)).toBe(false);
-    expect(feedEligible().some((x) => x.id === ID || x.sku === SKU)).toBe(false);
-    // No legacy catalogue price either: the one figure on the page comes from quoteOnlyPackagePrices.ts.
+    expect(c.compareAtBasePrice).toBeUndefined();
+    expect(c.priceBasis).toBeUndefined();
+    expect(isPurchasable(ID)).toBe(true);
+    expect(isOutrightSale(ID)).toBe(true);
+    expect(feedEligible().filter((x) => x.id === ID || x.sku === SKU)).toHaveLength(1);
+    expect(MERCHANT_BATCH_SKUS.has(SKU)).toBe(true);
+    // No legacy catalogue price: the one figure is the commerce record's.
     expect(product.price).toBeUndefined();
     expect(product.priceLabel).toBeUndefined();
     const xml = await merchantFeedGET().text();
-    expect(xml).not.toContain(SKU);
-    expect(xml).not.toContain(SLUG);
+    const item = feedItem(xml, SKU);
+    expect(item.price).toBe("351640.00 INR");
+    expect(item.availability).toBe("in_stock");
+    expect(item.title).toBe(TITLE);
+    expect(item.link).toBe(`https://portableofficecabin.com/products/${SLUG}`);
+    expect(item.imageLink).toBe(`https://portableofficecabin.com${GALLERY[0]}`);
+    expect(item.handling).toEqual({ min: "7", max: "10" });
+    // The same zone freight as every 20 × 10 ft cabin already fed (the Executive Portable Cabin, POC-PC-20EX).
+    expect(feedShipping(xml, SKU)).toEqual(feedShipping(xml, "POC-PC-20EX"));
+    expect(feedShipping(xml, SKU).length).toBeGreaterThan(0);
   });
 
   it("uses the owner's H1, meta title and meta description, and the introduction matched to the pictures", () => {
@@ -134,11 +156,16 @@ describe("Portable CCTV Monitoring Room Cabin (POC-CMR-2010): an enquiry-only li
     expect(c.feedTitle).toBe(seo.title);
     expect(seo.title).toBe(TITLE);
     expect(seo.title.length).toBeLessThanOrEqual(65);
-    // The owner's meta description, word for word.
+    // The owner's meta description, word for word, now the Product JSON-LD description (the Offer carries the price).
     expect(seo.description).toBe(
-      "20 × 10 ft portable CCTV monitoring room with a two-seat console, monitor mounts, a rack bay, UPS shelf and cable ducts. ₹3,51,640 incl. GST.",
+      "20 × 10 ft portable CCTV monitoring room with a two-seat console, monitor mounts, a rack bay, UPS shelf and cable ducts.",
     );
     expect(seo.description.length).toBeLessThanOrEqual(160);
+    // The page's meta description is built from the commerce record, like every product sold online.
+    const meta = buildProductPageMetadata(product, getProductDetailPath(product));
+    expect(meta.description).toContain("₹3,51,640 (incl. GST)");
+    expect(meta.description).toContain(`Delivery ${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days.`);
+    expect([...String(meta.description)].length).toBeLessThanOrEqual(160);
     expect(product.description).toBe(
       "Give your operators a dedicated room to watch camera feeds, log incidents and coordinate responses. This 20 × 10 ft CCTV monitoring cabin pairs a two-seat console with a monitor wall and an equipment corner beside it. A blackout blind and dimmable lights help reduce glare. Internal wiring and cable routes are fitted before delivery so your integrator can connect the equipment on site.",
     );
@@ -176,15 +203,21 @@ describe("Portable CCTV Monitoring Room Cabin (POC-CMR-2010): an enquiry-only li
     }
   });
 
-  it("makes no fixed delivery promise: the quotation confirms delivery, and the sheet-steel grade row is withheld", () => {
+  it("states the shared delivery terms of a cabin sold online: the delivery window, transport by PIN zone and the optional installation", () => {
     const c = getCommerce(ID)!;
-    expect(c.deliveryDays).toBe("Confirmed in your written quotation");
+    expect(c.deliveryDays).toBe(`${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days`);
     expect(c.size).toBe("20 × 10 ft (200 sq ft)");
     expect(c.material).toBe("Mild-steel frame with 50 mm PUF sandwich panels");
-    // kind "custom" hides the "Pan-India Delivery · Dispatch …" line, the shipping-terms modal and the Steel Grade row.
+    // kind "product": the template shows its delivery line and the shipping-terms modal, as for every cabin sold online.
+    expect(c.kind).not.toBe("custom");
     expect(view).toContain('const isBuiltToBrief = commerce?.kind === "custom";');
     expect(read("src/components/products/ProductActions.tsx")).toContain('getCommerce(product.id)?.kind !== "custom"');
+    expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
     expect(quoteOnlyDeliveryNote(SKU, false)).toBeUndefined();
+    // The page's own paragraph: the shared terms, with no ₹ figure typed (checkout shows the PIN code's charge).
+    expect(ONLINE_CABIN_BUYING_TERMS).toMatch(/^Buy it online: the cabin is dispatched within 7–10 working days of your order/);
+    expect(ONLINE_CABIN_BUYING_TERMS).not.toMatch(/₹|\d{2},\d{3}/);
+    expect(content).toContain("{ONLINE_CABIN_BUYING_TERMS}");
     const chips = getKeySpecs(c);
     expect(chips.find((s) => s.label === "Range")?.value).toBe("Portable Cabins");
     // Short words only in the Best For chip (it breaks a long word mid-word on a 320 px phone).
@@ -202,7 +235,6 @@ describe("Portable CCTV Monitoring Room Cabin (POC-CMR-2010): an enquiry-only li
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       JSON.stringify(getProductSEO(ID, product.name)),
       JSON.stringify({ size: c.size, material: c.material, bestFor: c.bestFor, note: c.note }),
-      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
       ownSource,
     ].join(" ");
     expect(own).not.toMatch(/\b(certif\w*|fire-rated|warrant\w*|guarantee\w*|lifespan|life span|service life)\b/i);
@@ -212,44 +244,41 @@ describe("Portable CCTV Monitoring Room Cabin (POC-CMR-2010): an enquiry-only li
     expect(own).not.toMatch(/free (delivery|shipping|transport)|pan-india/i);
     // The copy leaves camera capacity, backup runtime, cooling and commissioning timing to the integrator.
     expect(own).not.toMatch(/\d+\s*(cameras|camera feeds|channels)\b|\d+\s*(hours?|hrs?|minutes?) (of )?(backup|runtime)|\d+\s*TR\b/i);
-    // The one place named is the owner's own yard, in the price record and the delivery paragraph, as written.
-    expect([...new Set(own.match(/Bengaluru|Bangalore/g))]).toEqual(["Bangalore"]);
+    // Sold online, the price is no longer ex-works from a named yard, and no fabrication period competes with
+    // the shared dispatch window.
+    expect(own).not.toMatch(/Bengaluru|Bangalore|ex-works|3–4 weeks|indicative fabrication/i);
   });
 });
 
-describe("Portable CCTV Monitoring Room Cabin: the base price (display only)", () => {
-  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
-
-  it("shows ONE GST-inclusive price, ₹3,51,640", () => {
-    expect(price).toBeDefined();
-    expect(price.basePrice).toBe(298_000);
-    expect(sellPrice(price.basePrice)).toBe(351_640);
-    expect(packagePriceInclGst(price)).toBe("₹3,51,640");
-    expect(packagePriceLine(price)).toBe("Base price · ₹3,51,640 including 18% GST");
+describe("Portable CCTV Monitoring Room Cabin: the price (sold online)", () => {
+  it("shows ONE GST-inclusive price, ₹3,51,640, the figure the page showed while enquiry-only", () => {
+    const c = getCommerce(ID)!;
+    expect(c.basePrice).toBe(298_000);
+    expect(sellPrice(c.basePrice)).toBe(351_640);
+    expect(fixedPriceText(ID)).toBe("₹3,51,640");
   });
 
-  it("states what the price covers and what the integrator supplies or is quoted separately, in the copy's words", () => {
-    expect(price.covers).toBe(
-      "The base price covers the cabin, fitted console, monitor mounts, rack bay, UPS shelf, cable ducts and internal wiring ex-works from our Bangalore yard.",
+  it("states what the price covers and what the integrator supplies, in the copy's words", () => {
+    expect(CCTV_MONITORING_ROOM_DELIVERY.price).toBe(
+      "The price covers the cabin, fitted console, monitor mounts, rack bay, UPS shelf, cable ducts and internal wiring. Your integrator supplies the monitors, recorders, switches, rack, UPS and AC. The rack, UPS and AC can also be quoted as options. Plinth work is not part of the price.",
     );
-    expect(price.quotedSeparately).toBe(
-      "Your integrator supplies the monitors, recorders, switches, rack, UPS and AC. The rack, UPS and AC can also be quoted as options. Transport, crane placement and plinth work are quoted for your location.",
-    );
-    // The price box and the delivery paragraph say the same thing.
-    expect(CCTV_MONITORING_ROOM_DELIVERY.price).toBe(`${price.covers} ${price.quotedSeparately}`);
+    expect(CCTV_MONITORING_ROOM_DELIVERY.price).not.toMatch(/proposed|ex-works|quoted for your location/i);
   });
 
-  it("is shown only while the cabin is not sold online, and never also as price options or layouts", () => {
+  it("is no longer a display-only price, and never a price option or layout", () => {
+    expect(skusWithQuoteOnlyPackagePrice()).not.toContain(SKU);
+    expect(quoteOnlyPackagePrice(SKU, false)).toBeUndefined();
     expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
     expect(skusWithQuoteOnlyPriceOptions()).not.toContain(SKU);
     expect(quoteOnlyPriceOptions(SKU, false)).toBeUndefined();
     expect(quoteOnlyLayoutPrices(SKU, false)).toBeUndefined();
   });
 
-  it("renders in the price box and the size table with no buy path, and is typed nowhere in the copy", () => {
-    expect(view).toContain("<QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />");
-    expect(content.match(/packagePriceInclGst\(price\)/g)).toHaveLength(1);
-    expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh|formatINR|sellPrice/i);
+  it("renders in the size table from the commerce record, beside the template's buy box, and is typed nowhere in the copy", () => {
+    expect(content.match(/fixedPriceText\(ID\)/g)).toHaveLength(1);
+    expect(content).toContain("{price}");
+    expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh|formatINR|sellPrice|quoteOnlyPackagePrice/i);
+    // The buy path is the template's (ProductActions: Buy Now and Add to Cart), not a second one in the copy.
     expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA/);
   });
 
@@ -272,13 +301,10 @@ describe("Portable CCTV Monitoring Room Cabin: the base price (display only)", (
       product: JSON.stringify(product),
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
-      price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-CMR-2010"')[0].split("Portable CCTV Monitoring Room Cabin (id 68)")[1] ?? "",
       commerceRecordComment: read("src/data/productCommerce.ts").split('id: "68", sku: "POC-CMR-2010"')[0].split("PORTABLE CCTV MONITORING ROOM CABIN")[1] ?? "",
       productRecordComment: read("src/data/products.ts").split('id: "68",')[0].split("PORTABLE CCTV MONITORING ROOM CABIN")[1] ?? "",
       seoRecordComment: read("src/data/productSEO.ts").split('"68": {')[0].split("Portable CCTV Monitoring Room Cabin (id 68)")[1] ?? "",
     };
-    expect(sources.priceRecordComment.length).toBeGreaterThan(100);
     expect(sources.commerceRecordComment.length).toBeGreaterThan(100);
     expect(sources.productRecordComment.length).toBeGreaterThan(100);
     expect(sources.seoRecordComment.length).toBeGreaterThan(100);
@@ -294,7 +320,7 @@ describe("Portable CCTV Monitoring Room Cabin: the base price (display only)", (
 describe("Portable CCTV Monitoring Room Cabin: the owner's copy below the gallery", () => {
   it("keeps the owner's sections in order, with one quote button to the contact page", () => {
     const headings = [
-      "Size and base price",
+      "Size and price",
       "Layout and included fit-out",
       "Where it fits",
       "Delivery and site quotation",
@@ -341,8 +367,10 @@ describe("Portable CCTV Monitoring Room Cabin: the owner's copy below the galler
         text: "A steel door with a viewing port opens in the front long wall, with a coat hook inside. One wide two-panel sliding window in the same wall has a blackout blind.",
       },
     ]);
+    // The copy's site-quote paragraph, now for layout changes and options; its fabrication period gave way to
+    // the shared dispatch window (ONLINE_CABIN_BUYING_TERMS).
     expect(CCTV_MONITORING_ROOM_DELIVERY.siteQuote).toBe(
-      "Share your delivery PIN code, camera count, screen sizes, rack dimensions and proposed cable-entry side. We’ll provide a layout showing the console, monitor wall, equipment corner and duct position. The indicative fabrication period is 3–4 weeks, subject to the agreed fit-out and production schedule.",
+      "For a different layout or options, share your delivery PIN code, camera count, screen sizes, rack dimensions and proposed cable-entry side. We’ll provide a layout showing the console, monitor wall, equipment corner and duct position.",
     );
   });
 
@@ -366,7 +394,7 @@ describe("Portable CCTV Monitoring Room Cabin: the owner's copy below the galler
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       `${seo.title} ${seo.h1} ${seo.description}`,
       JSON.stringify({ bestFor: c.bestFor, note: c.note }),
-      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
+      JSON.stringify(CCTV_MONITORING_ROOM_DELIVERY),
       getProductApplication(product.categorySlug, SLUG),
       getProductGalleryNote(SLUG) ?? "",
       ...GALLERY.map((src) => getImageAltText(src) ?? ""),
@@ -512,7 +540,7 @@ describe("Portable CCTV Monitoring Room Cabin: images", () => {
 });
 
 describe("Portable CCTV Monitoring Room Cabin: the portable cabin range card", () => {
-  it("joins Office & Site with no online price, linking to its own page", () => {
+  it("joins Office & Site with its online price, linking to its own page", () => {
     expect(rangeGroupOf(product)).toBe("office-site");
     const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
     expect(card).toBeDefined();
@@ -520,7 +548,7 @@ describe("Portable CCTV Monitoring Room Cabin: the portable cabin range card", (
       name: NAME,
       size: "20 × 10 ft (200 sq ft)",
       construction: "Mild-steel frame with 50 mm PUF sandwich panels",
-      price: null,
+      price: 351_640,
       href: `/products/${SLUG}`,
     });
     expect(card.confirmConfiguration).toBe(false);

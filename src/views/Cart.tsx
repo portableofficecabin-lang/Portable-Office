@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { SEOHead } from "@/components/SEOHead";
 import { computeTotals } from "@/lib/pricing/orderTotals";
+import { isSingleUnitOfferSku } from "@/lib/pricing/singleUnitOffers";
+import { QuotationRequiredNotice } from "@/components/checkout/QuotationRequiredNotice";
 import { formatINR, GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { Trash2, Plus, Minus, ArrowRight, ShoppingBag, Loader2 } from "lucide-react";
 
@@ -42,7 +44,7 @@ export default function CartPage() {
         title="Your Cart"
         meta={
           !isLoading && items.length > 0
-            ? `${items.length} ${items.length === 1 ? "item" : "items"} ready for checkout`
+            ? `${items.length} ${items.length === 1 ? "item" : "items"}${totals.quotationRequired ? "" : " ready for checkout"}`
             : undefined
         }
         size="compact"
@@ -71,6 +73,8 @@ export default function CartPage() {
             <div className="space-y-4">
               {items.map(item => {
                 const line = lineByProduct.get(item.product_id);
+                // Sold online one per order (singleUnitOffers.ts): no "+" beyond one.
+                const singleUnit = !!line && isSingleUnitOfferSku(line.sku);
                 /* Below sm the row's fixed parts (image + qty controls + remove + gaps +
                    padding) alone exceed a 320px viewport, so the name column was crushed to
                    nothing and the remove button pushed past the screen edge. Wrapping lets
@@ -112,7 +116,13 @@ export default function CartPage() {
                       <Minus className="h-4 w-4" />
                     </button>
                     <span className="w-8 text-center font-semibold">{item.quantity}</span>
-                    <button onClick={() => updateQuantity(item.id, item.quantity + 1)} aria-label="Increase quantity" className="w-8 h-8 rounded-full bg-muted flex items-center justify-center hover:bg-accent/10 transition-colors">
+                    <button
+                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                      disabled={singleUnit}
+                      aria-label={singleUnit ? "Increase quantity (one per online order)" : "Increase quantity"}
+                      title={singleUnit ? "One per online order" : undefined}
+                      className="w-8 h-8 rounded-full bg-muted flex items-center justify-center hover:bg-accent/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-muted"
+                    >
                       <Plus className="h-4 w-4" />
                     </button>
                   </div>
@@ -141,6 +151,15 @@ export default function CartPage() {
                     them full-width below sm; sm+ is byte-identical to the old row layout.
                     flex-1 becomes sm:flex-1 because in column direction it would stretch
                     button HEIGHTS, not widths. */}
+                {/* A cabin sold online one per order, on its own, is in a cart with something
+                    else or more than one of it: offer the quotation instead of checkout. The
+                    cart itself is left exactly as the customer made it. */}
+                {totals.quotationRequired ? (
+                  <QuotationRequiredNotice
+                    message={totals.quotationRequired}
+                    rows={items.map((i) => ({ name: i.product?.name || "Product", quantity: i.quantity }))}
+                  />
+                ) : (
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button variant="accent" size="lg" className="sm:flex-1" asChild>
                     <Link href="/checkout">
@@ -151,6 +170,7 @@ export default function CartPage() {
                     <Link href="/products">Browse More Products</Link>
                   </Button>
                 </div>
+                )}
               </div>
             </div>
           )}

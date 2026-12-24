@@ -3,14 +3,17 @@ import { readFileSync } from "node:fs";
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products } from "./products";
 import { getCommerce, isPurchasable, offerProductIdFor } from "./productCommerce";
-import { MERCHANT_LIVE_SKUS, isMerchantCard } from "./merchantLiveOffers";
+import { MERCHANT_BATCH_SKUS, MERCHANT_LIVE_SKUS, isMerchantCard } from "./merchantLiveOffers";
 
 describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
-  it("is exactly the set of offers the feed generates, so a feed change cannot pass unnoticed", async () => {
+  it("are, with the named batch additions, exactly the set of offers the feed generates, so a feed change cannot pass unnoticed", async () => {
     const xml = await merchantFeedGET().text();
     const fed = [...xml.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map((m) => m[1]).sort();
-    expect(fed).toHaveLength(27);
-    expect(fed).toEqual([...MERCHANT_LIVE_SKUS].sort());
+    expect(MERCHANT_LIVE_SKUS.size).toBe(27);
+    expect([...MERCHANT_BATCH_SKUS].sort()).toEqual(["POC-CMR-2010", "POC-RRC-2010"]);
+    expect([...MERCHANT_BATCH_SKUS].filter((sku) => MERCHANT_LIVE_SKUS.has(sku))).toEqual([]);
+    expect(fed).toHaveLength(29);
+    expect(fed).toEqual([...MERCHANT_LIVE_SKUS, ...MERCHANT_BATCH_SKUS].sort());
   });
 
   it("treats every card that sells or stands for a live offer as a Merchant card", () => {
@@ -22,7 +25,7 @@ describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
     expect(merchantCards.sort()).toEqual([...ownOffer, "34", "10"].sort());
   });
 
-  it("leaves exactly these orderable cards outside Merchant for the card update", () => {
+  it("leaves exactly these orderable cards outside the frozen list for the card update", () => {
     const orderableOutside = products
       .filter((p) => isPurchasable(offerProductIdFor(p.id)) && !isMerchantCard(p.id))
       .map((p) => `${p.id} ${getCommerce(p.id)?.sku}`);
@@ -37,8 +40,15 @@ describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
         "33 POC-SC-NRSP",
         "41 POC-VIP-40",
         "46 POC-PC-STEEL",
+        // The 20 × 10 ft batch (MERCHANT_BATCH_SKUS): orderable and fed, but not frozen. Each is in stock,
+        // so its card shows the badge under either rule.
+        "61 POC-RRC-2010",
+        "68 POC-CMR-2010",
       ].sort(),
     );
+    for (const sku of MERCHANT_BATCH_SKUS) {
+      expect(products.find((p) => getCommerce(p.id)?.sku === sku)?.inStock).toBe(true);
+    }
   });
 });
 

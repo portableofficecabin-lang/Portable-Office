@@ -3571,7 +3571,7 @@ export const products: Product[] = [
       "Give your operators a dedicated room to watch camera feeds, log incidents and coordinate responses. This 20 × 10 ft CCTV monitoring cabin pairs a two-seat console with a monitor wall and an equipment corner beside it. A blackout blind and dimmable lights help reduce glare. Internal wiring and cable routes are fitted before delivery so your integrator can connect the equipment on site.",
     // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
-      "A 20 × 10 ft portable CCTV monitoring room with a two-seat console, a monitor wall, a rack bay with a UPS shelf and pre-fitted cable ducts. Supplied on enquiry.",
+      "A 20 × 10 ft portable CCTV monitoring room with a two-seat console, a monitor wall, a rack bay with a UPS shelf and pre-fitted cable ducts.",
     // The copy's size table and specification table, row for row, matched to the pictures (owner,
     // 2026-12-19): light wood-finish walls, and a window row for the one wide sliding window. No price.
     // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
@@ -4328,7 +4328,7 @@ export const products: Product[] = [
       "Give arriving guests a dedicated place to check in, collect keys and wait. This 20 × 10 ft Resort Reception Cabin combines a fitted front desk, seating for two guests and a lockable storeroom. It suits resorts, farm stays, campsites and visitor sites with a shared arrival point.",
     // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
-      "A 20 × 10 ft reception cabin with a fitted check-in counter, seating for two guests and a lockable storeroom, supplied on enquiry.",
+      "A 20 × 10 ft reception cabin with a fitted check-in counter, seating for two guests and a lockable storeroom.",
     // The owner's specifications table, in order; no price. The copy's first row ("External size and
     // height") is split into "Dimensions" and "Height" with the same facts: the page's "Size:" line shows
     // the first row whose label names dimensions, size or floor area (ProductDetailServer sizeSpec). The

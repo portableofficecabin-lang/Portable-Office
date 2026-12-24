@@ -288,24 +288,11 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, crane placement and plinth work are quoted separately.",
   },
   /*
-   * Portable CCTV Monitoring Room Cabin (id 68). Owner's page copy, 2026-12-19: one 20 × 10 ft room with a
-   * two-seat console, monitor mounts, a rack bay, a UPS shelf and cable ducts, enquiry-only with "Request
-   * a Site Quote" and kept out of the Merchant feed. The copy's rule: display the GST-inclusive figure as
-   * the only customer-facing price and exclude the listing from the Merchant feed. `covers` and
-   * `quotedSeparately` are the copy's "Delivery and site quotation" paragraph, word for word. Only the
-   * GST-inclusive figure is published: the owner's tax breakdown, benchmark and price comparison stay
-   * internal, as the copy asks.
-   *
-   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
+   * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23), so no longer quote-only: the CCTV
+   * Monitoring Room (POC-CMR-2010) and Resort Reception (POC-RRC-2010) cabins. Their display-only base prices
+   * moved, unchanged, to productCommerce.ts basePrice (298000, 299000), the one figure the page, cart, checkout,
+   * Razorpay order, JSON-LD and feed now share. The entries are in git history should one return to enquiry-only.
    */
-  "POC-CMR-2010": {
-    label: "Base price",
-    basePrice: 298_000,
-    covers:
-      "The base price covers the cabin, fitted console, monitor mounts, rack bay, UPS shelf, cable ducts and internal wiring ex-works from our Bangalore yard.",
-    quotedSeparately:
-      "Your integrator supplies the monitors, recorders, switches, rack, UPS and AC. The rack, UPS and AC can also be quoted as options. Transport, crane placement and plinth work are quoted for your location.",
-  },
   /*
    * Portable Mobile Repair Shop Cabin (id 71). Owner's page copy, 2026-12-19: one 10 × 10 ft fitted phone
    * repair cabin with an L-shaped repair bench, lockable storage and an accessory display (matched to the
@@ -455,23 +442,6 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     basePrice: 140_000,
     gstBreakdown: true,
     quotedSeparately: "Availability is confirmed in your written quotation.",
-  },
-  /*
-   * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61). Owner's page copy, 2026-12-18: one
-   * fitted reception cabin, enquiry-only with "Request a Site Quote", and the copy's instruction to use
-   * the price for display only. "The displayed base price covers the fitted cabin listed above, ex-works
-   * from our Bangalore yard. Transport, crane placement and plinth work are quoted separately for your
-   * location." This box sits beside the gallery, above that list, so it drops "listed above"; the copy
-   * below the gallery keeps the sentence whole. Only that GST-inclusive figure is published; the owner's
-   * price breakdown and benchmark stay off the page.
-   *
-   * Stored before GST in whole rupees; sellPrice() gives ₹3,52,820 including 18% GST exactly.
-   */
-  "POC-RRC-2010": {
-    label: "Ex-works base price",
-    basePrice: 299_000,
-    covers: "The displayed base price covers the fitted cabin, ex-works from our Bangalore yard.",
-    quotedSeparately: "Transport, crane placement and plinth work are quoted separately for your location.",
   },
   /*
    * Electrical Control Room Cabin (id 64). Owner's page copy, 2026-12-19: one 20 × 10 ft panel-ready
