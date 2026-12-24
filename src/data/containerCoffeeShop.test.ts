@@ -19,6 +19,7 @@ import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
 import { packagePriceInclGst, packagePriceLine, packagePriceNote, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
 import { RELATED_RAIL_EXCLUSIONS, relatedRailExclusionsFor } from "./relatedRailExclusions";
+import { PINNED_RELATED_RAILS, pinnedRelatedProducts } from "./merchantRelatedRails";
 import { CATEGORY_LINKS } from "./categoryLandings";
 import { sellPrice } from "@/lib/pricing/gst";
 import { ProductKeySpecs } from "@/components/products/ProductKeySpecs";
@@ -562,9 +563,12 @@ describe("Container Coffee Shop: the portable cabin range card", () => {
 });
 
 describe("Container Coffee Shop: related rails", () => {
-  /** The rule ProductDetailServer applies: the three products that follow a page in its category, wrapping
-   *  round, leaving out the products listed for that page in relatedRailExclusions.ts. */
+  /** The rule ProductDetailServer applies: the page's pinned row (merchantRelatedRails.ts) when it has one,
+   *  otherwise the three products that follow it in its category, wrapping round, leaving out the products
+   *  listed for that page in relatedRailExclusions.ts. */
   const railOf = (id: string, catalogue = products) => {
+    const pinned = pinnedRelatedProducts(id, catalogue);
+    if (pinned) return pinned.map((p) => p.id);
     const page = catalogue.find((p) => p.id === id)!;
     const excluded = relatedRailExclusionsFor(id);
     const siblings = catalogue.filter((p) => p.categorySlug === page.categorySlug);
@@ -576,14 +580,23 @@ describe("Container Coffee Shop: related rails", () => {
   };
   const withoutCoffeeShop = products.filter((p) => p.id !== ID);
 
-  it("keeps the tile off the Resort Reception and Electrical Control Room pages, whose rails stay as they were", () => {
-    expect(Object.keys(RELATED_RAIL_EXCLUSIONS).sort()).toEqual(["61", "64"]);
-    expect(RELATED_RAIL_EXCLUSIONS["61"]).toContain(ID);
-    expect(RELATED_RAIL_EXCLUSIONS["64"]).toContain(ID);
+  it("applies the template's rule: a pinned row first, otherwise the category rotation", () => {
+    expect(view).toContain("const relatedProducts = pinnedRelatedProducts(product.id, allProducts) ?? (() => {");
+    expect(view).toContain("return rotated.filter((p) => p.id !== product.id && !railExclusions.includes(p.id)).slice(0, 3);");
+  });
+
+  it("stays off the pinned rails of the Resort Reception and Electrical Control Room pages, with no rail exclusion of its own", () => {
+    // Appended last in Portable Cabins, the coffee shop would follow 61 and 64 in the rotation; their rows are
+    // pinned (merchantRelatedRails.ts), so they stay the rows they show on main.
     for (const id of ["61", "64"]) {
+      expect({ id, pinned: id in PINNED_RELATED_RAILS }).toEqual({ id, pinned: true });
+      expect({ id, rail: railOf(id) }).toEqual({ id, rail: [...PINNED_RELATED_RAILS[id]] });
       expect({ id, rail: railOf(id) }).toEqual({ id, rail: railOf(id, withoutCoffeeShop) });
       expect({ id, hasTile: railOf(id).includes(ID) }).toEqual({ id, hasTile: false });
     }
+    expect(Object.values(PINNED_RELATED_RAILS).some((ids) => ids.includes(ID))).toBe(false);
+    expect(Object.values(RELATED_RAIL_EXCLUSIONS).some((ids) => ids.includes(ID))).toBe(false);
+    expect(relatedRailExclusionsFor(ID)).toEqual([]);
   });
 
   it("leaves every Merchant feed product's rail as it was", () => {
