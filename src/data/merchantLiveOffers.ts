@@ -46,12 +46,14 @@ export const MERCHANT_LIVE_SKUS: ReadonlySet<string> = new Set([
  * their cards render by the rule for orderable cards (each is in stock, so the badge, price, Details, Buy Now
  * and Add to Cart show either way), and nothing about the 27 or the Container Office card depends on them.
  * merchantLiveOffers.test.ts checks that the feed is exactly the 27 plus these, so no other offer can join.
- * First Aid (POC-FAR-2010), Salon (POC-SLN-2010) and Electrical Control Room (POC-ECR-2010) are held back,
- * enquiry-only, until production confirms their build details (owner, 2026-12-23).
+ * Electrical Control Room (POC-ECR-2010) joins as the next single product (owner brief 2026-12-24), one cabin
+ * per order. First Aid (POC-FAR-2010) and Salon (POC-SLN-2010) are held back, enquiry-only, until production
+ * confirms their build details (owner, 2026-12-23).
  */
 export const MERCHANT_BATCH_SKUS: ReadonlySet<string> = new Set([
   "POC-CMR-2010",
   "POC-RRC-2010",
+  "POC-ECR-2010",
 ]);
 
 /**
