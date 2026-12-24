@@ -369,6 +369,25 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, placement and plinth work are quoted for your location.",
   },
   /*
+   * Portable ATM Cabin, 8 × 8 ft (id 80). Owner's page copy, 2026-12-24: one 8 × 8 ft prefabricated ATM
+   * enclosure with a reinforced machine bay, a toughened glass front and entrance door, UPS cabinet space,
+   * CCTV wiring provisions, an illuminated signage band and a split AC provision, enquiry-only with the
+   * copy's "Request a Quote" and never fed. The copy gives the price: "Standard package price: ₹1,19,180
+   * inclusive of GST." `label` is the copy's own words; `covers` is left out, because the copy's "Standard
+   * Package Includes" list is on the page; `quotedSeparately` is what the standard price leaves out (owner,
+   * 2026-12-24) followed by the copy's "Price and Delivery" transport sentence, word for word. Only the
+   * GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹1,19,180 including 18% GST exactly.
+   */
+  "POC-ATM-0808": {
+    label: "Standard package price",
+    basePrice: 101_000,
+    quotedSeparately:
+      "The standard package price does not include the ATM machine, UPS equipment, CCTV cameras, the split AC unit or bank branding. " +
+      "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
+  },
+  /*
    * Portable First Aid Room Cabin (id 67). Owner's page copy, 2026-12-19: one 20 × 10 ft fitted first aid
    * room with a treatment area, a hand-wash station, an attendant's desk and rear storage (matched to the
    * pictures, owner, 2026-12-19), enquiry-only with "Request a Site Quote" and kept out of the Merchant
