@@ -19,6 +19,7 @@ import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
 import { relatedRailExclusionsFor } from "./relatedRailExclusions";
 import { PINNED_RELATED_RAILS, pinnedRelatedProducts } from "./merchantRelatedRails";
 import { CATEGORY_LINKS } from "./categoryLandings";
+import { AVAILABILITY_PILL_LABEL, showsAvailabilityPill, skusWithoutAvailabilityPill } from "./quoteOnlyAvailabilityPill";
 import { sellPrice } from "@/lib/pricing/gst";
 import {
   RESTAURANT_CABIN_APPLICATIONS,
@@ -29,6 +30,7 @@ import {
   RESTAURANT_CABIN_NOT_INCLUDED,
   RESTAURANT_CABIN_OPTIONAL,
   RESTAURANT_CABIN_PACKAGE,
+  RESTAURANT_CABIN_PACKAGE_SCOPE,
   RESTAURANT_CABIN_QUOTE,
   RESTAURANT_CABIN_STEPS,
 } from "@/components/products/PortableRestaurantCabinContent";
@@ -48,7 +50,11 @@ import {
  *   - owner, 2026-12-24, "2, 1, 3, 4": the front three-quarter view, the front, the dining interior and the
  *     rear wall;
  *   - id 78 (77 is the Container Coffee Shop's, on its own branch), filed with the portable cabins and
- *     shown in the Shops group of the portable cabin range, beside the Container Cafe and Restaurant (47).
+ *     shown in the Shops group of the portable cabin range, beside the Container Cafe and Restaurant (47);
+ *   - owner, 2026-12-24, confirming ₹9,26,300 incl. GST as the display price: enquiry-only with "Available
+ *     to Order" and the existing enquiry buttons; one sentence sets the included fittings and furniture
+ *     apart from what the pictures only show; transportation and placement confirmed separately; no
+ *     unconfirmed manufacturing, dispatch or delivery commitment; the 29 fed entries unchanged.
  * Only the GST-inclusive price is published.
  */
 
@@ -132,6 +138,19 @@ describe("Portable Restaurant Cabin (POC-PRC-4012): an enquiry-only listing", ()
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(SKU);
     expect(xml).not.toContain(SLUG);
+  });
+
+  it("reads Available to Order, like every product, while staying enquiry-only (owner, 2026-12-24)", () => {
+    expect(AVAILABILITY_PILL_LABEL).toBe("Available to Order");
+    // The pill on the gallery's main image needs inStock; the one beside the delivery line needs the SKU
+    // off the no-pill list. Neither makes the cabin purchasable.
+    expect(getCommerce(ID)!.inStock).toBe(true);
+    expect(skusWithoutAvailabilityPill()).not.toContain(SKU);
+    expect(showsAvailabilityPill(SKU, isPurchasable(ID))).toBe(true);
+    // The enquiry route stays: the custom kind keeps the WhatsApp and Call buttons, and the copy's own
+    // Request a Quote button goes to the contact page.
+    expect(content).toContain('href="/contact"');
+    expect(content).toContain('aria-label="Request a Quote for the Portable Restaurant Cabin"');
   });
 
   it("uses the owner's H1 and introduction, with a meta title and description drawn from the copy", () => {
@@ -430,6 +449,44 @@ describe("Portable Restaurant Cabin: the owner's copy, word for word", () => {
       "Extended outdoor seating canopy",
       "Customer-specific branding and signage",
     ]);
+  });
+
+  it("sets the included fittings and furniture apart from what the pictures only show (owner, 2026-12-24)", () => {
+    expect(RESTAURANT_CABIN_PACKAGE_SCOPE).toBe(
+      "The standard package includes only the fittings and furniture listed below. Other furniture, appliances and equipment seen in the pictures, such as the additional tables and chairs, the split AC units and the tabletop items, are shown for illustration and are not included.",
+    );
+    // Shown once, straight under the "Standard Package Includes" heading and above its three lists.
+    expect(ownSource.match(/\{PACKAGE_SCOPE\}/g)).toHaveLength(1);
+    expect(ownSource).toMatch(/Standard Package Includes\s*<\/h2>\s*<p data-package-scope className="[^"]*">\s*\{PACKAGE_SCOPE\}\s*<\/p>\s*<div className="grid/);
+    // It agrees with the copy: the six tables and 24 chairs are included, so only ADDITIONAL tables and
+    // chairs are pictured only; AC units, crockery and cutlery are on the copy's not-included list.
+    expect(RESTAURANT_CABIN_PACKAGE[0].items.slice(0, 2)).toEqual(["Six dining tables", "24 dining chairs"]);
+    expect(RESTAURANT_CABIN_PACKAGE_SCOPE).toContain("the additional tables and chairs");
+    expect(RESTAURANT_CABIN_NOT_INCLUDED).toContain("Air-conditioning units");
+    expect(RESTAURANT_CABIN_NOT_INCLUDED).toContain("Crockery and cutlery");
+    // No image label wording (owner, 2026-12-15), and the approved gallery note is left as it was.
+    expect(RESTAURANT_CABIN_PACKAGE_SCOPE).not.toMatch(/photo|concept|reference|render|\bAI\b|real\b|generated|illustrative/i);
+    expect(getProductGalleryNote(SLUG)).toBe(
+      "The standard package seats 24 at six tables and includes a separate 12 × 12 ft kitchen. Split AC units and sign lettering are not included.",
+    );
+  });
+
+  it("confirms transportation and placement separately and makes no unconfirmed manufacturing, dispatch or delivery commitment", () => {
+    // Transportation, unloading and positioning: quoted separately in the price box, listed as not included
+    // and arranged in the ordering steps, all in the copy's words.
+    expect(quoteOnlyPackagePrice(SKU, false)!.quotedSeparately).toBe(
+      "Transportation, unloading, positioning and additional customisations are quoted separately according to the delivery PIN code and project requirements.",
+    );
+    expect(RESTAURANT_CABIN_NOT_INCLUDED).toContain("Transportation, unloading and positioning");
+    expect(RESTAURANT_CABIN_STEPS).toContain("Receive the final quotation with transportation details.");
+    expect(RESTAURANT_CABIN_STEPS).toContain("Arrange transportation, unloading and positioning.");
+    // The one time in the copy is a proposal held for confirmation at the time of order; delivery is
+    // confirmed in the written quotation; nothing names a dispatch date, place or delivery time.
+    expect(RESTAURANT_CABIN_MANUFACTURING[0]).toContain("subject to confirmation at the time of order");
+    expect(getCommerce(ID)!.deliveryDays).toBe("Confirmed in your written quotation");
+    const own = ownText();
+    expect(own.match(/\d+\s?[–-]\s?\d+\s+(working\s+)?(days|weeks)|\d+\s+(working\s+)?(days|weeks)/gi)).toEqual(["15–20 working days"]);
+    expect(own).not.toMatch(/dispatch(ed)? (within|in|from)|deliver(ed|y)? (within|in) \d|ready to (ship|dispatch)|in stock/i);
   });
 
   it("has the copy's Applications, Manufacturing and Delivery, Ordering Process and Request a Quote text", () => {

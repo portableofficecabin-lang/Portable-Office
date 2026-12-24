@@ -20,6 +20,12 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
  * 12 × 12 ft kitchen, although the dining view shows more tables and no kitchen; the gallery note says what
  * the standard package includes.
  *
+ * INCLUDED OR ONLY PICTURED (owner, 2026-12-24, when confirming the price: "Clearly distinguish included
+ * fittings from furniture, appliances and equipment shown for illustration"): one sentence opens "Standard
+ * Package Includes" and says that only the listed fittings and furniture are included, and that the other
+ * furniture, appliances and equipment in the pictures are not. It is the only text here that is not the
+ * owner's copy. The gallery note stays as approved.
+ *
  * ENQUIRY-ONLY: nothing here shows or charges a price, and nothing makes the cabin purchasable.
  * src/data/portableRestaurantCabin.test.ts guards it.
  */
@@ -89,6 +95,14 @@ const PACKAGE: readonly { heading: string; items: readonly string[] }[] = [
     ],
   },
 ];
+
+/**
+ * What the price includes, set apart from what the pictures only show: the dining view has about twelve
+ * tables, wall-mounted split AC units and items on the tables, and the package lists six tables and 24
+ * chairs, AC provisions only, and no crockery or cutlery.
+ */
+const PACKAGE_SCOPE =
+  "The standard package includes only the fittings and furniture listed below. Other furniture, appliances and equipment seen in the pictures, such as the additional tables and chairs, the split AC units and the tabletop items, are shown for illustration and are not included.";
 
 /** "Items Not Included", as written. */
 const NOT_INCLUDED: readonly string[] = [
@@ -256,6 +270,9 @@ export const PortableRestaurantCabinContent = () => (
       <h2 id="standard-package-heading" className={HEADING}>
         Standard Package Includes
       </h2>
+      <p data-package-scope className="mb-6 text-muted-foreground">
+        {PACKAGE_SCOPE}
+      </p>
       <div className="grid gap-8 md:grid-cols-3">
         {PACKAGE.map((group) => (
           <div key={group.heading}>
@@ -349,6 +366,7 @@ export const PortableRestaurantCabinContent = () => (
 export const RESTAURANT_CABIN_LAYOUT = LAYOUT;
 export const RESTAURANT_CABIN_LAYOUT_NOTE = LAYOUT_NOTE;
 export const RESTAURANT_CABIN_PACKAGE = PACKAGE;
+export const RESTAURANT_CABIN_PACKAGE_SCOPE = PACKAGE_SCOPE;
 export const RESTAURANT_CABIN_NOT_INCLUDED = NOT_INCLUDED;
 export const RESTAURANT_CABIN_OPTIONAL = OPTIONAL;
 export const RESTAURANT_CABIN_APPLICATIONS = APPLICATIONS;
