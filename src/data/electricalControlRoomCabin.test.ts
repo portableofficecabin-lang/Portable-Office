@@ -47,7 +47,10 @@ import {
  *     of the standard price;
  *   - owner, 2026-12-24: the price is for the panel-ready cabin. LT panels, MCC panels, distribution boards,
  *     specialised switchgear and split AC are not included and can be supplied separately on quotation, and
- *     the copy's panel count and the measurements production has not confirmed come off the page.
+ *     the copy's panel count and the measurements production has not confirmed come off the page;
+ *   - owner, later on 2026-12-24: the copy's unconfirmed door hardware (panic bar and external hasp) comes off
+ *     too; the verified double outward-opening door stays, and specialised door hardware can be quoted
+ *     separately.
  * Only the GST-inclusive price is published: the tax breakdown and the competitor benchmark stay internal.
  *
  * Sold online, one cabin per order, since the owner's brief of 2026-12-24 (the standard 20 × 10 ft cabins use
@@ -87,6 +90,11 @@ const DISPATCH_FROM = "Dispatched from Bengaluru or Tamil Nadu, depending on the
  */
 const OPTIONS_ROW =
   "On quotation: LT panels, MCC panels, distribution boards, specialised switchgear and split AC to your electrical requirements; covered floor cable trench, rear cable tray, battery rack bay, alternate louvred opening or a 30 × 10 ft configuration";
+/**
+ * The Door row (owner, later on 2026-12-24): the verified double outward-opening equipment door. The copy's
+ * unconfirmed panic bar and external hasp are gone; specialised door hardware is quoted separately.
+ */
+const DOOR_ROW = "Outward-opening double equipment-entry door. Specialised door hardware can be quoted separately to suit your requirements.";
 const TRENCH_FAQ = {
   q: "Can a cable trench be added?",
   a: "Yes. A covered floor trench can be reviewed with a raised chassis. We can also coordinate a floor opening with a trench in the customer’s plinth.",
@@ -373,7 +381,7 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
       fittings: spec("Fittings"),
     }).toEqual({
       floor: "Steel chassis, cement fibre board and vinyl finish",
-      door: "Outward-opening double equipment-entry door with panic bar and external hasp. Final hardware follows the agreed access and exit layout.",
+      door: DOOR_ROW,
       window: "One sliding window beside the door",
       ventilation: "One high-level louvred vent with a weather hood in the end wall",
       fittings: "Extinguisher and first-aid brackets, electrical danger board and shock-treatment chart",
@@ -484,7 +492,19 @@ describe("Electrical Control Room Cabin: what the price includes (owner, 2026-12
     expect(feedItem(xml, SKU).price).toBe("350460.00 INR");
   });
 
-  it("carries no panel count and none of the measurements production has not confirmed", async () => {
+  it("names no door hardware but the double door, and quotes specialised door hardware separately (owner, later on 2026-12-24)", async () => {
+    expect(spec("Door")).toBe(DOOR_ROW);
+    const body = feedItemBody(await merchantFeedGET().text(), SKU);
+    // The feed submits the row whole: as a product detail, and as one of its six highlights, within Google's
+    // 150 characters so it is never cut.
+    expect(body.match(/<g:attribute_name>Door<\/g:attribute_name>\s*<g:attribute_value>([\s\S]*?)<\/g:attribute_value>/)?.[1]).toBe(
+      DOOR_ROW,
+    );
+    expect(body).toContain(`<g:product_highlight>Door: ${DOOR_ROW}</g:product_highlight>`);
+    expect(`Door: ${DOOR_ROW}`.length).toBeLessThanOrEqual(150);
+  });
+
+  it("carries no panel count, no door hardware and none of the measurements production has not confirmed", async () => {
     const c = getCommerce(ID)!;
     const seo = getProductSEO(ID, product.name);
     const text = [
@@ -508,8 +528,8 @@ describe("Electrical Control Room Cabin: what the price includes (owner, 2026-12
     const MEASURE = /\d+(?:\s?×\s?\d+)?\s?(?:sq ft|mm|ft|in|A)\b/g;
     const allowed = new Set(["20 × 10 ft", "200 sq ft", "9 ft", "6 in", "8 ft", "50 mm", "6 A", "16 A", "30 × 10 ft"]);
     expect([...new Set(text.match(MEASURE) ?? [])].filter((m) => !allowed.has(m))).toEqual([]);
-    // No panel count or width, aisle width, door size, trench depth or stud size.
-    expect(text).not.toMatch(/five to six|initial layout estimate|800 mm|6 ft clear|5 × 7|18 in\b|\bM1\d\b/i);
+    // No panel count or width, aisle width, door size, trench depth or stud size, and no door hardware.
+    expect(text).not.toMatch(/five to six|initial layout estimate|800 mm|6 ft clear|5 × 7|18 in\b|\bM1\d\b|panic|\bhasp\b|final hardware/i);
   });
 });
 

@@ -4394,7 +4394,9 @@ export const products: Product[] = [
      * distribution boards, specialised switchgear or split AC, which can be supplied separately on
      * quotation; the introduction and the Options row say so (the feed submits both), and the copy's
      * measurements production has not confirmed (door size, aisle width, panel count and width, trench
-     * depth, earthing-stud size) are gone. The copy also specified a second door and an
+     * depth, earthing-stud size) are gone, and so is the door hardware it named (a panic bar and an
+     * external hasp; owner, later on 2026-12-24: specialised door hardware can be quoted separately).
+     * The copy also specified a second door and an
      * operator's area at one end, a covered floor cable trench with an aisle mat, and two exhaust fans
      * with two low-level inlets; the owner chose to match the pictures instead (2026-12-19), so the
      * standard build has none of them (the trench is listed as an option, with the copy's own FAQ answer).
@@ -4422,7 +4424,11 @@ export const products: Product[] = [
     // 2026-12-19): one double door, a sliding window and one louvred vent; no second door, no operator's
     // furniture and no trench as standard (the trench moves to the copy's options). No price. Owner,
     // 2026-12-24: the door size and the earthing-stud size are gone (production has not confirmed them),
-    // and the Options row leads with the panels, switchgear and split AC, on quotation.
+    // and the Options row leads with the panels, switchgear and split AC, on quotation. Owner, later on
+    // 2026-12-24: the door hardware the copy named (a panic bar and an external hasp) is gone too, as
+    // production has not confirmed it, with the copy's "final hardware" sentence; the Door row keeps the
+    // verified double outward-opening door and says specialised door hardware can be quoted separately.
+    // The Door row is one of the feed's six highlights, so it stays within Google's 150 characters.
     // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
     // dimensions, size or floor area (ProductDetailServer sizeSpec).
     specifications: [
@@ -4432,7 +4438,7 @@ export const products: Product[] = [
       { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish, with two earthing studs bonded to the chassis" },
       { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels. Rock-wool panels can be quoted to suit the project specification." },
       { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
-      { label: "Door", value: "Outward-opening double equipment-entry door with panic bar and external hasp. Final hardware follows the agreed access and exit layout." },
+      { label: "Door", value: "Outward-opening double equipment-entry door. Specialised door hardware can be quoted separately to suit your requirements." },
       { label: "Window", value: "One sliding window beside the door" },
       { label: "Ventilation", value: "One high-level louvred vent with a weather hood in the end wall" },
       { label: "Electrical", value: "FRLS copper wiring in conduit, MCB board, LED and emergency lighting, four 6 A sockets, one 16 A socket and an AC point" },
