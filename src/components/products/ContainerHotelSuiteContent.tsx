@@ -332,7 +332,9 @@ const BENEFITS: readonly { title: string; text: string }[] = [
   },
 ];
 
-/** "Order and Delivery Process": each step's lead and its text, as written and in order. */
+/** "Order and Delivery Process": each step's lead and its text, as written and in order. The owner (2026-12-24) replaced
+ *  the copy's "15–20 working days" manufacturing estimate with the standard sentence that manufacturing and dispatch
+ *  schedules are confirmed in the written quotation, so the page states no time window. */
 const ORDER_PROCESS: readonly { step: string; text: string }[] = [
   { step: "Submit your enquiry:", text: "Share your delivery PIN code, property photographs and approach-road details." },
   {
@@ -345,7 +347,7 @@ const ORDER_PROCESS: readonly { step: string; text: string }[] = [
   },
   {
     step: "Factory manufacturing:",
-    text: "Estimated manufacturing period is 15–20 working days following advance payment and drawing approval.",
+    text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
   },
   {
     step: "Transportation and placement:",

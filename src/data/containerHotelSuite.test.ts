@@ -64,7 +64,9 @@ import {
  *     "Technical Specifications" table, the "Standard Package Price" table with its price basis, "Included in
  *     the Price" and "Not Included in the Price", "Suitable Applications", "Benefits of a Container Hotel
  *     Suite", "Order and Delivery Process", eleven FAQs, the "SEO Image File Names and Alt Text" and the "SEO
- *     Keywords";
+ *     Keywords"; except that the owner (2026-12-24) replaced the manufacturing step's "15–20 working days" estimate
+ *     with the standard sentence "Manufacturing and dispatch schedules will be confirmed in your written quotation,
+ *     based on the approved specifications and production availability.";
  *   - the copy's "Order and Delivery Process": an enquiry, then a quotation confirming the layout, finishes,
  *     package price and transportation: enquiry-only (kind "custom", priceConfirmed false, basePrice 0), never
  *     fed, with one display-only standard package price, which the copy shows with its GST breakdown;
@@ -213,7 +215,7 @@ describe("Container Hotel Suite (POC-CHS-4012): an enquiry-only listing", () => 
     }
   });
 
-  it("makes no fixed delivery promise beyond the copy's own manufacturing estimate, and withholds the sheet-steel grade row", () => {
+  it("makes no fixed manufacturing, dispatch or delivery promise, and withholds the sheet-steel grade row", () => {
     const c = getCommerce(ID)!;
     expect(c.deliveryDays).toBe("Confirmed in your written quotation");
     expect(c.size).toBe("40 × 12 ft (480 sq ft)");
@@ -228,15 +230,23 @@ describe("Container Hotel Suite (POC-CHS-4012): an enquiry-only listing", () => 
     for (const word of (chips.find((s) => s.label === "Best For")?.value ?? "").split(/\s+/)) {
       expect({ word, short: word.length <= 9 }).toEqual({ word, short: true });
     }
-    // The key-spec strip names no working-day window; the copy's one estimate is its manufacturing step.
+    // No time window anywhere: the owner (2026-12-24) replaced the copy's "15–20 working days" manufacturing estimate with
+    // the standard sentence that manufacturing and dispatch schedules are confirmed in the written quotation.
     const chipsHtml = renderToStaticMarkup(React.createElement(ProductKeySpecs, { commerce: c }));
     expect(chipsHtml).toContain("Confirmed in your written quotation");
-    expect(chipsHtml).not.toMatch(/working days?/i);
-    expect(ownSource.match(/working days?/gi)).toEqual(["working days"]);
+    const WINDOW = /working days?|\b\d+\s*(?:[–-]\s*\d+\s*)?(?:days?|weeks?|months?)\b|15–20|lead time|ready to (?:ship|dispatch)|same[- ]day/i;
+    expect(chipsHtml).not.toMatch(WINDOW);
+    expect(ownSource).not.toMatch(WINDOW);
+    expect(
+      JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features, seo: getProductSEO(ID, product.name), note: c.note, price: quoteOnlyPackagePrice(SKU, false) }),
+    ).not.toMatch(WINDOW);
+    expect(renderToStaticMarkup(React.createElement(ContainerHotelSuiteContent))).not.toMatch(WINDOW);
     expect(HOTEL_SUITE_ORDER_PROCESS[3]).toEqual({
       step: "Factory manufacturing:",
-      text: "Estimated manufacturing period is 15–20 working days following advance payment and drawing approval.",
+      text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
     });
+    // The only manufacturing or dispatch schedule wording on the page is that sentence.
+    expect(ownSource.match(/schedules?/gi)).toEqual(["schedules"]);
     expect(getProductApplication(product.categorySlug, SLUG)).toBe(
       "Boutique hotels, hill, lakeside and beachside resorts, wildlife and nature resorts, glamping developments, holiday rental properties and multi-unit hotel projects",
     );
@@ -803,7 +813,7 @@ describe("Container Hotel Suite: the owner's copy", () => {
       },
       {
         step: "Factory manufacturing:",
-        text: "Estimated manufacturing period is 15–20 working days following advance payment and drawing approval.",
+        text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
       },
       {
         step: "Transportation and placement:",
