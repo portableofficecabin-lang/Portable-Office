@@ -28,7 +28,8 @@ import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice 
  * door hardware and the front rolling shutter are not promised until confirmed (they are confirmed in the
  * written quotation), so the copy's "Rolling grille shutter." left the package list and its "lockable grille
  * shutter" left the security FAQ; the machine load stays subject to approved engineering specifications and
- * the selected ATM machine's requirements.
+ * the selected ATM machine's requirements. MERGE APPROVAL (owner, 2026-12-24): no numeric load rating, because no
+ * approved engineering specification supports the load figure the copy proposed, so none is published.
  */
 const ID = "80";
 const SKU = "POC-ATM-0808";
@@ -48,7 +49,7 @@ const INTERNAL_LAYOUT: readonly { area: string; points: readonly string[] }[] = 
     points: [
       "Proposed 3 ft deep machine bay along the rear wall.",
       "Reinforced floor construction.",
-      "Proposed 1,200 kg machine load capacity, subject to approved engineering specifications and the selected ATM machine's requirements.",
+      "Machine load capacity subject to approved engineering specifications and the selected ATM machine's requirements.",
       "Cable conduit and machine anchoring provisions.",
     ],
   },

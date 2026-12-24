@@ -4612,7 +4612,7 @@ export const products: Product[] = [
       { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed in your written quotation" },
       { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
       { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
-      { label: "Machine Load Capacity", value: "Proposed 1,200 kg, subject to approved engineering specifications and the selected ATM machine's requirements" },
+      { label: "Machine Load Capacity", value: "Subject to approved engineering specifications and the selected ATM machine's requirements" },
       { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
       { label: "Floor Finish", value: "Anti-skid vinyl flooring" },
       { label: "Door Threshold", value: "Proposed 50 mm threshold ramp" },

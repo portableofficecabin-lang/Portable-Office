@@ -286,14 +286,14 @@ describe("Portable ATM Cabin: the standard package price (display only)", () => 
     expect(bare).not.toContain("Standard package price");
   });
 
-  it("publishes no figure but the price, the GST rate and the copy's machine load", () => {
+  it("publishes no figure but the price and the GST rate", () => {
     // Every money-sized number (Indian grouping, a 1_000 literal or five-plus digits), every percentage and
     // every web domain in this listing's own files and records must be one of these: the stored and
-    // published price, the GST rate and the copy's proposed 1,200 kg machine load.
+    // published price and the GST rate. The copy's proposed machine load is not published (owner, 2026-12-24).
     const MONEY = /\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:_\d{3})+|\d{5,}/g;
     const PERCENT = /\d+(?:\.\d+)?\s?%/g;
     const DOMAIN = /[a-z0-9-]+\.(?:com|in|org|net|co)\b/gi;
-    const allowed = new Set(["101_000", "101000", "1,19,180", "119180", "119_180", "18%", "1,200"]);
+    const allowed = new Set(["101_000", "101000", "1,19,180", "119180", "119_180", "18%"]);
     const unexpected = (text: string) =>
       [...(text.match(MONEY) ?? []), ...(text.match(PERCENT) ?? []), ...(text.match(DOMAIN) ?? [])].filter(
         (t) => !allowed.has(t.replace(/\s/g, "")),
@@ -351,7 +351,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed in your written quotation" },
       { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
       { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
-      { label: "Machine Load Capacity", value: "Proposed 1,200 kg, subject to approved engineering specifications and the selected ATM machine's requirements" },
+      { label: "Machine Load Capacity", value: "Subject to approved engineering specifications and the selected ATM machine's requirements" },
       { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
       { label: "Floor Finish", value: "Anti-skid vinyl flooring" },
       { label: "Door Threshold", value: "Proposed 50 mm threshold ramp" },
@@ -405,7 +405,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
         points: [
           "Proposed 3 ft deep machine bay along the rear wall.",
           "Reinforced floor construction.",
-          "Proposed 1,200 kg machine load capacity, subject to approved engineering specifications and the selected ATM machine's requirements.",
+          "Machine load capacity subject to approved engineering specifications and the selected ATM machine's requirements.",
           "Cable conduit and machine anchoring provisions.",
         ],
       },
@@ -549,12 +549,14 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     for (const item of ["ATM machine.", "UPS equipment.", "CCTV cameras and recording equipment.", "Split air conditioning unit.", "Bank-specific branding and signage graphics."]) {
       expect(ATM_CABIN_NOT_INCLUDED).toContain(item);
     }
-    // The machine load stays a proposal, subject to approved engineering specifications and the selected ATM machine.
+    // No numeric machine load is published (owner's merge approval, 2026-12-24): the capacity is subject to
+    // approved engineering specifications and the selected ATM machine's requirements.
     const tail = "subject to approved engineering specifications and the selected ATM machine's requirements";
-    expect(spec("Machine Load Capacity")).toBe(`Proposed 1,200 kg, ${tail}`);
-    expect(ATM_CABIN_INTERNAL_LAYOUT[0].points).toContain(`Proposed 1,200 kg machine load capacity, ${tail}.`);
+    expect(spec("Machine Load Capacity")).toBe("Subject to approved engineering specifications and the selected ATM machine's requirements");
+    expect(ATM_CABIN_INTERNAL_LAYOUT[0].points).toContain(`Machine load capacity ${tail}.`);
     expect(ATM_CABIN_FAQS[0].a).toContain("the selected ATM machine's requirements and approved engineering specifications");
-    expect(own.match(/1,200 kg/g)?.length).toBe(2);
+    expect(own).not.toMatch(/1,200|1200|\d\s?(?:kg|kilo)/i);
+    expect(`${content} ${JSON.stringify(product)}`).not.toMatch(/1,200|1200/);
     // No manufacturing or delivery time is promised: timelines are confirmed in the written quotation.
     expect(own).not.toMatch(/\b\d+\s*(?:-|to|–)?\s*\d*\s*(?:working |business )?(?:days?|weeks?|months?)\b/i);
     expect(ATM_CABIN_PRICE_AND_DELIVERY).toContain("Manufacturing, dispatch and installation timelines are confirmed in your written quotation.");
