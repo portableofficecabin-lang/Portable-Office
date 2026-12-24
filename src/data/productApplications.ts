@@ -117,6 +117,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-23): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a glass office; this one is drawn from the copy's "Where it fits".
   "portable-glass-office-cabin": "Client-facing offices at project locations, workspaces beside factories and warehouses, consultants’ offices and college or hospital administration",
+  // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a franchise outlet; this one is drawn from the copy's "Suitable Applications".
+  "portable-franchise-outlet": "Quick-service food, dessert, beverage, pharmacy, cosmetics and mobile accessories franchises at petrol pumps, highway facilities, campuses and residential communities",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */

@@ -56,6 +56,9 @@ const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", fals
 /** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
 const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
 
+/** The Portable Franchise Outlet's display-only standard package price (id 83, enquiry-only), for its meta description below. */
+const FRANCHISE_OUTLET_PRICE = quoteOnlyPackagePrice("POC-PFO-2010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -854,6 +857,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (GLASS_OFFICE_CABIN_PRICE ? ` ${packagePriceInclGst(GLASS_OFFICE_CABIN_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable glass office cabin, glass office cabin, 40 ft glass office cabin, toughened glass office cabin, prefab glass office, glass front office cabin, portable office with glass wall, 40 x 10 ft glass office cabin",
+  },
+  /* Portable Franchise Outlet, 20 × 10 ft (id 83) — enquiry-only (owner's page copy, 2026-12-24). `title` and
+   * `h1` are the owner's H1, word for word (58 characters). The copy has no meta description or keywords, so
+   * these are drawn from the copy: the glass front, the lit fascia, the 8 ft service counter and the
+   * back-of-house preparation area. Its price is read from the same record as the price box
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD Offer.
+   * Every keyword names a franchise, brand or QSR outlet, and none uses a term another page owns (the cafe,
+   * restaurant, kitchen and coffee terms of ids 47, 77, 78, 79 and 81, the shop-cabin, kiosk and retail terms
+   * of id 48, showroom, bakery, salon, supermarket, ATM, container, portable cabin; no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "83".feedTitle, which is what renders (no brand suffix). */
+  "83": {
+    title: "Portable Franchise Outlet, 20 × 10 ft, Brand Fit-Out Ready",
+    h1: "Portable Franchise Outlet, 20 × 10 ft, Brand Fit-Out Ready",
+    description:
+      "20 × 10 ft portable franchise outlet with a glass front, lit fascia, 8 ft service counter and back-of-house prep area." +
+      (FRANCHISE_OUTLET_PRICE ? ` ${packagePriceInclGst(FRANCHISE_OUTLET_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "portable franchise outlet, franchise outlet cabin, prefab franchise outlet, modular franchise outlet, 20 x 10 ft franchise outlet, ready-made franchise outlet, portable brand outlet, portable qsr outlet",
   },
 };
 

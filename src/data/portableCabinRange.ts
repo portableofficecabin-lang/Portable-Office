@@ -73,6 +73,7 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "49": "worker-accommodation", // Portable Worker Sleeping Cabin (enquiry only)
   "52": "worker-accommodation", // Portable Canteen Cabin for Workers (enquiry only)
   "66": "shops", // Portable Salon Cabin (enquiry only; owner, 2026-12-19)
+  "83": "shops", // Portable Franchise Outlet, 20 × 10 ft (enquiry only; owner's copy, 2026-12-24)
 };
 
 /**

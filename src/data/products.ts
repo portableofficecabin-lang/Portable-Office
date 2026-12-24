@@ -4565,6 +4565,113 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE FRANCHISE OUTLET, 20 × 10 ft (owner's page copy and images, 2026-12-24). A 200 sq ft brand
+     * fit-out-ready outlet with a toughened glass frontage, an illuminated branding fascia, an 8 ft customer
+     * service counter, a back-of-house preparation area and a delivery collection hatch, supplied in a neutral
+     * finish for the franchise operator's own branding and equipment. ENQUIRY-ONLY: productCommerce.ts has kind
+     * "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The copy's ONE
+     * GST-inclusive standard package price is page content only (quoteOnlyPackagePrices.ts); no price is stored
+     * here. The copy's order process (transportation, installation scope and pricing confirmed in writing, then
+     * drawings) and its "Request a Quote" are a quotation route, not an online sale.
+     * The text is the owner's copy, word for word. The three views (the front three-quarter view, the front and
+     * the back) show the glass frontage and double door, the fascia, the counter and the plain rear wall; they
+     * show a non-food fit-out (display shelving, stock, a screen at the counter, lettering on the fascia), said
+     * once in the gallery note. Labels are in Title Case like every other page, and the copy's "Overall size"
+     * row is labelled "Overall Dimensions", so the page's "Size:" line reads 20 × 10 ft (ProductDetailServer
+     * sizeSpec). Filed under Portable Cabins and moved to Shops in the portable cabin range
+     * (portableCabinRange.ts). Appended last, so every existing product keeps its position.
+     */
+    id: "83",
+    sku: "POC-PFO-2010",
+    name: "Portable Franchise Outlet, 20 × 10 ft, Brand Fit-Out Ready",
+    slug: "portable-franchise-outlet",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's "Overview", word for word: the page's introduction beside the gallery.
+    description:
+      "Our 20 × 10 ft Portable Franchise Outlet provides a modern, prefabricated commercial space designed for franchise businesses, quick-service food brands and independent business operators.\n\n" +
+      "The 200 sq ft unit features a toughened glass frontage, illuminated branding fascia, customer service counter and a dedicated back-of-house preparation area.\n\n" +
+      "The cabin is supplied in a neutral finish, allowing franchise operators to install their own branding, menu displays, commercial equipment and other brand-specific fittings.\n\n" +
+      "Its compact and relocatable construction makes it suitable for petrol pumps, highway facilities, commercial plots, residential communities and institutional campuses.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable franchise outlet with a toughened glass frontage, illuminated branding fascia, 8 ft service counter and back-of-house preparation area. Supplied on enquiry.",
+    // The owner's "Construction and Technical Specifications", row for row and word for word, with Title Case
+    // labels. "Overall Dimensions" is the copy's "Overall size": the page's "Size:" line shows the first row
+    // whose label names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). The
+    // copy's closing sentence renders directly under the table (PortableFranchiseOutletContent). No price.
+    specifications: [
+      { label: "Overall Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq ft" },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Structural Framework", value: "Primed and painted mild steel" },
+      { label: "Proposed Columns", value: "50 × 50 mm steel sections" },
+      { label: "Proposed Roof Members", value: "75 × 40 mm steel sections" },
+      { label: "Walls", value: "50 mm insulated sandwich panels" },
+      { label: "Roof", value: "50 mm insulated sandwich panels" },
+      { label: "Front Elevation", value: "10 mm toughened glass" },
+      { label: "Glass Frames", value: "Powder-coated aluminium" },
+      { label: "Entrance Door", value: "Toughened glass with floor spring and closer" },
+      { label: "Security Shutter", value: "Lockable rolling shutter" },
+      { label: "Branding Fascia", value: "3 ft illuminated ACP panel" },
+      { label: "Service Counter", value: "8 ft with neutral laminate finish" },
+      { label: "Menu-Board Rail", value: "8 ft, proposed 7 ft mounting height" },
+      { label: "Preparation Bench", value: "6 ft stainless steel" },
+      { label: "Sink", value: "Two-basin stainless steel sink" },
+      { label: "Hood Provision", value: "Proposed 4 ft opening with duct sleeve" },
+      { label: "Cold Bay", value: "Refrigeration space with electrical provisions" },
+      { label: "Back-of-House Lining", value: "Stainless steel sheet up to 4 ft, washable finish above" },
+      { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
+      { label: "Customer Area Flooring", value: "Anti-skid vinyl" },
+      { label: "Preparation Area Flooring", value: "Anti-skid ceramic tiles with floor trap" },
+      { label: "Lighting", value: "LED panel lights" },
+      { label: "Electrical Points", value: "10 power points" },
+      { label: "Distribution Board", value: "Proposed 63 A DB with MCBs and earth leakage protection" },
+      { label: "Signage Electrical Supply", value: "Separate circuit" },
+      { label: "Air Conditioning", value: "Provision for one 1.5-ton split AC" },
+      { label: "Plumbing", value: "Water inlet and drainage provisions" },
+      { label: "Wastewater", value: "Grease trap provision and suitable drain outlet" },
+      { label: "Fire Safety Provision", value: "Fire extinguisher mounting bracket" },
+      { label: "Estimated Cabin Weight", value: "Approximately 3 tonnes" },
+      { label: "Transportation", value: "Proposed standard 20 ft flatbed truck" },
+      { label: "Foundation", value: "Approved level plinth or concrete support pads" },
+    ],
+    // The owner's "Key Features", word for word and in order.
+    features: [
+      "Compact 200 sq ft commercial layout.",
+      "Modern toughened glass frontage.",
+      "Illuminated front branding fascia.",
+      "Lockable rolling security shutter.",
+      "8 ft customer service counter.",
+      "POS and billing equipment provisions.",
+      "Dedicated menu-board mounting rail.",
+      "Stainless steel food preparation bench.",
+      "Two-basin sink.",
+      "Kitchen ventilation and equipment provisions.",
+      "Dedicated refrigeration equipment area.",
+      "Separate delivery collection hatch.",
+      "Insulated walls and roof.",
+      "Air conditioning provision.",
+      "Customizable brand-neutral interior.",
+    ],
+    // The owner's three views (2026-12-24): the front three-quarter view first (the card and share image),
+    // then the front straight on and the back. Each served file is the owner's dropped picture with its VP8
+    // data kept byte for byte, plus the IPTC AI source type: the supplied originals carry content credentials
+    // recording AI generation (provenance kept privately). No visible label or caption (owner rule,
+    // 2026-12-15); the alts describe only what each view shows (productImageCaptions.ts). The views show
+    // display shelving with stock, planters, a computer screen and fascia lettering that the standard package
+    // does not include, so the gallery carries one note of what is included (productGalleryNotes). The views
+    // are about 16:9, so the gallery shows every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-franchise-outlet/portable-franchise-outlet-front-corner.webp",
+      "/images/products/portable-franchise-outlet/portable-franchise-outlet-front.webp",
+      "/images/products/portable-franchise-outlet/portable-franchise-outlet-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

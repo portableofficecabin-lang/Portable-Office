@@ -480,6 +480,23 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transport, unloading and placement are quoted for your delivery PIN code. Furniture, split AC units, blinds and the washroom option are priced separately.",
   },
+  /*
+   * Portable Franchise Outlet, 20 × 10 ft (id 83). Owner's page copy, 2026-12-24: one 20 × 10 ft brand
+   * fit-out-ready outlet with a glass frontage, a branding fascia, a service counter and a back-of-house
+   * preparation area, enquiry-only with the copy's "Request a Quote" and never fed. The copy gives the price:
+   * "Standard package price: ₹4,11,820 inclusive of GST." `label` is the copy's own words, `covers` names the
+   * standard package the page lists, and `quotedSeparately` is the copy's "Price and Delivery" sentence, word
+   * for word. Only the GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹4,11,820 including 18% GST exactly.
+   */
+  "POC-PFO-2010": {
+    label: "Standard package price",
+    basePrice: 349_000,
+    covers: "Covers the standard package listed on this page.",
+    quotedSeparately:
+      "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
