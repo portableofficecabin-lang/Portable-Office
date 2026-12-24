@@ -222,6 +222,11 @@ export const productImages: Record<string, string | StaticImageData> = {
   "71": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
   "POC-MRS-1010": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
   "portable-mobile-repair-shop-cabin": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
+  // Portable Flower Shop — the perspective (front three-quarter) view (2026-12-24). Must stay identical to
+  // products.ts images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "84": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+  "POC-PFS-1010": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+  "portable-flower-shop": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
   // Portable Computer Lab — the front three-quarter view with the end wall (owner, 2026-12-19: "All 4:
   // order 2, 4, 1, 3"). Must stay identical to products.ts images[0] so the card, the product page and the
   // OG image all show the same primary view. Never fed.
