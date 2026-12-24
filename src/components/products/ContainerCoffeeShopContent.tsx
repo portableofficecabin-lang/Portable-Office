@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { packagePriceInclGst, type QuoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { isPurchasable } from "@/data/productCommerce";
+import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
  * Container Coffee Shop, 20 × 10 ft (id 77, POC-CCS-2010): the owner's page copy, 2026-12-24, below the
@@ -15,12 +16,15 @@ import { packagePriceInclGst, type QuoteOnlyPackagePrice } from "@/data/quoteOnl
  * Includes", "Items Not Included", "Applications", "Pricing and Delivery", "Ordering Process", the eight FAQs
  * and "Request a Quote" with its button.
  *
- * PRICE: the "Pricing and Delivery" sentence shows the price-box record it is given (`packagePrice`, the
- * same record ProductDetailServer passes to the price box), so the two figures can never differ; this file
- * types no figure. ENQUIRY-ONLY: nothing here charges a price or makes the coffee shop purchasable.
- * src/data/containerCoffeeShop.test.ts guards it.
+ * PRICE: the "Pricing and Delivery" sentence shows the price-box record, read with the same call the page
+ * template makes for the price box (quoteOnlyPackagePrice of this SKU while it is not purchasable), so the two
+ * figures can never differ; this file types no figure. The page template renders it as a bare
+ * <ContainerCoffeeShopContent /> (the line the page-branch auto-updater accepts). ENQUIRY-ONLY: nothing here
+ * charges a price or makes the coffee shop purchasable. src/data/containerCoffeeShop.test.ts guards it.
  */
 const SLUG = "container-coffee-shop";
+const ID = "77";
+const SKU = "POC-CCS-2010";
 
 /** "Interior Layout": each component and its specification, as written. */
 const INTERIOR_LAYOUT: readonly { component: string; specification: string }[] = [
@@ -142,128 +146,134 @@ const REQUEST_A_QUOTE =
 const HEADING = "text-2xl sm:text-3xl font-display font-bold text-foreground mb-6";
 const STRONG = "font-semibold text-foreground";
 
-export const ContainerCoffeeShopContent = ({ packagePrice }: { packagePrice?: QuoteOnlyPackagePrice }) => (
-  <div className="space-y-16">
-    <section id="interior-layout" aria-labelledby="interior-layout-heading">
-      <h2 id="interior-layout-heading" className={HEADING}>
-        Interior Layout
-      </h2>
-      {/* On phones each row stacks as the component, then its specification, so nothing scrolls sideways. */}
-      <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
-        <table className="w-full text-left text-sm sm:text-base">
-          <caption className="sr-only">The Container Coffee Shop’s interior layout: each component and its specification</caption>
-          <thead className="hidden sm:table-header-group">
-            <tr className="border-b border-border">
-              <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Component</th>
-              <th scope="col" className="py-3 pl-4 font-semibold text-foreground">Specification</th>
-            </tr>
-          </thead>
-          <tbody>
-            {INTERIOR_LAYOUT.map((row) => (
-              <tr key={row.component} data-interior-layout-row={row.component} className="block border-b border-border py-4 last:border-b-0 sm:table-row sm:py-0">
-                <th scope="row" className={`block sm:table-cell sm:py-4 sm:pr-4 sm:align-top ${STRONG}`}>
-                  {row.component}
-                </th>
-                <td className="block mt-1 text-muted-foreground sm:table-cell sm:mt-0 sm:py-4 sm:pl-4 sm:align-top">{row.specification}</td>
+export const ContainerCoffeeShopContent = () => {
+  // The record the price box beside the gallery shows, from the same call ProductDetailServer makes for it (this
+  // page is its own offer, so its `buyable` is isPurchasable of this id): undefined once the coffee shop is sold
+  // online, and the sentence is then left out rather than show a stale figure.
+  const packagePrice = quoteOnlyPackagePrice(SKU, isPurchasable(ID));
+  return (
+    <div className="space-y-16">
+      <section id="interior-layout" aria-labelledby="interior-layout-heading">
+        <h2 id="interior-layout-heading" className={HEADING}>
+          Interior Layout
+        </h2>
+        {/* On phones each row stacks as the component, then its specification, so nothing scrolls sideways. */}
+        <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
+          <table className="w-full text-left text-sm sm:text-base">
+            <caption className="sr-only">The Container Coffee Shop’s interior layout: each component and its specification</caption>
+            <thead className="hidden sm:table-header-group">
+              <tr className="border-b border-border">
+                <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Component</th>
+                <th scope="col" className="py-3 pl-4 font-semibold text-foreground">Specification</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
+            </thead>
+            <tbody>
+              {INTERIOR_LAYOUT.map((row) => (
+                <tr key={row.component} data-interior-layout-row={row.component} className="block border-b border-border py-4 last:border-b-0 sm:table-row sm:py-0">
+                  <th scope="row" className={`block sm:table-cell sm:py-4 sm:pr-4 sm:align-top ${STRONG}`}>
+                    {row.component}
+                  </th>
+                  <td className="block mt-1 text-muted-foreground sm:table-cell sm:mt-0 sm:py-4 sm:pl-4 sm:align-top">{row.specification}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-    <section id="standard-package" aria-labelledby="standard-package-heading">
-      <h2 id="standard-package-heading" className={HEADING}>
-        Standard Package Includes
-      </h2>
-      <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
-        {PACKAGE_INCLUDES.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-    </section>
+      <section id="standard-package" aria-labelledby="standard-package-heading">
+        <h2 id="standard-package-heading" className={HEADING}>
+          Standard Package Includes
+        </h2>
+        <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
+          {PACKAGE_INCLUDES.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </section>
 
-    <section id="items-not-included" aria-labelledby="items-not-included-heading">
-      <h2 id="items-not-included-heading" className={HEADING}>
-        Items Not Included
-      </h2>
-      <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
-        {NOT_INCLUDED.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-    </section>
+      <section id="items-not-included" aria-labelledby="items-not-included-heading">
+        <h2 id="items-not-included-heading" className={HEADING}>
+          Items Not Included
+        </h2>
+        <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
+          {NOT_INCLUDED.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </section>
 
-    <section id="applications" aria-labelledby="applications-heading">
-      <h2 id="applications-heading" className={HEADING}>
-        Applications
-      </h2>
-      <p className="mb-4 text-muted-foreground">Suitable for:</p>
-      <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
-        {APPLICATIONS.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-    </section>
+      <section id="applications" aria-labelledby="applications-heading">
+        <h2 id="applications-heading" className={HEADING}>
+          Applications
+        </h2>
+        <p className="mb-4 text-muted-foreground">Suitable for:</p>
+        <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
+          {APPLICATIONS.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </section>
 
-    <section id="pricing-and-delivery" aria-labelledby="pricing-and-delivery-heading">
-      <h2 id="pricing-and-delivery-heading" className={HEADING}>
-        Pricing and Delivery
-      </h2>
-      <div className="space-y-4 text-muted-foreground">
-        {packagePrice && (
-          <p data-pricing-sentence={SLUG}>
-            The standard 20 × 10 ft Container Coffee Shop is available at{" "}
-            <strong className={STRONG}>{`${packagePriceInclGst(packagePrice)} inclusive of GST`}</strong>, ex-works.
-          </p>
-        )}
-        {PRICING_AND_DELIVERY.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-      </div>
-    </section>
+      <section id="pricing-and-delivery" aria-labelledby="pricing-and-delivery-heading">
+        <h2 id="pricing-and-delivery-heading" className={HEADING}>
+          Pricing and Delivery
+        </h2>
+        <div className="space-y-4 text-muted-foreground">
+          {packagePrice && (
+            <p data-pricing-sentence={SLUG}>
+              The standard 20 × 10 ft Container Coffee Shop is available at{" "}
+              <strong className={STRONG}>{`${packagePriceInclGst(packagePrice)} inclusive of GST`}</strong>, ex-works.
+            </p>
+          )}
+          {PRICING_AND_DELIVERY.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+      </section>
 
-    <section id="ordering-process" aria-labelledby="ordering-process-heading">
-      <h2 id="ordering-process-heading" className={HEADING}>
-        Ordering Process
-      </h2>
-      <ol className="list-decimal space-y-3 pl-5 text-muted-foreground">
-        {ORDERING_PROCESS.map((step) => (
-          <li key={step}>{step}</li>
-        ))}
-      </ol>
-    </section>
+      <section id="ordering-process" aria-labelledby="ordering-process-heading">
+        <h2 id="ordering-process-heading" className={HEADING}>
+          Ordering Process
+        </h2>
+        <ol className="list-decimal space-y-3 pl-5 text-muted-foreground">
+          {ORDERING_PROCESS.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </section>
 
-    <section id="container-coffee-shop-faq" aria-labelledby="container-coffee-shop-faq-heading">
-      <h2 id="container-coffee-shop-faq-heading" className={HEADING}>
-        Frequently Asked Questions
-      </h2>
-      <Accordion type="single" collapsible className="space-y-3">
-        {FAQS.map((faq, i) => (
-          <AccordionItem key={faq.q} value={`faq-${i}`} className="bg-card rounded-xl shadow-card border border-border px-6">
-            <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent">{faq.q}</AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">{faq.a}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
-    </section>
+      <section id="container-coffee-shop-faq" aria-labelledby="container-coffee-shop-faq-heading">
+        <h2 id="container-coffee-shop-faq-heading" className={HEADING}>
+          Frequently Asked Questions
+        </h2>
+        <Accordion type="single" collapsible className="space-y-3">
+          {FAQS.map((faq, i) => (
+            <AccordionItem key={faq.q} value={`faq-${i}`} className="bg-card rounded-xl shadow-card border border-border px-6">
+              <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent">{faq.q}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">{faq.a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
 
-    <section id="request-a-quote" aria-labelledby="request-a-quote-heading">
-      <h2 id="request-a-quote-heading" className={HEADING}>
-        Request a Quote
-      </h2>
-      <p className="text-muted-foreground">{REQUEST_A_QUOTE}</p>
-      <Link
-        href="/contact"
-        aria-label="Request a Quote for the Container Coffee Shop"
-        data-site-quote={SLUG}
-        className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
-      >
-        Request a Quote <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-      </Link>
-    </section>
-  </div>
-);
+      <section id="request-a-quote" aria-labelledby="request-a-quote-heading">
+        <h2 id="request-a-quote-heading" className={HEADING}>
+          Request a Quote
+        </h2>
+        <p className="text-muted-foreground">{REQUEST_A_QUOTE}</p>
+        <Link
+          href="/contact"
+          aria-label="Request a Quote for the Container Coffee Shop"
+          data-site-quote={SLUG}
+          className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
+        >
+          Request a Quote <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
+      </section>
+    </div>
+  );
+};
 
 /** The owner's copy, for tests. */
 export const COFFEE_SHOP_INTERIOR_LAYOUT = INTERIOR_LAYOUT;

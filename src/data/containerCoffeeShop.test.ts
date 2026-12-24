@@ -7,7 +7,7 @@ import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource
 
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { getProductById, getProductDetailPath, products } from "./products";
-import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable } from "./productCommerce";
+import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable, offerProductIdFor } from "./productCommerce";
 import { getProductSEO } from "./productSEO";
 import { getBestProductImage } from "./productImages";
 import { getImageAltText, getImageBadge, getImageLabel, getProductGalleryFit, getProductGalleryNote } from "./productImageCaptions";
@@ -249,20 +249,47 @@ describe("Container Coffee Shop: the ex-works price (display only)", () => {
 
   it("renders in the price box, and the copy's pricing sentence reads the same record, with no buy path", () => {
     expect(view).toContain("<QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />");
-    expect(view).toContain('{slug === "container-coffee-shop" && <div className="mt-16"><ContainerCoffeeShopContent packagePrice={packagePrice} /></div>}');
-    // The component types no figure: the one it shows is the record it is given.
+    // The page template's price-box record: quoteOnlyPackagePrice(commerce?.sku, buyable), where buyable is
+    // isPurchasable of the page's offer product. This page is its own offer, so the component's own call
+    // (quoteOnlyPackagePrice(SKU, isPurchasable(ID))) is that same call and returns that same record.
+    expect(view).toContain("const packagePrice = quoteOnlyPackagePrice(commerce?.sku, buyable);");
+    expect(offerProductIdFor(ID)).toBe(ID);
+    expect(getCommerce(ID)?.sku).toBe(SKU);
+    expect(quoteOnlyPackagePrice(getCommerce(ID)?.sku, isPurchasable(offerProductIdFor(ID)))).toBe(price);
+    expect(ownSource).toContain(`const ID = "${ID}";`);
+    expect(ownSource).toContain(`const SKU = "${SKU}";`);
+    const code = ownSource.replace(/^\s*\/\/.*$/gm, ""); // without its line comments too
+    expect(code.match(/quoteOnlyPackagePrice\(/g)).toEqual(["quoteOnlyPackagePrice("]);
+    expect(ownSource).toContain("const packagePrice = quoteOnlyPackagePrice(SKU, isPurchasable(ID));");
+    // The component types no figure and has no buy path: isPurchasable is only read, to fetch the record.
     expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh/i);
-    expect(ownSource).not.toMatch(/formatINR|sellPrice|quoteOnlyPackagePrice\(|basePrice/);
-    expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA|isPurchasable/);
-    const html = renderToStaticMarkup(React.createElement(ContainerCoffeeShopContent, { packagePrice: price }));
+    expect(ownSource).not.toMatch(/formatINR|sellPrice|basePrice/);
+    expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA/);
+    expect(code.match(/isPurchasable/g)).toEqual(["isPurchasable", "isPurchasable"]); // the import and the one call
+    const html = renderToStaticMarkup(React.createElement(ContainerCoffeeShopContent));
     expect(html).toContain(
       "The standard 20 × 10 ft Container Coffee Shop is available at <strong class=\"font-semibold text-foreground\">₹4,22,440 inclusive of GST</strong>, ex-works.",
     );
     expect(html.match(/₹[\d,]+/g)).toEqual(["₹4,22,440"]);
-    // Without a record (for example once the coffee shop is sold online) the sentence is left out, never a stale figure.
-    const bare = renderToStaticMarkup(React.createElement(ContainerCoffeeShopContent, {}));
-    expect(bare).not.toContain("₹");
-    expect(bare).not.toContain("is available at");
+    // Once the coffee shop is sold online there is no record, and the sentence is left out, never a stale figure.
+    expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
+    expect(ownSource).toContain("{packagePrice && (");
+  });
+
+  it("is rendered by a page-template line the page-branch auto-updater accepts", async () => {
+    // update-page-branches.mjs refuses a page branch whose ProductDetailServer.tsx change has any line outside
+    // DETAIL_SERVER_LINES (a content import, a JSX comment, a bare `<XContent />` render line, blank lines).
+    const { checkDetailServerDiff } = (await import("../../scripts/ci/page-branch-rules.mjs")) as {
+      checkDetailServerDiff: (diff: string) => string[];
+    };
+    const ours = view.split(/\r?\n/).filter((line) => /ContainerCoffeeShopContent|container-coffee-shop/.test(line));
+    expect(ours.length).toBe(2);
+    const commentIndex = view.split(/\r?\n/).findIndex((line) => line.includes('{slug === "container-coffee-shop"')) - 1;
+    const comment = view.split(/\r?\n/)[commentIndex];
+    expect(comment).toMatch(/^\s*\{\/\*[^*]*\*\/\}$/);
+    const diff = ["@@ -1,0 +1,3 @@", ...ours.map((line) => `+${line}`), `+${comment}`].join("\n");
+    expect(checkDetailServerDiff(diff)).toEqual([]);
+    expect(view).toContain('{slug === "container-coffee-shop" && <div className="mt-16"><ContainerCoffeeShopContent /></div>}');
   });
 
   it("publishes no figure but the price and the GST rate", () => {
