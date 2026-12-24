@@ -4565,6 +4565,114 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE CLOUD KITCHEN, 20 × 10 ft (owner's page copy and images, 2026-12-24). A 200 sq ft commercial
+     * kitchen for delivery-only food operations: a 10 ft cooking line under an 8 ft stainless steel exhaust
+     * hood, a preparation counter, pot-wash and hand-wash sinks, a cold-storage bay, a packing counter and a
+     * lockable rider dispatch hatch. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed
+     * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The copy's ONE GST-inclusive ex-works
+     * price is page content only (quoteOnlyPackagePrices.ts); no price is stored here. The copy's ordering
+     * process (a quotation with the transportation charges, then drawing approval and an advance payment) and
+     * its "Request a Quote" are a quotation route, not an online sale.
+     * The text is the owner's copy, word for word. The four views (the front three-quarter view, the front,
+     * the roof from above and the back) show what it describes: the corrugated exterior, the insulated steel
+     * door with its vision panel and closer, the lift-up dispatch hatch with its external shelf, the sliding
+     * window and the roof exhaust duct. Labels are in Title Case like every other page, and the copy's
+     * "External size" row is labelled "External Dimensions", so the page's "Size:" line reads 20 × 10 ft
+     * (ProductDetailServer sizeSpec). Filed under Portable Cabins and moved to Shops in the portable cabin
+     * range (portableCabinRange.ts), beside the other food-business cabins. Appended last, so every existing
+     * product keeps its position.
+     */
+    id: "79",
+    sku: "POC-PCK-2010",
+    name: "Portable Cloud Kitchen – 20 × 10 ft",
+    slug: "portable-cloud-kitchen",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, word for word: the page's introduction beside the gallery.
+    description:
+      "Establish your food delivery business with our fully fitted 20 × 10 ft Portable Cloud Kitchen, designed for commercial food preparation, takeaway services and delivery-only restaurant operations.\n\n" +
+      "Manufactured with a durable mild steel structure, insulated walls, stainless steel kitchen lining and dedicated cooking facilities, this 200 sq. ft. portable kitchen provides a practical alternative to conventional commercial kitchen construction.\n\n" +
+      "The cabin features a dedicated cooking line, stainless steel exhaust hood with extraction fan, preparation counter, washing facilities, cold-storage provision and a separate food dispatch hatch for delivery partners.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable cloud kitchen with a 10 ft cooking line, stainless steel exhaust hood, preparation and washing areas and a rider dispatch hatch. Supplied on enquiry.",
+    // The owner's technical specifications, row for row and word for word. "External Dimensions" is the
+    // copy's "External size": the page's "Size:" line shows the first row whose label names dimensions,
+    // starts with size or names a floor area (ProductDetailServer sizeSpec). No price.
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq. ft." },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Structural Framework", value: "Mild steel, primed and painted" },
+      { label: "Proposed MS Columns", value: "50 × 50 mm, subject to structural design" },
+      { label: "Proposed Roof Members", value: "75 × 40 mm, subject to structural design" },
+      { label: "Wall Insulation", value: "50 mm insulated sandwich panels" },
+      { label: "External Finish", value: "Pre-painted corrugated steel" },
+      { label: "Internal Lining", value: "Stainless steel and washable laminate" },
+      { label: "Cooking Wall", value: "Full-height stainless steel lining" },
+      { label: "Other Internal Walls", value: "Stainless steel lining up to 4 ft" },
+      { label: "Roof", value: "Insulated metal roofing system" },
+      { label: "Floor Base", value: "18 mm cement board on steel joists" },
+      { label: "Flooring Finish", value: "Anti-skid ceramic tiles" },
+      { label: "Floor Drainage", value: "Two floor traps with grease trap chamber" },
+      { label: "Entry Door", value: "Insulated steel door with vision panel and closer" },
+      { label: "Window", value: "Aluminium sliding window with mesh" },
+      { label: "Ventilation", value: "Louvre ventilators and fresh-air provision" },
+      { label: "Exhaust Hood", value: "8 ft stainless steel hood" },
+      { label: "Exhaust Duct", value: "Proposed 12-inch roof duct with extraction fan, subject to ventilation design" },
+      { label: "Cooking Platform", value: "10 ft commercial cooking line" },
+      { label: "Preparation Counter", value: "8 ft stainless steel counter with under-shelf" },
+      { label: "Packing Counter", value: "4 ft with order shelf" },
+      { label: "Electrical Wiring", value: "Concealed wiring in conduit" },
+      { label: "Power Points", value: "10 Nos., including six 16 A sockets" },
+      { label: "Distribution Board", value: "Proposed 63 A DB with MCB and earth leakage protection, subject to load assessment" },
+      { label: "Lighting", value: "LED batten lights" },
+      { label: "Plumbing", value: "CPVC water lines and UPVC drainage" },
+      { label: "Gas Provision", value: "Wall sleeve and external cylinder cage" },
+      { label: "Fire Safety Provisions", value: "Extinguisher bracket and fire blanket hook" },
+      { label: "Approximate Weight", value: "3.2 tonnes, subject to final configuration" },
+      { label: "Transportation", value: "Suitable flatbed truck" },
+      { label: "Foundation", value: "Level concrete plinth or approved support pads" },
+    ],
+    // The owner's key features, word for word and in order.
+    features: [
+      "200 sq. ft. commercial kitchen area",
+      "Heavy-duty mild steel framework",
+      "Premium corrugated steel exterior",
+      "Insulated walls and roofing",
+      "Stainless steel internal kitchen lining",
+      "Dedicated 10 ft cooking platform",
+      "8 ft stainless steel exhaust hood",
+      "Commercial extraction fan and roof duct",
+      "Stainless steel food preparation counter",
+      "Separate pot-wash and hand-wash facilities",
+      "Food packing and dispatch counter",
+      "Lockable delivery rider hatch",
+      "External gas cylinder cage provision",
+      "Cold-storage equipment provision",
+      "Electrical and plumbing fittings",
+      "Anti-skid kitchen flooring",
+      "Grease trap and floor drainage",
+    ],
+    // The owner's four views (2026-12-24): the front three-quarter view first (the card and share image),
+    // then the front straight on, the roof from above and the back. Each served file is the owner's dropped
+    // picture with its VP8 data kept byte for byte, plus the IPTC AI source type: the supplied originals carry
+    // content credentials recording AI generation (provenance kept privately). No visible label or caption
+    // (owner rule, 2026-12-15); the alts describe only what each view shows (productImageCaptions.ts). The
+    // views show signage lettering, utensils, equipment and food packaging that the standard package does not
+    // include, so the gallery carries one note of what is included (productGalleryNotes). The views are 16:9
+    // and 2:1, so the gallery shows every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
+      "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front.webp",
+      "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-aerial.webp",
+      "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

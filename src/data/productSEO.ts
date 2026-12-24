@@ -56,6 +56,9 @@ const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", fals
 /** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
 const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
 
+/** The Portable Cloud Kitchen's display-only ex-works price (id 79, enquiry-only), for its meta description below. */
+const PORTABLE_CLOUD_KITCHEN_PRICE = quoteOnlyPackagePrice("POC-PCK-2010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -854,6 +857,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (GLASS_OFFICE_CABIN_PRICE ? ` ${packagePriceInclGst(GLASS_OFFICE_CABIN_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable glass office cabin, glass office cabin, 40 ft glass office cabin, toughened glass office cabin, prefab glass office, glass front office cabin, portable office with glass wall, 40 x 10 ft glass office cabin",
+  },
+  /* Portable Cloud Kitchen, 20 × 10 ft (id 79) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word. The copy has no meta title, description or keywords, so these are drawn from
+   * the copy: the H1 with the exhaust hood and the rider hatch for the title, and the copy's own features for
+   * the description. Its price is read from the same record as the price box (quoteOnlyPackagePrices.ts), so
+   * they can never differ, and the SKU is never fed and has no JSON-LD Offer. Every keyword names a cloud
+   * kitchen, and none uses a term another page owns (the cafe, restaurant, container kitchen and coffee-kiosk
+   * terms of id 47, the shop and kiosk terms of id 48, the canteen and dining terms of id 52, bakery, coffee
+   * shop, portable cabin; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
+   * byte-identical to productCommerce "79".feedTitle, which is what renders (no brand suffix). */
+  "79": {
+    title: "Portable Cloud Kitchen – 20 × 10 ft | Exhaust Hood & Rider Hatch",
+    h1: "Portable Cloud Kitchen – 20 × 10 ft",
+    description:
+      "20 × 10 ft portable cloud kitchen with a 10 ft cooking line, 8 ft exhaust hood, stainless steel lining and rider hatch." +
+      (PORTABLE_CLOUD_KITCHEN_PRICE ? ` ${packagePriceInclGst(PORTABLE_CLOUD_KITCHEN_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "portable cloud kitchen, cloud kitchen cabin, prefab cloud kitchen, modular cloud kitchen, 20 x 10 ft cloud kitchen, cloud kitchen setup, ready-made cloud kitchen, cloud kitchen unit",
   },
 };
 
