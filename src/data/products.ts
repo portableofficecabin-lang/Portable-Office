@@ -4385,11 +4385,18 @@ export const products: Product[] = [
     /*
      * ELECTRICAL CONTROL ROOM CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
      * prefabricated panel room for LT panels, motor control centres (MCCs) and distribution boards: a
-     * window-free panel wall, an outward-opening 5 × 7 ft double equipment-entry door with a sliding
-     * window beside it, an operating aisle and one high-level louvred vent. ENQUIRY-ONLY:
-     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
-     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
-     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy also specified a second door and an
+     * window-free panel wall, an outward-opening double equipment-entry door with a sliding window beside
+     * it, an operating aisle and one high-level louvred vent. SOLD ONLINE, one cabin per
+     * order (owner brief 2026-12-24; enquiry-only before): productCommerce.ts has kind "product" and
+     * priceConfirmed true (Available to Order, Add to Cart, Buy Now, a JSON-LD offer and a Merchant feed
+     * item at the owner's GST-inclusive price, the figure the page showed while enquiry-only); no price is
+     * stored here. PANEL-READY (owner, 2026-12-24): the price does not include LT panels, MCC panels,
+     * distribution boards, specialised switchgear or split AC, which can be supplied separately on
+     * quotation; the introduction and the Options row say so (the feed submits both), and the copy's
+     * measurements production has not confirmed (door size, aisle width, panel count and width, trench
+     * depth, earthing-stud size) are gone, and so is the door hardware it named (a panic bar and an
+     * external hasp; owner, later on 2026-12-24: specialised door hardware can be quoted separately).
+     * The copy also specified a second door and an
      * operator's area at one end, a covered floor cable trench with an aisle mat, and two exhaust fans
      * with two low-level inlets; the owner chose to match the pictures instead (2026-12-19), so the
      * standard build has none of them (the trench is listed as an option, with the copy's own FAQ answer).
@@ -4406,38 +4413,45 @@ export const products: Product[] = [
     categorySlug: "portable-cabins",
     // The owner's introduction, matched to the pictures (owner, 2026-12-19): the floor cable trench and the
     // separate operator's area are not part of the standard build, so their words are gone. The page's
-    // introduction beside the gallery.
+    // introduction beside the gallery, and the feed's description. Its last sentence is the owner's
+    // clarification of 2026-12-24: what the price does not include.
     description:
-      "This 20 × 10 ft panel-ready cabin gives LT panels, motor control centres (MCCs) and distribution boards a dedicated room. The layout brings the panel wall and equipment-entry doors together.",
+      "This 20 × 10 ft panel-ready cabin gives LT panels, motor control centres (MCCs) and distribution boards a dedicated room. The layout brings the panel wall and equipment-entry doors together. The panels, specialised switchgear and split AC are not included in the price and can be supplied separately to suit your electrical requirements, on quotation.",
     // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
-      "A 20 × 10 ft prefab electrical control room with a window-free panel wall, a double equipment-entry door, earthing studs and a louvred vent. Supplied on enquiry.",
+      "A 20 × 10 ft prefab electrical control room with a window-free panel wall, a double equipment-entry door, earthing studs and a louvred vent.",
     // The copy's size table and specification table, row for row, matched to the pictures (owner,
     // 2026-12-19): one double door, a sliding window and one louvred vent; no second door, no operator's
-    // furniture and no trench as standard (the trench moves to the copy's options). No price.
+    // furniture and no trench as standard (the trench moves to the copy's options). No price. Owner,
+    // 2026-12-24: the door size and the earthing-stud size are gone (production has not confirmed them),
+    // and the Options row leads with the panels, switchgear and split AC, on quotation. Owner, later on
+    // 2026-12-24: the door hardware the copy named (a panic bar and an external hasp) is gone too, as
+    // production has not confirmed it, with the copy's "final hardware" sentence; the Door row keeps the
+    // verified double outward-opening door and says specialised door hardware can be quoted separately.
+    // The Door row is one of the feed's six highlights, so it stays within Google's 150 characters.
     // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
     // dimensions, size or floor area (ProductDetailServer sizeSpec).
     specifications: [
       { label: "External Dimensions", value: "20 × 10 ft" },
       { label: "Gross Footprint", value: "200 sq ft" },
       { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
-      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish, with two M12 earthing studs bonded to the chassis" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish, with two earthing studs bonded to the chassis" },
       { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels. Rock-wool panels can be quoted to suit the project specification." },
       { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
-      { label: "Door", value: "Outward-opening 5 × 7 ft double equipment-entry door with panic bar and external hasp. Final hardware follows the agreed access and exit layout." },
+      { label: "Door", value: "Outward-opening double equipment-entry door. Specialised door hardware can be quoted separately to suit your requirements." },
       { label: "Window", value: "One sliding window beside the door" },
       { label: "Ventilation", value: "One high-level louvred vent with a weather hood in the end wall" },
       { label: "Electrical", value: "FRLS copper wiring in conduit, MCB board, LED and emergency lighting, four 6 A sockets, one 16 A socket and an AC point" },
       { label: "Fittings", value: "Extinguisher and first-aid brackets, electrical danger board and shock-treatment chart" },
-      { label: "Options", value: "Split AC, covered floor cable trench, rear cable tray, battery rack bay, alternate louvred opening or a 30 × 10 ft configuration" },
+      { label: "Options", value: "On quotation: LT panels, MCC panels, distribution boards, specialised switchgear and split AC to your electrical requirements; covered floor cable trench, rear cable tray, battery rack bay, alternate louvred opening or a 30 × 10 ft configuration" },
     ],
-    // Drawn from the owner's copy only, matched to the pictures.
+    // Drawn from the owner's copy only, matched to the pictures, without the measurements production has not
+    // confirmed (owner, 2026-12-24).
     features: [
       "20 × 10 ft cabin with a 200 sq ft gross footprint",
       "Window-free long wall for LT panels, MCCs and distribution boards",
-      "Outward-opening 5 × 7 ft double door for moving panels into the room",
-      "Proposed 6 ft clear operating aisle, confirmed on the final drawing",
-      "Two M12 earthing studs bonded to the chassis",
+      "Outward-opening double door for moving panels into the room",
+      "Two earthing studs bonded to the chassis",
       "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame",
       "One high-level louvred vent and a pre-wired AC point",
       "FRLS copper wiring with LED and emergency lighting and socket outlets",
@@ -4457,7 +4471,7 @@ export const products: Product[] = [
     // Main image since 2026-12-22: a cleaned copy of the front three-quarter view, as a new file (-v2) so no
     // cached copy of the old URL survives. Same camera, cabin, double door, sliding window and the one hooded
     // louvred vent in the end wall; the optional split-AC outdoor unit with its pipe and bracket, and the
-    // switchgear seen through the window (supplied by the customer's electrical contractor; the louvred block
+    // switchgear seen through the window (not in the price, owner 2026-12-24; the louvred block
     // at the left end of that line-up is a switchgear cubicle, not a cabin vent: the specification has one
     // vent, in the end wall), are removed. Re-encoded once at the same size with the same IPTC AI source type:
     // an edited AI picture is still AI-generated. The unedited file stays in place, unreferenced.
@@ -4561,6 +4575,103 @@ export const products: Product[] = [
       "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front.webp",
       "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-aerial.webp",
       "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
+  {
+    /*
+     * PORTABLE FLOWER SHOP, 10 × 10 ft (owner's page copy and images, 2026-12-24). A prefabricated flower shop
+     * with a toughened glass front and entrance, a fixed front canopy, a tiled wet
+     * floor with drainage, a stainless steel conditioning sink, a bucket-filling tap, a chiller bay and a
+     * bouquet and garland workstation. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed
+     * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The copy's standard package price, with
+     * its GST breakdown, is page content only (quoteOnlyPackagePrices.ts); no price is stored here. The copy's
+     * "Order and Delivery Process" (an enquiry, then a quotation confirming the price, transport and delivery
+     * schedule) is a quotation route, not an online sale.
+     * The text is the owner's copy, word for word, with the owner's corrections of 2026-12-24 matching the
+     * four views: a fixed front canopy, and no rolling shutter or outdoor display shelf in the standard package
+     * (both optional, quoted separately, on the page's "Not Included in the Price" list).
+     * Specification labels are in Title Case like every other
+     * page, and the copy's "External dimensions" row comes first, so the page's "Size:" line reads 10 × 10 ft
+     * (ProductDetailServer sizeSpec). The four views are the copy's "Image File Names and Alt Text", in its
+     * order and under its file names. Filed under Portable Cabins and moved to Shops in the portable cabin
+     * range (portableCabinRange.ts). Appended last, so every existing product keeps its position.
+     */
+    id: "84",
+    sku: "POC-PFS-1010",
+    name: "Portable Flower Shop – 10 × 10 ft",
+    slug: "portable-flower-shop",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's "Product Overview", word for word: the page's introduction beside the gallery.
+    description:
+      "Start your flower business with a compact, attractive and fully functional Portable Flower Shop designed specifically for florists, bouquet makers, garland sellers and cut-flower businesses.\n\n" +
+      "Our 10 × 10 ft prefabricated flower shop provides 100 sq. ft. of commercial space, combining a modern glass frontage with dedicated flower display areas, a bouquet preparation workstation and provisions for floral refrigeration.\n\n" +
+      "The insulated structure features a washable, anti-skid tiled floor with integrated drainage, a stainless steel conditioning sink, a bucket-filling tap and a dedicated chiller bay.\n\n" +
+      "Designed for installation near temples, hospitals, wedding halls, markets, residential developments and commercial streets, the unit provides a professional and relocatable alternative to temporary roadside stalls.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 10 × 10 ft portable flower shop with a toughened glass front, fixed front canopy, tiled wet floor with drainage, stainless steel conditioning sink and chiller bay. Supplied on enquiry.",
+    // The owner's "Technical Specification Table", row for row and word for word (labels in Title Case), with the
+    // owner's 2026-12-24 corrections: "Front Canopy" for the awning row, and no shutter or outdoor display row. The
+    // page's "Size:" line shows the first row whose label names dimensions (ProductDetailServer sizeSpec). No price.
+    specifications: [
+      { label: "External Dimensions", value: "10 × 10 ft" },
+      { label: "Floor Area", value: "100 sq. ft." },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Structural Frame", value: "Mild steel, painted" },
+      { label: "Wall Insulation", value: "50 mm sandwich panel" },
+      { label: "Roof Insulation", value: "50 mm sandwich panel" },
+      { label: "Glass Frontage", value: "10 mm toughened glass" },
+      { label: "Entrance Door", value: "Glass door with closer" },
+      { label: "Front Canopy", value: "Fixed front canopy" },
+      { label: "Floor Base", value: "18 mm cement board" },
+      { label: "Flooring", value: "Anti-skid ceramic tile" },
+      { label: "Drainage", value: "Sloped wet floor with strained floor trap" },
+      { label: "Washing Station", value: "SS conditioning sink and bucket tap" },
+      { label: "Chiller Provision", value: "4 ft bay, 16 A socket and condensate drain" },
+      { label: "Work Bench", value: "4 ft laminate-finished bench" },
+      { label: "Display Shelving", value: "Three-tier wall shelves" },
+      { label: "Electrical Sockets", value: "Six power points" },
+      { label: "Lighting", value: "LED panels and daylight-tone lamps" },
+      { label: "Electrical Protection", value: "DB with earth leakage protection" },
+      { label: "AC Provision", value: "One 1-ton split AC" },
+      { label: "Ventilation", value: "Two louvres and exhaust fan point" },
+      { label: "Approximate Weight", value: "1.6 tonnes" },
+      { label: "Foundation", value: "Concrete support pads or level plinth" },
+      { label: "Transportation", value: "Single light truck with suitable deck size" },
+    ],
+    // The owner's "Key Features", word for word and in order (the canopy line corrected, owner 2026-12-24).
+    features: [
+      "Compact 10 × 10 ft commercial structure.",
+      "Modern toughened glass frontage.",
+      "Decorative wooden exterior cladding.",
+      "Insulated walls and roofing.",
+      "Dedicated flower display shelving.",
+      "Fixed front canopy.",
+      "Anti-skid tiled flooring with drainage.",
+      "Stainless steel flower conditioning sink.",
+      "Dedicated floral chiller bay.",
+      "Bouquet and garland preparation workstation.",
+      "Daylight-tone display lighting.",
+      "Billing and POS provision.",
+      "Air-conditioning and ventilation provisions.",
+      "Relocatable prefabricated construction.",
+    ],
+    // The owner's four views (2026-12-24), in the copy's order and under its file names: the perspective (front
+    // three-quarter) view first (the card and share image), then the front, the back and the top. Each served
+    // file is the owner's dropped picture with its VP8 data kept byte for byte, plus the IPTC AI source type: the
+    // supplied originals carry content credentials recording AI generation (provenance kept privately). No
+    // visible label or caption (owner rule, 2026-12-15); the alts are the copy's own (productImageCaptions.ts).
+    // The views show flowers, buckets, signage lettering and a computer that the standard package does not
+    // include, so the gallery carries one note of what is included (productGalleryNotes). The views are 16:9,
+    // so the gallery shows them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+      "/images/products/portable-flower-shop/portable-flower-shop-front-view.webp",
+      "/images/products/portable-flower-shop/portable-flower-shop-back-view.webp",
+      "/images/products/portable-flower-shop/portable-flower-shop-top-view.webp",
     ],
     featured: false,
     inStock: true,
