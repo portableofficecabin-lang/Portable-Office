@@ -42,6 +42,10 @@ export function ProductActions({
 
   return (
     <>
+      {/* Phones (below sm) stack the buttons in a column; from sm up they sit side by side. The
+          buttons grow with `sm:flex-1`, never a bare `flex-1`: in the column, flex-1's 0 basis
+          overrides the large button's h-12, which squashed Buy Now, Add to Cart and WhatsApp Us to
+          about 24 px while Call Us stayed 48 px (owner decision D6, 2026-12-24). Styling only. */}
       <div className="flex flex-col sm:flex-row gap-4 mb-4">
         {purchasable ? (
           /* Buying is a real path for this SKU: fixed price, in stock, payable in full.
@@ -52,7 +56,7 @@ export function ProductActions({
             <Button
               variant="accent"
               size="lg"
-              className="flex-1"
+              className="sm:flex-1"
               onClick={async () => {
                 await addToCart(offerId);
                 router.push("/cart");
@@ -64,7 +68,7 @@ export function ProductActions({
             <Button
               variant="outline"
               size="lg"
-              className="flex-1"
+              className="sm:flex-1"
               onClick={() => addToCart(offerId)}
             >
               <ShoppingCart className="mr-2 h-5 w-5" />
@@ -75,7 +79,7 @@ export function ProductActions({
           /* Quote-only SKU (made-to-order, rental, service/guide/location page, or a price the
              owner has not confirmed). No cart CTA — there is no price to charge. The owner-chosen
              path is direct contact: WhatsApp (primary) + the Call button below. */
-          <Button variant="accent" size="lg" className="flex-1" asChild>
+          <Button variant="accent" size="lg" className="sm:flex-1" asChild>
             <a
               href={`${COMPANY.whatsapp.url}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}`)}`}
               target="_blank"
