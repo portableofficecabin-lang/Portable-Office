@@ -105,6 +105,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a salon; this one is drawn from the copy's "Where it fits".
   "portable-salon-cabin": "First salons, neighbourhood grooming outlets, resort and club salons, and township services",
+  // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe an ice cream parlour; this one is drawn from the copy's "Suitable Business Applications".
+  "portable-ice-cream-parlour": "Ice cream, gelato and frozen dessert businesses at resorts, parks, tourist destinations, petrol stations, highway premises, shopping complexes and residential townships",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a glass-front showroom; this one is drawn from the copy's "Where it fits".
   "portable-retail-showroom": "Roadside showrooms for tiles and sanitaryware, two-wheeler and EV displays, furniture and appliance outlets, and site sales galleries",

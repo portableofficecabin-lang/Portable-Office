@@ -4565,6 +4565,116 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE ICE CREAM PARLOUR, 20 × 10 ft (owner's page copy and images, 2026-12-24). A 200 sq ft
+     * prefabricated ice cream parlour with a panoramic toughened glass frontage, a glass entrance door, an
+     * illuminated signage fascia, an 8 ft freezer bay with dedicated refrigeration circuits, an 8 ft service
+     * counter, a 4 ft topping station, soft-serve machine provisions, washing facilities and indoor customer
+     * seating. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart,
+     * no JSON-LD offer, no Merchant feed item). The copy's standard package price is page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy's "Order and Delivery Process" (an
+     * enquiry, then layout and quotation approval) is a quotation route, not an online sale.
+     * The text is the owner's copy, word for word. Labels are in Title Case like every other page, so the
+     * copy's "External dimensions" row reads "External Dimensions" and the page's "Size:" line reads
+     * 20 × 10 ft (ProductDetailServer sizeSpec). The four views (the perspective view, the front, the back
+     * and the top) show the glass frontage and entrance, the signage fascia, the mint-green side and rear
+     * walls and the profiled steel roof.
+     * Filed under Portable Cabins and moved to Shops in the portable cabin range (portableCabinRange.ts).
+     * Appended last, so every existing product keeps its position.
+     */
+    id: "86",
+    sku: "POC-ICP-2010",
+    name: "Portable Ice Cream Parlour – 20 × 10 ft",
+    slug: "portable-ice-cream-parlour",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's product overview, word for word: the page's introduction beside the gallery.
+    description:
+      "Establish a premium ice cream and frozen dessert business with our modern, factory-built Portable Ice Cream Parlour.\n\n" +
+      "Designed specifically for ice cream brands, gelato businesses, dessert sellers and independent entrepreneurs, this 20 × 10 ft prefabricated unit provides 200 sq. ft. of commercial space with dedicated serving, refrigeration, preparation and customer seating areas.\n\n" +
+      "The modern exterior features panoramic toughened glass frontage, decorative wooden cladding, a separate glass entrance door and an illuminated signage fascia for customised business branding.\n\n" +
+      "Inside, the unit includes a dedicated freezer bay, a customer service counter, a topping station, soft-serve machine provisions, washing facilities and a comfortable customer seating area.\n\n" +
+      "The insulated structure incorporates dedicated electrical circuits and air-conditioning provisions to support commercial refrigeration equipment and indoor customer comfort.\n\n" +
+      "Its relocatable construction makes it suitable for commercial plots, resorts, parks, tourist destinations, petrol stations, highway plazas and residential developments.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft portable ice cream parlour with a toughened glass frontage, an 8 ft freezer bay, a topping station, soft-serve provisions and indoor seating. Supplied on enquiry.",
+    // The owner's technical specifications, row for row and word for word. "External Dimensions" is the
+    // copy's "External dimensions": the page's "Size:" line shows the first row whose label names
+    // dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). No price.
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Total Floor Area", value: "200 sq. ft." },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Structural Frame", value: "Mild steel, primed and painted" },
+      { label: "Wall Insulation", value: "50 mm sandwich panels" },
+      { label: "Roofing", value: "50 mm insulated panels with cool-roof coating" },
+      { label: "Glass Frontage", value: "10 mm toughened glass" },
+      { label: "Entrance", value: "Glass door with closer" },
+      { label: "Security", value: "Lockable rolling shutter" },
+      { label: "Signage Fascia", value: "2 ft illuminated ACP fascia" },
+      { label: "Freezer Bay", value: "8 ft with condensate channel" },
+      { label: "Refrigeration Circuits", value: "Four 16 A sockets with separate breakers" },
+      { label: "Main Counter", value: "8 ft laminate-finished counter" },
+      { label: "Topping Station", value: "4 ft with six-bin provision" },
+      { label: "Soft-Serve Point", value: "Dedicated 20 A socket, water inlet and drain" },
+      { label: "Dip-Well Sink", value: "One with running-water tap" },
+      { label: "Washing Sink", value: "Two-basin SS sink with drain-board" },
+      { label: "Hand-Wash Basin", value: "One separate basin" },
+      { label: "Seating Package", value: "Three tables and 12 chairs, subject to final layout" },
+      { label: "Flooring", value: "Anti-skid ceramic tiles" },
+      { label: "Wet-Area Lining", value: "Stainless steel up to 4 ft" },
+      { label: "Floor Drainage", value: "Floor trap and condensate channel" },
+      { label: "Electrical Power Points", value: "12" },
+      { label: "Distribution Board", value: "Proposed 63 A DB with protective breakers" },
+      { label: "Lighting", value: "LED panels and display lights" },
+      { label: "AC Provision", value: "Two 1.5-ton split AC units" },
+      { label: "Ventilation", value: "Two louvres, extract grille and exhaust fan point" },
+      { label: "Fire Safety Provision", value: "Fire extinguisher mounting bracket" },
+      { label: "Approximate Weight", value: "3.2 tonnes" },
+      { label: "Foundation", value: "Concrete support pads or level plinth" },
+      { label: "Transportation", value: "Suitable flatbed truck, subject to route requirements" },
+    ],
+    // The owner's key features, word for word and in order.
+    features: [
+      "Spacious 20 × 10 ft prefabricated structure.",
+      "200 sq. ft. commercial floor area.",
+      "Modern mint-green and ivory exterior.",
+      "Charcoal-grey structural framework.",
+      "Decorative wooden cladding.",
+      "Panoramic toughened glass frontage.",
+      "Illuminated signage fascia.",
+      "Dedicated 8 ft freezer bay.",
+      "Customer service and billing counter.",
+      "Ice cream topping station.",
+      "Dedicated soft-serve machine provision.",
+      "Dip-well sink and washing facilities.",
+      "Separate customer hand-wash basin.",
+      "Dedicated refrigeration circuits.",
+      "Provision for two split air-conditioning units.",
+      "Anti-skid tiled flooring with drainage.",
+      "Indoor customer seating.",
+      "Relocatable construction.",
+    ],
+    // The owner's four views (2026-12-24), in the order of the copy's image table: the perspective view first
+    // (the card and share image), then the front, the back and the top. Each served file is the owner's
+    // dropped picture with its VP8 data kept byte for byte, under the copy's own file name, plus the IPTC AI
+    // source type: the supplied originals carry content credentials recording AI generation (provenance kept
+    // privately). No visible label or caption (owner rule, 2026-12-15); the alts are the copy's own alt texts
+    // (productImageCaptions.ts). The views show a display freezer, a billing terminal, a machine on the counter
+    // and signage lettering that the standard package does not include, so the gallery carries one note of
+    // what is included (productGalleryNotes). The views are 16:9, so the gallery shows each one whole
+    // ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-ice-cream-parlour/portable-ice-cream-parlour-20x10.webp",
+      "/images/products/portable-ice-cream-parlour/portable-ice-cream-parlour-front-view.webp",
+      "/images/products/portable-ice-cream-parlour/portable-ice-cream-parlour-back-view.webp",
+      "/images/products/portable-ice-cream-parlour/portable-ice-cream-parlour-top-view.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

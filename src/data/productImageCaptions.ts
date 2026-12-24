@@ -611,6 +611,20 @@ export const productImageAltText: Record<string, string> = {
     "Plain rear wall of the 20 × 10 ft portable salon cabin",
   "portable-salon-cabin-roof.webp":
     "Roof of the 20 × 10 ft portable salon cabin seen from above",
+  // Portable Ice Cream Parlour, 20 × 10 ft (id 86, POC-ICP-2010): the gallery, in the order of the copy's
+  // image table (perspective, front, back, top), each with the copy's own alt text, word for word: each one
+  // names only what its view shows, never a photograph. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the
+  // standard package leaves out of the views is said once, in the gallery note (productGalleryNotes), not in
+  // these alts.
+  "portable-ice-cream-parlour-20x10.webp":
+    "20 × 10 ft portable ice cream parlour with mint-green exterior, glass frontage, wooden cladding and illuminated signage",
+  "portable-ice-cream-parlour-front-view.webp":
+    "Front view of a portable ice cream parlour with panoramic glass windows, display freezer and customer seating",
+  "portable-ice-cream-parlour-back-view.webp":
+    "Rear view of a 20 ft portable ice cream parlour with mint-green corrugated steel panels and charcoal structural framework",
+  "portable-ice-cream-parlour-top-view.webp":
+    "Overhead view of a portable ice cream parlour with profiled steel roofing, front canopy and glass entrance",
   // Portable Retail Showroom (id 65, POC-PRS-3012): the gallery, in the order the owner chose ("All 4:
   // order 1, 4, 3, 2", 2026-12-19). The copy's exterior alt is used for the front corner, word for word;
   // its display-area, counter-and-stock-room and floor-plan alts are not used, because those views were
@@ -1042,6 +1056,12 @@ export const productGalleryNotes: Record<string, string> = {
   // not an image label.
   "portable-salon-cabin":
     "The salon chairs, split AC unit, plants and hair products shown are not part of the standard price.",
+  // Portable Ice Cream Parlour (id 86): the views show a display freezer, a billing terminal and a machine on
+  // the counter, which the copy lists under "Not Included in the Price" (display freezers, the soft-serve
+  // machine, the POS machine), and signage lettering, which is a listed exclusion too (brand signage
+  // lettering and graphics): one note of what-is-included facts, not an image label.
+  "portable-ice-cream-parlour":
+    "The display freezer, billing terminal, counter machine and signage lettering shown are not part of the standard package.",
   // Portable Retail Showroom (id 65): the views show stock on display, a computer and scanner on the
   // counter, plants and an entrance ramp (an option in the copy). Owner, 2026-12-19 ("Match the pictures'
   // fittings"): one note covering those, a what-is-included fact, not an image label.
@@ -1174,6 +1194,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's views are 3:2 and the roof 2:1; "cover" would trim the cabin's ends and the roof in the 4:3
   // frame.
   "portable-salon-cabin": "contain",
+  // The owner's four views are 16:9; "cover" would trim the parlour's ends and the roof in the 4:3 frame.
+  "portable-ice-cream-parlour": "contain",
   // The owner's four views are 3:2 and 2:1; "cover" would trim the showroom's ends and the roof in the 4:3
   // frame.
   "portable-retail-showroom": "contain",

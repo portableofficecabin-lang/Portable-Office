@@ -69,6 +69,7 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "7": "worker-accommodation", // Portable Cabin 40ft Bunkhouse
   "22": "worker-accommodation", // Prefabricated Labour Hutments & Staff Accommodation
   "24": "worker-accommodation", // Labor Hutments
+  "86": "shops", // Portable Ice Cream Parlour, 20 × 10 ft (enquiry only; owner's copy, 2026-12-24)
   "72": "shops", // Portable Bakery Outlet Cabin (enquiry only; owner chose Shops for the copy's "Commercial", 2026-12-19)
   "49": "worker-accommodation", // Portable Worker Sleeping Cabin (enquiry only)
   "52": "worker-accommodation", // Portable Canteen Cabin for Workers (enquiry only)

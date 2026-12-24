@@ -256,6 +256,11 @@ export const productImages: Record<string, string | StaticImageData> = {
   "66": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp",
   "POC-SLN-2010": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp",
   "portable-salon-cabin": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp",
+  // Portable Ice Cream Parlour — the perspective view (2026-12-24). Must stay identical to products.ts
+  // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "86": "/images/products/portable-ice-cream-parlour/portable-ice-cream-parlour-20x10.webp",
+  "POC-ICP-2010": "/images/products/portable-ice-cream-parlour/portable-ice-cream-parlour-20x10.webp",
+  "portable-ice-cream-parlour": "/images/products/portable-ice-cream-parlour/portable-ice-cream-parlour-20x10.webp",
   // Portable Retail Showroom — the front-corner view (owner, 2026-12-19: "All 4: order 1, 4, 3, 2"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.

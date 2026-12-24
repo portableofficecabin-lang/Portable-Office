@@ -153,7 +153,10 @@ describe("Portable Salon Cabin (POC-SLN-2010): an enquiry-only listing", () => {
     }
     for (const p of products.filter((x) => x.id !== ID)) {
       const other = getProductSEO(p.id, p.name);
-      const text = `${other.title} ${other.keywords} ${other.h1 ?? ""}`;
+      // "Ice cream parlour", "dessert parlour" and "gelato parlour" (the Portable Ice Cream Parlour, id 86,
+      // owner's copy 2026-12-24) name a different trade; any other "parlour", such as "parlour cabin" or
+      // "beauty parlour", stays this page's term.
+      const text = `${other.title} ${other.keywords} ${other.h1 ?? ""}`.replace(/\b(?:ice cream|dessert|gelato) parlou?r\b/gi, "");
       expect({ id: p.id, hit: /salon|parlou?r/i.test(text) }).toEqual({ id: p.id, hit: false });
     }
   });

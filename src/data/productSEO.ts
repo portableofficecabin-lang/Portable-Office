@@ -40,6 +40,9 @@ const FIRST_AID_ROOM_PRICE = quoteOnlyPackagePrice("POC-FAR-2010", false);
 /** The Portable Salon Cabin's display-only base price (id 66, enquiry-only), for its meta description below. */
 const SALON_CABIN_PRICE = quoteOnlyPackagePrice("POC-SLN-2010", false);
 
+/** The Portable Ice Cream Parlour's display-only standard package price (id 86, enquiry-only), for its meta description below. */
+const ICE_CREAM_PARLOUR_PRICE = quoteOnlyPackagePrice("POC-ICP-2010", false);
+
 /** The Portable Retail Showroom's display-only base price (id 65, enquiry-only), for its meta description below. */
 const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
 
@@ -780,6 +783,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (SALON_CABIN_PRICE ? ` ${packagePriceInclGst(SALON_CABIN_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable salon cabin, prefab salon cabin, modular salon unit, prefab parlour cabin, portable beauty parlour cabin, 20 x 10 ft salon cabin, two-station salon cabin, salon cabin with shampoo basin, modular beauty salon, portable barber salon",
+  },
+  /* Portable Ice Cream Parlour, 20 × 10 ft (id 86) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word, and `keywords` are the copy's "SEO Keywords", word for word and in order. The
+   * copy has no meta title or description, so the title is the H1 with the freezer bay and the seating, and
+   * the description is drawn from the copy's features; its price is read from the same record as the price
+   * box (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. Every keyword names an ice cream, dessert or gelato parlour; "parlour" appears only in those
+   * phrases, never as the salon's "parlour cabin" or "beauty parlour" (id 66), and no keyword uses a term
+   * another page owns (the cafe, kiosk, coffee shop, juice bar, bakery, franchise outlet and shop cabin
+   * terms; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to
+   * productCommerce "86".feedTitle, which is what renders (no brand suffix). */
+  "86": {
+    title: "Portable Ice Cream Parlour – 20 × 10 ft | Freezer Bay & Seating",
+    h1: "Portable Ice Cream Parlour – 20 × 10 ft",
+    description:
+      "20 × 10 ft portable ice cream parlour with an 8 ft freezer bay, topping station, soft-serve provision and indoor seating." +
+      (ICE_CREAM_PARLOUR_PRICE ? ` ${packagePriceInclGst(ICE_CREAM_PARLOUR_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "portable ice cream parlour, ice cream parlour unit, prefab ice cream parlour, ice cream parlour setup 20 x 10 ft, ice cream outlet cabin, portable dessert parlour, readymade ice cream parlour, ice cream parlour container, portable gelato parlour, ice cream parlour price India, prefabricated ice cream parlour manufacturer India",
   },
   /* Portable Retail Showroom (id 65) — enquiry-only (owner's page copy, 2026-12-19). `title`, `h1` and
    * `description` are the owner's meta title, H1 and meta description, word for word; the description's

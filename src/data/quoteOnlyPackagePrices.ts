@@ -407,6 +407,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Freight, crane placement, plinth work and external water, drainage and power connections are quoted separately.",
   },
   /*
+   * Portable Ice Cream Parlour, 20 × 10 ft (id 86). Owner's page copy, 2026-12-24: one 20 × 10 ft ice cream
+   * parlour with a glass frontage, an 8 ft freezer bay, an 8 ft service counter, a 4 ft topping station,
+   * soft-serve provisions, washing facilities and indoor seating, enquiry-only and never fed. The copy's
+   * "Standard Package Price" table gives the price before GST, the GST at 18% and the total including GST;
+   * the price box shows the total, and the page's own table shows all three rows from this one record
+   * (gstAmount() and sellPrice(), the arithmetic every price on the site uses), so no figure is typed twice.
+   * `label` is the copy's heading; `covers` is the copy's "Price basis" line and `quotedSeparately` the
+   * copy's transport sentence, word for word.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the copy's GST-inclusive total exactly.
+   */
+  "POC-ICP-2010": {
+    label: "Standard package price",
+    basePrice: 362_000,
+    covers: "Price basis: Ex-works, standard configuration.",
+    quotedSeparately: "Transportation and unloading charges are confirmed separately according to the delivery location.",
+  },
+  /*
    * Portable Retail Showroom (id 65). Owner's page copy, 2026-12-19: one 30 × 12 ft glass-front
    * showroom with a display floor, a billing counter and a stock room, enquiry-only with "Request a Site
    * Quote" and kept out of the Merchant feed. `covers` and `quotedSeparately` are the copy's "Delivery and
