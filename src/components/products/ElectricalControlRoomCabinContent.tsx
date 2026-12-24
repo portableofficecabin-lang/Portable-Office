@@ -2,20 +2,20 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { isPurchasable } from "@/data/productCommerce";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
-import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
+import { ONE_PER_ORDER_TERMS, isSingleUnitOfferSku } from "@/lib/pricing/singleUnitOffers";
 
 /**
  * Electrical Control Room Cabin, 20 × 10 ft (id 64, POC-ECR-2010): the owner's page copy, 2026-12-19,
  * below the gallery.
  *
- * The introduction is the product description (beside the gallery), the base price is also in the price
- * box there (quoteOnlyPackagePrices.ts), and every row of the specification table is in the page's
+ * The introduction is the product description (beside the gallery), the price is also in the buy box
+ * there (productCommerce.ts), and every row of the specification table is in the page's
  * Specifications table (products.ts), which the page template renders above this component. This
  * component holds the rest of the owner's copy, in the owner's order: "Size and base price" (the size
  * table), "Layout and included fit-out", "Delivery and site quotation" with the "Request a Site Quote"
- * button, and the five FAQs.
+ * button, and the FAQs.
  *
  * MATCHED TO THE PICTURES (owner, 2026-12-19). The copy specified a separate steel door and an
  * operator's area (desk, chair, logbook shelf, window and AC point) at one end, a covered floor cable
@@ -27,10 +27,22 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * ventilation is the one louvred vent. The trench question in the FAQs now asks whether a trench can be
  * added, with the copy's own answer, and the trench joins the copy's list of options.
  *
- * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
- * the cabin is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
- * published. The copy's gallery and publishing notes and its internal pricing are instructions, not page
- * copy. src/data/electricalControlRoomCabin.test.ts guards it.
+ * SOLD ONLINE, one cabin per order (owner brief 2026-12-24; enquiry-only before). The price is read
+ * from the commerce record (fixedPriceText: the buy box, cart, checkout, JSON-LD and feed figure), never
+ * typed here, and only the GST-inclusive figure is published. The delivery paragraph states the shared
+ * online buying terms (ONLINE_CABIN_BUYING_TERMS), so this page cannot promise other terms than checkout;
+ * "Request a Site Quote" stays for layout changes and options. The copy's gallery and publishing notes and
+ * its internal pricing are instructions, not page copy. src/data/electricalControlRoomCabin.test.ts guards
+ * it.
+ *
+ * PANEL-READY (owner, 2026-12-24). The price is for the panel-ready cabin: LT panels, MCC panels,
+ * distribution boards, specialised switchgear and split AC are not included and can be supplied separately
+ * to the customer's electrical requirements, on quotation. The delivery paragraph and the first FAQ say so
+ * here; the introduction and the Options row say so in products.ts (the feed submits both), and so does the
+ * JSON-LD description in productSEO.ts. The copy's panel count, and the measurements production has not
+ * confirmed (the door size, the aisle width, the panel width, the trench depth and the earthing-stud size),
+ * are gone; no new specification replaces them. The dispatch location the owner confirmed follows the
+ * online buying terms.
  */
 const ID = "64";
 const SKU = "POC-ECR-2010";
@@ -47,11 +59,11 @@ const LAYOUT: readonly { lead: string; text: string }[] = [
   { lead: "Panel wall", text: "A window-free long wall for equipment." },
   {
     lead: "Equipment access",
-    text: "An outward-opening **5 × 7 ft double door** gives access for moving panels into the room. A sliding window sits beside the door.",
+    text: "An outward-opening **double door** gives access for moving panels into the room. A sliding window sits beside the door.",
   },
   {
     lead: "Operating aisle",
-    text: "The proposed layout allows for a **6 ft clear aisle**. The final drawing confirms available clearance once panel depths, door swings and access needs are known.",
+    text: "The final drawing confirms available clearance once panel depths, door swings and access needs are known.",
   },
   {
     lead: "Ventilation and cabin wiring",
@@ -59,17 +71,29 @@ const LAYOUT: readonly { lead: string; text: string }[] = [
   },
 ];
 
-/** "Delivery and site quotation": the paragraph before the quote button, and the one after it. */
+/** "Delivery and site quotation": what the price covers and what it does not (owner, 2026-12-24), then
+ *  (after the online buying terms and the dispatch location) the paragraph before the quote button, for
+ *  layout changes and options. */
 const DELIVERY =
-  "The displayed base price covers the cabin, earthing studs, ventilation and listed fit-out **ex-works from our Bangalore yard**. Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Transport, crane placement and plinth work are quoted separately.";
+  "The price covers the panel-ready cabin, earthing studs, ventilation and listed fit-out. **LT panels, MCC panels, distribution boards, specialised switchgear and split AC are not included**; they can be supplied separately to suit your electrical requirements, on quotation. Field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Plinth work is not part of the price.";
+/** Where the cabin is dispatched from (owner, 2026-12-24), after the online buying terms. */
+const DISPATCH_FROM = "Dispatched from Bengaluru or Tamil Nadu, depending on the order.";
 const SITE_QUOTE =
-  "Send your panel schedule with the **number of panels, their widths and depths, the cable-entry side and the delivery PIN code**. We’ll confirm the cable entry, doors and operating aisle on the layout before fabrication. The indicative fabrication period is **3–4 weeks**, subject to the agreed specification and production schedule.";
+  "For a different layout or options, send your panel schedule with the **number of panels, their widths and depths, the cable-entry side and the delivery PIN code**. We’ll confirm the cable entry, doors and operating aisle on the layout before fabrication.";
 
-/** The owner's FAQs, in order. The first, third and fourth are matched to the pictures (owner, 2026-12-19). */
+/**
+ * The owner's FAQs: first the panels question (owner, 2026-12-24), then the copy's five, in order. The
+ * panel-count, trench and air-conditioning answers are matched to the pictures (owner, 2026-12-19); the
+ * panel count, the panel width and the trench depth are gone, as production has not confirmed them.
+ */
 const FAQS: readonly { q: string; a: string }[] = [
   {
+    q: "Are the electrical panels included?",
+    a: "No. The price is for the panel-ready cabin. **LT panels, MCC panels, distribution boards, specialised switchgear and split AC are not included**; they can be supplied separately to suit your electrical requirements, on quotation.",
+  },
+  {
     q: "How many panels fit?",
-    a: "Five to six **800 mm-wide panels** are an initial layout estimate. The final count depends on panel depth, access requirements and door swings.",
+    a: "The count depends on the panel widths and depths, access requirements and door swings. Send your panel schedule for a layout check.",
   },
   {
     q: "How is the operating aisle confirmed?",
@@ -77,7 +101,7 @@ const FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "Can a cable trench be added?",
-    a: "Yes. A covered floor trench of up to **18 in** deep can be reviewed with a raised chassis. We can also coordinate a floor opening with a trench in the customer’s plinth.",
+    a: "Yes. A covered floor trench can be reviewed with a raised chassis. We can also coordinate a floor opening with a trench in the customer’s plinth.",
   },
   {
     q: "Is air conditioning included?",
@@ -113,22 +137,22 @@ function Emphasis({ text }: { text: string }) {
 }
 
 export const ElectricalControlRoomCabinContent = () => {
-  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID));
+  const price = fixedPriceText(ID);
   return (
     <div className="space-y-16">
       <section id="size-and-base-price" aria-labelledby="size-and-base-price-heading">
         <h2 id="size-and-base-price-heading" className={HEADING}>
-          Size and base price
+          Size and price
         </h2>
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Electrical Control Room Cabin’s size, footprint and base price</caption>
+            <caption className="sr-only">The Electrical Control Room Cabin’s size, footprint and price</caption>
             <thead>
               <tr className="border-b border-border">
                 <th scope="col" className="py-3 pr-3 font-semibold text-foreground">External size</th>
                 <th scope="col" className="py-3 px-3 text-right font-semibold text-foreground">Gross footprint</th>
                 <th scope="col" className="py-3 pl-3 text-right font-semibold text-foreground">
-                  Base price incl. {GST_PERCENT_LABEL} GST
+                  Price incl. {GST_PERCENT_LABEL} GST
                 </th>
               </tr>
             </thead>
@@ -137,7 +161,7 @@ export const ElectricalControlRoomCabinContent = () => {
                 <th scope="row" className={`py-3 pr-3 whitespace-nowrap ${STRONG}`}>{SIZE.externalSize}</th>
                 <td className={`py-3 px-3 text-right whitespace-nowrap ${STRONG}`}>{SIZE.grossFootprint}</td>
                 <td className={`py-3 pl-3 text-right whitespace-nowrap ${STRONG}`} data-listed-price={SKU}>
-                  {price ? packagePriceInclGst(price) : "Price on quotation"}
+                  {price ?? "Price on quotation"}
                 </td>
               </tr>
             </tbody>
@@ -166,6 +190,9 @@ export const ElectricalControlRoomCabinContent = () => {
           <p>
             <Emphasis text={DELIVERY} />
           </p>
+          <p data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
+          <p data-dispatch-from={SKU}>{DISPATCH_FROM}</p>
+          {isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}
           <p>
             <Emphasis text={SITE_QUOTE} />
           </p>
@@ -202,5 +229,5 @@ export const ElectricalControlRoomCabinContent = () => {
 /** The owner's copy, for tests (as a reader sees it, without the bold markers). */
 export const ELECTRICAL_CONTROL_ROOM_SIZE = SIZE;
 export const ELECTRICAL_CONTROL_ROOM_LAYOUT = LAYOUT.map((item) => ({ lead: item.lead, text: plain(item.text) }));
-export const ELECTRICAL_CONTROL_ROOM_DELIVERY = { price: plain(DELIVERY), siteQuote: plain(SITE_QUOTE) } as const;
+export const ELECTRICAL_CONTROL_ROOM_DELIVERY = { price: plain(DELIVERY), dispatchFrom: DISPATCH_FROM, siteQuote: plain(SITE_QUOTE) } as const;
 export const ELECTRICAL_CONTROL_ROOM_FAQS = FAQS.map((faq) => ({ q: faq.q, a: plain(faq.a) }));

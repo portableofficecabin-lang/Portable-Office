@@ -117,8 +117,14 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the u
     expect(card).toContain(") : enquiryPrice !== undefined ? (");
     expect(card).toContain("{enquiryCardPriceNote(product.id)}");
     // The buttons still follow `purchasable` only: Buy Now / Add to Cart never appear for an enquiry price.
-    expect(card).toMatch(/\{purchasable \? \(\s*<div className="grid grid-cols-2 gap-3 mt-5">\s*<Button\s+variant="accent"\s+onClick=\{async \(\) => \{\s*await addToCart\(offerId\);/);
+    // They live in ProductCardActions.tsx, shared with the homepage card (owner decision D2, 2026-12-24),
+    // and the card renders them; neither file lets the enquiry price reach the cart.
+    const buttons = read("src/components/products/ProductCardActions.tsx");
+    expect(card).toContain("<ProductCardButtons productId={product.id} productName={product.name} />");
+    expect(buttons).toContain("const purchasable = isPurchasable(offerId);");
+    expect(buttons).toMatch(/\{purchasable \? \(\s*<div className="grid grid-cols-2 gap-3 mt-5">\s*<Button\s+variant="accent"\s+onClick=\{async \(\) => \{\s*await addToCart\(offerId\);/);
     expect(card).not.toMatch(/enquiryPrice[^\n]*addToCart|addToCart[^\n]*enquiryPrice/);
+    expect(buttons).not.toMatch(/enquiryPrice|enquiryCardPrice/);
   });
 });
 
