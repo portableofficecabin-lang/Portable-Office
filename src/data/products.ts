@@ -4385,12 +4385,16 @@ export const products: Product[] = [
     /*
      * ELECTRICAL CONTROL ROOM CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
      * prefabricated panel room for LT panels, motor control centres (MCCs) and distribution boards: a
-     * window-free panel wall, an outward-opening 5 × 7 ft double equipment-entry door with a sliding
-     * window beside it, an operating aisle and one high-level louvred vent. SOLD ONLINE, one cabin per
+     * window-free panel wall, an outward-opening double equipment-entry door with a sliding window beside
+     * it, an operating aisle and one high-level louvred vent. SOLD ONLINE, one cabin per
      * order (owner brief 2026-12-24; enquiry-only before): productCommerce.ts has kind "product" and
      * priceConfirmed true (Available to Order, Add to Cart, Buy Now, a JSON-LD offer and a Merchant feed
      * item at the owner's GST-inclusive price, the figure the page showed while enquiry-only); no price is
-     * stored here. The copy also specified a second door and an
+     * stored here. PANEL-READY (owner, 2026-12-24): the price does not include LT panels, MCC panels,
+     * distribution boards, specialised switchgear or split AC, which can be supplied separately on
+     * quotation; the introduction and the Options row say so (the feed submits both), and the copy's
+     * measurements production has not confirmed (door size, aisle width, panel count and width, trench
+     * depth, earthing-stud size) are gone. The copy also specified a second door and an
      * operator's area at one end, a covered floor cable trench with an aisle mat, and two exhaust fans
      * with two low-level inlets; the owner chose to match the pictures instead (2026-12-19), so the
      * standard build has none of them (the trench is listed as an option, with the copy's own FAQ answer).
@@ -4407,38 +4411,41 @@ export const products: Product[] = [
     categorySlug: "portable-cabins",
     // The owner's introduction, matched to the pictures (owner, 2026-12-19): the floor cable trench and the
     // separate operator's area are not part of the standard build, so their words are gone. The page's
-    // introduction beside the gallery.
+    // introduction beside the gallery, and the feed's description. Its last sentence is the owner's
+    // clarification of 2026-12-24: what the price does not include.
     description:
-      "This 20 × 10 ft panel-ready cabin gives LT panels, motor control centres (MCCs) and distribution boards a dedicated room. The layout brings the panel wall and equipment-entry doors together.",
+      "This 20 × 10 ft panel-ready cabin gives LT panels, motor control centres (MCCs) and distribution boards a dedicated room. The layout brings the panel wall and equipment-entry doors together. The panels, specialised switchgear and split AC are not included in the price and can be supplied separately to suit your electrical requirements, on quotation.",
     // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
       "A 20 × 10 ft prefab electrical control room with a window-free panel wall, a double equipment-entry door, earthing studs and a louvred vent.",
     // The copy's size table and specification table, row for row, matched to the pictures (owner,
     // 2026-12-19): one double door, a sliding window and one louvred vent; no second door, no operator's
-    // furniture and no trench as standard (the trench moves to the copy's options). No price.
+    // furniture and no trench as standard (the trench moves to the copy's options). No price. Owner,
+    // 2026-12-24: the door size and the earthing-stud size are gone (production has not confirmed them),
+    // and the Options row leads with the panels, switchgear and split AC, on quotation.
     // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
     // dimensions, size or floor area (ProductDetailServer sizeSpec).
     specifications: [
       { label: "External Dimensions", value: "20 × 10 ft" },
       { label: "Gross Footprint", value: "200 sq ft" },
       { label: "Height", value: "9 ft 6 in external, approximately 8 ft 6 in internal clear height" },
-      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish, with two M12 earthing studs bonded to the chassis" },
+      { label: "Structure", value: "Mild-steel tubular frame with primer and enamel finish, with two earthing studs bonded to the chassis" },
       { label: "Walls and Roof", value: "50 mm PUF-insulated sandwich panels. Rock-wool panels can be quoted to suit the project specification." },
       { label: "Floor", value: "Steel chassis, cement fibre board and vinyl finish" },
-      { label: "Door", value: "Outward-opening 5 × 7 ft double equipment-entry door with panic bar and external hasp. Final hardware follows the agreed access and exit layout." },
+      { label: "Door", value: "Outward-opening double equipment-entry door with panic bar and external hasp. Final hardware follows the agreed access and exit layout." },
       { label: "Window", value: "One sliding window beside the door" },
       { label: "Ventilation", value: "One high-level louvred vent with a weather hood in the end wall" },
       { label: "Electrical", value: "FRLS copper wiring in conduit, MCB board, LED and emergency lighting, four 6 A sockets, one 16 A socket and an AC point" },
       { label: "Fittings", value: "Extinguisher and first-aid brackets, electrical danger board and shock-treatment chart" },
-      { label: "Options", value: "Split AC, covered floor cable trench, rear cable tray, battery rack bay, alternate louvred opening or a 30 × 10 ft configuration" },
+      { label: "Options", value: "On quotation: LT panels, MCC panels, distribution boards, specialised switchgear and split AC to your electrical requirements; covered floor cable trench, rear cable tray, battery rack bay, alternate louvred opening or a 30 × 10 ft configuration" },
     ],
-    // Drawn from the owner's copy only, matched to the pictures.
+    // Drawn from the owner's copy only, matched to the pictures, without the measurements production has not
+    // confirmed (owner, 2026-12-24).
     features: [
       "20 × 10 ft cabin with a 200 sq ft gross footprint",
       "Window-free long wall for LT panels, MCCs and distribution boards",
-      "Outward-opening 5 × 7 ft double door for moving panels into the room",
-      "Proposed 6 ft clear operating aisle, confirmed on the final drawing",
-      "Two M12 earthing studs bonded to the chassis",
+      "Outward-opening double door for moving panels into the room",
+      "Two earthing studs bonded to the chassis",
       "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame",
       "One high-level louvred vent and a pre-wired AC point",
       "FRLS copper wiring with LED and emergency lighting and socket outlets",
@@ -4458,7 +4465,7 @@ export const products: Product[] = [
     // Main image since 2026-12-22: a cleaned copy of the front three-quarter view, as a new file (-v2) so no
     // cached copy of the old URL survives. Same camera, cabin, double door, sliding window and the one hooded
     // louvred vent in the end wall; the optional split-AC outdoor unit with its pipe and bracket, and the
-    // switchgear seen through the window (supplied by the customer's electrical contractor; the louvred block
+    // switchgear seen through the window (not in the price, owner 2026-12-24; the louvred block
     // at the left end of that line-up is a switchgear cubicle, not a cabin vent: the specification has one
     // vent, in the end wall), are removed. Re-encoded once at the same size with the same IPTC AI source type:
     // an edited AI picture is still AI-generated. The unedited file stays in place, unreferenced.

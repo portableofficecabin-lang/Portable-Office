@@ -1610,7 +1610,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY,
     googleProductCategory: CAT_CONSTRUCTION,
     productType: "Portable Cabins",
-    note: "Sold online one cabin per order (owner brief 2026-12-24). Switchgear, field cabling, earth pits and the incoming supply come from the customer’s electrical contractor; plinth work is not part of the price.",
+    note: "Sold online one cabin per order (owner brief 2026-12-24). The price is for the panel-ready cabin: LT panels, MCC panels, distribution boards, specialised switchgear and split AC are not included and can be supplied separately on quotation (owner, 2026-12-24). Field cabling, earth pits and the incoming supply come from the customer’s electrical contractor; plinth work is not part of the price.",
   },
   {
     /* PORTABLE GLASS OFFICE CABIN (owner's page copy, 2026-12-23) — ENQUIRY-ONLY, with "Request a Site

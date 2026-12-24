@@ -21,7 +21,7 @@ import { MERCHANT_BATCH_SKUS } from "./merchantLiveOffers";
 import { DELIVERY_WORKING_DAYS } from "./shippingZones";
 import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 import { sellPrice } from "@/lib/pricing/gst";
-import { feedItem, feedShipping } from "../test/merchantFeedItem";
+import { feedItem, feedItemBody, feedShipping } from "../test/merchantFeedItem";
 import {
   ELECTRICAL_CONTROL_ROOM_DELIVERY,
   ELECTRICAL_CONTROL_ROOM_FAQS,
@@ -44,7 +44,10 @@ import {
  *     it and one high-level louvred vent; no second door, no operator's area, no trench or aisle mat as
  *     standard (the trench stays an option, with the copy's own FAQ answer);
  *   - owner, 2026-12-19, "Add the included-items note": the panels and split AC in the views are not part
- *     of the standard price.
+ *     of the standard price;
+ *   - owner, 2026-12-24: the price is for the panel-ready cabin. LT panels, MCC panels, distribution boards,
+ *     specialised switchgear and split AC are not included and can be supplied separately on quotation, and
+ *     the copy's panel count and the measurements production has not confirmed come off the page.
  * Only the GST-inclusive price is published: the tax breakdown and the competitor benchmark stay internal.
  *
  * Sold online, one cabin per order, since the owner's brief of 2026-12-24 (the standard 20 × 10 ft cabins use
@@ -73,13 +76,20 @@ const UNMIRRORED_INTERIOR = "/images/products/electrical-control-room-cabin/elec
 const UNEDITED_MAIN = "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp";
 
 const NOTE = "The electrical panels and split air conditioner shown are not part of the standard cabin price.";
+/** What the price does not include (owner, 2026-12-24), in the words of the page's paragraph and first FAQ. */
+const NOT_INCLUDED = "LT panels, MCC panels, distribution boards, specialised switchgear and split AC are not included";
+/** The dispatch location the owner confirmed (2026-12-24): the one place the page names. */
+const DISPATCH_FROM = "Dispatched from Bengaluru or Tamil Nadu, depending on the order.";
 
-/** The trench is an option only (matched to the pictures): the Options row and the FAQ that offers it. */
+/**
+ * The trench is an option only (matched to the pictures): the Options row and the FAQ that offers it. The
+ * Options row leads with the panels, switchgear and split AC, on quotation (owner, 2026-12-24).
+ */
 const OPTIONS_ROW =
-  "Split AC, covered floor cable trench, rear cable tray, battery rack bay, alternate louvred opening or a 30 × 10 ft configuration";
+  "On quotation: LT panels, MCC panels, distribution boards, specialised switchgear and split AC to your electrical requirements; covered floor cable trench, rear cable tray, battery rack bay, alternate louvred opening or a 30 × 10 ft configuration";
 const TRENCH_FAQ = {
   q: "Can a cable trench be added?",
-  a: "Yes. A covered floor trench of up to 18 in deep can be reviewed with a raised chassis. We can also coordinate a floor opening with a trench in the customer’s plinth.",
+  a: "Yes. A covered floor trench can be reviewed with a raised chassis. We can also coordinate a floor opening with a trench in the customer’s plinth.",
 };
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
@@ -152,7 +162,7 @@ describe("Electrical Control Room Cabin (POC-ECR-2010): a listing sold online", 
     expect(seo.title.length).toBeLessThanOrEqual(65);
     // Now the Product JSON-LD description (the Offer carries the price).
     expect(seo.description).toBe(
-      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation.",
+      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation. Panels and split AC are not included.",
     );
     expect(seo.description.length).toBeLessThanOrEqual(160);
     // The page's meta description is built from the commerce record, like every product sold online.
@@ -161,7 +171,7 @@ describe("Electrical Control Room Cabin (POC-ECR-2010): a listing sold online", 
     expect(meta.description).toContain(`Delivery ${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days.`);
     expect([...String(meta.description)].length).toBeLessThanOrEqual(160);
     expect(product.description).toBe(
-      "This 20 × 10 ft panel-ready cabin gives LT panels, motor control centres (MCCs) and distribution boards a dedicated room. The layout brings the panel wall and equipment-entry doors together.",
+      "This 20 × 10 ft panel-ready cabin gives LT panels, motor control centres (MCCs) and distribution boards a dedicated room. The layout brings the panel wall and equipment-entry doors together. The panels, specialised switchgear and split AC are not included in the price and can be supplied separately to suit your electrical requirements, on quotation.",
     );
   });
 
@@ -231,8 +241,12 @@ describe("Electrical Control Room Cabin (POC-ECR-2010): a listing sold online", 
     expect(own).not.toMatch(/saman|competitor|benchmark/i);
     expect(own).not.toMatch(/free (delivery|shipping|transport)|pan-india/i);
     // Sold online, the price is no longer ex-works from a named yard, and no fabrication period competes with
-    // the shared dispatch window.
-    expect(own).not.toMatch(/Bengaluru|Bangalore|ex-works|3–4 weeks|indicative fabrication/i);
+    // the shared dispatch window. The one place named is the dispatch location the owner confirmed
+    // (2026-12-24), once, after the online buying terms.
+    expect(ownSource.split(DISPATCH_FROM)).toHaveLength(2);
+    expect(content).toContain("<p data-dispatch-from={SKU}>{DISPATCH_FROM}</p>");
+    expect(content.indexOf("{ONLINE_CABIN_BUYING_TERMS}")).toBeLessThan(content.indexOf("{DISPATCH_FROM}"));
+    expect(own.split(DISPATCH_FROM).join(" ")).not.toMatch(/Bengaluru|Bangalore|Tamil Nadu|ex-works|\byard\b|3–4 weeks|indicative fabrication/i);
   });
 });
 
@@ -244,11 +258,12 @@ describe("Electrical Control Room Cabin: the price (sold online)", () => {
     expect(fixedPriceText(ID)).toBe("₹3,50,460");
   });
 
-  it("states what the price covers and what the electrical contractor supplies, in the copy's words", () => {
+  it("states what the price covers, what it does not (owner, 2026-12-24) and what the electrical contractor supplies", () => {
     expect(ELECTRICAL_CONTROL_ROOM_DELIVERY.price).toBe(
-      "The price covers the cabin, earthing studs, ventilation and listed fit-out. Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Plinth work is not part of the price.",
+      `The price covers the panel-ready cabin, earthing studs, ventilation and listed fit-out. ${NOT_INCLUDED}; they can be supplied separately to suit your electrical requirements, on quotation. Field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Plinth work is not part of the price.`,
     );
     expect(ELECTRICAL_CONTROL_ROOM_DELIVERY.price).not.toMatch(/proposed|trench|ex-works|quoted separately/i);
+    expect(ELECTRICAL_CONTROL_ROOM_DELIVERY.dispatchFrom).toBe(DISPATCH_FROM);
   });
 
   it("is no longer a display-only price, and never a price option or layout", () => {
@@ -329,11 +344,11 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
       { lead: "Panel wall", text: "A window-free long wall for equipment." },
       {
         lead: "Equipment access",
-        text: "An outward-opening 5 × 7 ft double door gives access for moving panels into the room. A sliding window sits beside the door.",
+        text: "An outward-opening double door gives access for moving panels into the room. A sliding window sits beside the door.",
       },
       {
         lead: "Operating aisle",
-        text: "The proposed layout allows for a 6 ft clear aisle. The final drawing confirms available clearance once panel depths, door swings and access needs are known.",
+        text: "The final drawing confirms available clearance once panel depths, door swings and access needs are known.",
       },
       {
         lead: "Ventilation and cabin wiring",
@@ -349,7 +364,7 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
 
   it("matches the pictures: no second door, operator's area, aisle mat or exhaust fans, and the trench only as an option", () => {
     expect(spec("Options")).toBe(OPTIONS_ROW);
-    expect(ELECTRICAL_CONTROL_ROOM_FAQS[2]).toEqual(TRENCH_FAQ);
+    expect(ELECTRICAL_CONTROL_ROOM_FAQS[3]).toEqual(TRENCH_FAQ);
     expect({
       floor: spec("Floor"),
       door: spec("Door"),
@@ -358,7 +373,7 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
       fittings: spec("Fittings"),
     }).toEqual({
       floor: "Steel chassis, cement fibre board and vinyl finish",
-      door: "Outward-opening 5 × 7 ft double equipment-entry door with panic bar and external hasp. Final hardware follows the agreed access and exit layout.",
+      door: "Outward-opening double equipment-entry door with panic bar and external hasp. Final hardware follows the agreed access and exit layout.",
       window: "One sliding window beside the door",
       ventilation: "One high-level louvred vent with a weather hood in the end wall",
       fittings: "Extinguisher and first-aid brackets, electrical danger board and shock-treatment chart",
@@ -380,7 +395,7 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
       /operator|second door|single steel door|both doors|rubber mat|aisle mat|exhaust fan|two (low-level )?(louvred )?inlets|insect mesh|gland plate|logbook|\bdesk\b|\bchair\b|control display/i,
     );
     // The trench appears only where it is offered: the Options row and its FAQ.
-    const withoutOffers = pageText.split(OPTIONS_ROW).join(" ").split(TRENCH_FAQ.q).join(" ").split("A covered floor trench of up to ").join(" ").split("a trench in the customer’s plinth").join(" ");
+    const withoutOffers = pageText.split(OPTIONS_ROW).join(" ").split(TRENCH_FAQ.q).join(" ").split("A covered floor trench can be reviewed").join(" ").split("a trench in the customer’s plinth").join(" ");
     expect(withoutOffers).not.toMatch(/trench/i);
   });
 
@@ -403,18 +418,22 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
     expect(spec("Gross Footprint")).toBe("200 sq ft");
     expect(spec("Height")).toBe("9 ft 6 in external, approximately 8 ft 6 in internal clear height");
     expect(spec("Structure")).toBe(
-      "Mild-steel tubular frame with primer and enamel finish, with two M12 earthing studs bonded to the chassis",
+      "Mild-steel tubular frame with primer and enamel finish, with two earthing studs bonded to the chassis",
     );
     expect(spec("Electrical")).toBe(
       "FRLS copper wiring in conduit, MCB board, LED and emergency lighting, four 6 A sockets, one 16 A socket and an AC point",
     );
   });
 
-  it("has the copy's five FAQs, matched to the pictures", () => {
+  it("has the panels question first (owner, 2026-12-24), then the copy's five FAQs, matched to the pictures", () => {
     expect(ELECTRICAL_CONTROL_ROOM_FAQS).toEqual([
       {
+        q: "Are the electrical panels included?",
+        a: `No. The price is for the panel-ready cabin. ${NOT_INCLUDED}; they can be supplied separately to suit your electrical requirements, on quotation.`,
+      },
+      {
         q: "How many panels fit?",
-        a: "Five to six 800 mm-wide panels are an initial layout estimate. The final count depends on panel depth, access requirements and door swings.",
+        a: "The count depends on the panel widths and depths, access requirements and door swings. Send your panel schedule for a layout check.",
       },
       {
         q: "How is the operating aisle confirmed?",
@@ -435,6 +454,62 @@ describe("Electrical Control Room Cabin: the owner's copy below the gallery", ()
   it("is rendered on this product's page only", () => {
     expect(view.match(/<ElectricalControlRoomCabinContent \/>/g)).toHaveLength(1);
     expect(view).toContain(`{slug === "${SLUG}" && <div className="mt-16"><ElectricalControlRoomCabinContent /></div>}`);
+  });
+});
+
+describe("Electrical Control Room Cabin: what the price includes (owner, 2026-12-24)", () => {
+  it("says the panels, switchgear and split AC are not in the price wherever a buyer or Google reads it", async () => {
+    const seo = getProductSEO(ID, product.name);
+    // The page: the introduction, the delivery paragraph, the first FAQ, the Options row and the gallery note.
+    expect(product.description).toContain(
+      "The panels, specialised switchgear and split AC are not included in the price and can be supplied separately to suit your electrical requirements, on quotation.",
+    );
+    expect(ELECTRICAL_CONTROL_ROOM_DELIVERY.price).toContain(NOT_INCLUDED);
+    expect(ELECTRICAL_CONTROL_ROOM_FAQS[0]).toEqual({
+      q: "Are the electrical panels included?",
+      a: `No. The price is for the panel-ready cabin. ${NOT_INCLUDED}; they can be supplied separately to suit your electrical requirements, on quotation.`,
+    });
+    expect(spec("Options")).toBe(OPTIONS_ROW);
+    expect(getProductGalleryNote(SLUG)).toBe(NOTE);
+    // The Product JSON-LD description.
+    expect(seo.description.endsWith(" Panels and split AC are not included.")).toBe(true);
+    // The feed: the description is the whole introduction (no sentence dropped), and the Options detail.
+    const xml = await merchantFeedGET().text();
+    const body = feedItemBody(xml, SKU);
+    expect(body.match(/<g:description>([\s\S]*?)<\/g:description>/)?.[1]).toBe(product.description);
+    expect(body.match(/<g:attribute_name>Options<\/g:attribute_name>\s*<g:attribute_value>([\s\S]*?)<\/g:attribute_value>/)?.[1]).toBe(
+      OPTIONS_ROW,
+    );
+    // The one price is unchanged.
+    expect(feedItem(xml, SKU).price).toBe("350460.00 INR");
+  });
+
+  it("carries no panel count and none of the measurements production has not confirmed", async () => {
+    const c = getCommerce(ID)!;
+    const seo = getProductSEO(ID, product.name);
+    const text = [
+      JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
+      JSON.stringify({ title: seo.title, h1: seo.h1, description: seo.description }),
+      JSON.stringify({ size: c.size, material: c.material, bestFor: c.bestFor, note: c.note, feedTitle: c.feedTitle }),
+      JSON.stringify({
+        size: ELECTRICAL_CONTROL_ROOM_SIZE,
+        layout: ELECTRICAL_CONTROL_ROOM_LAYOUT,
+        delivery: ELECTRICAL_CONTROL_ROOM_DELIVERY,
+        faqs: ELECTRICAL_CONTROL_ROOM_FAQS,
+      }),
+      getProductApplication(product.categorySlug, SLUG),
+      getProductGalleryNote(SLUG) ?? "",
+      ...GALLERY.map((src) => getImageAltText(src) ?? ""),
+      feedItemBody(await merchantFeedGET().text(), SKU).replace(/<g:shipping>[\s\S]*?<\/g:shipping>/g, ""),
+    ].join(" ");
+    // Every measurement left is the cabin's size, the height and panel thickness of the 20 × 10 ft cabins already
+    // fed (the CCTV Monitoring Room and the Resort Reception cabin state the same), a socket rating or the
+    // 30 × 10 ft option.
+    const MEASURE = /\d+(?:\s?×\s?\d+)?\s?(?:sq ft|mm|ft|in|A)\b/g;
+    const allowed = new Set(["20 × 10 ft", "200 sq ft", "9 ft", "6 in", "8 ft", "50 mm", "6 A", "16 A", "30 × 10 ft"]);
+    expect([...new Set(text.match(MEASURE) ?? [])].filter((m) => !allowed.has(m))).toEqual([]);
+    // No panel count or width, aisle width, door size, trench depth or stud size.
+    expect(text).not.toMatch(/five to six|initial layout estimate|800 mm|6 ft clear|5 × 7|18 in\b|\bM1\d\b/i);
   });
 });
 
