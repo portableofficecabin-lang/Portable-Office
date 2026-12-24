@@ -682,16 +682,20 @@ export const productImageAltText: Record<string, string> = {
   "portable-glass-office-cabin-back.webp":
     "Rear of a portable glass office cabin with a solid insulated wall and two sliding windows",
   // Portable Franchise Outlet, 20 × 10 ft (id 83, POC-PFO-2010): the gallery, the front three-quarter view
-  // first, then the front and the back. No visible label or caption (owner rule, 2026-12-15), so they are not in
-  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only what its view shows,
-  // never a photograph. What the standard package leaves out of the views is said once, in the gallery note
-  // (productGalleryNotes), not in these alts.
+  // first, then the front and the back. No label on the pictures (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Owner, 2026-12-24 (page-specific, like the
+  // Courtyard House alts and the Laundry Room note): "Identify generated images as illustrative product
+  // concepts, not photographs of an actual manufactured cabin." So each alt opens "Product concept of" and the
+  // gallery note says so (productImageCaptions.test bans the older "Illustrative" wording, and
+  // visibleImageCaption drops any sentence saying "not a photograph", hence the wording). Each alt names only
+  // what its view shows, including the wood-finish cladding (in the package) and, on the front, the non-food
+  // configuration the views show.
   "portable-franchise-outlet-front-corner.webp":
-    "20 × 10 ft portable franchise outlet with a charcoal fascia and canopy, a full-width glass frontage, glass double doors and a teal corrugated side wall",
+    "Product concept of the 20 × 10 ft portable franchise outlet: a charcoal fascia and canopy, wood-finish slatted cladding beside a full-width glass frontage and glass double doors, and a teal corrugated side wall",
   "portable-franchise-outlet-front.webp":
-    "Front of the portable franchise outlet: display shelving behind the glass frontage and the service counter behind the glass double doors",
+    "Product concept of the portable franchise outlet's front in its non-food configuration: display shelving behind the glass frontage, the service counter behind the glass double doors and wood-finish cladding at each end",
   "portable-franchise-outlet-back.webp":
-    "Rear of the portable franchise outlet: a plain teal corrugated steel wall on support pads",
+    "Product concept of the portable franchise outlet's rear: a plain teal corrugated steel wall on support pads",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -1077,12 +1081,16 @@ export const productGalleryNotes: Record<string, string> = {
   // image label.
   "portable-glass-office-cabin":
     "The furniture, wall screen, lamps and plants shown are not part of the standard price. The pantry in the entrance lobby is not in view.",
-  // Portable Franchise Outlet (id 83): the views show display shelving with stock, which the copy lists under
-  // "Customization Options" (quoted separately), a computer screen at the counter (POS machines and billing
-  // systems are listed under "Items Not Included"), planters, and lettering on the fascia (brand signage, logos
-  // and graphics are not included either): one note of what-is-included facts, not an image label.
+  // Portable Franchise Outlet (id 83). Owner, 2026-12-24: identify the generated views as product concepts
+  // (page-specific, as on the Laundry Room), say which configuration they show and which standard-package
+  // items they do not show, and separate what is included from what is illustrated. The views show the
+  // non-food configuration open for trading, so the rolling shutter, menu-board rail, delivery hatch and
+  // back-of-house preparation area are out of view; the wood-finish cladding they show is in the package; the
+  // display shelving (a customization quoted separately), stock, computer screen (POS systems are not
+  // included), planters and fascia lettering (brand signage is not included) are not. Every sentence passes
+  // visibleImageCaption unchanged (portableFranchiseOutlet.test.ts).
   "portable-franchise-outlet":
-    "The display shelving and stock, computer screen, planters and fascia lettering shown are not part of the standard package.",
+    "These images are product concepts shown for illustration and do not show an actual manufactured cabin. They show the non-food configuration; the rolling security shutter, menu-board rail, delivery collection hatch and back-of-house preparation area are not visible. The wood-finish front cladding shown is included in the standard package. The display shelving and stock, computer screen, planters and fascia lettering shown are not part of the standard package.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */

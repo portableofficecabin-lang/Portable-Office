@@ -18,6 +18,20 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * Delivery", "Suitable Applications", "Customization Options", "Order and Installation Process", the six FAQs
  * and "Request a Quotation" with its button.
  *
+ * OWNER'S INSTRUCTIONS OF 2026-12-24 (after the copy), applied here:
+ *   - The fixed GST-inclusive display price (the price-box record) is approved; the outlet stays enquiry-only.
+ *   - The wood-finish front cladding of the views is kept and included in that price ("Wood-Finish Front
+ *     Cladding", a spec row, a key feature and a package line; the price is unchanged).
+ *   - The food-franchise and non-food franchise fit-outs are shown as alternatives ("Fit-Out Configurations",
+ *     after "Internal Layout"): the food-franchise configuration is the standard package the copy lists, at
+ *     the standard package price; the non-food configuration, which the views show, is priced in the written
+ *     quotation (the copy's FAQ: "Revised configurations are quoted separately"). No approved inclusion is
+ *     removed: the non-food column says which items the quotation confirms.
+ *   - The shutter, menu-board rail, delivery hatch and back-of-house area, which the views do not show, are
+ *     placed in their configuration and said to be out of view (here and in the gallery note).
+ *   - "Price and Delivery" carries the owner's manufacturing and dispatch sentence word for word, and transport,
+ *     unloading and positioning are confirmed separately by delivery PIN code and route.
+ *
  * PRICE: the "Price and Delivery" line shows the price-box record, read with the same call the page template
  * makes for the price box (quoteOnlyPackagePrice of this SKU while it is not purchasable), so the two figures
  * can never differ; this file types no figure. The page template renders it as a bare
@@ -47,6 +61,56 @@ const INTERNAL_LAYOUT: readonly { area: string; dimensions: string; features: st
 
 /** The sentence after the layout table, as written. */
 const LAYOUT_NOTE = "The final layout can be adapted according to the approved franchise fit-out requirements.";
+
+/** Above the layout table (owner, 2026-12-24): the table is the food-franchise configuration. */
+const INTERNAL_LAYOUT_LEAD = "The layout below is the food-franchise configuration supplied in the standard package.";
+
+/**
+ * "Fit-Out Configurations" (owner, 2026-12-24): the food-franchise and non-food franchise fit-outs as
+ * alternatives on the same cabin. The food column is the copy's standard package; the non-food column is
+ * the configuration the views show, priced in the written quotation. The price row is rendered from the
+ * price-box record, so this file types no figure.
+ */
+const FIT_OUT_INTRO: readonly string[] = [
+  "The Portable Franchise Outlet is offered in two alternative fit-out configurations on the same 20 × 10 ft cabin.",
+  "The food-franchise configuration is the standard package described on this page, at the standard package price.",
+  "The non-food franchise configuration, shown in the images, uses the back-of-house area for stock and storage instead of food preparation. It is priced in your written quotation.",
+];
+const FIT_OUT_ROWS: readonly { item: string; food: string; nonFood: string }[] = [
+  { item: "Cabin, insulated walls and roof, toughened glass frontage and entrance door", food: "Included", nonFood: "Included" },
+  { item: "Rolling security shutter", food: "Included", nonFood: "Included" },
+  { item: "Illuminated ACP branding fascia", food: "Included", nonFood: "Included" },
+  { item: "Wood-finish front cladding", food: "Included", nonFood: "Included" },
+  {
+    item: "8 ft service counter with POS and electrical provisions",
+    food: "Included, for ordering, billing and food collection",
+    nonFood: "Included, as the billing counter",
+  },
+  { item: "Back-of-house area, 8 × 10 ft", food: "Food preparation area", nonFood: "Stock and storage area" },
+  {
+    item: "Preparation bench, two-basin sink, hand-wash basin, hood and duct provisions, fuel supply provision and refrigeration points",
+    food: "Included",
+    nonFood: "Kept or left out, as confirmed in your written quotation",
+  },
+  {
+    item: "Menu-board mounting rail and delivery collection hatch",
+    food: "Included",
+    nonFood: "Kept or left out, as confirmed in your written quotation",
+  },
+  { item: "Dry storage cupboard", food: "Included", nonFood: "Included" },
+  {
+    item: "LED lighting, wiring and distribution board, air conditioning provision and standard finishes",
+    food: "Included",
+    nonFood: "Included",
+  },
+  { item: "Display shelving", food: "Optional, quoted separately", nonFood: "Optional, quoted separately" },
+];
+const FIT_OUT_PRICE_ITEM = "Price";
+const FIT_OUT_QUOTED = "Confirmed in your written quotation";
+const FIT_OUT_NOTES: readonly string[] = [
+  "The images show the non-food configuration. The rolling security shutter, included in both configurations, is not visible in them, and nor are the food-franchise configuration's menu-board rail, delivery collection hatch and back-of-house preparation area.",
+  "The display shelving, stock, computer screen, planters and fascia lettering shown in the images are not included in either configuration. Display shelving is available as an optional fit-out, quoted separately; POS systems, brand signage and stock are supplied by the franchise operator.",
+];
 
 /** "Customer Service Counter": the introduction, then "It includes:" and the list, as written. */
 const SERVICE_COUNTER_INTRO =
@@ -94,6 +158,12 @@ const BRANDING_FASCIA: readonly string[] = [
   "The fascia is supplied in a neutral finish, allowing the franchise operator to install its own brand name, graphics, menu signage and other visual identity elements.",
 ];
 
+/** "Wood-Finish Front Cladding" (owner, 2026-12-24: keep the cladding the views show, within the approved price). */
+const FRONT_CLADDING: readonly string[] = [
+  "Wood-finish WPC slatted cladding panels frame the glass frontage on both sides, from the floor line up to the fascia, as shown in the images.",
+  "The cladding is included in the standard package price and in both fit-out configurations.",
+];
+
 /** "Standard Package Includes", as written. */
 const PACKAGE_INCLUDES: readonly string[] = [
   "Complete prefabricated franchise outlet cabin.",
@@ -101,6 +171,7 @@ const PACKAGE_INCLUDES: readonly string[] = [
   "Toughened glass frontage and entrance door.",
   "Rolling security shutter.",
   "Illuminated ACP branding fascia.",
+  "Wood-finish front cladding.",
   "8 ft service counter.",
   "POS and electrical provisions.",
   "Menu-board mounting rail.",
@@ -133,14 +204,21 @@ const NOT_INCLUDED: readonly string[] = [
   "Fire extinguishers and additional fire protection equipment.",
   "External electrical, water and drainage connections.",
   "Site foundation work.",
-  "Transportation, unloading and placement.",
+  "Transportation, unloading and positioning.",
 ];
 const NOT_INCLUDED_NOTE = "Additional equipment and customized franchise fittings are available through separate quotations.";
 
-/** "Price and Delivery": the two sentences after the price line, as written. */
+/**
+ * "Price and Delivery": the sentences after the price line. Owner, 2026-12-24: the non-food configuration is
+ * priced in the quotation; transport, unloading and positioning are confirmed separately by delivery PIN code
+ * and route (the copy's "site conditions" kept); the manufacturing and dispatch sentence is the owner's, word
+ * for word; and the copy's installation timeline stays with the quotation.
+ */
 const PRICE_AND_DELIVERY: readonly string[] = [
-  "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
-  "Manufacturing, dispatch and installation timelines are confirmed in your written quotation.",
+  "The non-food franchise configuration is priced in your written quotation.",
+  "Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code, route and site conditions.",
+  "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
+  "Installation timelines are also confirmed in your written quotation.",
 ];
 
 /** "Suitable Applications", as written. */
@@ -252,6 +330,9 @@ export const PortableFranchiseOutletContent = () => {
         <h2 id="internal-layout-heading" className={HEADING}>
           Internal Layout
         </h2>
+        <p data-internal-layout-lead={SLUG} className="mb-4 text-muted-foreground">
+          {INTERNAL_LAYOUT_LEAD}
+        </p>
         {/* On phones each row stacks as the area, then its labelled dimensions and features, so nothing scrolls sideways. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
@@ -283,6 +364,63 @@ export const PortableFranchiseOutletContent = () => {
           </table>
         </div>
         <p className="mt-4 text-muted-foreground">{LAYOUT_NOTE}</p>
+      </section>
+
+      <section id="fit-out-configurations" aria-labelledby="fit-out-configurations-heading">
+        <h2 id="fit-out-configurations-heading" className={HEADING}>
+          Fit-Out Configurations
+        </h2>
+        <div className="space-y-4 text-muted-foreground">
+          {FIT_OUT_INTRO.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+        {/* On phones each row stacks as the item, then each configuration with its label, so nothing scrolls sideways. */}
+        <div className="mt-6 bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
+          <table className="w-full text-left text-sm sm:text-base">
+            <caption className="sr-only">
+              The Portable Franchise Outlet’s two fit-out configurations: what each includes, and its price
+            </caption>
+            <thead className="hidden sm:table-header-group">
+              <tr className="border-b border-border">
+                <th scope="col" className="py-3 pr-4 font-semibold text-foreground">Item</th>
+                <th scope="col" className="py-3 px-4 font-semibold text-foreground">Food-franchise configuration (standard package)</th>
+                <th scope="col" className="py-3 pl-4 font-semibold text-foreground">Non-food franchise configuration (shown in the images)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ...FIT_OUT_ROWS,
+                {
+                  item: FIT_OUT_PRICE_ITEM,
+                  food: packagePrice
+                    ? `Standard package price: ${packagePriceInclGst(packagePrice)} inclusive of GST`
+                    : FIT_OUT_QUOTED,
+                  nonFood: FIT_OUT_QUOTED,
+                },
+              ].map((row) => (
+                <tr key={row.item} data-fit-out-row={row.item} className="block border-b border-border py-4 last:border-b-0 sm:table-row sm:py-0">
+                  <th scope="row" className={`block sm:table-cell sm:py-4 sm:pr-4 sm:align-top ${STRONG}`}>
+                    {row.item}
+                  </th>
+                  <td className="block mt-1 text-muted-foreground sm:table-cell sm:mt-0 sm:py-4 sm:px-4 sm:align-top">
+                    <span className="font-medium text-foreground sm:hidden">Food-franchise configuration: </span>
+                    {row.food}
+                  </td>
+                  <td className="block mt-1 text-muted-foreground sm:table-cell sm:mt-0 sm:py-4 sm:pl-4 sm:align-top">
+                    <span className="font-medium text-foreground sm:hidden">Non-food franchise configuration: </span>
+                    {row.nonFood}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-4 space-y-4 text-muted-foreground">
+          {FIT_OUT_NOTES.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
       </section>
 
       <section id="customer-service-counter" aria-labelledby="customer-service-counter-heading">
@@ -342,6 +480,17 @@ export const PortableFranchiseOutletContent = () => {
         </div>
       </section>
 
+      <section id="front-cladding" aria-labelledby="front-cladding-heading">
+        <h2 id="front-cladding-heading" className={HEADING}>
+          Wood-Finish Front Cladding
+        </h2>
+        <div className="space-y-4 text-muted-foreground">
+          {FRONT_CLADDING.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+      </section>
+
       <section id="standard-package" aria-labelledby="standard-package-heading">
         <h2 id="standard-package-heading" className={HEADING}>
           Standard Package Includes
@@ -372,7 +521,7 @@ export const PortableFranchiseOutletContent = () => {
         <div className="space-y-4 text-muted-foreground">
           {packagePrice && (
             <p data-pricing-sentence={SLUG}>
-              <strong className={STRONG}>{`Standard package price: ${packagePriceInclGst(packagePrice)} inclusive of GST.`}</strong>
+              <strong className={STRONG}>{`Standard package price (food-franchise configuration): ${packagePriceInclGst(packagePrice)} inclusive of GST.`}</strong>
             </p>
           )}
           {PRICE_AND_DELIVERY.map((line) => (
@@ -460,8 +609,15 @@ export const PortableFranchiseOutletContent = () => {
 /** The owner's copy, for tests. */
 export const FRANCHISE_OUTLET_COPY = {
   specificationsNote: SPECIFICATIONS_NOTE,
+  internalLayoutLead: INTERNAL_LAYOUT_LEAD,
   internalLayout: INTERNAL_LAYOUT,
   layoutNote: LAYOUT_NOTE,
+  fitOutIntro: FIT_OUT_INTRO,
+  fitOutRows: FIT_OUT_ROWS,
+  fitOutPriceItem: FIT_OUT_PRICE_ITEM,
+  fitOutQuoted: FIT_OUT_QUOTED,
+  fitOutNotes: FIT_OUT_NOTES,
+  frontCladding: FRONT_CLADDING,
   serviceCounterIntro: SERVICE_COUNTER_INTRO,
   serviceCounterIncludes: SERVICE_COUNTER_INCLUDES,
   backOfHouseIntro: BACK_OF_HOUSE_INTRO,

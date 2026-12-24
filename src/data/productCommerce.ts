@@ -1642,10 +1642,12 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * "Request a Quote" and excluded from the Merchant feed (kind "custom", priceConfirmed false, basePrice 0).
      * Those make isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant
      * feed item. "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window
-     * and the shipping-terms modal) and the sheet-steel grade row: transportation, unloading and placement are
-     * confirmed for the delivery PIN code and site, and the copy confirms manufacturing, dispatch and
-     * installation timelines in the written quotation. basePrice is 0 so no figure here can ever be charged.
-     * The copy shows ONE GST-inclusive standard package price as page content only (quoteOnlyPackagePrices.ts).
+     * and the shipping-terms modal) and the sheet-steel grade row: transportation, unloading and positioning are
+     * confirmed separately for the delivery PIN code and route, and manufacturing and dispatch schedules are
+     * confirmed in the written quotation (owner, 2026-12-24). basePrice is 0 so no figure here can ever be
+     * charged. The copy shows ONE GST-inclusive standard package price as page content only
+     * (quoteOnlyPackagePrices.ts); the owner approved that display price and kept the outlet strictly
+     * enquiry-only and out of Merchant Center on 2026-12-24.
      * feedTitle is the page <title> (this SKU is never fed) and must stay byte-identical to productSEO
      * "83".title; no brand suffix, within the 65 characters the site inventory allows. h1Title is the owner's
      * H1, word for word. */
@@ -1659,7 +1661,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: "Confirmed in your written quotation",
     googleProductCategory: CAT_CONSTRUCTION,
     productType: "Portable Cabins",
-    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); franchise equipment, extraction and gas systems, refrigeration, POS systems, menu displays, the AC unit, furniture, brand signage, fire protection equipment, external connections and site foundation work are not included, and transportation, unloading and placement are confirmed for the delivery PIN code and site conditions.",
+    note: "Enquiry-only and excluded from Merchant Center (owner, 2026-12-24). The approved standard package price (food-franchise configuration) is display-only page content (quoteOnlyPackagePrices.ts); the non-food configuration is priced in the written quotation. Franchise equipment, extraction and gas systems, refrigeration, POS systems, menu displays, the AC unit, furniture, brand signage, fire protection equipment, external connections and site foundation work are not included, and transportation, unloading and positioning are confirmed separately for the delivery PIN code and route.",
   },
 ];
 

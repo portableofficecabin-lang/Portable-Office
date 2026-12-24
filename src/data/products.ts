@@ -4599,7 +4599,8 @@ export const products: Product[] = [
     shortDescription:
       "A 20 × 10 ft portable franchise outlet with a toughened glass frontage, illuminated branding fascia, 8 ft service counter and back-of-house preparation area. Supplied on enquiry.",
     // The owner's "Construction and Technical Specifications", row for row and word for word, with Title Case
-    // labels. "Overall Dimensions" is the copy's "Overall size": the page's "Size:" line shows the first row
+    // labels, plus "Front Cladding": the wood-finish cladding the owner's views show, which the owner asked to keep
+    // (2026-12-24) and which is included in the approved package price. "Overall Dimensions" is the copy's "Overall size": the page's "Size:" line shows the first row
     // whose label names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). The
     // copy's closing sentence renders directly under the table (PortableFranchiseOutletContent). No price.
     specifications: [
@@ -4616,6 +4617,7 @@ export const products: Product[] = [
       { label: "Entrance Door", value: "Toughened glass with floor spring and closer" },
       { label: "Security Shutter", value: "Lockable rolling shutter" },
       { label: "Branding Fascia", value: "3 ft illuminated ACP panel" },
+      { label: "Front Cladding", value: "Wood-finish WPC slatted panels on both sides of the glass frontage" },
       { label: "Service Counter", value: "8 ft with neutral laminate finish" },
       { label: "Menu-Board Rail", value: "8 ft, proposed 7 ft mounting height" },
       { label: "Preparation Bench", value: "6 ft stainless steel" },
@@ -4638,11 +4640,12 @@ export const products: Product[] = [
       { label: "Transportation", value: "Proposed standard 20 ft flatbed truck" },
       { label: "Foundation", value: "Approved level plinth or concrete support pads" },
     ],
-    // The owner's "Key Features", word for word and in order.
+    // The owner's "Key Features", word for word and in order, plus "Wood-finish front cladding." (owner, 2026-12-24).
     features: [
       "Compact 200 sq ft commercial layout.",
       "Modern toughened glass frontage.",
       "Illuminated front branding fascia.",
+      "Wood-finish front cladding.",
       "Lockable rolling security shutter.",
       "8 ft customer service counter.",
       "POS and billing equipment provisions.",
@@ -4659,11 +4662,11 @@ export const products: Product[] = [
     // The owner's three views (2026-12-24): the front three-quarter view first (the card and share image),
     // then the front straight on and the back. Each served file is the owner's dropped picture with its VP8
     // data kept byte for byte, plus the IPTC AI source type: the supplied originals carry content credentials
-    // recording AI generation (provenance kept privately). No visible label or caption (owner rule,
-    // 2026-12-15); the alts describe only what each view shows (productImageCaptions.ts). The views show
-    // display shelving with stock, planters, a computer screen and fascia lettering that the standard package
-    // does not include, so the gallery carries one note of what is included (productGalleryNotes). The views
-    // are about 16:9, so the gallery shows every view whole ("contain", productGalleryFit).
+    // recording AI generation (provenance kept privately). No label on the pictures; at the owner's request
+    // (2026-12-24) the gallery note and the hidden alts identify them as product concepts shown for
+    // illustration (productImageCaptions.ts). The views show the non-food configuration, with display shelving
+    // and stock, planters, a computer screen and fascia lettering that the standard package does not include;
+    // the gallery note says so. The views are about 16:9, so the gallery shows every view whole ("contain").
     images: [
       "/images/products/portable-franchise-outlet/portable-franchise-outlet-front-corner.webp",
       "/images/products/portable-franchise-outlet/portable-franchise-outlet-front.webp",

@@ -45,6 +45,14 @@ import { FRANCHISE_OUTLET_COPY, PortableFranchiseOutletContent } from "@/compone
  *   - no meta description or keywords in the copy: they are drawn from it, with no term another page owns
  *     (no keyword cannibalisation, owner rule 2026-11-05).
  * Only the GST-inclusive price is published.
+ *
+ * The owner's instructions of 2026-12-24 (after the copy), held by the "owner's decisions" block below: the
+ * fixed display price ₹4,11,820 incl. GST approved; strictly enquiry-only and out of Merchant Center; the
+ * wood-finish front cladding of the views kept and included in that price; the food-franchise and non-food
+ * franchise fit-outs shown as alternatives, with the shutter, menu-board rail, delivery hatch and
+ * back-of-house area placed in their configuration and said to be out of view; the generated views
+ * identified as product concepts; the owner's manufacturing and dispatch sentence; transport, unloading and
+ * positioning confirmed separately by delivery PIN code and route.
  */
 
 const ID = "83";
@@ -226,9 +234,9 @@ describe("Portable Franchise Outlet: the standard package price (display only)",
 
   it("states what the price covers and what is confirmed separately, in the copy's words", () => {
     expect(price.label).toBe("Standard package price");
-    expect(price.covers).toBe("Covers the standard package listed on this page.");
+    expect(price.covers).toBe("Covers the standard package (food-franchise configuration) listed on this page.");
     expect(price.quotedSeparately).toBe(
-      "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
+      "Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code, route and site conditions.",
     );
     expect(packagePriceNote(price)).toBe(`${price.covers} ${price.quotedSeparately}`);
     expect(price.gstBreakdown).toBeUndefined();
@@ -263,9 +271,10 @@ describe("Portable Franchise Outlet: the standard package price (display only)",
     expect(code.match(/isPurchasable/g)).toEqual(["isPurchasable", "isPurchasable"]); // the import and the one call
     const html = renderToStaticMarkup(React.createElement(PortableFranchiseOutletContent));
     expect(html).toContain(
-      '<strong class="font-semibold text-foreground">Standard package price: ₹4,11,820 inclusive of GST.</strong>',
+      '<strong class="font-semibold text-foreground">Standard package price (food-franchise configuration): ₹4,11,820 inclusive of GST.</strong>',
     );
-    expect(html.match(/₹[\d,]+/g)).toEqual(["₹4,11,820"]);
+    // The same record twice: the Fit-Out Configurations price row and the Price and Delivery line.
+    expect(html.match(/₹[\d,]+/g)).toEqual(["₹4,11,820", "₹4,11,820"]);
     // Once the outlet is sold online there is no record, and the line is left out, never a stale figure.
     expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
     expect(ownSource).toContain("{packagePrice && (");
@@ -332,6 +341,7 @@ describe("Portable Franchise Outlet: the owner's copy", () => {
       "Compact 200 sq ft commercial layout.",
       "Modern toughened glass frontage.",
       "Illuminated front branding fascia.",
+      "Wood-finish front cladding.",
       "Lockable rolling security shutter.",
       "8 ft customer service counter.",
       "POS and billing equipment provisions.",
@@ -359,6 +369,7 @@ describe("Portable Franchise Outlet: the owner's copy", () => {
       { label: "Entrance Door", value: "Toughened glass with floor spring and closer" },
       { label: "Security Shutter", value: "Lockable rolling shutter" },
       { label: "Branding Fascia", value: "3 ft illuminated ACP panel" },
+      { label: "Front Cladding", value: "Wood-finish WPC slatted panels on both sides of the glass frontage" },
       { label: "Service Counter", value: "8 ft with neutral laminate finish" },
       { label: "Menu-Board Rail", value: "8 ft, proposed 7 ft mounting height" },
       { label: "Preparation Bench", value: "6 ft stainless steel" },
@@ -392,6 +403,10 @@ describe("Portable Franchise Outlet: the owner's copy", () => {
       "Area",
       "Proposed dimensions",
       "Features",
+      "Fit-Out Configurations",
+      "Item",
+      "Food-franchise configuration (standard package)",
+      "Non-food franchise configuration (shown in the images)",
       "Customer Service Counter",
       "It includes:",
       "Back-of-House Preparation Area",
@@ -399,6 +414,7 @@ describe("Portable Franchise Outlet: the owner's copy", () => {
       "Delivery Collection Hatch",
       "The hatch includes:",
       "Branding Fascia",
+      "Wood-Finish Front Cladding",
       "Standard Package Includes",
       "Items Not Included",
       "Price and Delivery",
@@ -485,6 +501,7 @@ describe("Portable Franchise Outlet: the owner's copy", () => {
       "Toughened glass frontage and entrance door.",
       "Rolling security shutter.",
       "Illuminated ACP branding fascia.",
+      "Wood-finish front cladding.",
       "8 ft service counter.",
       "POS and electrical provisions.",
       "Menu-board mounting rail.",
@@ -515,12 +532,14 @@ describe("Portable Franchise Outlet: the owner's copy", () => {
       "Fire extinguishers and additional fire protection equipment.",
       "External electrical, water and drainage connections.",
       "Site foundation work.",
-      "Transportation, unloading and placement.",
+      "Transportation, unloading and positioning.",
     ]);
     expect(c.notIncludedNote).toBe("Additional equipment and customized franchise fittings are available through separate quotations.");
     expect(c.priceAndDelivery).toEqual([
-      "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
-      "Manufacturing, dispatch and installation timelines are confirmed in your written quotation.",
+      "The non-food franchise configuration is priced in your written quotation.",
+      "Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code, route and site conditions.",
+      "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
+      "Installation timelines are also confirmed in your written quotation.",
     ]);
     expect(c.applications).toEqual([
       "Quick-service food franchises.",
@@ -611,6 +630,126 @@ describe("Portable Franchise Outlet: the owner's copy", () => {
   });
 });
 
+describe("Portable Franchise Outlet: the owner's decisions of 2026-12-24", () => {
+  const c = FRANCHISE_OUTLET_COPY;
+  const html = renderToStaticMarkup(React.createElement(PortableFranchiseOutletContent));
+  const note = getProductGalleryNote(SLUG)!;
+  const row = (item: string) => c.fitOutRows.find((r) => r.item === item);
+  const OUT_OF_VIEW = ["rolling security shutter", "menu-board rail", "delivery collection hatch", "back-of-house preparation area"];
+
+  it("keeps the approved fixed display price, enquiry-only and out of the feed", () => {
+    expect(quoteOnlyPackagePrice(SKU, false)?.basePrice).toBe(349_000);
+    expect(sellPrice(349_000) - 349_000).toBe(62_820);
+    expect(packagePriceInclGst(quoteOnlyPackagePrice(SKU, false)!)).toBe("₹4,11,820");
+    expect({ purchasable: isPurchasable(ID), fed: feedEligible().some((x) => x.id === ID) }).toEqual({ purchasable: false, fed: false });
+  });
+
+  it("includes the wood-finish front cladding of the views in the standard package, at the same price", () => {
+    expect(spec("Front Cladding")).toBe("Wood-finish WPC slatted panels on both sides of the glass frontage");
+    expect(product.features).toContain("Wood-finish front cladding.");
+    expect(c.packageIncludes).toContain("Wood-finish front cladding.");
+    expect(c.frontCladding).toEqual([
+      "Wood-finish WPC slatted cladding panels frame the glass frontage on both sides, from the floor line up to the fascia, as shown in the images.",
+      "The cladding is included in the standard package price and in both fit-out configurations.",
+    ]);
+    expect(row("Wood-finish front cladding")).toEqual({ item: "Wood-finish front cladding", food: "Included", nonFood: "Included" });
+    expect(note).toContain("The wood-finish front cladding shown is included in the standard package.");
+    // Never listed as excluded or optional.
+    expect([...c.notIncluded, ...c.customizationOptions].some((line) => /cladding/i.test(line))).toBe(false);
+  });
+
+  it("shows the food-franchise and non-food franchise fit-outs as alternatives on the same cabin", () => {
+    expect(c.internalLayoutLead).toBe("The layout below is the food-franchise configuration supplied in the standard package.");
+    expect(c.fitOutIntro).toEqual([
+      "The Portable Franchise Outlet is offered in two alternative fit-out configurations on the same 20 × 10 ft cabin.",
+      "The food-franchise configuration is the standard package described on this page, at the standard package price.",
+      "The non-food franchise configuration, shown in the images, uses the back-of-house area for stock and storage instead of food preparation. It is priced in your written quotation.",
+    ]);
+    expect(c.fitOutRows).toEqual([
+      { item: "Cabin, insulated walls and roof, toughened glass frontage and entrance door", food: "Included", nonFood: "Included" },
+      { item: "Rolling security shutter", food: "Included", nonFood: "Included" },
+      { item: "Illuminated ACP branding fascia", food: "Included", nonFood: "Included" },
+      { item: "Wood-finish front cladding", food: "Included", nonFood: "Included" },
+      {
+        item: "8 ft service counter with POS and electrical provisions",
+        food: "Included, for ordering, billing and food collection",
+        nonFood: "Included, as the billing counter",
+      },
+      { item: "Back-of-house area, 8 × 10 ft", food: "Food preparation area", nonFood: "Stock and storage area" },
+      {
+        item: "Preparation bench, two-basin sink, hand-wash basin, hood and duct provisions, fuel supply provision and refrigeration points",
+        food: "Included",
+        nonFood: "Kept or left out, as confirmed in your written quotation",
+      },
+      { item: "Menu-board mounting rail and delivery collection hatch", food: "Included", nonFood: "Kept or left out, as confirmed in your written quotation" },
+      { item: "Dry storage cupboard", food: "Included", nonFood: "Included" },
+      {
+        item: "LED lighting, wiring and distribution board, air conditioning provision and standard finishes",
+        food: "Included",
+        nonFood: "Included",
+      },
+      { item: "Display shelving", food: "Optional, quoted separately", nonFood: "Optional, quoted separately" },
+    ]);
+    // No approved inclusion is silently dropped: every non-food cell says included, a use, optional or that the
+    // quotation confirms it; none says "not included".
+    for (const r of c.fitOutRows) expect({ item: r.item, dropped: /not included|removed|excluded/i.test(r.nonFood) }).toEqual({ item: r.item, dropped: false });
+    // The food column is the standard package: what it marks included is on the copy's package list.
+    for (const line of ["Rolling security shutter.", "Menu-board mounting rail.", "Delivery collection hatch.", "Hand-wash basin.", "Dry storage cupboard."]) {
+      expect({ line, inPackage: c.packageIncludes.includes(line) }).toEqual({ line, inPackage: true });
+    }
+    expect(c.customizationOptions).toContain("Display shelving.");
+    // The price row: the record's figure for the food-franchise configuration, the quotation for the non-food one.
+    expect(html).toContain('data-fit-out-row="Price"');
+    expect(html).toContain("Standard package price: ₹4,11,820 inclusive of GST</td>");
+    expect(html.split('data-fit-out-row="Price"')[1].split("</tr>")[0]).toContain("Confirmed in your written quotation");
+    // The copy's own non-food FAQ agrees: revised configurations are quoted separately.
+    expect(c.faqs[2].a[0]).toContain("Revised configurations are quoted separately.");
+    // The section sits after "Internal Layout" and before "Customer Service Counter"; cladding after the fascia.
+    expect(html.indexOf("Fit-Out Configurations")).toBeGreaterThan(html.indexOf(c.layoutNote));
+    expect(html.indexOf("Fit-Out Configurations")).toBeLessThan(html.indexOf("Customer Service Counter"));
+    expect(html.indexOf("Wood-Finish Front Cladding")).toBeGreaterThan(html.indexOf("Branding Fascia"));
+    expect(html.indexOf("Wood-Finish Front Cladding")).toBeLessThan(html.indexOf("Standard Package Includes"));
+  });
+
+  it("places the shutter, menu-board rail, delivery hatch and back-of-house area in their configuration and says they are out of view", () => {
+    expect(c.fitOutNotes).toEqual([
+      "The images show the non-food configuration. The rolling security shutter, included in both configurations, is not visible in them, and nor are the food-franchise configuration's menu-board rail, delivery collection hatch and back-of-house preparation area.",
+      "The display shelving, stock, computer screen, planters and fascia lettering shown in the images are not included in either configuration. Display shelving is available as an optional fit-out, quoted separately; POS systems, brand signage and stock are supplied by the franchise operator.",
+    ]);
+    for (const item of OUT_OF_VIEW) {
+      expect({ item, inNote: note.includes(item), inSection: c.fitOutNotes[0].includes(item) }).toEqual({ item, inNote: true, inSection: true });
+    }
+    // Each is still in the standard package (none silently removed).
+    for (const line of ["Rolling security shutter.", "Menu-board mounting rail.", "Delivery collection hatch.", "Stainless steel preparation bench."]) {
+      expect(c.packageIncludes).toContain(line);
+    }
+    // Illustrated extras are separated from inclusions, consistently with the copy's lists.
+    for (const line of ["POS machines and billing systems.", "Brand signage, logos and graphics."]) {
+      expect({ line, excluded: c.notIncluded.includes(line) }).toEqual({ line, excluded: true });
+    }
+  });
+
+  it("identifies the generated views as product concepts in the gallery note and alts", () => {
+    expect(note.startsWith("These images are product concepts shown for illustration and do not show an actual manufactured cabin.")).toBe(true);
+    for (const src of GALLERY) expect(getImageAltText(src)!.startsWith("Product concept of the ")).toBe(true);
+  });
+
+  it("uses the owner's manufacturing and dispatch sentence, and confirms transport, unloading and positioning separately by PIN code and route", () => {
+    const DISPATCH =
+      "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.";
+    expect(c.priceAndDelivery).toContain(DISPATCH);
+    // The owner's sentence is the page copy's only manufacturing or dispatch timing statement.
+    const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, " ");
+    expect(text.match(/[^.]*\b(dispatch\w*|lead time|ready in|within \d+)\b[^.]*\./gi)?.map((s) => s.trim())).toEqual([DISPATCH]);
+    expect(text).not.toMatch(/\b\d+\s*(?:-|–|to)?\s*\d*\s*(?:working\s+)?(?:days?|weeks?)\b/i);
+    const TRANSPORT = "Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code, route and site conditions.";
+    expect(c.priceAndDelivery).toContain(TRANSPORT);
+    expect(quoteOnlyPackagePrice(SKU, false)?.quotedSeparately).toBe(TRANSPORT);
+    expect(c.notIncluded).toContain("Transportation, unloading and positioning.");
+    expect(`${ownSource} ${JSON.stringify(quoteOnlyPackagePrice(SKU, false))} ${getCommerce(ID)?.note}`).not.toMatch(/placement/i);
+  });
+});
+
 describe("Portable Franchise Outlet: images", () => {
   it("shows the owner's three views, front three-quarter first, whole", () => {
     expect(product.images).toEqual(GALLERY);
@@ -637,18 +776,22 @@ describe("Portable Franchise Outlet: images", () => {
     });
   });
 
-  it("uses alts matched to the pictures, never calls a view a photo, and shows no label", () => {
+  it("uses alts matched to the pictures that identify them as product concepts, never as photos, and shows no label", () => {
     expect(GALLERY.map((src) => getImageAltText(src))).toEqual([
-      "20 × 10 ft portable franchise outlet with a charcoal fascia and canopy, a full-width glass frontage, glass double doors and a teal corrugated side wall",
-      "Front of the portable franchise outlet: display shelving behind the glass frontage and the service counter behind the glass double doors",
-      "Rear of the portable franchise outlet: a plain teal corrugated steel wall on support pads",
+      "Product concept of the 20 × 10 ft portable franchise outlet: a charcoal fascia and canopy, wood-finish slatted cladding beside a full-width glass frontage and glass double doors, and a teal corrugated side wall",
+      "Product concept of the portable franchise outlet's front in its non-food configuration: display shelving behind the glass frontage, the service counter behind the glass double doors and wood-finish cladding at each end",
+      "Product concept of the portable franchise outlet's rear: a plain teal corrugated steel wall on support pads",
     ]);
     for (const src of GALLERY) {
       const alt = getImageAltText(src)!;
-      expect({ src, photoOrLabel: /photo|concept|reference|illustrat|render|\bAI\b|real\b|visuali[sz]ation/i.test(alt) }).toEqual({
+      // Owner, 2026-12-24: identify the generated views as product concepts (page-specific).
+      expect({ src, concept: alt.startsWith("Product concept of the ") }).toEqual({ src, concept: true });
+      expect({ src, photoOrLabel: /photo|concept view|reference|Illustrative|render|\bAI\b|real\b|visuali[sz]ation|generated/i.test(alt) }).toEqual({
         src,
         photoOrLabel: false,
       });
+      // Its hover tooltip is the alt, which survives the label filter word for word.
+      expect({ src, title: visibleImageCaption(alt) }).toEqual({ src, title: alt });
       // The alts use no term another page owns either.
       expect({ src, otherTerm: /\bshop\b|retail|showroom|kiosk|\bstore\b|caf[eé]|restaurant/i.test(alt) }).toEqual({ src, otherTerm: false });
       const name = basename(src);
@@ -657,12 +800,17 @@ describe("Portable Franchise Outlet: images", () => {
     }
   });
 
-  it("carries the one note of what is included, shown in full, with no label wording", () => {
+  it("carries one gallery note that identifies the views as product concepts and separates what is included, shown in full", () => {
     const note = getProductGalleryNote(SLUG);
-    expect(note).toBe("The display shelving and stock, computer screen, planters and fascia lettering shown are not part of the standard package.");
+    expect(note).toBe(
+      "These images are product concepts shown for illustration and do not show an actual manufactured cabin. They show the non-food configuration; the rolling security shutter, menu-board rail, delivery collection hatch and back-of-house preparation area are not visible. The wood-finish front cladding shown is included in the standard package. The display shelving and stock, computer screen, planters and fascia lettering shown are not part of the standard package.",
+    );
+    // Every sentence survives the label filter (it drops "not a photograph" sentences and label words).
     expect(visibleImageCaption(note)).toBe(note);
-    expect(note).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|generated|visuali[sz]ation/i);
-    expect(ownSource).not.toMatch(/visuali[sz]ation|shown in the (product )?images|illustrative/i);
+    // No label word, and not the older "Illustrative" wording productImageCaptions.test bans site-wide.
+    expect(note).not.toMatch(/photo|concept views?|reference|illustrative|render|\bAI\b|real\b|generated|visuali[sz]ation/i);
+    // ("site photographs" in the copy's order process is the customer's own pictures of the site.)
+    expect(ownSource).not.toMatch(/visuali[sz]ation|illustrative|not (?:a |any )?photograph/i);
   });
 });
 
