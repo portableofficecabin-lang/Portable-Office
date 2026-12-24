@@ -4565,6 +4565,97 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * CONTAINER COFFEE SHOP, 20 × 10 ft (owner's page copy and images, 2026-12-24). A 200 sq ft coffee outlet
+     * with a service counter, an espresso preparation bench, a takeaway serving hatch under a protective
+     * canopy and seating for up to eight customers. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and
+     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The copy's ONE
+     * GST-inclusive ex-works price is page content only (quoteOnlyPackagePrices.ts); no price is stored here.
+     * The copy's ordering process (a quotation with the transportation charges, then an advance payment) and
+     * its "Request a Quote" are a quotation route, not an online sale.
+     * The text is the owner's copy, word for word. The three views (the front three-quarter view, the front
+     * and the back) show what it describes: the corrugated exterior, the wood-finish front cladding, the
+     * serving hatch with its canopy and external shelf, the glass window and the full-height glass door.
+     * Labels are in Title Case like every other page, and the copy's "External size" row is labelled
+     * "External Dimensions", so the page's "Size:" line reads 20 × 10 ft (ProductDetailServer sizeSpec).
+     * Filed under Portable Cabins and moved to Shops in the portable cabin range (portableCabinRange.ts),
+     * beside the other shop cabins. Appended last, so every existing product keeps its position. A single
+     * fixed model, separate from the custom builds of the Container Cafe and Restaurant page (id 47).
+     */
+    id: "77",
+    sku: "POC-CCS-2010",
+    name: "Container Coffee Shop – 20 × 10 ft",
+    slug: "container-coffee-shop",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's introduction, word for word: the page's introduction beside the gallery.
+    description:
+      "Establish your own coffee outlet with our premium 20 × 10 ft Container Coffee Shop, designed for quick installation, takeaway service and comfortable customer seating.\n\n" +
+      "Manufactured with a durable mild steel framework, insulated walls, attractive exterior cladding and modern interiors, this portable coffee shop provides a practical solution for independent businesses, coffee brands, commercial properties and high-footfall locations.\n\n" +
+      "The cabin includes a dedicated service counter, espresso preparation bench, takeaway serving hatch, plumbing provisions, electrical fittings and seating for up to eight customers, subject to the approved layout.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 20 × 10 ft container coffee shop with a service counter, espresso bench, takeaway serving hatch and seating for up to eight customers. Supplied on enquiry.",
+    // The owner's technical specifications, row for row and word for word. "External Dimensions" is the
+    // copy's "External size": the page's "Size:" line shows the first row whose label names dimensions,
+    // starts with size or names a floor area (ProductDetailServer sizeSpec). No price.
+    specifications: [
+      { label: "External Dimensions", value: "20 × 10 ft" },
+      { label: "Floor Area", value: "200 sq. ft." },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Structural Framework", value: "Mild steel, primed and painted" },
+      { label: "MS Columns", value: "50 × 50 mm, subject to structural design" },
+      { label: "Roof Members", value: "75 × 40 mm, subject to structural design" },
+      { label: "Wall Insulation", value: "50 mm insulated sandwich panels" },
+      { label: "Exterior Finish", value: "Pre-painted steel with decorative cladding" },
+      { label: "Roofing", value: "Profiled metal sheet with insulated ceiling" },
+      { label: "Flooring", value: "18 mm cement board with anti-skid vinyl finish" },
+      { label: "Window", value: "10 mm toughened glass with powder-coated frame" },
+      { label: "Entrance", value: "Full-height glass door" },
+      { label: "Serving Canopy", value: "Metal canopy above takeaway counter" },
+      { label: "Electrical Wiring", value: "Concealed wiring" },
+      { label: "Power Points", value: "8 Nos., including two 16 A sockets" },
+      { label: "Lighting", value: "LED lighting and pendant light points" },
+      { label: "Distribution Board", value: "MCB-protected electrical DB" },
+      { label: "Plumbing", value: "CPVC water inlet and UPVC drainage" },
+      { label: "Signage", value: "Customisable front signage band" },
+      { label: "Approximate Weight", value: "3 tonnes, subject to final configuration" },
+      { label: "Transportation", value: "Suitable flatbed truck, subject to route confirmation" },
+      { label: "Foundation", value: "Level concrete plinth or approved support pads" },
+    ],
+    // The owner's key features, word for word and in order.
+    features: [
+      "200 sq. ft. of floor area",
+      "Premium corrugated steel exterior",
+      "Decorative wood-finish front cladding",
+      "Insulated walls and ceiling",
+      "Glass entrance door and window",
+      "Dedicated coffee service counter",
+      "Takeaway serving hatch with protective canopy",
+      "Espresso preparation bench",
+      "Two-basin wash sink",
+      "Customer seating for up to eight people",
+      "Electrical and plumbing provisions",
+      "Air-conditioning provision",
+      "Customisable exterior colour and signage",
+    ],
+    // The owner's three views (2026-12-24): the front three-quarter view first (the card and share image),
+    // then the front straight on and the back. Each served file is the owner's dropped picture with its VP8
+    // data kept byte for byte, plus the IPTC AI source type: the supplied originals carry content credentials
+    // recording AI generation (provenance kept privately). No visible label or caption (owner rule,
+    // 2026-12-15); the alts describe only what each view shows (productImageCaptions.ts). The views show an
+    // espresso machine, a grinder, bar stools, planters and signage lettering that the standard package does
+    // not include, so the gallery carries one note of what is included (productGalleryNotes). The views are
+    // 3:2, so the gallery shows every view whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
+      "/images/products/container-coffee-shop/container-coffee-shop-front.webp",
+      "/images/products/container-coffee-shop/container-coffee-shop-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

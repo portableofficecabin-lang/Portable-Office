@@ -531,7 +531,10 @@ describe("Portable Glass Office Cabin: related rails (owner, 2026-12-23)", () =>
   const withoutGlassOffice = products.filter((p) => p.id !== ID);
 
   it("keeps the tile off the Resort Reception and Electrical Control Room pages, whose rails stay as they were", () => {
-    expect(RELATED_RAIL_EXCLUSIONS).toEqual({ "61": ["76"], "64": ["76"] });
+    // Only 61 and 64 have exclusions, and both keep this tile off (the Container Coffee Shop, id 77, added its
+    // own tile to the same two lists on 2026-12-24).
+    expect(Object.keys(RELATED_RAIL_EXCLUSIONS).sort()).toEqual(["61", "64"]);
+    expect({ "61": RELATED_RAIL_EXCLUSIONS["61"].includes(ID), "64": RELATED_RAIL_EXCLUSIONS["64"].includes(ID) }).toEqual({ "61": true, "64": true });
     expect(getProductById("61")?.slug).toBe("resort-reception-cabin");
     expect(getProductById("64")?.slug).toBe("electrical-control-room-cabin");
     for (const id of ["61", "64"]) {

@@ -681,6 +681,17 @@ export const productImageAltText: Record<string, string> = {
     "Portable glass office cabin seen from above, with its profile-sheet roof and glazed front",
   "portable-glass-office-cabin-back.webp":
     "Rear of a portable glass office cabin with a solid insulated wall and two sliding windows",
+  // Container Coffee Shop, 20 × 10 ft (id 77, POC-CCS-2010): the gallery, the front three-quarter view
+  // first, then the front and the back. No visible label or caption (owner rule, 2026-12-15), so they are not
+  // in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only what its view shows,
+  // never a photograph. What the standard package leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "container-coffee-shop-front-corner.webp":
+    "20 × 10 ft container coffee shop with an olive-green corrugated exterior, wood-finish front cladding and a takeaway serving hatch under a lift-up canopy",
+  "container-coffee-shop-front.webp":
+    "Front of the container coffee shop, with the serving hatch and its external shelf between a glass window and the full-height glass entrance door",
+  "container-coffee-shop-back.webp":
+    "Rear of the container coffee shop: a plain olive-green corrugated steel wall",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -1066,6 +1077,12 @@ export const productGalleryNotes: Record<string, string> = {
   // image label.
   "portable-glass-office-cabin":
     "The furniture, wall screen, lamps and plants shown are not part of the standard price. The pantry in the entrance lobby is not in view.",
+  // Container Coffee Shop (id 77): the views show an espresso machine and a grinder, which the copy lists under
+  // "Items Not Included", and bar stools, planters and the signage lettering, which the standard package does
+  // not include (its lettering is a listed exclusion too): one note of what-is-included facts, not an image
+  // label.
+  "container-coffee-shop":
+    "The espresso machine, grinder, bar stools, planters and signage lettering shown are not part of the standard package.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1184,6 +1201,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "electrical-control-room-cabin": "contain",
   // The owner's four views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-glass-office-cabin": "contain",
+  // The owner's three views are 3:2; "cover" would trim the cabin's ends in the 4:3 frame.
+  "container-coffee-shop": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

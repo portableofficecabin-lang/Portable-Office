@@ -56,6 +56,9 @@ const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", fals
 /** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
 const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
 
+/** The Container Coffee Shop's display-only ex-works price (id 77, enquiry-only), for its meta description below. */
+const CONTAINER_COFFEE_SHOP_PRICE = quoteOnlyPackagePrice("POC-CCS-2010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -854,6 +857,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (GLASS_OFFICE_CABIN_PRICE ? ` ${packagePriceInclGst(GLASS_OFFICE_CABIN_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable glass office cabin, glass office cabin, 40 ft glass office cabin, toughened glass office cabin, prefab glass office, glass front office cabin, portable office with glass wall, 40 x 10 ft glass office cabin",
+  },
+  /* Container Coffee Shop, 20 × 10 ft (id 77) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word. The copy has no meta title, description or keywords, so these are drawn from
+   * the copy: the H1 with the takeaway hatch and the seating for the title, and the copy's own features for
+   * the description. Its price is read from the same record as the price box (quoteOnlyPackagePrices.ts), so
+   * they can never differ, and the SKU is never fed and has no JSON-LD Offer. Every keyword names a coffee
+   * shop, and none uses a term another page owns (the cafe, restaurant and coffee-kiosk terms of id 47, the
+   * shop-cabin and container-shop terms of id 48, retail, showroom, bakery, salon, portable cabin; no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "77".feedTitle, which is what renders (no brand suffix). */
+  "77": {
+    title: "Container Coffee Shop – 20 × 10 ft | Takeaway Hatch & Seating",
+    h1: "Container Coffee Shop – 20 × 10 ft",
+    description:
+      "20 × 10 ft container coffee shop with a service counter, espresso bench, takeaway hatch and seating for up to eight." +
+      (CONTAINER_COFFEE_SHOP_PRICE ? ` ${packagePriceInclGst(CONTAINER_COFFEE_SHOP_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "container coffee shop, coffee shop container, shipping container coffee shop, portable coffee shop, prefab coffee shop, 20 x 10 ft coffee shop, takeaway coffee shop, modular coffee shop",
   },
 };
 
