@@ -56,6 +56,9 @@ const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", fals
 /** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
 const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
 
+/** The Portable Mini Supermarket's display-only standard package price (id 82, enquiry-only), for its meta description below. */
+const MINI_SUPERMARKET_PRICE = quoteOnlyPackagePrice("POC-PMS-4012", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -854,6 +857,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (GLASS_OFFICE_CABIN_PRICE ? ` ${packagePriceInclGst(GLASS_OFFICE_CABIN_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable glass office cabin, glass office cabin, 40 ft glass office cabin, toughened glass office cabin, prefab glass office, glass front office cabin, portable office with glass wall, 40 x 10 ft glass office cabin",
+  },
+  /* Portable Mini Supermarket, 40 × 12 ft (id 82) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word, and the title is the same words (no brand suffix). The copy has no meta
+   * description or keywords, so these are drawn from the copy: its frontage, shelving, counters, chiller bay
+   * and stock room. Its price is read from the same record as the price box (quoteOnlyPackagePrices.ts), so
+   * they can never differ, and the SKU is never fed and has no JSON-LD Offer. Every keyword names a
+   * supermarket, grocery or convenience store, and none uses a term another page owns (the shop-cabin,
+   * container-shop, kiosk and retail terms of id 48, showroom, bakery, salon, cafe, coffee shop, store room,
+   * portable cabin, and the "mini mart" of the Hoskote portable shop page; no keyword cannibalisation, owner
+   * rule 2026-11-05). `title` must stay byte-identical to productCommerce "82".feedTitle, which is what
+   * renders. */
+  "82": {
+    title: "Portable Mini Supermarket, 40 × 12 ft, Fitted Shelving",
+    h1: "Portable Mini Supermarket, 40 × 12 ft, Fitted Shelving",
+    description:
+      "40 × 12 ft portable mini supermarket: glass front, fitted shelving, two billing counters, chiller bay and stock room." +
+      (MINI_SUPERMARKET_PRICE ? ` ${packagePriceInclGst(MINI_SUPERMARKET_PRICE)} incl. GST.` : "") +
+      " Request a site quote.",
+    keywords: "portable mini supermarket, mini supermarket cabin, prefab supermarket, portable grocery store, prefab grocery store 40 x 12 ft, convenience store cabin, departmental store cabin, ready-made mini supermarket, supermarket cabin price india",
   },
 };
 

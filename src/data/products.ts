@@ -4565,6 +4565,114 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE MINI SUPERMARKET, 40 × 12 ft (owner's page copy and images, 2026-12-24). A 480 sq ft
+     * prefabricated supermarket with a toughened glass frontage, a double sliding glass entrance door,
+     * fitted wall shelving, a double-sided central gondola, two billing counters, a chiller bay and a stock
+     * room. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
+     * JSON-LD offer, no Merchant feed item), because the freight of a 12 ft-wide, 40 ft unit is confirmed with
+     * the transporter for each route. The copy's ONE GST-inclusive standard package price is page content
+     * only (quoteOnlyPackagePrices.ts); no price is stored here. The copy's "Request a Site Quote" is a
+     * quotation route, not an online sale.
+     * The text is the owner's copy, word for word, MATCHED TO THE PICTURES (owner, 2026-12-24: "Match the
+     * pictures"). The copy placed the entrance on a 12 ft end, with shelving on both long walls and a rear
+     * service entrance; the three outside views show the glass frontage and the double door along the 40 ft
+     * side. So only the lines that name a position change: the stock room is at one end, its service
+     * entrance is in that end wall, and the wall shelving runs along the back wall and the far end wall.
+     * Spec labels are in Title Case like every other page, and the copy's "Overall size" row is labelled
+     * "Overall Dimensions", so the page's "Size:" line reads 40 × 12 ft (ProductDetailServer sizeSpec).
+     * Filed under Portable Cabins and moved to Shops in the portable cabin range (portableCabinRange.ts),
+     * beside the other shop-front cabins. Appended last, so every existing product keeps its position.
+     */
+    id: "82",
+    sku: "POC-PMS-4012",
+    name: "Portable Mini Supermarket, 40 × 12 ft, Fitted Shelving",
+    slug: "portable-mini-supermarket",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's overview, word for word but for the stock room's position (matched to the pictures):
+    // the page's introduction beside the gallery.
+    description:
+      "Our 40 × 12 ft Portable Mini Supermarket provides a complete prefabricated commercial space designed for grocery businesses, convenience stores, residential communities and industrial campuses.\n\n" +
+      "With 480 sq ft of floor space, the supermarket features a modern toughened glass frontage, double sliding entrance doors, fitted merchandise shelving, two billing counters, a dedicated chiller area and a stock room at one end.\n\n" +
+      "The unit is manufactured with insulated walls and roof panels, standard electrical fittings and interior shelving, allowing business owners to set up their operations without constructing a conventional commercial building.\n\n" +
+      "Its relocatable design makes it suitable for permanent and temporary commercial locations.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 40 × 12 ft portable mini supermarket with a glass frontage, fitted shelving, two billing counters, a chiller bay and a stock room. Supplied on enquiry.",
+    // The owner's construction and technical specifications, row for row and word for word. "Overall
+    // Dimensions" is the copy's "Overall size": the page's "Size:" line shows the first row whose label
+    // names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). No price.
+    specifications: [
+      { label: "Overall Dimensions", value: "40 × 12 ft" },
+      { label: "Total Floor Area", value: "480 sq ft" },
+      { label: "Internal Clear Height", value: "9 ft" },
+      { label: "Structural Framework", value: "Primed and painted mild steel" },
+      { label: "Proposed Columns", value: "50 × 50 mm steel sections" },
+      { label: "Proposed Roof Members", value: "75 × 40 mm steel sections" },
+      { label: "Walls", value: "50 mm insulated sandwich panels" },
+      { label: "Roof", value: "50 mm insulated sandwich panels" },
+      { label: "Front Elevation", value: "10 mm toughened glass" },
+      { label: "Glazing Frames", value: "Powder-coated aluminium" },
+      { label: "Main Entrance", value: "Double sliding glass door" },
+      { label: "Front Security Shutter", value: "Lockable rolling shutter" },
+      { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
+      { label: "Proposed Joist Spacing", value: "400 mm centres" },
+      { label: "Floor Finish", value: "Anti-skid vinyl" },
+      { label: "Wall Shelving", value: "Adjustable powder-coated steel units" },
+      { label: "Central Shelving", value: "20 ft double-sided gondola" },
+      { label: "Billing Counters", value: "Two 5 ft counters" },
+      { label: "Chiller Bay", value: "8 ft, with three 16 A electrical provisions" },
+      { label: "Stock Room", value: "6 × 12 ft with storage racking" },
+      { label: "Lighting", value: "LED panel lights" },
+      { label: "Proposed Lighting Target", value: "600 lux over sales floor" },
+      { label: "Electrical Points", value: "16 power points" },
+      { label: "Distribution Board", value: "Proposed 63 A DB with earth leakage protection" },
+      { label: "CCTV", value: "Four camera wiring provisions" },
+      { label: "Air Conditioning", value: "Provision for two 1.5-ton split ACs" },
+      { label: "Signage", value: "2 ft illuminated front panel" },
+      { label: "Stock Room Ventilation", value: "Two sliding windows with mesh" },
+      { label: "Estimated Cabin Weight", value: "Approximately 6 tonnes" },
+      { label: "Transportation", value: "40 ft trailer, over-width load subject to route confirmation" },
+      { label: "Foundation", value: "Approved level plinth or concrete support pads" },
+    ],
+    // The owner's key features, word for word and in order; "Rear service entrance" loses "Rear" (matched to
+    // the pictures: the service entrance is in the stock room's end wall).
+    features: [
+      "Spacious 480 sq ft supermarket layout.",
+      "Modern toughened glass frontage.",
+      "Double sliding glass entrance doors.",
+      "Lockable rolling shutter.",
+      "Factory-fitted wall shelving.",
+      "Double-sided central gondola shelving.",
+      "Two dedicated billing counters.",
+      "Provision for commercial coolers and freezers.",
+      "Separate stock room with storage racks.",
+      "Service entrance for stock deliveries.",
+      "Four CCTV wiring points.",
+      "Illuminated front signage band.",
+      "Air conditioning provisions.",
+      "Insulated walls and roof.",
+    ],
+    // The owner's four views (2026-12-24): the front three-quarter view first (the card and share image),
+    // then the front straight on, the interior and the back. Each served file is the owner's dropped picture
+    // with its VP8 data kept byte for byte, plus the IPTC AI source type: the supplied originals carry
+    // content credentials recording AI generation (provenance kept privately). No visible label or caption
+    // (owner rule, 2026-12-15); the alts describe only what each view shows (productImageCaptions.ts). The
+    // views show groceries, a billing computer and printer, a split AC, a wall fan and signage lettering that
+    // the standard package does not include, and no view shows the stock room, so the gallery carries one
+    // note of what is included (productGalleryNotes). The views are wide, so the gallery shows every view
+    // whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-mini-supermarket/portable-mini-supermarket-front-corner.webp",
+      "/images/products/portable-mini-supermarket/portable-mini-supermarket-front.webp",
+      "/images/products/portable-mini-supermarket/portable-mini-supermarket-interior.webp",
+      "/images/products/portable-mini-supermarket/portable-mini-supermarket-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

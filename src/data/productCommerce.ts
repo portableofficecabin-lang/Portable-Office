@@ -1637,6 +1637,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-23). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); furniture, split AC units, blinds and the washroom option are priced separately, and transport, unloading and placement are quoted for the delivery PIN code.",
   },
+  {
+    /* PORTABLE MINI SUPERMARKET, 40 × 12 ft (owner's page copy, 2026-12-24) — ENQUIRY-ONLY, with the copy's
+     * "Request a Site Quote" and excluded from the Merchant feed (kind "custom", priceConfirmed false,
+     * basePrice 0). Those make isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and
+     * no Merchant feed item. The freight of a 12 ft-wide, 40 ft over-width load is confirmed with the
+     * transporter for each route (the copy's own words), so no fixed transport charge can be shown before
+     * payment. "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window
+     * and the shipping-terms modal) and the sheet-steel grade row. basePrice is 0 so no figure here can ever
+     * be charged. The copy shows ONE GST-inclusive standard package price as page content only
+     * (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and must stay
+     * byte-identical to productSEO "82".title; no brand suffix, within the 65 characters the site inventory
+     * allows. h1Title is the owner's H1, word for word. */
+    id: "82", sku: "POC-PMS-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Mini Supermarket, 40 × 12 ft, Fitted Shelving",
+    feedTitle: "Portable Mini Supermarket, 40 × 12 ft, Fitted Shelving",
+    size: "40 × 12 ft (480 sq ft)",
+    material: "Mild-steel frame, 50 mm insulated sandwich panels and a 10 mm toughened glass front",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Grocery stores and campuses",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); coolers, freezers, AC units, POS and billing equipment, CCTV cameras, stock, branding and signage lettering, external power connections and site foundation work are not included, transportation is confirmed with the transporter for the delivery route, and unloading, crane placement and installation are quoted separately.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

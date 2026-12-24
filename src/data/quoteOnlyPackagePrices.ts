@@ -480,6 +480,24 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transport, unloading and placement are quoted for your delivery PIN code. Furniture, split AC units, blinds and the washroom option are priced separately.",
   },
+  /*
+   * Portable Mini Supermarket, 40 × 12 ft (id 82). Owner's page copy, 2026-12-24: one 40 × 12 ft supermarket
+   * with a glass frontage, fitted shelving, two billing counters, a chiller bay and a stock room,
+   * enquiry-only with the copy's "Request a Site Quote" and never fed. The copy gives the price, "Standard
+   * package price: ₹7,77,620 inclusive of GST", and the owner approved it the same day ("Approve ₹7,77,620").
+   * `label` is the copy's own; `covers` names the standard package and `quotedSeparately` shortens the
+   * copy's "Price and Delivery" lines for the price box (the section itself has them in full). Only the
+   * GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹7,77,620 including 18% GST exactly.
+   */
+  "POC-PMS-4012": {
+    label: "Standard package price",
+    basePrice: 659_000,
+    covers: "Covers the standard package for the 40 × 12 ft Portable Mini Supermarket.",
+    quotedSeparately:
+      "Transportation is confirmed with the transporter for your delivery route. Unloading, crane placement and installation are quoted separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

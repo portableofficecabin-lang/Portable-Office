@@ -681,6 +681,19 @@ export const productImageAltText: Record<string, string> = {
     "Portable glass office cabin seen from above, with its profile-sheet roof and glazed front",
   "portable-glass-office-cabin-back.webp":
     "Rear of a portable glass office cabin with a solid insulated wall and two sliding windows",
+  // Portable Mini Supermarket, 40 × 12 ft (id 82, POC-PMS-4012): the gallery, the front three-quarter view
+  // first, then the front, the interior and the back. No visible label or caption (owner rule, 2026-12-15), so
+  // they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only what its
+  // view shows, never a photograph. What the standard package leaves out of the views, and what no view
+  // shows, is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-mini-supermarket-front-corner.webp":
+    "40 × 12 ft portable mini supermarket with a glazed frontage along its long side, a double glass door under a small canopy and a green signage board",
+  "portable-mini-supermarket-front.webp":
+    "Front of the portable mini supermarket: five fixed glass panes and a double glass entrance door along the 40 ft side, with stocked shelving inside",
+  "portable-mini-supermarket-interior.webp":
+    "Inside the portable mini supermarket: a central shelving gondola, wall shelving and a billing counter beside the full-length glass frontage",
+  "portable-mini-supermarket-back.webp":
+    "Rear of the portable mini supermarket: a plain light-grey corrugated wall on a dark steel frame",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -1066,6 +1079,13 @@ export const productGalleryNotes: Record<string, string> = {
   // image label.
   "portable-glass-office-cabin":
     "The furniture, wall screen, lamps and plants shown are not part of the standard price. The pantry in the entrance lobby is not in view.",
+  // Portable Mini Supermarket (id 82): the views show groceries, a billing computer and printer, a split AC
+  // and the signage lettering, which the copy lists under "Items Not Included", and a wall fan, which the
+  // standard package does not include; no view shows the stock room, its service door and windows, the
+  // second billing counter or the rolling shutter (owner, 2026-12-24: "Match the pictures", with this note):
+  // what-is-included facts, not an image label.
+  "portable-mini-supermarket":
+    "The groceries, billing computer and printer, split AC, wall fan and signage lettering shown are not part of the standard package. The stock room with its service door and windows, the second billing counter and the rolling shutter are not in view.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1184,6 +1204,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "electrical-control-room-cabin": "contain",
   // The owner's four views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-glass-office-cabin": "contain",
+  // The owner's four views are 16:9 and 3:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-mini-supermarket": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
