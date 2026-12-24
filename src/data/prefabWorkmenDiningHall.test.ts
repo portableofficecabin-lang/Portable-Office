@@ -295,7 +295,7 @@ describe("Portable Canteen Cabin for Workers: the owner's copy below the selecto
   it("has the owner's four inclusions and two FAQs, word for word", () => {
     expect([...PREFAB_WORKMEN_DINING_HALL_INCLUDED]).toEqual([
       "Factory-built mild steel frame, insulated sandwich panels, and a sloped sheet roof.",
-      "Fixed bench seating, a laminated serving counter, and washable floor and lower-wall finishes.",
+      "Fixed bench seating, a stainless-steel serving counter, and washable floor and lower-wall finishes.",
       "Handwash fittings with taps, basins, and trapped drainage to a common outlet.",
       "Lights, fans, sockets, an MCB distribution board, and mesh-screened windows.",
     ]);
@@ -309,6 +309,19 @@ describe("Portable Canteen Cabin for Workers: the owner's copy below the selecto
         "Seating capacity is confirmed with the final layout, including bench lengths and aisle clearance. Share your expected headcount per sitting so we can size the hall accordingly.",
       ],
     ]);
+  });
+
+  it("names the serving counter stainless steel, as both sizes’ interiors show it (owner, 2026-12-22)", () => {
+    // Both interiors show a stainless-steel counter; the copy said "laminated" until the owner chose
+    // "Text: stainless steel" on 2026-12-22. No price changed with it.
+    for (const src of [GALLERY_20X10[3], GALLERY_40X12[3]]) {
+      expect({ src, stainless: /stainless-steel (serving )?counter/i.test(getImageAltText(src) ?? "") }).toEqual({ src, stainless: true });
+    }
+    const own = JSON.stringify({ sp: product.specifications, f: product.features, d: product.description, s: product.shortDescription });
+    // The component's own text, without its doc comments (which record the old wording).
+    expect(`${own} ${content.replace(/\/\*[\s\S]*?\*\//g, "")}`).not.toMatch(/laminated/i);
+    expect(product.specifications?.find((s) => s.label === "Seating & Counter")?.value).toBe("Fixed bench seating and a stainless-steel serving counter");
+    expect(product.features).toContain("Stainless-steel serving counter, and washable floor and lower-wall finishes");
   });
 
   it("repeats no price, links nowhere else and offers no buy path", () => {
