@@ -45,6 +45,9 @@ const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
  * Product JSON-LD description, which carries no price of its own (the Offer does).
  */
 
+/** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
+const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
+
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
 
@@ -485,8 +488,9 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "A lockable steel tool room with five-tier shelving, two separately lockable mesh cages and a shuttered counter for issuing and returning tools. Designed for factory maintenance teams and construction sites.",
     keywords: "tool store container, site tool store, tool store container with issue counter, tool crib container, tool crib, tool crib with issue counter, tool room container, container tool room, lockable tool room, tool issue counter, tool store room for construction site, factory maintenance tool room, 20 x 8 ft tool room",
   },
-  /* Driver Rest Room Cabin for Warehouses (id 56) — enquiry-only (owner's page copy, 2026-12-17). `description` is
-   * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
+  /* Driver Rest Room Cabin for Warehouses (id 56) — enquiry-only (owner's page copy, 2026-12-17; layout text
+   * matched to the views, 2026-12-22). `description` is the visible introduction in products.ts, word for
+   * word, as the JSON-LD description. No other
    * product page targets "driver rest", "driver waiting room" or "dispatch cabin" (city pages only list
    * them among uses); the keywords leave "portable cabin", "security cabin" and "site office" to the
    * listings and city pages that own them (no keyword cannibalisation, owner rule 2026-11-05). `title`
@@ -495,7 +499,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "56": {
     title: "Driver Rest Room Cabin, 20 × 10 ft, with Dispatch Counter",
     h1: "Driver Rest Room Cabin for Warehouses",
-    description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
+    description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin is one room, with a steel bench and charging points for drivers and a dispatch counter for the clerk at the far end. It suits warehouses, transport yards, depots and freight terminals.",
     keywords: "driver rest room cabin, truck driver rest room cabin, driver rest room for warehouse, warehouse driver waiting room, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
   },
   /* Portable Courtyard House (id 60) — enquiry-only (owner's page copy, 2026-12-18). `title` and
@@ -819,6 +823,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description:
       "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation.",
     keywords: "electrical control room cabin, mcc panel room cabin, prefab switchgear room, prefab electrical control room, portable electrical control room, electrical control room 20 x 10 ft, lt panel room cabin, switchgear room cabin, electrical panel room cabin, prefab electrical panel room",
+  },
+  /* Portable Glass Office Cabin (id 76) — enquiry-only (owner's page copy, 2026-12-23). `title` and `h1`
+   * are the owner's meta title and H1, word for word. `description` is the owner's meta description
+   * matched to the pictures (owner, 2026-12-23: "Match the pictures"): a private office in place of the
+   * open workspace the views do not show. Its price is read from the same record as the price box
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` are the copy's primary and supporting keywords, in order; each names a glass office,
+   * and none uses a term another page owns (container office, executive or VIP cabin, site office,
+   * showroom, glass office partition, marketing office, portable office cabin; no keyword cannibalisation,
+   * owner rule 2026-11-05). `title` must stay byte-identical to productCommerce "76".feedTitle, which is
+   * what renders (no brand suffix). */
+  "76": {
+    title: "Portable Glass Office Cabin, 40 × 10 ft | Toughened Glass Front",
+    h1: "Portable Glass Office Cabin, 40 × 10 ft",
+    description:
+      "40 × 10 ft portable glass office cabin with a toughened glass front, meeting room, private office and pantry." +
+      (GLASS_OFFICE_CABIN_PRICE ? ` ${packagePriceInclGst(GLASS_OFFICE_CABIN_PRICE)} incl. GST.` : "") +
+      " Request a site quote.",
+    keywords: "portable glass office cabin, glass office cabin, 40 ft glass office cabin, toughened glass office cabin, prefab glass office, glass front office cabin, portable office with glass wall, 40 x 10 ft glass office cabin",
   },
 };
 

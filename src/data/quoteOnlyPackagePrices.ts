@@ -85,12 +85,14 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport and placement are quoted separately.",
   },
   /*
-   * Driver Rest Room Cabin for Warehouses (id 56). Owner's page copy, 2026-12-17: one 20 × 10 ft insulated cabin
-   * with a driver waiting room, a dispatch room and a shaded outdoor bench, enquiry-only with "Request a
-   * Site Quote". The owner approved the price and the included fit-out the same day ("Approve, show
-   * ₹3,39,840"), so the draft's word "Proposed" is not shown. The package covers the cabin and the
-   * specified dispatch fit-out; transport, unloading, placement and the cooler's external water
-   * connection are quoted separately. Only that GST-inclusive figure is published; the owner's price
+   * Driver Rest Room Cabin for Warehouses (id 56). Owner's page copy, 2026-12-17: one 20 × 10 ft insulated cabin,
+   * enquiry-only with "Request a Site Quote". The owner approved the price and the included fit-out the
+   * same day ("Approve, show ₹3,39,840"), so the draft's word "Proposed" is not shown. On 2026-12-22 the
+   * owner had the layout text matched to the views ("Text to match pictures"): one room with a steel
+   * bench, a charging shelf and a dispatch counter, with no separate dispatch room, internal window,
+   * water-cooler point or outdoor bench. The price was kept as approved; the owner confirms it still fits
+   * the fit-out as now described. The package covers the cabin and that fit-out; transport, unloading and
+   * placement are quoted separately. Only that GST-inclusive figure is published; the owner's price
    * breakdown, benchmark and planning seat estimate stay off the page.
    *
    * Stored before GST in whole rupees; sellPrice() gives ₹3,39,840 including 18% GST exactly.
@@ -99,8 +101,8 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     label: "Ex-works base price",
     basePrice: 288_000,
     covers:
-      "The ex-works package includes the cabin and the specified dispatch fit-out, including bench seating, charging points, dispatch counter, service windows, fans and shaded outdoor bench.",
-    quotedSeparately: "Transport, unloading, placement and the external water connection for the cooler are quoted separately.",
+      "The ex-works package includes the cabin and its fit-out: the steel bench, the charging shelf with sockets and USB points, the dispatch counter, the barred sliding windows, the ceiling fan, the tube light, and the entrance steps and canopy.",
+    quotedSeparately: "Transport, unloading and placement are quoted separately.",
   },
   /*
    * Portable Courtyard House (id 60). Owner's page copy, 2026-12-18: two 30 × 12 ft modules (living and
@@ -407,6 +409,22 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
    * checkout, Razorpay order, JSON-LD and feed now share. The entries are in git history should one return to
    * enquiry-only.
    */
+  /*
+   * Portable Glass Office Cabin (id 76). Owner's page copy, 2026-12-23: one 40 × 10 ft office with a
+   * toughened glass front, a meeting room, a private office and a pantry, enquiry-only with "Request a Site
+   * Quote" and excluded from the Merchant feed. The owner approved the price the same day ("Approve the
+   * price"). `label`, `covers` and `quotedSeparately` are the copy's price block, word for word. Only the
+   * GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹7,61,100 including 18% GST exactly.
+   */
+  "POC-PGO-4010": {
+    label: "Ex-works price",
+    basePrice: 645_000,
+    covers: "Ex-works price for the cabin as specified.",
+    quotedSeparately:
+      "Transport, unloading and placement are quoted for your delivery PIN code. Furniture, split AC units, blinds and the washroom option are priced separately.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

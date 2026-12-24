@@ -19,6 +19,7 @@
 import { sellPrice } from "./gst";
 import { getCommerce, isPurchasable } from "@/data/productCommerce";
 import { INSTALLATION, resolveShippingZone, type ShippingZone } from "@/data/shippingZones";
+import { singleUnitQuotationReason } from "./singleUnitOffers";
 
 /** One requested cart row. `name` is display-only; pricing never depends on it. */
 export interface OrderTotalsItem {
@@ -71,7 +72,16 @@ export interface OrderTotals {
   grandTotal: number;
   /** What Razorpay is charged, in paise. */
   amountPaise: number;
-  /** True only when there is something to buy AND freight is actually known. */
+  /**
+   * Why this cart must go to a quotation instead of online payment, or null.
+   * Set only when the cart holds a cabin sold online one per order, on its own
+   * (src/lib/pricing/singleUnitOffers.ts), together with anything else or more than one
+   * of it. Null for every cart without those SKUs, which is every cart of the 27 frozen
+   * Merchant offers. The server refuses an order while this is set.
+   */
+  quotationRequired: string | null;
+  /** True only when there is something to buy, freight is actually known, and no quotation
+   *  is required. */
   payable: boolean;
 }
 
@@ -121,6 +131,9 @@ export function computeTotals({
 
   const grandTotal = itemsSubtotal + (shipping ?? 0) + installation;
 
+  // Option R (owner, 2026-12-23): reads the priced lines only; changes no figure above.
+  const quotationRequired = singleUnitQuotationReason(lines, skipped.length);
+
   return {
     lines,
     skipped,
@@ -130,6 +143,7 @@ export function computeTotals({
     installation,
     grandTotal,
     amountPaise: Math.round(grandTotal * 100),
-    payable: lines.length > 0 && skipped.length === 0 && shipping !== null,
+    quotationRequired,
+    payable: lines.length > 0 && skipped.length === 0 && shipping !== null && quotationRequired === null,
   };
 }

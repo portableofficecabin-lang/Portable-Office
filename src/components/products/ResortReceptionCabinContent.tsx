@@ -4,6 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { getProductById, getProductDetailPath, type Product } from "@/data/products";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
+import { ONE_PER_ORDER_TERMS, isSingleUnitOfferSku } from "@/lib/pricing/singleUnitOffers";
 
 /**
  * Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61, POC-RRC-2010): the owner's page copy,
@@ -197,6 +198,7 @@ export const ResortReceptionCabinContent = () => {
             The price covers the fitted cabin listed above. Plinth work is not part of the price. Delivery can be coordinated with your guest units if they are ordered together.
           </p>
           <p data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
+          {isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}
           <p>
             For a different layout or options, share your <strong className={STRONG}>delivery PIN code, proposed cabin position and guest arrival direction</strong>. We’ll confirm the layout, vehicle access, placement and utility connection points in your written quotation.
           </p>

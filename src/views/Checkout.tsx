@@ -16,6 +16,7 @@ import { toast } from "@/hooks/use-toast";
 import { SEOHead } from "@/components/SEOHead";
 import { PaymentMethods } from "@/components/PaymentMethods";
 import { computeTotals } from "@/lib/pricing/orderTotals";
+import { QuotationRequiredNotice } from "@/components/checkout/QuotationRequiredNotice";
 import { formatINR, GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { INSTALLATION, deliveryEstimate } from "@/data/shippingZones";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Lock, Truck, User as UserIcon } from "lucide-react";
@@ -613,7 +614,18 @@ export default function CheckoutPage() {
                       defect). No breakpoint may pin nowrap: the amount is unbounded, the column
                       is not. px-5/py-3 + text-balance/leading-snug give the wrapped label an
                       even, readable break. */}
-                  {totals.skipped.length === 0 && totals.shipping === null && !loading ? (
+                  {/* A cabin sold online one per order, on its own (singleUnitOffers.ts), is in a
+                      cart with something else or more than one of it. No Continue and no Pay:
+                      the quotation route instead. totals.payable is false, so handlePay refuses
+                      too, and so does the server. */}
+                  {totals.quotationRequired ? (
+                    <QuotationRequiredNotice
+                      className="mt-6"
+                      stacked
+                      message={totals.quotationRequired}
+                      rows={items.map((i) => ({ name: i.product?.name || "Product", quantity: i.quantity }))}
+                    />
+                  ) : totals.skipped.length === 0 && totals.shipping === null && !loading ? (
                     /* No valid pincode yet → no final total exists to charge. Owner decision:
                        instead of a disabled "Enter pincode to continue" pill, show an ACTIVE
                        "Continue" button that walks the customer to the pincode field. Payment
