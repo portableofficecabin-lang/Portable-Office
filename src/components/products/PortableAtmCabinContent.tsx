@@ -22,6 +22,13 @@ import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice 
  * component with no props, the one render-line form the page-branch auto-updater accepts
  * (scripts/ci/page-branch-rules.mjs DETAIL_SERVER_LINES). ENQUIRY-ONLY: nothing here charges a price or
  * makes the ATM cabin purchasable. src/data/portableAtmCabin.test.ts guards it.
+ *
+ * SCOPE (owner's draft-PR instruction, 2026-12-24): the price box and "Price and Delivery" say that the ATM
+ * machine, UPS equipment, CCTV cameras, the split AC unit and bank branding are not in the standard price;
+ * door hardware and the front rolling shutter are not promised until confirmed (they are confirmed in the
+ * written quotation), so the copy's "Rolling grille shutter." left the package list and its "lockable grille
+ * shutter" left the security FAQ; the machine load stays subject to approved engineering specifications and
+ * the selected ATM machine's requirements.
  */
 const ID = "80";
 const SKU = "POC-ATM-0808";
@@ -41,7 +48,7 @@ const INTERNAL_LAYOUT: readonly { area: string; points: readonly string[] }[] = 
     points: [
       "Proposed 3 ft deep machine bay along the rear wall.",
       "Reinforced floor construction.",
-      "Proposed 1,200 kg machine load capacity, subject to engineering verification.",
+      "Proposed 1,200 kg machine load capacity, subject to approved engineering specifications and the selected ATM machine's requirements.",
       "Cable conduit and machine anchoring provisions.",
     ],
   },
@@ -97,8 +104,10 @@ const PACKAGE_INCLUDES: readonly string[] = [
   "CCTV wiring provisions.",
   "Illuminated signage panel.",
   "AC mounting and electrical provision.",
-  "Rolling grille shutter.",
 ];
+
+/** Under the package list (owner, 2026-12-24): door hardware and the shutter are not promised until confirmed. */
+const PACKAGE_INCLUDES_NOTE = "Door hardware, and a front rolling shutter if required, are confirmed in your written quotation.";
 
 /** "Items Not Included", as written. */
 const NOT_INCLUDED: readonly string[] = [
@@ -115,8 +124,12 @@ const NOT_INCLUDED: readonly string[] = [
 /** The sentence after "Items Not Included", as written. */
 const NOT_INCLUDED_NOTE = "Additional equipment and services can be quoted separately.";
 
-/** "Price and Delivery": the two sentences after the price line, as written. */
+/**
+ * "Price and Delivery": after the price line, what the standard price leaves out (owner, 2026-12-24), then the
+ * copy's two sentences, as written. The price box note is the first two (quoteOnlyPackagePrices.ts).
+ */
 const PRICE_AND_DELIVERY: readonly string[] = [
+  "The standard package price does not include the ATM machine, UPS equipment, CCTV cameras, the split AC unit or bank branding.",
   "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
   "Manufacturing, dispatch and installation timelines are confirmed in your written quotation.",
 ];
@@ -148,7 +161,7 @@ const SITE_PREPARATION: readonly string[] = [
 const FAQS: readonly { q: string; a: string }[] = [
   {
     q: "Can the cabin support an ATM machine?",
-    a: "The cabin includes a reinforced machine bay. The final floor load rating and anchoring arrangement are confirmed according to the selected ATM machine model and approved structural design.",
+    a: "The cabin includes a reinforced machine bay. The final floor load rating and anchoring arrangement are confirmed according to the selected ATM machine's requirements and approved engineering specifications.",
   },
   {
     q: "Is the cabin suitable for bank ATM installations?",
@@ -164,7 +177,7 @@ const FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "What security features are provided?",
-    a: "The cabin includes toughened glass frontage, a lockable grille shutter and CCTV wiring provisions. Additional security equipment can be specified according to the bank's requirements.",
+    a: "The cabin includes toughened glass frontage and CCTV wiring provisions. A front rolling shutter and additional security equipment can be specified according to the bank's requirements and are confirmed in your written quotation.",
   },
   {
     q: "Can the ATM cabin be relocated?",
@@ -214,6 +227,7 @@ export const PortableAtmCabinContent = ({ packagePrice = atmCabinPackagePrice() 
           <li key={line}>{line}</li>
         ))}
       </ul>
+      <p data-package-hardware-note={SLUG} className="mt-4 text-muted-foreground">{PACKAGE_INCLUDES_NOTE}</p>
     </section>
 
     <section id="items-not-included" aria-labelledby="items-not-included-heading">
@@ -301,6 +315,7 @@ export const PortableAtmCabinContent = ({ packagePrice = atmCabinPackagePrice() 
 export const ATM_CABIN_SPECIFICATIONS_NOTE = SPECIFICATIONS_NOTE;
 export const ATM_CABIN_INTERNAL_LAYOUT = INTERNAL_LAYOUT;
 export const ATM_CABIN_PACKAGE_INCLUDES = PACKAGE_INCLUDES;
+export const ATM_CABIN_PACKAGE_INCLUDES_NOTE = PACKAGE_INCLUDES_NOTE;
 export const ATM_CABIN_NOT_INCLUDED = NOT_INCLUDED;
 export const ATM_CABIN_NOT_INCLUDED_NOTE = NOT_INCLUDED_NOTE;
 export const ATM_CABIN_PRICE_AND_DELIVERY = PRICE_AND_DELIVERY;

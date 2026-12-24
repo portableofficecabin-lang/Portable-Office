@@ -31,6 +31,7 @@ import {
   ATM_CABIN_NOT_INCLUDED,
   ATM_CABIN_NOT_INCLUDED_NOTE,
   ATM_CABIN_PACKAGE_INCLUDES,
+  ATM_CABIN_PACKAGE_INCLUDES_NOTE,
   ATM_CABIN_PRICE_AND_DELIVERY,
   ATM_CABIN_REQUEST_A_QUOTATION,
   ATM_CABIN_SITE_PREPARATION,
@@ -240,11 +241,11 @@ describe("Portable ATM Cabin: the standard package price (display only)", () => 
     expect(packagePriceLine(price)).toBe("Standard package price · ₹1,19,180 including 18% GST");
   });
 
-  it("states what is confirmed for the delivery PIN code, in the copy's words", () => {
+  it("says what the standard price leaves out (owner, 2026-12-24), then what is confirmed for the delivery PIN code, in the copy's words", () => {
     expect(price.label).toBe("Standard package price");
     expect(price.covers).toBeUndefined();
     expect(price.quotedSeparately).toBe(
-      "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
+      "The standard package price does not include the ATM machine, UPS equipment, CCTV cameras, the split AC unit or bank branding. Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
     );
     expect(packagePriceNote(price)).toBe(price.quotedSeparately);
     expect(price.gstBreakdown).toBeUndefined();
@@ -336,7 +337,6 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       "Illuminated front signage band.",
       "Split AC mounting and electrical provision.",
       "Anti-skid flooring.",
-      "Lockable rolling grille shutter.",
       "Relocatable cabin construction.",
     ]);
     expect(product.specifications).toEqual([
@@ -348,10 +348,10 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       { label: "Wall Panels", value: "50 mm insulated sandwich panels" },
       { label: "Roof Panels", value: "50 mm insulated sandwich panels" },
       { label: "Front Elevation", value: "10 mm toughened glass" },
-      { label: "Entrance Door", value: "Toughened glass door with closer and push bar" },
+      { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed in your written quotation" },
       { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
       { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
-      { label: "Machine Load Capacity", value: "Proposed 1,200 kg, subject to approved design" },
+      { label: "Machine Load Capacity", value: "Proposed 1,200 kg, subject to approved engineering specifications and the selected ATM machine's requirements" },
       { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
       { label: "Floor Finish", value: "Anti-skid vinyl flooring" },
       { label: "Door Threshold", value: "Proposed 50 mm threshold ramp" },
@@ -362,7 +362,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       { label: "CCTV", value: "2 camera wiring provisions" },
       { label: "Signage", value: "Illuminated front signage band" },
       { label: "AC Provision", value: "Bracket, drain sleeve and power point" },
-      { label: "Front Shutter", value: "Lockable rolling grille shutter" },
+      { label: "Front Shutter", value: "If required, confirmed in your written quotation" },
       { label: "Estimated Cabin Weight", value: "Approximately 1.2 tonnes" },
       { label: "Transportation", value: "Proposed light commercial vehicle" },
     ]);
@@ -405,7 +405,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
         points: [
           "Proposed 3 ft deep machine bay along the rear wall.",
           "Reinforced floor construction.",
-          "Proposed 1,200 kg machine load capacity, subject to engineering verification.",
+          "Proposed 1,200 kg machine load capacity, subject to approved engineering specifications and the selected ATM machine's requirements.",
           "Cable conduit and machine anchoring provisions.",
         ],
       },
@@ -446,8 +446,8 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       "CCTV wiring provisions.",
       "Illuminated signage panel.",
       "AC mounting and electrical provision.",
-      "Rolling grille shutter.",
     ]);
+    expect(ATM_CABIN_PACKAGE_INCLUDES_NOTE).toBe("Door hardware, and a front rolling shutter if required, are confirmed in your written quotation.");
     expect(ATM_CABIN_NOT_INCLUDED).toEqual([
       "ATM machine.",
       "UPS equipment.",
@@ -460,6 +460,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     ]);
     expect(ATM_CABIN_NOT_INCLUDED_NOTE).toBe("Additional equipment and services can be quoted separately.");
     expect(ATM_CABIN_PRICE_AND_DELIVERY).toEqual([
+      "The standard package price does not include the ATM machine, UPS equipment, CCTV cameras, the split AC unit or bank branding.",
       "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
       "Manufacturing, dispatch and installation timelines are confirmed in your written quotation.",
     ]);
@@ -485,15 +486,15 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     expect(ATM_CABIN_REQUEST_A_QUOTATION).toBe(
       "Contact us with your ATM machine specification, required fittings and delivery location for a detailed quotation.",
     );
-    // The price box and the "Price and Delivery" section say the same thing about transport.
-    expect(ATM_CABIN_PRICE_AND_DELIVERY[0]).toBe(quoteOnlyPackagePrice(SKU, false)!.quotedSeparately);
+    // The price box and the "Price and Delivery" section say the same things: what the standard price leaves out, and transport.
+    expect(quoteOnlyPackagePrice(SKU, false)!.quotedSeparately).toBe(`${ATM_CABIN_PRICE_AND_DELIVERY[0]} ${ATM_CABIN_PRICE_AND_DELIVERY[1]}`);
   });
 
   it("has the owner's six FAQs, word for word", () => {
     expect(ATM_CABIN_FAQS).toEqual([
       {
         q: "Can the cabin support an ATM machine?",
-        a: "The cabin includes a reinforced machine bay. The final floor load rating and anchoring arrangement are confirmed according to the selected ATM machine model and approved structural design.",
+        a: "The cabin includes a reinforced machine bay. The final floor load rating and anchoring arrangement are confirmed according to the selected ATM machine's requirements and approved engineering specifications.",
       },
       {
         q: "Is the cabin suitable for bank ATM installations?",
@@ -509,13 +510,54 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       },
       {
         q: "What security features are provided?",
-        a: "The cabin includes toughened glass frontage, a lockable grille shutter and CCTV wiring provisions. Additional security equipment can be specified according to the bank's requirements.",
+        a: "The cabin includes toughened glass frontage and CCTV wiring provisions. A front rolling shutter and additional security equipment can be specified according to the bank's requirements and are confirmed in your written quotation.",
       },
       {
         q: "Can the ATM cabin be relocated?",
         a: "Yes. After the ATM equipment and service connections are safely removed, the cabin can be transported to another suitable location.",
       },
     ]);
+  });
+
+  it("promises no unconfirmed door hardware or shutter, says what the standard price leaves out, and keeps the machine load subject to engineering (owner, 2026-12-24)", () => {
+    const html = renderToStaticMarkup(React.createElement(PortableAtmCabinContent));
+    const own = [
+      JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
+      JSON.stringify(getProductSEO(ID, product.name)),
+      JSON.stringify(getCommerce(ID)),
+      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
+      getProductGalleryNote(SLUG) ?? "",
+      html,
+    ].join(" ");
+    // No named door hardware is promised, and the shutter is never "lockable" or part of the package.
+    expect(own).not.toMatch(/push[- ]?bar|panic bar|\bcloser\b|door closer|lockable/i);
+    expect(ATM_CABIN_PACKAGE_INCLUDES.some((line) => /shutter|hardware|handle|lock/i.test(line))).toBe(false);
+    expect(product.features.some((line) => /shutter|hardware|handle|lock/i.test(line))).toBe(false);
+    expect(spec("Entrance Door")).toBe("Toughened glass door; door hardware confirmed in your written quotation");
+    expect(spec("Front Shutter")).toBe("If required, confirmed in your written quotation");
+    // Every sentence on the page that names the shutter or door hardware says it is confirmed in the written quotation.
+    const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+    const named = text.split(/(?<=\.)\s/).filter((s) => /shutter|door hardware/i.test(s));
+    expect(named.length).toBeGreaterThanOrEqual(2);
+    for (const s of named) expect({ s, confirmed: s.includes("confirmed in your written quotation") }).toEqual({ s, confirmed: true });
+    expect(html).toMatch(new RegExp(`Standard Package Includes[\\s\\S]*${ATM_CABIN_PACKAGE_INCLUDES_NOTE}[\\s\\S]*Items Not Included`));
+    // The ATM machine, UPS equipment, CCTV cameras, AC unit and bank branding are out of the standard price: said
+    // in the price box, directly after the price line and in "Items Not Included".
+    const exclusion = "The standard package price does not include the ATM machine, UPS equipment, CCTV cameras, the split AC unit or bank branding.";
+    expect(packagePriceNote(quoteOnlyPackagePrice(SKU, false)!).startsWith(exclusion)).toBe(true);
+    expect(html).toContain(`Standard package price: ₹1,19,180 inclusive of GST.</strong></p><p>${exclusion}</p>`);
+    for (const item of ["ATM machine.", "UPS equipment.", "CCTV cameras and recording equipment.", "Split air conditioning unit.", "Bank-specific branding and signage graphics."]) {
+      expect(ATM_CABIN_NOT_INCLUDED).toContain(item);
+    }
+    // The machine load stays a proposal, subject to approved engineering specifications and the selected ATM machine.
+    const tail = "subject to approved engineering specifications and the selected ATM machine's requirements";
+    expect(spec("Machine Load Capacity")).toBe(`Proposed 1,200 kg, ${tail}`);
+    expect(ATM_CABIN_INTERNAL_LAYOUT[0].points).toContain(`Proposed 1,200 kg machine load capacity, ${tail}.`);
+    expect(ATM_CABIN_FAQS[0].a).toContain("the selected ATM machine's requirements and approved engineering specifications");
+    expect(own.match(/1,200 kg/g)?.length).toBe(2);
+    // No manufacturing or delivery time is promised: timelines are confirmed in the written quotation.
+    expect(own).not.toMatch(/\b\d+\s*(?:-|to|–)?\s*\d*\s*(?:working |business )?(?:days?|weeks?|months?)\b/i);
+    expect(ATM_CABIN_PRICE_AND_DELIVERY).toContain("Manufacturing, dispatch and installation timelines are confirmed in your written quotation.");
   });
 
   it("is rendered on this product's page only, in lines the page-branch auto-updater accepts", () => {
@@ -581,7 +623,7 @@ describe("Portable ATM Cabin: images", () => {
   it("carries the one note of what is included, shown in full, with no label wording", () => {
     const note = getProductGalleryNote(SLUG);
     expect(note).toBe(
-      "The ATM machine and the signage lettering shown are not part of the standard package. The rolling grille shutter is not in view.",
+      "The ATM machine and the signage lettering shown are not part of the standard package.",
     );
     expect(visibleImageCaption(note)).toBe(note);
     expect(note).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|generated|visuali[sz]ation/i);

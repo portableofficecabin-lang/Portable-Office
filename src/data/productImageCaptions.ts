@@ -1043,10 +1043,10 @@ export const productGalleryNotes: Record<string, string> = {
     "The computer, receipt printer and cash box shown are not part of the standard cabin price.",
   // Portable ATM Cabin (id 80): the views show an ATM machine, which the copy lists under "Items Not
   // Included", and signage lettering, which the standard package does not include (its bank-specific
-  // branding and signage graphics are a listed exclusion); the rolling grille shutter it does include is not
-  // in view: one note of what-is-included facts, not an image label.
+  // branding and signage graphics are a listed exclusion): one note of what-is-included facts, not an image
+  // label. The front shutter is not promised (owner, 2026-12-24), so the note no longer says it is out of view.
   "portable-atm-cabin":
-    "The ATM machine and the signage lettering shown are not part of the standard package. The rolling grille shutter is not in view.",
+    "The ATM machine and the signage lettering shown are not part of the standard package.",
   // Portable First Aid Room Cabin (id 67): the views show a split AC unit (indoor and outdoor), entrance
   // steps, and medicines and supplies in the cabinet and on the trolley. The copy lists the split AC as
   // optional, does not mention steps, and leaves medicines and consumables to the customer. Owner,
