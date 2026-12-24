@@ -4565,6 +4565,103 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE FLOWER SHOP, 10 × 10 ft (owner's page copy and images, 2026-12-24). A prefabricated flower shop
+     * with a toughened glass front and entrance, a fixed front canopy, a tiled wet
+     * floor with drainage, a stainless steel conditioning sink, a bucket-filling tap, a chiller bay and a
+     * bouquet and garland workstation. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed
+     * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The copy's standard package price, with
+     * its GST breakdown, is page content only (quoteOnlyPackagePrices.ts); no price is stored here. The copy's
+     * "Order and Delivery Process" (an enquiry, then a quotation confirming the price, transport and delivery
+     * schedule) is a quotation route, not an online sale.
+     * The text is the owner's copy, word for word, with the owner's corrections of 2026-12-24 matching the
+     * four views: a fixed front canopy, and no rolling shutter or outdoor display shelf in the standard package
+     * (both optional, quoted separately, on the page's "Not Included in the Price" list).
+     * Specification labels are in Title Case like every other
+     * page, and the copy's "External dimensions" row comes first, so the page's "Size:" line reads 10 × 10 ft
+     * (ProductDetailServer sizeSpec). The four views are the copy's "Image File Names and Alt Text", in its
+     * order and under its file names. Filed under Portable Cabins and moved to Shops in the portable cabin
+     * range (portableCabinRange.ts). Appended last, so every existing product keeps its position.
+     */
+    id: "84",
+    sku: "POC-PFS-1010",
+    name: "Portable Flower Shop – 10 × 10 ft",
+    slug: "portable-flower-shop",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's "Product Overview", word for word: the page's introduction beside the gallery.
+    description:
+      "Start your flower business with a compact, attractive and fully functional Portable Flower Shop designed specifically for florists, bouquet makers, garland sellers and cut-flower businesses.\n\n" +
+      "Our 10 × 10 ft prefabricated flower shop provides 100 sq. ft. of commercial space, combining a modern glass frontage with dedicated flower display areas, a bouquet preparation workstation and provisions for floral refrigeration.\n\n" +
+      "The insulated structure features a washable, anti-skid tiled floor with integrated drainage, a stainless steel conditioning sink, a bucket-filling tap and a dedicated chiller bay.\n\n" +
+      "Designed for installation near temples, hospitals, wedding halls, markets, residential developments and commercial streets, the unit provides a professional and relocatable alternative to temporary roadside stalls.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 10 × 10 ft portable flower shop with a toughened glass front, fixed front canopy, tiled wet floor with drainage, stainless steel conditioning sink and chiller bay. Supplied on enquiry.",
+    // The owner's "Technical Specification Table", row for row and word for word (labels in Title Case), with the
+    // owner's 2026-12-24 corrections: "Front Canopy" for the awning row, and no shutter or outdoor display row. The
+    // page's "Size:" line shows the first row whose label names dimensions (ProductDetailServer sizeSpec). No price.
+    specifications: [
+      { label: "External Dimensions", value: "10 × 10 ft" },
+      { label: "Floor Area", value: "100 sq. ft." },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Structural Frame", value: "Mild steel, painted" },
+      { label: "Wall Insulation", value: "50 mm sandwich panel" },
+      { label: "Roof Insulation", value: "50 mm sandwich panel" },
+      { label: "Glass Frontage", value: "10 mm toughened glass" },
+      { label: "Entrance Door", value: "Glass door with closer" },
+      { label: "Front Canopy", value: "Fixed front canopy" },
+      { label: "Floor Base", value: "18 mm cement board" },
+      { label: "Flooring", value: "Anti-skid ceramic tile" },
+      { label: "Drainage", value: "Sloped wet floor with strained floor trap" },
+      { label: "Washing Station", value: "SS conditioning sink and bucket tap" },
+      { label: "Chiller Provision", value: "4 ft bay, 16 A socket and condensate drain" },
+      { label: "Work Bench", value: "4 ft laminate-finished bench" },
+      { label: "Display Shelving", value: "Three-tier wall shelves" },
+      { label: "Electrical Sockets", value: "Six power points" },
+      { label: "Lighting", value: "LED panels and daylight-tone lamps" },
+      { label: "Electrical Protection", value: "DB with earth leakage protection" },
+      { label: "AC Provision", value: "One 1-ton split AC" },
+      { label: "Ventilation", value: "Two louvres and exhaust fan point" },
+      { label: "Approximate Weight", value: "1.6 tonnes" },
+      { label: "Foundation", value: "Concrete support pads or level plinth" },
+      { label: "Transportation", value: "Single light truck with suitable deck size" },
+    ],
+    // The owner's "Key Features", word for word and in order (the canopy line corrected, owner 2026-12-24).
+    features: [
+      "Compact 10 × 10 ft commercial structure.",
+      "Modern toughened glass frontage.",
+      "Decorative wooden exterior cladding.",
+      "Insulated walls and roofing.",
+      "Dedicated flower display shelving.",
+      "Fixed front canopy.",
+      "Anti-skid tiled flooring with drainage.",
+      "Stainless steel flower conditioning sink.",
+      "Dedicated floral chiller bay.",
+      "Bouquet and garland preparation workstation.",
+      "Daylight-tone display lighting.",
+      "Billing and POS provision.",
+      "Air-conditioning and ventilation provisions.",
+      "Relocatable prefabricated construction.",
+    ],
+    // The owner's four views (2026-12-24), in the copy's order and under its file names: the perspective (front
+    // three-quarter) view first (the card and share image), then the front, the back and the top. Each served
+    // file is the owner's dropped picture with its VP8 data kept byte for byte, plus the IPTC AI source type: the
+    // supplied originals carry content credentials recording AI generation (provenance kept privately). No
+    // visible label or caption (owner rule, 2026-12-15); the alts are the copy's own (productImageCaptions.ts).
+    // The views show flowers, buckets, signage lettering and a computer that the standard package does not
+    // include, so the gallery carries one note of what is included (productGalleryNotes). The views are 16:9,
+    // so the gallery shows them whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+      "/images/products/portable-flower-shop/portable-flower-shop-front-view.webp",
+      "/images/products/portable-flower-shop/portable-flower-shop-back-view.webp",
+      "/images/products/portable-flower-shop/portable-flower-shop-top-view.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

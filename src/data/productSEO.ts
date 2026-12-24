@@ -25,6 +25,9 @@ const SCHOOL_LIBRARY_PRICE = quoteOnlyPackagePrice("POC-PSL-3012", false);
 /** The Portable Mobile Repair Shop Cabin's display-only base price (id 71, enquiry-only), for its meta description below. */
 const MOBILE_REPAIR_SHOP_PRICE = quoteOnlyPackagePrice("POC-MRS-1010", false);
 
+/** The Portable Flower Shop's display-only standard package price (id 84, enquiry-only), for its meta description below. */
+const FLOWER_SHOP_PRICE = quoteOnlyPackagePrice("POC-PFS-1010", false);
+
 /** The Portable Computer Lab's display-only base price (id 74, enquiry-only), for its meta description below. */
 const COMPUTER_LAB_PRICE = quoteOnlyPackagePrice("POC-PCL-4012", false);
 
@@ -691,6 +694,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "10 × 10 ft portable phone repair shop with a glass front, accessory display, anti-static repair bench and lockable storage." +
       (MOBILE_REPAIR_SHOP_PRICE ? ` ${packagePriceInclGst(MOBILE_REPAIR_SHOP_PRICE)} incl. GST.` : ""),
     keywords: "portable mobile repair shop, mobile phone repair cabin, prefab electronics repair shop, phone repair cabin, mobile repair cabin, 10 x 10 ft phone repair cabin, mobile repair and accessories outlet, prefab phone repair outlet, modular phone repair unit, mobile repair service centre",
+  },
+  /* Portable Flower Shop, 10 × 10 ft (id 84) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word. The copy has no meta title or description, so `title` adds the copy's wet floor
+   * and chiller bay to the H1, within the 65 characters the site inventory allows, and `description` is drawn
+   * from the copy's overview and features; its price is read from the same record as the price box
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD Offer.
+   * `keywords` are the copy's "SEO Keywords", in order: every one names a flower shop or a florist, terms no
+   * other product page targets, and none uses a term another page owns (the shop cabin, kiosk and retail terms
+   * of the Portable Shop Cabin, the showroom, bakery, coffee shop, cafe, phone repair and franchise outlet
+   * pages, and the broad portable cabin terms; no keyword cannibalisation, owner rule 2026-11-05). `title` must
+   * stay byte-identical to productCommerce "84".feedTitle, which is what renders (no brand suffix). */
+  "84": {
+    title: "Portable Flower Shop – 10 × 10 ft | Wet Floor & Chiller Bay",
+    h1: "Portable Flower Shop – 10 × 10 ft",
+    description:
+      "10 × 10 ft portable flower shop with a glass front, front canopy, tiled wet floor, conditioning sink and chiller bay." +
+      (FLOWER_SHOP_PRICE ? ` ${packagePriceInclGst(FLOWER_SHOP_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "portable flower shop, florist cabin, prefab flower shop, portable florist unit, flower stall cabin, 10 x 10 ft flower shop, flower shop with chilled display, ready-made flower shop, roadside flower shop unit, flower shop setup price india, prefabricated flower shop manufacturer india",
   },
   /* Portable Computer Lab (id 74) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are the
    * owner's meta title and H1, and `description` the owner's meta description, within the 160 characters a
