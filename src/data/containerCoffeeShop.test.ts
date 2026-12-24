@@ -17,7 +17,7 @@ import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
 import { packagePriceInclGst, packagePriceLine, packagePriceNote, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
-import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
+import { MODEL_CARD_ALTS, portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
 import { RELATED_RAIL_EXCLUSIONS, relatedRailExclusionsFor } from "./relatedRailExclusions";
 import { PINNED_RELATED_RAILS, pinnedRelatedProducts } from "./merchantRelatedRails";
 import { CATEGORY_LINKS } from "./categoryLandings";
@@ -590,18 +590,29 @@ describe("Container Coffee Shop: the portable cabin range card", () => {
 
   it("describes its card picture in the alt text (owner, 2026-12-24: this range card only)", () => {
     const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
+    // The range's one mechanism for a card alt written for one model (MODEL_CARD_ALTS, shared with the other new
+    // pages), keyed to this card's picture.
+    expect(MODEL_CARD_ALTS[ID]?.[0]).toBe(basename(GALLERY[0]));
     // The model's name, then the gallery's own description of the same picture: nothing new is claimed.
     const galleryAlt = getImageAltText(GALLERY[0])!;
     expect(galleryAlt.startsWith("20 × 10 ft container coffee shop with ")).toBe(true);
-    expect(card.imageAlt).toBe(`${NAME} with ${galleryAlt.slice("20 × 10 ft container coffee shop with ".length)}`);
+    expect(card.imageAlt).toBe(`${NAME}: ${galleryAlt.slice("20 × 10 ft container coffee shop with ".length)}`);
     expect(card.imageAlt).toBe(
-      "Container Coffee Shop – 20 × 10 ft with an olive-green corrugated exterior, wood-finish front cladding and a takeaway serving hatch under a lift-up canopy",
+      "Container Coffee Shop – 20 × 10 ft: an olive-green corrugated exterior, wood-finish front cladding and a takeaway serving hatch under a lift-up canopy",
     );
     expect(card.imageAlt).not.toMatch(/Concept view|Reference image|Photograph|photo|Illustrative|render|AI\b|generated/i);
     expect(card.imageAlt).not.toMatch(/caf[eé]|restaurant|kiosk|kitchen|container shop|portable shop/i);
     // The badge is unchanged (and is not shown while labels are off).
     expect(card.imageLabel).toBe(getImageSourceLabel(GALLERY[0]));
     expect(visibleImageLabel(card.imageLabel)).toBeUndefined();
+    // Every badged card without a MODEL_CARD_ALTS entry keeps the default "<badge> for the <name>" alt (whatever
+    // the order the new pages merge in).
+    const own = portableCabinRangeModels(products)
+      .filter((m) => m.imageLabel && !m.imageAlt.startsWith(`${m.imageLabel} for the `))
+      .map((m) => m.id)
+      .sort();
+    expect(own).toEqual(Object.keys(MODEL_CARD_ALTS).sort());
+    expect(own).toContain(ID);
   });
 });
 
