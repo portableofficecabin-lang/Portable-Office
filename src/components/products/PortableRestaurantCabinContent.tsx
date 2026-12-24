@@ -23,8 +23,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
  * INCLUDED OR ONLY PICTURED (owner, 2026-12-24, when confirming the price: "Clearly distinguish included
  * fittings from furniture, appliances and equipment shown for illustration"): one sentence opens "Standard
  * Package Includes" and says that only the listed fittings and furniture are included, and that the other
- * furniture, appliances and equipment in the pictures are not. It is the only text here that is not the
- * owner's copy. The gallery note stays as approved.
+ * furniture, appliances and equipment in the pictures are not. The owner approved its wording (PR #555).
+ * The gallery note stays as approved.
+ *
+ * NO PROMISED TIME (owner, PR #555): the copy's proposed manufacturing time is replaced by the owner's
+ * sentence that the written quotation confirms the manufacturing and dispatch schedules.
  *
  * ENQUIRY-ONLY: nothing here shows or charges a price, and nothing makes the cabin purchasable.
  * src/data/portableRestaurantCabin.test.ts guards it.
@@ -150,9 +153,13 @@ const APPLICATIONS: readonly string[] = [
   "Cloud-kitchen businesses with dine-in requirements",
 ];
 
-/** "Manufacturing and Delivery", as written. */
+/**
+ * "Manufacturing and Delivery". The first sentence is the owner's replacement (PR #555, when approving the
+ * page) for the copy's proposed manufacturing time: no time is promised, and the written quotation confirms
+ * the manufacturing and dispatch schedule. The second is as written.
+ */
 const MANUFACTURING: readonly string[] = [
-  "Manufacturing is proposed within 15–20 working days from advance payment and drawing approval, subject to confirmation at the time of order.",
+  "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
   "Transportation arrangements depend on the delivery location, site accessibility, trailer requirements and applicable route restrictions.",
 ];
 

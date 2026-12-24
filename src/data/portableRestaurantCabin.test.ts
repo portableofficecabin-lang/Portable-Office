@@ -54,7 +54,10 @@ import {
  *   - owner, 2026-12-24, confirming ₹9,26,300 incl. GST as the display price: enquiry-only with "Available
  *     to Order" and the existing enquiry buttons; one sentence sets the included fittings and furniture
  *     apart from what the pictures only show; transportation and placement confirmed separately; no
- *     unconfirmed manufacturing, dispatch or delivery commitment; the 29 fed entries unchanged.
+ *     unconfirmed manufacturing, dispatch or delivery commitment; the 29 fed entries unchanged;
+ *   - owner, PR #555: that sentence approved; the copy's proposed manufacturing time replaced by "Manufacturing
+ *     and dispatch schedules will be confirmed in your written quotation, …"; transportation, unloading and
+ *     placement quoted for the delivery PIN code and the transportation route.
  * Only the GST-inclusive price is published.
  */
 
@@ -252,13 +255,14 @@ describe("Portable Restaurant Cabin: the ex-works price (display only)", () => {
     expect(packagePriceLine(price)).toBe("Ex-works price · ₹9,26,300 including 18% GST");
   });
 
-  it("states what the price covers and what is quoted separately, in the words of the copy's Pricing section", () => {
+  it("states what the price covers and what is quoted separately, in the copy's words plus the owner's transportation route", () => {
     expect(price.label).toBe("Ex-works price");
     expect(price.covers).toBe(
       "The standard package includes the cabin structure, dining furniture, kitchen counters, sinks, exhaust hood, service pass, internal electrical fittings and plumbing provisions as specified.",
     );
+    // The copy's Pricing sentence, with "transportation route" added (owner's condition on PR #555).
     expect(price.quotedSeparately).toBe(
-      "Transportation, unloading, positioning and additional customisations are quoted separately according to the delivery PIN code and project requirements.",
+      "Transportation, unloading, positioning and additional customisations are quoted separately according to the delivery PIN code, transportation route and project requirements.",
     );
     expect(packagePriceNote(price)).toBe(`${price.covers} ${price.quotedSeparately}`);
     expect(JSON.stringify(price)).not.toMatch(/proposed/i);
@@ -471,21 +475,28 @@ describe("Portable Restaurant Cabin: the owner's copy, word for word", () => {
     );
   });
 
-  it("confirms transportation and placement separately and makes no unconfirmed manufacturing, dispatch or delivery commitment", () => {
-    // Transportation, unloading and positioning: quoted separately in the price box, listed as not included
-    // and arranged in the ordering steps, all in the copy's words.
-    expect(quoteOnlyPackagePrice(SKU, false)!.quotedSeparately).toBe(
-      "Transportation, unloading, positioning and additional customisations are quoted separately according to the delivery PIN code and project requirements.",
+  it("confirms transportation, unloading and placement separately and promises no manufacturing, dispatch or delivery time (owner, PR #555)", () => {
+    // Transportation, unloading and positioning (placement): quoted separately in the price box for the
+    // delivery PIN code and the transportation route, listed as not included and arranged in the ordering steps.
+    const sep = quoteOnlyPackagePrice(SKU, false)!.quotedSeparately;
+    expect(sep).toBe(
+      "Transportation, unloading, positioning and additional customisations are quoted separately according to the delivery PIN code, transportation route and project requirements.",
     );
+    expect(sep).toMatch(/quoted separately according to the delivery PIN code, transportation route/);
     expect(RESTAURANT_CABIN_NOT_INCLUDED).toContain("Transportation, unloading and positioning");
     expect(RESTAURANT_CABIN_STEPS).toContain("Receive the final quotation with transportation details.");
     expect(RESTAURANT_CABIN_STEPS).toContain("Arrange transportation, unloading and positioning.");
-    // The one time in the copy is a proposal held for confirmation at the time of order; delivery is
-    // confirmed in the written quotation; nothing names a dispatch date, place or delivery time.
-    expect(RESTAURANT_CABIN_MANUFACTURING[0]).toContain("subject to confirmation at the time of order");
+    expect(RESTAURANT_CABIN_MANUFACTURING[1]).toContain("applicable route restrictions");
+    // The owner's sentence replaces the copy's proposed manufacturing time: the written quotation confirms
+    // the manufacturing and dispatch schedules, and delivery too.
+    expect(RESTAURANT_CABIN_MANUFACTURING[0]).toBe(
+      "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
+    );
     expect(getCommerce(ID)!.deliveryDays).toBe("Confirmed in your written quotation");
+    // No time at all: no days, weeks or months, and no dispatch or delivery promise, anywhere in this listing.
     const own = ownText();
-    expect(own.match(/\d+\s?[–-]\s?\d+\s+(working\s+)?(days|weeks)|\d+\s+(working\s+)?(days|weeks)/gi)).toEqual(["15–20 working days"]);
+    expect(own).not.toMatch(/15\s?[–-]\s?20|working[- ]days?/i);
+    expect(own.match(/\d+\s?(?:[–-]\s?\d+\s?)?(?:working\s+)?(?:days?|weeks?|months?)\b/gi)).toBeNull();
     expect(own).not.toMatch(/dispatch(ed)? (within|in|from)|deliver(ed|y)? (within|in) \d|ready to (ship|dispatch)|in stock/i);
   });
 
@@ -494,7 +505,7 @@ describe("Portable Restaurant Cabin: the owner's copy, word for word", () => {
     expect(RESTAURANT_CABIN_APPLICATIONS[0]).toBe("Highway restaurants and dhabas");
     expect(RESTAURANT_CABIN_APPLICATIONS[10]).toBe("Cloud-kitchen businesses with dine-in requirements");
     expect(RESTAURANT_CABIN_MANUFACTURING).toEqual([
-      "Manufacturing is proposed within 15–20 working days from advance payment and drawing approval, subject to confirmation at the time of order.",
+      "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
       "Transportation arrangements depend on the delivery location, site accessibility, trailer requirements and applicable route restrictions.",
     ]);
     expect(RESTAURANT_CABIN_STEPS).toHaveLength(8);
