@@ -289,11 +289,11 @@ describe("Portable ATM Cabin: the standard package price (display only)", () => 
   it("publishes no figure but the price and the GST rate", () => {
     // Every money-sized number (Indian grouping, a 1_000 literal or five-plus digits), every percentage and
     // every web domain in this listing's own files and records must be one of these: the stored and
-    // published price and the GST rate. The copy's proposed machine load is not published (owner, 2026-12-24).
+    // published price, the GST rate and the machine bay's 1,200 kg load, which the owner confirmed (2026-12-24).
     const MONEY = /\d{1,3}(?:,\d{2})*,\d{3}|\d{1,3}(?:_\d{3})+|\d{5,}/g;
     const PERCENT = /\d+(?:\.\d+)?\s?%/g;
     const DOMAIN = /[a-z0-9-]+\.(?:com|in|org|net|co)\b/gi;
-    const allowed = new Set(["101_000", "101000", "1,19,180", "119180", "119_180", "18%"]);
+    const allowed = new Set(["101_000", "101000", "1,19,180", "119180", "119_180", "18%", "1,200"]);
     const unexpected = (text: string) =>
       [...(text.match(MONEY) ?? []), ...(text.match(PERCENT) ?? []), ...(text.match(DOMAIN) ?? [])].filter(
         (t) => !allowed.has(t.replace(/\s/g, "")),
@@ -351,7 +351,11 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed in your written quotation" },
       { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
       { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
-      { label: "Machine Load Capacity", value: "Subject to approved engineering specifications and the selected ATM machine's requirements" },
+      {
+        label: "Machine Bay Load Capacity",
+        value:
+          "Reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements",
+      },
       { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
       { label: "Floor Finish", value: "Anti-skid vinyl flooring" },
       { label: "Door Threshold", value: "Proposed 50 mm threshold ramp" },
@@ -405,7 +409,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
         points: [
           "Proposed 3 ft deep machine bay along the rear wall.",
           "Reinforced floor construction.",
-          "Machine load capacity subject to approved engineering specifications and the selected ATM machine's requirements.",
+          "Reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements.",
           "Cable conduit and machine anchoring provisions.",
         ],
       },
@@ -494,7 +498,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     expect(ATM_CABIN_FAQS).toEqual([
       {
         q: "Can the cabin support an ATM machine?",
-        a: "The cabin includes a reinforced machine bay. The final floor load rating and anchoring arrangement are confirmed according to the selected ATM machine's requirements and approved engineering specifications.",
+        a: "The cabin includes a reinforced machine bay: a reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements. This capacity applies to the machine bay only, not to the rest of the cabin floor.",
       },
       {
         q: "Is the cabin suitable for bank ATM installations?",
@@ -519,7 +523,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     ]);
   });
 
-  it("promises no unconfirmed door hardware or shutter, says what the standard price leaves out, and keeps the machine load subject to engineering (owner, 2026-12-24)", () => {
+  it("promises no unconfirmed door hardware or shutter, says what the standard price leaves out, and states the 1,200 kg load for the machine bay only, with its conditions (owner, 2026-12-24)", () => {
     const html = renderToStaticMarkup(React.createElement(PortableAtmCabinContent));
     const own = [
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
@@ -549,14 +553,36 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     for (const item of ["ATM machine.", "UPS equipment.", "CCTV cameras and recording equipment.", "Split air conditioning unit.", "Bank-specific branding and signage graphics."]) {
       expect(ATM_CABIN_NOT_INCLUDED).toContain(item);
     }
-    // No numeric machine load is published (owner's merge approval, 2026-12-24): the capacity is subject to
-    // approved engineering specifications and the selected ATM machine's requirements.
-    const tail = "subject to approved engineering specifications and the selected ATM machine's requirements";
-    expect(spec("Machine Load Capacity")).toBe("Subject to approved engineering specifications and the selected ATM machine's requirements");
-    expect(ATM_CABIN_INTERNAL_LAYOUT[0].points).toContain(`Machine load capacity ${tail}.`);
-    expect(ATM_CABIN_FAQS[0].a).toContain("the selected ATM machine's requirements and approved engineering specifications");
-    expect(own).not.toMatch(/1,200|1200|\d\s?(?:kg|kilo)/i);
-    expect(`${content} ${JSON.stringify(product)}`).not.toMatch(/1,200|1200/);
+    // The machine bay's load (owner, 2026-12-24): designed for a machine load of up to 1,200 kg, always with the
+    // owner's conditions, and stated for the reinforced machine bay only, never for the whole cabin floor.
+    const conditions = "subject to the approved structural design, machine footprint, load distribution and anchoring requirements";
+    const bay = `Reinforced floor section designed for a machine load of up to 1,200 kg, ${conditions}`;
+    expect(spec("Machine Bay Load Capacity")).toBe(bay);
+    expect(spec("Machine Load Capacity")).toBeUndefined();
+    expect(product.specifications.filter((s) => /load|\bkg\b/i.test(`${s.label} ${s.value}`)).map((s) => s.label)).toEqual(["Machine Bay Load Capacity"]);
+    expect(ATM_CABIN_INTERNAL_LAYOUT.find((a) => a.area === "ATM Machine Bay")?.points).toContain(`${bay}.`);
+    expect(ATM_CABIN_INTERNAL_LAYOUT.filter((a) => a.points.some((p) => p.includes("1,200"))).map((a) => a.area)).toEqual(["ATM Machine Bay"]);
+    expect(ATM_CABIN_FAQS[0].a).toBe(
+      `The cabin includes a reinforced machine bay: a ${bay.charAt(0).toLowerCase()}${bay.slice(1)}. This capacity applies to the machine bay only, not to the rest of the cabin floor.`,
+    );
+    expect(ATM_CABIN_FAQS.slice(1).some((f) => /1,200|\bkg\b/i.test(`${f.q} ${f.a}`))).toBe(false);
+    // Every weight in kg is that figure, and every sentence stating it carries all of its conditions, names the
+    // machine bay or its reinforced floor section, and never gives the figure to the cabin floor as a whole.
+    const kg = own.match(/\d[\d,.]*\s?(?:kg|kilo\w*)/gi) ?? [];
+    expect(kg).toEqual(["1,200 kg", "1,200 kg", "1,200 kg"]);
+    expect((own.match(/1,?200/g) ?? []).length).toBe(kg.length);
+    expect(`${content} ${JSON.stringify(product)}`).not.toMatch(/\b1200\b/);
+    const record = product.specifications.map((s) => `${s.label}: ${s.value}.`).join(" ");
+    const stated = `${text} ${record}`.split(/(?<=\.)\s/).filter((s) => s.includes("1,200"));
+    expect(stated).toHaveLength(3);
+    for (const s of stated) {
+      expect({
+        s,
+        conditions: s.includes(conditions),
+        bay: /machine bay|reinforced floor section/i.test(s),
+        wholeFloor: /(?:cabin|whole|entire|total) floor|floor area|per (?:sq|square)/i.test(s),
+      }).toEqual({ s, conditions: true, bay: true, wholeFloor: false });
+    }
     // No manufacturing or delivery time is promised: timelines are confirmed in the written quotation.
     expect(own).not.toMatch(/\b\d+\s*(?:-|to|–)?\s*\d*\s*(?:working |business )?(?:days?|weeks?|months?)\b/i);
     expect(ATM_CABIN_PRICE_AND_DELIVERY).toContain("Manufacturing, dispatch and installation timelines are confirmed in your written quotation.");

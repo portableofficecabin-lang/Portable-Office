@@ -27,9 +27,11 @@ import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice 
  * machine, UPS equipment, CCTV cameras, the split AC unit and bank branding are not in the standard price;
  * door hardware and the front rolling shutter are not promised until confirmed (they are confirmed in the
  * written quotation), so the copy's "Rolling grille shutter." left the package list and its "lockable grille
- * shutter" left the security FAQ; the machine load stays subject to approved engineering specifications and
- * the selected ATM machine's requirements. MERGE APPROVAL (owner, 2026-12-24): no numeric load rating, because no
- * approved engineering specification supports the load figure the copy proposed, so none is published.
+ * shutter" left the security FAQ. MACHINE BAY LOAD (owner, 2026-12-24): the owner confirmed that the
+ * reinforced machine bay is designed for an ATM machine of up to 1,200 kg, replacing the earlier removal of
+ * the copy's proposed figure. The Internal Layout, the "Machine Bay Load Capacity" row (products.ts) and the
+ * first FAQ state it in the owner's words, always with its conditions (the approved structural design, the
+ * machine footprint, load distribution and anchoring), and only for the machine bay, never the whole cabin floor.
  */
 const ID = "80";
 const SKU = "POC-ATM-0808";
@@ -49,7 +51,7 @@ const INTERNAL_LAYOUT: readonly { area: string; points: readonly string[] }[] = 
     points: [
       "Proposed 3 ft deep machine bay along the rear wall.",
       "Reinforced floor construction.",
-      "Machine load capacity subject to approved engineering specifications and the selected ATM machine's requirements.",
+      "Reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements.",
       "Cable conduit and machine anchoring provisions.",
     ],
   },
@@ -162,7 +164,7 @@ const SITE_PREPARATION: readonly string[] = [
 const FAQS: readonly { q: string; a: string }[] = [
   {
     q: "Can the cabin support an ATM machine?",
-    a: "The cabin includes a reinforced machine bay. The final floor load rating and anchoring arrangement are confirmed according to the selected ATM machine's requirements and approved engineering specifications.",
+    a: "The cabin includes a reinforced machine bay: a reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements. This capacity applies to the machine bay only, not to the rest of the cabin floor.",
   },
   {
     q: "Is the cabin suitable for bank ATM installations?",

@@ -4600,6 +4600,7 @@ export const products: Product[] = [
     // The owner's construction and technical specifications, row for row and word for word. "External
     // Dimensions" is the copy's "External size": the page's "Size:" line shows the first row whose label
     // names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). No price.
+    // "Machine Bay Load Capacity" is the owner's confirmed wording (2026-12-24), for the reinforced machine bay only.
     specifications: [
       { label: "External Dimensions", value: "8 × 8 ft" },
       { label: "Floor Area", value: "64 sq ft" },
@@ -4612,7 +4613,7 @@ export const products: Product[] = [
       { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed in your written quotation" },
       { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
       { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
-      { label: "Machine Load Capacity", value: "Subject to approved engineering specifications and the selected ATM machine's requirements" },
+      { label: "Machine Bay Load Capacity", value: "Reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements" },
       { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
       { label: "Floor Finish", value: "Anti-skid vinyl flooring" },
       { label: "Door Threshold", value: "Proposed 50 mm threshold ramp" },
