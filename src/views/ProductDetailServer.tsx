@@ -125,6 +125,7 @@ import { PortableStudioHomeContent } from "@/components/products/PortableStudioH
 import { Portable1BhkHomeContent } from "@/components/products/Portable1BhkHomeContent";
 import { PrefabLaundryRoomCabinContent } from "@/components/products/PrefabLaundryRoomCabinContent";
 import { PortableFarmStayRoomContent } from "@/components/products/PortableFarmStayRoomContent";
+import { ContainerHotelSuiteContent } from "@/components/products/ContainerHotelSuiteContent";
 import { WeighbridgeOperatorCabinContent } from "@/components/products/WeighbridgeOperatorCabinContent";
 import { PrefabricatedClassroomContent } from "@/components/products/PrefabricatedClassroomContent";
 import { PortableBakeryOutletCabinContent } from "@/components/products/PortableBakeryOutletCabinContent";
@@ -1121,6 +1122,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "prefab-laundry-room-cabin" && <div className="mt-16"><PrefabLaundryRoomCabinContent /></div>}
           {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "portable-farm-stay-room" && <div className="mt-16"><PortableFarmStayRoomContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only). Its price table and GST answer read the price-box record. */}
+          {slug === "container-hotel-suite" && <div className="mt-16"><ContainerHotelSuiteContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "weighbridge-operator-cabin" && <div className="mt-16"><WeighbridgeOperatorCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}

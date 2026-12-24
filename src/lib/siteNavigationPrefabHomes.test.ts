@@ -6,7 +6,8 @@ import { categoryServiceLinks, megaMenuColumns, megaMenuFeatured, megaMenuGroups
 /**
  * Products menu (owner, 2026-12-18): "Add the four enquiry-only homes under Prefab Homes in the Products
  * menu" and "Move Prefab Homes to the 'Buildings & Fit-out' column". Both the desktop mega menu and the
- * mobile drawer render megaMenuColumns, so these checks cover both.
+ * mobile drawer render megaMenuColumns, so these checks cover both. Owner, 2026-12-24: the Container Hotel Suite
+ * is filed under Prefab Homes, so its line joins the menu after the four homes.
  */
 
 const PREFAB_HOMES = "prefab-homes";
@@ -36,17 +37,18 @@ describe("Products menu: the columns", () => {
     for (const slug of all) expect({ slug, live: categories.some((c) => c.slug === slug) }).toEqual({ slug, live: true });
   });
 
-  it("renders Prefab Homes in Buildings & Fit-out only, with its four homes directly beneath it", () => {
+  it("renders Prefab Homes in Buildings & Fit-out only, with its four homes and the hotel suite directly beneath it", () => {
     const columnsWithIt = megaMenuColumns.filter((col) => col.items.some((i) => i.href === `/products/category/${PREFAB_HOMES}`));
     expect(columnsWithIt.map((c) => c.title)).toEqual(["Buildings & Fit-out"]);
     const items = columnsWithIt[0].items;
     const at = items.findIndex((i) => i.href === `/products/category/${PREFAB_HOMES}`);
-    expect(items.slice(at, at + 6).map((i) => ({ name: i.name, href: i.href, nested: i.nested === true }))).toEqual([
+    expect(items.slice(at, at + 7).map((i) => ({ name: i.name, href: i.href, nested: i.nested === true }))).toEqual([
       { name: "Prefab Homes", href: "/products/category/prefab-homes", nested: false },
       { name: "Prefab Farm Stay Cottage", href: "/products/portable-farm-stay-room", nested: true },
       { name: "Portable Studio House", href: "/products/portable-studio-home-30x12", nested: true },
       { name: "Portable 1BHK House", href: "/products/portable-1bhk-home", nested: true },
       { name: "Portable Courtyard House", href: "/products/portable-courtyard-house", nested: true },
+      { name: "Container Hotel Suite", href: "/products/container-hotel-suite", nested: true },
       { name: "Home Construction", href: "/products/category/home-construction", nested: false },
     ]);
     // Prefab Buildings still leads the column.
@@ -54,12 +56,12 @@ describe("Products menu: the columns", () => {
   });
 });
 
-describe("Products menu: the four enquiry-only homes under Prefab Homes", () => {
+describe("Products menu: the enquiry-only listings under Prefab Homes (four homes and the hotel suite)", () => {
   const links = categoryServiceLinks.filter((l) => l.parentSlug === PREFAB_HOMES);
 
   it("links exactly the enquiry-only products of Prefab Homes, each at its own product page", () => {
     const enquiryOnly = products.filter((p) => p.categorySlug === PREFAB_HOMES && !isPurchasable(offerProductIdFor(p.id)));
-    expect(enquiryOnly.map((p) => p.id).sort()).toEqual(["57", "58", "59", "60"]);
+    expect(enquiryOnly.map((p) => p.id).sort()).toEqual(["57", "58", "59", "60", "87"]);
     expect(links.map((l) => l.href).sort()).toEqual(enquiryOnly.map((p) => getProductDetailPath(p)).sort());
     // The two homes sold online are reached from the category page and keep no menu line of their own.
     const sold = products.filter((p) => p.categorySlug === PREFAB_HOMES && isPurchasable(offerProductIdFor(p.id)));

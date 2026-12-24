@@ -264,6 +264,15 @@ export const categoryServiceLinks: CategoryServiceLink[] = [
     href: "/products/portable-courtyard-house",
     description: "Two 30 × 12 ft modules with a covered sit-out between them",
   },
+  /* The Container Hotel Suite (owner, 2026-12-24: filed under Prefab Homes, with its line in this menu like the
+   * four homes above). It is a hospitality suite rather than a home, so it closes the list after the homes'
+   * size range instead of joining it, and every earlier line keeps its place. No price, as above. */
+  {
+    parentSlug: "prefab-homes",
+    name: "Container Hotel Suite",
+    href: "/products/container-hotel-suite",
+    description: "40 × 12 ft suite with an ensuite and private deck",
+  },
 ];
 
 /** The service pages that belong under one category, in registry order. */

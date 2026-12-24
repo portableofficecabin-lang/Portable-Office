@@ -182,6 +182,11 @@ export const productImages: Record<string, string | StaticImageData> = {
   "59": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
   "POC-PFSR-2012": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
   "portable-farm-stay-room": "/images/products/portable-farm-stay-room/portable-farm-stay-room-front-corner.webp",
+  // Container Hotel Suite — the perspective (front three-quarter) view (2026-12-24). Must stay identical to
+  // products.ts images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "87": "/images/products/container-hotel-suite/container-hotel-suite-40x12.webp",
+  "POC-CHS-4012": "/images/products/container-hotel-suite/container-hotel-suite-40x12.webp",
+  "container-hotel-suite": "/images/products/container-hotel-suite/container-hotel-suite-40x12.webp",
   // Weighbridge Operator Cabin — the front-corner view beside the weighbridge (owner, 2026-12-19: "All 5:
   // order 2, 1, 3, 4, 5"). Must stay identical to products.ts images[0] so the card, the product page and
   // the OG image all show the same primary view. Never fed.

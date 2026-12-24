@@ -399,6 +399,20 @@ export const productImageAltText: Record<string, string> = {
     "Front of a guest room straight on, with a covered timber-decked sit-out with a railing, two cane chairs and a wall light beside a glazed entrance door, a wide sliding window with curtains in terracotta profiled-sheet walls, and timber steps, on concrete blocks",
   "portable-farm-stay-room-back.webp":
     "Plain long wall of a guest room with terracotta profiled-sheet cladding in a dark steel frame and no openings, under a sheet roof, standing on concrete blocks on a gravel base among palm trees",
+  // Container Hotel Suite – 40 × 12 ft (id 87, POC-CHS-4012): the copy's four views, in its order and under its
+  // file names: the perspective (front three-quarter) view first, then the front, the back and the interior.
+  // Each alt is the copy's own, word for word, and names only what its view shows, never a photograph. No
+  // visible label or caption (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no
+  // CARD_IMAGE_DISCLOSURE entry. What the standard package leaves out of the views is said once, in the gallery
+  // note (productGalleryNotes), not in these alts.
+  "container-hotel-suite-40x12.webp":
+    "40 × 12 ft container hotel suite with taupe steel exterior, teak-finish cladding, panoramic glazing and private wooden deck",
+  "container-hotel-suite-front-view.webp":
+    "Front view of a container hotel suite with sliding glass lounge entrance, large bedroom window and outdoor seating deck",
+  "container-hotel-suite-back-view.webp":
+    "Rear view of a 40 ft container hotel suite with taupe corrugated steel panels and charcoal structural framework",
+  "container-hotel-suite-interior.webp":
+    "Interior of a container hotel suite with king-size bed, beige lounge seating, timber flooring and glass openings overlooking the garden",
   // Weighbridge Operator Cabin (id 63, POC-WOC-1008): the gallery, in the order the owner chose ("All 5:
   // order 2, 1, 3, 4, 5", 2026-12-19). No original of these views is on record, so the files are served
   // exactly as the owner dropped them, with no source claimed either way. No visible label or caption
@@ -974,6 +988,12 @@ export const productGalleryNotes: Record<string, string> = {
   // one sentence, a what-is-included fact, not an image label.
   "portable-farm-stay-room":
     "The covered sit-out, furniture and furnishings shown are optional upgrades, not part of the standard price.",
+  // Container Hotel Suite (id 87): the views show a mattress and bedding, curtains, rugs, lamps, artwork, a
+  // coffee table, plants and the outdoor chairs and table, which the copy lists under "Not Included in the
+  // Price" (mattress and bedding, curtains and soft furnishings, loose decorative furniture and accessories,
+  // outdoor chairs and table): one note of what-is-included facts, not an image label.
+  "container-hotel-suite":
+    "The mattress, bedding, curtains, rugs, lamps, artwork, coffee table, plants and other decorative accessories, and the outdoor chairs and table shown are not part of the standard package.",
   // Weighbridge Operator Cabin (id 63): the views show a computer, a weighing indicator and an office chair.
   // The copy says the weighbridge vendor supplies the indicator, PC, printer and UPS, and lists no chair.
   // Owner, 2026-12-19 ("Add one note"): this one sentence, a what-is-included fact, not an image label.
@@ -1145,6 +1165,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's four views are about 5:3 and 16:9; "cover" would trim the sit-out and the room's far end in
   // the 4:3 frame.
   "portable-farm-stay-room": "contain",
+  // The copy's four views are 16:9; "cover" would trim the suite's ends and the deck in the 4:3 frame.
+  "container-hotel-suite": "contain",
   // Four of the owner's five views are 4:3 and the roof view is a little taller; "cover" would trim the
   // roof view's corners and lifting lugs in the 4:3 frame.
   "weighbridge-operator-cabin": "contain",

@@ -4565,6 +4565,111 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * CONTAINER HOTEL SUITE (owner's page copy and images, 2026-12-24). A 40 × 12 ft (480 sq ft) hospitality
+     * suite with an entry vestibule, a guest lounge, a king-size bedroom, an ensuite shower room, a dressing
+     * area and a 10 × 8 ft private outdoor deck, for hotel operators, resorts and hospitality developers.
+     * ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD
+     * offer, no Merchant feed item); the copy's "Order and Delivery Process" starts with an enquiry and a
+     * quotation, and transportation for the over-width unit is confirmed separately for the delivery route
+     * (freight for 40 ft and 12 ft-wide units is not yet confirmed). The copy's standard package price, with
+     * its GST breakdown, is page content only (quoteOnlyPackagePrices.ts); no price is stored here. Filed under
+     * Prefab Homes (owner, 2026-12-24), beside the Prefab Farm Stay Cottage and the portable houses, and listed
+     * under Prefab Homes in the Products menu with them (site-navigation.ts). The owner first named it "Luxury
+     * Container Hotel Suite"; the copy's H1 drops "Luxury", which other pages own. Ids 77 to 86 are taken by
+     * other new pages on their own branches, so this is id 87. Appended last, so every existing product keeps
+     * its position in the array.
+     */
+    id: "87",
+    sku: "POC-CHS-4012",
+    name: "Container Hotel Suite – 40 × 12 ft",
+    slug: "container-hotel-suite",
+    category: "Prefab Homes",
+    categorySlug: "prefab-homes",
+    // The copy's "Product Overview", word for word: the page's introduction beside the gallery.
+    description:
+      "Create an elegant boutique hospitality experience with our factory-built Container Hotel Suite.\n\n" +
+      "Designed for hotel operators, resorts, hospitality developers and accommodation businesses, this 40 × 12 ft prefabricated suite provides 480 sq. ft. of enclosed accommodation with a proposed 80 sq. ft. private outdoor deck.\n\n" +
+      "The contemporary exterior combines taupe corrugated steel panels, charcoal-grey structural framing, decorative teak-finish cladding, panoramic glazing and warm architectural lighting.\n\n" +
+      "Inside, the suite features a king-size bedroom, a separate furnished lounge, an ensuite shower room, a dressing area, built-in storage, a mini-bar provision and a private outdoor seating deck.\n\n" +
+      "The insulated construction, timber-finish flooring, premium interior finishes and hotel-oriented facilities create a comfortable accommodation space that can be installed at suitable commercial and hospitality locations.",
+    // Shown on related-product tiles on other pages too (the other prefab homes), so it carries no price.
+    shortDescription:
+      "A 40 × 12 ft container hotel suite with a king-size bedroom, a separate lounge, an ensuite shower room, a dressing area and a private outdoor deck. Supplied on enquiry.",
+    // The copy's "Technical Specifications" table, row for row and word for word (labels in the site's title
+    // case). No price. "Cabin Dimensions" comes first: the page's "Size:" line shows the first row whose label
+    // names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec).
+    specifications: [
+      { label: "Cabin Dimensions", value: "40 × 12 ft" },
+      { label: "Enclosed Floor Area", value: "480 sq. ft." },
+      { label: "External Deck", value: "Proposed 10 × 8 ft" },
+      { label: "Total Area Including Deck", value: "560 sq. ft." },
+      { label: "Internal Clear Height", value: "Proposed 9 ft" },
+      { label: "Structural Frame", value: "Mild steel, primed and painted" },
+      { label: "Wall Insulation", value: "50 mm PUF sandwich panels" },
+      { label: "Roof Insulation", value: "50 mm PUF sandwich panels" },
+      { label: "Roof Finish", value: "Cool-roof coating" },
+      { label: "Exterior Cladding", value: "Corrugated steel and timber-finish decorative panels" },
+      { label: "Bedroom", value: "Proposed 18 × 12 ft" },
+      { label: "Lounge", value: "Proposed 10 × 12 ft" },
+      { label: "Ensuite Bathroom", value: "Proposed 8 × 6 ft" },
+      { label: "Dressing Area", value: "Proposed 8 × 6 ft" },
+      { label: "Entry Vestibule", value: "Proposed 4 × 12 ft" },
+      { label: "Bed", value: "King-size bed frame" },
+      { label: "Bathroom Fixtures", value: "WC, wash basin, shower and glass screen" },
+      { label: "Main Glazing", value: "Black-framed sliding glass entrance" },
+      { label: "Bedroom Glazing", value: "Panoramic picture window" },
+      { label: "Entry Door", value: "Key-card-ready door provision" },
+      { label: "Flooring", value: "Laminate timber-finish flooring" },
+      { label: "Bathroom Flooring", value: "Anti-skid ceramic tiles" },
+      { label: "Ceiling", value: "Gypsum false ceiling with cove lighting" },
+      { label: "Electrical Sockets", value: "14 power points" },
+      { label: "AC Provision", value: "Two split AC points" },
+      { label: "Electrical Protection", value: "Proposed 32 A DB with earth leakage protection" },
+      { label: "Plumbing", value: "Hot and cold water lines with drainage" },
+      { label: "Deck Construction", value: "Composite boards on steel frame" },
+      { label: "Approximate Weight", value: "6.5 tonnes" },
+      { label: "Foundation", value: "Engineered concrete support pads or level plinth" },
+      { label: "Transportation", value: "Over-width flatbed trailer, subject to route confirmation" },
+    ],
+    // The copy's "Key Features", in order and word for word.
+    features: [
+      "Spacious 40 × 12 ft prefabricated structure.",
+      "480 sq. ft. enclosed accommodation area.",
+      "Proposed 80 sq. ft. private outdoor deck.",
+      "Modern taupe and charcoal-grey exterior.",
+      "Decorative teak-finish cladding.",
+      "King-size bedroom.",
+      "Separate guest lounge.",
+      "Panoramic bedroom window.",
+      "Full-height sliding glass lounge entrance.",
+      "Ensuite shower room.",
+      "Dedicated dressing area.",
+      "Built-in wardrobes and luggage bench.",
+      "Mini-bar and beverage station provisions.",
+      "Timber-finish interior flooring.",
+      "Cove lighting and recessed LED lights.",
+      "Provision for two air-conditioning units.",
+      "Key-card lock preparation.",
+      "Relocatable construction.",
+    ],
+    // The copy's four views (2026-12-24), in its order and under its file names: the perspective (front
+    // three-quarter) view, the front, the back and the interior. The owner's dropped pictures match
+    // AI-generated originals, so each served file keeps the dropped picture data byte for byte and adds only
+    // the IPTC AI source type (src/test/webpAiSource.ts). No visible label or caption (owner rule,
+    // 2026-12-15); the alts are the copy's own (productImageCaptions.ts), and one gallery note says which
+    // furnishings shown are not in the standard package. The views are 16:9, so the gallery shows every view
+    // whole ("contain", productGalleryFit).
+    images: [
+      "/images/products/container-hotel-suite/container-hotel-suite-40x12.webp",
+      "/images/products/container-hotel-suite/container-hotel-suite-front-view.webp",
+      "/images/products/container-hotel-suite/container-hotel-suite-back-view.webp",
+      "/images/products/container-hotel-suite/container-hotel-suite-interior.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

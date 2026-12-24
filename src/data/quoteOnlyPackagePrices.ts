@@ -218,6 +218,26 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, unloading and placement, the foundation, and site utility connections are quoted separately.",
   },
   /*
+   * Container Hotel Suite – 40 × 12 ft (id 87). Owner's page copy, 2026-12-24: one 40 × 12 ft hospitality suite
+   * with an entry vestibule, a guest lounge, a king-size bedroom, an ensuite shower room, a dressing area and a
+   * private outdoor deck, enquiry-only (the copy's order process starts with an enquiry and a quotation) and
+   * never fed. The copy gives the price as a table: the standard package price, GST at the site's one rate and
+   * the total including GST, so `gstBreakdown` shows the same breakdown in this box (the owner's copy asks for
+   * it, as the POC-SC-KRMG brief did). `label` is the copy's heading in its own words; `covers` is the copy's
+   * price basis and `quotedSeparately` its transport sentence, word for word. The copy's "Included in the
+   * Price" and "Not Included in the Price" lists are on the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the copy's total including GST exactly.
+   */
+  "POC-CHS-4012": {
+    label: "Standard package price",
+    basePrice: 795_000,
+    covers: "Price basis: Ex-works, standard configuration.",
+    quotedSeparately:
+      "Transportation charges for the 40 × 12 ft over-width unit will be confirmed separately with the transporter according to the delivery route.",
+    gstBreakdown: true,
+  },
+  /*
    * Weighbridge Operator Cabin (id 63). Owner's page copy, 2026-12-19: one 10 × 8 ft fitted operator cabin
    * with a console desk, enquiry-only with "Request a Site Quote" and kept out of the Merchant feed. The
    * owner approved showing the base price the same day ("Approve, show ₹1,52,220"), after the check the

@@ -1277,6 +1277,31 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-17). The ex-works base price per unit is display-only page content (quoteOnlyPackagePrices.ts); transport, unloading and placement, the foundation, site utility connections and upgrades are quoted per site.",
   },
   {
+    /* CONTAINER HOTEL SUITE (owner's page copy, 2026-12-24) — ENQUIRY-ONLY: the copy's "Order and Delivery
+     * Process" starts with an enquiry and a quotation, and the SKU is kept out of the Merchant feed (kind
+     * "custom", priceConfirmed false, basePrice 0). Those make isPurchasable() and feedEligible() false: no Add
+     * to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's fixed delivery
+     * promises (the Pan-India dispatch window and the shipping-terms modal) and the sheet-steel grade row:
+     * transportation for the over-width unit is confirmed separately with the transporter for the delivery
+     * route, and freight for 40 ft and 12 ft-wide units is not yet confirmed. basePrice is 0 so no figure here
+     * can ever be charged. The copy shows its standard package price, with the GST breakdown, as page content
+     * only (quoteOnlyPackagePrices.ts). Filed under Prefab Homes (owner, 2026-12-24), beside the Prefab Farm
+     * Stay Cottage. feedTitle is the page <title> (this SKU is never fed) and must stay byte-identical to
+     * productSEO "87".title, within the 65 characters the site inventory allows, with no brand suffix. h1Title
+     * is the owner's H1, word for word. */
+    id: "87", sku: "POC-CHS-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Container Hotel Suite – 40 × 12 ft",
+    feedTitle: "Container Hotel Suite – 40 × 12 ft | Ensuite, Lounge and Deck",
+    size: "40 × 12 ft (480 sq ft)",
+    material: "Mild-steel frame with 50 mm PUF insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Boutique hotels and resorts",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Prefab Homes",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); the mattress and bedding, curtains and soft furnishings, air-conditioning units, water geyser, television, mini-bar refrigerator, electronic key-card lock equipment, loose decorative furniture and accessories, outdoor chairs and table, civil foundation work, external landscaping and external utility connections are not included, and transportation, unloading and crane placement are confirmed separately according to the delivery route.",
+  },
+  {
     /* WEIGHBRIDGE OPERATOR CABIN (owner's page copy, 2026-12-19) — ENQUIRY-ONLY, with "Request a Site
      * Quote" and kept out of the Merchant feed, as the copy's publishing notes say ("Keep it enquiry-only
      * and exclude it from the Merchant feed"). kind "custom" and priceConfirmed false make isPurchasable()

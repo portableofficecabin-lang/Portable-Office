@@ -7,6 +7,9 @@ const DOOR_TO_DOOR = `${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max
 /** The Portable Courtyard House's display-only base price (id 60, enquiry-only), for its meta description below. */
 const COURTYARD_HOUSE_PRICE = quoteOnlyPackagePrice("POC-PCH-2x3012", false);
 
+/** The Container Hotel Suite's display-only standard package price (id 87, enquiry-only), for its meta description below. */
+const HOTEL_SUITE_PRICE = quoteOnlyPackagePrice("POC-CHS-4012", false);
+
 /** The Prefab Laundry Room Cabin's display-only base price (id 62, enquiry-only), for its meta description below. */
 const LAUNDRY_ROOM_PRICE = quoteOnlyPackagePrice("POC-PLR-2010", false);
 
@@ -586,6 +589,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
     h1: "Prefab Farm Stay Cottage",
     description: "A private 20 × 12 ft guest room with an attached bathroom, designed for farm stays, homestays, and small resorts.",
     keywords: "prefab farm stay cottage, farm stay cottage, prefab cottage, resort cottage prefab, prefab cottage with attached bathroom, farm stay room, homestay cottage, small resort guest room unit, 20 x 12 ft cottage with bathroom, 240 sq ft guest cottage",
+  },
+  /* Container Hotel Suite – 40 × 12 ft (id 87) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word. The copy has no meta title or description, so `title` adds the copy's ensuite,
+   * lounge and deck to the H1, within the 65 characters the site inventory allows, and `description` is drawn
+   * from the copy's overview; its price is read from the same record as the price box
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD Offer.
+   * `keywords` are the copy's "SEO Keywords", in order: every one names a hotel room or suite or a glamping
+   * suite, terms no other product page targets, and none uses a term another page owns (luxury and villa, the
+   * cottage, farm stay, studio, 1BHK and courtyard house terms, resort reception, container office and the broad
+   * portable cabin terms; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical
+   * to productCommerce "87".feedTitle, which is what renders (no brand suffix). */
+  "87": {
+    title: "Container Hotel Suite – 40 × 12 ft | Ensuite, Lounge and Deck",
+    h1: "Container Hotel Suite – 40 × 12 ft",
+    description:
+      "40 × 12 ft container hotel suite with a king-size bedroom, separate lounge, ensuite shower room and private deck." +
+      (HOTEL_SUITE_PRICE ? ` ${packagePriceInclGst(HOTEL_SUITE_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "container hotel suite, container hotel room, portable hotel room, prefab hotel room, container hotel room 40 x 12 ft, boutique hotel room unit, prefab hotel suite, glamping suite container, hotel room module India, container hotel price India, prefabricated hotel suite manufacturer India",
   },
   /* Weighbridge Operator Cabin (id 63) — enquiry-only (owner's page copy, 2026-12-19). `title`, `h1` and
    * `description` are the owner's meta title, H1 and meta description, word for word; the description's
