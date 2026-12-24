@@ -1,7 +1,8 @@
-// SERVER COMPONENT — no "use client". This section has no interactive state (its buttons are
-// links + a static enquiry CTA), so it is server-rendered: the featured product names, categories,
-// GST-inclusive prices and detail links are all present in the initial HTML for SEO, and the
-// section ships ZERO client JS.
+// SERVER COMPONENT — no "use client". The featured product names, categories, GST-inclusive prices
+// and detail links are server-rendered, so they are all present in the initial HTML for SEO. Its only
+// client code is the listing card's own buttons (ProductCardActions.tsx, owner decision D2,
+// 2026-12-24): Buy Now and Add to Cart for a product sold online, WhatsApp and Call Us for a
+// quote-only one, behind the same isPurchasable() gate, with the same "Available to Order" badge.
 //
 // Data comes from getAllProductsMerged() — the SAME server-side, ISR-cached (page revalidate),
 // cookie-less read the product listing/detail pages use. It merges any admin overrides from
@@ -10,7 +11,7 @@
 // still come from the commerce catalog (productCommerce.ts), so this card can never disagree with
 // the product page, the cart, the JSON-LD or the Merchant feed.
 import Link from "next/link";
-import { ArrowRight, Eye, MessageSquare } from "lucide-react";
+import { ArrowRight, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getAllProductsMerged } from "@/lib/products/server";
 import { getBestProductImage } from "@/data/productImages";
@@ -22,10 +23,30 @@ import {
   visibleImageLabel,
 } from "@/data/productImageDisclosure";
 import { getImageBadge } from "@/data/productImageCaptions";
-import { getProductDetailPath } from "@/data/products";
+import { getProductDetailPath, type Product } from "@/data/products";
 import { OptimizedImage } from "@/components/OptimizedImage";
-import { getCommerce, isPurchasable } from "@/data/productCommerce";
+import { ProductCardButtons, ProductCardHoverAddToCart } from "@/components/products/ProductCardActions";
+import { getCommerce, isPurchasable, offerProductIdFor, priceUnitSuffix } from "@/data/productCommerce";
+import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
+import { isMerchantCard } from "@/data/merchantLiveOffers";
 import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
+
+/**
+ * What the listing card (ProductCard) decides for a product, from the same helpers, so a homepage card
+ * shows the same price, "Available to Order" badge and buttons as that product's card on /products.
+ * offerId is the product itself, or, on a location page that sells another product's offer, that product.
+ */
+function cardOffer(product: Product) {
+  const offerId = offerProductIdFor(product.id);
+  const purchasable = isPurchasable(offerId);
+  const merchantCard = isMerchantCard(product.id);
+  return {
+    offerId,
+    purchasable,
+    // ProductCard's badge rule, word for word (homepagePopularChoices.test.ts keeps the two identical).
+    showsAvailabilityPill: product.inStock || (purchasable && !merchantCard),
+  };
+}
 
 export async function FeaturedProducts() {
   const allProducts = await getAllProductsMerged();
@@ -34,6 +55,9 @@ export async function FeaturedProducts() {
   if (displayProducts.length === 0) {
     return null;
   }
+
+  // Each card with what the listing card decides for its product (cardOffer above).
+  const cards = displayProducts.map((product) => ({ product, ...cardOffer(product) }));
 
   return (
     <section className="section-padding bg-muted/50">
@@ -69,7 +93,7 @@ export async function FeaturedProducts() {
 
         {/* Products Grid */}
         <div className="reveal-stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {displayProducts.map((product, index) => (
+          {cards.map(({ product, offerId, purchasable, showsAvailabilityPill }, index) => (
             <div
               key={product.id}
               className="group bg-gradient-to-br from-card via-card to-muted/30 rounded-2xl overflow-hidden shadow-card hover:shadow-2xl transition-all duration-500 animate-fade-up border border-border/50 hover:border-accent/30"
@@ -88,35 +112,46 @@ export async function FeaturedProducts() {
                 {/* Gradient overlay for better text visibility */}
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent" />
                 
-                {/* Badge */}
-                {product.featured && (
-                  <div className="absolute top-4 left-4 bg-gradient-to-r from-accent to-amber-light text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
-                    ⭐ Featured
-                  </div>
-                )}
-
-                {/* The card image carries the badge its product gallery shows (getImageBadge:
-                    "Reference image", or "Concept view" for a confirmed AI-generated image); an image
-                    labelled on every card (the Security Cabin's, productImageDisclosure.ts) carries
-                    its label here too, and a product with no photograph of the unit sold
-                    (productImageDisclosure.ts) badges any other image. A text-only notice image shows
-                    no product, so it carries no badge. */}
-                {(() => {
-                  const cardImage = getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
-                  // None while image labels are off (SHOW_IMAGE_LABELS, owner 2026-12-15).
-                  const badge = isPhotoNoticeImage(cardImage)
-                    ? undefined
-                    : visibleImageLabel(
-                        getImageBadge(cardImage) ??
-                          getEveryCardImageLabel(cardImage) ??
-                          (!hasExactProductPhoto(product) ? getImageSourceLabel(cardImage) : undefined),
-                      );
-                  return badge ? (
-                    <span className="absolute top-4 right-4 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
-                      {badge}
+                {/* Badges (left) and the image's label (right) share ONE wrapping row, as on the listing
+                    card (ProductCard): when the card is too narrow, the label drops onto its own line
+                    instead of being drawn over "Featured" / "Available to Order". */}
+                <div className="absolute top-4 left-4 right-4 flex flex-wrap items-start gap-2">
+                  {product.featured && (
+                    <span className="bg-gradient-to-r from-accent to-amber-light text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
+                      ⭐ Featured
                     </span>
-                  ) : null;
-                })()}
+                  )}
+                  {/* "Available to Order" (AVAILABILITY_PILL_LABEL, owner 2026-12-21), on the listing
+                      card's rule (cardOffer above). */}
+                  {showsAvailabilityPill && (
+                    <span className="bg-gradient-to-r from-green-500 to-green-600 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg">
+                      {AVAILABILITY_PILL_LABEL}
+                    </span>
+                  )}
+
+                  {/* The card image carries the badge its product gallery shows (getImageBadge:
+                      "Reference image", or "Concept view" for a confirmed AI-generated image); an image
+                      labelled on every card (the Security Cabin's, productImageDisclosure.ts) carries
+                      its label here too, and a product with no photograph of the unit sold
+                      (productImageDisclosure.ts) badges any other image. A text-only notice image shows
+                      no product, so it carries no badge. */}
+                  {(() => {
+                    const cardImage = getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
+                    // None while image labels are off (SHOW_IMAGE_LABELS, owner 2026-12-15).
+                    const badge = isPhotoNoticeImage(cardImage)
+                      ? undefined
+                      : visibleImageLabel(
+                          getImageBadge(cardImage) ??
+                            getEveryCardImageLabel(cardImage) ??
+                            (!hasExactProductPhoto(product) ? getImageSourceLabel(cardImage) : undefined),
+                        );
+                    return badge ? (
+                      <span className="relative z-10 ml-auto rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white">
+                        {badge}
+                      </span>
+                    ) : null;
+                  })()}
+                </div>
 
                 {/* Product Name on Image — a visual label only. The card's ONE heading is the <h3>
                     below; this used to be a second <h3> with the same text, so every product name
@@ -137,10 +172,9 @@ export async function FeaturedProducts() {
                       View Details
                     </Link>
                   </Button>
-                  <Button size="sm" variant="accent" className="shadow-lg">
-                    <MessageSquare className="mr-2 h-4 w-4" />
-                    Enquire Now
-                  </Button>
+                  {/* The listing card's hover Add to Cart, for a purchasable product only. It replaces an
+                      "Enquire Now" button that had no action (removed, owner decision D2). */}
+                  <ProductCardHoverAddToCart productId={product.id} />
                 </div>
               </div>
 
@@ -160,11 +194,12 @@ export async function FeaturedProducts() {
                 </p>
                 
                 <div className="flex items-center justify-between pt-4 border-t border-border/50">
-                  {isPurchasable(product.id) ? (
+                  {purchasable ? (
                     <div>
                       <span className="text-xs text-muted-foreground">Price (incl. {GST_PERCENT_LABEL} GST)</span>
+                      {/* The price of the id the buttons below sell (offerId), as on the listing card. */}
                       <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
-                        {formatINR(sellPrice(getCommerce(product.id)!.basePrice))}
+                        {formatINR(sellPrice(getCommerce(offerId)!.basePrice))}{priceUnitSuffix(offerId)}
                       </div>
                     </div>
                   ) : (
@@ -181,6 +216,10 @@ export async function FeaturedProducts() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
+
+                {/* The listing card's own buttons (ProductCardActions.tsx): Buy Now and Add to Cart for a
+                    product sold online (Buy Now opens the cart), WhatsApp and Call Us for a quote-only one. */}
+                <ProductCardButtons productId={product.id} productName={product.name} />
               </div>
             </div>
           ))}

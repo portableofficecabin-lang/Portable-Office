@@ -514,6 +514,20 @@ export const productImageAltText: Record<string, string> = {
     "Repair bench and accessory display seen through the display window of the 10 × 10 ft phone repair cabin",
   "portable-mobile-repair-shop-cabin-rear.webp":
     "Plain rear wall of the 10 × 10 ft mobile phone repair cabin",
+  // Portable Flower Shop, 10 × 10 ft (id 84, POC-PFS-1010): the copy's four views, in its order and under its
+  // file names: the perspective (front three-quarter) view first, then the front, the back and the top. Each alt
+  // is the copy's own, word for word, and names only what its view shows, never a photograph. No visible label
+  // or caption (owner rule, 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry. What the standard package leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-flower-shop-10x10.webp":
+    "10 × 10 ft portable flower shop with sage-green steel panels, glass frontage, wooden cladding and flower displays",
+  "portable-flower-shop-front-view.webp":
+    "Front view of a portable flower shop with toughened glass entrance, colourful flower displays and billing counter",
+  "portable-flower-shop-back-view.webp":
+    "Rear view of a 10 × 10 ft portable flower shop with sage-green corrugated steel panels and charcoal framing",
+  "portable-flower-shop-top-view.webp":
+    "Overhead view of a portable flower shop with charcoal-grey profiled metal roofing and front canopy",
   // Portable Computer Lab (id 74, POC-PCL-4012): the gallery, in the order the owner chose ("All 4: order 2,
   // 4, 1, 3", 2026-12-19). No original of these views is on record, so the files are served exactly as the
   // owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
@@ -1030,6 +1044,13 @@ export const productGalleryNotes: Record<string, string> = {
   // pictures"): this one sentence, a what-is-included fact, not an image label.
   "portable-mobile-repair-shop-cabin":
     "The tools, test equipment and phone cases shown are not part of the standard price.",
+  // Portable Flower Shop (id 84): the views show flowers and plants, flower buckets, signage lettering and a
+  // computer at the billing counter, which the copy lists under "Not Included in the Price". The note names the
+  // items shown that the package leaves out, in the owner's words of 2026-12-24, and says the rear louvre
+  // ventilators the package does include are not shown: one note of what-is-included facts, not an image label
+  // (the views are identified as generated only in their file metadata, owner 2026-12-24).
+  "portable-flower-shop":
+    "The flowers, plants, buckets, computers, refrigeration equipment, signage lettering and decorative accessories shown in the images are not included in the standard package. The two rear louvre ventilators are not shown.",
   // Portable Computer Lab (id 74): the views show computers, chairs, a cupboard and AC units, which the copy
   // leaves out of the base price. Owner, 2026-12-19 ("Match the pictures", with one note): this one
   // sentence, a what-is-included fact, not an image label.
@@ -1069,9 +1090,10 @@ export const productGalleryNotes: Record<string, string> = {
   "resort-reception-cabin":
     "The timber-look cladding, entrance steps, plants and computer equipment shown are not part of the standard price.",
   // Electrical Control Room Cabin (id 64): the views show a fitted row of electrical panels and an
-  // installed split air conditioner (indoor and outdoor units). The copy says switchgear comes from the
-  // customer's electrical contractor and split AC is quoted separately, so the owner chose this one
-  // included-items note (2026-12-19): a what-is-included fact, not an image label.
+  // installed split air conditioner (indoor and outdoor units). Neither is in the price: the cabin is sold
+  // panel-ready, and the panels, switchgear and split AC can be supplied separately on quotation (owner,
+  // 2026-12-24). The owner chose this one included-items note (2026-12-19): a what-is-included fact, not an
+  // image label.
   "electrical-control-room-cabin":
     "The electrical panels and split air conditioner shown are not part of the standard cabin price.",
   // Portable Glass Office Cabin (id 76): the views show a meeting table and chairs, a desk and chairs, a
@@ -1183,6 +1205,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   // The owner's views are 4:3 and nearly square; "cover" would trim the canopy and the steps in the 4:3
   // frame.
   "portable-mobile-repair-shop-cabin": "contain",
+  // The copy's four views are 16:9; "cover" would trim the shop's sides and the flower displays in the 4:3 frame.
+  "portable-flower-shop": "contain",
   // The owner's four views are all 3:1; "cover" would cut off both ends of the 40 ft walls in the 4:3 frame.
   "portable-computer-lab": "contain",
   // The owner's front and back views are 3:1 and the other two about 2:1; "cover" would cut off both ends
