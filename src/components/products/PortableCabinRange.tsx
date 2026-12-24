@@ -13,16 +13,36 @@ import { ArrowRight, GitCompareArrows, X } from "lucide-react";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { MAX_COMPARE, RANGE_GROUPS, type RangeGroupId, type RangeModel } from "@/data/portableCabinRange";
 import { visibleImageLabel } from "@/data/productImageDisclosure";
+import { enquiryCardPriceFor } from "@/data/enquiryCardPrices";
 
 const inr = (n: number): string => `₹${n.toLocaleString("en-IN")}`;
 const groupLabel = (id: RangeGroupId) => RANGE_GROUPS.find((g) => g.id === id)?.label ?? id;
 
 function Price({ model }: { model: RangeModel }) {
   if (model.price === null) {
+    // Not sold online. Where the model's product page shows an approved display price, the card shows it
+    // too, read from the same record as the listing card (enquiryCardPrices.ts; owner brief 2026-12-24),
+    // and keeps "Request a quote". model.price stays null: it is the ONLINE price, which this is not.
+    const enquiry = enquiryCardPriceFor(model.id);
     return (
-      <Link href="/contact" className="font-semibold text-accent hover:underline" data-price="quote">
-        Request a quote
-      </Link>
+      <>
+        {enquiry && (
+          <>
+            <span data-price-enquiry={enquiry.inr}>
+              {enquiry.prefix && <span className="text-xs text-muted-foreground">{`${enquiry.prefix} `}</span>}
+              <span className="font-display text-xl font-bold text-foreground tabular-nums">{`${enquiry.amount}${enquiry.unit}`}</span>{" "}
+              <span className="text-xs text-muted-foreground">{`${enquiry.note.charAt(0).toLowerCase()}${enquiry.note.slice(1)}`}</span>
+            </span>{" "}
+          </>
+        )}
+        <Link
+          href="/contact"
+          className={enquiry ? "inline-block text-xs font-semibold text-accent hover:underline" : "font-semibold text-accent hover:underline"}
+          data-price="quote"
+        >
+          Request a quote
+        </Link>
+      </>
     );
   }
   return (

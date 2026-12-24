@@ -13,6 +13,7 @@ import dynamic from "next/dynamic";
 import { Product, Category, getProductDetailPath } from "@/data/products";
 import { getCommerce, isPurchasable, offerProductIdFor, priceUnitSuffix } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { enquiryCardPriceFor } from "@/data/enquiryCardPrices";
 import { categoryServiceLinks as CATEGORY_SERVICE_LINKS } from "@/lib/site-navigation";
 import { CATEGORY_H1, PortableCabinsCategoryContent } from "@/components/products/PortableCabinsCategoryContent";
 import { PrefabBuildingCategoryContent } from "@/components/products/PrefabBuildingCategoryContent";
@@ -290,9 +291,11 @@ export function ProductsPageContent({
                   {activeCategoryObj
                     /* Price wording MUST match the cards below, which render sellPrice() figures
                      * labelled "incl. GST" — the previous "excluding GST" text contradicted them
-                     * on the same screen (the exact mismatch class behind the Merchant suspension). */
+                     * on the same screen (the exact mismatch class behind the Merchant suspension).
+                     * The cards also show enquiry-only display prices (enquiryCardPrices.ts), so the
+                     * sentence no longer calls every price fixed (owner decision 7, 2026-12-24, word for word). */
                     ? categoryHasFixedPrices
-                      ? `${activeCategoryObj.description}. Browse every ${activeCategoryObj.name.toLowerCase()} model below — each unit is engineered for Indian site conditions, delivered factory-finished, and backed by our standard warranty. Prices shown are fixed GST-inclusive prices in INR; transport and installation are quoted separately for your site.`
+                      ? `${activeCategoryObj.description}. Browse every ${activeCategoryObj.name.toLowerCase()} model below — each unit is engineered for Indian site conditions, delivered factory-finished, and backed by our standard warranty. Displayed prices include GST. Final quotations for enquiry-only products depend on the selected configuration and applicable delivery charges.`
                       /* A QUOTE-ONLY CATEGORY GETS DIFFERENT WORDING, because the sentence above is
                          false for one. Home Construction is cast on the customer's own plot: nothing is
                          "delivered factory-finished", no warranty term has ever been supplied for it, and
@@ -435,14 +438,19 @@ export function ProductsPageContent({
                               the legacy static `p.price` field, which drifts from the catalog and
                               published a DIFFERENT figure than the card directly above it — the
                               exact landing-page price mismatch that got the Merchant Center account
-                              suspended. Quote-only products show no figure at all. */}
+                              suspended. A quote-only product shows the display price its card shows
+                              (enquiryCardPrices.ts, owner decision 10, 2026-12-24), else no figure. */}
                           <span className="text-accent font-semibold">
                             {(() => {
                               // A location page shows the offer it sells (offerProductIdFor).
                               const offerId = offerProductIdFor(p.id);
                               const c = getCommerce(offerId);
-                              return isPurchasable(offerId) && c
-                                ? `${formatINR(sellPrice(c.basePrice))} incl. GST${priceUnitSuffix(offerId)}`
+                              if (isPurchasable(offerId) && c) {
+                                return `${formatINR(sellPrice(c.basePrice))} incl. GST${priceUnitSuffix(offerId)}`;
+                              }
+                              const enquiry = enquiryCardPriceFor(p.id);
+                              return enquiry
+                                ? `${enquiry.prefix ? `${enquiry.prefix} ` : ""}${enquiry.amount} incl. GST${enquiry.unit}`
                                 : "Contact for price";
                             })()}
                           </span>

@@ -3,165 +3,326 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products } from "./products";
-import { feedEligible, getCommerce, isPurchasable, offerProductIdFor } from "./productCommerce";
+import { feedEligible, getCommerce, isPurchasable, offerProductIdFor, priceUnitSuffix } from "./productCommerce";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { quoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
+import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
+import { MERCHANT_BATCH_SKUS, MERCHANT_LIVE_SKUS, isMerchantCard } from "./merchantLiveOffers";
 import { CATEGORY_LANDING_SLUGS, categoryModels } from "./categoryLandings";
+import { portableCabinRangeModels } from "./portableCabinRange";
+import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import {
   ENQUIRY_CARD_PRICE_NOTE,
+  STARTING_FROM,
   categoryTableEnquiryPrice,
   enquiryCardPrice,
+  enquiryCardPriceFor,
   enquiryCardPriceNote,
-  skusWithEnquiryCardPrice,
+  skusWithCardPriceOverride,
+  skusWithWithheldCardPrice,
 } from "./enquiryCardPrices";
 
 /**
- * The approved price on the listing cards of the enquiry-only Prefab Homes (owner, 2026-12-18: "i want
- * the price to show up there before view details just like starting 2 products"; scope "The 3 Prefab
- * Homes houses", then the Prefab Farm Stay Cottage: "Show ₹4,23,620 per unit with 'Incl. GST ·
- * ex-works'"). Then the Used 20 ft Shipping Container, As-Is Grade (owner, 2026-12-22: "Show ₹1,65,200
- * incl. GST on its listing card in grid and list views"), on its card only. Display only: the cards keep
- * WhatsApp and Call, and nothing becomes purchasable, priced in JSON-LD or fed.
+ * Catalogue price visibility (owner brief, 2026-12-24, decisions 1–11): every enquiry-only listing whose
+ * product page shows an approved display price shows the same figure on its catalogue card, its range card,
+ * the A–Z list and its category comparison table, read from the page's own price records. Several priced
+ * sizes or layouts show "Starting from" the lowest, only when every one is priced. Display only: the cards
+ * keep WhatsApp and Call, and nothing becomes purchasable, priced in JSON-LD or fed. The first five such
+ * cards (four enquiry-only Prefab Homes, 2026-12-18, and the used As-Is container, 2026-12-22) are unchanged.
  */
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
+const strip = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 /**
- * id → the figure each product page already shows in its price box (owner-approved), and what the card
- * puts after it: the Farm Stay Cottage is priced per room, and its page says "per unit".
+ * What the product page's price box shows for an enquiry-only SKU, worked out here independently in the
+ * price box's own order (ProductDetailServer.tsx: options, then package, then layouts, then indicative).
+ * undefined: the page shows no figure, or leaves a size unpriced.
  */
-const HOUSES: Record<string, { sku: string; price: string; unit: string }> = {
-  "57": { sku: "POC-PSH-3012", price: "₹6,31,300", unit: "" }, // Portable Studio House, 30 × 12 ft
-  "58": { sku: "POC-P1BHK-4012", price: "₹8,36,620", unit: "" }, // Portable 1BHK House, 40 × 12 ft
-  "60": { sku: "POC-PCH-2x3012", price: "₹12,85,020", unit: "" }, // Portable Courtyard House, Two 30 × 12 ft Modules
-  "59": { sku: "POC-PFSR-2012", price: "₹4,23,620", unit: " per unit" }, // Prefab Farm Stay Cottage
-};
+function pageShows(id: string): { figures: number[]; several: boolean; perUnit: boolean } | undefined {
+  const sku = getCommerce(id)?.sku;
+  const options = quoteOnlyPriceOptions(sku, false);
+  if (options) {
+    if (options.options.some((o) => o.basePrice === undefined)) return undefined;
+    return { figures: options.options.map((o) => sellPrice(o.basePrice!)), several: options.options.length > 1, perUnit: false };
+  }
+  const pkg = quoteOnlyPackagePrice(sku, false);
+  if (pkg) return { figures: [sellPrice(pkg.basePrice)], several: false, perUnit: /per unit/i.test(pkg.label ?? "") };
+  const layouts = quoteOnlyLayoutPrices(sku, false);
+  if (layouts) return { figures: layouts.layouts.map((l) => sellPrice(l.basePrice)), several: layouts.layouts.length > 1, perUnit: false };
+  const c = getCommerce(id);
+  if (c?.showIndicativePrice) return { figures: [sellPrice(c.basePrice)], several: true, perUnit: false };
+  return undefined;
+}
 
-/** Used 20 ft Shipping Container, As-Is Grade: the figure of its price box, and the line under it. */
-const CONTAINER = { id: "29", sku: "POC-SC-KRMG", price: "₹1,65,200", note: "Incl. GST" } as const;
+/** The record text that says what the price leaves out (for the "ex-works" note). */
+function exclusionText(id: string): string {
+  const sku = getCommerce(id)?.sku;
+  const options = quoteOnlyPriceOptions(sku, false);
+  if (options) return [options.priceNote, options.quotedSeparately].join(" ");
+  const pkg = quoteOnlyPackagePrice(sku, false);
+  if (pkg) return [pkg.label, pkg.covers, pkg.quotedSeparately].filter(Boolean).join(" ");
+  const layouts = quoteOnlyLayoutPrices(sku, false);
+  if (layouts) return layouts.priceNote;
+  return "";
+}
 
-describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the used As-Is container", () => {
-  it("covers exactly the four homes and the container the owner chose", () => {
-    expect(skusWithEnquiryCardPrice().sort()).toEqual([...Object.values(HOUSES).map((h) => h.sku), CONTAINER.sku].sort());
-    for (const id of Object.keys(HOUSES)) {
-      expect({ id, category: products.find((p) => p.id === id)?.categorySlug }).toEqual({ id, category: "prefab-homes" });
+/** Enquiry-only listings on main 7ebeab8f whose page shows an approved figure: each card must show it. */
+const PRICED_ON_MAIN = [
+  // the first five (owner 2026-12-18 and 2026-12-22)
+  "POC-PSH-3012", "POC-P1BHK-4012", "POC-PCH-2x3012", "POC-PFSR-2012", "POC-SC-KRMG",
+  // one package price each (quoteOnlyPackagePrices.ts)
+  "POC-MO-CNTR", "POC-PMO-165", "POC-CWS", "POC-LC-120G2", "POC-TCIC-2008", "POC-DRDC-2010", "POC-PLR-2010",
+  "POC-WOC-1008", "POC-PCR-3020", "POC-BKO-2010", "POC-PSL-3012", "POC-MRS-1010", "POC-PCL-4012", "POC-PMW-4012",
+  "POC-TCC-1008", "POC-FAR-2010", "POC-SLN-2010", "POC-PRS-3012", "POC-PGO-4010", "POC-PFS-1010",
+  // several priced sizes or layouts: "Starting from" (decision 9)
+  "POC-SSC", "POC-WDH", "POC-PTSB-4010",
+];
+
+/** Enquiry-only listings whose card keeps its quotation wording. */
+const QUOTATION_ON_MAIN = [
+  "POC-WA-G1", // Workmen Accommodation: the 40 × 24 ft G+1 block has no confirmed price (decision 6)
+  "POC-CO-MSCO", "POC-SC-SECAB", "POC-CSC-GUIDE", "POC-CC-GUIDE", "POC-CIB-RCC", "POC-CCR-CUSTOM", // no figure on the page
+];
+
+const idOf = (sku: string) => products.find((p) => getCommerce(p.id)?.sku === sku)?.id;
+
+describe("Catalogue card prices: every enquiry-only card shows the figure its product page shows", () => {
+  it("covers every catalogue product: the page's own figure, or none", () => {
+    for (const p of products) {
+      const offerId = offerProductIdFor(p.id);
+      const card = enquiryCardPriceFor(p.id);
+      if (isPurchasable(offerId)) {
+        // The card's fixed online price is drawn by ProductCard's first branch, unchanged.
+        expect({ id: p.id, card }).toEqual({ id: p.id, card: undefined });
+        continue;
+      }
+      const page = pageShows(p.id);
+      if (!page || skusWithWithheldCardPrice().includes(getCommerce(p.id)?.sku ?? "")) {
+        expect({ id: p.id, card }).toEqual({ id: p.id, card: undefined });
+        continue;
+      }
+      const lowest = Math.min(...page.figures);
+      expect({ id: p.id, amount: card?.amount, prefix: card?.prefix, inr: card?.inr }).toEqual({
+        id: p.id,
+        amount: formatINR(lowest),
+        prefix: page.several ? STARTING_FROM : undefined,
+        inr: lowest,
+      });
+      expect({ id: p.id, positive: lowest > 0 }).toEqual({ id: p.id, positive: true });
     }
   });
 
-  it("shows ₹1,65,200 with 'Incl. GST' on the container's card, the figure its price box shows, and only there", () => {
-    expect(getCommerce(CONTAINER.id)?.sku).toBe(CONTAINER.sku);
-    const pagePrice = quoteOnlyPackagePrice(CONTAINER.sku, isPurchasable(CONTAINER.id))!;
-    expect(packagePriceInclGst(pagePrice)).toBe(CONTAINER.price);
-    expect(enquiryCardPrice(CONTAINER.id)).toBe(CONTAINER.price);
-    // "incl. GST" as the owner wrote it; no "ex-works" (a yard unit, transport and unloading quoted).
-    expect(enquiryCardPriceNote(CONTAINER.id)).toBe(CONTAINER.note);
-    // The brief is the card only: its row in the cargo-container comparison table is unchanged.
-    expect(categoryTableEnquiryPrice(CONTAINER.id)).toBeUndefined();
-    const row = categoryModels("cargo-storage-shipping-containers", products).find((m) => m.id === CONTAINER.id)!;
-    expect({ priceLabel: row.priceLabel, enquiryPriceLabel: row.enquiryPriceLabel }).toEqual({ priceLabel: undefined, enquiryPriceLabel: undefined });
-  });
-
-  it("keeps the container enquiry-only: not purchasable, no feed item", async () => {
-    const xml = await merchantFeedGET().text();
-    expect(isPurchasable(CONTAINER.id)).toBe(false);
-    expect(getCommerce(CONTAINER.id)?.priceConfirmed).toBe(false);
-    expect(feedEligible().some((x) => x.id === CONTAINER.id || x.sku === CONTAINER.sku)).toBe(false);
-    expect(xml).not.toContain(CONTAINER.sku);
-  });
-
-  it("shows on each home's card the same GST-inclusive figure as its product page", () => {
-    for (const [id, { sku, price, unit }] of Object.entries(HOUSES)) {
-      expect({ id, sku: getCommerce(id)?.sku }).toEqual({ id, sku });
-      const pagePrice = quoteOnlyPackagePrice(sku, isPurchasable(id));
-      expect(pagePrice).toBeDefined();
-      expect({ id, card: enquiryCardPrice(id), page: packagePriceInclGst(pagePrice!) }).toEqual({ id, card: price + unit, page: price });
-      expect({ id, note: enquiryCardPriceNote(id), table: categoryTableEnquiryPrice(id) }).toEqual({ id, note: ENQUIRY_CARD_PRICE_NOTE, table: price + unit });
+  it("prices every enquiry-only card on main whose page shows an approved figure, and keeps the rest on quotation", () => {
+    for (const sku of PRICED_ON_MAIN) {
+      const id = idOf(sku);
+      expect({ sku, found: id !== undefined, purchasable: id ? isPurchasable(id) : undefined }).toEqual({ sku, found: true, purchasable: false });
+      expect({ sku, priced: enquiryCardPrice(id!) !== undefined }).toEqual({ sku, priced: true });
     }
+    for (const sku of QUOTATION_ON_MAIN) {
+      const id = idOf(sku);
+      expect({ sku, found: id !== undefined }).toEqual({ sku, found: true });
+      expect({ sku, card: enquiryCardPrice(id!) }).toEqual({ sku, card: undefined });
+    }
+  });
+
+  it("shows a package listing's one figure, as its price box does", () => {
+    for (const sku of ["POC-MO-CNTR", "POC-PMO-165", "POC-PFS-1010", "POC-DRDC-2010"]) {
+      const id = idOf(sku)!;
+      expect({ sku, card: enquiryCardPrice(id) }).toEqual({ sku, card: packagePriceInclGst(quoteOnlyPackagePrice(sku, false)!) });
+    }
+  });
+
+  it("shows 'Starting from' the lowest approved figure where every size or layout is priced (decision 9)", () => {
+    // Pinned from the owner-approved figures on each product page; computed by the code, never typed there.
+    expect(enquiryCardPrice(idOf("POC-SSC")!)).toBe("Starting from ₹1,99,420"); // Portable Worker Sleeping Cabin
+    expect(enquiryCardPrice(idOf("POC-WDH")!)).toBe("Starting from ₹1,71,100"); // Portable Canteen Cabin for Workers
+    expect(enquiryCardPrice(idOf("POC-PTSB-4010")!)).toBe("Starting from ₹7,02,100"); // Prefab Toilet & Bathroom Block
+    // The lowest is worked out from the records: it is never above any option's own price.
+    for (const sku of ["POC-SSC", "POC-WDH", "POC-PTSB-4010"]) {
+      const id = idOf(sku)!;
+      const card = enquiryCardPriceFor(id)!;
+      for (const figure of pageShows(id)!.figures) expect({ sku, ok: card.inr <= figure }).toEqual({ sku, ok: true });
+    }
+  });
+
+  it("keeps Workmen Accommodation on quotation: its 40 × 24 ft size has no confirmed price (decision 6)", () => {
+    const options = quoteOnlyPriceOptions("POC-WA-G1", false)!;
+    expect(options.options.find((o) => o.id === "40x24-g1")?.basePrice).toBeUndefined();
+    expect(options.options.filter((o) => o.basePrice !== undefined).length).toBeGreaterThan(0);
+    expect(enquiryCardPrice("39")).toBeUndefined();
+    expect(categoryTableEnquiryPrice("39")).toBeUndefined();
+  });
+
+  it("keeps the first five cards exactly as before", () => {
+    expect(enquiryCardPrice("57")).toBe("₹6,31,300");
+    expect(enquiryCardPrice("58")).toBe("₹8,36,620");
+    expect(enquiryCardPrice("60")).toBe("₹12,85,020");
+    expect(enquiryCardPrice("59")).toBe("₹4,23,620 per unit");
+    for (const id of ["57", "58", "59", "60"]) {
+      expect({ id, note: enquiryCardPriceNote(id), table: categoryTableEnquiryPrice(id) }).toEqual({
+        id,
+        note: ENQUIRY_CARD_PRICE_NOTE,
+        table: enquiryCardPrice(id),
+      });
+    }
+    // Used 20 ft As-Is container: "Incl. GST" only, and its table row stays "Price on request".
+    expect(enquiryCardPrice("29")).toBe("₹1,65,200");
+    expect(enquiryCardPriceNote("29")).toBe("Incl. GST");
+    expect(categoryTableEnquiryPrice("29")).toBeUndefined();
+    expect(skusWithCardPriceOverride()).toEqual(["POC-SC-KRMG"]);
     expect(ENQUIRY_CARD_PRICE_NOTE).toBe("Incl. GST · ex-works");
   });
 
-  it("says 'per unit' for the Farm Stay Cottage, as its product page and price record do", () => {
-    expect(enquiryCardPrice("59")).toBe("₹4,23,620 per unit");
-    expect(quoteOnlyPackagePrice("POC-PFSR-2012", false)?.label).toBe("Base price per unit");
-    expect(read("src/components/products/PortableFarmStayRoomContent.tsx")).toContain("{`${packagePriceInclGst(price)} per unit`}");
-  });
-
-  it("keeps every home enquiry-only: not purchasable, no online price, not in the Merchant feed", async () => {
-    const xml = await merchantFeedGET().text();
-    for (const [id, { sku }] of Object.entries(HOUSES)) {
-      const c = getCommerce(id)!;
-      expect({ id, purchasable: isPurchasable(id), priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({
-        id,
-        purchasable: false,
-        priceConfirmed: false,
-        basePrice: 0,
-      });
-      expect(feedEligible().some((x) => x.id === id || x.sku === sku)).toBe(false);
-      expect(xml).not.toContain(sku);
-    }
-  });
-
-  it("changes no other card: every other product keeps its online price or 'Contact us for pricing'", () => {
+  it("says 'ex-works' only where the price record leaves transport out", () => {
     for (const p of products) {
-      if (HOUSES[p.id] || p.id === CONTAINER.id) continue;
-      expect({ id: p.id, card: enquiryCardPrice(p.id) }).toEqual({ id: p.id, card: undefined });
-      expect({ id: p.id, note: enquiryCardPriceNote(p.id) }).toEqual({ id: p.id, note: ENQUIRY_CARD_PRICE_NOTE });
+      const card = enquiryCardPriceFor(p.id);
+      if (!card || card.note !== ENQUIRY_CARD_PRICE_NOTE) continue;
+      expect({ id: p.id, leavesTransportOut: /transport|freight|ex-works/i.test(exclusionText(p.id)) }).toEqual({
+        id: p.id,
+        leavesTransportOut: true,
+      });
     }
-    // A purchasable product never takes this path, even if its SKU were listed.
-    const sold = products.find((p) => isPurchasable(offerProductIdFor(p.id)))!;
-    expect(sold).toBeDefined();
-    expect(enquiryCardPrice(sold.id)).toBeUndefined();
   });
 
-  it("renders the figure in the card's price slot and keeps the WhatsApp and Call buttons", () => {
-    const card = read("src/components/products/ProductCard.tsx");
-    expect(card).toContain("const enquiryPrice = purchasable ? undefined : enquiryCardPrice(product.id);");
-    expect(card).toContain(") : enquiryPrice !== undefined ? (");
-    expect(card).toContain("{enquiryCardPriceNote(product.id)}");
-    // The buttons still follow `purchasable` only: Buy Now / Add to Cart never appear for an enquiry price.
-    // They live in ProductCardActions.tsx, shared with the homepage card (owner decision D2, 2026-12-24),
-    // and the card renders them; neither file lets the enquiry price reach the cart.
-    const buttons = read("src/components/products/ProductCardActions.tsx");
-    expect(card).toContain("<ProductCardButtons productId={product.id} productName={product.name} />");
-    expect(buttons).toContain("const purchasable = isPurchasable(offerId);");
-    expect(buttons).toMatch(/\{purchasable \? \(\s*<div className="grid grid-cols-2 gap-3 mt-5">\s*<Button\s+variant="accent"\s+onClick=\{async \(\) => \{\s*await addToCart\(offerId\);/);
-    expect(card).not.toMatch(/enquiryPrice[^\n]*addToCart|addToCart[^\n]*enquiryPrice/);
-    expect(buttons).not.toMatch(/enquiryPrice|enquiryCardPrice/);
+  it("puts 'per unit' after a price per room and '/ month' after a rent, never a bare figure", () => {
+    for (const p of products) {
+      const card = enquiryCardPriceFor(p.id);
+      if (!card) continue;
+      const sku = getCommerce(p.id)?.sku;
+      const perUnit = /per unit/i.test(quoteOnlyPackagePrice(sku, false)?.label ?? "");
+      expect({ id: p.id, unit: card.unit }).toEqual({ id: p.id, unit: perUnit ? " per unit" : priceUnitSuffix(offerProductIdFor(p.id)) });
+    }
   });
 });
 
-describe("Category comparison table: the enquiry-only rows show the same price as the cards", () => {
-  it("shows the card figure on the four enquiry-only rows of Prefab Homes, still counted as supplied on enquiry", () => {
-    const rows = categoryModels("prefab-homes", products);
-    for (const [id, { price, unit }] of Object.entries(HOUSES)) {
-      const row = rows.find((m) => m.id === id)!;
-      expect({ id, priceLabel: row.priceLabel, enquiryPriceLabel: row.enquiryPriceLabel }).toEqual({
+describe("Exceptions the owner kept (decisions 3, 4 and 5)", () => {
+  it("never changes a live Merchant offer's card, nor the Container Office card", () => {
+    for (const p of products) {
+      const sku = getCommerce(offerProductIdFor(p.id))?.sku ?? "";
+      if (!isMerchantCard(p.id) && !MERCHANT_LIVE_SKUS.has(sku) && !MERCHANT_BATCH_SKUS.has(sku)) continue;
+      expect({ id: p.id, card: enquiryCardPriceFor(p.id) }).toEqual({ id: p.id, card: undefined });
+    }
+    expect(isMerchantCard("10")).toBe(true);
+    expect(enquiryCardPriceFor("10")).toBeUndefined();
+  });
+
+  it("withholds the four used containers' card prices (P1, not built here): they still sell online today", () => {
+    expect(skusWithWithheldCardPrice().sort()).toEqual(["POC-SC-CHN", "POC-SC-KRSH", "POC-SC-NRSP", "POC-SC-SIPCOT"]);
+    for (const sku of skusWithWithheldCardPrice()) {
+      const id = idOf(sku)!;
+      expect({ sku, id, purchasable: isPurchasable(id), card: enquiryCardPriceFor(id) }).toEqual({
+        sku,
         id,
-        priceLabel: undefined,
-        enquiryPriceLabel: price + unit,
+        purchasable: true,
+        card: undefined,
       });
     }
-    // The homes sold online keep their one fixed price and no enquiry price.
-    for (const row of rows.filter((m) => !HOUSES[m.id])) {
-      expect({ id: row.id, enquiry: row.enquiryPriceLabel }).toEqual({ id: row.id, enquiry: undefined });
+    // The withheld check runs before any record is read, so a later enquiry-only conversion keeps the card unpriced.
+    const src = strip(read("src/data/enquiryCardPrices.ts"));
+    expect(src).toMatch(/CARD_PRICE_WITHHELD\.has\(sku\)\) return undefined;\s*const page = pageFigures\(sku, offerId\);/);
+  });
+
+  it("leaves the monthly rental unchanged: still sold online, its card keeps ₹16,520 / month (P2, not built here)", () => {
+    expect(isPurchasable("18")).toBe(true);
+    expect(priceUnitSuffix("18")).toBe(" / month");
+    expect(formatINR(sellPrice(getCommerce("18")!.basePrice))).toBe("₹16,520");
+    expect(enquiryCardPriceFor("18")).toBeUndefined();
+  });
+});
+
+describe("Nothing becomes purchasable, offered in JSON-LD or fed", () => {
+  it("keeps every priced enquiry-only listing out of the cart and the Merchant feed", async () => {
+    const xml = await merchantFeedGET().text();
+    const fed = new Set(feedEligible().map((c) => c.sku));
+    for (const p of products) {
+      if (!enquiryCardPriceFor(p.id)) continue;
+      const sku = getCommerce(p.id)!.sku;
+      expect({ id: p.id, purchasable: isPurchasable(p.id), fed: fed.has(sku), inXml: xml.includes(`<g:id>${sku}</g:id>`) }).toEqual({
+        id: p.id,
+        purchasable: false,
+        fed: false,
+        inXml: false,
+      });
     }
   });
 
-  it("changes no other category's table", () => {
-    for (const slug of CATEGORY_LANDING_SLUGS.filter((s) => s !== "prefab-homes")) {
+  it("keeps the price records display-only: the helper never touches commerce, the cart or structured data", () => {
+    const src = strip(read("src/data/enquiryCardPrices.ts"));
+    expect(src).not.toMatch(/addToCart|useCart|offers|schema\.org|feedEligible|priceConfirmed/);
+  });
+});
+
+describe("Where the figure is shown", () => {
+  it("draws the figure in the listing card's price slot and keeps the WhatsApp and Call buttons", () => {
+    const card = read("src/components/products/ProductCard.tsx");
+    expect(card).toContain("const enquiryPrice = purchasable ? undefined : enquiryCardPriceFor(product.id);");
+    expect(card).toContain(") : enquiryPrice !== undefined ? (");
+    expect(card).toContain("{`${enquiryPrice.amount}${enquiryPrice.unit}`}");
+    expect(card).toContain("{enquiryPrice.note}");
+    expect(card).toContain('<span className="block text-xs text-muted-foreground">{enquiryPrice.prefix}</span>');
+    expect(card).toContain('<span className="text-muted-foreground text-sm font-medium">Contact us for pricing</span>');
+    // The buttons still follow `purchasable` only: Buy Now / Add to Cart never appear for an enquiry price.
+    const buttons = read("src/components/products/ProductCardActions.tsx");
+    expect(card).toContain("<ProductCardButtons productId={product.id} productName={product.name} />");
+    expect(buttons).toContain("const purchasable = isPurchasable(offerId);");
+    expect(card).not.toMatch(/enquiryPrice[^\n]*addToCart|addToCart[^\n]*enquiryPrice/);
+    expect(buttons).not.toMatch(/enquiryPrice|enquiryCardPrice/);
+  });
+
+  it("draws the same block on the homepage card, from the same helper", () => {
+    const home = read("src/components/home/FeaturedProducts.tsx");
+    expect(home).toContain("enquiryPrice: purchasable ? undefined : enquiryCardPriceFor(product.id),");
+    expect(home).toContain("{`${enquiryPrice.amount}${enquiryPrice.unit}`}");
+    expect(home).toContain("Contact us for pricing");
+  });
+
+  it("shows it on the range card beside 'Request a quote', leaving the range's online price null", () => {
+    const range = read("src/components/products/PortableCabinRange.tsx");
+    expect(range).toContain("const enquiry = enquiryCardPriceFor(model.id);");
+    expect(range).toContain('data-price="quote"');
+    for (const m of portableCabinRangeModels(products)) {
+      if (!enquiryCardPriceFor(m.id)) continue;
+      expect({ id: m.id, price: m.price, confirm: m.confirmConfiguration }).toEqual({ id: m.id, price: null, confirm: false });
+    }
+  });
+
+  it("lists it in the A–Z product list, as the card shows it", () => {
+    const view = read("src/views/Products.tsx");
+    expect(view).toContain("const enquiry = enquiryCardPriceFor(p.id);");
+    expect(view).toContain('? `${enquiry.prefix ? `${enquiry.prefix} ` : ""}${enquiry.amount} incl. GST${enquiry.unit}`');
+    expect(view).toContain(': "Contact for price";');
+  });
+
+  it("replaces the blanket 'fixed prices' sentence on the category pages, word for word (decision 7)", () => {
+    const view = read("src/views/Products.tsx");
+    expect(view).toContain(
+      "Displayed prices include GST. Final quotations for enquiry-only products depend on the selected configuration and applicable delivery charges.",
+    );
+    expect(view).not.toContain("Prices shown are fixed GST-inclusive prices");
+  });
+});
+
+describe("Category comparison tables: an enquiry-only row shows the card's figure (decision 11)", () => {
+  it("shows on every row the card's figure, or 'Price on request' where there is none or the owner kept it", () => {
+    for (const slug of CATEGORY_LANDING_SLUGS) {
       for (const m of categoryModels(slug, products)) {
-        expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: undefined });
+        if (m.priceLabel !== undefined) {
+          expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: undefined });
+          continue;
+        }
+        expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: categoryTableEnquiryPrice(m.id) });
+        if (m.enquiryPriceLabel !== undefined) {
+          expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: enquiryCardPrice(m.id) });
+        }
       }
     }
   });
 
-  it("marks the figure 'ex-works, on enquiry' and says so above the table, word for word as before elsewhere", () => {
+  it("marks the figure 'ex-works, on enquiry' and says so above the table", () => {
     const view = read("src/components/products/CategoryLandingContent.tsx");
     expect(view).toContain('<span className="block text-xs font-normal text-muted-foreground">ex-works, on enquiry</span>');
     expect(view).toContain(
       'A price marked "ex-works, on enquiry" is the base price shown on that product\'s page; its freight, placement and site work are quoted in writing for your site.',
-    );
-    // Categories with no such row keep the original sentence.
-    expect(view).toContain(
-      "`Each price below includes ${landing.gst} GST and is the same figure shown on the product page, in the cart and at checkout. Transport and optional installation are added at checkout from your delivery PIN code.`",
     );
   });
 });
