@@ -315,6 +315,26 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Transport, lifting, placement and plinth work are quoted for your location.",
   },
   /*
+   * Portable Flower Shop, 10 × 10 ft (id 84). Owner's page copy, 2026-12-24: one 10 × 10 ft prefabricated flower
+   * shop with a toughened glass front and entrance, a fold-out awning and outdoor display shelf, a tiled wet floor
+   * with drainage, a stainless steel conditioning sink, a bucket-filling tap, a chiller bay and a bouquet and
+   * garland workstation, enquiry-only (the copy's order process starts with an enquiry and a quotation) and never
+   * fed. The copy gives the price as a table: the standard package price, GST at the site's one rate and the
+   * total including GST, so `gstBreakdown` shows the same breakdown in this box (the owner's copy asks for it, as
+   * the POC-SC-KRMG brief did). `label` is the copy's heading in its own words; `covers` is the copy's price
+   * basis and `quotedSeparately` its transport sentence, word for word. The copy's "Included in the Price" and
+   * "Not Included in the Price" lists are on the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the copy's total including GST exactly.
+   */
+  "POC-PFS-1010": {
+    label: "Standard package price",
+    basePrice: 195_000,
+    covers: "Price basis: Ex-works, standard configuration.",
+    quotedSeparately: "Transportation and unloading charges are confirmed separately according to the delivery location.",
+    gstBreakdown: true,
+  },
+  /*
    * Portable Computer Lab (id 74). Owner's page copy, 2026-12-19: one 40 × 12 ft fitted computer lab with
    * 20 workstation positions, enquiry-only with "Request a Site Quote" and kept out of the Merchant feed.
    * The owner approved showing the base price the same day ("Approve, show ₹7,72,900"). `covers` and
