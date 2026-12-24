@@ -48,13 +48,10 @@ const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
 
 /*
  * The CCTV Monitoring Room (68) and Resort Reception (61) cabins are sold online since the 20 × 10 ft Merchant
- * batch (2026-12-23), so their display-only price constants are gone: a purchasable page's meta description is
- * built from the commerce record (productPageMeta.ts: price, delivery window and the buy-online line), and the
+ * batch (2026-12-23), and the Electrical Control Room (64) since the owner's brief of 2026-12-24, so their
+ * display-only price constants are gone: a purchasable page's meta description is built from the commerce record (productPageMeta.ts: price, delivery window and the buy-online line), and the
  * `description` below is the Product JSON-LD description, which carries no price of its own (the Offer does).
  */
-
-/** The Electrical Control Room Cabin's display-only base price (id 64, enquiry-only), for its meta description below. */
-const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", false);
 
 /** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
 const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
@@ -840,12 +837,13 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.",
     keywords: "resort reception cabin, check-in cabin, reception cabin with counter, campsite reception cabin, farm stay reception cabin, resort check-in cabin, reception cabin with check-in counter, guest check-in cabin, 20 x 10 ft reception cabin",
   },
-  /* Electrical Control Room Cabin (id 64) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
-   * are the owner's meta title and H1, word for word. `description` is the owner's meta description
-   * matched to the pictures (owner, 2026-12-19): no covered cable trench as standard, and louvred
-   * ventilation in place of exhaust ventilation. Its price is read from the same record as the price box
-   * and the size table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed
-   * and has no JSON-LD Offer. `keywords` lead with the copy's three focus terms (electrical control room
+  /* Electrical Control Room Cabin (id 64) — owner's page copy, 2026-12-19; sold online one cabin per order
+   * since the owner's brief of 2026-12-24. `title` and `h1` are the owner's meta title and H1, word for word.
+   * `description` is the owner's meta description matched to the pictures (owner, 2026-12-19): no covered
+   * cable trench as standard, and louvred ventilation in place of exhaust ventilation, less the price
+   * sentence: the page's meta description is now built from the commerce record (productPageMeta.ts) and
+   * the Offer carries the price. Its last sentence is the owner's clarification (2026-12-24): the panels and
+   * split AC are not in the price. `keywords` lead with the copy's three focus terms (electrical control room
    * cabin, MCC panel room cabin, prefab switchgear room); each names an electrical, switchgear, MCC or
    * panel room, and none uses the broad portable cabin, site office, container or project control room
    * terms other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
@@ -854,8 +852,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
     title: "Electrical Control Room Cabin, 20 × 10 ft | Panel-Ready",
     h1: "Electrical Control Room Cabin, 20 × 10 ft",
     description:
-      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation." +
-      (ELECTRICAL_CONTROL_ROOM_PRICE ? ` ${packagePriceInclGst(ELECTRICAL_CONTROL_ROOM_PRICE)} incl. GST.` : ""),
+      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation. Panels and split AC are not included.",
     keywords: "electrical control room cabin, mcc panel room cabin, prefab switchgear room, prefab electrical control room, portable electrical control room, electrical control room 20 x 10 ft, lt panel room cabin, switchgear room cabin, electrical panel room cabin, prefab electrical panel room",
   },
   /* Portable Glass Office Cabin (id 76) — enquiry-only (owner's page copy, 2026-12-23). `title` and `h1`

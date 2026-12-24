@@ -1075,9 +1075,10 @@ export const productGalleryNotes: Record<string, string> = {
   "resort-reception-cabin":
     "The timber-look cladding, entrance steps, plants and computer equipment shown are not part of the standard price.",
   // Electrical Control Room Cabin (id 64): the views show a fitted row of electrical panels and an
-  // installed split air conditioner (indoor and outdoor units). The copy says switchgear comes from the
-  // customer's electrical contractor and split AC is quoted separately, so the owner chose this one
-  // included-items note (2026-12-19): a what-is-included fact, not an image label.
+  // installed split air conditioner (indoor and outdoor units). Neither is in the price: the cabin is sold
+  // panel-ready, and the panels, switchgear and split AC can be supplied separately on quotation (owner,
+  // 2026-12-24). The owner chose this one included-items note (2026-12-19): a what-is-included fact, not an
+  // image label.
   "electrical-control-room-cabin":
     "The electrical panels and split air conditioner shown are not part of the standard cabin price.",
   // Portable Glass Office Cabin (id 76): the views show a meeting table and chairs, a desk and chairs, a

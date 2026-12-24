@@ -291,9 +291,10 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
   },
   /*
    * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23), so no longer quote-only: the CCTV
-   * Monitoring Room (POC-CMR-2010) and Resort Reception (POC-RRC-2010) cabins. Their display-only base prices
-   * moved, unchanged, to productCommerce.ts basePrice (298000, 299000), the one figure the page, cart, checkout,
-   * Razorpay order, JSON-LD and feed now share. The entries are in git history should one return to enquiry-only.
+   * Monitoring Room (POC-CMR-2010) and Resort Reception (POC-RRC-2010) cabins, and since the owner's brief of
+   * 2026-12-24 the Electrical Control Room (POC-ECR-2010). Their display-only base prices moved, unchanged, to
+   * productCommerce.ts basePrice (298000, 299000, 297000), the one figure the page, cart, checkout, Razorpay
+   * order, JSON-LD and feed now share. The entries are in git history should one return to enquiry-only.
    */
   /*
    * Portable Mobile Repair Shop Cabin (id 71). Owner's page copy, 2026-12-19: one 10 × 10 ft fitted phone
@@ -464,25 +465,6 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     basePrice: 140_000,
     gstBreakdown: true,
     quotedSeparately: "Availability is confirmed in your written quotation.",
-  },
-  /*
-   * Electrical Control Room Cabin (id 64). Owner's page copy, 2026-12-19: one 20 × 10 ft panel-ready
-   * cabin for LT panels, MCCs and distribution boards, enquiry-only with "Request a Site Quote" and kept
-   * out of the Merchant feed. The copy's rule: use the GST-inclusive figure as the display price, keep the
-   * page enquiry-only and exclude it from the Merchant feed. `covers` and `quotedSeparately` are the first
-   * paragraph of the copy's "Delivery and site quotation", matched to the pictures (owner, 2026-12-19: no
-   * covered trench as standard). Only the GST-inclusive figure is published: the owner's tax breakdown and
-   * competitor benchmark stay internal, as the copy asks.
-   *
-   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
-   */
-  "POC-ECR-2010": {
-    label: "Base price",
-    basePrice: 297_000,
-    covers:
-      "The displayed base price covers the cabin, earthing studs, ventilation and listed fit-out ex-works from our Bangalore yard.",
-    quotedSeparately:
-      "Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Transport, crane placement and plinth work are quoted separately.",
   },
   /*
    * Portable Glass Office Cabin (id 76). Owner's page copy, 2026-12-23: one 40 × 10 ft office with a
