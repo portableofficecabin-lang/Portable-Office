@@ -1035,7 +1035,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
             </section>
           )}
 
-          {/* Specifications */}
+          {/* Specifications. Below sm (640 px) the cells use 12 px side padding, and a value word too long for its
+              cell may break, so a long label or value never makes the table wider than its overflow-hidden card
+              (at 320 px the 24 px padding pushed long words past the card and cut them off). From sm up the cells
+              keep px-6 and normal wrapping, exactly as before. Wording and data are unchanged. */}
           <div className="mt-16">
             <h2 className="font-display text-2xl font-bold text-foreground mb-6">Specifications</h2>
             <div className="bg-card rounded-xl shadow-card overflow-hidden">
@@ -1043,8 +1046,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 <tbody>
                   {(product.specifications || []).map((spec, index) => (
                     <tr key={spec.label} className={index % 2 === 0 ? "bg-muted/30" : "bg-card"}>
-                      <td className="px-6 py-4 font-medium text-foreground w-1/3">{spec.label}</td>
-                      <td className="px-6 py-4 text-muted-foreground">{spec.value}</td>
+                      <td className="px-3 sm:px-6 py-4 font-medium text-foreground w-1/3">{spec.label}</td>
+                      <td className="px-3 sm:px-6 py-4 text-muted-foreground max-sm:[overflow-wrap:anywhere]">{spec.value}</td>
                     </tr>
                   ))}
                 </tbody>
