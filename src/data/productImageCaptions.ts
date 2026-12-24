@@ -681,6 +681,20 @@ export const productImageAltText: Record<string, string> = {
     "Portable glass office cabin seen from above, with its profile-sheet roof and glazed front",
   "portable-glass-office-cabin-back.webp":
     "Rear of a portable glass office cabin with a solid insulated wall and two sliding windows",
+  // Rooftop Cafe Cabin, 40 × 10 ft (id 81, POC-RTC-4010): the gallery, the front three-quarter view first,
+  // then the front, the seating interior and the view from above. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt
+  // names only what its view shows, never a photograph. What the standard package leaves out of the views
+  // (the roof deck and its fittings, the espresso machine and the lettering) is said once, in the gallery
+  // note (productGalleryNotes), not in these alts.
+  "rooftop-cafe-cabin-front-corner.webp":
+    "40 × 10 ft rooftop cafe cabin in two modules with an olive-green corrugated exterior, wood-finish cladding, a serving hatch under a lift-up canopy and a glass entrance door",
+  "rooftop-cafe-cabin-front.webp":
+    "Front of the rooftop cafe cabin straight on, with a glazed window bay either side of the wood-clad serving hatch and a glass entrance door at one end",
+  "rooftop-cafe-cabin-interior.webp":
+    "Seating area inside the rooftop cafe cabin, with wooden tables and metal chairs along large windows, pendant lights and a wood-slat serving counter at the hatch",
+  "rooftop-cafe-cabin-aerial.webp":
+    "Rooftop cafe cabin seen from above, with tables, chairs and umbrellas on a railed roof deck reached by an external staircase",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -1066,6 +1080,13 @@ export const productGalleryNotes: Record<string, string> = {
   // image label.
   "portable-glass-office-cabin":
     "The furniture, wall screen, lamps and plants shown are not part of the standard price. The pantry in the entrance lobby is not in view.",
+  // Rooftop Cafe Cabin (id 81): the views show the cabin at ground level with a railed roof deck, an
+  // external staircase, umbrellas and outdoor tables and chairs, an espresso machine and the lettering, none
+  // of which the standard package includes (the copy lists the coffee machines, the signage lettering and
+  // the outdoor terrace furniture under "Items Not Included"), and no view shows the sliding glass doors or
+  // the pedestal base: one note of what-is-included facts, not an image label.
+  "rooftop-cafe-cabin":
+    "The roof deck, railing, staircase, umbrellas, outdoor furniture, espresso machine and signage lettering shown are not part of the standard package. The standard package is installed on an approved terrace on adjustable steel pedestals, with sliding glass doors to the terrace.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1184,6 +1205,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "electrical-control-room-cabin": "contain",
   // The owner's four views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-glass-office-cabin": "contain",
+  // The owner's four views are 16:9 and 3:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "rooftop-cafe-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */

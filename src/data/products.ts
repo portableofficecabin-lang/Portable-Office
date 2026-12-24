@@ -4565,6 +4565,110 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * ROOFTOP CAFE CABIN, 40 × 10 ft (owner's page copy and images, 2026-12-24). A 400 sq ft cafe in two
+     * 20 × 10 ft modules, lifted onto an approved building terrace and assembled there on adjustable steel
+     * pedestals: a 10 ft service counter, an 8 × 10 ft light kitchen, indoor seating for 18 and about 16 ft
+     * of sliding glass doors to the terrace. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and
+     * priceConfirmed false (no Add to Cart, no JSON-LD offer, no Merchant feed item). A qualified structural
+     * engineer must approve the terrace before manufacturing, and transportation, crane lifting, rooftop
+     * placement and site-specific installation are quoted per building, so it cannot be ordered and fully
+     * paid online. The copy's ONE GST-inclusive standard package price is page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy's "Available to Order" is the pill every
+     * product shows (quoteOnlyAvailabilityPill.ts) and its "Request a Site Quote" is the quotation route.
+     * The text is the owner's copy, word for word. Labels are in Title Case like every other page, and the
+     * copy's "Overall size" row is labelled "Overall Dimensions", so the page's "Size:" line reads
+     * 40 × 10 ft (ProductDetailServer sizeSpec). The word "container" is kept off the page: "container
+     * cafe" is the Container Cafe and Restaurant page's term (id 47; no keyword cannibalisation). Filed
+     * under Portable Cabins and moved to Shops in the portable cabin range (portableCabinRange.ts), beside
+     * the other shop and cafe cabins. Appended last, so every existing product keeps its position.
+     */
+    id: "81",
+    sku: "POC-RTC-4010",
+    name: "Rooftop Cafe Cabin, 40 × 10 ft, Built for Terraces",
+    slug: "rooftop-cafe-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's Overview, word for word: the page's introduction beside the gallery.
+    description:
+      "Transform an unused terrace into a modern and functional rooftop cafe with our 40 × 10 ft prefabricated Rooftop Cafe Cabin.\n\n" +
+      "Designed specifically for terrace installations, the cabin consists of two 20 × 10 ft modules that can be transported separately, lifted onto the building and assembled at the site following structural and installation approval.\n\n" +
+      "The interior includes a service counter, a light food preparation area, indoor seating for 18 people and large sliding glass doors that connect the indoor space with the outdoor terrace.\n\n" +
+      "An adjustable steel pedestal system is designed to accommodate rooftop installation requirements while maintaining suitable drainage clearance.\n\n" +
+      "This model is suitable for hotels, commercial buildings, educational institutions, hospitality businesses and property owners looking to develop an existing terrace.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 40 × 10 ft rooftop cafe cabin in two modules for an approved terrace, with a service counter, a light kitchen and indoor seating for 18 people. Supplied on enquiry.",
+    // The owner's construction and technical specifications, row for row and word for word. "Overall
+    // Dimensions" is the copy's "Overall size": the page's "Size:" line shows the first row whose label
+    // names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). The copy's
+    // note under the table opens the section below it (RooftopCafeCabinContent). No price.
+    specifications: [
+      { label: "Overall Dimensions", value: "40 × 10 ft" },
+      { label: "Floor Area", value: "400 sq ft" },
+      { label: "Module Configuration", value: "2 × 20 × 10 ft" },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Estimated Cabin Weight", value: "Approximately 4.2 tonnes" },
+      { label: "Structural Frame", value: "Primed and painted mild steel" },
+      { label: "Proposed Columns", value: "50 × 50 mm steel sections" },
+      { label: "Proposed Roof Members", value: "75 × 40 mm steel sections" },
+      { label: "Module Connection", value: "Bolted joint with flashing and weather sealing" },
+      { label: "Base Arrangement", value: "Adjustable steel pedestals with protective rubber pads" },
+      { label: "Proposed Drainage Clearance", value: "150 mm" },
+      { label: "Wind Restraint", value: "Site-specific engineered tie-down arrangement" },
+      { label: "Walls", value: "50 mm insulated sandwich panels" },
+      { label: "Roof", value: "Insulated panels with cool-roof coating" },
+      { label: "Roof Overhang", value: "Proposed 600 mm on the terrace side" },
+      { label: "Glazing", value: "10 mm toughened glass" },
+      { label: "Glass Frames", value: "Powder-coated aluminium" },
+      { label: "Sliding Glass Doors", value: "Approximately 16 ft combined width" },
+      { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
+      { label: "Seating Floor Finish", value: "Anti-skid vinyl" },
+      { label: "Kitchen Floor Finish", value: "Anti-skid tiles with floor trap" },
+      { label: "Electrical Points", value: "12 power points, including four 16 A points" },
+      { label: "Lighting", value: "LED pendant lights" },
+      { label: "Distribution Board", value: "Proposed 63 A DB with earth leakage protection" },
+      { label: "Air Conditioning", value: "Provision for two 1.5-ton split AC units" },
+      { label: "Plumbing", value: "Water inlet and drainage provisions" },
+      { label: "Wastewater", value: "Grease trap and suitable wastewater outlet" },
+      { label: "Transportation", value: "Subject to transporter and module-loading confirmation" },
+      { label: "Rooftop Placement", value: "Crane lifting, quoted according to site requirements" },
+    ],
+    // The owner's key features, word for word and in order (without the list full stops, as on every page).
+    features: [
+      "400 sq ft enclosed floor area",
+      "Two-module prefabricated construction",
+      "Indoor seating for 18 people",
+      "10 ft service counter with glass display box",
+      "Dedicated light food preparation area",
+      "Large sliding toughened glass doors",
+      "Insulated walls and roof",
+      "Adjustable steel pedestal base",
+      "Site-specific anchoring and wind-restraint arrangement",
+      "Plumbing and electrical provisions",
+      "Air conditioning provisions",
+      "Relocatable modular construction",
+    ],
+    // The owner's four views (2026-12-24): the front three-quarter view first (the card and share image),
+    // then the front straight on, the seating interior and the view from above. Each served file is the
+    // owner's dropped picture with its VP8 data kept byte for byte, plus the IPTC AI source type: the
+    // supplied originals carry content credentials recording AI generation (provenance kept privately). No
+    // visible label or caption (owner rule, 2026-12-15); the alts describe only what each view shows
+    // (productImageCaptions.ts). The views show the cabin at ground level with a railed roof deck, an
+    // external staircase, umbrellas, outdoor furniture, an espresso machine and signage lettering, none of
+    // which the standard package includes, so the gallery carries one note of what is included
+    // (productGalleryNotes). The views are 16:9 and 3:1, so the gallery shows every view whole ("contain",
+    // productGalleryFit).
+    images: [
+      "/images/products/rooftop-cafe-cabin/rooftop-cafe-cabin-front-corner.webp",
+      "/images/products/rooftop-cafe-cabin/rooftop-cafe-cabin-front.webp",
+      "/images/products/rooftop-cafe-cabin/rooftop-cafe-cabin-interior.webp",
+      "/images/products/rooftop-cafe-cabin/rooftop-cafe-cabin-aerial.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

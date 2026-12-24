@@ -480,6 +480,23 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transport, unloading and placement are quoted for your delivery PIN code. Furniture, split AC units, blinds and the washroom option are priced separately.",
   },
+  /*
+   * Rooftop Cafe Cabin, 40 × 10 ft (id 81). Owner's page copy, 2026-12-24: one 40 × 10 ft cafe in two
+   * 20 × 10 ft modules for an approved building terrace, with a service counter, a light kitchen and indoor
+   * seating for 18, enquiry-only with the copy's "Request a Site Quote" and never fed. The copy gives the
+   * price: "Standard package price: ₹8,01,220 inclusive of GST." `label` is the copy's own words, the copy
+   * has no separate wording of what the price covers (its "Standard Package Includes" list is on the page),
+   * and `quotedSeparately` is the copy's "Price and Transportation" sentence, word for word. Only the
+   * GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹8,01,220 including 18% GST exactly.
+   */
+  "POC-RTC-4010": {
+    label: "Standard package price",
+    basePrice: 679_000,
+    quotedSeparately:
+      "Transportation, crane lifting, rooftop placement and site-specific installation are quoted separately according to the building height, access conditions and approved installation requirements.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

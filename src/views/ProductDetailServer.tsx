@@ -140,6 +140,7 @@ import { PortableRetailShowroomContent } from "@/components/products/PortableRet
 import { ResortReceptionCabinContent } from "@/components/products/ResortReceptionCabinContent";
 import { ElectricalControlRoomCabinContent } from "@/components/products/ElectricalControlRoomCabinContent";
 import { PortableGlassOfficeCabinContent } from "@/components/products/PortableGlassOfficeCabinContent";
+import { RooftopCafeCabinContent } from "@/components/products/RooftopCafeCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
 import { siteOfficeShellLine } from "@/data/siteOfficeOwnSections";
@@ -1151,6 +1152,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "electrical-control-room-cabin" && <div className="mt-16"><ElectricalControlRoomCabinContent /></div>}
           {/* Owner's page copy, 2026-12-23 (enquiry-only; its ex-works price is also in the price box above). */}
           {slug === "portable-glass-office-cabin" && <div className="mt-16"><PortableGlassOfficeCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only). It opens with the copy's note under the Specifications
+              table just above (hence mt-6), and its "Price and Transportation" sentence reads the price-box record. */}
+          {slug === "rooftop-cafe-cabin" && <div className="mt-6"><RooftopCafeCabinContent packagePrice={packagePrice} /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
               without them in this exclusion list the generic container copy rendered TWICE-over
               beneath the owner's copy (live bug fixed 2026-08-16). */}

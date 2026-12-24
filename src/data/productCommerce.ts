@@ -1637,6 +1637,32 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-23). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); furniture, split AC units, blinds and the washroom option are priced separately, and transport, unloading and placement are quoted for the delivery PIN code.",
   },
+  {
+    /* ROOFTOP CAFE CABIN, 40 × 10 ft (owner's page copy, 2026-12-24) — ENQUIRY-ONLY, with the copy's
+     * "Request a Site Quote" and excluded from the Merchant feed (kind "custom", priceConfirmed false,
+     * basePrice 0). Those make isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and
+     * no Merchant feed item. It cannot be ordered and fully paid online: a qualified structural engineer must
+     * approve the terrace before manufacturing, and transportation, crane lifting, rooftop placement and
+     * site-specific installation are quoted according to the building height, access conditions and approved
+     * installation requirements. "custom" also withholds the template's fixed delivery promises (the
+     * Pan-India dispatch window and the shipping-terms modal) and the sheet-steel grade row, and the copy
+     * confirms manufacturing, dispatch and installation timelines in the written quotation. basePrice is 0 so
+     * no figure here can ever be charged. The copy shows ONE GST-inclusive standard package price as page
+     * content only (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and
+     * must stay byte-identical to productSEO "81".title; no brand suffix, within the 65 characters the site
+     * inventory allows. h1Title is the owner's H1, word for word. */
+    id: "81", sku: "POC-RTC-4010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Rooftop Cafe Cabin, 40 × 10 ft, Built for Terraces",
+    feedTitle: "Rooftop Cafe Cabin, 40 × 10 ft | Built for Terraces, Seats 18",
+    size: "40 × 10 ft (400 sq ft)",
+    material: "Mild-steel frame with 50 mm insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Hotel and office terraces",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); a qualified structural engineer approves the terrace before manufacturing, and transportation, crane lifting, rooftop placement and site-specific installation are quoted separately for the building.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));
