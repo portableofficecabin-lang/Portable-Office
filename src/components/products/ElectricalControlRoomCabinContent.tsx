@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
 import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
+import { ONE_PER_ORDER_TERMS, isSingleUnitOfferSku } from "@/lib/pricing/singleUnitOffers";
 
 /**
  * Electrical Control Room Cabin, 20 × 10 ft (id 64, POC-ECR-2010): the owner's page copy, 2026-12-19,
@@ -26,7 +27,7 @@ import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingF
  * ventilation is the one louvred vent. The trench question in the FAQs now asks whether a trench can be
  * added, with the copy's own answer, and the trench joins the copy's list of options.
  *
- * SOLD ONLINE (20 × 10 ft Merchant batch, owner brief 2026-12-23; enquiry-only before). The price is read
+ * SOLD ONLINE, one cabin per order (owner brief 2026-12-24; enquiry-only before). The price is read
  * from the commerce record (fixedPriceText: the buy box, cart, checkout, JSON-LD and feed figure), never
  * typed here, and only the GST-inclusive figure is published. The delivery paragraph states the shared
  * online buying terms (ONLINE_CABIN_BUYING_TERMS), so this page cannot promise other terms than checkout;
@@ -170,6 +171,7 @@ export const ElectricalControlRoomCabinContent = () => {
             <Emphasis text={DELIVERY} />
           </p>
           <p data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
+          {isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}
           <p>
             <Emphasis text={SITE_QUOTE} />
           </p>

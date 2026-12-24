@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { isPurchasable } from "@/data/productCommerce";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
-import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
+import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
  * Portable First Aid Room Cabin, 20 × 10 ft (id 67, POC-FAR-2010): the owner's page copy, 2026-12-19,
  * below the gallery.
  *
- * The introduction is the product description (beside the gallery), the price is also in the buy box
- * there (productCommerce.ts), and every row of the copy's specification table is in the page's
+ * The introduction is the product description (beside the gallery), the base price is also in the price
+ * box there (quoteOnlyPackagePrices.ts), and every row of the copy's specification table is in the page's
  * Specifications table (products.ts), which the page template renders above this component. This
  * component holds the rest of the owner's copy, in the owner's order: "Size and base price", "Layout and
  * included fit-out", "Where it fits", "Delivery and site quotation" with "Request a Site Quote", and the
@@ -25,13 +26,10 @@ import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingF
  * copy's own wording. One gallery note (productGalleryNotes) says what the pictures show that the
  * standard price leaves out: the split AC unit, the entrance steps and the medical supplies.
  *
- * SOLD ONLINE (20 × 10 ft Merchant batch, owner brief 2026-12-23; enquiry-only before). The price is read
- * from the commerce record (fixedPriceText: the buy box, cart, checkout, JSON-LD and feed figure), never
- * typed here, and only the GST-inclusive figure is published. The delivery paragraph states the shared
- * online buying terms (ONLINE_CABIN_BUYING_TERMS), so this page cannot promise other terms than checkout;
- * "Request a Site Quote" stays for layout changes and options. The copy's internal pricing note and its
- * gallery and publishing notes are instructions, not page copy. src/data/portableFirstAidRoomCabin.test.ts
- * guards it.
+ * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
+ * the cabin is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
+ * published. The copy's internal pricing note and its gallery and publishing notes are instructions, not
+ * page copy. src/data/portableFirstAidRoomCabin.test.ts guards it.
  */
 const ID = "67";
 const SKU = "POC-FAR-2010";
@@ -70,12 +68,11 @@ const WHERE_IT_FITS: readonly string[] = [
 ];
 
 /** "Delivery and site quotation": what the price covers (with the outdoor light above the entrance and the green
- *  cross on the door, both included: owner, 2026-12-23), the online buying terms, then the "Request a Site
- *  Quote" paragraph for layout changes and options. */
+ *  cross on the door, both included: owner, 2026-12-23), then the "Request a Site Quote" paragraph. */
 const DELIVERY =
-  "The price covers the fitted cabin, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, outdoor light above the entrance, green cross on the door, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional. Plinth work and external utility connections are not part of the price.";
+  "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, outdoor light above the entrance, green cross on the door, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional. Transport, crane placement, plinth work and external utility connections are quoted for your location.";
 const SITE_QUOTE =
-  "For a different layout or options, share your delivery PIN code, expected headcount, proposed cabin location and available utility connections. We’ll provide a layout showing the bed, basin and storage, along with a fittings list for your safety team.";
+  "Share your delivery PIN code, expected headcount, proposed cabin location and available utility connections. We’ll provide a layout showing the bed, basin and storage, along with a fittings list for your safety team. The indicative fabrication period is 3–4 weeks, subject to the agreed fit-out and production schedule.";
 
 /** The owner's FAQs, in order, word for word. */
 const FAQS: readonly { q: string; a: string }[] = [
@@ -106,17 +103,17 @@ const SUBHEADING = "text-lg font-semibold text-foreground mb-3";
 const STRONG = "font-semibold text-foreground";
 
 export const PortableFirstAidRoomCabinContent = () => {
-  const price = fixedPriceText(ID);
+  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID));
   return (
     <div className="space-y-16">
       <section id="size-and-base-price" aria-labelledby="size-and-base-price-heading">
         <h2 id="size-and-base-price-heading" className={HEADING}>
-          Size and price
+          Size and base price
         </h2>
         {/* The copy's one-row table, turned on its side so it never runs wider than a 320 px phone. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Portable First Aid Room Cabin’s size, standard layout and price</caption>
+            <caption className="sr-only">The Portable First Aid Room Cabin’s size, standard layout and base price</caption>
             <tbody>
               {SIZE_ROWS.map((row) => (
                 <tr key={row.label} className="border-b border-border">
@@ -126,12 +123,12 @@ export const PortableFirstAidRoomCabinContent = () => {
               ))}
               <tr>
                 <th scope="row" className="w-2/5 py-3 pr-3 align-top font-normal text-muted-foreground">
-                  Price incl. {GST_PERCENT_LABEL} GST
+                  Base price incl. {GST_PERCENT_LABEL} GST
                 </th>
                 <td className="py-3 pl-3 align-top" data-listed-price-line={SKU}>
                   {price ? (
                     <strong className="font-display text-xl sm:text-2xl font-bold text-foreground" data-listed-price={SKU}>
-                      {price}
+                      {packagePriceInclGst(price)}
                     </strong>
                   ) : (
                     <span className={STRONG}>Price on quotation</span>
@@ -173,7 +170,6 @@ export const PortableFirstAidRoomCabinContent = () => {
           Delivery and site quotation
         </h2>
         <p className="text-muted-foreground">{DELIVERY}</p>
-        <p className="mt-4 text-muted-foreground" data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
         <h3 className={`mt-8 ${SUBHEADING}`}>Request a Site Quote</h3>
         <p className="text-muted-foreground">{SITE_QUOTE}</p>
         <Link

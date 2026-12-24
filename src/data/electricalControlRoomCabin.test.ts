@@ -47,8 +47,8 @@ import {
  *     of the standard price.
  * Only the GST-inclusive price is published: the tax breakdown and the competitor benchmark stay internal.
  *
- * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23: the standard 20 × 10 ft cabins use
- * the site's existing PIN-zone freight): the display-only ₹3,50,460 became the commerce price, so the page,
+ * Sold online, one cabin per order, since the owner's brief of 2026-12-24 (the standard 20 × 10 ft cabins use
+ * the site's existing PIN-zone freight, owner 2026-12-23): the display-only ₹3,50,460 became the commerce price, so the page,
  * buy box, cart, checkout, Razorpay order, JSON-LD and feed carry the one figure, and the page states the
  * shared buying terms (dispatch window, transport by PIN zone, optional installation for unloading).
  */

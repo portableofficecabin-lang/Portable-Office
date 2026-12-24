@@ -4067,7 +4067,7 @@ export const products: Product[] = [
       "This 20 × 10 ft fitted first aid room gives site teams a dedicated space to assess an injury, provide first aid and record the incident. It includes an examination bed with provision for a privacy curtain, a stainless-steel dressing trolley, a hand-wash basin and an attendant’s desk with a visitor chair. The cabin arrives with internal plumbing and wiring ready for connection to site services.",
     // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
-      "A 20 × 10 ft portable first aid room with an examination bed, a hand-wash basin, a lockable medicine cabinet and an attendant’s desk.",
+      "A 20 × 10 ft portable first aid room with an examination bed, a hand-wash basin, a lockable medicine cabinet and an attendant’s desk. Supplied on enquiry.",
     // The copy's size table and specification table, row for row, matched to the pictures. No price.
     // "Dimensions" in the first label: the page's "Size:" line shows the first row whose label names
     // dimensions, size or floor area (ProductDetailServer sizeSpec).
@@ -4163,7 +4163,7 @@ export const products: Product[] = [
       "This 20 × 10 ft fitted salon cabin brings two styling stations, a shampoo area and a reception counter into one unit. The glazed front brings daylight into the salon and makes the styling area visible from the approach. The cabin comes with internal wiring and plumbing for connection to your site services.",
     // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
-      "A 20 × 10 ft portable salon cabin with two styling stations, a shampoo basin, a reception counter and a glazed front.",
+      "A 20 × 10 ft portable salon cabin with two styling stations, a shampoo basin, a reception counter and a glazed front. Supplied on enquiry.",
     // The copy's size table and specification table, row for row. No price. "Dimensions" in the first label:
     // the page's "Size:" line shows the first row whose label names dimensions, size or floor area
     // (ProductDetailServer sizeSpec).
@@ -4386,10 +4386,11 @@ export const products: Product[] = [
      * ELECTRICAL CONTROL ROOM CABIN (owner's page copy and images, 2026-12-19). A 20 × 10 ft (200 sq ft)
      * prefabricated panel room for LT panels, motor control centres (MCCs) and distribution boards: a
      * window-free panel wall, an outward-opening 5 × 7 ft double equipment-entry door with a sliding
-     * window beside it, an operating aisle and one high-level louvred vent. ENQUIRY-ONLY:
-     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
-     * Merchant feed item). The owner's copy shows ONE GST-inclusive base price as page content only
-     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy also specified a second door and an
+     * window beside it, an operating aisle and one high-level louvred vent. SOLD ONLINE, one cabin per
+     * order (owner brief 2026-12-24; enquiry-only before): productCommerce.ts has kind "product" and
+     * priceConfirmed true (Available to Order, Add to Cart, Buy Now, a JSON-LD offer and a Merchant feed
+     * item at the owner's GST-inclusive price, the figure the page showed while enquiry-only); no price is
+     * stored here. The copy also specified a second door and an
      * operator's area at one end, a covered floor cable trench with an aisle mat, and two exhaust fans
      * with two low-level inlets; the owner chose to match the pictures instead (2026-12-19), so the
      * standard build has none of them (the trench is listed as an option, with the copy's own FAQ answer).
