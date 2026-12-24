@@ -1659,7 +1659,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: "Confirmed in your written quotation",
     googleProductCategory: CAT_CONSTRUCTION,
     productType: "Portable Cabins",
-    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); the floral display chiller, air-conditioning unit, flowers, plants and stock, flower buckets and decorative accessories, POS machine and computer, custom signage lettering, civil foundation work and external utility connections are not included, and transportation, unloading and positioning are confirmed according to the delivery PIN code.",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); the floral display chiller, air-conditioning unit, flowers, plants and stock, flower buckets and decorative accessories, POS machine and computer, custom signage lettering, civil foundation work and external utility connections are not included, the outdoor display shelf and rolling shutter are optional and quoted separately, and transportation, unloading and positioning are confirmed according to the delivery PIN code.",
   },
 ];
 

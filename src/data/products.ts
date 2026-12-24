@@ -4576,7 +4576,8 @@ export const products: Product[] = [
      * "Order and Delivery Process" (an enquiry, then a quotation confirming the price, transport and delivery
      * schedule) is a quotation route, not an online sale.
      * The text is the owner's copy, word for word, with the owner's corrections of 2026-12-24 matching the
-     * four views: a fixed front canopy, and no rolling shutter or outdoor display shelf in the standard package.
+     * four views: a fixed front canopy, and no rolling shutter or outdoor display shelf in the standard package
+     * (both optional, quoted separately, on the page's "Not Included in the Price" list).
      * Specification labels are in Title Case like every other
      * page, and the copy's "External dimensions" row comes first, so the page's "Size:" line reads 10 × 10 ft
      * (ProductDetailServer sizeSpec). The four views are the copy's "Image File Names and Alt Text", in its

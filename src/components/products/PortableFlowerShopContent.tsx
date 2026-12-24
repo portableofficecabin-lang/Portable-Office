@@ -20,8 +20,9 @@ import { formatINR, GST_PERCENT_LABEL, gstAmount } from "@/lib/pricing/gst";
  *
  * OWNER'S CORRECTIONS, 2026-12-24, matching the specification to the four views: the fold-out awning is a
  * fixed front canopy (its projection as per the approved drawing, with no opening mechanism or folded
- * position); the outdoor display shelf and the rolling shutter are not part of the standard package; the two
- * rear louvre ventilators stay. The manufacturing step names no period (the schedules are confirmed in the
+ * position); the outdoor display shelf and the rolling shutter are not part of the standard package and are
+ * listed under "Not Included in the Price" as optional, quoted separately (the owner's final decisions); the
+ * two rear louvre ventilators stay. The manufacturing step names no period (the schedules are confirmed in the
  * written quotation), and transportation, unloading and positioning charges are confirmed for the delivery
  * PIN code. The price is unchanged.
  *
@@ -164,7 +165,10 @@ const INCLUDED: readonly string[] = [
   "Exterior and interior finishing.",
 ];
 
-/** "Not Included in the Price", as written; its last line names positioning (owner, 2026-12-24). */
+/**
+ * "Not Included in the Price", as written; its last line names positioning, and the outdoor display shelf and
+ * the rolling shutter are listed as optional, quoted separately (owner's final decisions, 2026-12-24).
+ */
 const NOT_INCLUDED: readonly string[] = [
   "Floral display chiller.",
   "Air-conditioning unit.",
@@ -172,6 +176,8 @@ const NOT_INCLUDED: readonly string[] = [
   "Flower buckets and decorative accessories.",
   "POS machine and computer.",
   "Custom signage lettering.",
+  "Outdoor display shelf (optional, quoted separately).",
+  "Rolling shutter (optional, quoted separately).",
   "Civil foundation work.",
   "External utility connections.",
   "Transportation, unloading and positioning.",

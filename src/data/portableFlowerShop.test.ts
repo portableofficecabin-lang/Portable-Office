@@ -563,15 +563,17 @@ describe("Portable Flower Shop: the owner's copy", () => {
     const c = getCommerce(ID)!;
     const html = renderToStaticMarkup(React.createElement(PortableFlowerShopContent));
     // Everything the page and its records say about the unit: catalogue text, SEO, commerce, the price box
-    // record, the gallery note and the rendered section copy.
+    // record, the gallery note and the rendered section copy. The two optional items' own lines in "Not
+    // Included in the Price" (and the commerce note that repeats them) are checked separately below.
+    const OPTIONAL = ["Outdoor display shelf (optional, quoted separately).", "Rolling shutter (optional, quoted separately)."];
     const said = [
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       JSON.stringify(getProductSEO(ID, product.name)),
-      JSON.stringify({ size: c.size, material: c.material, bestFor: c.bestFor, note: c.note }),
+      JSON.stringify({ size: c.size, material: c.material, bestFor: c.bestFor }),
       JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
       getProductGalleryNote(SLUG) ?? "",
       GALLERY.map((src) => getImageAltText(src)).join(" "),
-      html,
+      OPTIONAL.reduce((h, line) => h.split(line).join(" "), html),
     ].join(" ");
     // The canopy is fixed: no fold-out awning, no opening mechanism, no folded position.
     expect(said).not.toMatch(/awning|fold-out|gas[- ]strut|folded position/i);
@@ -580,10 +582,17 @@ describe("Portable Flower Shop: the owner's copy", () => {
     expect(FLOWER_SHOP_CONSTRUCTION.find((p) => p.part === "Front Canopy")?.points).toEqual(["Galvanised steel canopy framework.", "Metal sheet canopy cover."]);
     expect(FLOWER_SHOP_INCLUDED).toContain("Fixed front canopy.");
     expect(product.features).toContain("Fixed front canopy.");
-    // Not part of the standard package: the outdoor display shelf and the rolling shutter. They are not added
-    // to "Not Included in the Price" either; the owner decided only that they come off the inclusions.
+    // Not part of the standard package: the outdoor display shelf and the rolling shutter. The owner's final
+    // decision (2026-12-24): both are optional and quoted separately, so each appears once, as its own line in
+    // "Not Included in the Price", and nowhere else on the page or in the records (no spec row, feature,
+    // inclusion, layout or construction line, and no figure).
     expect(said).not.toMatch(/rolling shutter|security shutter|\bshutter\b|outdoor display|outdoor (flower )?shelf/i);
-    expect(FLOWER_SHOP_NOT_INCLUDED.join(" ")).not.toMatch(/shutter|outdoor/i);
+    for (const line of OPTIONAL) {
+      expect({ line, listed: FLOWER_SHOP_NOT_INCLUDED.filter((x) => x === line).length }).toEqual({ line, listed: 1 });
+      expect({ line, rendered: html.split(line).length - 1 }).toEqual({ line, rendered: 1 });
+    }
+    expect(FLOWER_SHOP_NOT_INCLUDED.filter((x) => /shutter|outdoor/i.test(x))).toEqual(OPTIONAL);
+    expect(c.note).toContain("the outdoor display shelf and rolling shutter are optional and quoted separately");
     // Kept, as the copy wrote them: the two high-level rear louvre ventilators (the note says they are not shown).
     expect(spec("Ventilation")).toBe("Two louvres and exhaust fan point");
     expect(FLOWER_SHOP_CONSTRUCTION.find((p) => p.part === "Ventilation")?.points[0]).toBe("Two high-level rear louvre ventilators.");
@@ -622,6 +631,8 @@ describe("Portable Flower Shop: the owner's copy", () => {
       "Flower buckets and decorative accessories.",
       "POS machine and computer.",
       "Custom signage lettering.",
+      "Outdoor display shelf (optional, quoted separately).",
+      "Rolling shutter (optional, quoted separately).",
       "Civil foundation work.",
       "External utility connections.",
       "Transportation, unloading and positioning.",
