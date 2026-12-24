@@ -1637,6 +1637,29 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-23). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); furniture, split AC units, blinds and the washroom option are priced separately, and transport, unloading and placement are quoted for the delivery PIN code.",
   },
+  {
+    /* CONTAINER COFFEE SHOP, 20 × 10 ft (owner's page copy, 2026-12-24) — ENQUIRY-ONLY, with the copy's
+     * "Request a Quote" and excluded from the Merchant feed (kind "custom", priceConfirmed false, basePrice 0).
+     * Those make isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant
+     * feed item. "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window
+     * and the shipping-terms modal) and the sheet-steel grade row: the price is ex-works, transportation,
+     * unloading and positioning are quoted for the delivery location, and the copy confirms manufacturing and
+     * dispatch schedules at the time of order. basePrice is 0 so no figure here can ever be charged. The copy
+     * shows ONE GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts). feedTitle is the
+     * page <title> (this SKU is never fed) and must stay byte-identical to productSEO "77".title; no brand
+     * suffix, within the 65 characters the site inventory allows. h1Title is the owner's H1, word for word. */
+    id: "77", sku: "POC-CCS-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Container Coffee Shop – 20 × 10 ft",
+    feedTitle: "Container Coffee Shop – 20 × 10 ft | Takeaway Hatch & Seating",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame, 50 mm insulated sandwich panels and corrugated steel exterior",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Coffee and takeaway outlets",
+    deliveryDays: "Confirmed at the time of order",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); the espresso machine, grinder, refrigerator, freezer, commercial cooking appliances, AC unit, exhaust fan, signage lettering, civil foundation and external utility connections are not included, and transportation, unloading and positioning are quoted for the delivery location.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));

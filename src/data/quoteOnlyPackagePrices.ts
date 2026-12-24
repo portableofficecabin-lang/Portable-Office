@@ -480,6 +480,22 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transport, unloading and placement are quoted for your delivery PIN code. Furniture, split AC units, blinds and the washroom option are priced separately.",
   },
+  /*
+   * Container Coffee Shop, 20 × 10 ft (id 77). Owner's page copy, 2026-12-24: one 20 × 10 ft coffee shop with a
+   * service counter, an espresso bench, a takeaway serving hatch and seating for up to eight, enquiry-only with
+   * the copy's "Request a Quote" and never fed. The copy gives the price: ₹4,22,440 inclusive of 18% GST,
+   * ex-works. `covers` names the ex-works standard model and `quotedSeparately` is the copy's "Pricing and
+   * Delivery" sentence, word for word. Only the GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹4,22,440 including 18% GST exactly.
+   */
+  "POC-CCS-2010": {
+    label: "Ex-works price",
+    basePrice: 358_000,
+    covers: "Ex-works price for the standard 20 × 10 ft Container Coffee Shop.",
+    quotedSeparately:
+      "Transportation, unloading, positioning and any additional customisation will be quoted separately based on the delivery location and site requirements.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
