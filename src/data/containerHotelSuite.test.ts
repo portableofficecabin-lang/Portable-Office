@@ -28,7 +28,7 @@ import { portableCabinRangeModels } from "./portableCabinRange";
 import { RELATED_RAIL_EXCLUSIONS, relatedRailExclusionsFor } from "./relatedRailExclusions";
 import { PINNED_RELATED_RAILS, pinnedRelatedProducts } from "./merchantRelatedRails";
 import { CATEGORY_LINKS, resolveCategoryLanding } from "./categoryLandings";
-import { enquiryCardPrice } from "./enquiryCardPrices";
+import { ENQUIRY_CARD_PRICE_NOTE, enquiryCardPrice, enquiryCardPriceNote } from "./enquiryCardPrices";
 import { gstAmount, sellPrice } from "@/lib/pricing/gst";
 import { categoryServiceLinks } from "@/lib/site-navigation";
 import { ProductKeySpecs } from "@/components/products/ProductKeySpecs";
@@ -146,8 +146,13 @@ describe("Container Hotel Suite (POC-CHS-4012): an enquiry-only listing", () => 
     // No legacy catalogue price either: the figures on the page come from quoteOnlyPackagePrices.ts.
     expect(product.price).toBeUndefined();
     expect(product.priceLabel).toBeUndefined();
-    // No card price on the Prefab Homes listing: the card says "Request a quote" (owner, 2026-12-24).
-    expect(enquiryCardPrice(ID)).toBeUndefined();
+    // Catalogue card (owner, 2026-12-24: show the approved GST-inclusive price on applicable catalogue listings). The
+    // generic rule in enquiryCardPrices.ts (catalogue card prices session) reads this page's own price record, so this
+    // listing adds nothing there. Until that rule is on main the card has no figure ("Request a quote"); once it is,
+    // the card shows this record's GST-inclusive figure and nothing else, and it is still not a buy path.
+    const card = enquiryCardPrice(ID);
+    expect({ card, known: card === undefined || card === "₹9,38,100" }).toEqual({ card, known: true });
+    if (card !== undefined) expect(enquiryCardPriceNote(ID)).toBe(ENQUIRY_CARD_PRICE_NOTE);
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(SKU);
     expect(xml).not.toContain(SLUG);
@@ -966,6 +971,10 @@ describe("Container Hotel Suite: Prefab Homes (owner, 2026-12-24)", () => {
     const row = landing.models.find((m) => m.id === ID)!;
     expect(row).toBeDefined();
     expect({ name: row.name, price: row.priceLabel, size: row.size }).toEqual({ name: NAME, price: undefined, size: "40 × 12 ft (480 sq ft)" });
+    // With the catalogue card-price rule on main, the row also shows the record's figure, marked as on enquiry; before
+    // it, nothing. Never another figure, and never an online price (priceLabel stays undefined).
+    const enquiry = (row as { enquiryPriceLabel?: string }).enquiryPriceLabel;
+    expect({ enquiry, known: enquiry === undefined || enquiry === "₹9,38,100" }).toEqual({ enquiry, known: true });
     const lastPriced = landing.models.map((m) => m.priceLabel !== undefined).lastIndexOf(true);
     expect(landing.models.indexOf(row)).toBeGreaterThan(lastPriced);
   });
