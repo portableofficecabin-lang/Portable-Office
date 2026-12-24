@@ -9,7 +9,7 @@ import { feedExclusionFor } from "./merchantFeedPolicy";
 import { getProductSEO } from "./productSEO";
 import { shownInclusionGroupsFor } from "./productInclusions";
 import { bangaloreContainerRows } from "./bangaloreContainerPrices";
-import { enquiryCardPrice } from "./enquiryCardPrices";
+import { categoryTableEnquiryPrice, enquiryCardPrice, enquiryCardPriceNote } from "./enquiryCardPrices";
 import {
   PACKAGE_PRICE_INCL_GST_SHORT,
   packagePriceGstBreakdown,
@@ -42,6 +42,10 @@ import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
  * quotation." (the delivery note already covers dispatch, transport and unloading), and the main image shows
  * a "Featured" and an "Available to Order" badge, styled and positioned like the Executive Cabin's. The
  * badges are display text only: still enquiry-only, no offer, and the stock flag is unchanged.
+ *
+ * Owner brief, later on 2026-12-22: "Show ₹1,65,200 incl. GST on its listing card in grid and list views.
+ * Keep Call and WhatsApp and preserve its enquiry-only status." The card shows the price box's figure with
+ * "Incl. GST" under it (enquiryCardPrices.ts); the category comparison table is not part of the brief.
  */
 const ID = "29";
 const SKU = "POC-SC-KRMG";
@@ -208,8 +212,15 @@ describe("Used 20 ft As-Is container (POC-SC-KRMG) is enquiry-only", () => {
     expect(c.priceConfirmed === true && c.basePrice !== shown.basePrice).toBe(false);
   });
 
-  it("changes only this page: the listing card still shows no price", () => {
-    expect(enquiryCardPrice(ID)).toBeUndefined();
+  it("shows ₹1,65,200 incl. GST on its listing card, the figure of its price box, and keeps the table row", () => {
+    // ProductCard.tsx draws the card in both the grid and the list view of the products pages; for a SKU that
+    // is not purchasable it keeps WhatsApp and Call and shows no Buy Now or Add to Cart (enquiryCardPrices.test.ts).
+    expect(enquiryCardPrice(ID)).toBe(SHOWN.inclGst);
+    expect(enquiryCardPrice(ID)).toBe(packagePriceInclGst(quoteOnlyPackagePrice(SKU, false)!));
+    expect(enquiryCardPriceNote(ID)).toBe("Incl. GST");
+    expect(isPurchasable(ID)).toBe(false);
+    // Not part of the brief: its row in the category comparison table still says "Price on request".
+    expect(categoryTableEnquiryPrice(ID)).toBeUndefined();
   });
 
   it("offers no online sale in the listing, the page copy, the meta description or a What's-included section", () => {
