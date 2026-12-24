@@ -221,15 +221,18 @@ describe("Portable Ice Cream Parlour (POC-ICP-2010): an enquiry-only listing", (
       "Ice cream, gelato and frozen dessert businesses at resorts, parks, tourist destinations, petrol stations, highway premises, shopping complexes and residential townships",
     );
     expect(spec("Transportation")).toBe("Suitable flatbed truck, subject to route requirements");
-    // The copy's one manufacturing estimate is in its "Order and Delivery Process", after drawing approval;
-    // no SEO, commerce or price text repeats it.
-    expect(ownSource.match(/working days/g)).toHaveLength(1);
+    // Owner, 2026-12-24: manufacturing and dispatch wording stays quotation-based, with no unconfirmed delivery
+    // commitment. The copy's "15–20 working days" estimate became the live Flower Shop page's quotation
+    // sentence, and no page, SEO, commerce or price text names a day window.
     expect(ICE_CREAM_PARLOUR_ORDER_PROCESS[3]).toEqual({
       step: "Factory manufacturing:",
-      text: "Estimated manufacturing period is 15–20 working days following advance payment and drawing approval.",
+      text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
     });
+    const noDayWindow = /working days?|\d+\s?[–-]\s?\d+\s?(?:working\s)?(?:days|weeks)|within \d+ (?:days|weeks)/i;
+    expect(ownSource).not.toMatch(noDayWindow);
+    expect(render()).not.toMatch(noDayWindow);
     const records = JSON.stringify({ seo: getProductSEO(ID, product.name), c, price: quoteOnlyPackagePrice(SKU, false), p: product });
-    expect(records).not.toMatch(/working days?|\d+\s?[–-]\s?\d+\s?days/i);
+    expect(records).not.toMatch(noDayWindow);
   });
 
   it("states no certification, warranty, lifespan, free delivery or same-day promise, and names no other business or dispatch place", () => {
@@ -684,7 +687,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       },
       {
         step: "Factory manufacturing:",
-        text: "Estimated manufacturing period is 15–20 working days following advance payment and drawing approval.",
+        text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
       },
       { step: "Transportation and placement:", text: "The completed unit is transported and positioned on the prepared foundation." },
       {

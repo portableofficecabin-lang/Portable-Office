@@ -282,7 +282,12 @@ const BENEFITS: readonly { heading: string; text: string }[] = [
   },
 ];
 
-/** "Order and Delivery Process": each step's bold lead and its text, as written. */
+/**
+ * "Order and Delivery Process": each step's bold lead and its text, as written, but for the manufacturing
+ * step. The owner, 2026-12-24: "Keep manufacturing and dispatch wording quotation-based, without unconfirmed
+ * delivery commitments". So the copy's "15–20 working days" estimate is replaced by the quotation-based
+ * sentence the live Portable Flower Shop page uses.
+ */
 const ORDER_PROCESS: readonly { step: string; text: string }[] = [
   { step: "Submit your enquiry:", text: "Share your delivery PIN code, site photographs and proposed equipment requirements." },
   {
@@ -295,7 +300,7 @@ const ORDER_PROCESS: readonly { step: string; text: string }[] = [
   },
   {
     step: "Factory manufacturing:",
-    text: "Estimated manufacturing period is 15–20 working days following advance payment and drawing approval.",
+    text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
   },
   { step: "Transportation and placement:", text: "The completed unit is transported and positioned on the prepared foundation." },
   {
