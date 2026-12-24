@@ -13,7 +13,7 @@ const APPROVED = [{ name: "auto-update-approved" }];
 const pr = (over = {}) => ({ number: 1, state: "open", draft: false, labels: APPROVED, head: { ref: "content/new-page", sha: "a".repeat(40), repo: REPO }, base: { ref: "main", repo: REPO }, ...over });
 const between = (text, from, to) => text.slice(text.indexOf(from), to ? text.indexOf(to, text.indexOf(from) + from.length) : undefined);
 
-test("only open, non-draft content/... PRs into main from this repository, labelled auto-update-approved", () => {
+test("only open content/... PRs into main from this repository, labelled auto-update-approved", () => {
   assert.equal(R.APPROVAL_LABEL, "auto-update-approved");
   assert.equal(R.skipReason(pr()), null);
   assert.equal(R.skipReason(pr({ labels: [] })), "not labelled auto-update-approved");
@@ -21,13 +21,38 @@ test("only open, non-draft content/... PRs into main from this repository, label
   assert.equal(R.skipReason(pr({ labels: ["auto-update-approved"] })), null); // label names as plain strings too
   assert.match(R.skipReason(pr({ head: { ref: "feat/city-x", sha: "a", repo: REPO } })), /not a product-content branch/);
   assert.match(R.skipReason(pr({ head: { ref: "ci/auto-update-page-branches", sha: "a", repo: REPO } })), /not a product-content branch/);
-  assert.equal(R.skipReason(pr({ draft: true })), "draft");
   assert.match(R.skipReason(pr({ head: { ref: "content/x", sha: "a", repo: { full_name: "someone/fork" } } })), /fork/);
   assert.match(R.skipReason(pr({ head: { ref: "main", sha: "a", repo: REPO } })), /main itself/);
   assert.match(R.skipReason(pr({ base: { ref: "release", repo: REPO } })), /targets release/);
   assert.equal(R.skipReason(pr({ state: "closed" })), "the PR is closed");
   assert.equal(R.skipReason(pr({ number: 7 }), { onlyPr: 8 }), "not the requested PR");
   assert.equal(R.skipReason(pr({ number: 8 }), { onlyPr: 8 }), null);
+});
+
+test("a DRAFT PR is updated exactly when a ready one would be: only while it carries auto-update-approved", () => {
+  // The approval queue keeps approved pages as drafts; without this every queue merge left every
+  // waiting draft conflicting until its own session merged main by hand.
+  assert.equal(R.skipReason(pr({ draft: true })), null);
+  assert.equal(R.skipReason(pr({ draft: true, labels: ["auto-update-approved"] })), null);
+  assert.equal(R.skipReason(pr({ number: 8, draft: true }), { onlyPr: 8 }), null); // "Run workflow" for that draft
+  // Unlabelled drafts (every queued draft today) stay untouched, and the run summary says why.
+  assert.equal(R.skipReason(pr({ draft: true, labels: [] })), "draft, not labelled auto-update-approved");
+  assert.equal(R.skipReason(pr({ draft: true, labels: [{ name: "content" }] })), "draft, not labelled auto-update-approved");
+  // Every other rule still applies to a draft, in the same order as for a ready PR.
+  assert.match(R.skipReason(pr({ draft: true, head: { ref: "feat/city-x", sha: "a", repo: REPO } })), /not a product-content branch/);
+  assert.match(R.skipReason(pr({ draft: true, head: { ref: "content/x", sha: "a", repo: { full_name: "someone/fork" } } })), /fork/);
+  assert.match(R.skipReason(pr({ draft: true, base: { ref: "release", repo: REPO } })), /targets release/);
+  assert.equal(R.skipReason(pr({ draft: true, state: "closed" })), "the PR is closed");
+  assert.equal(R.skipReason(pr({ draft: true, labels: [...APPROVED, { name: "no-auto-update" }] })), "labelled no-auto-update (overrides every other setting)");
+  // Draft or not makes no other difference: the same PR gives the same answer either way.
+  for (const over of [{}, { labels: [] }, { state: "closed" }, { head: { ref: "feat/x", sha: "a", repo: REPO } }]) {
+    const ready = R.skipReason(pr({ ...over, draft: false }));
+    const draft = R.skipReason(pr({ ...over, draft: true }));
+    assert.equal(draft === null, ready === null, JSON.stringify(over));
+  }
+  // Updating a draft is only a push of the verified merge: the script never reads or changes a PR's
+  // draft state (no "ready for review"); "never merges or approves" is pinned further down.
+  assert.doesNotMatch(read("./update-page-branches.mjs"), /draft|ready_for_review|ReadyForReview/i);
 });
 
 test("the no-auto-update label overrides every other setting: approval label, manual run for that PR, anything", () => {
