@@ -608,8 +608,17 @@ describe("Container Coffee Shop: related rails", () => {
     }
   });
 
-  it("gains a place only on the Portable Glass Office Cabin's rail, and is a hand-picked cross-sell nowhere", () => {
-    expect(withoutCoffeeShop.filter((p) => railOf(p.id).includes(ID)).map((p) => p.id)).toEqual(["76"]);
+  it("gains a place only on rails that are neither fed nor pinned, and is a hand-picked cross-sell nowhere", () => {
+    // On main 1c649b69 that is the Portable Glass Office Cabin (76) alone. Pages appended to Portable Cabins on
+    // other branches (ids 78, 79) may sit between it and the coffee shop once merged and gain the tile too, so the
+    // rule checked is the one that must always hold: no Merchant feed page and no pinned page.
+    const gained = withoutCoffeeShop.filter((p) => railOf(p.id).includes(ID)).map((p) => p.id);
+    expect(gained.length).toBeGreaterThan(0);
+    const fed = new Set(feedEligible().map((c) => c.id));
+    for (const id of gained) {
+      expect({ id, fed: fed.has(id), pinned: id in PINNED_RELATED_RAILS }).toEqual({ id, fed: false, pinned: false });
+      expect({ id, category: getProductById(id)?.categorySlug }).toEqual({ id, category: "portable-cabins" });
+    }
     expect(Object.values(CATEGORY_LINKS).filter((c) => c.crossSellProductIds.includes(ID))).toEqual([]);
   });
 });
