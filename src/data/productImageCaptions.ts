@@ -681,6 +681,21 @@ export const productImageAltText: Record<string, string> = {
     "Portable glass office cabin seen from above, with its profile-sheet roof and glazed front",
   "portable-glass-office-cabin-back.webp":
     "Rear of a portable glass office cabin with a solid insulated wall and two sliding windows",
+  // Portable Restaurant Cabin (id 78, POC-PRC-4012): the gallery, in the order the owner chose ("2, 1, 3,
+  // 4", 2026-12-24). No visible label or caption (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The copy lists no alt texts, so each alt
+  // names only what its view shows, never a photograph. The dining view shows more tables than the
+  // standard six, two wall-mounted split AC units and no kitchen, and the outside views show sign lettering:
+  // what the standard package includes is said once, in the gallery note (productGalleryNotes), not in
+  // these alts (owner, 2026-12-24: "Copy + one note").
+  "portable-restaurant-cabin-front-corner.webp":
+    "40 × 12 ft portable restaurant cabin with panoramic glass windows and double glass entrance doors in a wood-finish surround under an entrance canopy",
+  "portable-restaurant-cabin-front.webp":
+    "Front of the portable restaurant cabin straight on, with three panoramic window bays and the double glass entrance doors",
+  "portable-restaurant-cabin-interior.webp":
+    "Dining area inside the portable restaurant cabin, with wooden tables and chairs, wood-finish flooring, recessed ceiling lights and panoramic windows along one wall",
+  "portable-restaurant-cabin-rear.webp":
+    "Rear wall of the portable restaurant cabin in corrugated steel cladding, with three sliding windows",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -1066,6 +1081,13 @@ export const productGalleryNotes: Record<string, string> = {
   // image label.
   "portable-glass-office-cabin":
     "The furniture, wall screen, lamps and plants shown are not part of the standard price. The pantry in the entrance lobby is not in view.",
+  // Portable Restaurant Cabin (id 78): the dining view shows more tables than the standard six, two
+  // wall-mounted split AC units and no kitchen, and the outside views show sign lettering; the copy seats
+  // 24 at six tables, has a separate 12 × 12 ft kitchen, and leaves AC units and custom signage lettering
+  // out of the price. Owner, 2026-12-24 ("Copy + one note"): this note, word for word, a what-is-included
+  // fact, not an image label.
+  "portable-restaurant-cabin":
+    "The standard package seats 24 at six tables and includes a separate 12 × 12 ft kitchen. Split AC units and sign lettering are not included.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1184,6 +1206,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "electrical-control-room-cabin": "contain",
   // The owner's four views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-glass-office-cabin": "contain",
+  // The owner's four views are 16:9 and about 3:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-restaurant-cabin": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
