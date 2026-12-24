@@ -571,6 +571,17 @@ export const productImageAltText: Record<string, string> = {
     "Front of the ticket counter cabin straight on, with the sliding service window, the canopy above it and the stainless-steel ledge below",
   "portable-ticket-counter-cabin-back.webp":
     "Plain back wall of the ticket counter cabin in a green steel frame, standing on steel feet",
+  // Portable ATM Cabin, 8 × 8 ft (id 80, POC-ATM-0808): the gallery, the front three-quarter view first, then
+  // the front and the back. No visible label or caption (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only what its view shows,
+  // never a photograph. What the standard package leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "portable-atm-cabin-front-corner.webp":
+    "8 × 8 ft portable ATM cabin with a dark grey steel frame, white corrugated side walls, a toughened glass front and entrance door, and a blue signage band",
+  "portable-atm-cabin-front.webp":
+    "Front of the portable ATM cabin: a fixed toughened glass panel and a glass entrance door with a long pull handle, under the blue signage band",
+  "portable-atm-cabin-back.webp":
+    "Rear of the portable ATM cabin: a plain white corrugated wall in a dark grey steel frame, with the blue band along the top",
   // Portable First Aid Room Cabin (id 67, POC-FAR-2010): the owner's four views in the order the owner
   // chose (2026-12-19, "All 4: order 2, 3, 4, 1"). The front corner carries the copy's exterior alt, word
   // for word; the interior carries the copy's treatment-area and hand-wash alts as one, with the dressing
@@ -1030,6 +1041,12 @@ export const productGalleryNotes: Record<string, string> = {
   // pictures"): this one sentence, a what-is-included fact, not an image label.
   "portable-ticket-counter-cabin":
     "The computer, receipt printer and cash box shown are not part of the standard cabin price.",
+  // Portable ATM Cabin (id 80): the views show an ATM machine, which the copy lists under "Items Not
+  // Included", and signage lettering, which the standard package does not include (its bank-specific
+  // branding and signage graphics are a listed exclusion); the rolling grille shutter it does include is not
+  // in view: one note of what-is-included facts, not an image label.
+  "portable-atm-cabin":
+    "The ATM machine and the signage lettering shown are not part of the standard package. The rolling grille shutter is not in view.",
   // Portable First Aid Room Cabin (id 67): the views show a split AC unit (indoor and outdoor), entrance
   // steps, and medicines and supplies in the cabinet and on the trolley. The copy lists the split AC as
   // optional, does not mention steps, and leaves medicines and consumables to the customer. Owner,

@@ -34,6 +34,9 @@ const MAINTENANCE_WORKSHOP_PRICE = quoteOnlyPackagePrice("POC-PMW-4012", false);
 /** The Portable Ticket Counter Cabin's display-only base price (id 70, enquiry-only), for its meta description below. */
 const TICKET_COUNTER_PRICE = quoteOnlyPackagePrice("POC-TCC-1008", false);
 
+/** The Portable ATM Cabin's display-only standard package price (id 80, enquiry-only), for its meta description below. */
+const ATM_CABIN_PRICE = quoteOnlyPackagePrice("POC-ATM-0808", false);
+
 /** The Portable First Aid Room Cabin's display-only base price (id 67, enquiry-only), for its meta description below. */
 const FIRST_AID_ROOM_PRICE = quoteOnlyPackagePrice("POC-FAR-2010", false);
 
@@ -745,6 +748,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "10 × 8 ft portable ticket counter cabin with a wide service window, billing counter, lockable cash drawer and night shutter." +
       (TICKET_COUNTER_PRICE ? ` ${packagePriceInclGst(TICKET_COUNTER_PRICE)} incl. GST.` : ""),
     keywords: "portable ticket counter cabin, ticket booth, billing counter cabin, parking ticket cabin, ticket counter cabin 10 x 8 ft, prefab ticket counter cabin, ticket counter cabin with service window, portable billing counter cabin",
+  },
+  /* Portable ATM Cabin, 8 × 8 ft (id 80) — enquiry-only (owner's page copy, 2026-12-24). `title` and `h1`
+   * are the owner's H1, word for word: it fits the 65 characters the site inventory allows. The copy has no
+   * meta title, description or keywords, so the description is drawn from the copy's overview and
+   * features; its price is read from the same record as the price box (quoteOnlyPackagePrices.ts), so they
+   * can never differ, and the SKU is never fed and has no JSON-LD Offer. Every keyword names an ATM cabin,
+   * a term no other product page targets, and none uses a term another page owns (the security, guard and
+   * ticket counter cabins, the kiosk and shop cabins, the camera monitoring room and the broad portable
+   * cabin terms; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to
+   * productCommerce "80".feedTitle, which is what renders (no brand suffix). */
+  "80": {
+    title: "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
+    h1: "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
+    description:
+      "8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front, UPS space and split AC provision." +
+      (ATM_CABIN_PRICE ? ` ${packagePriceInclGst(ATM_CABIN_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "portable atm cabin, atm cabin, prefab atm cabin, atm cabin 8 x 8 ft, readymade atm cabin, atm room cabin, portable atm enclosure, atm cabin manufacturer india, atm cabin price, bank atm cabin",
   },
   /* Portable First Aid Room Cabin (id 67) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
    * are the owner's meta title and H1, word for word. `description` is the owner's meta description with

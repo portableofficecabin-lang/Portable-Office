@@ -62,6 +62,7 @@ const GROUP_BY_CATEGORY: Readonly<Record<string, RangeGroupId>> = {
 /** Portable-cabins products that are not offices (catalogue id → group). */
 const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "70": "shops", // Portable Ticket Counter Cabin (enquiry only; owner, 2026-12-19)
+  "80": "shops", // Portable ATM Cabin, 8 × 8 ft (enquiry only; owner's copy, 2026-12-24)
   "48": "shops", // Portable Shop Cabin — 10 ft × 10 ft
   "71": "shops", // Portable Mobile Repair Shop Cabin (enquiry only; owner, 2026-12-19)
   "47": "shops", // Container Cafe and Restaurant (quote only)

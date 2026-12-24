@@ -4565,6 +4565,97 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * PORTABLE ATM CABIN, 8 × 8 ft (owner's page copy and images, 2026-12-24). A 64 sq ft prefabricated ATM
+     * enclosure with a reinforced machine bay, a toughened glass front and entrance door, UPS cabinet space,
+     * CCTV wiring provisions, an illuminated signage band and a split AC provision. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The copy's ONE GST-inclusive standard package price is page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy's "Request a Quote" and its "Site
+     * Preparation and Installation" steps (pricing, transportation and dispatch timelines confirmed in
+     * writing) are a quotation route, not an online sale.
+     * The text is the owner's copy, word for word. Labels are in Title Case like every other page, and the
+     * copy's "External size" row is labelled "External Dimensions", so the page's "Size:" line reads
+     * 8 × 8 ft (ProductDetailServer sizeSpec). The three views (the front three-quarter view, the front and
+     * the back) show the glass front and entrance door, the signage band and the side and rear walls.
+     * Filed under Portable Cabins and moved to Shops in the portable cabin range (portableCabinRange.ts),
+     * beside the ticket counter cabin. Appended last, so every existing product keeps its position.
+     */
+    id: "80",
+    sku: "POC-ATM-0808",
+    name: "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
+    slug: "portable-atm-cabin",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's overview, word for word: the page's introduction beside the gallery.
+    description:
+      "Our 8 × 8 ft Portable ATM Cabin provides a compact, prefabricated enclosure designed for banks, ATM operators, commercial establishments and public facilities.\n\n" +
+      "The cabin features a reinforced ATM machine bay, toughened glass frontage, insulated walls and roof, anti-skid flooring, UPS cabinet space, CCTV wiring provisions and a provision for split air conditioning.\n\n" +
+      "Its compact footprint makes it suitable for petrol pump forecourts, commercial properties, hospitals, colleges, factories and residential communities.\n\n" +
+      "The cabin is supplied with the specified interior finishes and electrical fittings, ready for site placement and ATM equipment installation.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "An 8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front and entrance door, UPS cabinet space and split AC provision. Supplied on enquiry.",
+    // The owner's construction and technical specifications, row for row and word for word. "External
+    // Dimensions" is the copy's "External size": the page's "Size:" line shows the first row whose label
+    // names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). No price.
+    specifications: [
+      { label: "External Dimensions", value: "8 × 8 ft" },
+      { label: "Floor Area", value: "64 sq ft" },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Structural Frame", value: "Painted mild steel framework" },
+      { label: "Columns and Roof Members", value: "Proposed 50 × 50 mm steel sections" },
+      { label: "Wall Panels", value: "50 mm insulated sandwich panels" },
+      { label: "Roof Panels", value: "50 mm insulated sandwich panels" },
+      { label: "Front Elevation", value: "10 mm toughened glass" },
+      { label: "Entrance Door", value: "Toughened glass door with closer and push bar" },
+      { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
+      { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
+      { label: "Machine Load Capacity", value: "Proposed 1,200 kg, subject to approved design" },
+      { label: "Floor Structure", value: "Steel joists with 18 mm cement board" },
+      { label: "Floor Finish", value: "Anti-skid vinyl flooring" },
+      { label: "Door Threshold", value: "Proposed 50 mm threshold ramp" },
+      { label: "Lighting", value: "2 LED panel lights" },
+      { label: "Electrical Points", value: "2 × 16 A and 2 × 6 A" },
+      { label: "Distribution Board", value: "MCBs and earth leakage protection" },
+      { label: "UPS Space", value: "2 ft cabinet space with dedicated circuit" },
+      { label: "CCTV", value: "2 camera wiring provisions" },
+      { label: "Signage", value: "Illuminated front signage band" },
+      { label: "AC Provision", value: "Bracket, drain sleeve and power point" },
+      { label: "Front Shutter", value: "Lockable rolling grille shutter" },
+      { label: "Estimated Cabin Weight", value: "Approximately 1.2 tonnes" },
+      { label: "Transportation", value: "Proposed light commercial vehicle" },
+    ],
+    // The owner's key features, word for word and in order.
+    features: [
+      "Compact 64 sq ft prefabricated enclosure.",
+      "Reinforced floor section for ATM machine installation.",
+      "Toughened glass front and entrance door.",
+      "Insulated sandwich panel walls and roof.",
+      "Dedicated UPS cabinet space.",
+      "Two CCTV wiring points.",
+      "Illuminated front signage band.",
+      "Split AC mounting and electrical provision.",
+      "Anti-skid flooring.",
+      "Lockable rolling grille shutter.",
+      "Relocatable cabin construction.",
+    ],
+    // The owner's three views (2026-12-24): the front three-quarter view first (the card and share image),
+    // then the front straight on and the back. Each served file is the owner's dropped picture with its VP8
+    // data kept byte for byte, plus the IPTC AI source type: the supplied originals carry content credentials
+    // recording AI generation (provenance kept privately). No visible label or caption (owner rule,
+    // 2026-12-15); the alts describe only what each view shows (productImageCaptions.ts). The views show an
+    // ATM machine and signage lettering that the standard package does not include, so the gallery carries
+    // one note of what is included (productGalleryNotes). The views are 4:3, the gallery's own frame.
+    images: [
+      "/images/products/portable-atm-cabin/portable-atm-cabin-front-corner.webp",
+      "/images/products/portable-atm-cabin/portable-atm-cabin-front.webp",
+      "/images/products/portable-atm-cabin/portable-atm-cabin-back.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**
