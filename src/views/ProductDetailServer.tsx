@@ -131,6 +131,7 @@ import { PortableBakeryOutletCabinContent } from "@/components/products/Portable
 import { PortableSchoolLibraryContent } from "@/components/products/PortableSchoolLibraryContent";
 import { PortableCctvMonitoringRoomCabinContent } from "@/components/products/PortableCctvMonitoringRoomCabinContent";
 import { PortableMobileRepairShopCabinContent } from "@/components/products/PortableMobileRepairShopCabinContent";
+import { PortableFlowerShopContent } from "@/components/products/PortableFlowerShopContent";
 import { PortableComputerLabContent } from "@/components/products/PortableComputerLabContent";
 import { PortableMaintenanceWorkshopContent } from "@/components/products/PortableMaintenanceWorkshopContent";
 import { PortableTicketCounterCabinContent } from "@/components/products/PortableTicketCounterCabinContent";
@@ -1036,7 +1037,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
             </section>
           )}
 
-          {/* Specifications */}
+          {/* Specifications. Below sm (640 px) the cells use 12 px side padding, and a value word too long for its
+              cell may break, so a long label or value never makes the table wider than its overflow-hidden card
+              (at 320 px the 24 px padding pushed long words past the card and cut them off). From sm up the cells
+              keep px-6 and normal wrapping, exactly as before. Wording and data are unchanged. */}
           <div className="mt-16">
             <h2 className="font-display text-2xl font-bold text-foreground mb-6">Specifications</h2>
             <div className="bg-card rounded-xl shadow-card overflow-hidden">
@@ -1044,8 +1048,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 <tbody>
                   {(product.specifications || []).map((spec, index) => (
                     <tr key={spec.label} className={index % 2 === 0 ? "bg-muted/30" : "bg-card"}>
-                      <td className="px-6 py-4 font-medium text-foreground w-1/3">{spec.label}</td>
-                      <td className="px-6 py-4 text-muted-foreground">{spec.value}</td>
+                      <td className="px-3 sm:px-6 py-4 font-medium text-foreground w-1/3">{spec.label}</td>
+                      <td className="px-3 sm:px-6 py-4 text-muted-foreground max-sm:[overflow-wrap:anywhere]">{spec.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1134,6 +1138,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "portable-cctv-monitoring-room-cabin" && <div className="mt-16"><PortableCctvMonitoringRoomCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "portable-mobile-repair-shop-cabin" && <div className="mt-16"><PortableMobileRepairShopCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only). Its price table and GST answer read the price-box record. */}
+          {slug === "portable-flower-shop" && <div className="mt-16"><PortableFlowerShopContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "portable-computer-lab" && <div className="mt-16"><PortableComputerLabContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}

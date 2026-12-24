@@ -10,9 +10,9 @@ describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
     const xml = await merchantFeedGET().text();
     const fed = [...xml.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map((m) => m[1]).sort();
     expect(MERCHANT_LIVE_SKUS.size).toBe(27);
-    expect([...MERCHANT_BATCH_SKUS].sort()).toEqual(["POC-CMR-2010", "POC-RRC-2010"]);
+    expect([...MERCHANT_BATCH_SKUS].sort()).toEqual(["POC-CMR-2010", "POC-ECR-2010", "POC-RRC-2010"]);
     expect([...MERCHANT_BATCH_SKUS].filter((sku) => MERCHANT_LIVE_SKUS.has(sku))).toEqual([]);
-    expect(fed).toHaveLength(29);
+    expect(fed).toHaveLength(30);
     expect(fed).toEqual([...MERCHANT_LIVE_SKUS, ...MERCHANT_BATCH_SKUS].sort());
   });
 
@@ -43,6 +43,7 @@ describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
         // The 20 × 10 ft batch (MERCHANT_BATCH_SKUS): orderable and fed, but not frozen. Each is in stock,
         // so its card shows the badge under either rule.
         "61 POC-RRC-2010",
+        "64 POC-ECR-2010",
         "68 POC-CMR-2010",
       ].sort(),
     );

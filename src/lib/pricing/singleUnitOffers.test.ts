@@ -10,13 +10,15 @@ import { getProductById } from "@/data/products";
 
 /**
  * Option R (owner, 2026-12-23): CCTV Monitoring Room and Resort Reception are sold online one cabin
- * per order, on their own. A cart holding one of them with anything else, or more than one of it,
- * goes to a quotation. Every cart without them, the 27 frozen Merchant offers included, is unchanged.
+ * per order, on their own; extended to the Electrical Control Room (owner, 2026-12-24). A cart holding
+ * one of them with anything else, or more than one of it, goes to a quotation. Every cart without them,
+ * the 27 frozen Merchant offers included, is unchanged.
  */
 
 const idOfSku = (sku: string) => PRODUCT_COMMERCE.find((c) => c.sku === sku)!.id;
 const CMR = idOfSku("POC-CMR-2010");
 const RRC = idOfSku("POC-RRC-2010");
+const ECR = idOfSku("POC-ECR-2010");
 const LIVE_IDS = PRODUCT_COMMERCE.filter((c) => MERCHANT_LIVE_SKUS.has(c.sku)).map((c) => c.id);
 const EXISTING = LIVE_IDS[0];
 const QUOTE_ONLY = PRODUCT_COMMERCE.find((c) => !isPurchasable(c.id))!.id;
@@ -25,23 +27,23 @@ const item = (productId: string, quantity = 1) => ({ productId, quantity, name: 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8").replace(/\r\n/g, "\n");
 
 describe("which products the rule covers", () => {
-  it("covers exactly CCTV Monitoring Room (id 68) and Resort Reception (id 61)", () => {
-    expect([...SINGLE_UNIT_OFFER_SKUS].sort()).toEqual(["POC-CMR-2010", "POC-RRC-2010"]);
-    expect([CMR, RRC]).toEqual(["68", "61"]);
-    for (const id of [CMR, RRC]) expect({ id, purchasable: isPurchasable(id) }).toEqual({ id, purchasable: true });
+  it("covers exactly CCTV Monitoring Room (id 68), Resort Reception (id 61) and Electrical Control Room (id 64)", () => {
+    expect([...SINGLE_UNIT_OFFER_SKUS].sort()).toEqual(["POC-CMR-2010", "POC-ECR-2010", "POC-RRC-2010"]);
+    expect([CMR, RRC, ECR]).toEqual(["68", "61", "64"]);
+    for (const id of [CMR, RRC, ECR]) expect({ id, purchasable: isPurchasable(id) }).toEqual({ id, purchasable: true });
   });
 
-  it("covers none of the 27 Merchant offers, and not First Aid, Salon, ECR, Bakery or the Glass Office", () => {
+  it("covers none of the 27 Merchant offers, and not First Aid, Salon, Bakery or the Glass Office", () => {
     expect(LIVE_IDS).toHaveLength(27);
     for (const sku of MERCHANT_LIVE_SKUS) expect({ sku, covered: isSingleUnitOfferSku(sku) }).toEqual({ sku, covered: false });
-    for (const sku of ["POC-FAR-2010", "POC-SLN-2010", "POC-ECR-2010", "POC-BKO-2010", "POC-PGO-4010"]) {
+    for (const sku of ["POC-FAR-2010", "POC-SLN-2010", "POC-BKO-2010", "POC-PGO-4010"]) {
       expect({ sku, covered: isSingleUnitOfferSku(sku) }).toEqual({ sku, covered: false });
     }
   });
 });
 
-describe("carts holding CCTV Monitoring Room or Resort Reception", () => {
-  for (const [label, id] of [["CCTV Monitoring Room", CMR], ["Resort Reception", RRC]] as const) {
+describe("carts holding CCTV Monitoring Room, Resort Reception or Electrical Control Room", () => {
+  for (const [label, id] of [["CCTV Monitoring Room", CMR], ["Resort Reception", RRC], ["Electrical Control Room", ECR]] as const) {
     it(`${label} ×1 on its own is payable in every zone, at its approved price`, () => {
       for (const pincode of ZONES) for (const wantsInstallation of [false, true]) {
         const t = computeTotals({ items: [item(id)], pincode, wantsInstallation });
@@ -70,10 +72,12 @@ describe("carts holding CCTV Monitoring Room or Resort Reception", () => {
     });
   }
 
-  it("CCTV Monitoring Room together with Resort Reception goes to a quotation", () => {
-    const t = computeTotals({ items: [item(CMR), item(RRC)], pincode: "400001" });
-    expect(t.payable).toBe(false);
-    expect(t.quotationRequired).toMatch(/is sold online on its own, one cabin per order\. For this combination, please request a quotation\.$/);
+  it("any two of the three cabins together go to a quotation", () => {
+    for (const [a, b] of [[CMR, RRC], [CMR, ECR], [RRC, ECR]]) {
+      const t = computeTotals({ items: [item(a), item(b)], pincode: "400001" });
+      expect(t.payable).toBe(false);
+      expect(t.quotationRequired).toMatch(/is sold online on its own, one cabin per order\. For this combination, please request a quotation\.$/);
+    }
   });
 
   it("the rule itself: null without a covered SKU, null for one covered unit alone", () => {
@@ -124,9 +128,9 @@ describe("enforced on the server and shown on the cart, checkout and product pag
     expect(checkout).toContain("disabled={loading || !totals.payable}");
   });
 
-  it("the two product pages state the one-per-order rule, with no ₹ figure", () => {
+  it("the three product pages state the one-per-order rule, with no ₹ figure", () => {
     expect(ONE_PER_ORDER_TERMS).not.toMatch(/₹|\d{2},\d{3}/);
-    for (const page of ["PortableCctvMonitoringRoomCabinContent", "ResortReceptionCabinContent"]) {
+    for (const page of ["PortableCctvMonitoringRoomCabinContent", "ResortReceptionCabinContent", "ElectricalControlRoomCabinContent"]) {
       expect(read(`src/components/products/${page}.tsx`)).toContain("{isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}");
     }
   });
