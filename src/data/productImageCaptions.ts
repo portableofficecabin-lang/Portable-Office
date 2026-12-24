@@ -1030,11 +1030,12 @@ export const productGalleryNotes: Record<string, string> = {
   "portable-mobile-repair-shop-cabin":
     "The tools, test equipment and phone cases shown are not part of the standard price.",
   // Portable Flower Shop (id 84): the views show flowers and plants, flower buckets, signage lettering and a
-  // computer at the billing counter, which the copy lists under "Not Included in the Price"; the fold-out awning,
-  // outdoor display shelf and rolling shutter it does include are not in view: one note of what-is-included
-  // facts, not an image label.
+  // computer at the billing counter, which the copy lists under "Not Included in the Price". The note names the
+  // items shown that the package leaves out, in the owner's words of 2026-12-24, and says the rear louvre
+  // ventilators the package does include are not shown: one note of what-is-included facts, not an image label
+  // (the views are identified as generated only in their file metadata, owner 2026-12-24).
   "portable-flower-shop":
-    "The flowers, plants, flower buckets, signage lettering and computer shown are not part of the standard package. The fold-out awning, outdoor display shelf and rolling shutter are not in view.",
+    "The flowers, plants, buckets, computers, refrigeration equipment, signage lettering and decorative accessories shown in the images are not included in the standard package. The two rear louvre ventilators are not shown.",
   // Portable Computer Lab (id 74): the views show computers, chairs, a cupboard and AC units, which the copy
   // leaves out of the base price. Owner, 2026-12-19 ("Match the pictures", with one note): this one
   // sentence, a what-is-included fact, not an image label.

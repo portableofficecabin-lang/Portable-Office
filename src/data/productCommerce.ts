@@ -1643,7 +1643,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * (kind "custom", priceConfirmed false, basePrice 0). Those make isPurchasable() and feedEligible() false: no
      * Add to Cart, no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's fixed
      * delivery promises (the Pan-India dispatch window and the shipping-terms modal) and the sheet-steel grade
-     * row: the copy confirms transportation and unloading for the delivery location, and the delivery schedule
+     * row: transportation, unloading and positioning are confirmed for the delivery PIN code, and the schedules
      * in the quotation. basePrice is 0 so no figure here can ever be charged. The copy shows its standard
      * package price, with the GST breakdown, as page content only (quoteOnlyPackagePrices.ts). feedTitle is the
      * page <title> (this SKU is never fed) and must stay byte-identical to productSEO "84".title, within the 65
@@ -1659,7 +1659,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: "Confirmed in your written quotation",
     googleProductCategory: CAT_CONSTRUCTION,
     productType: "Portable Cabins",
-    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); the floral display chiller, air-conditioning unit, flowers, plants and stock, flower buckets and decorative accessories, POS machine and computer, custom signage lettering, civil foundation work and external utility connections are not included, and transportation, unloading and placement are confirmed according to the delivery location.",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); the floral display chiller, air-conditioning unit, flowers, plants and stock, flower buckets and decorative accessories, POS machine and computer, custom signage lettering, civil foundation work and external utility connections are not included, and transportation, unloading and positioning are confirmed according to the delivery PIN code.",
   },
 ];
 

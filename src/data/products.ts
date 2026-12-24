@@ -4568,14 +4568,16 @@ export const products: Product[] = [
   {
     /*
      * PORTABLE FLOWER SHOP, 10 × 10 ft (owner's page copy and images, 2026-12-24). A prefabricated flower shop
-     * with a toughened glass front and entrance, a fold-out awning over an outdoor display shelf, a tiled wet
+     * with a toughened glass front and entrance, a fixed front canopy, a tiled wet
      * floor with drainage, a stainless steel conditioning sink, a bucket-filling tap, a chiller bay and a
      * bouquet and garland workstation. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed
      * false (no Add to Cart, no JSON-LD offer, no Merchant feed item). The copy's standard package price, with
      * its GST breakdown, is page content only (quoteOnlyPackagePrices.ts); no price is stored here. The copy's
      * "Order and Delivery Process" (an enquiry, then a quotation confirming the price, transport and delivery
      * schedule) is a quotation route, not an online sale.
-     * The text is the owner's copy, word for word. Specification labels are in Title Case like every other
+     * The text is the owner's copy, word for word, with the owner's corrections of 2026-12-24 matching the
+     * four views: a fixed front canopy, and no rolling shutter or outdoor display shelf in the standard package.
+     * Specification labels are in Title Case like every other
      * page, and the copy's "External dimensions" row comes first, so the page's "Size:" line reads 10 × 10 ft
      * (ProductDetailServer sizeSpec). The four views are the copy's "Image File Names and Alt Text", in its
      * order and under its file names. Filed under Portable Cabins and moved to Shops in the portable cabin
@@ -4595,8 +4597,9 @@ export const products: Product[] = [
       "Designed for installation near temples, hospitals, wedding halls, markets, residential developments and commercial streets, the unit provides a professional and relocatable alternative to temporary roadside stalls.",
     // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
-      "A 10 × 10 ft portable flower shop with a toughened glass front, fold-out awning, tiled wet floor with drainage, stainless steel conditioning sink and chiller bay. Supplied on enquiry.",
-    // The owner's "Technical Specification Table", row for row and word for word (labels in Title Case). The
+      "A 10 × 10 ft portable flower shop with a toughened glass front, fixed front canopy, tiled wet floor with drainage, stainless steel conditioning sink and chiller bay. Supplied on enquiry.",
+    // The owner's "Technical Specification Table", row for row and word for word (labels in Title Case), with the
+    // owner's 2026-12-24 corrections: "Front Canopy" for the awning row, and no shutter or outdoor display row. The
     // page's "Size:" line shows the first row whose label names dimensions (ProductDetailServer sizeSpec). No price.
     specifications: [
       { label: "External Dimensions", value: "10 × 10 ft" },
@@ -4607,9 +4610,7 @@ export const products: Product[] = [
       { label: "Roof Insulation", value: "50 mm sandwich panel" },
       { label: "Glass Frontage", value: "10 mm toughened glass" },
       { label: "Entrance Door", value: "Glass door with closer" },
-      { label: "Security Shutter", value: "Lockable rolling shutter" },
-      { label: "Awning", value: "3 ft fold-out awning" },
-      { label: "Outdoor Display", value: "Two-tier shelf" },
+      { label: "Front Canopy", value: "Fixed front canopy" },
       { label: "Floor Base", value: "18 mm cement board" },
       { label: "Flooring", value: "Anti-skid ceramic tile" },
       { label: "Drainage", value: "Sloped wet floor with strained floor trap" },
@@ -4626,14 +4627,14 @@ export const products: Product[] = [
       { label: "Foundation", value: "Concrete support pads or level plinth" },
       { label: "Transportation", value: "Single light truck with suitable deck size" },
     ],
-    // The owner's "Key Features", word for word and in order.
+    // The owner's "Key Features", word for word and in order (the canopy line corrected, owner 2026-12-24).
     features: [
       "Compact 10 × 10 ft commercial structure.",
       "Modern toughened glass frontage.",
       "Decorative wooden exterior cladding.",
       "Insulated walls and roofing.",
       "Dedicated flower display shelving.",
-      "Fold-out awning with outdoor display shelf.",
+      "Fixed front canopy.",
       "Anti-skid tiled flooring with drainage.",
       "Stainless steel flower conditioning sink.",
       "Dedicated floral chiller bay.",

@@ -11,12 +11,19 @@ import { formatINR, GST_PERCENT_LABEL, gstAmount } from "@/lib/pricing/gst";
  * The "Product Overview" is the product description (beside the gallery), the "Key Features" are the page's
  * Key Features list and the "Technical Specification Table" is the page's Specifications table (products.ts),
  * which the page template renders above this component. The standard package price, with its GST breakdown,
- * the price basis and what is confirmed for the delivery location, is in the price box beside the gallery
+ * the price basis and what is confirmed for the delivery PIN code, is in the price box beside the gallery
  * (quoteOnlyPackagePrices.ts). This component holds the rest of the owner's copy, word for word and in the
  * owner's order: "Standard Interior Layout", "Construction and Material Specifications", "Standard Package
  * Price" with "Included in the Price" and "Not Included in the Price", "Suitable Applications", "Benefits of a
  * Portable Flower Shop", "Order and Delivery Process" (with the page's one Request a Quote button) and the nine
  * FAQs.
+ *
+ * OWNER'S CORRECTIONS, 2026-12-24, matching the specification to the four views: the fold-out awning is a
+ * fixed front canopy (its projection as per the approved drawing, with no opening mechanism or folded
+ * position); the outdoor display shelf and the rolling shutter are not part of the standard package; the two
+ * rear louvre ventilators stay. The manufacturing step names no period (the schedules are confirmed in the
+ * written quotation), and transportation, unloading and positioning charges are confirmed for the delivery
+ * PIN code. The price is unchanged.
  *
  * PRICE: the copy's price table and its GST answer show the price box's own record: flowerShopPackagePrice()
  * makes the same call ProductDetailServer makes for the price box (quoteOnlyPackagePrice with the SKU and
@@ -34,13 +41,12 @@ const SLUG = "portable-flower-shop";
 /** The price box's record for this page (ProductDetailServer: quoteOnlyPackagePrice(sku, purchasable)); none once it is sold online. */
 export const flowerShopPackagePrice = (): QuoteOnlyPackagePrice | null => quoteOnlyPackagePrice(SKU, isPurchasable(ID)) ?? null;
 
-/** "Standard Interior Layout": each area and its configuration, as written. */
+/** "Standard Interior Layout": each area and its configuration, as written with the owner's corrections (above). */
 const INTERIOR_LAYOUT: readonly { area: string; configuration: string }[] = [
   { area: "Total floor area", configuration: "100 sq. ft." },
   { area: "Glass entrance", configuration: "3 ft clear opening" },
   { area: "Front display", configuration: "Full-height glass frontage" },
-  { area: "Outdoor awning", configuration: "3 ft projection" },
-  { area: "Outdoor display shelf", configuration: "Two-tier flower bucket shelf" },
+  { area: "Front canopy", configuration: "Fixed, projection as per approved drawing" },
   { area: "Wet preparation area", configuration: "4 × 10 ft" },
   { area: "Washing station", configuration: "Stainless steel conditioning sink with pull-out spray" },
   { area: "Bucket filling", configuration: "Separate water tap" },
@@ -52,7 +58,7 @@ const INTERIOR_LAYOUT: readonly { area: string; configuration: string }[] = [
   { area: "Billing station", configuration: "Counter ledge with POS socket and cash drawer space" },
 ];
 
-/** "Construction and Material Specifications": each part and its points, as written. */
+/** "Construction and Material Specifications": each part and its points, as written with the owner's corrections (above). */
 const CONSTRUCTION: readonly { part: string; points: readonly string[] }[] = [
   {
     part: "Structural Framework",
@@ -80,18 +86,14 @@ const CONSTRUCTION: readonly { part: string; points: readonly string[] }[] = [
       "10 mm toughened glass frontage.",
       "Powder-coated aluminium glazing frames.",
       "Glass entrance door with closer.",
-      "Lockable rolling shutter.",
       "Dedicated front signage fascia.",
     ],
   },
   {
-    part: "Awning and Flower Display",
+    part: "Front Canopy",
     points: [
-      "Galvanised steel awning framework.",
-      "Fabric or metal sheet cover.",
-      "Gas-strut-assisted opening mechanism.",
-      "Two-tier outdoor flower display shelf.",
-      "Lockable folded position.",
+      "Galvanised steel canopy framework.",
+      "Metal sheet canopy cover.",
     ],
   },
   {
@@ -143,13 +145,12 @@ const PRICE_TABLE_ITEM = "Portable Flower Shop – 10 × 10 ft";
 /** The copy's price basis, as written. */
 const PRICE_BASIS = "Ex-works, standard configuration.";
 
-/** "Included in the Price", as written. */
+/** "Included in the Price", as written with the owner's corrections (above). */
 const INCLUDED: readonly string[] = [
   "Complete prefabricated steel structure.",
   "Insulated walls and roof.",
   "Toughened glass frontage and entrance.",
-  "Rolling shutter.",
-  "Fold-out awning and outdoor display shelf.",
+  "Fixed front canopy.",
   "Anti-skid tiled flooring with drainage.",
   "Stainless steel conditioning sink.",
   "Bucket-filling water tap.",
@@ -163,7 +164,7 @@ const INCLUDED: readonly string[] = [
   "Exterior and interior finishing.",
 ];
 
-/** "Not Included in the Price", as written. */
+/** "Not Included in the Price", as written; its last line names positioning (owner, 2026-12-24). */
 const NOT_INCLUDED: readonly string[] = [
   "Floral display chiller.",
   "Air-conditioning unit.",
@@ -173,11 +174,11 @@ const NOT_INCLUDED: readonly string[] = [
   "Custom signage lettering.",
   "Civil foundation work.",
   "External utility connections.",
-  "Transportation, unloading and placement.",
+  "Transportation, unloading and positioning.",
 ];
 
-/** The sentence after "Not Included in the Price", as written. */
-const TRANSPORT_NOTE = "Transportation and unloading charges are confirmed separately according to the delivery location.";
+/** The sentence after "Not Included in the Price", in the owner's words of 2026-12-24. */
+const TRANSPORT_NOTE = "Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code.";
 
 /** "Suitable Applications", as written. */
 const APPLICATIONS: readonly string[] = [
@@ -221,7 +222,7 @@ const BENEFITS: readonly { title: string; text: string }[] = [
   },
 ];
 
-/** "Order and Delivery Process": each step's lead and its sentence, as written and in order. */
+/** "Order and Delivery Process": each step's lead and its sentence, in order; the manufacturing sentence is the owner's of 2026-12-24. */
 const ORDER_PROCESS: readonly { step: string; text: string }[] = [
   { step: "Submit your enquiry:", text: "Share your delivery PIN code, site photographs and business requirements." },
   {
@@ -232,7 +233,7 @@ const ORDER_PROCESS: readonly { step: string; text: string }[] = [
     step: "Site preparation:",
     text: "Prepare the required foundation, water connection, drainage and electrical supply according to the approved drawing.",
   },
-  { step: "Manufacturing:", text: "Estimated manufacturing period is 15–20 working days after advance payment and drawing approval." },
+  { step: "Manufacturing:", text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability." },
   { step: "Delivery and placement:", text: "The unit is transported to your site and positioned on the prepared foundation." },
   {
     step: "Handover:",
@@ -240,7 +241,10 @@ const ORDER_PROCESS: readonly { step: string; text: string }[] = [
   },
 ];
 
-/** The owner's FAQs, in order, as written. The ninth, on GST, names the price, so it is built from the record (gstFaq). */
+/**
+ * The owner's FAQs, in order, as written; the potted-plants answer no longer names the outdoor display shelf
+ * (owner, 2026-12-24). The ninth, on GST, names the price, so it is built from the record (gstFaq).
+ */
 const FAQS: readonly { q: string; a: string }[] = [
   {
     q: "Why does the flower shop have tiled flooring and drainage?",
@@ -256,7 +260,7 @@ const FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "Can I sell potted plants along with flowers?",
-    a: "Yes. The outdoor display shelf and internal lower shelves can accommodate suitable potted plants. Larger configurations can be manufactured according to your requirements.",
+    a: "Yes. The internal lower shelves can accommodate suitable potted plants. Larger configurations can be manufactured according to your requirements.",
   },
   {
     q: "Is the workstation suitable for garland making?",

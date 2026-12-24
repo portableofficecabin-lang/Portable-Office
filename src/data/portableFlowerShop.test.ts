@@ -65,7 +65,11 @@ import {
  *     display-only standard package price, which the copy shows with its GST breakdown;
  *   - the owner's four views, in the copy's order and under its file names;
  *   - no meta title or description in the copy: they are drawn from it, with no term another page owns (no
- *     keyword cannibalisation, owner rule 2026-11-05).
+ *     keyword cannibalisation, owner rule 2026-11-05);
+ *   - the owner's corrections of 2026-12-24, matching the specification to the four views: a fixed front canopy
+ *     in place of the fold-out awning, no outdoor display shelf or rolling shutter in the standard package, the
+ *     rear louvre ventilators kept, no manufacturing period (schedules confirmed in the written quotation), and
+ *     transportation, unloading and positioning confirmed for the delivery PIN code. The price is unchanged.
  */
 
 const ID = "84";
@@ -154,12 +158,12 @@ describe("Portable Flower Shop (POC-PFS-1010): an enquiry-only listing", () => {
     expect(seo.title).toBe(TITLE);
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(seo.description).toBe(
-      "10 × 10 ft portable flower shop with a glass front, fold-out awning, tiled wet floor, conditioning sink and chiller bay. ₹2,30,100 incl. GST. Request a quote.",
+      "10 × 10 ft portable flower shop with a glass front, front canopy, tiled wet floor, conditioning sink and chiller bay. ₹2,30,100 incl. GST. Request a quote.",
     );
     expect(seo.description.length).toBeLessThanOrEqual(160);
     expect(product.description).toBe(OVERVIEW);
     expect(product.shortDescription).toBe(
-      "A 10 × 10 ft portable flower shop with a toughened glass front, fold-out awning, tiled wet floor with drainage, stainless steel conditioning sink and chiller bay. Supplied on enquiry.",
+      "A 10 × 10 ft portable flower shop with a toughened glass front, fixed front canopy, tiled wet floor with drainage, stainless steel conditioning sink and chiller bay. Supplied on enquiry.",
     );
   });
 
@@ -197,7 +201,7 @@ describe("Portable Flower Shop (POC-PFS-1010): an enquiry-only listing", () => {
     }
   });
 
-  it("makes no fixed delivery promise beyond the copy's own manufacturing estimate, and withholds the sheet-steel grade row", () => {
+  it("makes no manufacturing, dispatch or delivery-time promise, and withholds the sheet-steel grade row", () => {
     const c = getCommerce(ID)!;
     expect(c.deliveryDays).toBe("Confirmed in your written quotation");
     expect(c.size).toBe("10 × 10 ft (100 sq ft)");
@@ -211,14 +215,17 @@ describe("Portable Flower Shop (POC-PFS-1010): an enquiry-only listing", () => {
     for (const word of (chips.find((s) => s.label === "Best For")?.value ?? "").split(/\s+/)) {
       expect({ word, short: word.length <= 9 }).toEqual({ word, short: true });
     }
-    // The key-spec strip names no working-day window; the copy's one estimate is its manufacturing step.
+    // The key-spec strip names no working-day window, and neither does the page: the manufacturing step leaves
+    // the schedules to the written quotation, in the owner's words (2026-12-24).
     const chipsHtml = renderToStaticMarkup(React.createElement(ProductKeySpecs, { commerce: c }));
     expect(chipsHtml).toContain("Confirmed in your written quotation");
     expect(chipsHtml).not.toMatch(/working days?/i);
-    expect(ownSource.match(/working days?/gi)).toEqual(["working days"]);
+    const TIME_PROMISE = /working days?|\d+\s?(?:–|-|to)\s?\d+\s?(?:days?|weeks?)|\bwithin \d|\d+\s?(?:days?|weeks?)\b/i;
+    expect(ownSource).not.toMatch(TIME_PROMISE);
+    expect(JSON.stringify({ p: product, n: c.note, d: c.deliveryDays, q: quoteOnlyPackagePrice(SKU, false) })).not.toMatch(TIME_PROMISE);
     expect(FLOWER_SHOP_ORDER_PROCESS[3]).toEqual({
       step: "Manufacturing:",
-      text: "Estimated manufacturing period is 15–20 working days after advance payment and drawing approval.",
+      text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
     });
     expect(getProductApplication(product.categorySlug, SLUG)).toBe(
       "Florists, bouquet makers and garland businesses, and flower counters at temple and hospital entrances, wedding and function halls, nurseries, residential townships and markets",
@@ -262,9 +269,11 @@ describe("Portable Flower Shop: the standard package price (display only)", () =
     expect(price.label).toBe("Standard package price");
     expect(price.gstBreakdown).toBe(true);
     expect(price.covers).toBe("Price basis: Ex-works, standard configuration.");
-    expect(price.quotedSeparately).toBe("Transportation and unloading charges are confirmed separately according to the delivery location.");
+    expect(price.quotedSeparately).toBe(
+      "Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code.",
+    );
     expect(packagePriceNote(price)).toBe(
-      "Price basis: Ex-works, standard configuration. Transportation and unloading charges are confirmed separately according to the delivery location.",
+      "Price basis: Ex-works, standard configuration. Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code.",
     );
     const box = renderToStaticMarkup(React.createElement(QuoteOnlyPackagePriceBox, { packagePrice: price, sku: SKU }));
     expect(box).toContain(">Standard package price<");
@@ -377,7 +386,7 @@ describe("Portable Flower Shop: the owner's copy", () => {
       "Decorative wooden exterior cladding.",
       "Insulated walls and roofing.",
       "Dedicated flower display shelving.",
-      "Fold-out awning with outdoor display shelf.",
+      "Fixed front canopy.",
       "Anti-skid tiled flooring with drainage.",
       "Stainless steel flower conditioning sink.",
       "Dedicated floral chiller bay.",
@@ -396,9 +405,7 @@ describe("Portable Flower Shop: the owner's copy", () => {
       { label: "Roof Insulation", value: "50 mm sandwich panel" },
       { label: "Glass Frontage", value: "10 mm toughened glass" },
       { label: "Entrance Door", value: "Glass door with closer" },
-      { label: "Security Shutter", value: "Lockable rolling shutter" },
-      { label: "Awning", value: "3 ft fold-out awning" },
-      { label: "Outdoor Display", value: "Two-tier shelf" },
+      { label: "Front Canopy", value: "Fixed front canopy" },
       { label: "Floor Base", value: "18 mm cement board" },
       { label: "Flooring", value: "Anti-skid ceramic tile" },
       { label: "Drainage", value: "Sloped wet floor with strained floor trap" },
@@ -437,7 +444,7 @@ describe("Portable Flower Shop: the owner's copy", () => {
       "Structural Framework",
       "Walls and Roofing",
       "Glass Frontage and Entrance",
-      "Awning and Flower Display",
+      "Front Canopy",
       "Flooring and Drainage",
       "Plumbing System",
       "Electrical and Lighting",
@@ -467,8 +474,7 @@ describe("Portable Flower Shop: the owner's copy", () => {
       { area: "Total floor area", configuration: "100 sq. ft." },
       { area: "Glass entrance", configuration: "3 ft clear opening" },
       { area: "Front display", configuration: "Full-height glass frontage" },
-      { area: "Outdoor awning", configuration: "3 ft projection" },
-      { area: "Outdoor display shelf", configuration: "Two-tier flower bucket shelf" },
+      { area: "Front canopy", configuration: "Fixed, projection as per approved drawing" },
       { area: "Wet preparation area", configuration: "4 × 10 ft" },
       { area: "Washing station", configuration: "Stainless steel conditioning sink with pull-out spray" },
       { area: "Bucket filling", configuration: "Separate water tap" },
@@ -506,19 +512,12 @@ describe("Portable Flower Shop: the owner's copy", () => {
           "10 mm toughened glass frontage.",
           "Powder-coated aluminium glazing frames.",
           "Glass entrance door with closer.",
-          "Lockable rolling shutter.",
           "Dedicated front signage fascia.",
         ],
       },
       {
-        part: "Awning and Flower Display",
-        points: [
-          "Galvanised steel awning framework.",
-          "Fabric or metal sheet cover.",
-          "Gas-strut-assisted opening mechanism.",
-          "Two-tier outdoor flower display shelf.",
-          "Lockable folded position.",
-        ],
+        part: "Front Canopy",
+        points: ["Galvanised steel canopy framework.", "Metal sheet canopy cover."],
       },
       {
         part: "Flooring and Drainage",
@@ -560,6 +559,42 @@ describe("Portable Flower Shop: the owner's copy", () => {
     ]);
   });
 
+  it("matches the four views as the owner decided on 2026-12-24: a fixed front canopy, the rear louvres kept, no outdoor display shelf or rolling shutter", () => {
+    const c = getCommerce(ID)!;
+    const html = renderToStaticMarkup(React.createElement(PortableFlowerShopContent));
+    // Everything the page and its records say about the unit: catalogue text, SEO, commerce, the price box
+    // record, the gallery note and the rendered section copy.
+    const said = [
+      JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
+      JSON.stringify(getProductSEO(ID, product.name)),
+      JSON.stringify({ size: c.size, material: c.material, bestFor: c.bestFor, note: c.note }),
+      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
+      getProductGalleryNote(SLUG) ?? "",
+      GALLERY.map((src) => getImageAltText(src)).join(" "),
+      html,
+    ].join(" ");
+    // The canopy is fixed: no fold-out awning, no opening mechanism, no folded position.
+    expect(said).not.toMatch(/awning|fold-out|gas[- ]strut|folded position/i);
+    expect(spec("Front Canopy")).toBe("Fixed front canopy");
+    expect(FLOWER_SHOP_INTERIOR_LAYOUT.find((r) => r.area === "Front canopy")?.configuration).toBe("Fixed, projection as per approved drawing");
+    expect(FLOWER_SHOP_CONSTRUCTION.find((p) => p.part === "Front Canopy")?.points).toEqual(["Galvanised steel canopy framework.", "Metal sheet canopy cover."]);
+    expect(FLOWER_SHOP_INCLUDED).toContain("Fixed front canopy.");
+    expect(product.features).toContain("Fixed front canopy.");
+    // Not part of the standard package: the outdoor display shelf and the rolling shutter. They are not added
+    // to "Not Included in the Price" either; the owner decided only that they come off the inclusions.
+    expect(said).not.toMatch(/rolling shutter|security shutter|\bshutter\b|outdoor display|outdoor (flower )?shelf/i);
+    expect(FLOWER_SHOP_NOT_INCLUDED.join(" ")).not.toMatch(/shutter|outdoor/i);
+    // Kept, as the copy wrote them: the two high-level rear louvre ventilators (the note says they are not shown).
+    expect(spec("Ventilation")).toBe("Two louvres and exhaust fan point");
+    expect(FLOWER_SHOP_CONSTRUCTION.find((p) => p.part === "Ventilation")?.points[0]).toBe("Two high-level rear louvre ventilators.");
+    expect(getProductGalleryNote(SLUG)).toContain("The two rear louvre ventilators are not shown.");
+    // The price is unchanged by these corrections.
+    expect(quoteOnlyPackagePrice(SKU, false)?.basePrice).toBe(195_000);
+    expect(product.specifications).toHaveLength(24);
+    expect(FLOWER_SHOP_INTERIOR_LAYOUT).toHaveLength(13);
+    expect(FLOWER_SHOP_INCLUDED).toHaveLength(15);
+  });
+
   it("has the copy's price lists, applications, benefits and order process, word for word", () => {
     expect(FLOWER_SHOP_PRICE_TABLE_ITEM).toBe(NAME);
     expect(FLOWER_SHOP_PRICE_BASIS).toBe("Ex-works, standard configuration.");
@@ -567,8 +602,7 @@ describe("Portable Flower Shop: the owner's copy", () => {
       "Complete prefabricated steel structure.",
       "Insulated walls and roof.",
       "Toughened glass frontage and entrance.",
-      "Rolling shutter.",
-      "Fold-out awning and outdoor display shelf.",
+      "Fixed front canopy.",
       "Anti-skid tiled flooring with drainage.",
       "Stainless steel conditioning sink.",
       "Bucket-filling water tap.",
@@ -590,9 +624,11 @@ describe("Portable Flower Shop: the owner's copy", () => {
       "Custom signage lettering.",
       "Civil foundation work.",
       "External utility connections.",
-      "Transportation, unloading and placement.",
+      "Transportation, unloading and positioning.",
     ]);
-    expect(FLOWER_SHOP_TRANSPORT_NOTE).toBe("Transportation and unloading charges are confirmed separately according to the delivery location.");
+    expect(FLOWER_SHOP_TRANSPORT_NOTE).toBe(
+      "Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code.",
+    );
     // The price box and the "Standard Package Price" section say the same thing about the basis and transport.
     expect(quoteOnlyPackagePrice(SKU, false)!.covers).toBe(`Price basis: ${FLOWER_SHOP_PRICE_BASIS}`);
     expect(quoteOnlyPackagePrice(SKU, false)!.quotedSeparately).toBe(FLOWER_SHOP_TRANSPORT_NOTE);
@@ -638,7 +674,10 @@ describe("Portable Flower Shop: the owner's copy", () => {
         step: "Site preparation:",
         text: "Prepare the required foundation, water connection, drainage and electrical supply according to the approved drawing.",
       },
-      { step: "Manufacturing:", text: "Estimated manufacturing period is 15–20 working days after advance payment and drawing approval." },
+      {
+        step: "Manufacturing:",
+        text: "Manufacturing and dispatch schedules will be confirmed in your written quotation, based on the approved specifications and production availability.",
+      },
       { step: "Delivery and placement:", text: "The unit is transported to your site and positioned on the prepared foundation." },
       {
         step: "Handover:",
@@ -663,7 +702,7 @@ describe("Portable Flower Shop: the owner's copy", () => {
       },
       {
         q: "Can I sell potted plants along with flowers?",
-        a: "Yes. The outdoor display shelf and internal lower shelves can accommodate suitable potted plants. Larger configurations can be manufactured according to your requirements.",
+        a: "Yes. The internal lower shelves can accommodate suitable potted plants. Larger configurations can be manufactured according to your requirements.",
       },
       {
         q: "Is the workstation suitable for garland making?",
@@ -762,8 +801,11 @@ describe("Portable Flower Shop: images", () => {
 
   it("carries the one note of what is included, shown in full, with no label wording", () => {
     const note = getProductGalleryNote(SLUG);
+    // The owner's words (2026-12-24) for what the views show but the package leaves out, and the one included
+    // item the views do not show. The views are identified as generated in their file metadata only (owner:
+    // "Hidden only", 2026-12-24), so the note carries no "illustrative" or "concept" wording.
     expect(note).toBe(
-      "The flowers, plants, flower buckets, signage lettering and computer shown are not part of the standard package. The fold-out awning, outdoor display shelf and rolling shutter are not in view.",
+      "The flowers, plants, buckets, computers, refrigeration equipment, signage lettering and decorative accessories shown in the images are not included in the standard package. The two rear louvre ventilators are not shown.",
     );
     expect(visibleImageCaption(note)).toBe(note);
     expect(note).not.toMatch(/photo|concept|reference|illustrat|render|\bAI\b|real\b|generated|visuali[sz]ation/i);

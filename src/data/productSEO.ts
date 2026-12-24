@@ -709,7 +709,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
     title: "Portable Flower Shop – 10 × 10 ft | Wet Floor & Chiller Bay",
     h1: "Portable Flower Shop – 10 × 10 ft",
     description:
-      "10 × 10 ft portable flower shop with a glass front, fold-out awning, tiled wet floor, conditioning sink and chiller bay." +
+      "10 × 10 ft portable flower shop with a glass front, front canopy, tiled wet floor, conditioning sink and chiller bay." +
       (FLOWER_SHOP_PRICE ? ` ${packagePriceInclGst(FLOWER_SHOP_PRICE)} incl. GST.` : "") +
       " Request a quote.",
     keywords: "portable flower shop, florist cabin, prefab flower shop, portable florist unit, flower stall cabin, 10 x 10 ft flower shop, flower shop with chilled display, ready-made flower shop, roadside flower shop unit, flower shop setup price india, prefabricated flower shop manufacturer india",
