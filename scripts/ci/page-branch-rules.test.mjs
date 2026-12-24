@@ -50,9 +50,10 @@ test("a DRAFT PR is updated exactly when a ready one would be: only while it car
     const draft = R.skipReason(pr({ ...over, draft: true }));
     assert.equal(draft === null, ready === null, JSON.stringify(over));
   }
-  // Updating a draft is only a push of the verified merge: the script never reads or changes a PR's
-  // draft state (no "ready for review"); "never merges or approves" is pinned further down.
-  assert.doesNotMatch(read("./update-page-branches.mjs"), /draft|ready_for_review|ReadyForReview/i);
+  // Updating a draft is only a push of the verified merge: the script never changes a PR's draft state
+  // (REST ready_for_review, GraphQL markPullRequestReadyForReview / convertPullRequestToDraft, or a
+  // `draft: true|false` PATCH); "never merges or approves" is pinned further down.
+  assert.doesNotMatch(read("./update-page-branches.mjs"), /ready_for_review|ReadyForReview|PullRequestToDraft|\bdraft\s*:\s*(true|false)\b/);
 });
 
 test("the no-auto-update label overrides every other setting: approval label, manual run for that PR, anything", () => {
