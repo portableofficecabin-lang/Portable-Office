@@ -1424,7 +1424,7 @@ export const products: Product[] = [
       { label: "Window Options", value: "Powder-coated aluminium or UPVC sliding, with grill" },
       { label: "Electrical Options", value: "MCB protection, LED lighting, AC provision" },
       { label: "Other Builds", value: "GI, FRP, ACP and PVC cabins, glass wool or mineral wool insulation, custom layouts" },
-      { label: "Dispatch Time", value: "7–10 working days" },
+      { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "MS steel security guard cabin with PUF insulation",
@@ -1433,7 +1433,7 @@ export const products: Product[] = [
       "Custom options: branding and corporate colours, other layouts, GI, FRP, ACP and PVC builds",
       "Police booth, toll booth and container office variants",
       "Transport and optional on-site installation quoted for your delivery location",
-      "Pan-India delivery; dispatched within 7–10 working days",
+      "Pan-India delivery; dispatch date confirmed in your written quotation",
     ],
     /* The card image stays first, so the product cards, og:image and the cart thumbnail are unchanged.
      * The front, rear and roof views were supplied by the owner on 2026-12-08; their source files
