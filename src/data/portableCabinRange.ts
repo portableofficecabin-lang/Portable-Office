@@ -68,6 +68,7 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "48": "shops", // Portable Shop Cabin — 10 ft × 10 ft
   "71": "shops", // Portable Mobile Repair Shop Cabin (enquiry only; owner, 2026-12-19)
   "47": "shops", // Container Cafe and Restaurant (quote only)
+  "78": "shops", // Portable Restaurant Cabin (enquiry only; owner's copy, 2026-12-24), beside the cafe and restaurant
   "65": "shops", // Portable Retail Showroom (enquiry only; owner chose Shops for the copy's "Commercial", 2026-12-19)
   "7": "worker-accommodation", // Portable Cabin 40ft Bunkhouse
   "22": "worker-accommodation", // Prefabricated Labour Hutments & Staff Accommodation

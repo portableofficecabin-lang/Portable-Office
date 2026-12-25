@@ -56,6 +56,9 @@ const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
 /** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
 const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
 
+/** The Portable Restaurant Cabin's display-only ex-works price (id 78, enquiry-only), for its meta description below. */
+const RESTAURANT_CABIN_PRICE = quoteOnlyPackagePrice("POC-PRC-4012", false);
+
 /** The Portable Cloud Kitchen's display-only ex-works price (id 79, enquiry-only), for its meta description below. */
 const PORTABLE_CLOUD_KITCHEN_PRICE = quoteOnlyPackagePrice("POC-PCK-2010", false);
 
@@ -876,6 +879,24 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (GLASS_OFFICE_CABIN_PRICE ? ` ${packagePriceInclGst(GLASS_OFFICE_CABIN_PRICE)} incl. GST.` : "") +
       " Request a site quote.",
     keywords: "portable glass office cabin, glass office cabin, 40 ft glass office cabin, toughened glass office cabin, prefab glass office, glass front office cabin, portable office with glass wall, 40 x 10 ft glass office cabin",
+  },
+  /* Portable Restaurant Cabin (id 78) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the owner's
+   * H1, word for word. The copy gives no meta title or description, so both are drawn from the copy: the
+   * size, the kitchen and the 24 seats. The description's price is read from the same record as the price
+   * box (quoteOnlyPackagePrices.ts), so they can never differ; the SKU is never fed and has no JSON-LD
+   * Offer. Every keyword names a restaurant cabin or a portable restaurant; none uses a term another page
+   * owns: container restaurant, modular restaurant, container kitchen and cafe (Container Cafe and
+   * Restaurant, id 47), coffee shop (Container Coffee Shop, id 77), canteen, mess and dining hall
+   * (Portable Canteen Cabin for Workers, id 52), bakery (72) or shop (no keyword cannibalisation, owner
+   * rule 2026-11-05). `title` must stay byte-identical to productCommerce "78".feedTitle, which is what
+   * renders (no brand suffix). */
+  "78": {
+    title: "Portable Restaurant Cabin – 40 × 12 ft | Kitchen and 24 Seats",
+    h1: "Portable Restaurant Cabin – 40 × 12 ft",
+    description:
+      "A 40 × 12 ft portable restaurant cabin with a 12 × 12 ft kitchen, exhaust hood, six tables and 24 chairs, and panoramic glass windows." +
+      (RESTAURANT_CABIN_PRICE ? ` ${packagePriceInclGst(RESTAURANT_CABIN_PRICE)} incl. GST.` : ""),
+    keywords: "portable restaurant cabin, portable restaurant, restaurant cabin, prefab restaurant cabin, prefabricated restaurant, 40 x 12 ft restaurant cabin, 480 sq ft restaurant cabin, highway restaurant cabin, portable dhaba cabin",
   },
   /* Portable Cloud Kitchen, 20 × 10 ft (id 79) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
    * owner's H1, word for word. The copy has no meta title, description or keywords, so these are drawn from

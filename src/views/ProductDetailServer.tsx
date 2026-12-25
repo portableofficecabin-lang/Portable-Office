@@ -141,6 +141,7 @@ import { PortableRetailShowroomContent } from "@/components/products/PortableRet
 import { ResortReceptionCabinContent } from "@/components/products/ResortReceptionCabinContent";
 import { ElectricalControlRoomCabinContent } from "@/components/products/ElectricalControlRoomCabinContent";
 import { PortableGlassOfficeCabinContent } from "@/components/products/PortableGlassOfficeCabinContent";
+import { PortableRestaurantCabinContent } from "@/components/products/PortableRestaurantCabinContent";
 import { PortableCloudKitchenContent } from "@/components/products/PortableCloudKitchenContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -1158,6 +1159,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "electrical-control-room-cabin" && <div className="mt-16"><ElectricalControlRoomCabinContent /></div>}
           {/* Owner's page copy, 2026-12-23 (enquiry-only; its ex-works price is also in the price box above). */}
           {slug === "portable-glass-office-cabin" && <div className="mt-16"><PortableGlassOfficeCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only; its ex-works price is also in the price box above). */}
+          {slug === "portable-restaurant-cabin" && <div className="mt-16"><PortableRestaurantCabinContent /></div>}
           {/* Owner's page copy, 2026-12-24 (enquiry-only). Its "Pricing" sentence reads the price-box record. */}
           {slug === "portable-cloud-kitchen" && <div className="mt-16"><PortableCloudKitchenContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —
