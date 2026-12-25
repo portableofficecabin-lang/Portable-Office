@@ -1,0 +1,183 @@
+{
+  "feed": {
+    "g:id": "POC-SOC-SPOC",
+    "g:title": "Steel Office Container with Insulated Walls & Roof for Site Offices | Portable Office Cabin",
+    "g:description": "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–10 working days; on-site placement depends on site readiness. Reusable across multiple projects.",
+    "g:link": "https://portableofficecabin.com/products/steel-portable-office-container",
+    "g:image_link": "https://portableofficecabin.com/images/products/steel-portable-office-container-crane.webp",
+    "g:availability": "in_stock",
+    "g:price": "188800.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Site Office Containers",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Frame Material: ISMC / RHS structural steel",
+      "Cladding: MS or galvanized steel sheets, 1.2–1.6 mm thickness",
+      "Wall Insulation: PUF, EPS, glass wool, or rock wool — 40–60 mm",
+      "Floor: Steel frame base with marine plywood/cement board + vinyl/PVC flooring",
+      "Roof: Insulated panels with slope for rainwater drainage",
+      "Sizes Available: 10 ft, 20 ft, 30 ft, 40 ft lengths; 8.5–9.5 ft height"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Frame Material</g:attribute_name>\n        <g:attribute_value>ISMC / RHS structural steel</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Cladding</g:attribute_name>\n        <g:attribute_value>MS or galvanized steel sheets, 1.2–1.6 mm thickness</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Wall Insulation</g:attribute_name>\n        <g:attribute_value>PUF, EPS, glass wool, or rock wool — 40–60 mm</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Floor</g:attribute_name>\n        <g:attribute_value>Steel frame base with marine plywood/cement board + vinyl/PVC flooring</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Roof</g:attribute_name>\n        <g:attribute_value>Insulated panels with slope for rainwater drainage</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Sizes Available</g:attribute_name>\n        <g:attribute_value>10 ft, 20 ft, 30 ft, 40 ft lengths; 8.5–9.5 ft height</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Weight (20 ft)</g:attribute_name>\n        <g:attribute_value>2000–2200 kg empty</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>Factory-fitted copper wiring, MCB panel, 6–12 LEDs, 15A sockets</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Delivery</g:attribute_name>\n        <g:attribute_value>Dispatched within 7–10 working days; on-site placement depends on site readiness</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "28",
+    "sku": "POC-SOC-SPOC",
+    "basePrice": 160000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Steel Office Container",
+    "feedTitle": "Steel Office Container with Insulated Walls & Roof for Site Offices | Portable Office Cabin",
+    "size": "10ft to 40ft",
+    "material": "ISMC / RHS Steel Frame, Insulated Walls & Roof",
+    "bestFor": "Site Offices",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Site Office Containers"
+  },
+  "page": {
+    "path": "/products/steel-portable-office-container",
+    "name": "Steel Portable Office Container",
+    "category": "site-office-containers",
+    "shortDescription": "Prefabricated steel office containers — 10 ft to 40 ft with factory-fitted interiors, insulation & rapid deployment",
+    "description": "Steel portable office container built from ISMC/RHS structural steel framing with 1.2–1.6 mm MS or GI cladding. Available in 10 ft, 20 ft, 30 ft, and 40 ft lengths. Factory-fitted electricals, PUF/EPS/rock wool insulation (40–60 mm), and modular furniture. Dispatched within 7–10 working days; on-site placement depends on site readiness. Reusable across multiple projects.",
+    "specifications": [
+      {
+        "label": "Frame Material",
+        "value": "ISMC / RHS structural steel"
+      },
+      {
+        "label": "Cladding",
+        "value": "MS or galvanized steel sheets, 1.2–1.6 mm thickness"
+      },
+      {
+        "label": "Wall Insulation",
+        "value": "PUF, EPS, glass wool, or rock wool — 40–60 mm"
+      },
+      {
+        "label": "Floor",
+        "value": "Steel frame base with marine plywood/cement board + vinyl/PVC flooring"
+      },
+      {
+        "label": "Roof",
+        "value": "Insulated panels with slope for rainwater drainage"
+      },
+      {
+        "label": "Sizes Available",
+        "value": "10 ft, 20 ft, 30 ft, 40 ft lengths; 8.5–9.5 ft height"
+      },
+      {
+        "label": "Weight (20 ft)",
+        "value": "2000–2200 kg empty"
+      },
+      {
+        "label": "Electrical",
+        "value": "Factory-fitted copper wiring, MCB panel, 6–12 LEDs, 15A sockets"
+      },
+      {
+        "label": "Delivery",
+        "value": "Dispatched within 7–10 working days; on-site placement depends on site readiness"
+      }
+    ],
+    "features": [
+      "ISMC/RHS structural steel framework",
+      "PUF/EPS/rock wool insulation for Indian climate extremes",
+      "Factory-fitted electricals with MCB panel and LED lighting",
+      "1.5-ton split AC provision maintaining 24–28°C indoors",
+      "Stackable G+1 and G+2 configurations with staircase",
+      "Modular partitions for cabins, meeting rooms, and open-plan layouts",
+      "Reusable across multiple projects",
+      "Pre-dispatch quality: ultrasonic weld testing, rain leakage testing",
+      "ACP facade and branding customization available"
+    ],
+    "images": [],
+    "inStock": true,
+    "seo": {
+      "title": "Steel Office Container 10–40ft | Portable Office Cabin",
+      "description": "Portable steel office container with ISMC/RHS frame, stackable G+1 & G+2 setups, PUF insulation. Price incl. GST, buy online.",
+      "keywords": "portable steel office container, stackable container office, ISMC steel container office, G+1 container office, 10ft portable office container, RHS steel office container India"
+    }
+  },
+  "imageFiles": {
+    "https://portableofficecabin.com/images/products/steel-portable-office-container-crane.webp": "7e05a7146e373d3000376e73eb4b8573db702cf049ea8dba6a60760ec847351d"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 188800,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 18880000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 188800,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 20380000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 188800,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 20680000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 188800,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 22180000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 188800,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 21680000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 188800,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 23180000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 188800,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 23380000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 188800,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 24880000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 37760000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

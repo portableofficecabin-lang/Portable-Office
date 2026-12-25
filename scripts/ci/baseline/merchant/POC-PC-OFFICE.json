@@ -1,0 +1,172 @@
+{
+  "feed": {
+    "g:id": "POC-PC-OFFICE",
+    "g:title": "Office Portable Cabin Insulated Mild Steel Frame for Site Offices | Portable Office Cabin",
+    "g:description": "Fast, flexible office portable cabin built for Indian project sites, factories, campuses, and field operations with insulated panels, office-ready electricals, and easy relocation.",
+    "g:link": "https://portableofficecabin.com/products/office-portable-cabin",
+    "g:image_link": "https://portableofficecabin.com/images/products/office-portable-cabin-main.webp",
+    "g:availability": "in_stock",
+    "g:price": "336300.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Portable Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Popular Sizes: 10x8 ft, 20x8 ft, 20x10 ft, 30x10 ft, 40x10 ft",
+      "Frame: Mild steel frame with welded joints",
+      "Panels: 40–50 mm PUF or EPS insulated sandwich panels",
+      "Flooring: 18 mm marine plywood with vinyl or cement board finish",
+      "Windows: uPVC or aluminium sliding windows",
+      "Electrical: Concealed wiring, MCB box, LED lights, 5A/15A sockets, AC point"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Popular Sizes</g:attribute_name>\n        <g:attribute_value>10x8 ft, 20x8 ft, 20x10 ft, 30x10 ft, 40x10 ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Frame</g:attribute_name>\n        <g:attribute_value>Mild steel frame with welded joints</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Panels</g:attribute_name>\n        <g:attribute_value>40–50 mm PUF or EPS insulated sandwich panels</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Flooring</g:attribute_name>\n        <g:attribute_value>18 mm marine plywood with vinyl or cement board finish</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Windows</g:attribute_name>\n        <g:attribute_value>uPVC or aluminium sliding windows</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>Concealed wiring, MCB box, LED lights, 5A/15A sockets, AC point</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Installation</g:attribute_name>\n        <g:attribute_value>Optional — added at checkout</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "21",
+    "sku": "POC-PC-OFFICE",
+    "basePrice": 285000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Office Portable Cabin",
+    "feedTitle": "Office Portable Cabin Insulated Mild Steel Frame for Site Offices | Portable Office Cabin",
+    "size": "Custom sizes",
+    "material": "Mild Steel Frame",
+    "bestFor": "Site Offices",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Portable Cabins"
+  },
+  "page": {
+    "path": "/products/office-portable-cabin",
+    "name": "Office Portable Cabin",
+    "category": "portable-cabins",
+    "shortDescription": "Prefab office cabin for fast deployment, daily comfort, and repeat relocation",
+    "description": "Fast, flexible office portable cabin built for Indian project sites, factories, campuses, and field operations with insulated panels, office-ready electricals, and easy relocation.",
+    "specifications": [
+      {
+        "label": "Popular Sizes",
+        "value": "10x8 ft, 20x8 ft, 20x10 ft, 30x10 ft, 40x10 ft"
+      },
+      {
+        "label": "Frame",
+        "value": "Mild steel frame with welded joints"
+      },
+      {
+        "label": "Panels",
+        "value": "40–50 mm PUF or EPS insulated sandwich panels"
+      },
+      {
+        "label": "Flooring",
+        "value": "18 mm marine plywood with vinyl or cement board finish"
+      },
+      {
+        "label": "Windows",
+        "value": "uPVC or aluminium sliding windows"
+      },
+      {
+        "label": "Electrical",
+        "value": "Concealed wiring, MCB box, LED lights, 5A/15A sockets, AC point"
+      },
+      {
+        "label": "Installation",
+        "value": "Optional — added at checkout"
+      }
+    ],
+    "features": [
+      "Ready for occupancy with electrical fittings and insulation",
+      "Relocatable across multiple projects with crane handling points",
+      "Suitable for site offices, school admin blocks, factory cabins, and public-sector field offices",
+      "Supports office + toilet, meeting room, and multi-cabin expansion layouts",
+      "Built for Indian summers, monsoons, and high-mobility project environments"
+    ],
+    "images": [
+      "/images/products/office-portable-cabin-main.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Office Portable Cabin – Insulated Prefab Site Office",
+      "description": "Office portable cabin in India with fast delivery, insulated panels, office-ready electricals & flexible layouts for sites, factories & project offices.",
+      "keywords": "office portable cabin, portable office cabin India, site office cabin, prefab office cabin, modular office cabin, portable cabin office, office cabin manufacturer India"
+    }
+  },
+  "imageFiles": {
+    "/images/products/office-portable-cabin-main.webp": "549b916af1b0733fadfe1cf321e517b188ab9494250fea61c83387404dab3e19",
+    "https://portableofficecabin.com/images/products/office-portable-cabin-main.webp": "549b916af1b0733fadfe1cf321e517b188ab9494250fea61c83387404dab3e19"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 336300,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 33630000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 336300,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 35130000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 336300,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 35430000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 336300,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 36930000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 336300,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 36430000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 336300,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 37930000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 336300,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 38130000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 336300,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 39630000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 67260000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "feed": {
+    "g:id": "POC-CO-20X10",
+    "g:title": "Container Office Cabin 20 ft x 10 ft (200 sq ft) Corrugated MS Steel for Project Site Offices | Portable Office Cabin",
+    "g:description": "Container Office Cabin in the 20 ft x 10 ft standard size — 200 sq ft of built-up area, 8 ft 6 in external height, corrugated ms steel shell. A container office is a factory-built, fully finished steel workspace that arrives ready to use and can be relocated between project sites. The steel frame, insulated walls, electrical wiring, lighting, flooring and windows are fitted before it leaves the factory, and each size lists its own construction and fittings.",
+    "g:link": "https://portableofficecabin.com/products/container-office/20x10-ft",
+    "g:image_link": "https://portableofficecabin.com/images/products/container-office-20x10-concept-three-quarter.webp",
+    "g:additional_image_link": [
+      "https://portableofficecabin.com/images/products/container-office-20x10-concept-front.webp",
+      "https://portableofficecabin.com/images/products/container-office-20x10-concept-rear.webp",
+      "https://portableofficecabin.com/images/products/container-office-20x10-concept-roof.webp"
+    ],
+    "g:availability": "in_stock",
+    "g:price": "283200.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:item_group_id": "POC-CO",
+    "g:item_group_title": "Container Office Cabin",
+    "g:size": "20 ft x 10 ft",
+    "g:size_type": "regular",
+    "g:size_system": "IN",
+    "g:variant_option": "Dimensions: 20 ft x 10 ft",
+    "g:product_type": "Container Offices",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Frame / Material: Corrugated MS Steel",
+      "Brand: Portable Office Cabin",
+      "Frame: Mild steel: ISMC 100 x 50 mm base frame (6 mm); 50 x 50 mm MS tube roof frame and wall stiffeners (3 mm)",
+      "Wall Panels: Corrugated MS sheet, 1.2 mm (18 gauge), welded; pre-laminated MDF inner boards",
+      "Insulation: 25 mm glass wool, 50 kg/m³ density, on the walls and ceiling",
+      "Roof: Sloped MS sheet roof, 1.2 mm (18 gauge)"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Frame / Material</g:attribute_name>\n        <g:attribute_value>Corrugated MS Steel</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Brand</g:attribute_name>\n        <g:attribute_value>Portable Office Cabin</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Frame</g:attribute_name>\n        <g:attribute_value>Mild steel: ISMC 100 x 50 mm base frame (6 mm); 50 x 50 mm MS tube roof frame and wall stiffeners (3 mm)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Wall Panels</g:attribute_name>\n        <g:attribute_value>Corrugated MS sheet, 1.2 mm (18 gauge), welded; pre-laminated MDF inner boards</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Insulation</g:attribute_name>\n        <g:attribute_value>25 mm glass wool, 50 kg/m³ density, on the walls and ceiling</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Roof</g:attribute_name>\n        <g:attribute_value>Sloped MS sheet roof, 1.2 mm (18 gauge)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Flooring</g:attribute_name>\n        <g:attribute_value>1 mm PVC vinyl flooring</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Doors</g:attribute_name>\n        <g:attribute_value>1 lockable MS entrance door</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Windows</g:attribute_name>\n        <g:attribute_value>3 UPVC sliding windows, 2-track, with glass and safety grills</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>Copper wiring with MCB board, 4 LED lights, 2 cabin fans, switches and sockets</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>HVAC</g:attribute_name>\n        <g:attribute_value>1 split AC provision (AC unit not included)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Finish</g:attribute_name>\n        <g:attribute_value>Primer and enamel anti-rust paint</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "POC-CO-20X10",
+    "sku": "POC-CO-20X10",
+    "basePrice": 240000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "feedAvailability": "in_stock",
+    "h1Title": "Container Office Cabin 20 ft × 10 ft",
+    "feedTitle": "Container Office Cabin 20 ft x 10 ft (200 sq ft) Corrugated MS Steel for Project Site Offices | Portable Office Cabin",
+    "size": "20 ft x 10 ft x 8 ft 6 in",
+    "material": "Corrugated MS Steel",
+    "bestFor": "Project Site Offices",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Container Offices",
+    "extraSpecs": [
+      {
+        "label": "Built-up Area",
+        "value": "200 sq ft"
+      },
+      {
+        "label": "Frame",
+        "value": "Mild steel: ISMC 100 x 50 mm base frame (6 mm); 50 x 50 mm MS tube roof frame and wall stiffeners (3 mm)"
+      },
+      {
+        "label": "Wall Panels",
+        "value": "Corrugated MS sheet, 1.2 mm (18 gauge), welded; pre-laminated MDF inner boards"
+      },
+      {
+        "label": "Insulation",
+        "value": "25 mm glass wool, 50 kg/m³ density, on the walls and ceiling"
+      },
+      {
+        "label": "Roof",
+        "value": "Sloped MS sheet roof, 1.2 mm (18 gauge)"
+      },
+      {
+        "label": "Flooring",
+        "value": "1 mm PVC vinyl flooring"
+      },
+      {
+        "label": "Doors",
+        "value": "1 lockable MS entrance door"
+      },
+      {
+        "label": "Windows",
+        "value": "3 UPVC sliding windows, 2-track, with glass and safety grills"
+      },
+      {
+        "label": "Electrical",
+        "value": "Copper wiring with MCB board, 4 LED lights, 2 cabin fans, switches and sockets"
+      },
+      {
+        "label": "HVAC",
+        "value": "1 split AC provision (AC unit not included)"
+      },
+      {
+        "label": "Finish",
+        "value": "Primer and enamel anti-rust paint"
+      }
+    ]
+  },
+  "page": {
+    "path": "/products/container-office/20x10-ft",
+    "name": "Container Office Cabin 20 ft × 10 ft",
+    "category": "container-offices",
+    "shortDescription": "Container Office Cabin, 20 ft x 10 ft — 200 sq ft built-up area.",
+    "description": "Container Office Cabin in the 20 ft x 10 ft standard size — 200 sq ft of built-up area, 8 ft 6 in external height, corrugated ms steel shell. A container office is a factory-built, fully finished steel workspace that arrives ready to use and can be relocated between project sites. The steel frame, insulated walls, electrical wiring, lighting, flooring and windows are fitted before it leaves the factory, and each size lists its own construction and fittings.",
+    "specifications": [
+      {
+        "label": "Size",
+        "value": "20 ft x 10 ft"
+      },
+      {
+        "label": "Dimensions (L x W x H)",
+        "value": "20 ft x 10 ft x 8 ft 6 in"
+      },
+      {
+        "label": "Built-up Area",
+        "value": "200 sq ft"
+      },
+      {
+        "label": "Frame / Material",
+        "value": "Corrugated MS Steel"
+      },
+      {
+        "label": "Brand",
+        "value": "Portable Office Cabin"
+      },
+      {
+        "label": "Frame",
+        "value": "Mild steel: ISMC 100 x 50 mm base frame (6 mm); 50 x 50 mm MS tube roof frame and wall stiffeners (3 mm)"
+      },
+      {
+        "label": "Wall Panels",
+        "value": "Corrugated MS sheet, 1.2 mm (18 gauge), welded; pre-laminated MDF inner boards"
+      },
+      {
+        "label": "Insulation",
+        "value": "25 mm glass wool, 50 kg/m³ density, on the walls and ceiling"
+      },
+      {
+        "label": "Roof",
+        "value": "Sloped MS sheet roof, 1.2 mm (18 gauge)"
+      },
+      {
+        "label": "Flooring",
+        "value": "1 mm PVC vinyl flooring"
+      },
+      {
+        "label": "Doors",
+        "value": "1 lockable MS entrance door"
+      },
+      {
+        "label": "Windows",
+        "value": "3 UPVC sliding windows, 2-track, with glass and safety grills"
+      },
+      {
+        "label": "Electrical",
+        "value": "Copper wiring with MCB board, 4 LED lights, 2 cabin fans, switches and sockets"
+      },
+      {
+        "label": "HVAC",
+        "value": "1 split AC provision (AC unit not included)"
+      },
+      {
+        "label": "Finish",
+        "value": "Primer and enamel anti-rust paint"
+      }
+    ],
+    "features": [
+      "Dispatched within 7–10 working days of order confirmation",
+      "Fully relocatable across project sites",
+      "Reusable across multiple project cycles",
+      "Integrates solar panels, LED & energy-efficient systems",
+      "Wind-resistant, weatherproof all-steel construction"
+    ],
+    "images": [
+      "/images/products/container-office-20x10-concept-three-quarter.webp",
+      "/images/products/container-office-20x10-concept-front.webp",
+      "/images/products/container-office-20x10-concept-rear.webp",
+      "/images/products/container-office-20x10-concept-roof.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Container Office Cabin 20 ft × 10 ft | Portable Office Cabin",
+      "description": "Container Office Cabin 20 ft × 10 ft – quality portable structure manufactured in India. Customizable, durable & delivered pan-India. Contact us for a free quote!",
+      "keywords": "Container Office Cabin 20 ft × 10 ft, portable cabin, portable office, prefab structure India, modular building"
+    }
+  },
+  "imageFiles": {
+    "/images/products/container-office-20x10-concept-front.webp": "95bb255144bb06493dba0080f1ba52e2073c199d6bbab59d55cf5681e093f2c4",
+    "/images/products/container-office-20x10-concept-rear.webp": "04450c0736e3edd2ddbb1da478dfa1d58b1dbafa4801ca5034bcf7c8b1f3157a",
+    "/images/products/container-office-20x10-concept-roof.webp": "17619a29090074fc3e272c100fb022059fa9391e537fe99c7427ed2c40657953",
+    "/images/products/container-office-20x10-concept-three-quarter.webp": "cc88568a6ed1056bab08640bbdcb9bdc423c6db047ed2685ec0a615d42ff80bb",
+    "https://portableofficecabin.com/images/products/container-office-20x10-concept-front.webp": "95bb255144bb06493dba0080f1ba52e2073c199d6bbab59d55cf5681e093f2c4",
+    "https://portableofficecabin.com/images/products/container-office-20x10-concept-rear.webp": "04450c0736e3edd2ddbb1da478dfa1d58b1dbafa4801ca5034bcf7c8b1f3157a",
+    "https://portableofficecabin.com/images/products/container-office-20x10-concept-roof.webp": "17619a29090074fc3e272c100fb022059fa9391e537fe99c7427ed2c40657953",
+    "https://portableofficecabin.com/images/products/container-office-20x10-concept-three-quarter.webp": "cc88568a6ed1056bab08640bbdcb9bdc423c6db047ed2685ec0a615d42ff80bb"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 283200,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 28320000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 283200,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 29820000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 283200,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 30120000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 283200,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 31620000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 283200,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 31120000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 283200,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 32620000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 283200,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 32820000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 283200,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 34320000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 56640000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

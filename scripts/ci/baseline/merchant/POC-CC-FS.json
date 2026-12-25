@@ -1,0 +1,179 @@
+{
+  "feed": {
+    "g:id": "POC-CC-FS",
+    "g:title": "Used Cargo Container 20ft Cargo-Worthy Corten Steel for Storage & Modular Conversion | Portable Office Cabin",
+    "g:description": "One used, cargo-worthy 20 ft cargo container for storage, transport, and modular conversions. New, one-trip, and other sizes (10 ft, 30 ft, 40 ft GP, 40 ft HC, and reefer) are quoted separately, with pan-India supply.",
+    "g:link": "https://portableofficecabin.com/products/cargo-container-for-sale",
+    "g:image_link": "https://portableofficecabin.com/images/products/cargo-container-for-sale-main.webp",
+    "g:availability": "in_stock",
+    "g:price": "147500.00 INR",
+    "g:identifier_exists": "no",
+    "g:condition": "used",
+    "g:product_type": "Cargo Storage & Shipping Containers",
+    "g:google_product_category": "5831",
+    "g:product_highlight": [
+      "Size: 20 ft",
+      "Condition: Used, cargo-worthy",
+      "Construction: Corten steel shell with marine plywood or chequered steel flooring",
+      "Applications: Storage, transport, office conversion, homes, cafés, labour accommodation",
+      "Supply Model: Outright sale and turnkey conversion",
+      "Coverage: Pan-India delivery from major ports and inland depots"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Size</g:attribute_name>\n        <g:attribute_value>20 ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Condition</g:attribute_name>\n        <g:attribute_value>Used, cargo-worthy</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Construction</g:attribute_name>\n        <g:attribute_value>Corten steel shell with marine plywood or chequered steel flooring</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Applications</g:attribute_name>\n        <g:attribute_value>Storage, transport, office conversion, homes, cafés, labour accommodation</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Supply Model</g:attribute_name>\n        <g:attribute_value>Outright sale and turnkey conversion</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Coverage</g:attribute_name>\n        <g:attribute_value>Pan-India delivery from major ports and inland depots</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Other Sizes & Grades</g:attribute_name>\n        <g:attribute_value>10 ft fabricated / 30 ft custom / 40 ft GP / 40 ft HC; new, one-trip, wind & water tight and as-is: quoted separately</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "17",
+    "sku": "POC-CC-FS",
+    "basePrice": 125000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Cargo Container for Sale",
+    "feedTitle": "Used Cargo Container 20ft Cargo-Worthy Corten Steel for Storage & Modular Conversion | Portable Office Cabin",
+    "size": "20 ft",
+    "material": "Corten Steel",
+    "bestFor": "Storage & Conversion",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "5831",
+    "productType": "Cargo Storage & Shipping Containers",
+    "extraSpecs": [
+      {
+        "label": "Condition",
+        "value": "Used, cargo-worthy"
+      }
+    ]
+  },
+  "page": {
+    "path": "/products/cargo-container-for-sale",
+    "name": "Cargo Container for Sale",
+    "category": "cargo-storage-shipping-containers",
+    "shortDescription": "Buy cargo containers across India with delivery and fabrication support",
+    "description": "One used, cargo-worthy 20 ft cargo container for storage, transport, and modular conversions. New, one-trip, and other sizes (10 ft, 30 ft, 40 ft GP, 40 ft HC, and reefer) are quoted separately, with pan-India supply.",
+    "specifications": [
+      {
+        "label": "Size",
+        "value": "20 ft"
+      },
+      {
+        "label": "Condition",
+        "value": "Used, cargo-worthy"
+      },
+      {
+        "label": "Construction",
+        "value": "Corten steel shell with marine plywood or chequered steel flooring"
+      },
+      {
+        "label": "Applications",
+        "value": "Storage, transport, office conversion, homes, cafés, labour accommodation"
+      },
+      {
+        "label": "Supply Model",
+        "value": "Outright sale and turnkey conversion"
+      },
+      {
+        "label": "Coverage",
+        "value": "Pan-India delivery from major ports and inland depots"
+      },
+      {
+        "label": "Other Sizes & Grades",
+        "value": "10 ft fabricated / 30 ft custom / 40 ft GP / 40 ft HC; new, one-trip, wind & water tight and as-is: quoted separately"
+      }
+    ],
+    "features": [
+      "This listing is one used, cargo-worthy 20 ft container; new, one-trip, and other sizes are quoted separately",
+      "Suitable for storage, shipping, offices, homes, and modular infrastructure",
+      "Pan-India transport, unloading, and installation coordination",
+      "In-house conversion for insulated offices and prefab structures",
+      "Bulk supply support for contractors, factories, institutions, and government buyers",
+      "Available on outright purchase with turnkey conversion support"
+    ],
+    "images": [
+      "/placeholder.svg"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Cargo Container for Sale in India | Portable Office Cabin",
+      "h1": "Cargo Container for Sale",
+      "description": "Cargo containers for sale, rent or lease in India. 10 ft to 40 ft HC & reefer formats with in-house conversion for offices, homes & modular infrastructure.",
+      "keywords": "cargo container for sale, cargo container on rent India, container rental India, cargo container conversion, 20 ft cargo container price, 40 ft container rent, reefer container India, container lease India"
+    }
+  },
+  "imageFiles": {
+    "/placeholder.svg": "64badf7aabda0b9630b87020ffb6095cb858ccbcf66b355c2aa08b1063954d3b",
+    "https://portableofficecabin.com/images/products/cargo-container-for-sale-main.webp": "b95aabaf8d843986381439a193cd7e0431afa7bdfe63ba1c0a845b20a8672fdf"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 147500,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 14750000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 147500,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 16250000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 147500,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 16550000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 147500,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 18050000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 147500,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 17550000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 147500,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 19050000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 147500,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 19250000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 147500,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 20750000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 29500000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

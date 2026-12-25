@@ -1,0 +1,97 @@
+{
+  "gstRate": 0.18,
+  "dispatchWorkingDays": {
+    "min": 7,
+    "max": 10
+  },
+  "dispatchBusinessDays": "Monday-Saturday",
+  "installation": {
+    "label": "On-site installation & positioning",
+    "description": "Our team levels the base, positions the unit and completes handover. Crane/hydra charges at site are included for standard single-unit placements. Foundation and civil work are quoted separately.",
+    "rate": 15000
+  },
+  "installationScope": [
+    {
+      "title": "Base levelling",
+      "text": "Our team levels the base."
+    },
+    {
+      "title": "Positioning",
+      "text": "We position the unit on site."
+    },
+    {
+      "title": "Crane / hydra",
+      "text": "Crane or hydra charges at site are included for standard single-unit placements."
+    },
+    {
+      "title": "Handover",
+      "text": "We complete the handover."
+    }
+  ],
+  "installationNotCovered": [
+    "Foundation and civil work are not part of the installation option; they are quoted separately.",
+    "Crane or hydra for a non-standard placement (for example a multi-unit or stacked placement, or a site with restricted access) is subject to feasibility and needs a separate written quotation, agreed before you pay."
+  ],
+  "shippingZones": [
+    {
+      "id": "zone-1",
+      "name": "Zone 1 — Eligible PIN codes",
+      "description": "Free delivery to PIN codes beginning 560, 562, 563 or 635.",
+      "rate": 0,
+      "transitDaysMin": 1,
+      "transitDaysMax": 2,
+      "pincodePrefixes": [
+        "560",
+        "562",
+        "563",
+        "635"
+      ]
+    },
+    {
+      "id": "zone-2",
+      "name": "Zone 2 — Karnataka & Tamil Nadu",
+      "description": "Rest of Karnataka and Tamil Nadu, including Puducherry and Karaikal.",
+      "rate": 18000,
+      "transitDaysMin": 2,
+      "transitDaysMax": 4,
+      "pincodePrefixes": [
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64"
+      ]
+    },
+    {
+      "id": "zone-3",
+      "name": "Zone 3 — South India",
+      "description": "Andhra Pradesh, Telangana and Kerala, including Mahe and Yanam.",
+      "rate": 28000,
+      "transitDaysMin": 3,
+      "transitDaysMax": 5,
+      "pincodePrefixes": [
+        "50",
+        "51",
+        "52",
+        "53",
+        "67",
+        "68",
+        "69"
+      ]
+    },
+    {
+      "id": "zone-4",
+      "name": "Zone 4 — Rest of India",
+      "description": "All other serviceable pincodes across India.",
+      "rate": 45000,
+      "transitDaysMin": 5,
+      "transitDaysMax": 10,
+      "pincodePrefixes": []
+    }
+  ],
+  "feedShippingSha256": "4daa32ad5a4d5e26939ebe6ab2444b7c5211673319bc882f52a2032baf530f91"
+}

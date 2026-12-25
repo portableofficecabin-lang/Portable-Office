@@ -1,0 +1,185 @@
+{
+  "feed": {
+    "g:id": "POC-CO-40MD",
+    "g:title": "40x8 ft Modern Container Office - Insulated Office Cabin | Portable Office Cabin",
+    "g:description": "This isn't your typical container — we've fitted it out like a proper modern office. Glass facade option, split AC already installed, acoustic panels so you can actually take calls without shouting. Popular with startups who want something different without the permanent construction hassle.",
+    "g:link": "https://portableofficecabin.com/products/modern-container-office",
+    "g:image_link": "https://portableofficecabin.com/images/products/modern-container-office-40ft-front.webp",
+    "g:additional_image_link": [
+      "https://portableofficecabin.com/images/products/modern-container-office-40ft-installation.webp",
+      "https://portableofficecabin.com/images/products/modern-container-office-40ft-left-back.webp",
+      "https://portableofficecabin.com/images/products/modern-container-office-40ft-left-side.webp",
+      "https://portableofficecabin.com/images/products/modern-container-office-40ft-right-side.webp"
+    ],
+    "g:availability": "in_stock",
+    "g:price": "1888000.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Container Offices",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Dimensions: 40ft x 8ft x 9.5ft",
+      "Floor Area: 320 sq ft",
+      "Ceiling: Acoustic panels",
+      "Flooring: Vinyl wood finish",
+      "HVAC: Split AC included",
+      "Lighting: LED panel lights"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Dimensions</g:attribute_name>\n        <g:attribute_value>40ft x 8ft x 9.5ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Floor Area</g:attribute_name>\n        <g:attribute_value>320 sq ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Ceiling</g:attribute_name>\n        <g:attribute_value>Acoustic panels</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Flooring</g:attribute_name>\n        <g:attribute_value>Vinyl wood finish</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>HVAC</g:attribute_name>\n        <g:attribute_value>Split AC included</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Lighting</g:attribute_name>\n        <g:attribute_value>LED panel lights</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "3",
+    "sku": "POC-CO-40MD",
+    "basePrice": 1600000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Modern Container Office",
+    "feedTitle": "40x8 ft Modern Container Office - Insulated Office Cabin | Portable Office Cabin",
+    "size": "40ft x 8ft x 9.5ft (320 sq ft)",
+    "material": "Corten Steel Container Shell",
+    "bestFor": "Modern Workspaces",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Container Offices"
+  },
+  "page": {
+    "path": "/products/modern-container-office",
+    "name": "Modern Container Office",
+    "category": "container-offices",
+    "shortDescription": "Container transformed into a sleek modern workspace",
+    "description": "This isn't your typical container — we've fitted it out like a proper modern office. Glass facade option, split AC already installed, acoustic panels so you can actually take calls without shouting. Popular with startups who want something different without the permanent construction hassle.",
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "40ft x 8ft x 9.5ft"
+      },
+      {
+        "label": "Floor Area",
+        "value": "320 sq ft"
+      },
+      {
+        "label": "Ceiling",
+        "value": "Acoustic panels"
+      },
+      {
+        "label": "Flooring",
+        "value": "Vinyl wood finish"
+      },
+      {
+        "label": "HVAC",
+        "value": "Split AC included"
+      },
+      {
+        "label": "Lighting",
+        "value": "LED panel lights"
+      }
+    ],
+    "features": [
+      "Full glass front available",
+      "Network cables already run",
+      "Quiet enough for video calls",
+      "Attached washroom option",
+      "Reception counter can be added"
+    ],
+    "images": [
+      "/images/products/modern-container-office-40ft-front.webp",
+      "/images/products/modern-container-office-40ft-installation.webp",
+      "/images/products/modern-container-office-40ft-left-back.webp",
+      "/images/products/modern-container-office-40ft-left-side.webp",
+      "/images/products/modern-container-office-40ft-right-side.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Modern Container Office 40ft | Portable Office Cabin",
+      "description": "Designer 40ft modern container office with full glass facade, acoustic panels & split AC. Premium corporate workspace for startups. Turnkey install in India.",
+      "keywords": "modern container office design, 40ft glass container office, designer container office India, premium container workspace, acoustic container office, corporate container office"
+    }
+  },
+  "imageFiles": {
+    "/images/products/modern-container-office-40ft-front.webp": "ebb65abb5cd486bd7320429f54f86819b62f7cd312fd4ad633bde069e51ffdd9",
+    "/images/products/modern-container-office-40ft-installation.webp": "58d9787b1e1a6173a3f51d82d3d43f7281396038be013dd475f2ce6894641f79",
+    "/images/products/modern-container-office-40ft-left-back.webp": "9c8bbb36186d31ce3f85d5df85d2569cb611bfbaf93aa707e26cafb56f425d62",
+    "/images/products/modern-container-office-40ft-left-side.webp": "0a209d421a60cc4e19c680ee8bd216a979a5c70023f5e8884169b1fdf7fe16d7",
+    "/images/products/modern-container-office-40ft-right-side.webp": "bbccf161f8ca1ce0c44d235f9537f52acb27adab979bd3460b02b3dd7e2623dc",
+    "https://portableofficecabin.com/images/products/modern-container-office-40ft-front.webp": "ebb65abb5cd486bd7320429f54f86819b62f7cd312fd4ad633bde069e51ffdd9",
+    "https://portableofficecabin.com/images/products/modern-container-office-40ft-installation.webp": "58d9787b1e1a6173a3f51d82d3d43f7281396038be013dd475f2ce6894641f79",
+    "https://portableofficecabin.com/images/products/modern-container-office-40ft-left-back.webp": "9c8bbb36186d31ce3f85d5df85d2569cb611bfbaf93aa707e26cafb56f425d62",
+    "https://portableofficecabin.com/images/products/modern-container-office-40ft-left-side.webp": "0a209d421a60cc4e19c680ee8bd216a979a5c70023f5e8884169b1fdf7fe16d7",
+    "https://portableofficecabin.com/images/products/modern-container-office-40ft-right-side.webp": "bbccf161f8ca1ce0c44d235f9537f52acb27adab979bd3460b02b3dd7e2623dc"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 1888000,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 188800000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 1888000,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 190300000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 1888000,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 190600000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 1888000,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 192100000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 1888000,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 191600000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 1888000,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 193100000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 1888000,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 193300000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 1888000,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 194800000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 377600000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

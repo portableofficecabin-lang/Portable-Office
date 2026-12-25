@@ -1,0 +1,191 @@
+{
+  "feed": {
+    "g:id": "POC-PC-MSPC",
+    "g:title": "MS Portable Cabin — Insulated Steel Site Office Cabin | Portable Office Cabin",
+    "g:description": "Mild steel (MS) portable cabins built in India: how they are constructed, standard sizes, applications, customisation options and installation guidance.",
+    "g:link": "https://portableofficecabin.com/products/ms-portable-cabin",
+    "g:image_link": "https://portableofficecabin.com/images/products/ms-portable-cabin-interior.webp",
+    "g:availability": "in_stock",
+    "g:price": "519200.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Portable Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Popular Sizes: 8x20 ft, 10x20 ft, 10x30 ft, 40x10 ft",
+      "Frame Material: MS C-channel 75x40 mm or RHS 50x50x3 mm",
+      "Wall Panels: 1.5–2 mm MS sheet with 30–50 mm insulation",
+      "Roofing: Sloping MS roof with insulation and EPDM waterproofing",
+      "Flooring: 18 mm cement board with 2 mm vinyl finish",
+      "Windows: Aluminium sliding windows with tinted glass"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Popular Sizes</g:attribute_name>\n        <g:attribute_value>8x20 ft, 10x20 ft, 10x30 ft, 40x10 ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Frame Material</g:attribute_name>\n        <g:attribute_value>MS C-channel 75x40 mm or RHS 50x50x3 mm</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Wall Panels</g:attribute_name>\n        <g:attribute_value>1.5–2 mm MS sheet with 30–50 mm insulation</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Roofing</g:attribute_name>\n        <g:attribute_value>Sloping MS roof with insulation and EPDM waterproofing</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Flooring</g:attribute_name>\n        <g:attribute_value>18 mm cement board with 2 mm vinyl finish</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Windows</g:attribute_name>\n        <g:attribute_value>Aluminium sliding windows with tinted glass</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>6–10 points per 200 sq ft with MCB and LED lights</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Paint System</g:attribute_name>\n        <g:attribute_value>Epoxy zinc phosphate primer with PU top coat</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Applications</g:attribute_name>\n        <g:attribute_value>Office, security, labour accommodation, toilet, classroom</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "11",
+    "sku": "POC-PC-MSPC",
+    "basePrice": 440000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "MS Portable Cabin",
+    "feedTitle": "MS Portable Cabin — Insulated Steel Site Office Cabin | Portable Office Cabin",
+    "size": "Custom sizes",
+    "material": "1.5–2 mm MS Sheet, 30–50 mm Insulation",
+    "bestFor": "Site Offices",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Portable Cabins"
+  },
+  "page": {
+    "path": "/products/ms-portable-cabin",
+    "name": "MS Portable Cabins",
+    "category": "portable-cabins",
+    "shortDescription": "Insulated mild steel portable cabins: construction, sizes and uses",
+    "description": "Mild steel (MS) portable cabins built in India: how they are constructed, standard sizes, applications, customisation options and installation guidance.",
+    "specifications": [
+      {
+        "label": "Popular Sizes",
+        "value": "8x20 ft, 10x20 ft, 10x30 ft, 40x10 ft"
+      },
+      {
+        "label": "Frame Material",
+        "value": "MS C-channel 75x40 mm or RHS 50x50x3 mm"
+      },
+      {
+        "label": "Wall Panels",
+        "value": "1.5–2 mm MS sheet with 30–50 mm insulation"
+      },
+      {
+        "label": "Roofing",
+        "value": "Sloping MS roof with insulation and EPDM waterproofing"
+      },
+      {
+        "label": "Flooring",
+        "value": "18 mm cement board with 2 mm vinyl finish"
+      },
+      {
+        "label": "Windows",
+        "value": "Aluminium sliding windows with tinted glass"
+      },
+      {
+        "label": "Electrical",
+        "value": "6–10 points per 200 sq ft with MCB and LED lights"
+      },
+      {
+        "label": "Paint System",
+        "value": "Epoxy zinc phosphate primer with PU top coat"
+      },
+      {
+        "label": "Applications",
+        "value": "Office, security, labour accommodation, toilet, classroom"
+      }
+    ],
+    "features": [
+      "Ready-to-use deployment with fast factory-built installation",
+      "Relocatable structure for repeated use across project sites",
+      "Custom layouts, finishes, windows, branding, and utilities",
+      "Cost-efficient alternative to permanent construction",
+      "Suitable for offices, security cabins, bunk houses, toilets, and classrooms"
+    ],
+    "images": [
+      "/images/products/ms-portable-cabin-front.webp",
+      "/images/products/ms-portable-cabin-side.webp",
+      "/images/products/ms-portable-cabin-back.webp",
+      "/images/products/ms-portable-cabin-angle.webp",
+      "/images/products/ms-portable-cabin-interior.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "MS Portable Cabin Manufacturer in India | Portable Office Cabin",
+      "h1": "MS Portable Cabin",
+      "description": "MS steel portable cabin manufacturer in India — mild steel site offices, security and accommodation cabins, insulated walls, custom sizes, pan-India delivery.",
+      "keywords": "MS portable cabin, MS portable cabin manufacturer India, mild steel portable cabin, custom size portable cabin, insulated steel cabin, MS site office cabin, MS portable cabin price India, MS cabin sizes, portable office cabin India, site office cabin, security cabin, labour accommodation cabin"
+    }
+  },
+  "imageFiles": {
+    "/images/products/ms-portable-cabin-angle.webp": "8512abf0642328a86039cddde4a0c5f7ee8d02786be54bce8226e86e55879922",
+    "/images/products/ms-portable-cabin-back.webp": "276c0a2dcda91982c4e1c9fbd87d104f1f2727a6a68d31a66deb7e3320b3059a",
+    "/images/products/ms-portable-cabin-front.webp": "4e7cf7d0f1bbb7d1b64b0be4b2da38788f3411525e31297ceb83df08b575f09b",
+    "/images/products/ms-portable-cabin-interior.webp": "6ba264f7981c7083c1cf52c992a12a69f2e7c3bd2d7290addde620a71bfa57c0",
+    "/images/products/ms-portable-cabin-side.webp": "92e300142261cceec28de481ab5c6f87e6da996b8768b4fadcfe60b597b5b349",
+    "https://portableofficecabin.com/images/products/ms-portable-cabin-interior.webp": "6ba264f7981c7083c1cf52c992a12a69f2e7c3bd2d7290addde620a71bfa57c0"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 519200,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 51920000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 519200,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 53420000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 519200,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 53720000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 519200,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 55220000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 519200,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 54720000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 519200,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 56220000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 519200,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 56420000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 519200,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 57920000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 103840000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

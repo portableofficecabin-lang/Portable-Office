@@ -1,0 +1,169 @@
+{
+  "feed": {
+    "g:id": "POC-CO-CABIN",
+    "g:title": "Modular Office Cabin with Glass Partitions for Indoor Workspaces | Portable Office Cabin",
+    "g:description": "Modern modular office cabins — glass-and-steel prefabricated workspaces including manager cabins, team pods, phone booths, meeting rooms, and executive suites.",
+    "g:link": "https://portableofficecabin.com/products/cabins-in-office",
+    "g:image_link": "https://portableofficecabin.com/images/products/cabins-in-office-modern.webp",
+    "g:availability": "in_stock",
+    "g:price": "177000.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Container Offices",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Frame Material: Powder-coated aluminium or steel",
+      "Glass Options: Clear, frosted, tinted — single or double-glazed",
+      "Insulation: PUF/EPS/Gypsum modular panels",
+      "Lighting: LED with motion sensors, 3000K warm tone",
+      "Size Range: 1 m² phone booth to 18+ m² executive cabin",
+      "Installation: Depends on the number of cabins and the office layout"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Frame Material</g:attribute_name>\n        <g:attribute_value>Powder-coated aluminium or steel</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Glass Options</g:attribute_name>\n        <g:attribute_value>Clear, frosted, tinted — single or double-glazed</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Insulation</g:attribute_name>\n        <g:attribute_value>PUF/EPS/Gypsum modular panels</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Lighting</g:attribute_name>\n        <g:attribute_value>LED with motion sensors, 3000K warm tone</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Size Range</g:attribute_name>\n        <g:attribute_value>1 m² phone booth to 18+ m² executive cabin</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Installation</g:attribute_name>\n        <g:attribute_value>Depends on the number of cabins and the office layout</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "27",
+    "sku": "POC-CO-CABIN",
+    "basePrice": 150000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Office Cabins",
+    "feedTitle": "Modular Office Cabin with Glass Partitions for Indoor Workspaces | Portable Office Cabin",
+    "size": "Custom sizes",
+    "material": "Steel Frame with Glass Partitions",
+    "bestFor": "Indoor Workspaces",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Container Offices"
+  },
+  "page": {
+    "path": "/products/cabins-in-office",
+    "name": "Cabins in Office",
+    "category": "container-offices",
+    "shortDescription": "Modern modular office cabins — glass partitions, acoustic booths, meeting pods & executive suites for hybrid workspaces",
+    "description": "Modern modular office cabins — glass-and-steel prefabricated workspaces including manager cabins, team pods, phone booths, meeting rooms, and executive suites.",
+    "specifications": [
+      {
+        "label": "Frame Material",
+        "value": "Powder-coated aluminium or steel"
+      },
+      {
+        "label": "Glass Options",
+        "value": "Clear, frosted, tinted — single or double-glazed"
+      },
+      {
+        "label": "Insulation",
+        "value": "PUF/EPS/Gypsum modular panels"
+      },
+      {
+        "label": "Lighting",
+        "value": "LED with motion sensors, 3000K warm tone"
+      },
+      {
+        "label": "Size Range",
+        "value": "1 m² phone booth to 18+ m² executive cabin"
+      },
+      {
+        "label": "Installation",
+        "value": "Depends on the number of cabins and the office layout"
+      }
+    ],
+    "features": [
+      "Single or double-glazed glass options",
+      "Powder-coated aluminium frames with slim modern profiles",
+      "LED lighting with motion sensors at 3000K warm tones",
+      "Floor/skirting trunking for power and data cabling",
+      "Modular gypsum or PUF insulated privacy panels",
+      "Soft-close doors with acoustic drop seals",
+      "Relocatable and reconfigurable — ideal for leased spaces",
+      "Fire-rated doors and emergency lighting provisions",
+      "Biophilic design options with planters and timber textures",
+      "Smart tech integration — occupancy sensors, booking apps"
+    ],
+    "images": [],
+    "inStock": true,
+    "seo": {
+      "title": "Office Cabins – Modular Workspaces | Portable Office Cabin",
+      "description": "Modern modular office cabins — glass partitions, acoustic booths, meeting pods & executive suites. Get a quote!",
+      "keywords": "cabins in office, office cabin, modular office cabin, glass office partition, acoustic office booth, phone booth office, meeting pod, prefab office cabin, office cabin price India, modular workspace"
+    }
+  },
+  "imageFiles": {
+    "https://portableofficecabin.com/images/products/cabins-in-office-modern.webp": "d98c292d3739197ebcd34cdc7987d07a816147745e77d26f4245a5edfac7d494"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 177000,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 17700000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 177000,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 19200000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 177000,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 19500000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 177000,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 21000000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 177000,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 20500000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 177000,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 22000000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 177000,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 22200000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 177000,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 23700000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 35400000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "feed": {
+    "g:id": "POC-SC-CARGO",
+    "g:title": "Cargo Shipping Container 20ft Corten Steel for Freight & Storage | Portable Office Cabin",
+    "g:description": "Cargo shipping container — corten steel boxes for intermodal freight transport and modular building conversions. 20ft, 40ft, and 40ft High Cube units available for offices, homes, labour colonies, and site facilities across India.",
+    "g:link": "https://portableofficecabin.com/products/cargo-shipping-container",
+    "g:image_link": "https://portableofficecabin.com/images/products/cargo-shipping-container-main.webp",
+    "g:additional_image_link": [
+      "https://portableofficecabin.com/images/products/cargo-shipping-container-gallery-1.webp",
+      "https://portableofficecabin.com/images/products/cargo-shipping-container-gallery-2.webp",
+      "https://portableofficecabin.com/images/products/cargo-shipping-container-gallery-3.webp",
+      "https://portableofficecabin.com/images/products/cargo-shipping-container-interior.webp"
+    ],
+    "g:availability": "in_stock",
+    "g:price": "171100.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Cargo Storage & Shipping Containers",
+    "g:google_product_category": "5831",
+    "g:product_highlight": [
+      "Size (L × W): 20 ft × 8 ft",
+      "Standard Sizes: 20 ft GP, 40 ft GP, 40 ft High Cube",
+      "Material: Corten Weathering Steel (2–4 mm sidewalls)",
+      "20 ft Volume: ~33 m³ (1 TEU)",
+      "Max Payload (20 ft): 28,280 kg",
+      "40 ft Volume: ~67 m³ (2 TEU)"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Size (L × W)</g:attribute_name>\n        <g:attribute_value>20 ft × 8 ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Standard Sizes</g:attribute_name>\n        <g:attribute_value>20 ft GP, 40 ft GP, 40 ft High Cube</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Material</g:attribute_name>\n        <g:attribute_value>Corten Weathering Steel (2–4 mm sidewalls)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>20 ft Volume</g:attribute_name>\n        <g:attribute_value>~33 m³ (1 TEU)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Max Payload (20 ft)</g:attribute_name>\n        <g:attribute_value>28,280 kg</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>40 ft Volume</g:attribute_name>\n        <g:attribute_value>~67 m³ (2 TEU)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>40 ft HC Volume</g:attribute_name>\n        <g:attribute_value>~76 m³</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Floor Load</g:attribute_name>\n        <g:attribute_value>7.1 tons/m²</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Stacking</g:attribute_name>\n        <g:attribute_value>Up to 9 high with twistlocks</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "38",
+    "sku": "POC-SC-CARGO",
+    "basePrice": 145000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Cargo Shipping Container",
+    "feedTitle": "Cargo Shipping Container 20ft Corten Steel for Freight & Storage | Portable Office Cabin",
+    "size": "20 ft × 8 ft",
+    "material": "Corten Weathering Steel (2–4mm)",
+    "bestFor": "Freight & Storage",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "5831",
+    "productType": "Cargo Storage & Shipping Containers"
+  },
+  "page": {
+    "path": "/products/cargo-shipping-container",
+    "name": "Cargo Shipping Container",
+    "category": "cargo-storage-shipping-containers",
+    "shortDescription": "Corten steel cargo shipping containers for freight, storage, and modular conversions — 20ft, 40ft & HC sizes with pan-India delivery.",
+    "description": "Cargo shipping container — corten steel boxes for intermodal freight transport and modular building conversions. 20ft, 40ft, and 40ft High Cube units available for offices, homes, labour colonies, and site facilities across India.",
+    "specifications": [
+      {
+        "label": "Size (L × W)",
+        "value": "20 ft × 8 ft"
+      },
+      {
+        "label": "Standard Sizes",
+        "value": "20 ft GP, 40 ft GP, 40 ft High Cube"
+      },
+      {
+        "label": "Material",
+        "value": "Corten Weathering Steel (2–4 mm sidewalls)"
+      },
+      {
+        "label": "20 ft Volume",
+        "value": "~33 m³ (1 TEU)"
+      },
+      {
+        "label": "Max Payload (20 ft)",
+        "value": "28,280 kg"
+      },
+      {
+        "label": "40 ft Volume",
+        "value": "~67 m³ (2 TEU)"
+      },
+      {
+        "label": "40 ft HC Volume",
+        "value": "~76 m³"
+      },
+      {
+        "label": "Floor Load",
+        "value": "7.1 tons/m²"
+      },
+      {
+        "label": "Stacking",
+        "value": "Up to 9 high with twistlocks"
+      }
+    ],
+    "features": [
+      "Corten weathering steel construction with self-passivating rust patina",
+      "Available as dry storage, high cube, reefer, open top, flat rack, and tank configurations",
+      "Converts into offices, homes, labour colonies, cafés, security cabins, and rooftop sheds",
+      "One-trip, cargo-worthy, WWT, and as-is condition grades available",
+      "Pan-India delivery with crane installation from Portable Office Cabin"
+    ],
+    "images": [
+      "/images/products/cargo-shipping-container-main.webp",
+      "/images/products/cargo-shipping-container-gallery-1.webp",
+      "/images/products/cargo-shipping-container-gallery-2.webp",
+      "/images/products/cargo-shipping-container-gallery-3.webp",
+      "/images/products/cargo-shipping-container-interior.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Cargo Container for Sale Bangalore | Portable Office Cabin",
+      "description": "20ft & 40ft cargo shipping containers in Bangalore & across India. New & used units for storage, freight & office use. Contact us for pricing.",
+      "keywords": "cargo shipping container for sale Bangalore, buy cargo container India, 20ft shipping container price Bangalore, 40ft cargo container India, ISO shipping container Bangalore, used cargo container for sale, shipping container price India, cargo container manufacturer Bangalore"
+    }
+  },
+  "imageFiles": {
+    "/images/products/cargo-shipping-container-gallery-1.webp": "0a4d9f6cf2fbd67846c9ad0156c72bc72efbbb0201a5f476dae087d512b99dff",
+    "/images/products/cargo-shipping-container-gallery-2.webp": "fccd4589b935f2802391f8ab2a3dfa2afdbea2771f0648f0cdf4d546a1ff3f7a",
+    "/images/products/cargo-shipping-container-gallery-3.webp": "4d835aa1c2a9f7918e6908edaf2c261fbacf7f759fda4a195942d77c43df016d",
+    "/images/products/cargo-shipping-container-interior.webp": "4933ec2539cba36ea9f084bb75aeff2cdc460312c89ae2f1437f49ddc66184a4",
+    "/images/products/cargo-shipping-container-main.webp": "57d9854944008dca6d7961255dd865ab80497ee290643cdbb4fd061794be899a",
+    "https://portableofficecabin.com/images/products/cargo-shipping-container-gallery-1.webp": "0a4d9f6cf2fbd67846c9ad0156c72bc72efbbb0201a5f476dae087d512b99dff",
+    "https://portableofficecabin.com/images/products/cargo-shipping-container-gallery-2.webp": "fccd4589b935f2802391f8ab2a3dfa2afdbea2771f0648f0cdf4d546a1ff3f7a",
+    "https://portableofficecabin.com/images/products/cargo-shipping-container-gallery-3.webp": "4d835aa1c2a9f7918e6908edaf2c261fbacf7f759fda4a195942d77c43df016d",
+    "https://portableofficecabin.com/images/products/cargo-shipping-container-interior.webp": "4933ec2539cba36ea9f084bb75aeff2cdc460312c89ae2f1437f49ddc66184a4",
+    "https://portableofficecabin.com/images/products/cargo-shipping-container-main.webp": "57d9854944008dca6d7961255dd865ab80497ee290643cdbb4fd061794be899a"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 171100,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 17110000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 171100,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 18610000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 171100,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 18910000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 171100,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 20410000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 171100,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 19910000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 171100,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 21410000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 171100,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 21610000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 171100,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 23110000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 34220000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "feed": {
+    "g:id": "POC-PC-PREFAB",
+    "g:title": "Prefabricated Portable Cabin — Factory-Built, Delivered Ready | Portable Office Cabin",
+    "g:description": "High-quality prefabricated portable cabins designed for rapid deployment and long-term durability. These factory-built modular structures feature mild steel frame construction with insulated wall panels, offering versatile solutions for site office, accommodation units, security cabins, and storage units. Built with precision engineering and weather resistance materials for reliable performance across construction sites, industrial facilities, and commercial buildings.",
+    "g:link": "https://portableofficecabin.com/products/prefabricated-portable-cabin",
+    "g:image_link": "https://portableofficecabin.com/images/products/prefabricated-portable-cabin/prefabricated-portable-cabin-factory-yard.webp",
+    "g:availability": "in_stock",
+    "g:price": "324500.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Portable Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Frame: Welded MS C-channel 75 × 40 mm or RHS 50 × 50 × 3 mm, galvanised C and Z roof purlins",
+      "Wall Panels: 1.5–2 mm MS sheet (or GI / PPGI) with an inner lining; PUF panel walls as an upgrade",
+      "Sizes Available: 8x10 sq ft to 40x12 ft (L x W)",
+      "Insulation: 30–50 mm glass wool or rock wool in the walls and roof",
+      "Flooring: 18 mm cement board with 2 mm vinyl finish",
+      "Doors: Powder-coated steel or flush doors"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Frame</g:attribute_name>\n        <g:attribute_value>Welded MS C-channel 75 × 40 mm or RHS 50 × 50 × 3 mm, galvanised C and Z roof purlins</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Wall Panels</g:attribute_name>\n        <g:attribute_value>1.5–2 mm MS sheet (or GI / PPGI) with an inner lining; PUF panel walls as an upgrade</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Sizes Available</g:attribute_name>\n        <g:attribute_value>8x10 sq ft to 40x12 ft (L x W)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Insulation</g:attribute_name>\n        <g:attribute_value>30–50 mm glass wool or rock wool in the walls and roof</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Flooring</g:attribute_name>\n        <g:attribute_value>18 mm cement board with 2 mm vinyl finish</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Doors</g:attribute_name>\n        <g:attribute_value>Powder-coated steel or flush doors</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Windows</g:attribute_name>\n        <g:attribute_value>Aluminium sliding with security grills</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>Plug-and-play fittings, MCB protected</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "13",
+    "sku": "POC-PC-PREFAB",
+    "basePrice": 275000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Prefabricated Portable Cabin",
+    "feedTitle": "Prefabricated Portable Cabin — Factory-Built, Delivered Ready | Portable Office Cabin",
+    "size": "Custom sizes",
+    "material": "Hot-Dip Galvanized MS Framework",
+    "bestFor": "Site Offices",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Portable Cabins"
+  },
+  "page": {
+    "path": "/products/prefabricated-portable-cabin",
+    "name": "Prefabricated Portable Cabin",
+    "category": "portable-cabins",
+    "shortDescription": "Factory-built modular cabin — quick install, weather-resistant, customizable",
+    "description": "High-quality prefabricated portable cabins designed for rapid deployment and long-term durability. These factory-built modular structures feature mild steel frame construction with insulated wall panels, offering versatile solutions for site office, accommodation units, security cabins, and storage units. Built with precision engineering and weather resistance materials for reliable performance across construction sites, industrial facilities, and commercial buildings.",
+    "specifications": [
+      {
+        "label": "Frame",
+        "value": "Welded MS C-channel 75 × 40 mm or RHS 50 × 50 × 3 mm, galvanised C and Z roof purlins"
+      },
+      {
+        "label": "Wall Panels",
+        "value": "1.5–2 mm MS sheet (or GI / PPGI) with an inner lining; PUF panel walls as an upgrade"
+      },
+      {
+        "label": "Sizes Available",
+        "value": "8x10 sq ft to 40x12 ft (L x W)"
+      },
+      {
+        "label": "Insulation",
+        "value": "30–50 mm glass wool or rock wool in the walls and roof"
+      },
+      {
+        "label": "Flooring",
+        "value": "18 mm cement board with 2 mm vinyl finish"
+      },
+      {
+        "label": "Doors",
+        "value": "Powder-coated steel or flush doors"
+      },
+      {
+        "label": "Windows",
+        "value": "Aluminium sliding with security grills"
+      },
+      {
+        "label": "Electrical",
+        "value": "Plug-and-play fittings, MCB protected"
+      }
+    ],
+    "features": [
+      "Arrives finished and placed in one crane lift — no on-site assembly, no foundation",
+      "Epoxy zinc phosphate primer and PU topcoat on every steel surface",
+      "Multiple layout options — partitioned, open, or multi-room",
+      "Insulated walls and roof: steel outer sheet, 30–50 mm glass wool or rock wool, inner lining",
+      "Stackable for multi-story configurations"
+    ],
+    "images": [
+      "/images/products/prefabricated-portable-cabin/prefabricated-portable-cabin-factory-yard.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Prefabricated Portable Cabin — Factory-Built, Delivered Ready | Portable Office Cabin",
+      "description": "See how a prefabricated portable cabin is built, checked and delivered in 8–20 working days. Sizes from 8x8 to 40x10 ft, from our factory near Hosur, pan-India.",
+      "keywords": "prefabricated portable cabin, how prefabricated cabins are made, prefab cabin manufacturing process, factory built portable cabin, prefabricated cabin India, modular cabin fabrication, prefab site office cabin, prefabricated cabin delivery time"
+    }
+  },
+  "imageFiles": {
+    "/images/products/prefabricated-portable-cabin/prefabricated-portable-cabin-factory-yard.webp": "85b225446bc05ba08d15017aa39fa0c87b3bd35972dfad468906b9d7f262e919",
+    "https://portableofficecabin.com/images/products/prefabricated-portable-cabin/prefabricated-portable-cabin-factory-yard.webp": "85b225446bc05ba08d15017aa39fa0c87b3bd35972dfad468906b9d7f262e919"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 324500,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 32450000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 324500,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 33950000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 324500,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 34250000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 324500,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 35750000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 324500,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 35250000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 324500,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 36750000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 324500,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 36950000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 324500,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 38450000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 64900000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "feed": {
+    "g:id": "POC-PC-CABPORT",
+    "g:title": "Portable Cabin PUF Sandwich Panel 50-75mm for Site Offices | Portable Office Cabin",
+    "g:description": "Complete cabin portable solutions including site offices, worker accommodation, security cabins, portable toilets, and container conversions. MS, GI, FRP, and sandwich panel construction.",
+    "g:link": "https://portableofficecabin.com/products/cabin-portable",
+    "g:image_link": "https://portableofficecabin.com/images/products/cabin-portable-site.webp",
+    "g:availability": "in_stock",
+    "g:price": "330400.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Portable Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Structure Types: MS Framed, GI Modular, Container Conversion, Sandwich Panel",
+      "Standard Sizes: 4x4 ft to 40x8 ft; G+1 stacked configurations",
+      "Frame Material: Mild Steel / Galvanized Iron",
+      "Wall Panels: PUF/EPS/Rockwool Sandwich Panels (50-75mm)",
+      "Flooring: Vinyl, Laminated, Chequered Plate, Marine Plywood",
+      "Insulation: PUF/EPS/Rockwool – R-values up to 30"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Structure Types</g:attribute_name>\n        <g:attribute_value>MS Framed, GI Modular, Container Conversion, Sandwich Panel</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Standard Sizes</g:attribute_name>\n        <g:attribute_value>4x4 ft to 40x8 ft; G+1 stacked configurations</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Frame Material</g:attribute_name>\n        <g:attribute_value>Mild Steel / Galvanized Iron</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Wall Panels</g:attribute_name>\n        <g:attribute_value>PUF/EPS/Rockwool Sandwich Panels (50-75mm)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Flooring</g:attribute_name>\n        <g:attribute_value>Vinyl, Laminated, Chequered Plate, Marine Plywood</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Insulation</g:attribute_name>\n        <g:attribute_value>PUF/EPS/Rockwool – R-values up to 30</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Windows</g:attribute_name>\n        <g:attribute_value>Powder-coated Aluminum or UPVC</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>Pre-wired with MCBs, LED lighting, split AC provision</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Installation</g:attribute_name>\n        <g:attribute_value>Optional — added at checkout</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Warranty</g:attribute_name>\n        <g:attribute_value>As per our published warranty policy (structural cover by material)</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "25",
+    "sku": "POC-PC-CABPORT",
+    "basePrice": 280000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Sandwich Panel Portable Cabin (50–75 mm)",
+    "feedTitle": "Portable Cabin PUF Sandwich Panel 50-75mm for Site Offices | Portable Office Cabin",
+    "size": "Custom sizes",
+    "material": "PUF / EPS / Rockwool Panels (50–75mm)",
+    "bestFor": "Site Offices",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Portable Cabins"
+  },
+  "page": {
+    "path": "/products/cabin-portable",
+    "name": "Cabin Portable",
+    "category": "portable-cabins",
+    "shortDescription": "Complete guide to portable cabins, offices & site solutions – MS, GI, container-based units for construction, industrial & commercial projects across India.",
+    "description": "Complete cabin portable solutions including site offices, worker accommodation, security cabins, portable toilets, and container conversions. MS, GI, FRP, and sandwich panel construction.",
+    "specifications": [
+      {
+        "label": "Structure Types",
+        "value": "MS Framed, GI Modular, Container Conversion, Sandwich Panel"
+      },
+      {
+        "label": "Standard Sizes",
+        "value": "4x4 ft to 40x8 ft; G+1 stacked configurations"
+      },
+      {
+        "label": "Frame Material",
+        "value": "Mild Steel / Galvanized Iron"
+      },
+      {
+        "label": "Wall Panels",
+        "value": "PUF/EPS/Rockwool Sandwich Panels (50-75mm)"
+      },
+      {
+        "label": "Flooring",
+        "value": "Vinyl, Laminated, Chequered Plate, Marine Plywood"
+      },
+      {
+        "label": "Insulation",
+        "value": "PUF/EPS/Rockwool – R-values up to 30"
+      },
+      {
+        "label": "Windows",
+        "value": "Powder-coated Aluminum or UPVC"
+      },
+      {
+        "label": "Electrical",
+        "value": "Pre-wired with MCBs, LED lighting, split AC provision"
+      },
+      {
+        "label": "Installation",
+        "value": "Optional — added at checkout"
+      },
+      {
+        "label": "Warranty",
+        "value": "As per our published warranty policy (structural cover by material)"
+      }
+    ],
+    "features": [
+      "Optional on-site installation, added at checkout",
+      "PUF/EPS/Rockwool insulated panels for climate control",
+      "Pre-wired electrical systems with MCBs & LED lighting",
+      "Relocatable design – shift across 3-5 projects",
+      "MS, GI, container & sandwich panel options",
+      "Fire-retardant panels available on demand",
+      "90% recyclable steel content – eco-friendly",
+      "Custom layouts for offices, accommodation, toilets & security"
+    ],
+    "images": [],
+    "inStock": true,
+    "seo": {
+      "title": "Cabin Portable – Offices, Sites & Solutions",
+      "description": "Guide to portable cabin solutions in India — site offices, worker accommodation, security cabins, toilets & containers. Call us today!",
+      "keywords": "cabin portable, portable cabin India, portable office cabin, site office cabin, container office, security cabin, portable toilet, labour accommodation cabin, prefab cabin"
+    }
+  },
+  "imageFiles": {
+    "https://portableofficecabin.com/images/products/cabin-portable-site.webp": "0be6fb97b810a2b38785687cabf5c52a89abd7a87f26d57204eec59055c2852e"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 330400,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 33040000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 330400,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 34540000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 330400,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 34840000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 330400,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 36340000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 330400,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 35840000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 330400,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 37340000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 330400,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 37540000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 330400,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 39040000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 66080000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

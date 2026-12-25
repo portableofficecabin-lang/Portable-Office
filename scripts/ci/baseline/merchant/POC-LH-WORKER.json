@@ -1,0 +1,169 @@
+{
+  "feed": {
+    "g:id": "POC-LH-WORKER",
+    "g:title": "Labour Hutment Galvanized Steel Insulated for Worker Accommodation | Portable Office Cabin",
+    "g:description": "Prefabricated labor hutments for construction sites, infrastructure projects, and industrial locations. PUF/EPS insulated panels, galvanized steel frames, move-in ready with electrical and sanitary fixtures. G+1/G+2 configurations for 50–1,000+ workers.",
+    "g:link": "https://portableofficecabin.com/products/labor-hutments",
+    "g:image_link": "https://portableofficecabin.com/images/products/labor-hutments-aerial.webp",
+    "g:availability": "in_stock",
+    "g:price": "236000.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Portable Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Structure: Galvanized steel frames",
+      "Panels: 30–60mm PUF/EPS insulated sandwich panels",
+      "Worker Density: 6–12 workers per room with bunk beds",
+      "Configurations: Single-story, G+1, G+2 with staircases and corridors",
+      "Capacity: 50–1,000+ workers per colony",
+      "Installation: Optional — on-site time depends on the number of units, the layout and site readiness"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Structure</g:attribute_name>\n        <g:attribute_value>Galvanized steel frames</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Panels</g:attribute_name>\n        <g:attribute_value>30–60mm PUF/EPS insulated sandwich panels</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Worker Density</g:attribute_name>\n        <g:attribute_value>6–12 workers per room with bunk beds</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Configurations</g:attribute_name>\n        <g:attribute_value>Single-story, G+1, G+2 with staircases and corridors</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Capacity</g:attribute_name>\n        <g:attribute_value>50–1,000+ workers per colony</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Installation</g:attribute_name>\n        <g:attribute_value>Optional — on-site time depends on the number of units, the layout and site readiness</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "24",
+    "sku": "POC-LH-WORKER",
+    "basePrice": 200000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Labour Hutments",
+    "feedTitle": "Labour Hutment Galvanized Steel Insulated for Worker Accommodation | Portable Office Cabin",
+    "size": "Custom sizes",
+    "material": "Galvanized Steel Frame",
+    "bestFor": "Worker Accommodation",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Portable Cabins"
+  },
+  "page": {
+    "path": "/products/labor-hutments",
+    "name": "Labor Hutments",
+    "category": "portable-cabins",
+    "shortDescription": "Prefab worker accommodation with insulated panels and steel frames for construction and industrial sites",
+    "description": "Prefabricated labor hutments for construction sites, infrastructure projects, and industrial locations. PUF/EPS insulated panels, galvanized steel frames, move-in ready with electrical and sanitary fixtures. G+1/G+2 configurations for 50–1,000+ workers.",
+    "specifications": [
+      {
+        "label": "Structure",
+        "value": "Galvanized steel frames"
+      },
+      {
+        "label": "Panels",
+        "value": "30–60mm PUF/EPS insulated sandwich panels"
+      },
+      {
+        "label": "Worker Density",
+        "value": "6–12 workers per room with bunk beds"
+      },
+      {
+        "label": "Configurations",
+        "value": "Single-story, G+1, G+2 with staircases and corridors"
+      },
+      {
+        "label": "Capacity",
+        "value": "50–1,000+ workers per colony"
+      },
+      {
+        "label": "Installation",
+        "value": "Optional — on-site time depends on the number of units, the layout and site readiness"
+      },
+      {
+        "label": "Reusability",
+        "value": "3–10 project cycles with 90–95% material recovery"
+      }
+    ],
+    "features": [
+      "Far less time on site than masonry for a 100-person camp",
+      "Reusable across projects — relocate the hutments to your next site",
+      "30–60mm PUF/EPS insulation reduces indoor temperatures by 10–15°C",
+      "Pre-planned toilets, bathing areas, water tanks, and septic systems",
+      "Cross-ventilation, LED lighting, ceiling fans, and AC provisions",
+      "100% project-based customization for layouts, finishes, and services"
+    ],
+    "images": [],
+    "inStock": true,
+    "seo": {
+      "title": "Labor Hutments – Prefab Worker Accommodation",
+      "description": "Prefabricated labor hutments in India for construction sites & industrial projects. Move-in ready with insulated panels. Call us!",
+      "keywords": "labor hutments, prefab labor hutments, worker accommodation India, labour hutment manufacturer, construction worker housing, prefabricated labour huts, labor camp India"
+    }
+  },
+  "imageFiles": {
+    "https://portableofficecabin.com/images/products/labor-hutments-aerial.webp": "3ecbeceba362fecf6dc7ee496ddfec9581ab3fdb36ce664cf470803c9d41a9fa"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 236000,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 23600000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 236000,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 25100000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 236000,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 25400000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 236000,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 26900000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 236000,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 26400000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 236000,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 27900000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 236000,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 28100000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 236000,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 29600000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 47200000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

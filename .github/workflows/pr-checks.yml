@@ -93,6 +93,14 @@ jobs:
       - name: Page-branch auto-update rules (update-page-branches.yml safeguards)
         if: ${{ !cancelled() }}
         run: node --test scripts/ci/page-branch-rules.test.mjs
+      - name: Product reservation rules (scripts/reserve-product.mjs)
+        if: ${{ !cancelled() }}
+        run: node --test scripts/ci/reserve-product.test.mjs
+      # Reads the public branches only. Two open product branches with the same new id, SKU or slug fail
+      # here, before the first of them merges.
+      - name: No id, SKU or slug is used by two product branches
+        if: ${{ !cancelled() }}
+        run: node scripts/reserve-product.mjs check
       - name: Robots policy (Merchant Center crawl access)
         if: ${{ !cancelled() }}
         run: npm run robots:test
@@ -156,6 +164,14 @@ jobs:
       - name: City pages are fully server-rendered (SSR audit)
         if: ${{ !cancelled() }}
         run: npm run cities:audit -- http://localhost:3000
+      # Every fed product's page must show the feed's price and availability, with Add to Cart; every
+      # other product page must be consistent with itself.
+      - name: Merchant landing pages match the feed (price, availability, Add to Cart)
+        if: ${{ !cancelled() }}
+        run: node scripts/merchant-url-audit.mjs --base http://localhost:3000
+      - name: Layout and hydration in a real browser, 320 to 1440 px
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/layout-check.mjs --base http://localhost:3000
       # Deployment identity, end to end on the real build. GET /api/build-info must name the commit
       # this job built, and every city page must carry that build's id. This is the same check the
       # deploy workflow runs against production (scripts/deploy/verify-release.mjs --expect-commit).

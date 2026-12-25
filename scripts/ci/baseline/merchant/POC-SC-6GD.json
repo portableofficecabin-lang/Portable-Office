@@ -1,0 +1,185 @@
+{
+  "feed": {
+    "g:id": "POC-SC-6GD",
+    "g:title": "20x10 ft Guard Security Cabin with 360 Degree Visibility | Portable Office Cabin",
+    "g:description": "Compact cabin for your security guard — windows on all four sides so they can see everything. Built-in desk for the register, storage underneath for their stuff. We've installed these at factories, apartment complexes, and parking lots across the city.",
+    "g:link": "https://portableofficecabin.com/products/guard-security-cabin",
+    "g:image_link": "https://portableofficecabin.com/images/products/guard-security-cabin-front.webp",
+    "g:additional_image_link": [
+      "https://portableofficecabin.com/images/products/guard-security-cabin-angle.webp",
+      "https://portableofficecabin.com/images/products/guard-security-cabin-left-side.webp",
+      "https://portableofficecabin.com/images/products/guard-security-cabin-back.webp",
+      "https://portableofficecabin.com/images/products/guard-security-cabin-interior.webp"
+    ],
+    "g:availability": "in_stock",
+    "g:price": "566400.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Security Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Dimensions: 20ft x 10ft x 8ft",
+      "Windows: 4-side sliding glass",
+      "Desk: Built-in workstation",
+      "Lighting: LED tube lights",
+      "Electrical: 15A socket points",
+      "Roof: Insulated with slope"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Dimensions</g:attribute_name>\n        <g:attribute_value>20ft x 10ft x 8ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Windows</g:attribute_name>\n        <g:attribute_value>4-side sliding glass</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Desk</g:attribute_name>\n        <g:attribute_value>Built-in workstation</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Lighting</g:attribute_name>\n        <g:attribute_value>LED tube lights</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>15A socket points</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Roof</g:attribute_name>\n        <g:attribute_value>Insulated with slope</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "6",
+    "sku": "POC-SC-6GD",
+    "basePrice": 480000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Guard Security Cabin",
+    "feedTitle": "20x10 ft Guard Security Cabin with 360 Degree Visibility | Portable Office Cabin",
+    "size": "20ft x 10ft x 8ft",
+    "material": "MS Steel with Toughened Glass",
+    "bestFor": "Gate & Toll Posts",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Security Cabins"
+  },
+  "page": {
+    "path": "/products/guard-security-cabin",
+    "name": "Guard Security Cabin",
+    "category": "security-cabins",
+    "shortDescription": "Compact guard cabin with 360° visibility",
+    "description": "Compact cabin for your security guard — windows on all four sides so they can see everything. Built-in desk for the register, storage underneath for their stuff. We've installed these at factories, apartment complexes, and parking lots across the city.",
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "20ft x 10ft x 8ft"
+      },
+      {
+        "label": "Windows",
+        "value": "4-side sliding glass"
+      },
+      {
+        "label": "Desk",
+        "value": "Built-in workstation"
+      },
+      {
+        "label": "Lighting",
+        "value": "LED tube lights"
+      },
+      {
+        "label": "Electrical",
+        "value": "15A socket points"
+      },
+      {
+        "label": "Roof",
+        "value": "Insulated with slope"
+      }
+    ],
+    "features": [
+      "Can see in all directions",
+      "Handles rain and sun",
+      "Lockable storage space",
+      "AC can be added",
+      "Move it with a pickup truck"
+    ],
+    "images": [
+      "/images/products/guard-security-cabin-front.webp",
+      "/images/products/guard-security-cabin-angle.webp",
+      "/images/products/guard-security-cabin-left-side.webp",
+      "/images/products/guard-security-cabin-back.webp",
+      "/images/products/guard-security-cabin-interior.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Guard Security Cabin – 360° View | Portable Office Cabin",
+      "description": "Compact security guard cabin with 4-side glass windows, built-in desk & weatherproof design. Ideal for factories & apartments. Fast delivery pan-India.",
+      "keywords": "security guard cabin, guard booth India, security cabin price, portable guard cabin, factory security cabin, 360 degree security cabin, guard booth manufacturer"
+    }
+  },
+  "imageFiles": {
+    "/images/products/guard-security-cabin-angle.webp": "93ca323b7b1a8c9d78838d866a213d851d391324acfa9ffd6bf262a911adaa5f",
+    "/images/products/guard-security-cabin-back.webp": "67afc339e38171de286babebdb7ce310164668640f7dd18995c94d10dc3ce208",
+    "/images/products/guard-security-cabin-front.webp": "09aa462d6241157874ba626e2577bde1a605e97640cba0d6ef0ed9c678db1d26",
+    "/images/products/guard-security-cabin-interior.webp": "65659120b2a7b7d2be45d788a5031740231cce92d66c4b390886f74ab4f99acc",
+    "/images/products/guard-security-cabin-left-side.webp": "5a861f7d50082287b913a769ada44825c8168db26ed3e6aa63d71264ed4ab984",
+    "https://portableofficecabin.com/images/products/guard-security-cabin-angle.webp": "93ca323b7b1a8c9d78838d866a213d851d391324acfa9ffd6bf262a911adaa5f",
+    "https://portableofficecabin.com/images/products/guard-security-cabin-back.webp": "67afc339e38171de286babebdb7ce310164668640f7dd18995c94d10dc3ce208",
+    "https://portableofficecabin.com/images/products/guard-security-cabin-front.webp": "09aa462d6241157874ba626e2577bde1a605e97640cba0d6ef0ed9c678db1d26",
+    "https://portableofficecabin.com/images/products/guard-security-cabin-interior.webp": "65659120b2a7b7d2be45d788a5031740231cce92d66c4b390886f74ab4f99acc",
+    "https://portableofficecabin.com/images/products/guard-security-cabin-left-side.webp": "5a861f7d50082287b913a769ada44825c8168db26ed3e6aa63d71264ed4ab984"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 566400,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 56640000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 566400,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 58140000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 566400,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 58440000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 566400,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 59940000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 566400,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 59440000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 566400,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 60940000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 566400,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 61140000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 566400,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 62640000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 113280000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "feed": {
+    "g:id": "POC-LH-STAFF",
+    "g:title": "Prefab Labour Hutment Modular Steel Frame for Worker & Staff Accommodation | Portable Office Cabin",
+    "g:description": "Modular, factory-built labour hutments and staff accommodation for rapid deployment at construction sites, industrial plants, and infrastructure projects. Insulated sandwich panels, modular steel frames, and plug-and-play MEP fittings. G+1/G+2 configurations available.",
+    "g:link": "https://portableofficecabin.com/products/prefabricated-labour-hutments-staff-accommodation",
+    "g:image_link": "https://portableofficecabin.com/images/products/labour-hutments-staff-accommodation-1.webp",
+    "g:availability": "in_stock",
+    "g:price": "295000.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Portable Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Structure: Modular steel frame, 3–5mm sections",
+      "Panels: 40–60mm PUF/EPS insulated sandwich panels (0.4–0.5mm PPGI)",
+      "Thermal Range: -5°C to 50°C ambient",
+      "Configurations: G, G+1, G+2 dormitory and staff blocks",
+      "Capacity: 8–24 persons per module (bunk bed layout)",
+      "Installation: Optional — on-site time depends on the number of units, the layout and site readiness"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Structure</g:attribute_name>\n        <g:attribute_value>Modular steel frame, 3–5mm sections</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Panels</g:attribute_name>\n        <g:attribute_value>40–60mm PUF/EPS insulated sandwich panels (0.4–0.5mm PPGI)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Thermal Range</g:attribute_name>\n        <g:attribute_value>-5°C to 50°C ambient</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Configurations</g:attribute_name>\n        <g:attribute_value>G, G+1, G+2 dormitory and staff blocks</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Capacity</g:attribute_name>\n        <g:attribute_value>8–24 persons per module (bunk bed layout)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Installation</g:attribute_name>\n        <g:attribute_value>Optional — on-site time depends on the number of units, the layout and site readiness</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "22",
+    "sku": "POC-LH-STAFF",
+    "basePrice": 250000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Prefab Labour Hutments & Staff Accommodation",
+    "feedTitle": "Prefab Labour Hutment Modular Steel Frame for Worker & Staff Accommodation | Portable Office Cabin",
+    "size": "Custom sizes",
+    "material": "Modular Steel Frame, 3–5 mm Sections",
+    "bestFor": "Worker Accommodation",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Portable Cabins"
+  },
+  "page": {
+    "path": "/products/prefabricated-labour-hutments-staff-accommodation",
+    "name": "Prefabricated Labour Hutments & Staff Accommodation",
+    "category": "portable-cabins",
+    "shortDescription": "Prefab worker dormitories & staff housing for construction and industrial projects",
+    "description": "Modular, factory-built labour hutments and staff accommodation for rapid deployment at construction sites, industrial plants, and infrastructure projects. Insulated sandwich panels, modular steel frames, and plug-and-play MEP fittings. G+1/G+2 configurations available.",
+    "specifications": [
+      {
+        "label": "Structure",
+        "value": "Modular steel frame, 3–5mm sections"
+      },
+      {
+        "label": "Panels",
+        "value": "40–60mm PUF/EPS insulated sandwich panels (0.4–0.5mm PPGI)"
+      },
+      {
+        "label": "Thermal Range",
+        "value": "-5°C to 50°C ambient"
+      },
+      {
+        "label": "Configurations",
+        "value": "G, G+1, G+2 dormitory and staff blocks"
+      },
+      {
+        "label": "Capacity",
+        "value": "8–24 persons per module (bunk bed layout)"
+      },
+      {
+        "label": "Installation",
+        "value": "Optional — on-site time depends on the number of units, the layout and site readiness"
+      }
+    ],
+    "features": [
+      "A G+1 colony for 100–300 workers needs far less time on site than traditional construction",
+      "Fire-retardant panel options with concealed FRLS wiring",
+      "Cross-ventilation with MS grill windows, mosquito nets, and AC provisions",
+      "Complete colony packages: dormitories, canteens, toilets, first-aid centres, security cabins"
+    ],
+    "images": [
+      "/images/products/labour-hutments-staff-accommodation-1.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Prefab Labour Hutments & Staff Housing",
+      "description": "Prefabricated labour hutments & staff accommodation in India. Modular G+1/G+2 colonies for 50–500 workers. Call us today!",
+      "keywords": "prefabricated labour hutments, staff accommodation, labour colony, worker housing India, prefab labour camp, modular staff quarters, construction worker accommodation"
+    }
+  },
+  "imageFiles": {
+    "/images/products/labour-hutments-staff-accommodation-1.webp": "61b904630a2696dfc715664d9f232f2959529d77c929ef057405f3a62f96bae8",
+    "https://portableofficecabin.com/images/products/labour-hutments-staff-accommodation-1.webp": "61b904630a2696dfc715664d9f232f2959529d77c929ef057405f3a62f96bae8"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 295000,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 29500000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 295000,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 31000000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 295000,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 31300000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 295000,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 32800000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 295000,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 32300000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 295000,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 33800000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 295000,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 34000000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 295000,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 35500000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 59000000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

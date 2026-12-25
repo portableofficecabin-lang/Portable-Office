@@ -1,0 +1,198 @@
+{
+  "feed": {
+    "g:id": "POC-RRC-2010",
+    "g:title": "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    "g:description": "Give arriving guests a dedicated place to check in, collect keys and wait. This 20 × 10 ft Resort Reception Cabin combines a fitted front desk, seating for two guests and a lockable storeroom. It suits resorts, farm stays, campsites and visitor sites with a shared arrival point.",
+    "g:link": "https://portableofficecabin.com/products/resort-reception-cabin",
+    "g:image_link": "https://portableofficecabin.com/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp",
+    "g:additional_image_link": [
+      "https://portableofficecabin.com/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp",
+      "https://portableofficecabin.com/images/products/resort-reception-cabin/resort-reception-cabin-front.webp",
+      "https://portableofficecabin.com/images/products/resort-reception-cabin/resort-reception-cabin-back.webp"
+    ],
+    "g:availability": "in_stock",
+    "g:price": "352820.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Portable Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Dimensions: 20 × 10 ft footprint (200 sq ft)",
+      "Structure: Mild-steel tubular frame with primer and enamel finish",
+      "Walls and Roof: 50 mm PUF-insulated sandwich panels",
+      "Floor: Steel chassis, cement fibre board and vinyl finish",
+      "Front Elevation: Glazed aluminium entrance door between two wide fixed windows",
+      "Electrical: Concealed wiring, MCB board, LED lights, an outdoor light above the entrance, two fans, six sockets and one AC point"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Dimensions</g:attribute_name>\n        <g:attribute_value>20 × 10 ft footprint (200 sq ft)</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Structure</g:attribute_name>\n        <g:attribute_value>Mild-steel tubular frame with primer and enamel finish</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Walls and Roof</g:attribute_name>\n        <g:attribute_value>50 mm PUF-insulated sandwich panels</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Floor</g:attribute_name>\n        <g:attribute_value>Steel chassis, cement fibre board and vinyl finish</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Front Elevation</g:attribute_name>\n        <g:attribute_value>Glazed aluminium entrance door between two wide fixed windows</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>Concealed wiring, MCB board, LED lights, an outdoor light above the entrance, two fans, six sockets and one AC point</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Network Provision</g:attribute_name>\n        <g:attribute_value>Two conduits with pull wires for LAN and CCTV</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Optional Fit-out</g:attribute_name>\n        <g:attribute_value>Split AC, exterior signage panel, cladding to match guest units or a compact WC and basin in part of the store</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "61",
+    "sku": "POC-RRC-2010",
+    "basePrice": 299000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    "feedTitle": "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    "size": "20 × 10 ft (200 sq ft)",
+    "material": "Mild-steel frame with 50 mm PUF-insulated sandwich panels",
+    "bestFor": "Resort and campsite check-in",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Portable Cabins"
+  },
+  "page": {
+    "path": "/products/resort-reception-cabin",
+    "name": "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+    "category": "portable-cabins",
+    "shortDescription": "A 20 × 10 ft reception cabin with a fitted check-in counter, seating for two guests and a lockable storeroom.",
+    "description": "Give arriving guests a dedicated place to check in, collect keys and wait. This 20 × 10 ft Resort Reception Cabin combines a fitted front desk, seating for two guests and a lockable storeroom. It suits resorts, farm stays, campsites and visitor sites with a shared arrival point.",
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "20 × 10 ft footprint (200 sq ft)"
+      },
+      {
+        "label": "Height",
+        "value": "9 ft 6 in external height and approximately 8 ft 6 in internal clear height"
+      },
+      {
+        "label": "Structure",
+        "value": "Mild-steel tubular frame with primer and enamel finish"
+      },
+      {
+        "label": "Walls and Roof",
+        "value": "50 mm PUF-insulated sandwich panels"
+      },
+      {
+        "label": "Floor",
+        "value": "Steel chassis, cement fibre board and vinyl finish"
+      },
+      {
+        "label": "Front Elevation",
+        "value": "Glazed aluminium entrance door between two wide fixed windows"
+      },
+      {
+        "label": "Electrical",
+        "value": "Concealed wiring, MCB board, LED lights, an outdoor light above the entrance, two fans, six sockets and one AC point"
+      },
+      {
+        "label": "Network Provision",
+        "value": "Two conduits with pull wires for LAN and CCTV"
+      },
+      {
+        "label": "Optional Fit-out",
+        "value": "Split AC, exterior signage panel, cladding to match guest units or a compact WC and basin in part of the store"
+      }
+    ],
+    "features": [
+      "20 × 10 ft reception cabin with a 200 sq ft footprint",
+      "Glazed entrance opening into a waiting area with two armchairs and a side table",
+      "6 ft laminate check-in counter with a lower work surface, two storage drawers and a lockable cash drawer",
+      "Desk return with space for a printer and key cabinet",
+      "Two wide front windows, one on each side of the entrance, facing the approach",
+      "Lockable storeroom behind the counter with a steel door, three shelves and a hanging rail",
+      "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame, with concealed wiring, LED lights, an outdoor light above the entrance, two fans and an AC point"
+    ],
+    "images": [
+      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+      "h1": "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
+      "description": "20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.",
+      "keywords": "resort reception cabin, check-in cabin, reception cabin with counter, campsite reception cabin, farm stay reception cabin, resort check-in cabin, reception cabin with check-in counter, guest check-in cabin, 20 x 10 ft reception cabin"
+    }
+  },
+  "imageFiles": {
+    "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp": "ff387a048217b0fa5d3ba604c9d1c9b18d95fa500e62cf8adb31b960efb8c513",
+    "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp": "ca465e2dff058be4b4b995be28a9a3f3c4c530e62882b870a945b348cda3a188",
+    "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp": "f0b9fda978f87597bcf5d72ead8eea26d2a146fb6a919a2aaa07a904088f706b",
+    "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp": "93c3c27d0f351ba94204ad8878166e8645741194003a232bbd757db580bcd693",
+    "https://portableofficecabin.com/images/products/resort-reception-cabin/resort-reception-cabin-back.webp": "ff387a048217b0fa5d3ba604c9d1c9b18d95fa500e62cf8adb31b960efb8c513",
+    "https://portableofficecabin.com/images/products/resort-reception-cabin/resort-reception-cabin-front.webp": "ca465e2dff058be4b4b995be28a9a3f3c4c530e62882b870a945b348cda3a188",
+    "https://portableofficecabin.com/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp": "f0b9fda978f87597bcf5d72ead8eea26d2a146fb6a919a2aaa07a904088f706b",
+    "https://portableofficecabin.com/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp": "93c3c27d0f351ba94204ad8878166e8645741194003a232bbd757db580bcd693"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 352820,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 35282000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 352820,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 36782000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 352820,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 37082000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 352820,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 38582000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 352820,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 38082000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 352820,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 39582000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 352820,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 39782000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 352820,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 41282000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 70564000,
+      "payable": false,
+      "quotationRequired": "POC-RRC-2010 is sold online one cabin per order. For 2 cabins, please request a quotation."
+    }
+  }
+}

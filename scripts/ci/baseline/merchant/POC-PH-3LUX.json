@@ -1,0 +1,230 @@
+{
+  "feed": {
+    "g:id": "POC-PH-3LUX",
+    "g:title": "Luxury Prefab Villa G+1 3BHK for Residential Use | Portable Office Cabin",
+    "g:description": "Our top-end offering — 3 bedrooms, 2 bathrooms, big living room, full kitchen. We use premium wood finishes, proper ceiling height so it doesn't feel cramped. Suited to farmhouses and resort projects. Looks like a real home because it is one.",
+    "g:link": "https://portableofficecabin.com/products/luxury-prefab-villa-g-1-floors",
+    "g:image_link": "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-front-elevation.webp",
+    "g:additional_image_link": [
+      "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-hillside-view.webp",
+      "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-corner-pool.webp",
+      "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-poolside-living.webp",
+      "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-interior-living.webp"
+    ],
+    "g:availability": "in_stock",
+    "g:price": "4248000.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Prefab Homes",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Overall Size: 60 ft x 25 ft",
+      "Total Area: 1,500 sq ft",
+      "Bedrooms: 3",
+      "Bathrooms: 2",
+      "Living Room: 300 sq ft",
+      "Deck: Wraparound porch"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Overall Size</g:attribute_name>\n        <g:attribute_value>60 ft x 25 ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Total Area</g:attribute_name>\n        <g:attribute_value>1,500 sq ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Bedrooms</g:attribute_name>\n        <g:attribute_value>3</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Bathrooms</g:attribute_name>\n        <g:attribute_value>2</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Living Room</g:attribute_name>\n        <g:attribute_value>300 sq ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Deck</g:attribute_name>\n        <g:attribute_value>Wraparound porch</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Ceiling Height</g:attribute_name>\n        <g:attribute_value>10ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>External Wall</g:attribute_name>\n        <g:attribute_value>ACP cladding</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Internal Finish</g:attribute_name>\n        <g:attribute_value>WPC / PVC</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Structural Frame</g:attribute_name>\n        <g:attribute_value>4 mm base frame, 2 mm top framing, 1.2 mm exterior framing</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Roof Structure</g:attribute_name>\n        <g:attribute_value>1.2 mm</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Ceiling Finish</g:attribute_name>\n        <g:attribute_value>MDF</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Insulation</g:attribute_name>\n        <g:attribute_value>Glasswool 25 mm</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Roof Insulation</g:attribute_name>\n        <g:attribute_value>Glasswool</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Flooring</g:attribute_name>\n        <g:attribute_value>Tiles</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "8",
+    "sku": "POC-PH-3LUX",
+    "basePrice": 3600000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Luxury Prefab Villa G+1",
+    "feedTitle": "Luxury Prefab Villa G+1 3BHK for Residential Use | Portable Office Cabin",
+    "size": "G+1, 3BHK",
+    "material": "Steel Frame with Premium Finishes",
+    "bestFor": "Residential Use",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Prefab Homes"
+  },
+  "page": {
+    "path": "/products/luxury-prefab-villa-g-1-floors",
+    "name": "Luxury Prefab Villa G+1 Floors",
+    "category": "prefab-homes",
+    "shortDescription": "Premium 3BHK villa with high-end finishes",
+    "description": "Our top-end offering — 3 bedrooms, 2 bathrooms, big living room, full kitchen. We use premium wood finishes, proper ceiling height so it doesn't feel cramped. Suited to farmhouses and resort projects. Looks like a real home because it is one.",
+    "specifications": [
+      {
+        "label": "Overall Size",
+        "value": "60 ft x 25 ft"
+      },
+      {
+        "label": "Total Area",
+        "value": "1,500 sq ft"
+      },
+      {
+        "label": "Bedrooms",
+        "value": "3"
+      },
+      {
+        "label": "Bathrooms",
+        "value": "2"
+      },
+      {
+        "label": "Living Room",
+        "value": "300 sq ft"
+      },
+      {
+        "label": "Deck",
+        "value": "Wraparound porch"
+      },
+      {
+        "label": "Ceiling Height",
+        "value": "10ft"
+      },
+      {
+        "label": "External Wall",
+        "value": "ACP cladding"
+      },
+      {
+        "label": "Internal Finish",
+        "value": "WPC / PVC"
+      },
+      {
+        "label": "Structural Frame",
+        "value": "4 mm base frame, 2 mm top framing, 1.2 mm exterior framing"
+      },
+      {
+        "label": "Roof Structure",
+        "value": "1.2 mm"
+      },
+      {
+        "label": "Ceiling Finish",
+        "value": "MDF"
+      },
+      {
+        "label": "Insulation",
+        "value": "Glasswool 25 mm"
+      },
+      {
+        "label": "Roof Insulation",
+        "value": "Glasswool"
+      },
+      {
+        "label": "Flooring",
+        "value": "Tiles"
+      }
+    ],
+    "features": [
+      "Real wood finish interiors",
+      "Smart home wiring ready",
+      "Solar panel mounting points",
+      "Full modular kitchen included",
+      "Garden landscaping available"
+    ],
+    "images": [
+      "/images/products/luxury-prefab-villa-g1-front-elevation.webp",
+      "/images/products/luxury-prefab-villa-g1-hillside-view.webp",
+      "/images/products/luxury-prefab-villa-g1-corner-pool.webp",
+      "/images/products/luxury-prefab-villa-g1-poolside-living.webp",
+      "/images/products/luxury-prefab-villa-g1-interior-living.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Luxury Prefab Villa 3BHK G+1 | Portable Office Cabin",
+      "description": "Premium 3BHK prefab villa with 1500 sq ft, real wood interiors & smart home wiring — far less time on site than conventional construction.",
+      "keywords": "luxury prefab villa, 3BHK prefab home, prefab villa India, G+1 prefab house, premium modular home, farmhouse villa prefab, prefab villa price India"
+    }
+  },
+  "imageFiles": {
+    "/images/products/luxury-prefab-villa-g1-corner-pool.webp": "4e008336bc6a262fe79e5901c6a7a4ce5712defe301feb46589009a1a7bae278",
+    "/images/products/luxury-prefab-villa-g1-front-elevation.webp": "de47938c7994b8e863907739e36881c73f4e110f4456dbc2ea323cc8fa72cdf2",
+    "/images/products/luxury-prefab-villa-g1-hillside-view.webp": "38d4a0bbf2d4caf1ea781c5ec234e8c419d183a26ca4d6b20e5b7499359f40f1",
+    "/images/products/luxury-prefab-villa-g1-interior-living.webp": "2772c84e7f9d4d205a42114ba2ed8e4c2ac8e609cfa8b6e432c976ab7dfbdd9d",
+    "/images/products/luxury-prefab-villa-g1-poolside-living.webp": "24dc055a6e79bd3043c546d1cb8d9476a1ab85703017ff9d82f2293c0f4d96fd",
+    "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-corner-pool.webp": "4e008336bc6a262fe79e5901c6a7a4ce5712defe301feb46589009a1a7bae278",
+    "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-front-elevation.webp": "de47938c7994b8e863907739e36881c73f4e110f4456dbc2ea323cc8fa72cdf2",
+    "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-hillside-view.webp": "38d4a0bbf2d4caf1ea781c5ec234e8c419d183a26ca4d6b20e5b7499359f40f1",
+    "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-interior-living.webp": "2772c84e7f9d4d205a42114ba2ed8e4c2ac8e609cfa8b6e432c976ab7dfbdd9d",
+    "https://portableofficecabin.com/images/products/luxury-prefab-villa-g1-poolside-living.webp": "24dc055a6e79bd3043c546d1cb8d9476a1ab85703017ff9d82f2293c0f4d96fd"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 4248000,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 424800000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 4248000,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 426300000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 4248000,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 426600000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 4248000,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 428100000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 4248000,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 427600000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 4248000,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 429100000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 4248000,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 429300000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 4248000,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 430800000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 849600000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

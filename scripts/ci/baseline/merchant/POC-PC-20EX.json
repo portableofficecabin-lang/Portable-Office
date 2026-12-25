@@ -1,0 +1,185 @@
+{
+  "feed": {
+    "g:id": "POC-PC-20EX",
+    "g:title": "Executive Portable Cabin 20ft x 10ft PUF Insulated for Site Offices | Portable Office Cabin",
+    "g:description": "Built this one for clients who need a proper office feel, not just a tin box on site. We've used 50mm PUF panels that actually keep the heat out during summer — tried and tested across Karnataka's construction sites. The interiors are clean, the wiring is sorted, and you can move it whenever your project shifts. Most of our clients use these for site offices or temporary meeting spaces.",
+    "g:link": "https://portableofficecabin.com/products/executive-portable-cabin-20ft",
+    "g:image_link": "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-front-view.webp",
+    "g:additional_image_link": [
+      "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-right-side.webp",
+      "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-side-view.webp",
+      "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-back-side.webp",
+      "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-interior.webp"
+    ],
+    "g:availability": "in_stock",
+    "g:price": "336300.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Portable Cabins",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Dimensions: 20ft x 10ft x 9.5ft",
+      "Floor Area: 200 sq ft",
+      "Wall Panels: 50mm PUF Insulated",
+      "Flooring: 18mm Marine Plywood",
+      "Electrical: Complete wiring with MCB",
+      "Windows: Sliding aluminum with grill"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Dimensions</g:attribute_name>\n        <g:attribute_value>20ft x 10ft x 9.5ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Floor Area</g:attribute_name>\n        <g:attribute_value>200 sq ft</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Wall Panels</g:attribute_name>\n        <g:attribute_value>50mm PUF Insulated</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Flooring</g:attribute_name>\n        <g:attribute_value>18mm Marine Plywood</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>Complete wiring with MCB</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Windows</g:attribute_name>\n        <g:attribute_value>Sliding aluminum with grill</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "1",
+    "sku": "POC-PC-20EX",
+    "basePrice": 285000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Executive Portable Cabin 20ft",
+    "feedTitle": "Executive Portable Cabin 20ft x 10ft PUF Insulated for Site Offices | Portable Office Cabin",
+    "size": "20ft x 10ft x 9.5ft (200 sq ft)",
+    "material": "50mm PUF Insulated Panel",
+    "bestFor": "Site Offices & Meeting Rooms",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Portable Cabins"
+  },
+  "page": {
+    "path": "/products/executive-portable-cabin-20ft",
+    "name": "Executive Portable Cabin 20ft",
+    "category": "portable-cabins",
+    "shortDescription": "Solid 20ft cabin that works as a real office — insulated, wired, ready to use",
+    "description": "Built this one for clients who need a proper office feel, not just a tin box on site. We've used 50mm PUF panels that actually keep the heat out during summer — tried and tested across Karnataka's construction sites. The interiors are clean, the wiring is sorted, and you can move it whenever your project shifts. Most of our clients use these for site offices or temporary meeting spaces.",
+    "specifications": [
+      {
+        "label": "Dimensions",
+        "value": "20ft x 10ft x 9.5ft"
+      },
+      {
+        "label": "Floor Area",
+        "value": "200 sq ft"
+      },
+      {
+        "label": "Wall Panels",
+        "value": "50mm PUF Insulated"
+      },
+      {
+        "label": "Flooring",
+        "value": "18mm Marine Plywood"
+      },
+      {
+        "label": "Electrical",
+        "value": "Complete wiring with MCB"
+      },
+      {
+        "label": "Windows",
+        "value": "Sliding aluminum with grill"
+      }
+    ],
+    "features": [
+      "Handles monsoon and summer heat well",
+      "AC point already fitted",
+      "Fire-resistant wall panels",
+      "Can be loaded on truck and moved easily",
+      "We customise layouts based on your needs"
+    ],
+    "images": [
+      "/images/products/executive-portable-cabin-20ft-front-view.webp",
+      "/images/products/executive-portable-cabin-20ft-right-side.webp",
+      "/images/products/executive-portable-cabin-20ft-side-view.webp",
+      "/images/products/executive-portable-cabin-20ft-back-side.webp",
+      "/images/products/executive-portable-cabin-20ft-interior.webp"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Executive Portable Cabin 20ft | Portable Office Cabin",
+      "description": "20ft executive portable cabin with 50mm PUF insulation, complete wiring & AC provision. Ideal for site offices. Delivery across India. Call or WhatsApp us.",
+      "keywords": "executive portable cabin, 20ft portable cabin, portable site office, PUF insulated cabin, portable cabin price India, prefab office cabin, portable cabin manufacturer"
+    }
+  },
+  "imageFiles": {
+    "/images/products/executive-portable-cabin-20ft-back-side.webp": "732b9df8535047bc764770c57e558e6473dac003933fb254fff5201743fac2b9",
+    "/images/products/executive-portable-cabin-20ft-front-view.webp": "9dd48fff6afe992f7d1d3463e1f21e854525427234ff8af146a652dbd24aa64c",
+    "/images/products/executive-portable-cabin-20ft-interior.webp": "5bc8ac9781d4e69c9ea84f5048b8002bb8c3087f2d986a34c3a06638c79064d1",
+    "/images/products/executive-portable-cabin-20ft-right-side.webp": "a356f4f2afcb7eeb6da0ce8e387e2f0080466f1ef3449cdbea09af70e72806fa",
+    "/images/products/executive-portable-cabin-20ft-side-view.webp": "4855a4477382062225bc08455f1c3632ab26c6d950d59cb8d7e4953ad63a10cc",
+    "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-back-side.webp": "732b9df8535047bc764770c57e558e6473dac003933fb254fff5201743fac2b9",
+    "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-front-view.webp": "9dd48fff6afe992f7d1d3463e1f21e854525427234ff8af146a652dbd24aa64c",
+    "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-interior.webp": "5bc8ac9781d4e69c9ea84f5048b8002bb8c3087f2d986a34c3a06638c79064d1",
+    "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-right-side.webp": "a356f4f2afcb7eeb6da0ce8e387e2f0080466f1ef3449cdbea09af70e72806fa",
+    "https://portableofficecabin.com/images/products/executive-portable-cabin-20ft-side-view.webp": "4855a4477382062225bc08455f1c3632ab26c6d950d59cb8d7e4953ad63a10cc"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 336300,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 33630000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 336300,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 35130000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 336300,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 35430000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 336300,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 36930000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 336300,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 36430000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 336300,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 37930000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 336300,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 38130000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 336300,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 39630000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 67260000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

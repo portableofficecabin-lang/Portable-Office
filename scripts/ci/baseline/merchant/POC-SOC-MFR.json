@@ -1,0 +1,173 @@
+{
+  "feed": {
+    "g:id": "POC-SOC-MFR",
+    "g:title": "Site Office Container Manufacturing MS Frame for Project Offices | Portable Office Cabin",
+    "g:description": "Site office container manufacturers in India delivering prefabricated workspace solutions for construction, infrastructure, industrial, logistics, and real estate projects. These factory-built site office containers are designed for rapid deployment, thermal comfort, structural safety, and long-term reuse across demanding Indian project environments.",
+    "g:link": "https://portableofficecabin.com/products/site-office-container-manufacturers",
+    "g:image_link": "https://portableofficecabin.com/images/products/site-office-container-manufacturers-exterior.webp",
+    "g:availability": "in_stock",
+    "g:price": "330400.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Site Office Containers",
+    "g:google_product_category": "114",
+    "g:product_highlight": [
+      "Popular Sizes: 10 ft / 20 ft / 40 ft / joined modular office blocks",
+      "Structure: MS frame with insulated wall and roof systems",
+      "Insulation: PUF / rock wool / glass wool sandwich panel options",
+      "Interior Options: Workstations, partitions, toilet, pantry, storage, executive fit-out",
+      "Electrical: MCB DB, copper wiring, LED lights, AC provision",
+      "Mobility: Crane-liftable, transport-ready, reusable across projects"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Popular Sizes</g:attribute_name>\n        <g:attribute_value>10 ft / 20 ft / 40 ft / joined modular office blocks</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Structure</g:attribute_name>\n        <g:attribute_value>MS frame with insulated wall and roof systems</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Insulation</g:attribute_name>\n        <g:attribute_value>PUF / rock wool / glass wool sandwich panel options</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Interior Options</g:attribute_name>\n        <g:attribute_value>Workstations, partitions, toilet, pantry, storage, executive fit-out</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Electrical</g:attribute_name>\n        <g:attribute_value>MCB DB, copper wiring, LED lights, AC provision</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Mobility</g:attribute_name>\n        <g:attribute_value>Crane-liftable, transport-ready, reusable across projects</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Applications</g:attribute_name>\n        <g:attribute_value>Construction, EPC, mining, logistics, real estate, government projects</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "19",
+    "sku": "POC-SOC-MFR",
+    "basePrice": 280000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Site Office Container Manufacturers",
+    "feedTitle": "Site Office Container Manufacturing MS Frame for Project Offices | Portable Office Cabin",
+    "size": "Custom sizes",
+    "material": "MS Frame, Insulated Panels",
+    "bestFor": "Project Offices",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "114",
+    "productType": "Site Office Containers"
+  },
+  "page": {
+    "path": "/products/site-office-container-manufacturers",
+    "name": "Site Office Container Manufacturers",
+    "category": "site-office-containers",
+    "shortDescription": "Prefabricated site office containers for project offices, modular complexes, and turnkey workspace setups",
+    "description": "Site office container manufacturers in India delivering prefabricated workspace solutions for construction, infrastructure, industrial, logistics, and real estate projects. These factory-built site office containers are designed for rapid deployment, thermal comfort, structural safety, and long-term reuse across demanding Indian project environments.",
+    "specifications": [
+      {
+        "label": "Popular Sizes",
+        "value": "10 ft / 20 ft / 40 ft / joined modular office blocks"
+      },
+      {
+        "label": "Structure",
+        "value": "MS frame with insulated wall and roof systems"
+      },
+      {
+        "label": "Insulation",
+        "value": "PUF / rock wool / glass wool sandwich panel options"
+      },
+      {
+        "label": "Interior Options",
+        "value": "Workstations, partitions, toilet, pantry, storage, executive fit-out"
+      },
+      {
+        "label": "Electrical",
+        "value": "MCB DB, copper wiring, LED lights, AC provision"
+      },
+      {
+        "label": "Mobility",
+        "value": "Crane-liftable, transport-ready, reusable across projects"
+      },
+      {
+        "label": "Applications",
+        "value": "Construction, EPC, mining, logistics, real estate, government projects"
+      }
+    ],
+    "features": [
+      "Factory-built site offices delivered ready for use",
+      "Available in standard, executive, and multi-container complex formats",
+      "Thermally insulated and weather-ready for Indian conditions",
+      "Customizable with toilets, pantry, branding, and premium interiors",
+      "Reusable across multiple projects with strong residual value",
+      "Ideal for contractors, developers, industrial clients, and institutions"
+    ],
+    "images": [
+      "/placeholder.svg"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Site Office Container Manufacturers | Portable Office Cabin",
+      "description": "Site office container manufacturers in India for prefabricated workspace solutions, project offices, modular complexes, and custom insulated site cabins.",
+      "keywords": "site office container manufacturers, site office container India, prefabricated site office, modular site office container, site office container supplier, portable office container manufacturer"
+    }
+  },
+  "imageFiles": {
+    "/placeholder.svg": "64badf7aabda0b9630b87020ffb6095cb858ccbcf66b355c2aa08b1063954d3b",
+    "https://portableofficecabin.com/images/products/site-office-container-manufacturers-exterior.webp": "497efb72badbe03fa1c371f8aedcdf1149c153c0606d152ec2fc41e9ee998a36"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 330400,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 33040000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 330400,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 34540000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 330400,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 34840000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 330400,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 36340000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 330400,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 35840000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 330400,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 37340000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 330400,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 37540000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 330400,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 39040000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 66080000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}

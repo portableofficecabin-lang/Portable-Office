@@ -1,0 +1,179 @@
+{
+  "feed": {
+    "g:id": "POC-SC-40HC",
+    "g:title": "Shipping Container 20ft GP Corrugated Steel for Storage & Office Conversion | Portable Office Cabin",
+    "g:description": "Shipping containers for sale in India for storage, site offices, and modular buildings. Available in 20 ft with delivery, installation, and custom conversion support.",
+    "g:link": "https://portableofficecabin.com/products/shipping-container-for-sale",
+    "g:image_link": "https://portableofficecabin.com/images/products/shipping-container-stacked.webp",
+    "g:availability": "in_stock",
+    "g:price": "159300.00 INR",
+    "g:brand": "Portable Office Cabin",
+    "g:identifier_exists": "no",
+    "g:condition": "new",
+    "g:product_type": "Cargo Storage & Shipping Containers",
+    "g:google_product_category": "5831",
+    "g:product_highlight": [
+      "Formats: 20 ft GP",
+      "Primary Use: Storage, site office, modular building, cargo support",
+      "Structure: Corrugated steel container shell",
+      "Coverage: Pan-India supply, delivery, and installation support",
+      "Condition Options: Used storage grade / wind-and-water tight / one-trip / converted",
+      "Customization: Doors, windows, insulation, electrical, plumbing, interior fit-out"
+    ],
+    "g:product_detail": [
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Formats</g:attribute_name>\n        <g:attribute_value>20 ft GP</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Primary Use</g:attribute_name>\n        <g:attribute_value>Storage, site office, modular building, cargo support</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Structure</g:attribute_name>\n        <g:attribute_value>Corrugated steel container shell</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Coverage</g:attribute_name>\n        <g:attribute_value>Pan-India supply, delivery, and installation support</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Condition Options</g:attribute_name>\n        <g:attribute_value>Used storage grade / wind-and-water tight / one-trip / converted</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Customization</g:attribute_name>\n        <g:attribute_value>Doors, windows, insulation, electrical, plumbing, interior fit-out</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Condition Options</g:attribute_name>\n        <g:attribute_value>New and used 20 ft units — this listing is priced above</g:attribute_value>",
+      "<g:section_name>Specifications</g:section_name>\n        <g:attribute_name>Applications</g:attribute_name>\n        <g:attribute_value>Storage, offices, homes, cafés, accommodation, security cabins</g:attribute_value>"
+    ],
+    "g:min_handling_time": "7",
+    "g:max_handling_time": "10",
+    "g:shipping_handling_business_days": "Monday-Saturday"
+  },
+  "commerce": {
+    "id": "14",
+    "sku": "POC-SC-40HC",
+    "basePrice": 135000,
+    "priceConfirmed": true,
+    "kind": "product",
+    "inStock": true,
+    "h1Title": "Shipping Container GP",
+    "feedTitle": "Shipping Container 20ft GP Corrugated Steel for Storage & Office Conversion | Portable Office Cabin",
+    "size": "20 ft GP",
+    "material": "Corrugated Steel",
+    "bestFor": "Storage & Office Conversion",
+    "deliveryDays": "8–20 Working Days",
+    "googleProductCategory": "5831",
+    "productType": "Cargo Storage & Shipping Containers"
+  },
+  "page": {
+    "path": "/products/shipping-container-for-sale",
+    "name": "Shipping Container GP",
+    "category": "cargo-storage-shipping-containers",
+    "shortDescription": "New and used shipping containers for storage, offices, and modular projects",
+    "description": "Shipping containers for sale in India for storage, site offices, and modular buildings. Available in 20 ft with delivery, installation, and custom conversion support.",
+    "specifications": [
+      {
+        "label": "Formats",
+        "value": "20 ft GP"
+      },
+      {
+        "label": "Primary Use",
+        "value": "Storage, site office, modular building, cargo support"
+      },
+      {
+        "label": "Structure",
+        "value": "Corrugated steel container shell"
+      },
+      {
+        "label": "Coverage",
+        "value": "Pan-India supply, delivery, and installation support"
+      },
+      {
+        "label": "Condition Options",
+        "value": "Used storage grade / wind-and-water tight / one-trip / converted"
+      },
+      {
+        "label": "Customization",
+        "value": "Doors, windows, insulation, electrical, plumbing, interior fit-out"
+      },
+      {
+        "label": "Condition Options",
+        "value": "New and used 20 ft units — this listing is priced above"
+      },
+      {
+        "label": "Applications",
+        "value": "Storage, offices, homes, cafés, accommodation, security cabins"
+      }
+    ],
+    "features": [
+      "This listing is one 20 ft GP container; 40 ft GP, 40 ft High Cube, and other formats are quoted separately",
+      "Suitable for storage, offices, labour blocks, and modular buildings",
+      "Available in used, one-trip, and converted grades",
+      "Delivery and installation support across major Indian cities",
+      "Can be customized with insulation, doors, windows, and electrical fit-out",
+      "Backed by fabrication capability for turnkey container solutions"
+    ],
+    "images": [
+      "/placeholder.svg"
+    ],
+    "inStock": true,
+    "seo": {
+      "title": "Shipping Container for Sale in India | Portable Office Cabin",
+      "h1": "Shipping Container for Sale",
+      "description": "New or used shipping containers in India – 20 ft, 40 ft & high cube. Storage, offices & modular buildings with delivery, installation & conversion support.",
+      "keywords": "shipping container for sale India, new shipping container price, used shipping container for sale, 20 ft shipping container, 40 ft shipping container, buy shipping container India, container for sale near me"
+    }
+  },
+  "imageFiles": {
+    "/placeholder.svg": "64badf7aabda0b9630b87020ffb6095cb858ccbcf66b355c2aa08b1063954d3b",
+    "https://portableofficecabin.com/images/products/shipping-container-stacked.webp": "5b86027d5b77c6e6c9c6b26496d69799962d06c4a55d79fea7b51e3e8759fcd9"
+  },
+  "checkout": {
+    "zone-1, PIN 560001": {
+      "item": 159300,
+      "shipping": 0,
+      "installation": 0,
+      "amountPaise": 15930000,
+      "payable": true
+    },
+    "zone-1, PIN 560001, with installation": {
+      "item": 159300,
+      "shipping": 0,
+      "installation": 15000,
+      "amountPaise": 17430000,
+      "payable": true
+    },
+    "zone-2, PIN 570001": {
+      "item": 159300,
+      "shipping": 18000,
+      "installation": 0,
+      "amountPaise": 17730000,
+      "payable": true
+    },
+    "zone-2, PIN 570001, with installation": {
+      "item": 159300,
+      "shipping": 18000,
+      "installation": 15000,
+      "amountPaise": 19230000,
+      "payable": true
+    },
+    "zone-3, PIN 500001": {
+      "item": 159300,
+      "shipping": 28000,
+      "installation": 0,
+      "amountPaise": 18730000,
+      "payable": true
+    },
+    "zone-3, PIN 500001, with installation": {
+      "item": 159300,
+      "shipping": 28000,
+      "installation": 15000,
+      "amountPaise": 20230000,
+      "payable": true
+    },
+    "zone-4, PIN 110001": {
+      "item": 159300,
+      "shipping": 45000,
+      "installation": 0,
+      "amountPaise": 20430000,
+      "payable": true
+    },
+    "zone-4, PIN 110001, with installation": {
+      "item": 159300,
+      "shipping": 45000,
+      "installation": 15000,
+      "amountPaise": 21930000,
+      "payable": true
+    },
+    "two units, PIN 560001": {
+      "amountPaise": 31860000,
+      "payable": true,
+      "quotationRequired": null
+    }
+  }
+}
