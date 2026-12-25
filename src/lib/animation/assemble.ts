@@ -23,6 +23,7 @@
  */
 
 import { spawn } from "node:child_process";
+import { childProcessEnv } from "./childEnv";
 import { mkdtemp, rm, writeFile, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -87,7 +88,7 @@ export async function isAssemblyAvailable(): Promise<boolean> {
   const bin = ffmpegPath() ?? "ffmpeg";
   ffmpegAvailable = await new Promise<boolean>((resolve) => {
     try {
-      const child = spawn(bin, ["-version"], { stdio: "ignore" });
+      const child = spawn(bin, ["-version"], { stdio: "ignore", env: childProcessEnv() });
       child.on("error", () => resolve(false));
       child.on("close", (code) => resolve(code === 0));
     } catch {
@@ -315,7 +316,7 @@ function runFfmpeg(args: string[]): Promise<{ ok: boolean; error?: string }> {
   return new Promise((resolve) => {
     let stderr = "";
     try {
-      const child = spawn(bin, args);
+      const child = spawn(bin, args, { env: childProcessEnv() });
       let timedOut = false;
       const timer = setTimeout(() => {
         timedOut = true;
