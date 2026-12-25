@@ -48,7 +48,7 @@ Required:
 
 - The owner has approved this change by PR number, and the server installation separately.
 - On the server, as the `deploy` user (not root): `curl -sS -o /dev/null -w
-  '%{http_code}' https://api.github.com` prints 200, and `node`, `curl` and `flock` are found.
+  '%{http_code}' https://api.github.com` prints 200, and `node`, `curl`, `flock` and `timeout` are found.
 - The owner has set the `production` rules: required reviewer, administrators cannot bypass, main only.
 - On a real run: GitHub shows the deploy job without a runner while the approval is pending.
 - The Linux tests pass, including the PM2 daemon case under "Limits".
@@ -109,10 +109,11 @@ systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-token:/etc/porta
 
 The helper is not in this repository and needs its own review before the first installation. The copy to install is
 `private-merchant-evidence/release-controls-2026-12-24/github-app-credential/gh-app-credential.mjs` on the owner's
-computer. Copy exactly that file to the server and check it before installing; a different sum means stop:
+computer. Its SHA-256 is written here once that review is complete; until then the command below stops. Copy exactly
+that file to the server and check it before installing; a different sum also means stop:
 
 ```bash
-echo 'b9118a6ec76e34524b5a4afa268fad78f4800205866be37b4098aa940b11156b  gh-app-credential.mjs' | sha256sum --check \
+echo '<SHA-256 of the reviewed version>  gh-app-credential.mjs' | sha256sum --check \
   && install -d -o root -g root -m 755 /usr/local/lib/portable-office-pull-deploy \
   && install -o root -g root -m 644 gh-app-credential.mjs /usr/local/lib/portable-office-pull-deploy/
 ```
@@ -140,6 +141,16 @@ systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-app-key:/etc/por
     TOKEN_COMMAND="/usr/bin/node /usr/local/lib/portable-office-pull-deploy/gh-app-credential.mjs token" \
     /usr/local/bin/portable-office-pull-deploy check'
 ```
+
+Then prove that the App itself cannot write. The same command with the helper's own check in place of the last two
+lines, `/usr/bin/node .../gh-app-credential.mjs check` with `GH_APP_KEY_FILE=$CREDENTIALS_DIRECTORY/github-app-key`,
+must report Actions, Environments and Metadata read, for this repository only. Anything more means stop.
+
+- All settings go through the environment, as above. Do not add `--key` or `--cache-dir` to `TOKEN_COMMAND`: the
+  poller refuses paths that are not root's.
+- The Apps that sessions use for pushing can write. Never configure one of them here.
+- Reading main and the check runs works without further permissions because the repository is public. If it is ever
+  made private, deploys stop until the credential also gets Contents and Checks read; `check` shows this.
 
 The helper keeps the one-hour token in `token-cache` (folder 700, file 600). It never writes the App's key or its
 signed request there. It replaces a token that cannot be read, belongs to another App or has less than 5 minutes
