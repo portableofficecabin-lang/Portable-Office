@@ -172,10 +172,13 @@ try {
   process.exitCode = 2;
 } finally {
   // Browser.close ends every browser process; killing the parent leaves children behind on Windows.
-  const ws = new WebSocket(endpoint.url);
-  await new Promise((r) => { ws.onopen = r; ws.onerror = r; });
-  ws.send(JSON.stringify({ id: 1, method: "Browser.close" }));
-  await Promise.race([new Promise((r) => browser.once("exit", r)), sleep(8_000)]);
+  if (browser.exitCode === null && browser.signalCode === null) {
+    const exited = new Promise((r) => browser.once("exit", r));
+    const ws = new WebSocket(endpoint.url);
+    await new Promise((r) => { ws.onopen = r; ws.onerror = r; });
+    if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ id: 1, method: "Browser.close" }));
+    await Promise.race([exited, sleep(8_000)]);
+  }
   try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch { /* temp folder */ }
 }
 
