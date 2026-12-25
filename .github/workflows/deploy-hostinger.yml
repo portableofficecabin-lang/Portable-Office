@@ -29,7 +29,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment: production
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    permissions:
+      contents: write # creates the approval tag
 
     steps:
       # The page list for the post-deploy check comes from the commit that was just deployed,
@@ -57,42 +59,51 @@ jobs:
           echo "new=$new" >> "$GITHUB_OUTPUT"
           echo "Routes introduced by this deploy: ${new:-none}"
 
-      - name: Configure SSH
+      # The server is not contacted. This tag is the approval it looks for once a minute (deploy/pull/).
+      # The server also checks with GitHub that THIS run is in progress, which it is only after the
+      # production approval, so a tag pushed by hand deploys nothing.
+      - name: Hand the approved commit to the server
         shell: bash
+        env:
+          ACTION: ${{ github.event.inputs.action || 'deploy' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          # ssh-keyscan occasionally gets no answer from a runner (seen 2026-10-12, run
-          # 38240690706); retry instead of failing the whole deploy before it starts.
-          for i in 1 2 3 4 5; do
-            if ssh-keyscan -T 15 -H 187.126.117.26 >> ~/.ssh/known_hosts 2>/dev/null && [ -s ~/.ssh/known_hosts ]; then break; fi
-            [ "$i" -lt 5 ] || { echo "::error::ssh-keyscan failed 5 times"; exit 1; }
-            echo "ssh-keyscan attempt $i failed; retrying"; sleep 10
-          done
-          chmod 600 ~/.ssh/known_hosts
+          set -euo pipefail
+          tag="deploy/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          case "$ACTION" in
+            deploy)
+              main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+              [ "$main" = "$GITHUB_SHA" ] || { echo "::error::main has moved on to $main; that commit's own run deploys it. Nothing was started."; exit 1; } ;;
+            rollback) tag="$tag-rollback" ;;
+            *) echo "::error::unknown action '$ACTION'"; exit 1 ;;
+          esac
+          before=$(curl -fsS --max-time 20 https://portableofficecabin.com/api/build-info | jq -r .startedAt || true)
+          date -u +%Y-%m-%dT%H:%M:%S > "$RUNNER_TEMP/approved-at"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
+          echo "Approval $tag created. Live process before: ${before:-unknown}"
 
-      # A push to main runs exactly the command it always ran (no arguments). Only a manual
-      # "rollback" run appends an argument; the sudoers entry on the VPS names the command
-      # without an argument list, so arguments are already permitted.
-      # The output is kept: the release-based server script ends with DEPLOYED_BUILD_ID=<id>,
-      # which the next step requires the live site to serve.
-      - name: Deploy production
+      # Done when the site is served by a process started after the approval (and, for a deploy, built from
+      # this commit). 22 minutes: the build plus the server's one-minute check.
+      - name: Wait for the server to switch
         shell: bash
         env:
           ACTION: ${{ github.event.inputs.action || 'deploy' }}
         run: |
-          args=""
-          case "$ACTION" in
-            deploy) ;;
-            rollback) args=" rollback" ;;
-            *) echo "::error::unknown action '$ACTION'"; exit 1 ;;
-          esac
-          ssh \
-            -i ~/.ssh/id_ed25519 \
-            -o BatchMode=yes \
-            deploy@187.126.117.26 \
-            "sudo -n /usr/local/bin/deploy-portable-office$args" | tee "$RUNNER_TEMP/deploy.log"
+          set -euo pipefail
+          approved=$(cat "$RUNNER_TEMP/approved-at")
+          for _ in $(seq 1 88); do
+            info=$(curl -fsS --max-time 10 https://portableofficecabin.com/api/build-info 2>/dev/null || echo '{}')
+            commit=$(jq -r '.commit // ""' <<<"$info" 2>/dev/null || true)
+            started=$(jq -r '.startedAt // ""' <<<"$info" 2>/dev/null || true)
+            if [[ "$started" > "$approved" ]] && { [ "$ACTION" = rollback ] || [ "$commit" = "$GITHUB_SHA" ]; }; then
+              echo "Live: $info"
+              { echo "DEPLOYED_REVISION=$commit"; echo "DEPLOYED_BUILD_ID=$(jq -r '.buildId // ""' <<<"$info")"; } > "$RUNNER_TEMP/deploy.log"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The site did not switch within 22 minutes. Reason: journalctl -u portable-office-pull-deploy on the server. Last answer: $info"
+          exit 1
 
       # ── Post-deploy verification ─────────────────────────────────────────────────────────
       # With the release-based server script (deploy/deploy-portable-office.sh) the new release
