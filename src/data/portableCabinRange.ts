@@ -68,12 +68,14 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "48": "shops", // Portable Shop Cabin — 10 ft × 10 ft
   "71": "shops", // Portable Mobile Repair Shop Cabin (enquiry only; owner, 2026-12-19)
   "47": "shops", // Container Cafe and Restaurant (quote only)
+  "78": "shops", // Portable Restaurant Cabin (enquiry only; owner's copy, 2026-12-24), beside the cafe and restaurant
   "65": "shops", // Portable Retail Showroom (enquiry only; owner chose Shops for the copy's "Commercial", 2026-12-19)
   "7": "worker-accommodation", // Portable Cabin 40ft Bunkhouse
   "22": "worker-accommodation", // Prefabricated Labour Hutments & Staff Accommodation
   "84": "shops", // Portable Flower Shop, 10 × 10 ft (enquiry only; owner's copy, 2026-12-24)
   "24": "worker-accommodation", // Labor Hutments
   "72": "shops", // Portable Bakery Outlet Cabin (enquiry only; owner chose Shops for the copy's "Commercial", 2026-12-19)
+  "79": "shops", // Portable Cloud Kitchen, 20 × 10 ft (enquiry only; owner's copy, 2026-12-24)
   "49": "worker-accommodation", // Portable Worker Sleeping Cabin (enquiry only)
   "52": "worker-accommodation", // Portable Canteen Cabin for Workers (enquiry only)
   "66": "shops", // Portable Salon Cabin (enquiry only; owner, 2026-12-19)
@@ -111,6 +113,10 @@ export const UNBADGED_MODEL_IMAGES: Readonly<Record<string, readonly [string, st
  * model's name and describes only what the card image shows, never a photograph or a label.
  */
 export const MODEL_CARD_ALTS: Readonly<Record<string, readonly [string, string]>> = {
+  // Portable Cloud Kitchen, 20 × 10 ft (POC-PCK-2010). Owner, 2026-12-24: "Use descriptive, product-specific
+  // alt text for the new range card, without modifying existing range cards." The sign, food packaging,
+  // utensils and fascia colour in the view are not part of the standard package, so the alt leaves them out.
+  "79": ["portable-cloud-kitchen-front-corner.webp", "Portable Cloud Kitchen – 20 × 10 ft: a light-grey corrugated steel cabin with a staff entrance door, a lift-up rider dispatch hatch with a stainless steel shelf, a sliding window and a roof exhaust duct"],
   // Container Coffee Shop, 20 × 10 ft (POC-CCS-2010). Owner, 2026-12-24: "Use descriptive, product-specific
   // alt text for the new range card only." The model's name, then the gallery's own description of the same
   // picture (productImageCaptions.ts).
