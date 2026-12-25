@@ -29,6 +29,9 @@
  * badge rule 2026-12-08). Images of a different or unconfirmed configuration are always badged.
  * The one other exception is UNBADGED_MODEL_IMAGES: a card image the owner has asked to show with
  * no badge at all (Prefab Porta Cabin, 2026-12-15).
+ *
+ * MODEL_CARD_ALTS is not a badge rule: it gives one model's card image an alt written for that model, in
+ * place of the generated "… for the <name>" alt. Its badge (imageLabel) stays the generated one.
  */
 import type { Product } from "@/data/products";
 import { getProductDetailPath } from "@/data/products";
@@ -72,6 +75,7 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "84": "shops", // Portable Flower Shop, 10 × 10 ft (enquiry only; owner's copy, 2026-12-24)
   "24": "worker-accommodation", // Labor Hutments
   "72": "shops", // Portable Bakery Outlet Cabin (enquiry only; owner chose Shops for the copy's "Commercial", 2026-12-19)
+  "79": "shops", // Portable Cloud Kitchen, 20 × 10 ft (enquiry only; owner's copy, 2026-12-24)
   "49": "worker-accommodation", // Portable Worker Sleeping Cabin (enquiry only)
   "52": "worker-accommodation", // Portable Canteen Cabin for Workers (enquiry only)
   "66": "shops", // Portable Salon Cabin (enquiry only; owner, 2026-12-19)
@@ -98,6 +102,20 @@ export const UNBADGED_MODEL_IMAGES: Readonly<Record<string, readonly [string, st
   // Prefab Porta Cabin (POC-PC-PPCB). Owner, 2026-12-15: "i dont want any text below my cabin like
   // concept view or reference image its the image of the cabin thats it".
   "23": ["prefab-porta-cabin-exterior.webp", "owner 2026-12-15: the image of the cabin, shown with no badge"],
+};
+
+/**
+ * A card alt written for one model (catalogue id → [card image file, alt]), used instead of the generated
+ * "Reference image for the <name>" alt. Only the cards listed here change: every other card keeps the
+ * generated alt, and every card keeps its generated badge. The file is part of the key, so a changed card
+ * image falls back to the generated alt instead of describing a different picture. Each alt starts with the
+ * model's name and describes only what the card image shows, never a photograph or a label.
+ */
+export const MODEL_CARD_ALTS: Readonly<Record<string, readonly [string, string]>> = {
+  // Portable Cloud Kitchen, 20 × 10 ft (POC-PCK-2010). Owner, 2026-12-24: "Use descriptive, product-specific
+  // alt text for the new range card, without modifying existing range cards." The sign, food packaging,
+  // utensils and fascia colour in the view are not part of the standard package, so the alt leaves them out.
+  "79": ["portable-cloud-kitchen-front-corner.webp", "Portable Cloud Kitchen – 20 × 10 ft: a light-grey corrugated steel cabin with a staff entrance door, a lift-up rider dispatch hatch with a stainless steel shelf, a sliding window and a roof exhaust duct"],
 };
 
 /**
@@ -194,6 +212,8 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
     const isVerifiedPhoto = !!verified && imageFileBasename(image) === verified[0];
     const unbadged = UNBADGED_MODEL_IMAGES[p.id];
     const isUnbadged = !isVerifiedPhoto && !!unbadged && imageFileBasename(image) === unbadged[0];
+    const ownAlt = MODEL_CARD_ALTS[p.id];
+    const hasOwnAlt = !!ownAlt && imageFileBasename(image) === ownAlt[0];
     const name = c.h1Title || p.name;
     const disclosureAlt = getCardImageDisclosure(image)?.alt;
     const altDetail = disclosureAlt
@@ -213,11 +233,13 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       confirmConfiguration: price !== null && p.id in CONFIRM_CONFIGURATION,
       href: getProductDetailPath(p),
       image,
-      imageAlt: isVerifiedPhoto
-        ? (disclosureAlt ?? `Photograph of the ${name}`)
-        : isUnbadged
-          ? `${name}${altDetail}`
-          : `${sourceLabel} for the ${name}${altDetail}`,
+      imageAlt: hasOwnAlt
+        ? ownAlt[1]
+        : isVerifiedPhoto
+          ? (disclosureAlt ?? `Photograph of the ${name}`)
+          : isUnbadged
+            ? `${name}${altDetail}`
+            : `${sourceLabel} for the ${name}${altDetail}`,
       imageLabel: isVerifiedPhoto || isUnbadged ? undefined : sourceLabel,
     });
   }
