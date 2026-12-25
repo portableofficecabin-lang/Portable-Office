@@ -64,12 +64,17 @@ created on the account that owns the repository. It is pasted at the hidden prom
 ```bash
 cp -a /usr/local/bin/deploy-portable-office /root/deploy-portable-office.before-pull      # for the rollback
 install -m 750 deploy-portable-office.sh /usr/local/bin/deploy-portable-office           # the version with --commit
+# The server upgrade pins the build clone to one commit; point it back at GitHub:
+git -C /srv/apps/portableofficecabin.com/repo remote set-url origin https://github.com/portableofficecabin-lang/Portable-Office.git
 ( umask 077; read -rsp 'Token: ' t; printf '%s' "$t" > /etc/portable-office-pull-deploy.token )
 install -m 755 portable-office-pull-deploy.sh /usr/local/bin/portable-office-pull-deploy
 install -m 644 portable-office-pull-deploy.service portable-office-pull-deploy.timer /etc/systemd/system/
 touch /etc/portable-office-pull-deploy.paused          # installed, but paused
 systemctl daemon-reload && systemctl enable --now portable-office-pull-deploy.timer
 ```
+
+The upgrade's pinned copy (`/root/po-pinned-*.git`) is no longer used after that. Keep it until the first
+deploy has worked.
 
 Then merge the workflow change, and remove the pause file while no deploy run is in progress. The first
 run only records a run already in progress and does not act on it.
@@ -94,7 +99,8 @@ Revoking all tokens of the owner account also stops deploys until a new one is i
   `systemctl is-active portable-office-pull-deploy.service` prints `inactive`.
 - Remove: `systemctl disable --now portable-office-pull-deploy.timer`, copy
   `/root/deploy-portable-office.before-pull` back to `/usr/local/bin/deploy-portable-office`, revoke the token on
-  GitHub, then revert the workflow change. Deploys go over SSH again, as long as the key is still in GitHub. The site itself is not touched by either step.
+  GitHub, then revert the workflow change. Deploys go over SSH again, as long as the key is still in GitHub. The build clone keeps
+  GitHub as its origin, which the SSH deploy needs too. The site itself is not touched by either step.
 
 ## Limits
 

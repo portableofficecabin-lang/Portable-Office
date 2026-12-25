@@ -358,21 +358,27 @@ EOF
   mv -f "$tmp" "$UPSTREAM_CONF"
 }
 
+# After a reload nginx's old workers may still answer some requests from the previous build for a few seconds.
+# So: five answers in a row from the new build, then the full check, which gets three tries.
 verify_via_nginx() { # expected build id, release
-  local i body build_id=$1 rel=$2 identity
-  for i in 1 2 3 4 5 6; do
+  local body build_id=$1 rel=$2 identity in_a_row=0 try end=$((SECONDS + 40))
+  while [ "$in_a_row" -lt 5 ]; do
     body=$(curl -sS -m 20 --resolve "$HOST_NAME:443:127.0.0.1" "https://$HOST_NAME/" 2>/dev/null || true)
-    if serves_build "$build_id" "$body"; then break; fi
-    [ "$i" -lt 6 ] || return 1
-    sleep 2
+    if serves_build "$build_id" "$body"; then in_a_row=$((in_a_row + 1)); else in_a_row=0; fi
+    [ "$in_a_row" -lt 5 ] || break
+    [ "$SECONDS" -lt "$end" ] || return 1
+    sleep 0.5
   done
   # Every city page, through nginx + TLS, from the new build (already warm from the gate).
-  if [ -f "$rel/$VERIFY_SCRIPT" ]; then
-    mapfile -t identity < <(expect_commit_args "$rel")
-    ( cd "$rel" && node "$VERIFY_SCRIPT" --base "https://$HOST_NAME" --resolve 127.0.0.1 \
-        --host "$HOST_NAME" --release-dir "$rel" "${identity[@]}" --quick ) || return 1
-  fi
-  return 0
+  [ -f "$rel/$VERIFY_SCRIPT" ] || return 0
+  mapfile -t identity < <(expect_commit_args "$rel")
+  for try in 1 2 3; do
+    if ( cd "$rel" && node "$VERIFY_SCRIPT" --base "https://$HOST_NAME" --resolve 127.0.0.1 \
+        --host "$HOST_NAME" --release-dir "$rel" "${identity[@]}" --quick ); then return 0; fi
+    [ "$try" -lt 3 ] || return 1
+    log "verify: the public check failed (try $try of 3); again in 5 s"
+    sleep 5
+  done
 }
 
 switch_upstream() { # new_port old_port build_id release

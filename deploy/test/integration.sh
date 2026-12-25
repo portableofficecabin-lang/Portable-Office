@@ -417,6 +417,28 @@ poll_start; deploy ok deploy --commit "$LATEST"; poll_stop "S8b"
 pass "S8b: exactly the approved commit was deployed, without the newer main"
 bot_untouched "S8b"
 
+# ── S8c: nginx answers from both builds for a while after the reload ───────────────────
+# The next `systemctl reload nginx` first sends requests to both slots in turn, and only 5 s later to the new
+# one alone, as draining workers can. The deploy must wait that out, not switch back.
+step "S8c old and new build both answer after the switch → the deploy waits, no switch back"
+cat > /usr/local/sbin/systemctl <<'EOF_STUB'
+#!/usr/bin/env bash
+rm -f /usr/local/sbin/systemctl   # once only
+conf=/etc/nginx/conf.d/portable-office-upstream.conf
+final=$(cat "$conf")
+sed -i 's/^\( *\)server 127.*/\1server 127.0.0.1:3000;\n\1server 127.0.0.1:3010;/' "$conf"
+/usr/bin/systemctl reload nginx
+echo mixed > /tmp/dpo-s8c
+( sleep 5; printf '%s\n' "$final" > "$conf"; /usr/bin/systemctl reload nginx ) >/dev/null 2>&1 9>&- &
+EOF_STUB
+chmod +x /usr/local/sbin/systemctl; rm -f /tmp/dpo-s8c
+poll_start; deploy ok; poll_stop "S8c"
+[ -f /tmp/dpo-s8c ] || fail "S8c: the mixed phase never ran, so nothing was tested"
+if grep -q "switching back" "$WORK/last.log"; then fail "S8c: the deploy switched back"; fi
+[ "$(cat "$(readlink -f "$APP_ROOT/current")/REVISION")" = "$NEWER" ] || fail "S8c: the new commit is not live"
+pass "S8c: the mixed answers were waited out; the new build is live"
+bot_untouched "S8c"
+
 # ── S9: interruptions ──────────────────────────────────────────────────────────────────
 # a) the SSH connection drops mid-deploy: the caller stops reading the output and the script gets
 #    SIGHUP. The deploy must carry on to the end, with its full log on disk.
