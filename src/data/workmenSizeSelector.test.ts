@@ -22,8 +22,8 @@ import { primaryImageFor } from "@/lib/seo/productPageMeta";
  * The size selector on /products/workmen-accommodation (owner's brief, 2026-12-15): four cards, 40, 60,
  * 80 and 100 × 24 ft G+1, each with a representative image and a visible size label; one selected-size
  * state drives the card highlight, the main image, the thumbnails, the dimensions, the floor area, the
- * price and the size sent with the enquiry. The 40 × 24 ft block shows "Request a Site Quote" where the
- * others show their approved GST-inclusive base price, each followed by the owner's note. Every size is
+ * price and the size sent with the enquiry. Each size shows its
+ * approved GST-inclusive base price (the 40 × 24 ft one since 2026-12-25), followed by the owner's note. Every size is
  * enquiry-only: checkout, payments, structured offers and the Merchant feed are unchanged. The owner's
  * 90 × 24 ft copy (2026-12-16) adds a fifth card, between 80 and 100, priced ₹33,02,820 including GST,
  * and the owner's 120 × 24 ft copy (same day) a sixth, after 100, priced ₹44,82,820 including GST.
@@ -57,7 +57,7 @@ describe("Workmen Accommodation size selector", () => {
         price: price ?? null,
       })),
     ).toEqual([
-      { id: "40x24-g1", label: "40 × 24 ft G+1", footprint: "40 × 24 ft", floors: "G+1", areaPerFloor: "960 sq ft", totalArea: "1,920 sq ft", layout: "Sleeping-only layout", price: null },
+      { id: "40x24-g1", label: "40 × 24 ft G+1", footprint: "40 × 24 ft", floors: "G+1", areaPerFloor: "960 sq ft", totalArea: "1,920 sq ft", layout: "Sleeping-only layout", price: "₹14,97,420" },
       { id: "60x24-g1", label: "60 × 24 ft G+1", footprint: "60 × 24 ft", floors: "G+1", areaPerFloor: "1,440 sq ft", totalArea: "2,880 sq ft", layout: null, price: "₹22,16,040" },
       { id: "80x24-g1", label: "80 × 24 ft G+1", footprint: "80 × 24 ft", floors: "G+1", areaPerFloor: "1,920 sq ft", totalArea: "3,840 sq ft", layout: null, price: "₹29,54,720" },
       { id: "90x24-g1", label: "90 × 24 ft G+1", footprint: "90 × 24 ft", floors: "G+1", areaPerFloor: "2,160 sq ft", totalArea: "4,320 sq ft", layout: null, price: "₹33,02,820" },

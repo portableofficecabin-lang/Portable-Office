@@ -35,6 +35,9 @@ import { WORKMEN_BLOCK_SIZES } from "./workmenAccommodationSizes";
  *
  * Owner, 2026-12-16: the 120 × 24 ft G+1 block, the last row after the 100 × 24 ft one, at the approved
  * ₹44,82,820 including 18% GST (₹37,99,000 before GST, a whole-rupee base).
+ *
+ * Owner, 2026-12-25: the 40 × 24 ft G+1 block now has a price too, ₹14,97,420 including 18% GST
+ * (₹12,69,000 before GST, a whole-rupee base).
  */
 const SKU = "POC-WA-G1";
 const ID = "39";
@@ -49,7 +52,7 @@ describe("quote-only price options", () => {
     expect(skusWithQuoteOnlyPriceOptions()).toContain(SKU);
   });
 
-  it("show the owner's options: the 40 × 24 ft without a price, then five with their approved GST-inclusive base prices", () => {
+  it("show the owner's options: six sizes with their approved GST-inclusive base prices", () => {
     const o = quoteOnlyPriceOptions(SKU, false)!;
     expect(
       o.options.map((x) => ({
@@ -60,14 +63,15 @@ describe("quote-only price options", () => {
         shown: x.basePrice === undefined ? null : formatINR(sellPrice(x.basePrice)),
       })),
     ).toEqual([
-      { id: "40x24-g1", label: "40 × 24 ft G+1", sqFt: 1920, exGst: null, shown: null },
+      { id: "40x24-g1", label: "40 × 24 ft G+1", sqFt: 1920, exGst: 1_269_000, shown: "₹14,97,420" },
       { id: "60x24-g1", label: "60 × 24 ft G+1", sqFt: 2880, exGst: 1_878_000, shown: "₹22,16,040" },
       { id: "80x24-g1", label: "80 × 24 ft G+1", sqFt: 3840, exGst: 2_504_000, shown: "₹29,54,720" },
       { id: "90x24-g1", label: "90 × 24 ft G+1", sqFt: 4320, exGst: 2_799_000, shown: "₹33,02,820" },
       { id: "100x24-g1", label: "100 × 24 ft G+1", sqFt: 4800, exGst: 3_232_898, shown: "₹38,14,820" },
       { id: "120x24-g1", label: "120 × 24 ft G+1", sqFt: 5760, exGst: 3_799_000, shown: "₹44,82,820" },
     ]);
-    // ₹33,02,820 and ₹44,82,820 are whole-rupee bases plus 18% GST: no rounding.
+    // ₹14,97,420, ₹33,02,820 and ₹44,82,820 are whole-rupee bases plus 18% GST: no rounding.
+    expect(sellPrice(1_269_000)).toBe(1_497_420);
     expect(sellPrice(2_799_000)).toBe(3_302_820);
     expect(sellPrice(3_799_000)).toBe(4_482_820);
     // ₹38,14,820 is not a whole-rupee multiple of 1.18: 3,232,898 is the only whole-rupee base that the
@@ -90,8 +94,9 @@ describe("quote-only price options", () => {
     // 90 × 24 ft copy and five since the 120 × 24 ft copy, both 2026-12-16), then the same eight items.
     expect(o.includes).toBe("The listed base prices for the 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft blocks include the following.");
     expect(o.includedItems).toEqual(["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"]);
-    // The sentence names exactly the priced options.
-    const priced = o.options.filter((x) => x.basePrice !== undefined).map((x) => `${x.lengthFt} × ${x.widthFt} ft`);
+    // The sentence names every priced option except the 40 × 24 ft one: the owner's 2026-12-25 brief set
+    // that size's price and authorised no other wording change.
+    const priced = o.options.filter((x) => x.basePrice !== undefined && x.id !== "40x24-g1").map((x) => `${x.lengthFt} × ${x.widthFt} ft`);
     expect(priced).toEqual(["60 × 24 ft", "80 × 24 ft", "90 × 24 ft", "100 × 24 ft", "120 × 24 ft"]);
     for (const size of priced) expect(o.includes).toContain(size);
     expect(o.quotedSeparately).toBe("Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.");
@@ -158,7 +163,7 @@ describe("quote-only price options", () => {
 
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(`<g:id>${SKU}</g:id>`);
-    expect(xml).not.toMatch(/2216040|2954720|3302820|3814820|4482820|1878000|2504000|2799000|3232898|3799000/);
+    expect(xml).not.toMatch(/2216040|2954720|3302820|3814820|4482820|1878000|2504000|2799000|3232898|3799000|1497420|1269000/);
   });
 
   it("render in the product view only on the quote-only branch, ahead of the indicative and contact blocks", () => {
@@ -201,16 +206,16 @@ describe("quote-only price options", () => {
     expect(block).not.toMatch(/addToCart|useCart|BuyNowCTA|<Button|<Link|href="\/contact"/);
     // Each row's configuration links to that size's section on the same page.
     expect(block).toContain("href={`#${option.sectionId}`}");
-    // An option without a price (owner, 2026-12-15: the 40 × 24 ft block) shows "Request a Site Quote"
+    // An option without a price (the 40 × 24 ft block until 2026-12-25) shows "Request a Site Quote"
     // in the price column, linking to its own section, and never a ₹ figure computed from nothing.
     expect(block).toContain("value: option.basePrice === undefined ? undefined : formatINR(sellPrice(option.basePrice)),");
     expect(block).toContain("{cell.value !== undefined ? (");
     expect(block.match(/>\s*Request a Site Quote\s*</g)?.length).toBe(2);
   });
 
-  it("list exactly one option without a price, the 40 × 24 ft G+1, and price every other one", () => {
+  it("price every option, the 40 × 24 ft G+1 included (owner, 2026-12-25)", () => {
     const o = quoteOnlyPriceOptions(SKU, false)!;
-    expect(o.options.filter((x) => x.basePrice === undefined).map((x) => x.id)).toEqual(["40x24-g1"]);
+    expect(o.options.filter((x) => x.basePrice === undefined).map((x) => x.id)).toEqual([]);
     for (const x of o.options) {
       if (x.basePrice === undefined) continue;
       expect({ id: x.id, wholeRupees: Number.isInteger(x.basePrice) && x.basePrice > 0 }).toEqual({ id: x.id, wholeRupees: true });

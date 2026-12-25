@@ -67,7 +67,8 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
  * 1,920 sq ft in total) is added "before the 60 × 24 ft option": the first comparison-table row, with
  * "Request a Site Quote" in its price column (no price), and the first size section, with five images
  * treated as AI-generated (same rule: no visible label, XMP AI source type) and its own button. Its two
- * FAQs lead the FAQ list.
+ * FAQs lead the FAQ list. Owner, 2026-12-25: it now shows ₹14,97,420 including 18% GST, in the same places
+ * and format as the other sizes; its button stays.
  *
  * Owner's 90 × 24 ft copy, 2026-12-16: the 90 × 24 ft G+1 block for length-constrained sites (2,160 sq ft
  * gross per floor, 4,320 sq ft in total), between the 80 and 100 × 24 ft options, at ₹33,02,820 including
@@ -97,11 +98,11 @@ const WORKER_RANGE = /50\s*(?:[-–]|to)\s*500/;
 /** Wording that offers an online purchase or a price the buyer could pay. */
 const SALE_WORDING = /buy (?:it |the [^.]* )?online|order online|add to cart|buy now|secure payment|fixed (?:online |GST-inclusive )?price|before you order/i;
 /**
- * The owner's six sizes, in page order, and their approved GST-inclusive base prices (2026-12-13/14/16);
- * the 40 × 24 ft block has none: "Show Request a Site Quote in the price column for this size" (2026-12-15).
+ * The owner's six sizes, in page order, and their approved GST-inclusive base prices (2026-12-13/14/16;
+ * the 40 × 24 ft block's was set on 2026-12-25).
  */
-const SIZES: { id: string; label: string; price: string | null }[] = [
-  { id: "40x24-g1", label: "40 × 24 ft G+1", price: null },
+const SIZES: { id: string; label: string; price: string }[] = [
+  { id: "40x24-g1", label: "40 × 24 ft G+1", price: "₹14,97,420" },
   { id: "60x24-g1", label: "60 × 24 ft G+1", price: "₹22,16,040" },
   { id: "80x24-g1", label: "80 × 24 ft G+1", price: "₹29,54,720" },
   { id: "90x24-g1", label: "90 × 24 ft G+1", price: "₹33,02,820" },
@@ -173,7 +174,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     }) as Record<string, unknown>;
     expect(ld.offers).toBeUndefined();
     const text = JSON.stringify(ld);
-    expect(text).not.toMatch(/"price"|InStock|"priceCurrency"|2360000|2000000|2216040|2954720|3302820|3814820|4482820|1878000|2504000|2799000|3232898|3799000/);
+    expect(text).not.toMatch(/"price"|InStock|"priceCurrency"|2360000|2000000|2216040|2954720|3302820|3814820|4482820|1878000|2504000|2799000|3232898|3799000|1497420|1269000/);
   });
 
   it("states the owner's 40, 60, 80, 90, 100 and 120 × 24 ft G+1 blocks in its name, title, size chip, specifications and size table", () => {
@@ -364,12 +365,12 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     expect(options.options.map((o) => ({ id: o.id, price: shown(o.basePrice) }))).toEqual(
       SIZES.map(({ id, price }) => ({ id, price })),
     );
-    // Each priced size section renders its own price block (the price, then the note, nothing between);
-    // the 40 × 24 ft section, quoted by site, renders none (owner, 2026-12-15).
-    for (const { id, price } of SIZES) {
+    // Each priced size section renders its own price block (the price, then the note, nothing between),
+    // the 40 × 24 ft one included since 2026-12-25.
+    for (const { id } of SIZES) {
       expect({ id, prices: sizeSection(id).match(/<SizePrice blockId="[^"]+" \/>/g) ?? [] }).toEqual({
         id,
-        prices: price === null ? [] : [`<SizePrice blockId="${id}" />`],
+        prices: [`<SizePrice blockId="${id}" />`],
       });
     }
     const sizePrice = pageSource.slice(pageSource.indexOf("const SizePrice"), pageSource.indexOf("const SiteQuoteButton"));
@@ -380,8 +381,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     // The comparison table (QuoteOnlyPriceOptionsTable.tsx; since the owner's selector brief of 2026-12-15
     // the "Compare sizes" block under the size selector): the owner's four columns, one row per size in
     // page order with the owner's figures, the note directly below it (quoteOnlyPriceOptions.test.ts checks
-    // where it renders). The 40 × 24 ft row has no price: its price column says "Request a Site Quote"
-    // (null below).
+    // where it renders).
     expect(
       options.options.map((o) => ({
         configuration: optionLabel(o),
@@ -390,7 +390,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
         price: shown(o.basePrice),
       })),
     ).toEqual([
-      { configuration: "40 × 24 ft G+1", perFloor: "960 sq ft", total: "1,920 sq ft", price: null },
+      { configuration: "40 × 24 ft G+1", perFloor: "960 sq ft", total: "1,920 sq ft", price: "₹14,97,420" },
       { configuration: "60 × 24 ft G+1", perFloor: "1,440 sq ft", total: "2,880 sq ft", price: "₹22,16,040" },
       { configuration: "80 × 24 ft G+1", perFloor: "1,920 sq ft", total: "3,840 sq ft", price: "₹29,54,720" },
       { configuration: "90 × 24 ft G+1", perFloor: "2,160 sq ft", total: "4,320 sq ft", price: "₹33,02,820" },
@@ -404,7 +404,7 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
       "Total gross floor area",
       "Base price including GST",
     ]);
-    // Owner, 2026-12-15: "Show Request a Site Quote in the price column for this size." A row without a
+    // The table still supports a row without a price (the 40 × 24 ft one until 2026-12-25). A row without a
     // price shows that link (to its own section, which holds the button) instead of a ₹ figure.
     expect(table).toContain("value: option.basePrice === undefined ? undefined : formatINR(sellPrice(option.basePrice)),");
     expect(table).toMatch(
@@ -463,8 +463,9 @@ describe("Workmen Accommodation (POC-WA-G1) is enquiry-only", () => {
     }
     expect(section).toContain('<SiteQuoteButton blockId="40x24-g1" />');
     expect(section).toContain("BLOCK_40X24_SECTION_IMAGES.map");
-    // No price for this size: no price block and no ₹ figure in its section (owner, 2026-12-15).
-    expect(section).not.toMatch(/<SizePrice|₹|sellPrice/);
+    // Its price block (owner, 2026-12-25), and no hard-coded ₹ figure in its section.
+    expect(section).toContain('<SizePrice blockId="40x24-g1" />');
+    expect(section).not.toMatch(/₹|sellPrice/);
     // 1,920 sq ft of gross floor area on a 960 sq ft footprint, computed from the 40 × 24 ft G+1 row.
     const b40 = workmenBlockSize("40x24-g1");
     expect([formatSqFt(totalGrossAreaSqFt(b40)), formatSqFt(grossAreaPerFloorSqFt(b40))]).toEqual(["1,920 sq ft", "960 sq ft"]);
