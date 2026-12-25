@@ -86,6 +86,10 @@ block_ok() { # name approved_sha exit_line
     block "$1" "$2"
   fi
   said "$3 0 (0 = success)" "$1 did not succeed"
+  # Evidence for the report: the release checks' summaries, and any error the database block caused.
+  grep -E "verify: http|verify: WARN|warning:" "$WORK/last.log" | cut -c1-260 | sort | uniq -c | head -12 | sed 's/^/    /' || true
+  echo "    log lines with a fetch or database error: $(grep -ciE 'ECONNREFUSED|fetch failed|ENOTFOUND|ERR_TLS|supabase.*(error|fail)' "$WORK/last.log" || true)"
+  grep -iE 'ECONNREFUSED|fetch failed|ENOTFOUND|ERR_TLS|supabase.*(error|fail)' "$WORK/last.log" | cut -c1-160 | sort | uniq -c | sort -rn | head -6 | sed 's/^/      /' || true
 }
 assert_live() { # label sha
   local rel build; rel=$(readlink -f "$APP_ROOT/current"); build=$(cat "$rel/.next/BUILD_ID")
@@ -234,7 +238,17 @@ if [ "$MODE" = fake ]; then
   said "back on the legacy app" "P8"
   [ "$(info buildId)" = "$LEGACY_ID" ] && [ "$(upstream_port)" = 3000 ] || fail "P8: the old site is not live: $(state)"
   pass "P8: R4 brought the old site back"; bot_untouched "P8"
-  poll_start; block_ok U4b "$A" "deploy script exit code:"; poll_stop "P8 again"; assert_live "P8 again" "$A"
+  # Found by run 51727190650: R4 leaves "current" naming the pinned release although the old site is
+  # live, so the script carries the wrong build's static files and its own check refuses the retry.
+  B0=$(state)
+  poll_start; block U4b "$A"; poll_stop "P8 retry without R4b"
+  said "verify: FAIL continuity:" "P8: the retry was expected to be refused by the continuity check"
+  said "production was NOT switched" "P8"
+  unchanged "P8 retry without R4b is refused safely" "$B0"
+  # R4b is a PROPOSED addition to the runbook (not one of its blocks yet).
+  block R4b-PROPOSED "$A"; said "ready for a new first release" "P8 R4b"
+  [ "$(info buildId)" = "$LEGACY_ID" ] || fail "P8: R4b disturbed the live site"
+  poll_start; block_ok U4b "$A" "deploy script exit code:"; poll_stop "P8 after R4b"; assert_live "P8 after R4b" "$A"
 fi
 
 step "P9 U5, G2: a second pinned release"
@@ -294,7 +308,11 @@ else
   [ "$ITEMS" = 30 ] || fail "P15: the feed has $ITEMS entries, expected 30"
   [ "$(sha256sum < "$WORK/feed.xml" | cut -d' ' -f1)" = "$FEED_SHA256" ] || fail "P15: 30 entries, but the content differs from the recorded live feed"
   ! grep -q "portable-cloud-kitchen" "$WORK/feed.xml" || fail "P15: Cloud Kitchen is in the Merchant feed"
-  node "$T/pinned/enquiry-only.cjs" "$WORK/kitchen.html" || fail "P15: Cloud Kitchen is not clearly enquiry-only"
+  node "$T/pinned/enquiry-only.cjs" enquiry "$WORK/kitchen.html" || fail "P15: Cloud Kitchen is not clearly enquiry-only"
+  # Control: the same check must recognise a product that IS for sale, or the line above proves nothing.
+  SALE=$(grep -m1 -oE '<g:link>[^<]+' "$WORK/feed.xml" | sed -E 's#<g:link>https?://[^/]+##')
+  live_body "$SALE" > "$WORK/sale.html"; echo "  control page: $SALE"
+  node "$T/pinned/enquiry-only.cjs" sale "$WORK/sale.html" || fail "P15: the check does not recognise a product for sale"
   pass "P15: Cloud Kitchen shows ₹5,25,100, enquiry-only, not in the feed; all 30 feed entries match the recorded live feed"
 fi
 
