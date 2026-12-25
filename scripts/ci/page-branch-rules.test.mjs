@@ -400,6 +400,24 @@ test("publish order: GitHub's verify record, the same commit rebuilt, recheck, p
   for (const s of ["R.skipReason(pr)", "pr.head?.sha !== c.head", "/git/ref/heads/${R.BASE_BRANCH}", "mainNow !== c.main", "remoteSha(c.ref)", "branchNow !== c.head"]) assert.ok(recheck.includes(s), s);
 });
 
+test("it cannot start a deploy: it dispatches only pr-checks.yml, on the PR's own branch, and only main deploys", () => {
+  const src = read("./update-page-branches.mjs");
+  // The one workflow it may start (its only dispatch, pinned with the other writes above) is pr-checks.yml ...
+  assert.match(src, /\nconst CHECKS_WORKFLOW = "pr-checks\.yml";\n/);
+  assert.deepEqual(src.match(/\/dispatches`,\s*\{[^}]*\}/g) ?? [], ["/dispatches`, { ref: c.ref }"]);
+  assert.doesNotMatch(src, /deploy-hostinger|Deploy Portable Office|\/deployments|\/environments/);
+  // ... which only reads the repository: no write permission, no secret, no environment, no further workflow.
+  const checks = read("../../.github/workflows/pr-checks.yml");
+  assert.match(checks, /\npermissions:\n  contents: read\n/);
+  const checksCode = checks.split("\n").filter((line) => !line.trimStart().startsWith("#")).join("\n");
+  assert.doesNotMatch(checksCode, /secrets\.|environment:|: write|workflow_call|\/dispatches|gh workflow run/);
+  // The deploy starts only from main, and its job refuses any other ref, so a push to a content/ branch
+  // (the only push the updater makes) can never deploy.
+  const deploy = read("../../.github/workflows/deploy-hostinger.yml");
+  assert.match(deploy, /\non:\n  push:\n    branches:\n      - main\n  workflow_dispatch:\n/);
+  assert.match(deploy, /\n    if: github\.ref == 'refs\/heads\/main'\n    environment: production\n/);
+});
+
 test("the workflow asks for no permission by default and writes only in publish", () => {
   const yml = read("../../.github/workflows/update-page-branches.yml");
   assert.match(yml, /\npermissions: \{\}\n/);
