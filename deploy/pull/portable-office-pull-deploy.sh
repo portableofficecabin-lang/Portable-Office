@@ -39,6 +39,10 @@ TOKEN_FILE=${TOKEN_FILE:-${CREDENTIALS_DIRECTORY:-/nonexistent}/github-token}
 # Alternative to the file: a command that prints a short-lived read-only token (GitHub App).
 TOKEN_COMMAND=${TOKEN_COMMAND:-}
 ROOT_UID=${ROOT_UID:-0}
+# The App's key as systemd hands it over; gh-app-credential.mjs reads this variable.
+if [ -z "${GH_APP_KEY_FILE:-}" ] && [ -f "${CREDENTIALS_DIRECTORY:-/nonexistent}/github-app-key" ]; then
+  export GH_APP_KEY_FILE=$CREDENTIALS_DIRECTORY/github-app-key
+fi
 DEPLOY_COMMAND=${DEPLOY_COMMAND:-sudo -n /usr/local/bin/deploy-portable-office}
 PAUSE_FILE=${PAUSE_FILE:-/etc/portable-office-pull-deploy.paused}
 STATE_DIR=${STATE_DIR:-/var/lib/portable-office-pull-deploy}
@@ -87,12 +91,13 @@ read_token() {
     [[ "${command[0]}" = /* ]] || return 1
     for word in "${command[@]}"; do [[ "$word" != /* ]] || only_roots "$word" || return 1; done
     problem="the token command failed"
-    token=$("${command[@]}" 2>/dev/null </dev/null) || { token=""; return 1; }
+    token=$(timeout 60 "${command[@]}" 2>/dev/null </dev/null) || { token=""; return 1; }
   else
     token=$(cat "$TOKEN_FILE" 2>/dev/null) || { token=""; return 1; }
   fi
-  # curl sends every line it is given as a header, so nothing but one plain token may pass.
-  [[ "$token" =~ ^[A-Za-z0-9_]+$ ]] || { token=""; problem="not in a token's format"; return 1; }
+  # curl sends every line it is given as a header, so nothing but one plain token may pass. Dots and dashes are
+  # allowed because GitHub App tokens can contain them.
+  [[ "$token" =~ ^[A-Za-z0-9._-]+$ ]] || { token=""; problem="not in a token's format"; return 1; }
 }
 
 if [ "${1:-}" = check ]; then

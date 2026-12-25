@@ -100,9 +100,16 @@ printf 'secret_token\r\n' > "$WORK/crlf"; printf 'secret\r_token' > "$WORK/cr"; 
 # Git Bash on Windows drops a CR before the line end by itself, so that case needs a real Linux bash.
 files="cr two empty"; cr=$(printf 'x\r\n'); [ "${#cr}" = 1 ] || files="crlf $files"
 for f in $files; do TOKEN_FILE=$WORK/$f refused "a token file that is not one plain token ($f): nothing done" "not in a token's format"; done
+printf 'ghs_12_ab.c-d_e\n' > "$WORK/dotted"; TOKEN_FILE=$WORK/dotted bash "$here/pull/portable-office-pull-deploy.sh" check >> "$WORK/log" 2>&1 \
+  && echo "ok    a token with dots and dashes is accepted" || { echo "FAIL  a token with dots and dashes"; failures=$((failures + 1)); }
 # These need a system command that this user cannot change. Not so in a Windows checkout; there CI covers them.
 if [ ! -w /bin/echo ] && [ "$(stat -c %u /bin/echo)" = 0 ]; then
   TOKEN_COMMAND="/bin/echo two words" refused "a command that prints no plain token: nothing done" "not in a token's format"
+  ln -s /bin/echo "$WORK/link"
+  TOKEN_COMMAND="$WORK/link secret_token" refused "a link in a folder this user can change: nothing done" "not root's"
+  mkdir "$WORK/cred"; echo k > "$WORK/cred/github-app-key"
+  CREDENTIALS_DIRECTORY=$WORK/cred TOKEN_COMMAND="/usr/bin/printenv GH_APP_KEY_FILE" refused "the App key's path reaches the command" "not in a token's format"
+  TOKEN_COMMAND="/usr/bin/printenv GH_APP_KEY_FILE" refused "and is not set without the key" "the token command failed"
   TOKEN_COMMAND=/bin/false refused "a failing token command: nothing done" "the token command failed"
   TOKEN_COMMAND="/bin/echo secret_token" TOKEN_FILE=/none script; expect "a token from root's command works" "call:deploy --commit B "
 else echo "skip  token commands that work (no root-owned commands here)"; script; expect "the same run deploys once the credential is fine" "call:deploy --commit B "; fi

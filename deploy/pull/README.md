@@ -107,31 +107,44 @@ systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-token:/etc/porta
 
 ### With a GitHub App
 
-Instead of the `read` line: put the App's key in `/etc/portable-office-pull-deploy.app-key.pem` (root, mode 600) and
-`gh-app-credential.mjs` in `/usr/local/lib/portable-office-pull-deploy/` (root, mode 644), then create
+The helper is not in this repository and needs its own review before the first installation. The copy to install is
+`private-merchant-evidence/release-controls-2026-12-24/github-app-credential/gh-app-credential.mjs` on the owner's
+computer. Copy exactly that file to the server and check it before installing; a different sum means stop:
+
+```bash
+echo 'b9118a6ec76e34524b5a4afa268fad78f4800205866be37b4098aa940b11156b  gh-app-credential.mjs' | sha256sum --check \
+  && install -d -o root -g root -m 755 /usr/local/lib/portable-office-pull-deploy \
+  && install -o root -g root -m 644 gh-app-credential.mjs /usr/local/lib/portable-office-pull-deploy/
+```
+
+Instead of the `read` line: put the App's key in `/etc/portable-office-pull-deploy.app-key.pem` (root, mode 600), then create
 `/etc/systemd/system/portable-office-pull-deploy.service.d/github-app.conf`:
 
 ```ini
 [Service]
-# The empty line drops the token file of the main unit. %d is the folder where systemd puts the key.
+# The empty line drops the token file of the main unit. The poller finds the key by the name github-app-key.
 LoadCredential=
 LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem
 Environment=GH_APP_ID=<app id> GH_APP_INSTALLATION_ID=<installation id> GH_APP_PROFILE=server-read
-Environment=GH_APP_KEY_FILE=%d/github-app-key GH_APP_CACHE_DIR=/var/lib/portable-office-pull-deploy/token-cache
+Environment=GH_APP_CACHE_DIR=/var/lib/portable-office-pull-deploy/token-cache
 Environment="TOKEN_COMMAND=/usr/bin/node /usr/local/lib/portable-office-pull-deploy/gh-app-credential.mjs token"
 ```
 
 Run `systemctl daemon-reload` and `systemctl show portable-office-pull-deploy.service -p Environment -p LoadCredential`
 to see that it took effect. Use the path that `command -v node` prints. Before relying on it, run the helper's own
-tests once on the server as `deploy`. The `check` command does not read the drop-in, so it needs the settings itself:
+tests once on the server as `deploy`. `systemctl --version` must show 247 or newer, which `LoadCredential` needs. The `check` command does not read the drop-in, so it needs the settings itself:
 
 ```bash
 systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem \
   bash -c 'GH_APP_ID=<app id> GH_APP_INSTALLATION_ID=<installation id> GH_APP_PROFILE=server-read \
-    GH_APP_KEY_FILE=$CREDENTIALS_DIRECTORY/github-app-key \
     TOKEN_COMMAND="/usr/bin/node /usr/local/lib/portable-office-pull-deploy/gh-app-credential.mjs token" \
     /usr/local/bin/portable-office-pull-deploy check'
 ```
+
+The helper keeps the one-hour token in `token-cache` (folder 700, file 600). It never writes the App's key or its
+signed request there. It replaces a token that cannot be read, belongs to another App or has less than 5 minutes
+left. After changing or revoking the App's key, delete that folder; otherwise the old token stays in use until it
+expires.
 
 ## Renew the credential
 
