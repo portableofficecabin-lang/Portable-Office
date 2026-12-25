@@ -409,6 +409,7 @@ git -C "$WORK/src" checkout -q -
 deploy fail deploy --commit "$UNMERGED"
 grep -q "is not part of" "$WORK/last.log" || fail "S8b: the refusal did not name the reason"
 deploy fail deploy --commit main
+deploy fail deploy --commit "$LATEST" --allow-non-descendant
 [ "$(live_build)" = "$BEFORE" ] && [ "$(ls "$APP_ROOT/releases")" = "$RELEASES_BEFORE" ] || fail "S8b: something was built or switched although the deploy was refused"
 git -C "$WORK/src" -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m "merged after the approval"
 NEWER=$(git -C "$WORK/src" rev-parse HEAD); git -C "$WORK/src" push -q origin "$NEWER:main"

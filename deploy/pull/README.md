@@ -73,8 +73,9 @@ touch /etc/portable-office-pull-deploy.paused          # installed, but paused
 systemctl daemon-reload && systemctl enable --now portable-office-pull-deploy.timer
 ```
 
-The upgrade's pinned copy (`/root/po-pinned-*.git`) is no longer used after that. Keep it until the first
-deploy has worked.
+The upgrade's pinned copy (`/root/po-pinned-*.git`) is no longer used after that. Until this step the
+server builds nothing but the commit it was pinned to. Remove the copy only with the owner's approval, after the
+first pull deploy has succeeded.
 
 Then merge the workflow change, and remove the pause file while no deploy run is in progress. The first
 run only records a run already in progress and does not act on it.
@@ -104,6 +105,8 @@ Revoking all tokens of the owner account also stops deploys until a new one is i
 
 ## Limits
 
+- After the switch the deploy script waits up to about 40 s for steady answers from the new build and gives the
+  public check three tries. A fault that shows only then stays live that much longer before it switches back.
 - The server starts a deploy within 15 minutes of the job's start or refuses it, and the workflow waits 57
   minutes, so FAILED is not reported while a deploy within its 40-minute limit is running. A deploy that hangs
   beyond that limit is the one exception; the server's journal shows it.

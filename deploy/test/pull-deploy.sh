@@ -10,7 +10,7 @@ mkdir "$WORK/bin"; PATH=$WORK/bin:$PATH
 stub() { cat > "$1"; chmod +x "$1"; }
 stub "$WORK/deploy" <<'S'
 #!/usr/bin/env bash
-echo "call:$*" >> "$CALLS"; exit "${DEPLOY_RC:-0}"
+echo "call:$*$(cat)" >> "$CALLS"; exit "${DEPLOY_RC:-0}"   # $(cat): its input must be empty
 S
 stub "$WORK/bin/curl" <<'S'
 #!/usr/bin/env bash

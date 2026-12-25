@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          before=$(curl -fsS --max-time 20 --retry 3 --retry-all-errors https://portableofficecabin.com/api/build-info | jq -r '.buildId // ""' || true)
+          before=$(curl -fsS --max-time 10 --retry 8 --retry-delay 10 --retry-max-time 120 --retry-all-errors https://portableofficecabin.com/api/build-info | jq -r '.buildId // ""' || true)
           echo "$before" > "$RUNNER_TEMP/build-before"
           echo "Live build before: ${before:-unknown}"
 
@@ -100,7 +100,9 @@ jobs:
             sleep 15
           done
           if [ -z "$before" ] || [ "$misses" -ge 4 ]; then
-            message="This runner could not read the live build (before: ${before:-no answer}; now: $info). The deploy may have worked. Open https://portableofficecabin.com/api/build-info elsewhere before doing anything: if it names $GITHUB_SHA, only the page checks are missing."
+            why="The site did not answer this runner at the end."
+          [ -n "$before" ] || why="The live build could not be read when this run started, so a switch cannot be recognised."
+          message="$why (before: ${before:-no answer}; now: $info) The deploy may have worked. Open https://portableofficecabin.com/api/build-info elsewhere before doing anything: if it names $GITHUB_SHA, only the page checks are missing."
             echo "::error::RESULT UNKNOWN. $message"; result UNKNOWN "$message"; exit 1
           fi
           message="The site is not on a new build of $GITHUB_SHA. The server refused, failed or never started. Reason: journalctl -u portable-office-pull-deploy on the server. Live now: $info"

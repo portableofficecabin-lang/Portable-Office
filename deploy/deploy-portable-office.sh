@@ -471,15 +471,16 @@ check_moves_forward() { # live_release sha allow
 }
 
 cmd_deploy() {
-  local allow_non_descendant=0 commit=""
+  local allow_non_descendant=0 commit="" extra=1
   case "${1:-}" in
     "") ;;
     --commit)
-      commit=${2:-}
+      commit=${2:-}; extra=2
       [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || die "deploy: --commit needs a full 40-character commit id" ;;
     --allow-non-descendant) allow_non_descendant=1 ;;
     *) die "deploy: unknown option '$1' (only --commit <sha> or --allow-non-descendant)" ;;
   esac
+  [ "$#" -le "$extra" ] || die "deploy: too many options ($*)"
   preflight_checks
   local old_port new_port old_name new_name old_rel sha build_id
   old_port=$(active_port); new_port=$(other_port "$old_port")

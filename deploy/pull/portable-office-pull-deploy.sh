@@ -122,8 +122,9 @@ while read -r run attempt commit action; do
   echo "$name" >> "$HANDLED"
   log "run $name: ${arguments[*]}"
   read -r -a command <<<"$DEPLOY_COMMAND"
-  # 9>&-: a process manager started by the deploy must not keep this script's lock.
-  rc=0; "${command[@]}" "${arguments[@]}" 9>&- || rc=$?
+  # </dev/null: the deploy must not read this loop's list of runs. 9>&-: a process manager it starts must not
+  # keep this script's lock.
+  rc=0; "${command[@]}" "${arguments[@]}" </dev/null 9>&- || rc=$?
   log "run $name: finished with exit code $rc"
   exit "$rc"
 done <<<"$runs"
