@@ -50,7 +50,7 @@ quit() { log "$1; nothing done, will ask again"; exit 0; }
 # The token travels through a pipe: never on a command line that `ps` could show, never in the log.
 api() {
   local answer http why
-  answer=$(curl -sS --max-time 30 -w '\n%{http_code}' -H @<(printf 'Authorization: Bearer %s\n' "$token") "$API/$1") || answer=$'\n000'
+  answer=$(printf 'Authorization: Bearer %s\n' "$token" | curl -sS --max-time 30 -w '\n%{http_code}' -H @- "$API/$1") || answer=$'\n000'
   http=${answer##*$'\n'}
   case "$http" in
     200) printf '%s\n' "${answer%$'\n'*}"; return 0 ;;
