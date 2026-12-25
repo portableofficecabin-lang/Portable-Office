@@ -34,7 +34,7 @@ github() {
   printf '{"workflow_runs":[{"id":%s,"run_attempt":%s,"head_sha":"%s","event":"%s","display_title":"%s","status":"%s","head_branch":"%s","path":"%s"}]}' \
     "$1" "$2" "$3" "${4:-push}" "${5:-Merge}" "${6:-in_progress}" "${7:-main}" "${8:-.github/workflows/deploy-hostinger.yml}" > "$WORK/runs"
   job in_progress 7 "$2"; }
-job() { printf '{"jobs":[{"name":"%s","status":"%s","runner_id":%s,"run_attempt":%s}]}' "${4:-Deploy to Hostinger VPS}" "$1" "$2" "$3" > "$WORK/jobs"; }
+job() { printf '{"jobs":[{"name":"%s","status":"%s","runner_id":%s,"run_attempt":%s,"started_at":"%s"}]}' "${4:-Deploy to Hostinger VPS}" "$1" "$2" "$3" "$(date -u -d "-${5:-1} minutes" +%Y-%m-%dT%H:%M:%SZ)" > "$WORK/jobs"; }
 
 # gate <reviewers json> <admins can bypass> <branch policy json>
 gate() { printf '{"protection_rules":[%s],"can_admins_bypass":%s,"deployment_branch_policy":%s}' "$1" "$2" "$3" > "$WORK/env"; }
@@ -76,6 +76,8 @@ checks $ok3 test:completed:failure; github 125 1 "$B"; script; checks $ok3 test:
 checks $ok3 test:completed:skipped; github 126 1 "$B"; script; expect "refused: a skipped check is no success" ""
 github 127 1 "$B" workflow_dispatch "Rollback production"; script; expect "a rollback needs no checks" "call:rollback "
 checks $ok3 test:completed:success; github 131 1 "$B"; mv "$WORK/token" "$WORK/t"; script; mv "$WORK/t" "$WORK/token"; expect "no credential: nothing done" ""
+github 132 1 "$B"; job in_progress 7 1 "" 14; script; expect "14 minutes after the job's start: still deploys" "call:deploy --commit B "
+github 133 1 "$B"; job in_progress 7 1 "" 17; script; expect "refused: too late, the workflow may stop waiting" ""
 github 109 1 "$B"; DOWN=1 script; expect "GitHub unreachable: nothing done" ""
 echo '<html>' > "$WORK/runs"; script;    expect "an unreadable answer: nothing done" ""
 github 109 1 "$B"; touch "$PAUSE_FILE"; script; expect "paused: nothing done" ""

@@ -20,6 +20,7 @@
 #   - The deploy command is given the approved commit and builds that one, never "the latest main". It refuses
 #     a commit that is not part of main or that is older than the live one.
 #   - Its first run records a run already in progress and does not act on it.
+#   - A run is acted on within 15 minutes of its job's start, or not at all.
 #   - While PAUSE_FILE exists it does nothing (maintenance window).
 #
 # Runs as the `deploy` user from portable-office-pull-deploy.timer and uses the sudo rule that user already
@@ -71,17 +72,21 @@ while read -r run attempt commit action; do
   [ -n "$run" ] || break
   ! grep -qxF -- "$run-$attempt" "$HANDLED" || continue
 
-  # Has the gated job really started? Not yet is no refusal: ask again.
-  record=$(api "actions/runs/$run/jobs") || quit "run $run-$attempt: its jobs could not be read"
-  node -e '
-    let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
-      const started = JSON.parse(s).jobs.some((j) => j.name === "Deploy to Hostinger VPS" && j.status === "in_progress"
-        && j.runner_id > 0 && String(j.run_attempt) === process.argv[1]);
-      process.exit(started ? 0 : 1);
-    });' "$attempt" <<<"$record" 2>/dev/null || quit "run $run-$attempt: the approved job has not started"
-
   name=$run-$attempt
   refuse() { echo "$name" >> "$HANDLED"; log "run $name REFUSED: $1"; }
+  # Has the gated job really started? Not yet is no refusal: ask again.
+  record=$(api "actions/runs/$run/jobs") || quit "run $name: its jobs could not be read"
+  age=$(node -e '
+    let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
+      const job = JSON.parse(s).jobs.find((j) => j.name === "Deploy to Hostinger VPS" && j.status === "in_progress"
+        && j.runner_id > 0 && String(j.run_attempt) === process.argv[1]);
+      console.log(job ? Math.floor((Date.now() - Date.parse(job.started_at)) / 60000) : "none");
+    });' "$attempt" <<<"$record" 2>/dev/null) || quit "run $name: its jobs were not understood"
+  [[ "$age" =~ ^-?[0-9]+$ ]] || quit "run $name: the approved job has not started"
+  # The workflow waits 57 minutes: these 15, the 40 of the systemd unit and a margin. Starting later could
+  # still be building when the workflow calls the deploy failed.
+  [ "$age" -le 15 ] || { refuse "its job started $age minutes ago; start a new run"; continue; }
+
   record=$(api "environments/production") || quit "run $name: the production rules could not be read"
   gate=$(node -e '
     let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {

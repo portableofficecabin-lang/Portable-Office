@@ -32,7 +32,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment: production
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     permissions:
       contents: read
 
@@ -75,9 +75,10 @@ jobs:
 
       # The server has read-only access to GitHub, so the result is read from the live site:
       # SUCCESS  the site itself shows a new build id and, for a deploy, exactly this commit.
-      # FAILED   the site answers, and after 42 minutes it is still not on this commit's new build.
+      # FAILED   the site answers, and after 57 minutes it is still not on this commit's new build.
       # UNKNOWN  the site does not answer this runner, so nothing can be said. Never a success.
-      # 42 minutes: longer than the server's own limit for one deploy (40).
+      # 57 minutes cover the latest start the server allows (15), its limit for one deploy (40) and a margin,
+      # so a slow build is not called failed while it is still running.
       - name: Wait for the live site to switch
         shell: bash
         env:
@@ -86,7 +87,7 @@ jobs:
           set -euo pipefail
           before=$(cat "$RUNNER_TEMP/build-before")
           result() { echo "### Deployment: $1" >> "$GITHUB_STEP_SUMMARY"; echo "$2" >> "$GITHUB_STEP_SUMMARY"; }
-          end=$((SECONDS + 42 * 60)); misses=0 # unanswered requests in a row
+          end=$((SECONDS + 57 * 60)); misses=0 # unanswered requests in a row
           while [ "$SECONDS" -lt "$end" ]; do
             info=$(curl -fsS --max-time 10 https://portableofficecabin.com/api/build-info 2>/dev/null) || info='{}'
             build=$(jq -r '.buildId // ""' <<<"$info" 2>/dev/null || true)

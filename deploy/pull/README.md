@@ -30,8 +30,8 @@ deploy fails are done by the release-based deploy script. This trigger adds none
 ## Security
 
 - No inbound port, allowlist or firewall change. The server connects to GitHub, never the other way.
-- The server's credential is a fine-grained token for this repository only, with Actions read and nothing else.
-  It cannot write, merge, approve or start a run. It is kept in
+- The server's credential is a fine-grained token for this repository only, with Actions,
+  Environments and Metadata read and nothing else. It cannot write, merge, approve or start a run. It is kept in
   `/etc/portable-office-pull-deploy.token` (root, mode 600) and systemd hands it to this unit alone.
 - curl checks GitHub's certificate on every request. The token identifies the server to GitHub; it does not
   authorise a release. The rules in step 3 do.
@@ -58,7 +58,8 @@ Required:
 ## Install (root, once)
 
 The owner creates the token (GitHub → Settings → Developer settings → Fine-grained tokens): only this
-repository, the permission above, an expiry date. It is pasted at the hidden prompt below and nowhere else.
+repository, the permissions above, 90 days (note the renewal date). It must be
+created on the account that owns the repository. It is pasted at the hidden prompt below and nowhere else.
 
 ```bash
 cp -a /usr/local/bin/deploy-portable-office /root/deploy-portable-office.before-pull      # for the rollback
@@ -84,6 +85,8 @@ run only records a run already in progress and does not act on it.
 Create the new token, run the `read` line above again, then delete the old token on GitHub. No restart is needed.
 An expired token stops new deploys and nothing else; the journal then says that GitHub could not be read.
 
+Revoking all tokens of the owner account also stops deploys until a new one is installed.
+
 ## Pause and roll back
 
 - Pause: `touch /etc/portable-office-pull-deploy.paused`. Resume: remove that file. The file
@@ -95,6 +98,9 @@ An expired token stops new deploys and nothing else; the journal then says that 
 
 ## Limits
 
+- The server starts a deploy within 15 minutes of the job's start or refuses it, and the workflow waits 57
+  minutes, so FAILED is not reported while a deploy within its 40-minute limit is running. A deploy that hangs
+  beyond that limit is the one exception; the server's journal shows it.
 - After UNKNOWN, look at `/api/build-info` from elsewhere before doing anything else.
 - If the server restarts during a deploy, that run is not repeated and ends as FAILED. Start a new run.
 - To test on Linux before installing: a PM2 daemon first started by a deploy must survive the end of the unit
