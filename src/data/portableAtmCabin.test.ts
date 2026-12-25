@@ -16,13 +16,17 @@ import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
-import { packagePriceInclGst, packagePriceLine, packagePriceNote, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { quoteOnlyPackagePrice, skusWithQuoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { AVAILABILITY_PILL_LABEL, showsAvailabilityPill } from "./quoteOnlyAvailabilityPill";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
 import { RELATED_RAIL_EXCLUSIONS, relatedRailExclusionsFor } from "./relatedRailExclusions";
 import { PINNED_RELATED_RAILS, pinnedRelatedProducts } from "./merchantRelatedRails";
 import { CATEGORY_LINKS } from "./categoryLandings";
-import { sellPrice } from "@/lib/pricing/gst";
+import { MERCHANT_BATCH_SKUS, MERCHANT_LIVE_SKUS } from "./merchantLiveOffers";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME, fixedPriceText } from "./productBuyingFacts";
+import { DELIVERY_WORKING_DAYS, DISPATCH_WORKING_DAYS } from "./shippingZones";
+import { gstAmount, sellPrice } from "@/lib/pricing/gst";
+import { ONE_PER_ORDER_TERMS, isSingleUnitOfferSku } from "@/lib/pricing/singleUnitOffers";
 import { ProductKeySpecs } from "@/components/products/ProductKeySpecs";
 import {
   ATM_CABIN_APPLICATIONS,
@@ -30,6 +34,11 @@ import {
   ATM_CABIN_INTERNAL_LAYOUT,
   ATM_CABIN_NOT_INCLUDED,
   ATM_CABIN_NOT_INCLUDED_NOTE,
+  ATM_CABIN_ONLINE_FAQS,
+  ATM_CABIN_ONLINE_PACKAGE_INCLUDES_NOTE,
+  ATM_CABIN_ONLINE_PRICE_AND_DELIVERY,
+  ATM_CABIN_ONLINE_REQUEST_A_QUOTATION,
+  ATM_CABIN_ONLINE_SITE_PREPARATION,
   ATM_CABIN_PACKAGE_INCLUDES,
   ATM_CABIN_PACKAGE_INCLUDES_NOTE,
   ATM_CABIN_PRICE_AND_DELIVERY,
@@ -52,9 +61,15 @@ import {
  *     "Internal Layout", "Construction and Technical Specifications" with the sentence under it,
  *     "Standard Package Includes", "Items Not Included", "Price and Delivery", "Suitable Applications",
  *     "Site Preparation and Installation", six FAQs and "Request a Quotation";
- *   - the copy's "Available to Order | Request a Quote": the availability pill every product shows, and a
- *     quotation route (pricing, transportation and dispatch timelines confirmed in writing): enquiry-only
- *     (kind "custom", priceConfirmed false, basePrice 0), never fed, one display-only GST-inclusive price;
+ *   - SOLD ONLINE on the owner's final approval (2026-12-25, with "I approve changing the protected Merchant
+ *     purchase flow." for this SKU only; enquiry-only from launch): kind "product", priceConfirmed true,
+ *     basePrice 101000, so ₹1,19,180 incl. 18% GST is the one figure of the buy box, cart, checkout, Razorpay
+ *     order, JSON-LD Offer and Merchant feed, where it is appended as exactly one new item;
+ *   - one cabin per order (singleUnitOffers.ts): two or more, or the cabin with other products, go to a
+ *     quotation, on the page, in the cart and checkout and in the order route;
+ *   - the shared dispatch window (7–10 working days, Monday to Saturday, from the required advance payment and
+ *     confirmation of specifications; transit additional) and the shared PIN-zone transport, unchanged;
+ *   - the copy's "Request a Quote": the quotation route for what is not sold online;
  *   - the owner's three views, the front three-quarter view first, then the front and the back;
  *   - no meta title, description or keywords in the copy: they are drawn from it, with no term another page
  *     owns (no keyword cannibalisation, owner rule 2026-11-05).
@@ -91,7 +106,7 @@ const view = read("src/views/ProductDetailServer.tsx");
 const ownSource = content.replace(/\/\*[\s\S]*?\*\//g, "");
 const spec = (label: string) => product.specifications.find((s) => s.label === label)?.value;
 
-describe("Portable ATM Cabin (POC-ATM-0808): an enquiry-only listing", () => {
+describe("Portable ATM Cabin (POC-ATM-0808): sold online, one cabin per order", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the portable cabins", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
@@ -109,24 +124,63 @@ describe("Portable ATM Cabin (POC-ATM-0808): an enquiry-only listing", () => {
     expect(products.findIndex((p) => p.id === ID)).toBeGreaterThan(products.findIndex((p) => p.id === "76"));
   });
 
-  it("cannot be bought online and never enters the Merchant feed", async () => {
+  it("is sold online at the owner's one approved price, ₹1,19,180 incl. GST (owner, 2026-12-25)", () => {
     const c = getCommerce(ID)!;
-    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({
+    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice, inStock: c.inStock }).toEqual({
       sku: SKU,
-      kind: "custom",
-      priceConfirmed: false,
-      basePrice: 0,
+      kind: "product",
+      priceConfirmed: true,
+      basePrice: 101_000,
+      inStock: true,
     });
+    // Basic ₹1,01,000, GST 18% ₹18,180, final ₹1,19,180 inclusive of GST (owner, 2026-12-25).
+    expect(gstAmount(c.basePrice)).toBe(18_180);
+    expect(sellPrice(c.basePrice)).toBe(119_180);
+    expect(fixedPriceText(ID)).toBe("₹1,19,180");
+    // One price: no indicative, struck-through, rental or second figure.
     expect(c.showIndicativePrice).toBeUndefined();
-    expect(isPurchasable(ID)).toBe(false);
-    expect(isOutrightSale(ID)).toBe(false);
-    expect(feedEligible().some((x) => x.id === ID || x.sku === SKU)).toBe(false);
-    // No legacy catalogue price either: the one figure on the page comes from quoteOnlyPackagePrices.ts.
+    expect(c.compareAtBasePrice).toBeUndefined();
+    expect(c.priceBasis ?? "outright").toBe("outright");
+    expect(isPurchasable(ID)).toBe(true);
+    expect(isOutrightSale(ID)).toBe(true);
+    // No legacy catalogue price either: the one figure comes from productCommerce.ts.
     expect(product.price).toBeUndefined();
     expect(product.priceLabel).toBeUndefined();
+    expect(offerProductIdFor(ID)).toBe(ID);
+  });
+
+  it("joins the Merchant feed as exactly one new item, after every offer already in it, at the same price", async () => {
+    expect(feedEligible().filter((x) => x.id === ID || x.sku === SKU)).toHaveLength(1);
+    // The 27 frozen offers are untouched; the ATM cabin joins the new offers beside them.
+    expect(MERCHANT_LIVE_SKUS.has(SKU)).toBe(false);
+    expect(MERCHANT_BATCH_SKUS.has(SKU)).toBe(true);
     const xml = await merchantFeedGET().text();
-    expect(xml).not.toContain(SKU);
-    expect(xml).not.toContain(SLUG);
+    const items = xml.split("<item>").slice(1);
+    const ids = items.map((item) => item.match(/<g:id>([^<]+)<\/g:id>/)?.[1]);
+    expect(ids.filter((id) => id === SKU)).toHaveLength(1);
+    const at = ids.indexOf(SKU);
+    for (const other of [...MERCHANT_LIVE_SKUS, ...MERCHANT_BATCH_SKUS].filter((s) => s !== SKU)) {
+      expect({ other, before: ids.indexOf(other) > -1 && ids.indexOf(other) < at }).toEqual({ other, before: true });
+    }
+    const item = items[at];
+    expect(item).toContain(`<g:title>${NAME}</g:title>`);
+    expect(item).toContain(`<g:link>https://portableofficecabin.com/products/${SLUG}</g:link>`);
+    expect(item).toContain(`<g:image_link>https://portableofficecabin.com${GALLERY[0]}</g:image_link>`);
+    expect(item).toContain("<g:availability>in_stock</g:availability>");
+    expect(item).toContain("<g:price>119180.00 INR</g:price>");
+    expect(item).not.toMatch(/<g:sale_price>/);
+    // The handling time is the shared dispatch window (7–10 working days), as the page states.
+    expect(item).toContain(`<g:min_handling_time>${DISPATCH_WORKING_DAYS.min}</g:min_handling_time>`);
+    expect(item).toContain(`<g:max_handling_time>${DISPATCH_WORKING_DAYS.max}</g:max_handling_time>`);
+    // No second figure: the item's text names no ₹ amount (the price is <g:price> alone).
+    expect(item).not.toMatch(/₹|\bRs\.?\s?\d|lakh/i);
+  });
+
+  it("is sold one cabin per order: the rule covers it, and the page says so", () => {
+    expect(isSingleUnitOfferSku(SKU)).toBe(true);
+    expect(content).toContain("{isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}");
+    const html = renderToStaticMarkup(React.createElement(PortableAtmCabinContent));
+    expect(html).toContain(`<p data-one-per-order="${SKU}">${ONE_PER_ORDER_TERMS}</p>`);
   });
 
   it("shows the copy's \"Available to Order\" as the availability pill every product shows", () => {
@@ -145,12 +199,14 @@ describe("Portable ATM Cabin (POC-ATM-0808): an enquiry-only listing", () => {
     expect(seo.title).toBe(NAME);
     expect(seo.title.length).toBeLessThanOrEqual(65);
     expect(seo.description).toBe(
-      "8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front, UPS space and split AC provision. ₹1,19,180 incl. GST. Request a quote.",
+      "8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front, UPS space and split AC provision. ATM machine and AC not included.",
     );
     expect(seo.description.length).toBeLessThanOrEqual(160);
+    // Like the other cabins sold online one per order, the description types no ₹ figure and offers no quote.
+    expect(seo.description).not.toMatch(/₹|request a quote/i);
     expect(product.description).toBe(OVERVIEW);
     expect(product.shortDescription).toBe(
-      "An 8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front and entrance door, UPS cabinet space and split AC provision. Supplied on enquiry.",
+      "An 8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front and entrance door, UPS cabinet space and split AC provision. One cabin per online order.",
     );
   });
 
@@ -187,24 +243,30 @@ describe("Portable ATM Cabin (POC-ATM-0808): an enquiry-only listing", () => {
     }
   });
 
-  it("makes no fixed delivery promise: timelines are confirmed in the written quotation, and the sheet-steel grade row is withheld", () => {
+  it("states the shared delivery window, the one the feed's handling time and the template's dispatch line use (owner, 2026-12-25)", () => {
     const c = getCommerce(ID)!;
-    expect(c.deliveryDays).toBe("Confirmed in your written quotation");
+    // Dispatch within 7–10 working days (Monday to Saturday), plus transit: the shared windows, unchanged.
+    expect(DISPATCH_WORKING_DAYS).toEqual({ min: 7, max: 10 });
+    expect(DISPATCH_WINDOW_TEXT).toBe("7–10 working days");
+    expect(c.deliveryDays).toBe(`${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days`);
     expect(c.size).toBe("8 × 8 ft (64 sq ft)");
-    // kind "custom" hides the "Pan-India Delivery · Dispatch …" line, the shipping-terms modal and the Steel Grade row.
+    // No longer built to brief: the template's dispatch line and shipping terms are the shared ones of every
+    // cabin sold online, read from shippingZones.ts.
+    expect(c.kind).not.toBe("custom");
     expect(view).toContain('const isBuiltToBrief = commerce?.kind === "custom";');
     expect(read("src/components/products/ProductActions.tsx")).toContain('getCommerce(product.id)?.kind !== "custom"');
     expect(quoteOnlyDeliveryNote(SKU, false)).toBeUndefined();
+    expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
     const chips = getKeySpecs(c);
     expect(chips.find((s) => s.label === "Range")?.value).toBe("Portable Cabins");
     // Short words only in the Best For chip (it breaks a long word mid-word on a 320 px phone).
     for (const word of (chips.find((s) => s.label === "Best For")?.value ?? "").split(/\s+/)) {
       expect({ word, short: word.length <= 9 }).toEqual({ word, short: true });
     }
-    // The key-spec strip names no working-day window.
+    // The key-spec strip shows the shared delivery window, never "written quotation".
     const chipsHtml = renderToStaticMarkup(React.createElement(ProductKeySpecs, { commerce: c }));
-    expect(chipsHtml).toContain("Confirmed in your written quotation");
-    expect(chipsHtml).not.toMatch(/working days?/i);
+    expect(chipsHtml).toContain(c.deliveryDays!);
+    expect(chipsHtml).not.toMatch(/written quotation/i);
     expect(getProductApplication(product.categorySlug, SLUG)).toBe(
       "Bank and white-label ATM installations at petrol pumps, hospitals, colleges, factories, commercial buildings, housing societies and bus terminals",
     );
@@ -212,78 +274,57 @@ describe("Portable ATM Cabin (POC-ATM-0808): an enquiry-only listing", () => {
     expect(spec("Transportation")).toBe("Proposed light commercial vehicle");
   });
 
-  it("states no certification, warranty, lifespan, free delivery or fixed dispatch time, and names no other business or dispatch place", () => {
+  it("states no certification, warranty or lifespan, types no delivery term of its own, and names no other business or dispatch place", () => {
     const c = getCommerce(ID)!;
     const own = [
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       JSON.stringify(getProductSEO(ID, product.name)),
       JSON.stringify({ size: c.size, material: c.material, bestFor: c.bestFor, note: c.note }),
-      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
       ownSource,
     ].join(" ");
     expect(own).not.toMatch(/\b(certif\w*|guarantee\w*|warrant\w*|lifespan|life span|service life)\b/i);
     expect(own).not.toMatch(/\b(BIS|NBC|IS \d+|ISO|RBI)\b/);
     expect(own).not.toMatch(/saman|competitor|benchmark/i);
+    // Free delivery, the transport zones and the dispatch window are the shared facts (productBuyingFacts.ts),
+    // read at render, never typed here.
     expect(own).not.toMatch(/free (delivery|shipping|transport)|pan-india/i);
     expect(own).not.toMatch(/working days?|\d+\s?°\s?C|same[- ]day/i);
+    // The dispatch place is not yet confirmed (owner, 2026-12-25: "Confirm the actual dispatch location before
+    // Merchant activation"), so the page names none.
     expect(own).not.toMatch(/Bengaluru|Bangalore|Hosur|Chennai|Mumbai|Delhi|Tamil Nadu|Karnataka|\byard\b|our factory/i);
   });
 });
 
-describe("Portable ATM Cabin: the standard package price (display only)", () => {
-  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
-
-  it("shows ONE GST-inclusive price, ₹1,19,180", () => {
-    expect(price).toBeDefined();
-    expect(price.basePrice).toBe(101_000);
-    expect(sellPrice(price.basePrice)).toBe(119_180);
-    expect(packagePriceInclGst(price)).toBe("₹1,19,180");
-    expect(packagePriceLine(price)).toBe("Standard package price · ₹1,19,180 including 18% GST");
-  });
-
-  it("says what the standard price leaves out (owner, 2026-12-24), then what is confirmed for the delivery PIN code, in the copy's words", () => {
-    expect(price.label).toBe("Standard package price");
-    expect(price.covers).toBeUndefined();
-    expect(price.quotedSeparately).toBe(
-      "The standard package price does not include the ATM machine, UPS equipment, CCTV cameras, the split AC unit or bank branding. Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
-    );
-    expect(packagePriceNote(price)).toBe(price.quotedSeparately);
-    expect(price.gstBreakdown).toBeUndefined();
-    expect(JSON.stringify(price)).not.toMatch(/proposed/i);
-  });
-
-  it("is shown only while the ATM cabin is not sold online, and never also as price options or layouts", () => {
+describe("Portable ATM Cabin: the price, one figure from the commerce record", () => {
+  it("has no display-only price any more: its record moved, unchanged, to productCommerce.ts basePrice", () => {
+    expect(skusWithQuoteOnlyPackagePrice()).not.toContain(SKU);
+    expect(quoteOnlyPackagePrice(SKU, false)).toBeUndefined();
     expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
     expect(skusWithQuoteOnlyPriceOptions()).not.toContain(SKU);
     expect(quoteOnlyPriceOptions(SKU, false)).toBeUndefined();
     expect(quoteOnlyLayoutPrices(SKU, false)).toBeUndefined();
+    expect(read("src/data/quoteOnlyPackagePrices.ts")).toContain("the Portable ATM Cabin (POC-ATM-0808, one cabin per order)");
+    expect(read("src/data/quoteOnlyPackagePrices.ts")).not.toContain('"POC-ATM-0808": {');
   });
 
-  it("renders in the price box, and the copy's price line reads the price box's own record, with no buy path", () => {
-    expect(view).toContain("<QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />");
-    expect(view).toContain("const packagePrice = quoteOnlyPackagePrice(commerce?.sku, buyable);");
+  it("the copy's price line reads the buy box's own figure, and the component itself has no buy path", () => {
+    // The buy box prints sellPrice(commerce.basePrice) (ProductDetailServer), the figure fixedPriceText reads.
+    expect(view).toContain("{formatINR(sellPrice(commerce.basePrice))}");
     // The page renders the component with no props: the one render-line form the page-branch auto-updater
     // accepts (scripts/ci/page-branch-rules.mjs DETAIL_SERVER_LINES).
     expect(view).toContain('{slug === "portable-atm-cabin" && <div className="mt-16"><PortableAtmCabinContent /></div>}');
-    // The component makes the price box's call itself (no offer product stands in for this page), so the
-    // two figures are the same record.
-    expect(offerProductIdFor(ID)).toBe(ID);
-    expect(atmCabinPackagePrice()).toEqual(quoteOnlyPackagePrice(getCommerce(ID)!.sku, isPurchasable(ID)));
-    expect(atmCabinPackagePrice()).toEqual(price);
-    expect(ownSource).toContain("quoteOnlyPackagePrice(SKU, isPurchasable(ID)) ?? null");
-    expect(ownSource.match(/quoteOnlyPackagePrice\(/g)).toHaveLength(1);
-    expect(ownSource.match(/isPurchasable\(/g)).toHaveLength(1);
-    // The component types no figure: the one it shows is that record.
+    expect(atmCabinPackagePrice()).toBeNull();
+    expect(ownSource).toContain("const onlinePrice = isPurchasable(ID) ? fixedPriceText(ID) : undefined;");
+    expect(ownSource.match(/fixedPriceText\(/g)).toHaveLength(1);
+    // The component types no figure: the one it shows is the commerce record's.
     expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh/i);
     expect(ownSource).not.toMatch(/formatINR|sellPrice|basePrice/);
     expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA/);
     const html = renderToStaticMarkup(React.createElement(PortableAtmCabinContent));
-    expect(html).toContain('<strong class="font-semibold text-foreground">Standard package price: ₹1,19,180 inclusive of GST.</strong>');
+    expect(html).toContain(`<strong class="font-semibold text-foreground">Standard package price: ${fixedPriceText(ID)} inclusive of GST.</strong>`);
     expect(html.match(/₹[\d,]+/g)).toEqual(["₹1,19,180"]);
-    // Without a record (for example once the ATM cabin is sold online) the line is left out, never a stale figure.
-    const bare = renderToStaticMarkup(React.createElement(PortableAtmCabinContent, { packagePrice: null }));
-    expect(bare).not.toContain("₹");
-    expect(bare).not.toContain("Standard package price");
+    // The test-only prop for the enquiry-only record changes nothing while the cabin is sold online.
+    expect(renderToStaticMarkup(React.createElement(PortableAtmCabinContent, { packagePrice: null }))).toBe(html);
   });
 
   it("publishes no figure but the price and the GST rate", () => {
@@ -304,14 +345,11 @@ describe("Portable ATM Cabin: the standard package price (display only)", () => 
       product: JSON.stringify(product),
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
-      price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment: read("src/data/quoteOnlyPackagePrices.ts").split('"POC-ATM-0808"')[0].split("Portable ATM Cabin, 8 × 8 ft (id 80)")[1] ?? "",
       commerceRecordComment: read("src/data/productCommerce.ts").split('id: "80", sku: "POC-ATM-0808"')[0].split("PORTABLE ATM CABIN")[1] ?? "",
       productRecordComment: read("src/data/products.ts").split('id: "80",')[0].split("PORTABLE ATM CABIN")[1] ?? "",
       seoRecordComment: read("src/data/productSEO.ts").split('"80": {')[0].split("Portable ATM Cabin, 8 × 8 ft (id 80)")[1] ?? "",
       captionsComment: read("src/data/productImageCaptions.ts").split('"portable-atm-cabin-front-corner.webp"')[0].split("Portable ATM Cabin, 8 × 8 ft (id 80")[1] ?? "",
     };
-    expect(sources.priceRecordComment.length).toBeGreaterThan(100);
     expect(sources.commerceRecordComment.length).toBeGreaterThan(100);
     expect(sources.productRecordComment.length).toBeGreaterThan(100);
     expect(sources.seoRecordComment.length).toBeGreaterThan(100);
@@ -348,7 +386,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       { label: "Wall Panels", value: "50 mm insulated sandwich panels" },
       { label: "Roof Panels", value: "50 mm insulated sandwich panels" },
       { label: "Front Elevation", value: "10 mm toughened glass" },
-      { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed in your written quotation" },
+      { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed with the specifications, before manufacturing" },
       { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
       { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
       {
@@ -366,7 +404,7 @@ describe("Portable ATM Cabin: the owner's copy", () => {
       { label: "CCTV", value: "2 camera wiring provisions" },
       { label: "Signage", value: "Illuminated front signage band" },
       { label: "AC Provision", value: "Bracket, drain sleeve and power point" },
-      { label: "Front Shutter", value: "If required, confirmed in your written quotation" },
+      { label: "Front Shutter", value: "If required, confirmed with the specifications, before manufacturing" },
       { label: "Estimated Cabin Weight", value: "Approximately 1.2 tonnes" },
       { label: "Transportation", value: "Proposed light commercial vehicle" },
     ]);
@@ -399,7 +437,9 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     // The button after the "Request a Quotation" heading carries the copy's "Request a Quote".
     const at = ownSource.indexOf("Request a Quotation");
     expect(ownSource.indexOf("Request a Quote <ChevronRight", at)).toBeGreaterThan(at);
-    expect(html).toContain(ATM_CABIN_REQUEST_A_QUOTATION);
+    // Sold online, the section is the route for what is not sold online: two or more, or with other products.
+    expect(html).toContain(ATM_CABIN_ONLINE_REQUEST_A_QUOTATION);
+    expect(html).not.toContain(`>${ATM_CABIN_REQUEST_A_QUOTATION}<`);
   });
 
   it("has the copy's internal layout, package lists, price and delivery, applications and site preparation, word for word", () => {
@@ -489,8 +529,39 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     expect(ATM_CABIN_REQUEST_A_QUOTATION).toBe(
       "Contact us with your ATM machine specification, required fittings and delivery location for a detailed quotation.",
     );
-    // The price box and the "Price and Delivery" section say the same things: what the standard price leaves out, and transport.
-    expect(quoteOnlyPackagePrice(SKU, false)!.quotedSeparately).toBe(`${ATM_CABIN_PRICE_AND_DELIVERY[0]} ${ATM_CABIN_PRICE_AND_DELIVERY[1]}`);
+  });
+
+  it("sold online, replaces only the quotation-only lines: what the price covers, dispatch, transport and the quote route (owner, 2026-12-25)", () => {
+    expect(ATM_CABIN_ONLINE_PACKAGE_INCLUDES_NOTE).toBe(
+      "Door hardware, and a front rolling shutter if required, are confirmed with you when the specifications are confirmed, before manufacturing.",
+    );
+    expect(ATM_CABIN_ONLINE_PRICE_AND_DELIVERY).toEqual([
+      "The price covers the standard cabin enclosure and the standard fittings listed above. It does not include the ATM machine, banking equipment, UPS equipment, CCTV cameras, the split AC unit, bank branding and signage, specialised security equipment or bank-specific customisations.",
+      "Dispatched within 7–10 working days (Monday to Saturday), counted from receipt of the required advance payment and confirmation of specifications. Transit time to your PIN code is additional.",
+      `${DELIVERY_SENTENCES} Unloading is not part of the transport charge: add the optional ${INSTALLATION_NAME} at checkout, which includes a crane or hydra for a standard single-unit placement, or arrange unloading at your site.`,
+    ]);
+    // Every exclusion the owner listed (2026-12-25) is named.
+    for (const item of ["ATM machine", "banking equipment", "bank branding and signage", "specialised security equipment", "bank-specific customisations"]) {
+      expect({ item, named: ATM_CABIN_ONLINE_PRICE_AND_DELIVERY[0].includes(item) }).toEqual({ item, named: true });
+    }
+    // The transport facts are checkout's own (zone 1 free, the other zones charged by delivery zone at checkout).
+    expect(DELIVERY_SENTENCES).toMatch(/^Free delivery to PIN codes beginning /);
+    expect(ATM_CABIN_ONLINE_SITE_PREPARATION).toEqual(
+      ATM_CABIN_SITE_PREPARATION.map((step, i) => (i === 2 ? "We confirm the specifications with you; the cabin is dispatched within 7–10 working days (Monday to Saturday)." : step)),
+    );
+    expect(ATM_CABIN_ONLINE_REQUEST_A_QUOTATION).toBe(
+      "For two or more cabins, other products in the same order, or bank-specific fittings, contact us with your ATM machine specification, required fittings and delivery location for a detailed quotation.",
+    );
+    // The rendered page uses them, in place of the quotation-only lines, and never says "written quotation".
+    const html = renderToStaticMarkup(React.createElement(PortableAtmCabinContent)).replace(/&amp;/g, "&");
+    for (const line of [ATM_CABIN_ONLINE_PACKAGE_INCLUDES_NOTE, ...ATM_CABIN_ONLINE_PRICE_AND_DELIVERY, ...ATM_CABIN_ONLINE_SITE_PREPARATION.map((s) => s.replace(/'/g, "&#x27;"))]) {
+      expect({ line, shown: html.includes(line) }).toEqual({ line, shown: true });
+    }
+    for (const line of [ATM_CABIN_PACKAGE_INCLUDES_NOTE, ...ATM_CABIN_PRICE_AND_DELIVERY, ATM_CABIN_SITE_PREPARATION[2]]) {
+      expect({ line, shown: html.includes(line) }).toEqual({ line, shown: false });
+    }
+    expect(html).not.toMatch(/written quotation|in writing/i);
+    expect(JSON.stringify(product)).not.toMatch(/written quotation|in writing|on enquiry/i);
   });
 
   it("has the owner's six FAQs, word for word", () => {
@@ -520,15 +591,22 @@ describe("Portable ATM Cabin: the owner's copy", () => {
         a: "Yes. After the ATM equipment and service connections are safely removed, the cabin can be transported to another suitable location.",
       },
     ]);
+    // Sold online, only the security answer changes: no written quotation, and specialised security equipment excluded.
+    expect(ATM_CABIN_ONLINE_FAQS.map((f) => f.q)).toEqual(ATM_CABIN_FAQS.map((f) => f.q));
+    expect(ATM_CABIN_ONLINE_FAQS.filter((f, i) => f.a !== ATM_CABIN_FAQS[i].a)).toEqual([
+      {
+        q: "What security features are provided?",
+        a: "The cabin includes toughened glass frontage and CCTV wiring provisions. A front rolling shutter, if required, is confirmed with you when the specifications are confirmed, before manufacturing. Specialised security equipment is not included and can be quoted separately.",
+      },
+    ]);
   });
 
-  it("promises no unconfirmed door hardware or shutter, says what the standard price leaves out, and states the 1,200 kg load for the machine bay only, with its conditions (owner, 2026-12-24)", () => {
+  it("promises no unconfirmed door hardware or shutter, says what the price leaves out, and states the 1,200 kg load for the machine bay only, with its conditions (owner, 2026-12-24)", () => {
     const html = renderToStaticMarkup(React.createElement(PortableAtmCabinContent));
     const own = [
       JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
       JSON.stringify(getProductSEO(ID, product.name)),
       JSON.stringify(getCommerce(ID)),
-      JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
       getProductGalleryNote(SLUG) ?? "",
       html,
     ].join(" ");
@@ -536,18 +614,17 @@ describe("Portable ATM Cabin: the owner's copy", () => {
     expect(own).not.toMatch(/push[- ]?bar|panic bar|\bcloser\b|door closer|lockable/i);
     expect(ATM_CABIN_PACKAGE_INCLUDES.some((line) => /shutter|hardware|handle|lock/i.test(line))).toBe(false);
     expect(product.features.some((line) => /shutter|hardware|handle|lock/i.test(line))).toBe(false);
-    expect(spec("Entrance Door")).toBe("Toughened glass door; door hardware confirmed in your written quotation");
-    expect(spec("Front Shutter")).toBe("If required, confirmed in your written quotation");
+    expect(spec("Entrance Door")).toBe("Toughened glass door; door hardware confirmed with the specifications, before manufacturing");
+    expect(spec("Front Shutter")).toBe("If required, confirmed with the specifications, before manufacturing");
     // Every sentence on the page that names the shutter or door hardware says it is confirmed in the written quotation.
     const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
     const named = text.split(/(?<=\.)\s/).filter((s) => /shutter|door hardware/i.test(s));
     expect(named.length).toBeGreaterThanOrEqual(2);
-    for (const s of named) expect({ s, confirmed: s.includes("confirmed in your written quotation") }).toEqual({ s, confirmed: true });
-    expect(html).toMatch(new RegExp(`Standard Package Includes[\\s\\S]*${ATM_CABIN_PACKAGE_INCLUDES_NOTE}[\\s\\S]*Items Not Included`));
-    // The ATM machine, UPS equipment, CCTV cameras, AC unit and bank branding are out of the standard price: said
-    // in the price box, directly after the price line and in "Items Not Included".
-    const exclusion = "The standard package price does not include the ATM machine, UPS equipment, CCTV cameras, the split AC unit or bank branding.";
-    expect(packagePriceNote(quoteOnlyPackagePrice(SKU, false)!).startsWith(exclusion)).toBe(true);
+    // Every sentence on the page naming the shutter or door hardware has it confirmed with the specifications, before manufacturing.
+    for (const s of named) expect({ s, confirmed: /confirmed with (?:you when )?the specifications(?: are confirmed)?, before manufacturing/.test(s) }).toEqual({ s, confirmed: true });
+    expect(html).toMatch(new RegExp(`Standard Package Includes[\\s\\S]*${ATM_CABIN_ONLINE_PACKAGE_INCLUDES_NOTE}[\\s\\S]*Items Not Included`));
+    // What the price leaves out (owner, 2026-12-25) is said directly after the price line and in "Items Not Included".
+    const exclusion = ATM_CABIN_ONLINE_PRICE_AND_DELIVERY[0];
     expect(html).toContain(`Standard package price: ₹1,19,180 inclusive of GST.</strong></p><p>${exclusion}</p>`);
     for (const item of ["ATM machine.", "UPS equipment.", "CCTV cameras and recording equipment.", "Split air conditioning unit.", "Bank-specific branding and signage graphics."]) {
       expect(ATM_CABIN_NOT_INCLUDED).toContain(item);
@@ -589,9 +666,13 @@ describe("Portable ATM Cabin: the owner's copy", () => {
         wholeFloor: /(?:cabin|whole|entire|total) floor|floor area|per (?:sq|square)/i.test(s),
       }).toEqual({ s, conditions: true, bay: true, wholeFloor: false });
     }
-    // No manufacturing or delivery time is promised: timelines are confirmed in the written quotation.
-    expect(own).not.toMatch(/\b\d+\s*(?:-|to|–)?\s*\d*\s*(?:working |business )?(?:days?|weeks?|months?)\b/i);
-    expect(ATM_CABIN_PRICE_AND_DELIVERY).toContain("Manufacturing, dispatch and installation timelines are confirmed in your written quotation.");
+    // The only times stated are the shared ones: the 7–10 working-day dispatch window (twice on the page) and the
+    // key-spec delivery window it adds transit to (the commerce record). No other manufacturing or delivery time.
+    const times = own.match(/\b\d+\s*(?:-|to|–)?\s*\d*\s*(?:working |business )?(?:days?|weeks?|months?)\b/gi) ?? [];
+    expect([...times].sort()).toEqual(
+      [`${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days`, DISPATCH_WINDOW_TEXT, DISPATCH_WINDOW_TEXT].sort(),
+    );
+    expect(text).toContain(`Dispatched within ${DISPATCH_WINDOW_TEXT} (Monday to Saturday), counted from receipt of the required advance payment and confirmation of specifications. Transit time to your PIN code is additional.`);
   });
 
   it("is rendered on this product's page only, in lines the page-branch auto-updater accepts", () => {
@@ -655,6 +736,8 @@ describe("Portable ATM Cabin: images", () => {
   });
 
   it("carries the one note of what is included, shown in full, with no label wording", () => {
+    // How the retained renders are identified (owner §6, 2026-12-25) waits for the owner's choice against the
+    // 2026-12-15 no-label rule, with the new primary photograph; until then the note is unchanged.
     const note = getProductGalleryNote(SLUG);
     expect(note).toBe(
       "The ATM machine and the signage lettering shown are not part of the standard package.",
@@ -666,7 +749,7 @@ describe("Portable ATM Cabin: images", () => {
 });
 
 describe("Portable ATM Cabin: the portable cabin range card", () => {
-  it("joins Shops, with no online price, linking to its own page", () => {
+  it("joins Shops at its one online price, linking to its own page", () => {
     expect(rangeGroupOf(product)).toBe("shops");
     expect(read("src/data/portableCabinRange.ts")).toContain(`"${ID}": "shops",`);
     const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
@@ -675,7 +758,7 @@ describe("Portable ATM Cabin: the portable cabin range card", () => {
       name: NAME,
       size: "8 × 8 ft (64 sq ft)",
       construction: "Mild-steel frame, 50 mm insulated sandwich panels and a toughened glass front",
-      price: null,
+      price: 119_180,
       href: `/products/${SLUG}`,
     });
     expect(card.confirmConfiguration).toBe(false);
@@ -721,6 +804,15 @@ describe("Portable ATM Cabin: related rails", () => {
     expect(Object.values(PINNED_RELATED_RAILS).some((ids) => ids.includes(ID))).toBe(false);
     expect(Object.values(RELATED_RAIL_EXCLUSIONS).some((ids) => ids.includes(ID))).toBe(false);
     expect(relatedRailExclusionsFor(ID)).toEqual([]);
+  });
+
+  it("keeps its own row pinned to the row it shows on main, as the other cabins sold online do (owner, 2026-12-25)", () => {
+    expect(PINNED_RELATED_RAILS[ID]).toEqual(["1", "7", "9"]);
+    expect(railOf(ID)).toEqual(["1", "7", "9"]);
+    // The row it pins is the category rotation's own row, so pinning it changed nothing on the page.
+    const siblings = products.filter((p) => p.categorySlug === product.categorySlug);
+    const i = siblings.findIndex((p) => p.id === ID);
+    expect([...siblings.slice(i + 1), ...siblings.slice(0, i)].slice(0, 3).map((p) => p.id)).toEqual(["1", "7", "9"]);
   });
 
   it("gains a place only on rails of pages that are neither fed nor pinned, and is a hand-picked cross-sell nowhere", () => {

@@ -4680,12 +4680,11 @@ export const products: Product[] = [
     /*
      * PORTABLE ATM CABIN, 8 × 8 ft (owner's page copy and images, 2026-12-24). A 64 sq ft prefabricated ATM
      * enclosure with a reinforced machine bay, a toughened glass front and entrance door, UPS cabinet space,
-     * CCTV wiring provisions, an illuminated signage band and a split AC provision. ENQUIRY-ONLY:
-     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
-     * Merchant feed item). The copy's ONE GST-inclusive standard package price is page content only
-     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy's "Request a Quote" and its "Site
-     * Preparation and Installation" steps (pricing, transportation and dispatch timelines confirmed in
-     * writing) are a quotation route, not an online sale.
+     * CCTV wiring provisions, an illuminated signage band and a split AC provision. SOLD ONLINE, one cabin per
+     * order (owner's final approval, 2026-12-25; enquiry-only from launch): productCommerce.ts holds the ONE
+     * price (kind "product", priceConfirmed true), the figure of the buy box, cart, checkout, Razorpay order,
+     * JSON-LD Offer and Merchant feed; no price is stored here. Two or more cabins, or the cabin with other
+     * products, go to a quotation (singleUnitOffers.ts).
      * The text is the owner's copy, word for word. Labels are in Title Case like every other page, and the
      * copy's "External size" row is labelled "External Dimensions", so the page's "Size:" line reads
      * 8 × 8 ft (ProductDetailServer sizeSpec). The three views (the front three-quarter view, the front and
@@ -4707,11 +4706,13 @@ export const products: Product[] = [
       "The cabin is supplied with the specified interior finishes and electrical fittings, ready for site placement and ATM equipment installation.",
     // Shown on related-product tiles on other pages too, so it carries no price.
     shortDescription:
-      "An 8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front and entrance door, UPS cabinet space and split AC provision. Supplied on enquiry.",
+      "An 8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front and entrance door, UPS cabinet space and split AC provision. One cabin per online order.",
     // The owner's construction and technical specifications, row for row and word for word. "External
     // Dimensions" is the copy's "External size": the page's "Size:" line shows the first row whose label
     // names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). No price.
     // "Machine Bay Load Capacity" is the owner's confirmed wording (2026-12-24), for the reinforced machine bay only.
+    // Sold online (owner, 2026-12-25): door hardware and the shutter are confirmed with the specifications, before
+    // manufacturing (the dispatch window starts on that confirmation), no longer "in your written quotation".
     specifications: [
       { label: "External Dimensions", value: "8 × 8 ft" },
       { label: "Floor Area", value: "64 sq ft" },
@@ -4721,7 +4722,7 @@ export const products: Product[] = [
       { label: "Wall Panels", value: "50 mm insulated sandwich panels" },
       { label: "Roof Panels", value: "50 mm insulated sandwich panels" },
       { label: "Front Elevation", value: "10 mm toughened glass" },
-      { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed in your written quotation" },
+      { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed with the specifications, before manufacturing" },
       { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
       { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
       { label: "Machine Bay Load Capacity", value: "Reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements" },
@@ -4735,7 +4736,7 @@ export const products: Product[] = [
       { label: "CCTV", value: "2 camera wiring provisions" },
       { label: "Signage", value: "Illuminated front signage band" },
       { label: "AC Provision", value: "Bracket, drain sleeve and power point" },
-      { label: "Front Shutter", value: "If required, confirmed in your written quotation" },
+      { label: "Front Shutter", value: "If required, confirmed with the specifications, before manufacturing" },
       { label: "Estimated Cabin Weight", value: "Approximately 1.2 tonnes" },
       { label: "Transportation", value: "Proposed light commercial vehicle" },
     ],

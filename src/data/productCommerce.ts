@@ -1661,28 +1661,26 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); the floral display chiller, air-conditioning unit, flowers, plants and stock, flower buckets and decorative accessories, POS machine and computer, custom signage lettering, civil foundation work and external utility connections are not included, the outdoor display shelf and rolling shutter are optional and quoted separately, and transportation, unloading and positioning are confirmed according to the delivery PIN code.",
   },
   {
-    /* PORTABLE ATM CABIN, 8 × 8 ft (owner's page copy, 2026-12-24) — ENQUIRY-ONLY, with the copy's "Request a
-     * Quote" and excluded from the Merchant feed (kind "custom", priceConfirmed false, basePrice 0). Those make
-     * isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item.
-     * "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window and the
-     * shipping-terms modal) and the sheet-steel grade row: the copy confirms transportation, unloading and
-     * placement for the delivery PIN code and site conditions, and the manufacturing, dispatch and
-     * installation timelines in the written quotation. basePrice is 0 so no figure here can ever be charged.
-     * The copy shows ONE GST-inclusive standard package price as page content only
-     * (quoteOnlyPackagePrices.ts). feedTitle is the page <title> (this SKU is never fed) and must stay
-     * byte-identical to productSEO "80".title: the owner's H1, within the 65 characters the site inventory
-     * allows, with no brand suffix. h1Title is the owner's H1, word for word. */
-    id: "80", sku: "POC-ATM-0808", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    /* PORTABLE ATM CABIN, 8 × 8 ft (owner's page copy, 2026-12-24). Enquiry-only from launch (#558); SOLD ONLINE
+     * on the owner's final approval (2026-12-25, with "I approve changing the protected Merchant purchase flow." for
+     * this SKU only), one cabin per order (singleUnitOffers.ts). basePrice 101000 is the owner-approved price the
+     * page showed as display-only content until now (its quoteOnlyPackagePrices.ts record moved here, unchanged):
+     * sellPrice(101000) = ₹1,19,180 incl. 18% GST, so the buy box, cart, checkout, Razorpay order, JSON-LD
+     * and feed all carry that one figure. The dispatch window is the shared one the owner approved for this cabin
+     * too (7–10 working days, Monday to Saturday; transit additional; shippingZones.ts), and transport by PIN zone
+     * and the optional installation line are the shared terms of every cabin sold online; nothing shared changes.
+     * feedTitle is the owner's H1 and the page <title>, byte-identical to productSEO "80".title. */
+    id: "80", sku: "POC-ATM-0808", basePrice: 101000, priceConfirmed: true, kind: "product", inStock: true,
     h1Title: "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
     feedTitle: "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
     size: "8 × 8 ft (64 sq ft)",
     material: "Mild-steel frame, 50 mm insulated sandwich panels and a toughened glass front",
     // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
     bestFor: "Bank and ATM operators",
-    deliveryDays: "Confirmed in your written quotation",
+    deliveryDays: DELIVERY,
     googleProductCategory: CAT_CONSTRUCTION,
     productType: "Portable Cabins",
-    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); the ATM machine, UPS equipment, CCTV cameras and recording equipment, split AC unit, bank-specific branding and signage graphics, external power supply connection, site foundation and earthing system are not included, and transportation, unloading and placement are confirmed for the delivery PIN code and site conditions.",
+    note: "Sold online one cabin per order (owner, 2026-12-25). The price is for the standard cabin enclosure and its standard fittings: the ATM machine, banking equipment, UPS equipment, CCTV cameras and recording equipment, the split AC unit, bank branding and signage, specialised security equipment and bank-specific customisations are not included.",
   },
 ];
 

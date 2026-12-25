@@ -48,12 +48,14 @@ export const MERCHANT_LIVE_SKUS: ReadonlySet<string> = new Set([
  * merchantLiveOffers.test.ts checks that the feed is exactly the 27 plus these, so no other offer can join.
  * Electrical Control Room (POC-ECR-2010) joins as the next single product (owner brief 2026-12-24), one cabin
  * per order. First Aid (POC-FAR-2010) and Salon (POC-SLN-2010) are held back, enquiry-only, until production
- * confirms their build details (owner, 2026-12-23).
+ * confirms their build details (owner, 2026-12-23). The Portable ATM Cabin (POC-ATM-0808, 8 × 8 ft) joins on the
+ * owner's final approval (2026-12-25), one cabin per order, appended after the offers already in the feed.
  */
 export const MERCHANT_BATCH_SKUS: ReadonlySet<string> = new Set([
   "POC-CMR-2010",
   "POC-RRC-2010",
   "POC-ECR-2010",
+  "POC-ATM-0808",
 ]);
 
 /**

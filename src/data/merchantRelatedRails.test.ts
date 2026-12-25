@@ -11,7 +11,7 @@ import { PINNED_RELATED_RAILS, pinnedRelatedProducts } from "./merchantRelatedRa
  * related-products rows of the new Merchant pages"), so a listing added later cannot move them.
  */
 
-const BATCH_IDS = ["68", "67", "66", "61", "64"];
+const BATCH_IDS = ["68", "67", "66", "61", "64", "80"];
 const idOfSku = (sku: string) => products.find((p) => getCommerce(p.id)?.sku === sku)?.id;
 /** The template's own rule for an unpinned page: the three products that follow it in its category, wrapping round. */
 const rotationRow = (catalogue: readonly Product[], id: string) => {
@@ -29,6 +29,8 @@ describe("the related-products rows of the new Merchant pages (pinned)", () => {
       "66": ["65", "61", "64"],
       "61": ["64", "1", "7"],
       "64": ["1", "7", "9"],
+      // The Portable ATM Cabin (owner, 2026-12-25): the row it shows on main, pinned as it is sold online.
+      "80": ["1", "7", "9"],
     });
     expect(Object.keys(PINNED_RELATED_RAILS).sort()).toEqual([...BATCH_IDS].sort());
     for (const sku of MERCHANT_BATCH_SKUS) {

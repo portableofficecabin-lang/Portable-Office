@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { isPurchasable } from "@/data/productCommerce";
+import { DELIVERY_SENTENCES, DISPATCH_WINDOW_TEXT, INSTALLATION_NAME, fixedPriceText } from "@/data/productBuyingFacts";
+import { ONE_PER_ORDER_TERMS, isSingleUnitOfferSku } from "@/lib/pricing/singleUnitOffers";
 import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 
 /**
@@ -20,8 +22,10 @@ import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice 
  * same call ProductDetailServer makes for the price box (quoteOnlyPackagePrice with the SKU and whether it is
  * sold online), so the two figures can never differ, and this file types no figure. The page renders the
  * component with no props, the one render-line form the page-branch auto-updater accepts
- * (scripts/ci/page-branch-rules.mjs DETAIL_SERVER_LINES). ENQUIRY-ONLY: nothing here charges a price or
- * makes the ATM cabin purchasable. src/data/portableAtmCabin.test.ts guards it.
+ * (scripts/ci/page-branch-rules.mjs DETAIL_SERVER_LINES). Nothing here charges a price or makes the ATM
+ * cabin purchasable: the commerce record does (see SOLD ONLINE below), and the display-only record is gone
+ * since it is sold online, so the line then reads fixedPriceText instead. src/data/portableAtmCabin.test.ts
+ * guards it.
  *
  * SCOPE (owner's draft-PR instruction, 2026-12-24): the price box and "Price and Delivery" say that the ATM
  * machine, UPS equipment, CCTV cameras, the split AC unit and bank branding are not in the standard price;
@@ -33,6 +37,16 @@ import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice 
  * first FAQ state it in the owner's words, always with its conditions (the approved structural design, the
  * machine footprint, load distribution and anchoring), and only for the machine bay, never the whole cabin floor.
  * The layout's separate "Reinforced floor construction." point repeated it, so the owner had it removed (2026-12-24).
+ *
+ * SOLD ONLINE (owner's final approval, 2026-12-25, for this SKU only): when the commerce record makes the cabin
+ * purchasable, the ONLINE_ lines below replace the quotation-only ones, so the page can never say "confirmed in
+ * your written quotation" beside an Add to Cart button, nor offer online buying while it is enquiry-only. The
+ * price line then reads the commerce record (fixedPriceText: the buy box, cart, checkout, Razorpay, JSON-LD and
+ * feed figure); the dispatch window is the shared one the owner approved (7–10 working days, Monday to
+ * Saturday, from the required advance payment and confirmation of specifications; transit additional), and the
+ * transport and installation facts are the shared ones checkout uses (productBuyingFacts.ts). No rupee figure is
+ * typed. One cabin per order (singleUnitOffers.ts): the page says so, and the cart, checkout and order route
+ * enforce it.
  */
 const ID = "80";
 const SKU = "POC-ATM-0808";
@@ -112,6 +126,10 @@ const PACKAGE_INCLUDES: readonly string[] = [
 /** Under the package list (owner, 2026-12-24): door hardware and the shutter are not promised until confirmed. */
 const PACKAGE_INCLUDES_NOTE = "Door hardware, and a front rolling shutter if required, are confirmed in your written quotation.";
 
+/** Sold online: door hardware and the shutter are confirmed with the specifications, before manufacturing. */
+const ONLINE_PACKAGE_INCLUDES_NOTE =
+  "Door hardware, and a front rolling shutter if required, are confirmed with you when the specifications are confirmed, before manufacturing.";
+
 /** "Items Not Included", as written. */
 const NOT_INCLUDED: readonly string[] = [
   "ATM machine.",
@@ -137,6 +155,16 @@ const PRICE_AND_DELIVERY: readonly string[] = [
   "Manufacturing, dispatch and installation timelines are confirmed in your written quotation.",
 ];
 
+/**
+ * "Price and Delivery" when sold online: what the price covers and leaves out (owner, 2026-12-25), the dispatch
+ * window and its conditions (owner, 2026-12-25), then transport by PIN zone and unloading, as checkout charges them.
+ */
+const ONLINE_PRICE_AND_DELIVERY: readonly string[] = [
+  "The price covers the standard cabin enclosure and the standard fittings listed above. It does not include the ATM machine, banking equipment, UPS equipment, CCTV cameras, the split AC unit, bank branding and signage, specialised security equipment or bank-specific customisations.",
+  `Dispatched within ${DISPATCH_WINDOW_TEXT} (Monday to Saturday), counted from receipt of the required advance payment and confirmation of specifications. Transit time to your PIN code is additional.`,
+  `${DELIVERY_SENTENCES} Unloading is not part of the transport charge: add the optional ${INSTALLATION_NAME} at checkout, which includes a crane or hydra for a standard single-unit placement, or arrange unloading at your site.`,
+];
+
 /** "Suitable Applications", as written. */
 const APPLICATIONS: readonly string[] = [
   "Bank ATM installations.",
@@ -159,6 +187,13 @@ const SITE_PREPARATION: readonly string[] = [
   "The completed cabin is transported to the site for placement.",
   "The bank's authorized equipment installer installs and commissions the ATM machine, UPS and other equipment.",
 ];
+
+/** "Site Preparation and Installation" when sold online: the third step states the dispatch window instead. */
+const ONLINE_SITE_PREPARATION: readonly string[] = SITE_PREPARATION.map((step) =>
+  step === "We confirm pricing, transportation and dispatch timelines in writing."
+    ? `We confirm the specifications with you; the cabin is dispatched within ${DISPATCH_WINDOW_TEXT} (Monday to Saturday).`
+    : step,
+);
 
 /** The owner's FAQs, in order, as written. */
 const FAQS: readonly { q: string; a: string }[] = [
@@ -188,131 +223,152 @@ const FAQS: readonly { q: string; a: string }[] = [
   },
 ];
 
+/** Sold online: the security answer without the written quotation; specialised security equipment is excluded. */
+const SECURITY_Q = "What security features are provided?";
+const ONLINE_SECURITY_A =
+  "The cabin includes toughened glass frontage and CCTV wiring provisions. A front rolling shutter, if required, is confirmed with you when the specifications are confirmed, before manufacturing. Specialised security equipment is not included and can be quoted separately.";
+const ONLINE_FAQS: readonly { q: string; a: string }[] = FAQS.map((faq) => (faq.q === SECURITY_Q ? { q: faq.q, a: ONLINE_SECURITY_A } : faq));
+
 /** "Request a Quotation", as written. */
 const REQUEST_A_QUOTATION =
   "Contact us with your ATM machine specification, required fittings and delivery location for a detailed quotation.";
+
+/** Sold online: the quotation route stays, for what is not sold online (two or more cabins, or other products with it). */
+const ONLINE_REQUEST_A_QUOTATION =
+  "For two or more cabins, other products in the same order, or bank-specific fittings, contact us with your ATM machine specification, required fittings and delivery location for a detailed quotation.";
 
 const HEADING = "text-2xl sm:text-3xl font-display font-bold text-foreground mb-6";
 const STRONG = "font-semibold text-foreground";
 
 /** `packagePrice` is for tests only (null = no record); the page passes nothing and gets the price box's record. */
-export const PortableAtmCabinContent = ({ packagePrice = atmCabinPackagePrice() }: { packagePrice?: QuoteOnlyPackagePrice | null }) => (
-  <div className="space-y-16">
-    {/* Directly under the template's Specifications table, as the copy places it. */}
-    <p data-specifications-note={SLUG} className="-mt-10 text-sm text-muted-foreground">
-      {SPECIFICATIONS_NOTE}
-    </p>
+export const PortableAtmCabinContent = ({ packagePrice = atmCabinPackagePrice() }: { packagePrice?: QuoteOnlyPackagePrice | null }) => {
+  const onlinePrice = isPurchasable(ID) ? fixedPriceText(ID) : undefined;
+  const online = onlinePrice !== undefined;
+  return (
+    <div className="space-y-16">
+      {/* Directly under the template's Specifications table, as the copy places it. */}
+      <p data-specifications-note={SLUG} className="-mt-10 text-sm text-muted-foreground">
+        {SPECIFICATIONS_NOTE}
+      </p>
 
-    <section id="internal-layout" aria-labelledby="internal-layout-heading">
-      <h2 id="internal-layout-heading" className={HEADING}>
-        Internal Layout
-      </h2>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {INTERNAL_LAYOUT.map((block) => (
-          <div key={block.area} data-internal-layout-area={block.area} className="bg-card rounded-xl shadow-card border border-border p-5 sm:p-6">
-            <h3 className="font-display text-lg font-semibold text-foreground mb-3">{block.area}</h3>
-            <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
-              {block.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+      <section id="internal-layout" aria-labelledby="internal-layout-heading">
+        <h2 id="internal-layout-heading" className={HEADING}>
+          Internal Layout
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {INTERNAL_LAYOUT.map((block) => (
+            <div key={block.area} data-internal-layout-area={block.area} className="bg-card rounded-xl shadow-card border border-border p-5 sm:p-6">
+              <h3 className="font-display text-lg font-semibold text-foreground mb-3">{block.area}</h3>
+              <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
+                {block.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
-    <section id="standard-package" aria-labelledby="standard-package-heading">
-      <h2 id="standard-package-heading" className={HEADING}>
-        Standard Package Includes
-      </h2>
-      <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
-        {PACKAGE_INCLUDES.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-      <p data-package-hardware-note={SLUG} className="mt-4 text-muted-foreground">{PACKAGE_INCLUDES_NOTE}</p>
-    </section>
+      <section id="standard-package" aria-labelledby="standard-package-heading">
+        <h2 id="standard-package-heading" className={HEADING}>
+          Standard Package Includes
+        </h2>
+        <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
+          {PACKAGE_INCLUDES.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        <p data-package-hardware-note={SLUG} className="mt-4 text-muted-foreground">{online ? ONLINE_PACKAGE_INCLUDES_NOTE : PACKAGE_INCLUDES_NOTE}</p>
+      </section>
 
-    <section id="items-not-included" aria-labelledby="items-not-included-heading">
-      <h2 id="items-not-included-heading" className={HEADING}>
-        Items Not Included
-      </h2>
-      <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
-        {NOT_INCLUDED.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-      <p className="mt-4 text-muted-foreground">{NOT_INCLUDED_NOTE}</p>
-    </section>
+      <section id="items-not-included" aria-labelledby="items-not-included-heading">
+        <h2 id="items-not-included-heading" className={HEADING}>
+          Items Not Included
+        </h2>
+        <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
+          {NOT_INCLUDED.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        <p className="mt-4 text-muted-foreground">{NOT_INCLUDED_NOTE}</p>
+      </section>
 
-    <section id="price-and-delivery" aria-labelledby="price-and-delivery-heading">
-      <h2 id="price-and-delivery-heading" className={HEADING}>
-        Price and Delivery
-      </h2>
-      <div className="space-y-4 text-muted-foreground">
-        {packagePrice && (
-          <p data-pricing-sentence={SLUG}>
-            <strong className={STRONG}>{`Standard package price: ${packagePriceInclGst(packagePrice)} inclusive of GST.`}</strong>
-          </p>
-        )}
-        {PRICE_AND_DELIVERY.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-      </div>
-    </section>
+      <section id="price-and-delivery" aria-labelledby="price-and-delivery-heading">
+        <h2 id="price-and-delivery-heading" className={HEADING}>
+          Price and Delivery
+        </h2>
+        <div className="space-y-4 text-muted-foreground">
+          {online ? (
+            <p data-pricing-sentence={SLUG}>
+              <strong className={STRONG}>{`Standard package price: ${onlinePrice} inclusive of GST.`}</strong>
+            </p>
+          ) : (
+            packagePrice && (
+              <p data-pricing-sentence={SLUG}>
+                <strong className={STRONG}>{`Standard package price: ${packagePriceInclGst(packagePrice)} inclusive of GST.`}</strong>
+              </p>
+            )
+          )}
+          {(online ? ONLINE_PRICE_AND_DELIVERY : PRICE_AND_DELIVERY).map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          {isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}
+        </div>
+      </section>
 
-    <section id="suitable-applications" aria-labelledby="suitable-applications-heading">
-      <h2 id="suitable-applications-heading" className={HEADING}>
-        Suitable Applications
-      </h2>
-      <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
-        {APPLICATIONS.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-    </section>
+      <section id="suitable-applications" aria-labelledby="suitable-applications-heading">
+        <h2 id="suitable-applications-heading" className={HEADING}>
+          Suitable Applications
+        </h2>
+        <ul className="list-disc space-y-3 pl-5 text-muted-foreground">
+          {APPLICATIONS.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </section>
 
-    <section id="site-preparation" aria-labelledby="site-preparation-heading">
-      <h2 id="site-preparation-heading" className={HEADING}>
-        Site Preparation and Installation
-      </h2>
-      <ol className="list-decimal space-y-3 pl-5 text-muted-foreground">
-        {SITE_PREPARATION.map((step) => (
-          <li key={step}>{step}</li>
-        ))}
-      </ol>
-    </section>
+      <section id="site-preparation" aria-labelledby="site-preparation-heading">
+        <h2 id="site-preparation-heading" className={HEADING}>
+          Site Preparation and Installation
+        </h2>
+        <ol className="list-decimal space-y-3 pl-5 text-muted-foreground">
+          {(online ? ONLINE_SITE_PREPARATION : SITE_PREPARATION).map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      </section>
 
-    <section id="portable-atm-cabin-faq" aria-labelledby="portable-atm-cabin-faq-heading">
-      <h2 id="portable-atm-cabin-faq-heading" className={HEADING}>
-        Frequently Asked Questions
-      </h2>
-      <Accordion type="single" collapsible className="space-y-3">
-        {FAQS.map((faq, i) => (
-          <AccordionItem key={faq.q} value={`faq-${i}`} className="bg-card rounded-xl shadow-card border border-border px-6">
-            <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent">{faq.q}</AccordionTrigger>
-            <AccordionContent className="text-muted-foreground">{faq.a}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
-    </section>
+      <section id="portable-atm-cabin-faq" aria-labelledby="portable-atm-cabin-faq-heading">
+        <h2 id="portable-atm-cabin-faq-heading" className={HEADING}>
+          Frequently Asked Questions
+        </h2>
+        <Accordion type="single" collapsible className="space-y-3">
+          {(online ? ONLINE_FAQS : FAQS).map((faq, i) => (
+            <AccordionItem key={faq.q} value={`faq-${i}`} className="bg-card rounded-xl shadow-card border border-border px-6">
+              <AccordionTrigger className="text-left font-semibold text-foreground hover:text-accent">{faq.q}</AccordionTrigger>
+              <AccordionContent className="text-muted-foreground">{faq.a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </section>
 
-    <section id="request-a-quotation" aria-labelledby="request-a-quotation-heading">
-      <h2 id="request-a-quotation-heading" className={HEADING}>
-        Request a Quotation
-      </h2>
-      <p className="text-muted-foreground">{REQUEST_A_QUOTATION}</p>
-      <Link
-        href="/contact"
-        aria-label="Request a Quote for the Portable ATM Cabin"
-        data-site-quote={SLUG}
-        className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
-      >
-        Request a Quote <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-      </Link>
-    </section>
-  </div>
-);
+      <section id="request-a-quotation" aria-labelledby="request-a-quotation-heading">
+        <h2 id="request-a-quotation-heading" className={HEADING}>
+          Request a Quotation
+        </h2>
+        <p className="text-muted-foreground">{online ? ONLINE_REQUEST_A_QUOTATION : REQUEST_A_QUOTATION}</p>
+        <Link
+          href="/contact"
+          aria-label="Request a Quote for the Portable ATM Cabin"
+          data-site-quote={SLUG}
+          className="mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex sm:w-auto"
+        >
+          Request a Quote <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </Link>
+      </section>
+    </div>
+  );
+};
 
 /** The owner's copy, for tests. */
 export const ATM_CABIN_SPECIFICATIONS_NOTE = SPECIFICATIONS_NOTE;
@@ -326,3 +382,8 @@ export const ATM_CABIN_APPLICATIONS = APPLICATIONS;
 export const ATM_CABIN_SITE_PREPARATION = SITE_PREPARATION;
 export const ATM_CABIN_FAQS = FAQS;
 export const ATM_CABIN_REQUEST_A_QUOTATION = REQUEST_A_QUOTATION;
+export const ATM_CABIN_ONLINE_PACKAGE_INCLUDES_NOTE = ONLINE_PACKAGE_INCLUDES_NOTE;
+export const ATM_CABIN_ONLINE_PRICE_AND_DELIVERY = ONLINE_PRICE_AND_DELIVERY;
+export const ATM_CABIN_ONLINE_SITE_PREPARATION = ONLINE_SITE_PREPARATION;
+export const ATM_CABIN_ONLINE_FAQS = ONLINE_FAQS;
+export const ATM_CABIN_ONLINE_REQUEST_A_QUOTATION = ONLINE_REQUEST_A_QUOTATION;
