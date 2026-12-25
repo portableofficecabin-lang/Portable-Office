@@ -13,17 +13,17 @@ import { ArrowRight, GitCompareArrows, X } from "lucide-react";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { MAX_COMPARE, RANGE_GROUPS, type RangeGroupId, type RangeModel } from "@/data/portableCabinRange";
 import { visibleImageLabel } from "@/data/productImageDisclosure";
-import { enquiryCardPriceFor } from "@/data/enquiryCardPrices";
+import type { EnquiryCardPrice } from "@/data/enquiryCardPrices";
 
 const inr = (n: number): string => `₹${n.toLocaleString("en-IN")}`;
 const groupLabel = (id: RangeGroupId) => RANGE_GROUPS.find((g) => g.id === id)?.label ?? id;
 
-function Price({ model }: { model: RangeModel }) {
+function Price({ model, enquiry }: { model: RangeModel; enquiry?: EnquiryCardPrice }) {
   if (model.price === null) {
     // Not sold online. Where the model's product page shows an approved display price, the card shows it
-    // too, read from the same record as the listing card (enquiryCardPrices.ts; owner brief 2026-12-24),
-    // and keeps "Request a quote". model.price stays null: it is the ONLINE price, which this is not.
-    const enquiry = enquiryCardPriceFor(model.id);
+    // too, read from the same record as the listing card (enquiryCardPrices.ts, worked out on the server by
+    // PortableCabinRangeSection so the price records stay out of this bundle; owner brief 2026-12-24), and
+    // keeps "Request a quote". model.price stays null: it is the ONLINE price, which this is not.
     return (
       <>
         {enquiry && (
@@ -91,7 +91,14 @@ function Size({ model }: { model: RangeModel }) {
   return <>{model.size}</>;
 }
 
-export function PortableCabinRange({ models }: { models: RangeModel[] }) {
+export function PortableCabinRange({
+  models,
+  enquiryPrices = {},
+}: {
+  models: RangeModel[];
+  /** Display prices of the models not sold online, by product id (enquiryCardPriceFor, on the server). */
+  enquiryPrices?: Readonly<Record<string, EnquiryCardPrice>>;
+}) {
   const [filter, setFilter] = useState<RangeGroupId | "all">("all");
   const [selected, setSelected] = useState<string[]>([]);
   const [comparing, setComparing] = useState(false);
@@ -176,7 +183,7 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
               <tbody>
                 {(
                   [
-                    ["Price", (m: RangeModel) => <Price model={m} />],
+                    ["Price", (m: RangeModel) => <Price model={m} enquiry={enquiryPrices[m.id]} />],
                     ["Type", (m: RangeModel) => groupLabel(m.group)],
                     ["Size", (m: RangeModel) => <Size model={m} />],
                     ["Construction", (m: RangeModel) => <Construction model={m} />],
@@ -254,7 +261,7 @@ export function PortableCabinRange({ models }: { models: RangeModel[] }) {
                 </dl>
                 <div className="mt-auto pt-4">
                   <div className="border-t border-border/50 pt-4">
-                    <Price model={m} />
+                    <Price model={m} enquiry={enquiryPrices[m.id]} />
                   </div>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                     <Link href={m.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">

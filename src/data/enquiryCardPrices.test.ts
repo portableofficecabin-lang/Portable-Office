@@ -277,13 +277,29 @@ describe("Where the figure is shown", () => {
   });
 
   it("shows it on the range card beside 'Request a quote', leaving the range's online price null", () => {
+    // Worked out on the server (the hub section) and handed to the client cards, so the price records stay
+    // out of the client bundle: the client file imports only the type.
+    const section = read("src/components/products/PortableCabinRangeSection.tsx");
+    expect(section).toContain("const enquiry = m.price === null ? enquiryCardPriceFor(m.id) : undefined;");
+    expect(section).toContain("<PortableCabinRange models={models} enquiryPrices={enquiryPrices} />");
     const range = read("src/components/products/PortableCabinRange.tsx");
-    expect(range).toContain("const enquiry = enquiryCardPriceFor(model.id);");
+    expect(range).toContain('import type { EnquiryCardPrice } from "@/data/enquiryCardPrices";');
+    expect(range).not.toMatch(/import \{[^}]*enquiryCardPriceFor/);
+    expect(range.match(/<Price model=\{m\} enquiry=\{enquiryPrices\[m\.id\]\} \/>/g)?.length).toBe(2); // card + comparison
     expect(range).toContain('data-price="quote"');
     for (const m of portableCabinRangeModels(products)) {
       if (!enquiryCardPriceFor(m.id)) continue;
       expect({ id: m.id, price: m.price, confirm: m.confirmConfiguration }).toEqual({ id: m.id, price: null, confirm: false });
     }
+  });
+
+  it("limits the hub's cart-and-checkout promise to the models sold online", () => {
+    const section = read("src/components/products/PortableCabinRangeSection.tsx").replace(/\s+/g, " ");
+    expect(section).not.toContain("the same figure you will see on its product page, in the cart and at checkout");
+    expect(section).toContain("Models sold online are charged that price in the cart and at checkout");
+    expect(section).toContain(
+      "Final quotations for enquiry-only products depend on the selected configuration and applicable delivery charges.",
+    );
   });
 
   it("lists it in the A–Z product list, as the card shows it", () => {
