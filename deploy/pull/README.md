@@ -62,6 +62,11 @@ The owner chooses one of two credentials with those same permissions:
 - **A separate read-only GitHub App** (recommended): it does not depend on the shared account's password or tokens,
   and its tokens last one hour. It needs a small command that prints such a token, set as `TOKEN_COMMAND` in a
   systemd drop-in, with the App's key as the root-only file. That command is not part of this draft yet.
+  The command runs as the `deploy` user, so its path is set only in that drop-in
+  (`/etc/systemd/system/portable-office-pull-deploy.service.d/`), and the drop-in, the command's file and every
+  folder above it must belong to root and not be writable by `deploy`. Check with `namei -l <path>`. What it prints
+  is used as the token and never logged, and neither are its error messages: if it fails, the journal says only "no GitHub
+  credential".
 - **A fine-grained token** of the account that owns the repository, 90 days. The steps below are for this one. It is
   pasted at the hidden prompt and nowhere else: not in a chat, a file in git or a message.
 
