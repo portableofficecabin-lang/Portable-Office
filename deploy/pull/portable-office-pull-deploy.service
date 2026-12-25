@@ -1,0 +1,12 @@
+[Unit]
+Description=Portable Office: deploy the commit approved on GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+# systemd creates /var/lib/portable-office-pull-deploy for that user.
+StateDirectory=portable-office-pull-deploy
+ExecStart=/usr/local/bin/portable-office-pull-deploy
+TimeoutStartSec=30min
