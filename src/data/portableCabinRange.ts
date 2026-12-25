@@ -117,6 +117,9 @@ export const MODEL_CARD_ALTS: Readonly<Record<string, readonly [string, string]>
   // alt text for the new range card, without modifying existing range cards." The sign, food packaging,
   // utensils and fascia colour in the view are not part of the standard package, so the alt leaves them out.
   "79": ["portable-cloud-kitchen-front-corner.webp", "Portable Cloud Kitchen – 20 × 10 ft: a light-grey corrugated steel cabin with a staff entrance door, a lift-up rider dispatch hatch with a stainless steel shelf, a sliding window and a roof exhaust duct"],
+  // Portable ATM Cabin, 8 × 8 ft (POC-ATM-0808): the card image is the front three-quarter view. The ATM machine and
+  // the signage lettering in the views are not part of the standard package, so the alt leaves them out.
+  "80": ["portable-atm-cabin-front-corner.webp", "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision: dark grey steel frame, white corrugated side walls, a toughened glass front and entrance door, and a blue signage band"],
 };
 
 /**
