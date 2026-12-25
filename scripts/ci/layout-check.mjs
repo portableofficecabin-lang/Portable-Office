@@ -85,17 +85,23 @@ async function openTab(port) {
   let id = 0;
   const pending = new Map();
   const tab = { problems: [], loaded: () => {} };
-  const send = (method, params = {}) => new Promise((resolve) => {
-    pending.set(++id, resolve);
+  // A browser that crashes (out of memory, for example) must end the run, not leave it waiting.
+  let lost = null;
+  const gone = new Promise((_, reject) => { ws.onclose = () => { lost = new Error("the browser closed during the check"); reject(lost); for (const p of pending.values()) p.reject(lost); }; });
+  gone.catch(() => {});
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    if (lost) { reject(lost); return; }
+    pending.set(++id, { resolve, reject });
     ws.send(JSON.stringify({ id, method, params }));
   });
+  const sendQuietly = (method, params) => { send(method, params).catch(() => {}); };
   ws.onmessage = ({ data }) => {
     const m = JSON.parse(data);
-    if (m.id) { pending.get(m.id)?.(m); pending.delete(m.id); return; }
+    if (m.id) { pending.get(m.id)?.resolve(m); pending.delete(m.id); return; }
     const p = m.params;
     if (m.method === "Fetch.requestPaused") {
-      if (["GET", "HEAD"].includes(p.request.method)) void send("Fetch.continueRequest", { requestId: p.requestId });
-      else void send("Fetch.failRequest", { requestId: p.requestId, errorReason: "BlockedByClient" });
+      if (["GET", "HEAD"].includes(p.request.method)) sendQuietly("Fetch.continueRequest", { requestId: p.requestId });
+      else sendQuietly("Fetch.failRequest", { requestId: p.requestId, errorReason: "BlockedByClient" });
     } else if (m.method === "Page.loadEventFired") tab.loaded();
     else if (m.method === "Runtime.exceptionThrown") tab.problems.push(`exception: ${(p.exceptionDetails.exception?.description ?? p.exceptionDetails.text).slice(0, 300)}`);
     else if (m.method === "Runtime.consoleAPICalled" && p.type === "error") {
@@ -115,7 +121,7 @@ async function openTab(port) {
     await resize(widths[0]);
     const load = new Promise((r) => { tab.loaded = r; });
     await send("Page.navigate", { url: base + path });
-    const timedOut = await Promise.race([load.then(() => false), sleep(45_000).then(() => true)]);
+    const timedOut = await Promise.race([load.then(() => false), sleep(45_000).then(() => true), gone]);
     const found = timedOut ? ["load: not finished after 45 s"] : [];
     await sleep(500); // hydration errors are reported just after load
     for (const width of widths) {
@@ -156,8 +162,14 @@ const started = Date.now();
 try {
   await Promise.all(Array.from({ length: Math.min(tabs, queue.length) }, async () => {
     const tab = await openTab(endpoint.port);
-    for (let path = queue.shift(); path !== undefined; path = queue.shift()) report[path] = await tab.check(path);
+    for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
+      report[path] = await tab.check(path);
+      for (const p of report[path]) console.log(`FAIL  ${path}  ${p}`);
+    }
   }));
+} catch (e) {
+  console.error(`layout-check: ${e.message}; ${Object.keys(report).length} of ${paths.length} pages were checked`);
+  process.exitCode = 2;
 } finally {
   // Browser.close ends every browser process; killing the parent leaves children behind on Windows.
   const ws = new WebSocket(endpoint.url);
@@ -168,7 +180,6 @@ try {
 }
 
 const failed = Object.entries(report).filter(([, problems]) => problems.length > 0);
-for (const [path, problems] of failed) for (const p of problems) console.log(`FAIL  ${path}  ${p}`);
 if (args.includes("--json")) writeFileSync(option("--json"), JSON.stringify(report, null, 1));
-console.log(`${paths.length} pages at ${widths.join(", ")} px in ${Math.round((Date.now() - started) / 1000)} s: ${failed.length} with problems`);
-process.exitCode = failed.length === 0 ? 0 : 1;
+console.log(`${Object.keys(report).length} of ${paths.length} pages at ${widths.join(", ")} px in ${Math.round((Date.now() - started) / 1000)} s: ${failed.length} with problems`);
+if (process.exitCode !== 2) process.exitCode = failed.length === 0 ? 0 : 1;
