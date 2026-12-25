@@ -724,18 +724,20 @@ export const productImageAltText: Record<string, string> = {
   "portable-cloud-kitchen-back.webp":
     "Rear of the portable cloud kitchen: a plain light-grey corrugated steel wall, with the exhaust duct rising above the roof",
   // Portable Mini Supermarket, 40 × 12 ft (id 82, POC-PMS-4012): the gallery, the front three-quarter view
-  // first, then the front, the interior and the back. No visible label or caption (owner rule, 2026-12-15), so
-  // they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only what its
-  // view shows, never a photograph. What the standard package leaves out of the views, and what no view
-  // shows, is said once, in the gallery note (productGalleryNotes), not in these alts.
+  // first, then the front, the interior and the back. All four are AI-generated concept views, registered in
+  // CONCEPT_VIEW_IMAGES (owner's final image policy, 2026-12-25), so each alt starts "Concept view of"; they
+  // carry no gallery label here and no CARD_IMAGE_DISCLOSURE entry: the badge comes from the shared register
+  // through getImageBadge(). Each alt names only what its view shows, never a photograph. What the standard
+  // package leaves out of the views, and what no view shows, is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
   "portable-mini-supermarket-front-corner.webp":
-    "40 × 12 ft portable mini supermarket with a glazed frontage along its long side, a double glass door under a small canopy and a green signage board",
+    "Concept view of a 40 × 12 ft portable mini supermarket with a glazed frontage along its long side, a double glass door under a small canopy and a green signage board",
   "portable-mini-supermarket-front.webp":
-    "Front of the portable mini supermarket: five fixed glass panes and a double glass entrance door along the 40 ft side, with stocked shelving inside",
+    "Concept view of the front of the portable mini supermarket: five fixed glass panes and a double glass entrance door along the 40 ft side, with stocked shelving inside",
   "portable-mini-supermarket-interior.webp":
-    "Inside the portable mini supermarket: a central shelving gondola, wall shelving and a billing counter beside the full-length glass frontage",
+    "Concept view of the inside of the portable mini supermarket: a central shelving gondola, wall shelving and a billing counter beside the full-length glass frontage",
   "portable-mini-supermarket-back.webp":
-    "Rear of the portable mini supermarket: a plain light-grey corrugated wall on a dark steel frame",
+    "Concept view of the rear of the portable mini supermarket: a plain light-grey corrugated wall on a dark steel frame",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",

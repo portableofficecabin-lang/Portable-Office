@@ -134,6 +134,14 @@ export const CONCEPT_VIEW_IMAGES: Readonly<Record<string, string>> = {
   "container-office-20x10-concept-front.webp": "Owner's written confirmation of AI generation (2026-12-13); IPTC trainedAlgorithmicMedia in the file's XMP",
   "container-office-20x10-concept-rear.webp": "Owner's written confirmation of AI generation (2026-12-13); IPTC trainedAlgorithmicMedia in the file's XMP",
   "container-office-20x10-concept-roof.webp": "Owner's written confirmation of AI generation (2026-12-13); IPTC trainedAlgorithmicMedia in the file's XMP",
+  // Portable Mini Supermarket, 40 × 12 ft (id 82, POC-PMS-4012), supplied 2026-12-24. Owner's final image policy
+  // (2026-12-25): register all four as AI-generated concept views. Each supplied original carries OpenAI (ChatGPT,
+  // gpt-image) C2PA content credentials, digital source type trainedAlgorithmicMedia; each website file keeps
+  // the IPTC trainedAlgorithmicMedia marker in its XMP. Not photographs of a delivered unit; enquiry-only, never fed.
+  "portable-mini-supermarket-front-corner.webp": "OpenAI C2PA content credentials on the supplied original (2026-12-24); IPTC trainedAlgorithmicMedia in the file's XMP",
+  "portable-mini-supermarket-front.webp": "OpenAI C2PA content credentials on the supplied original (2026-12-24); IPTC trainedAlgorithmicMedia in the file's XMP",
+  "portable-mini-supermarket-interior.webp": "OpenAI C2PA content credentials on the supplied original (2026-12-24); IPTC trainedAlgorithmicMedia in the file's XMP",
+  "portable-mini-supermarket-back.webp": "OpenAI C2PA content credentials on the supplied original (2026-12-24); IPTC trainedAlgorithmicMedia in the file's XMP",
 };
 
 /** True when the image (by file basename) is a confirmed AI-generated concept view. */

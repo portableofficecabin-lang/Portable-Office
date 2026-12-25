@@ -10,8 +10,8 @@ import { getProductById, getProductDetailPath, products } from "./products";
 import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable } from "./productCommerce";
 import { getProductSEO } from "./productSEO";
 import { getBestProductImage } from "./productImages";
-import { getImageAltText, getImageBadge, getImageLabel, getProductGalleryFit, getProductGalleryNote } from "./productImageCaptions";
-import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, visibleImageCaption } from "./productImageDisclosure";
+import { getImageAltText, getImageBadge, getImageLabel, getProductGalleryFit, getProductGalleryNote, imageTitleFromAlt } from "./productImageCaptions";
+import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, CONCEPT_VIEW_LABEL, SHOW_IMAGE_LABELS, visibleImageCaption, visibleImageLabel } from "./productImageDisclosure";
 import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
@@ -657,22 +657,48 @@ describe("Portable Mini Supermarket: images", () => {
     });
   });
 
-  it("uses alts matched to the pictures, never calls a view a photo, and shows no label", () => {
+  it("classifies all four views as AI-generated concept views internally, shows no badge, and never calls a view a photo", () => {
+    // Owner, 2026-12-25: all four images are AI-generated concept views. They are classified in the shared
+    // CONCEPT_VIEW_IMAGES register (with its evidence) and their hidden alt says so, but the owner's final image
+    // display policy (2026-12-25) keeps every gallery, card and tooltip clean: no visible badge, label or overlay.
+    expect(SHOW_IMAGE_LABELS).toBe(false);
     expect(GALLERY.map((src) => getImageAltText(src))).toEqual([
-      "40 × 12 ft portable mini supermarket with a glazed frontage along its long side, a double glass door under a small canopy and a green signage board",
-      "Front of the portable mini supermarket: five fixed glass panes and a double glass entrance door along the 40 ft side, with stocked shelving inside",
-      "Inside the portable mini supermarket: a central shelving gondola, wall shelving and a billing counter beside the full-length glass frontage",
-      "Rear of the portable mini supermarket: a plain light-grey corrugated wall on a dark steel frame",
+      "Concept view of a 40 × 12 ft portable mini supermarket with a glazed frontage along its long side, a double glass door under a small canopy and a green signage board",
+      "Concept view of the front of the portable mini supermarket: five fixed glass panes and a double glass entrance door along the 40 ft side, with stocked shelving inside",
+      "Concept view of the inside of the portable mini supermarket: a central shelving gondola, wall shelving and a billing counter beside the full-length glass frontage",
+      "Concept view of the rear of the portable mini supermarket: a plain light-grey corrugated wall on a dark steel frame",
     ]);
     for (const src of GALLERY) {
       const alt = getImageAltText(src)!;
-      expect({ src, photoOrLabel: /photo|concept|reference|illustrat|render|\bAI\b|real\b|visuali[sz]ation/i.test(alt) }).toEqual({
+      // After the "Concept view of" prefix, the alt describes the view only: never a photo or another label.
+      const rest = alt.replace(/^Concept view of /, "");
+      expect({ src, prefixed: alt.startsWith("Concept view of ") }).toEqual({ src, prefixed: true });
+      expect({ src, photoOrLabel: /photo|concept|reference|illustrat|render|\bAI\b|real\b|visuali[sz]ation/i.test(rest) }).toEqual({
         src,
         photoOrLabel: false,
       });
       const name = basename(src);
-      expect({ name, concept: name in CONCEPT_VIEW_IMAGES, card: name in CARD_IMAGE_DISCLOSURE }).toEqual({ name, concept: false, card: false });
-      expect({ src, label: getImageLabel(src), badge: getImageBadge(src) }).toEqual({ src, label: undefined, badge: undefined });
+      expect({ name, concept: name in CONCEPT_VIEW_IMAGES, card: name in CARD_IMAGE_DISCLOSURE }).toEqual({ name, concept: true, card: false });
+      // The register records the evidence: the originals' OpenAI C2PA credentials and the file's IPTC marker.
+      expect({ name, evidence: /C2PA/.test(CONCEPT_VIEW_IMAGES[name]) && /trainedAlgorithmicMedia/.test(CONCEPT_VIEW_IMAGES[name]) }).toEqual({
+        name,
+        evidence: true,
+      });
+      // The classification comes from the shared register alone (no page-specific gallery label), and it is never
+      // shown: the badge resolves internally to "Concept view" but no gallery, tile or card displays it.
+      expect({ src, label: getImageLabel(src), badge: getImageBadge(src) }).toEqual({ src, label: undefined, badge: CONCEPT_VIEW_LABEL });
+      expect({ src, shown: visibleImageLabel(getImageBadge(src)), shownOutside: visibleImageLabel(getImageBadge(`${src}?v=2`)) }).toEqual({
+        src,
+        shown: undefined,
+        shownOutside: undefined,
+      });
+      // The hover tooltip (built from the alt, then cleaned on the picture) carries no label wording either.
+      const tooltip = visibleImageCaption(imageTitleFromAlt(alt)) ?? "";
+      expect({ src, tooltipLabel: /concept view|reference image|AI-generated|illustrative render|computer-generated|3D render/i.test(tooltip) }).toEqual({
+        src,
+        tooltipLabel: false,
+      });
+      expect({ src, tooltip: tooltip.length > 40 }).toEqual({ src, tooltip: true });
     }
   });
 
