@@ -17,6 +17,7 @@ import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
 import { packagePriceInclGst, packagePriceLine, packagePriceNote, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { enquiryCardPrice, enquiryCardPriceNote } from "./enquiryCardPrices";
 import { AVAILABILITY_PILL_LABEL, showsAvailabilityPill } from "./quoteOnlyAvailabilityPill";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
 import { RELATED_RAIL_EXCLUSIONS, relatedRailExclusionsFor } from "./relatedRailExclusions";
@@ -770,6 +771,18 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
     expect(html).not.toMatch(/proposed standard package price/i);
     // The price itself is unchanged: ₹3,62,000 before GST, ₹4,27,160 with it.
     expect(quoteOnlyPackagePrice(SKU, false)?.basePrice).toBe(362_000);
+  });
+
+  it("shows its approved ₹4,27,160 incl. GST on its catalogue card, however the card rule finds it (owner, 25 Dec)", () => {
+    // Owner, 2026-12-25: "Display ₹4,27,160 inclusive of GST on the product page and applicable catalogue cards",
+    // and (catalogue card-price fix) "Retain a regression test for its approved price". This holds whether the
+    // card reads an entry for this SKU or the general catalogue rule that prices every enquiry-only listing
+    // from its product page's price record: only the public card functions are used.
+    expect(enquiryCardPrice(ID)).toBe("₹4,27,160");
+    expect(enquiryCardPriceNote(ID)).toBe("Incl. GST · ex-works");
+    expect(enquiryCardPrice(ID)).toBe(packagePriceInclGst(quoteOnlyPackagePrice(SKU, false)!));
+    // Display only: the card price never makes it purchasable.
+    expect(isPurchasable(ID)).toBe(false);
   });
 
   it("is rendered on this product's page only, in lines the page-branch auto-updater accepts", () => {
