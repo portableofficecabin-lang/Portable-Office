@@ -627,10 +627,14 @@ export const productImageAltText: Record<string, string> = {
     "Roof of the 20 × 10 ft portable salon cabin seen from above",
   // Portable Ice Cream Parlour, 20 × 10 ft (id 86, POC-ICP-2010): the gallery, in the order of the copy's
   // image table (perspective, front, back, top), each with the copy's own alt text, word for word: each one
-  // names only what its view shows, never a photograph. No visible label or caption (owner rule,
-  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. What the
-  // standard package leaves out of the views is said once, in the gallery note (productGalleryNotes), not in
-  // these alts.
+  // names only what its view shows, never a photograph. The owner's final image display policy for this page
+  // (25 Dec 2026), which supersedes every earlier request for visible Concept view badges: "Retain all four
+  // existing images without visible Concept view badges, labels or overlays", "Preserve their internal
+  // AI-generated classification and original C2PA/IPTC provenance metadata" and "Do not introduce
+  // product-specific badge code". So they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry; each served file keeps its IPTC AI digital source type, and the C2PA-signed originals stay in the
+  // owner's private files. What the standard package leaves out of the views is said once, in the gallery
+  // note (productGalleryNotes), not in these alts.
   "portable-ice-cream-parlour-20x10.webp":
     "20 × 10 ft portable ice cream parlour with mint-green exterior, glass frontage, wooden cladding and illuminated signage",
   "portable-ice-cream-parlour-front-view.webp":

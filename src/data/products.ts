@@ -4983,8 +4983,10 @@ export const products: Product[] = [
     // (the card and share image), then the front, the back and the top. Each served file is the owner's
     // dropped picture with its VP8 data kept byte for byte, under the copy's own file name, plus the IPTC AI
     // source type: the supplied originals carry content credentials recording AI generation (provenance kept
-    // privately). No visible label or caption (owner rule, 2026-12-15); the alts are the copy's own alt texts
-    // (productImageCaptions.ts). The views show a display freezer, a billing terminal, a machine on the counter
+    // privately). No visible badge, label or overlay: the owner's final image display policy for this page
+    // (25 Dec 2026), which supersedes every earlier request for visible Concept view badges, keeps the four
+    // views clean and keeps their internal AI classification and provenance. The alts are the copy's own alt
+    // texts (productImageCaptions.ts). The views show a display freezer, a billing terminal, a machine on the counter
     // and signage lettering that the standard package does not include, so the gallery carries one note of
     // what is included (productGalleryNotes). The views are 16:9, so the gallery shows each one whole
     // ("contain", productGalleryFit).
