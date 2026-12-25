@@ -41,6 +41,7 @@ jobs:
       - name: Logs on failure
         if: failure()
         run: |
+          echo "== who uses the web ports"; sudo ss -tanp | grep -E ":(80|443|3000|3002|3010)\b" || true
           sudo bash -c 'for f in $(ls -1t /var/log/deploy-portable-office/*.log | head -4); do echo "== $f"; tail -n 80 "$f"; done' || true
           sudo tail -n 40 /var/log/nginx/error.log || true
           sudo HOME=/root PM2_HOME=/root/.pm2 pm2 ls || true
