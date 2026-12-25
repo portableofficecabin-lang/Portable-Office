@@ -9,11 +9,12 @@ Type=oneshot
 # site with it, when the unit ends.
 KillMode=process
 User=deploy
-# Root-only file; systemd shows it to this unit alone.
-LoadCredential=github-token:/etc/portable-office-pull-deploy.token
+# The GitHub App's key: a root-only file that systemd shows to this unit alone. The settings hold no secret.
+LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem
+EnvironmentFile=/etc/portable-office-pull-deploy.env
 # systemd creates /var/lib/portable-office-pull-deploy for that user.
 StateDirectory=portable-office-pull-deploy
 ExecStart=/usr/local/bin/portable-office-pull-deploy
-# Only against a hang. It ends this script, not a deploy still running (KillMode=process); GitHub then shows
-# the result as unknown, and the deploy script's own lock keeps a second deploy out.
+# Only against a hang. It ends this script, not a deploy still running (KillMode=process); The
+# workflow then reports what the live site shows, and the deploy script's own lock keeps a second deploy out.
 TimeoutStartSec=40min

@@ -16,7 +16,7 @@ stub "$WORK/bin/curl" <<'S'
 #!/usr/bin/env bash
 echo x >> "$WORK/asked"
 [ -z "${DOWN:-}" ] || exit 6
-[ -z "${HTTP:-}" ] || { printf '{}\n%s' "$HTTP"; exit 0; }
+[ -z "${HTTP:-}" ] || { printf '{"message":"%s"}\n%s' "${SAYS:-Nope}" "$HTTP"; exit 0; }
 case "$*" in *secret_token*) echo TOKEN-ON-COMMAND-LINE >> "$CALLS" ;; esac
 case " $* " in *" -d "*|*" -X "*|*" --data"*) echo WRITE-ATTEMPT >> "$CALLS" ;; esac
 case "${!#}" in */jobs) cat "$WORK/jobs" ;; */environments/*) cat "$WORK/env" ;; */check-runs*) cat "$WORK/checks" ;; */commits/main) echo '{"sha":"x"}' ;; *) cat "$WORK/runs" ;; esac
@@ -88,6 +88,12 @@ HTTP=500 script;                         expect "GitHub failing: nothing done" "
 HTTP=429 script; : > "$WORK/asked"; script; expect "rate limited: nothing done, and it stops asking" ""
 if [ -s "$WORK/asked" ]; then echo "FAIL  it still asked GitHub"; failures=$((failures + 1)); fi
 echo 1 > "$STATE_DIR/retry-at"; script;  expect "after the pause the same run deploys" "call:deploy --commit B "
+mkdir "$WORK/cache"; echo old > "$WORK/cache/token.json"
+github 137 1 "$B"; HTTP=401 GH_APP_CACHE_DIR=$WORK/cache script; expect "revoked token: nothing done" ""
+if [ -e "$WORK/cache/token.json" ]; then echo "FAIL  the revoked token stays cached"; failures=$((failures + 1)); else echo "ok    and the cached token is dropped"; fi
+HTTP=403 SAYS="This installation has been suspended ghs_abc.def-1" script; expect "suspended App: nothing done" ""
+says "and the log gives GitHub's reason" "This installation has been suspended \[hidden\]"
+echo 1 > "$STATE_DIR/retry-at"
 github 135 1 "$B"
 refused() { : > "$WORK/log"; script; expect "$1" ""; says "and the log says so" "$2"; }
 printf '#!/bin/sh\necho secret_token\n' > "$WORK/cmd"; chmod 755 "$WORK/cmd"
@@ -111,11 +117,16 @@ if [ ! -w /bin/echo ] && [ "$(stat -c %u /bin/echo)" = 0 ]; then
   CREDENTIALS_DIRECTORY=$WORK/cred TOKEN_COMMAND="/usr/bin/printenv GH_APP_KEY_FILE" refused "the App key's path reaches the command" "not in a token's format"
   TOKEN_COMMAND="/usr/bin/printenv GH_APP_KEY_FILE" refused "and is not set without the key" "the token command failed"
   TOKEN_COMMAND=/bin/false refused "a failing token command: nothing done" "the token command failed"
+  TOKEN_COMMAND="/bin/ls /etc/no-such-file" refused "its reason reaches the log" "the token command failed: .*no-such-file"
   TOKEN_COMMAND="/bin/echo secret_token" TOKEN_FILE=/none script; expect "a token from root's command works" "call:deploy --commit B "
 else echo "skip  token commands that work (no root-owned commands here)"; script; expect "the same run deploys once the credential is fine" "call:deploy --commit B "; fi
 if bash "$here/pull/portable-office-pull-deploy.sh" check >> "$WORK/log" 2>&1; then echo "ok    check: passes"; else echo "FAIL  check"; failures=$((failures + 1)); fi
 expect "check deploys nothing" ""
 if HTTP=403 bash "$here/pull/portable-office-pull-deploy.sh" check >> "$WORK/log" 2>&1; then echo "FAIL  check passed without permission"; failures=$((failures + 1)); else echo "ok    check: fails without permission"; fi
+# The journal filter, on its own: printable, one line, nothing that looks like a secret.
+eval "$(sed -n '/^clean() {/,/^}/p' "$here/pull/portable-office-pull-deploy.sh")"
+got=$(printf '\n\033[31mrefused ghs_AAA.b-c eyJhbG.x.y github_pat_1 %s end\nsecond line\n' "$(printf 'k%.0s' {1..80})" | clean)
+if [ "$got" = " [31mrefused [hidden] [hidden] [hidden] [hidden] end" ]; then echo "ok    messages are cleaned before logging"; else echo "FAIL  clean: [$got]"; failures=$((failures + 1)); fi
 if grep -q secret_token "$WORK/log"; then echo "FAIL  the token is in the log"; failures=$((failures + 1)); else echo "ok    the token is never logged"; fi
 github 109 1 "$B"; DOWN=1 script; expect "GitHub unreachable: nothing done" ""
 echo '<html>' > "$WORK/runs"; script;    expect "an unreadable answer: nothing done" ""

@@ -55,123 +55,105 @@ Required:
 - The release-based deploy is active, with a deploy script that knows `--commit`. The older in-place script does
   not, and it builds inside the live site.
 
+## The credential
+
+The owner chose a separate read-only GitHub App (25 Dec 2026): it does not depend on the shared account's password or
+tokens, and its tokens last one hour. Creating, installing and verifying it is described in `SERVER-APP-RUNBOOK.md`,
+next to the helper `gh-app-credential.mjs` in `private-merchant-evidence/release-controls-2026-12-24/github-app-credential/`
+on the owner's computer. Both stay outside this repository.
+
+- The App's key stays root-only on disk (root:root, 600). Never make it readable by `deploy`: it does not expire. systemd
+  hands it to the unit, and the poller finds it there by the name `github-app-key`.
+- Everything the helper loads must belong to root and not be writable by `deploy`: the interpreter, the script and every
+  folder above them. The helper is one file that uses only Node's built-in modules, because Node would otherwise load a
+  `node_modules` from any folder above it. The poller checks this on every run. By hand: `namei -l <path>`.
+- The token is never logged. When the helper fails, the journal shows the first line of its reason, with anything that
+  looks like a secret hidden.
+- The settings file holds no secret, but it decides what the poller runs: root-owned, never writable by `deploy`. Do not
+  add `--key` or `--cache-dir` to `TOKEN_COMMAND`: the poller refuses paths that are not root's.
+- The Apps that sessions use for pushing can write. Never configure one of them here.
+- Reading main and the check runs works without further permissions because the repository is public. If it is ever made
+  private, deploys stop until the credential also gets Contents and Checks read; `check` shows this.
+
+**Not selected: a fine-grained token** of the owning account with the same read permissions. It is a fallback only if
+GitHub refuses the App in the installation window, and only after that has been reported to the owner. The poller can
+read one from a file (`TOKEN_FILE`), but the unit is not set up for it.
+
 ## Install (root, once)
 
-The owner chooses one of two credentials with those same permissions:
-
-- **A separate read-only GitHub App** (recommended): it does not depend on the shared account's password or tokens,
-  and its tokens last one hour. It needs a small command that prints such a token, set as `TOKEN_COMMAND` in a
-  systemd drop-in. The command is `gh-app-credential.mjs`, kept outside this repository; see "With a GitHub App".
-  - The key stays root-only on disk (root:root, 600). Never make it readable by `deploy`: an App key does not expire.
-    The unit gets it through its own `LoadCredential` line and reads it from systemd's credentials folder.
-  - Everything the command loads must belong to root and not be writable by `deploy`: the interpreter, the script and
-    every folder above them. The script is one file that uses only Node's built-in modules, because Node would
-    otherwise load a `node_modules` from any folder above it. The poller checks the interpreter, the script and their
-    folders on every run and refuses otherwise. Check by hand with `namei -l <path>`.
-  - What the command prints is used as the token and never logged, and neither are its error messages. The
-    journal says only that the command failed; run the `check` command to try again.
-- **A fine-grained token** of the account that owns the repository, 90 days. The steps below are for this one. It is
-  pasted at the hidden prompt and nowhere else: not in a chat, a file in git or a message.
-
 ```bash
+# 1. The helper, in the reviewed version only. Any difference stops here; a new version needs a new review.
+#    Its test file, for V1 of the runbook: 0b4e0c0c477bd09688c29609167ada17fbc05eb0bfdb6f629b3f911b4635e706
+echo '6184f32d40a1eda2758d1e4647ed288c3b47ac6566a59b4ee857bde7869a3209  gh-app-credential.mjs' | sha256sum --check \
+  && install -d -o root -g root -m 755 /usr/local/lib/portable-office-pull-deploy \
+  && install -o root -g root -m 644 gh-app-credential.mjs /usr/local/lib/portable-office-pull-deploy/
+
+# 2. The App's key (copied to the server as app-key.pem) and the settings. Use the path that `command -v node` prints.
+install -o root -g root -m 600 app-key.pem /etc/portable-office-pull-deploy.app-key.pem && shred -u app-key.pem
+cat > /etc/portable-office-pull-deploy.env <<'EOF_ENV'
+GH_APP_ID=<app id>
+GH_APP_INSTALLATION_ID=<installation id>
+GH_APP_PROFILE=server-read
+GH_APP_CACHE_DIR=/var/lib/portable-office-pull-deploy/token-cache
+TOKEN_COMMAND="/usr/bin/node /usr/local/lib/portable-office-pull-deploy/gh-app-credential.mjs token"
+EOF_ENV
+chown root:root /etc/portable-office-pull-deploy.env && chmod 644 /etc/portable-office-pull-deploy.env
+
+# 3. The deploy script with --commit. The upgrade pinned the build clone to one commit; point it back at GitHub.
 cp -a /usr/local/bin/deploy-portable-office /root/deploy-portable-office.before-pull      # for the rollback
-install -m 750 deploy-portable-office.sh /usr/local/bin/deploy-portable-office           # the version with --commit
-# The server upgrade pins the build clone to one commit; point it back at GitHub:
+install -o root -g root -m 750 deploy-portable-office.sh /usr/local/bin/deploy-portable-office
 git -C /srv/apps/portableofficecabin.com/repo remote set-url origin https://github.com/portableofficecabin-lang/Portable-Office.git
-( umask 077; read -rsp 'Token: ' t; printf '%s' "$t" > /etc/portable-office-pull-deploy.token )
-install -m 755 portable-office-pull-deploy.sh /usr/local/bin/portable-office-pull-deploy
-install -m 644 portable-office-pull-deploy.service portable-office-pull-deploy.timer /etc/systemd/system/
-touch /etc/portable-office-pull-deploy.paused          # installed, but paused
+
+# 4. The poller, installed but paused.
+touch /etc/portable-office-pull-deploy.paused
+install -o root -g root -m 755 portable-office-pull-deploy.sh /usr/local/bin/portable-office-pull-deploy
+install -o root -g root -m 644 portable-office-pull-deploy.service portable-office-pull-deploy.timer /etc/systemd/system/
 systemctl daemon-reload && systemctl enable --now portable-office-pull-deploy.timer
 ```
 
-The upgrade's pinned copy (`/root/po-pinned-*.git`) is no longer used after that. Until this step the
-server builds nothing but the commit it was pinned to. Remove the copy only with the owner's approval, after the
-first pull deploy has succeeded.
+The upgrade's pinned copy (`/root/po-pinned-*.git`) is no longer used after that. Until this step the server builds
+nothing but the commit it was pinned to. Remove the copy only with the owner's approval, after the first pull deploy has
+succeeded.
 
-Then merge the workflow change, and remove the pause file while no deploy run is in progress. The first
-run only records a run already in progress and does not act on it.
+## Verify, then switch on
 
-## Check
+Open a shell as `deploy` with exactly what the unit gets:
+
+```bash
+systemd-run --pty --uid=deploy -p LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem \
+  -p EnvironmentFile=/etc/portable-office-pull-deploy.env -p StateDirectory=portable-office-pull-deploy bash
+export GH_APP_KEY_FILE=$CREDENTIALS_DIRECTORY/github-app-key
+```
+
+In that shell:
+
+1. The runbook's steps V1 to V6. The helper's `check` must report Actions, Environments and Metadata read, for this
+   repository only. Anything more means stop. Never print a token.
+2. `/usr/local/bin/portable-office-pull-deploy check` reads everything a deploy needs and deploys nothing. It must end
+   with "OK".
+
+Then merge the workflow change, and remove the pause file while no deploy run is in progress. The first run only records
+a run already in progress and does not act on it. After that:
 
 - `systemctl list-timers portable-office-pull-deploy.timer` shows the next run.
 - `journalctl -u portable-office-pull-deploy` shows each approved run and what was done with it.
 - The first approved run ends green, and `/api/build-info` names its commit.
 
-Before removing the pause file, test the credential. This reads everything a deploy needs and deploys nothing:
+## Rotate the App's key
 
-```bash
-systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-token:/etc/portable-office-pull-deploy.token \
-  /usr/local/bin/portable-office-pull-deploy check
-```
+| Key created | Replace before | Done |
+|---|---|---|
+| (installation day) | (created + 80 days) | |
 
-### With a GitHub App
+1. Generate a second key on the App's page and install it as in step 2 above. No restart is needed.
+2. Run both checks again, then delete the old key on GitHub and write the dates here.
 
-The helper is not in this repository and needs its own review before the first installation. The copy to install is
-`private-merchant-evidence/release-controls-2026-12-24/github-app-credential/gh-app-credential.mjs` on the owner's
-computer. Its SHA-256 is written here once that review is complete; until then the command below stops. Copy exactly
-that file to the server and check it before installing; a different sum also means stop:
+The helper keeps the one-hour token in `token-cache` (folder 700, file 600), never the key. The poller drops that token
+as soon as GitHub refuses it, so a repaired credential works again within a few minutes.
 
-```bash
-echo '<SHA-256 of the reviewed version>  gh-app-credential.mjs' | sha256sum --check \
-  && install -d -o root -g root -m 755 /usr/local/lib/portable-office-pull-deploy \
-  && install -o root -g root -m 644 gh-app-credential.mjs /usr/local/lib/portable-office-pull-deploy/
-```
-
-Instead of the `read` line: put the App's key in `/etc/portable-office-pull-deploy.app-key.pem` (root, mode 600), then create
-`/etc/systemd/system/portable-office-pull-deploy.service.d/github-app.conf`:
-
-```ini
-[Service]
-# The empty line drops the token file of the main unit. The poller finds the key by the name github-app-key.
-LoadCredential=
-LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem
-Environment=GH_APP_ID=<app id> GH_APP_INSTALLATION_ID=<installation id> GH_APP_PROFILE=server-read
-Environment=GH_APP_CACHE_DIR=/var/lib/portable-office-pull-deploy/token-cache
-Environment="TOKEN_COMMAND=/usr/bin/node /usr/local/lib/portable-office-pull-deploy/gh-app-credential.mjs token"
-```
-
-Run `systemctl daemon-reload` and `systemctl show portable-office-pull-deploy.service -p Environment -p LoadCredential`
-to see that it took effect. Use the path that `command -v node` prints. Before relying on it, run the helper's own
-tests once on the server as `deploy`. `systemctl --version` must show 247 or newer, which `LoadCredential` needs. The `check` command does not read the drop-in, so it needs the settings itself:
-
-```bash
-systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem \
-  bash -c 'GH_APP_ID=<app id> GH_APP_INSTALLATION_ID=<installation id> GH_APP_PROFILE=server-read \
-    TOKEN_COMMAND="/usr/bin/node /usr/local/lib/portable-office-pull-deploy/gh-app-credential.mjs token" \
-    /usr/local/bin/portable-office-pull-deploy check'
-```
-
-Then prove that the App itself cannot write. The same command with the helper's own check in place of the last two
-lines, `/usr/bin/node .../gh-app-credential.mjs check` with `GH_APP_KEY_FILE=$CREDENTIALS_DIRECTORY/github-app-key`,
-must report Actions, Environments and Metadata read, for this repository only. Anything more means stop.
-
-- All settings go through the environment, as above. Do not add `--key` or `--cache-dir` to `TOKEN_COMMAND`: the
-  poller refuses paths that are not root's.
-- The Apps that sessions use for pushing can write. Never configure one of them here.
-- Reading main and the check runs works without further permissions because the repository is public. If it is ever
-  made private, deploys stop until the credential also gets Contents and Checks read; `check` shows this.
-
-The helper keeps the one-hour token in `token-cache` (folder 700, file 600). It never writes the App's key or its
-signed request there. It replaces a token that cannot be read, belongs to another App or has less than 5 minutes
-left. After changing or revoking the App's key, delete that folder; otherwise the old token stays in use until it
-expires.
-
-## Renew the credential
-
-| | |
-|---|---|
-| Created on | (fill in at installation) |
-| Replace before | (created + 80 days; it stops working after 90) |
-
-1. Create the new one with the same name and permissions.
-2. Run the `read` line above again, then the `check` command. No restart is needed.
-3. Delete the old one on GitHub and write the new dates here.
-
-If it expires or is revoked, or GitHub limits or cannot be reached, no new deploy starts and the running site is
-not affected. The reason is in `journalctl -u portable-office-pull-deploy`. A run that waited longer than 15
-minutes is refused: fix the credential, then start a new run. Revoking all tokens of the shared account also stops
-a fine-grained token.
+If the App is suspended, removed or widened, or GitHub limits or cannot be reached, no new deploy starts and the running
+site is not affected. The reason is in `journalctl -u portable-office-pull-deploy`. A run that waited longer than 15
+minutes is refused: repair the credential, then start a new run.
 
 ## Pause and roll back
 
@@ -179,9 +161,10 @@ a fine-grained token.
   stops new deploys, not one that is already running: before maintenance, also check that
   `systemctl is-active portable-office-pull-deploy.service` prints `inactive`.
 - Remove: `systemctl disable --now portable-office-pull-deploy.timer`, copy
-  `/root/deploy-portable-office.before-pull` back to `/usr/local/bin/deploy-portable-office`, revoke the token on
-  GitHub, then revert the workflow change. Deploys go over SSH again, as long as the key is still in GitHub. The build clone keeps
-  GitHub as its origin, which the SSH deploy needs too. The site itself is not touched by either step.
+  `/root/deploy-portable-office.before-pull` back to `/usr/local/bin/deploy-portable-office`, uninstall the App on
+  GitHub, then revert the workflow change. Deploys go over SSH
+  again, as long as the key is still in GitHub. The build clone keeps GitHub as its origin, which the SSH deploy
+  needs too. The site itself is not touched by either step.
 
 ## Limits
 

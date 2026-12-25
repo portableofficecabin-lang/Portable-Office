@@ -34,10 +34,10 @@ umask 077
 
 REPO=portableofficecabin-lang/Portable-Office
 API=${API:-https://api.github.com/repos/$REPO}
-# systemd hands the token over from a root-only file (LoadCredential).
-TOKEN_FILE=${TOKEN_FILE:-${CREDENTIALS_DIRECTORY:-/nonexistent}/github-token}
-# Alternative to the file: a command that prints a short-lived read-only token (GitHub App).
+# Where the read-only token comes from: a command that prints a short-lived one (GitHub App, the normal way) or,
+# without a command, a file. systemd hands over the App's key or the file (LoadCredential).
 TOKEN_COMMAND=${TOKEN_COMMAND:-}
+TOKEN_FILE=${TOKEN_FILE:-${CREDENTIALS_DIRECTORY:-/nonexistent}/github-token}
 ROOT_UID=${ROOT_UID:-0}
 # The App's key as systemd hands it over; gh-app-credential.mjs reads this variable.
 if [ -z "${GH_APP_KEY_FILE:-}" ] && [ -f "${CREDENTIALS_DIRECTORY:-/nonexistent}/github-app-key" ]; then
@@ -51,21 +51,29 @@ RETRY_AT=$STATE_DIR/retry-at
 
 log() { printf '%s  %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
 quit() { log "$1; nothing done, will ask again"; exit 0; }
+# One short line of somebody else's message, safe for the journal: printable, and nothing that looks like a secret.
+clean() {
+  LC_ALL=C tr -c '[:print:]\n' ' ' | sed -E 's/(gh[a-z]_|github_pat_|eyJ)[A-Za-z0-9._-]*/[hidden]/g; s/-----.*/[hidden]/; s/[A-Za-z0-9+\/=_-]{60,}/[hidden]/g' \
+    | awk 'NF && !seen { print substr($0, 1, 200); seen = 1 }'
+}
 # Reads one GitHub address. Prints the answer, or says on stderr (the journal) why there is none.
 # The token travels through a pipe: never on a command line that `ps` could show, never in the log.
 api() {
-  local answer http why
+  local answer http why said
   answer=$(printf 'Authorization: Bearer %s\n' "$token" | curl -sS --max-time 30 -w '\n%{http_code}' -H @- "$API/$1") || answer=$'\n000'
   http=${answer##*$'\n'}
   case "$http" in
     200) printf '%s\n' "${answer%$'\n'*}"; return 0 ;;
-    401) why="the credential is expired or revoked; replace it (deploy/pull/README.md)" ;;
+    401) why="the credential is expired or revoked; replace it (deploy/pull/README.md)"
+      # A revoked token must not stay in use until it expires: the next run asks for a new one.
+      [ -z "${GH_APP_CACHE_DIR:-}" ] || rm -f -- "$GH_APP_CACHE_DIR/token.json" ;;
     403 | 429) why="rate limit, or the credential lacks a permission; next try in 5 minutes"
       echo "$(($(date +%s) + 300))" > "$RETRY_AT" ;;
     000) why="no connection" ;;
     *) why="unexpected answer" ;;
   esac
-  log "GitHub answered $http for ${1%%\?*}: $why" >&2
+  said=$(sed -nE 's/.*"message": *"([^"]*)".*/\1/p' <<<"${answer%$'\n'*}" | clean)
+  log "GitHub answered $http for ${1%%\?*}: $why${said:+ (GitHub says: $said)}" >&2
   return 1
 }
 # True if the path and every folder above it belong to root and this user cannot change them, for the path as
@@ -83,15 +91,19 @@ only_roots() {
 }
 # Sets token, or problem. Checked on every run, because ownership can change long after the installation.
 read_token() {
-  local command word
+  local command word errors rc=0
   token=""; problem="none found"
   if [ -n "$TOKEN_COMMAND" ]; then
     read -r -a command <<<"$TOKEN_COMMAND"
     problem="the token command or a folder above it is not root's"
     [[ "${command[0]}" = /* ]] || return 1
     for word in "${command[@]}"; do [[ "$word" != /* ]] || only_roots "$word" || return 1; done
-    problem="the token command failed"
-    token=$(timeout 60 "${command[@]}" 2>/dev/null </dev/null) || { token=""; return 1; }
+    errors=$(mktemp)
+    token=$(timeout 60 "${command[@]}" 2>"$errors" </dev/null) || rc=$?
+    problem="the token command failed: $(clean < "$errors")"
+    [ "$rc" != 124 ] || problem="the token command gave no answer within 60 s"
+    rm -f -- "$errors"
+    [ "$rc" = 0 ] || { token=""; return 1; }
   else
     token=$(cat "$TOKEN_FILE" 2>/dev/null) || { token=""; return 1; }
   fi
