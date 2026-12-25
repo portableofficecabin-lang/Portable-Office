@@ -1673,6 +1673,9 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
      * fed) and must stay byte-identical to productSEO "86".title: the owner's H1 with the freezer bay and the
      * seating, within the 65 characters the site inventory allows, with no brand suffix. h1Title is the
      * owner's H1, word for word. */
+    // Merchant readiness (owner, 2026-12-25): "a dispatch timeline of 7–10 working days, Monday to Saturday, subject
+    // to confirmed manufacturing capability" (the site's DELIVERY). It stays enquiry-only "until payment, freight,
+    // image and other Merchant eligibility requirements are satisfied", so this record is not changed yet.
     id: "86", sku: "POC-ICP-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
     h1Title: "Portable Ice Cream Parlour – 20 × 10 ft",
     feedTitle: "Portable Ice Cream Parlour – 20 × 10 ft | Freezer Bay & Seating",

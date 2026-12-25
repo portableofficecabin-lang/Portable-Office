@@ -400,7 +400,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       { label: "Internal Clear Height", value: "8 ft 6 in" },
       { label: "Structural Frame", value: "Mild steel, primed and painted" },
       { label: "Wall Insulation", value: "50 mm sandwich panels" },
-      { label: "Roofing", value: "50 mm insulated panels with a charcoal grey profiled steel finish" },
+      { label: "Roofing", value: "50 mm insulated roofing panels with a charcoal-grey pre-painted profiled steel outer sheet" },
       { label: "Glass Frontage", value: "10 mm toughened glass" },
       { label: "Entrance", value: "Glass door with closer" },
       { label: "Security", value: "Lockable rolling shutter" },
@@ -505,8 +505,8 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       "50 mm insulated sandwich panels.",
       "Pre-painted steel finish on both sides.",
       "Weather-resistant exterior cladding.",
-      "Insulated roofing system.",
-      "Charcoal grey pre-painted profiled steel roof finish, as specified in the standard package.",
+      "50 mm insulated roofing panels.",
+      "Charcoal-grey pre-painted profiled steel outer sheet, as specified in the standard package.",
       "Internal clear height of 8 ft 6 in.",
     ]);
     expect(points("Exterior and Glass Frontage")).toEqual([
@@ -748,7 +748,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
     expect(triggers).toEqual([...ICE_CREAM_PARLOUR_FAQS.map((f) => f.q), ICE_CREAM_PARLOUR_GST_FAQ_QUESTION]);
   });
 
-  it("matches its views: charcoal grey profiled roof, two tables and four chairs, and the approved GST wording (owner, 25 Dec)", () => {
+  it("matches its views and the owner's approved roof: charcoal-grey profiled outer sheet, two tables and four chairs, approved GST wording (owner, 25 Dec)", () => {
     // Owner, 2026-12-25: "Match the roof finish with the reference images", "Ensure the furniture specification and
     // reference images are consistent" and "Remove the word \"proposed\" from the GST FAQ and use \"approved standard
     // package price\"". The views show a charcoal grey profiled steel roof, two tables and four chairs; the package
@@ -759,9 +759,12 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       expect(text).not.toMatch(/cool[- ]roof|white roof/i);
       expect(text).not.toMatch(/three tables|12 chairs|twelve chairs/i);
     }
-    expect(spec("Roofing")).toBe("50 mm insulated panels with a charcoal grey profiled steel finish");
+    expect(spec("Roofing")).toBe("50 mm insulated roofing panels with a charcoal-grey pre-painted profiled steel outer sheet");
     expect(spec("Seating Package")).toBe("Two tables and four chairs, subject to final layout");
-    expect(html).toContain("Charcoal grey pre-painted profiled steel roof finish, as specified in the standard package.");
+    // The owner's approved standard roof specification (2026-12-25): "50 mm insulated roofing panels.
+    // Charcoal-grey pre-painted profiled steel outer sheet. No separate white cool-roof coating."
+    expect(html).toContain("50 mm insulated roofing panels.");
+    expect(html).toContain("Charcoal-grey pre-painted profiled steel outer sheet, as specified in the standard package.");
     expect(html.match(/[Tt]wo tables and four chairs/g)).toHaveLength(4);
     expect(html).toContain("Yes. The approved standard package price of ₹4,27,160 includes 18% GST.");
     expect(html).not.toMatch(/proposed standard package price/i);

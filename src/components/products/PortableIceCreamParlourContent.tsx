@@ -26,8 +26,9 @@ import { formatINR, GST_PERCENT_LABEL, gstAmount } from "@/lib/pricing/gst";
  * auto-updater accepts (scripts/ci/page-branch-rules.mjs DETAIL_SERVER_LINES). ENQUIRY-ONLY: nothing here
  * charges a price or makes the parlour purchasable. src/data/portableIceCreamParlour.test.ts guards it.
  *
- * OWNER'S CORRECTIONS, 2026-12-25 (release approval). The roof finish matches the views: charcoal grey
- * pre-painted profiled steel instead of the copy's "White cool-roof coating". The furniture matches them too:
+ * OWNER'S CORRECTIONS, 2026-12-25 (release approval). The roof matches the views and the owner's approved
+ * standard roof specification: "50 mm insulated roofing panels. Charcoal-grey pre-painted profiled steel
+ * outer sheet. No separate white cool-roof coating." It replaces the copy's "White cool-roof coating". The furniture matches them too:
  * two tables and four chairs instead of three tables and 12 chairs, which the unchanged package price already
  * covered. The GST answer says "approved standard package price" instead of "proposed". The manufacturing
  * step keeps its quotation-based wording (2026-12-24).
@@ -75,8 +76,8 @@ const CONSTRUCTION: readonly { heading: string; points: readonly string[] }[] = 
       "50 mm insulated sandwich panels.",
       "Pre-painted steel finish on both sides.",
       "Weather-resistant exterior cladding.",
-      "Insulated roofing system.",
-      "Charcoal grey pre-painted profiled steel roof finish, as specified in the standard package.",
+      "50 mm insulated roofing panels.",
+      "Charcoal-grey pre-painted profiled steel outer sheet, as specified in the standard package.",
       "Internal clear height of 8 ft 6 in.",
     ],
   },

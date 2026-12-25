@@ -4720,7 +4720,7 @@ export const products: Product[] = [
       { label: "Internal Clear Height", value: "8 ft 6 in" },
       { label: "Structural Frame", value: "Mild steel, primed and painted" },
       { label: "Wall Insulation", value: "50 mm sandwich panels" },
-      { label: "Roofing", value: "50 mm insulated panels with a charcoal grey profiled steel finish" },
+      { label: "Roofing", value: "50 mm insulated roofing panels with a charcoal-grey pre-painted profiled steel outer sheet" },
       { label: "Glass Frontage", value: "10 mm toughened glass" },
       { label: "Entrance", value: "Glass door with closer" },
       { label: "Security", value: "Lockable rolling shutter" },
