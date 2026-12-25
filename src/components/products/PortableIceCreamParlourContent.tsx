@@ -25,6 +25,12 @@ import { formatINR, GST_PERCENT_LABEL, gstAmount } from "@/lib/pricing/gst";
  * figure. The page renders the component with no props, the one render-line form the page-branch
  * auto-updater accepts (scripts/ci/page-branch-rules.mjs DETAIL_SERVER_LINES). ENQUIRY-ONLY: nothing here
  * charges a price or makes the parlour purchasable. src/data/portableIceCreamParlour.test.ts guards it.
+ *
+ * OWNER'S CORRECTIONS, 2026-12-25 (release approval). The roof finish matches the views: charcoal grey
+ * pre-painted profiled steel instead of the copy's "White cool-roof coating". The furniture matches them too:
+ * two tables and four chairs instead of three tables and 12 chairs, which the unchanged package price already
+ * covered. The GST answer says "approved standard package price" instead of "proposed". The manufacturing
+ * step keeps its quotation-based wording (2026-12-24).
  */
 const ID = "86";
 const SKU = "POC-ICP-2010";
@@ -46,7 +52,7 @@ const INTERIOR_LAYOUT: readonly { area: string; configuration: string }[] = [
   { area: "Washing station", configuration: "Two-basin stainless steel sink" },
   { area: "Hand-wash station", configuration: "Separate basin" },
   { area: "Customer seating area", configuration: "Proposed 10 × 10 ft" },
-  { area: "Furniture package", configuration: "Three tables and 12 chairs, subject to approved layout" },
+  { area: "Furniture package", configuration: "Two tables and four chairs, subject to approved layout" },
   { area: "Storage", configuration: "Cup, cone and dry-stock shelves and cupboard" },
   { area: "Menu-board rail", configuration: "8 ft with concealed power point" },
 ];
@@ -70,7 +76,7 @@ const CONSTRUCTION: readonly { heading: string; points: readonly string[] }[] = 
       "Pre-painted steel finish on both sides.",
       "Weather-resistant exterior cladding.",
       "Insulated roofing system.",
-      "White cool-roof coating as specified in the standard package.",
+      "Charcoal grey pre-painted profiled steel roof finish, as specified in the standard package.",
       "Internal clear height of 8 ft 6 in.",
     ],
   },
@@ -180,7 +186,7 @@ const CONSTRUCTION: readonly { heading: string; points: readonly string[] }[] = 
     heading: "Customer Seating",
     points: [
       "Dedicated indoor dining area.",
-      "Three tables and 12 chairs in the proposed furniture package.",
+      "Two tables and four chairs in the proposed furniture package.",
       "Final furniture placement subject to approved circulation and equipment layout.",
       "Sliding-glass window provision as per final design.",
       "Neutral interior wall finishes.",
@@ -210,7 +216,7 @@ const INCLUDED: readonly string[] = [
   "Storage shelves and cupboard.",
   "Menu-board mounting rail.",
   "Anti-skid tiled flooring.",
-  "Three tables and 12 chairs, subject to layout approval.",
+  "Two tables and four chairs, subject to layout approval.",
   "Internal electrical wiring and lighting.",
   "Internal plumbing and drainage.",
   "Provision for two split AC units.",
@@ -337,7 +343,7 @@ const FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "Is customer seating included?",
-    a: "The proposed package includes three tables and 12 chairs, subject to the final approved interior layout.",
+    a: "The proposed package includes two tables and four chairs, subject to the final approved interior layout.",
   },
   {
     q: "Does the flooring accommodate melted ice cream and spills?",
@@ -352,7 +358,7 @@ const FAQS: readonly { q: string; a: string }[] = [
 /** The copy's last FAQ: its question as written, and its answer with the record's GST-inclusive price. */
 const GST_FAQ_QUESTION = "Is the price inclusive of GST?";
 const gstFaqAnswer = (price: QuoteOnlyPackagePrice): string =>
-  `Yes. The proposed standard package price of ${packagePriceInclGst(price)} includes ${GST_PERCENT_LABEL} GST.`;
+  `Yes. The approved standard package price of ${packagePriceInclGst(price)} includes ${GST_PERCENT_LABEL} GST.`;
 
 const HEADING = "text-2xl sm:text-3xl font-display font-bold text-foreground mb-6";
 const SUBHEADING = "font-display text-lg font-semibold text-foreground mb-3";

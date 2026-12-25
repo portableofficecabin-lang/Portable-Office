@@ -28,6 +28,10 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * unloading are confirmed in the written quotation. The brief covers the card only, so its row in the
  * category comparison table (categoryLandings.ts) still says "Price on request".
  *
+ * Owner, 2026-12-25 (release approval of the Portable Ice Cream Parlour, 20 × 10 ft, id 86): "Display
+ * ₹4,27,160 inclusive of GST on the product page and applicable catalogue cards". Its card shows the figure
+ * its price box shows, "Incl. GST · ex-works", as the price box's ex-works price basis says.
+ *
  * Keyed by SKU, the stable commerce identity. Adding a SKU here needs the owner's approval.
  */
 interface EnquiryCardPriceEntry {
@@ -53,6 +57,8 @@ const ENQUIRY_CARD_PRICE_SKUS: ReadonlyMap<string, EnquiryCardPriceEntry> = new 
   ["POC-PFSR-2012", { unit: " per unit", note: ENQUIRY_CARD_PRICE_NOTE, inCategoryTable: true }],
   // Used 20 ft Shipping Container, As-Is Grade (id 29): the card only
   ["POC-SC-KRMG", { unit: "", note: "Incl. GST", inCategoryTable: false }],
+  // Portable Ice Cream Parlour, 20 × 10 ft (id 86)
+  ["POC-ICP-2010", { unit: "", note: ENQUIRY_CARD_PRICE_NOTE, inCategoryTable: true }],
 ]);
 
 /** The figure and entry of a listing on the list above, while it is not purchasable. */

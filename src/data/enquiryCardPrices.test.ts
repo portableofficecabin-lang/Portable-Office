@@ -38,9 +38,12 @@ const HOUSES: Record<string, { sku: string; price: string; unit: string }> = {
 /** Used 20 ft Shipping Container, As-Is Grade: the figure of its price box, and the line under it. */
 const CONTAINER = { id: "29", sku: "POC-SC-KRMG", price: "₹1,65,200", note: "Incl. GST" } as const;
 
+/** Portable Ice Cream Parlour, 20 × 10 ft (owner, 2026-12-25): the figure of its price box. */
+const ICE_CREAM = { id: "86", sku: "POC-ICP-2010", price: "₹4,27,160" } as const;
+
 describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the used As-Is container", () => {
   it("covers exactly the four homes and the container the owner chose", () => {
-    expect(skusWithEnquiryCardPrice().sort()).toEqual([...Object.values(HOUSES).map((h) => h.sku), CONTAINER.sku].sort());
+    expect(skusWithEnquiryCardPrice().sort()).toEqual([...Object.values(HOUSES).map((h) => h.sku), CONTAINER.sku, ICE_CREAM.sku].sort());
     for (const id of Object.keys(HOUSES)) {
       expect({ id, category: products.find((p) => p.id === id)?.categorySlug }).toEqual({ id, category: "prefab-homes" });
     }
@@ -57,6 +60,24 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the u
     expect(categoryTableEnquiryPrice(CONTAINER.id)).toBeUndefined();
     const row = categoryModels("cargo-storage-shipping-containers", products).find((m) => m.id === CONTAINER.id)!;
     expect({ priceLabel: row.priceLabel, enquiryPriceLabel: row.enquiryPriceLabel }).toEqual({ priceLabel: undefined, enquiryPriceLabel: undefined });
+  });
+
+  it("shows ₹4,27,160 'Incl. GST · ex-works' on the Ice Cream Parlour's card, the figure its price box shows", async () => {
+    expect(getCommerce(ICE_CREAM.id)?.sku).toBe(ICE_CREAM.sku);
+    const pagePrice = quoteOnlyPackagePrice(ICE_CREAM.sku, isPurchasable(ICE_CREAM.id))!;
+    expect(packagePriceInclGst(pagePrice)).toBe(ICE_CREAM.price);
+    expect(enquiryCardPrice(ICE_CREAM.id)).toBe(ICE_CREAM.price);
+    expect(enquiryCardPriceNote(ICE_CREAM.id)).toBe(ENQUIRY_CARD_PRICE_NOTE);
+    // Display only: still enquiry-only, not purchasable, not in the Merchant feed.
+    const xml = await merchantFeedGET().text();
+    const c = getCommerce(ICE_CREAM.id)!;
+    expect({ purchasable: isPurchasable(ICE_CREAM.id), priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({
+      purchasable: false,
+      priceConfirmed: false,
+      basePrice: 0,
+    });
+    expect(feedEligible().some((x) => x.id === ICE_CREAM.id || x.sku === ICE_CREAM.sku)).toBe(false);
+    expect(xml).not.toContain(ICE_CREAM.sku);
   });
 
   it("keeps the container enquiry-only: not purchasable, no feed item", async () => {
@@ -101,7 +122,7 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the u
 
   it("changes no other card: every other product keeps its online price or 'Contact us for pricing'", () => {
     for (const p of products) {
-      if (HOUSES[p.id] || p.id === CONTAINER.id) continue;
+      if (HOUSES[p.id] || p.id === CONTAINER.id || p.id === ICE_CREAM.id) continue;
       expect({ id: p.id, card: enquiryCardPrice(p.id) }).toEqual({ id: p.id, card: undefined });
       expect({ id: p.id, note: enquiryCardPriceNote(p.id) }).toEqual({ id: p.id, note: ENQUIRY_CARD_PRICE_NOTE });
     }

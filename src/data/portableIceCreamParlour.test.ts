@@ -400,7 +400,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       { label: "Internal Clear Height", value: "8 ft 6 in" },
       { label: "Structural Frame", value: "Mild steel, primed and painted" },
       { label: "Wall Insulation", value: "50 mm sandwich panels" },
-      { label: "Roofing", value: "50 mm insulated panels with cool-roof coating" },
+      { label: "Roofing", value: "50 mm insulated panels with a charcoal grey profiled steel finish" },
       { label: "Glass Frontage", value: "10 mm toughened glass" },
       { label: "Entrance", value: "Glass door with closer" },
       { label: "Security", value: "Lockable rolling shutter" },
@@ -413,7 +413,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       { label: "Dip-Well Sink", value: "One with running-water tap" },
       { label: "Washing Sink", value: "Two-basin SS sink with drain-board" },
       { label: "Hand-Wash Basin", value: "One separate basin" },
-      { label: "Seating Package", value: "Three tables and 12 chairs, subject to final layout" },
+      { label: "Seating Package", value: "Two tables and four chairs, subject to final layout" },
       { label: "Flooring", value: "Anti-skid ceramic tiles" },
       { label: "Wet-Area Lining", value: "Stainless steel up to 4 ft" },
       { label: "Floor Drainage", value: "Floor trap and condensate channel" },
@@ -475,7 +475,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       { area: "Washing station", configuration: "Two-basin stainless steel sink" },
       { area: "Hand-wash station", configuration: "Separate basin" },
       { area: "Customer seating area", configuration: "Proposed 10 × 10 ft" },
-      { area: "Furniture package", configuration: "Three tables and 12 chairs, subject to approved layout" },
+      { area: "Furniture package", configuration: "Two tables and four chairs, subject to approved layout" },
       { area: "Storage", configuration: "Cup, cone and dry-stock shelves and cupboard" },
       { area: "Menu-board rail", configuration: "8 ft with concealed power point" },
     ]);
@@ -506,7 +506,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       "Pre-painted steel finish on both sides.",
       "Weather-resistant exterior cladding.",
       "Insulated roofing system.",
-      "White cool-roof coating as specified in the standard package.",
+      "Charcoal grey pre-painted profiled steel roof finish, as specified in the standard package.",
       "Internal clear height of 8 ft 6 in.",
     ]);
     expect(points("Exterior and Glass Frontage")).toEqual([
@@ -586,7 +586,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
     ]);
     expect(points("Customer Seating")).toEqual([
       "Dedicated indoor dining area.",
-      "Three tables and 12 chairs in the proposed furniture package.",
+      "Two tables and four chairs in the proposed furniture package.",
       "Final furniture placement subject to approved circulation and equipment layout.",
       "Sliding-glass window provision as per final design.",
       "Neutral interior wall finishes.",
@@ -612,7 +612,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       "Storage shelves and cupboard.",
       "Menu-board mounting rail.",
       "Anti-skid tiled flooring.",
-      "Three tables and 12 chairs, subject to layout approval.",
+      "Two tables and four chairs, subject to layout approval.",
       "Internal electrical wiring and lighting.",
       "Internal plumbing and drainage.",
       "Provision for two split AC units.",
@@ -729,7 +729,7 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
       },
       {
         q: "Is customer seating included?",
-        a: "The proposed package includes three tables and 12 chairs, subject to the final approved interior layout.",
+        a: "The proposed package includes two tables and four chairs, subject to the final approved interior layout.",
       },
       {
         q: "Does the flooring accommodate melted ice cream and spills?",
@@ -742,10 +742,31 @@ describe("Portable Ice Cream Parlour: the owner's copy", () => {
     ]);
     expect(ICE_CREAM_PARLOUR_GST_FAQ_QUESTION).toBe("Is the price inclusive of GST?");
     // The tenth answer: the copy's sentence with the price box's own figure and the site's one GST rate.
-    expect(ownSource).toContain("`Yes. The proposed standard package price of ${packagePriceInclGst(price)} includes ${GST_PERCENT_LABEL} GST.`");
+    expect(ownSource).toContain("`Yes. The approved standard package price of ${packagePriceInclGst(price)} includes ${GST_PERCENT_LABEL} GST.`");
     const html = render();
     const triggers = [...html.matchAll(/<button[^>]*>([^<]*)<svg/g)].map((m) => m[1]);
     expect(triggers).toEqual([...ICE_CREAM_PARLOUR_FAQS.map((f) => f.q), ICE_CREAM_PARLOUR_GST_FAQ_QUESTION]);
+  });
+
+  it("matches its views: charcoal grey profiled roof, two tables and four chairs, and the approved GST wording (owner, 25 Dec)", () => {
+    // Owner, 2026-12-25: "Match the roof finish with the reference images", "Ensure the furniture specification and
+    // reference images are consistent" and "Remove the word \"proposed\" from the GST FAQ and use \"approved standard
+    // package price\"". The views show a charcoal grey profiled steel roof, two tables and four chairs; the package
+    // price already covered three tables and 12 chairs, so the smaller set fits it unchanged.
+    const html = render();
+    const recordText = JSON.stringify(product);
+    for (const text of [html, recordText, ownSource]) {
+      expect(text).not.toMatch(/cool[- ]roof|white roof/i);
+      expect(text).not.toMatch(/three tables|12 chairs|twelve chairs/i);
+    }
+    expect(spec("Roofing")).toBe("50 mm insulated panels with a charcoal grey profiled steel finish");
+    expect(spec("Seating Package")).toBe("Two tables and four chairs, subject to final layout");
+    expect(html).toContain("Charcoal grey pre-painted profiled steel roof finish, as specified in the standard package.");
+    expect(html.match(/[Tt]wo tables and four chairs/g)).toHaveLength(4);
+    expect(html).toContain("Yes. The approved standard package price of ₹4,27,160 includes 18% GST.");
+    expect(html).not.toMatch(/proposed standard package price/i);
+    // The price itself is unchanged: ₹3,62,000 before GST, ₹4,27,160 with it.
+    expect(quoteOnlyPackagePrice(SKU, false)?.basePrice).toBe(362_000);
   });
 
   it("is rendered on this product's page only, in lines the page-branch auto-updater accepts", () => {
