@@ -169,6 +169,9 @@ jobs:
       - name: Merchant landing pages match the feed (price, availability, Add to Cart)
         if: ${{ !cancelled() }}
         run: node scripts/merchant-url-audit.mjs --base http://localhost:3000
+      - name: Every page, internal link and image answers; one title, H1, description and canonical each
+        if: ${{ !cancelled() }}
+        run: node scripts/ci/link-check.mjs --base http://localhost:3000
       - name: Layout and hydration in a real browser, 320 to 1440 px
         if: ${{ !cancelled() }}
         run: node scripts/ci/layout-check.mjs --base http://localhost:3000
