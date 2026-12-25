@@ -136,9 +136,9 @@ export const CONCEPT_VIEW_IMAGES: Readonly<Record<string, string>> = {
   "container-office-20x10-concept-roof.webp": "Owner's written confirmation of AI generation (2026-12-13); IPTC trainedAlgorithmicMedia in the file's XMP",
   // Portable ATM Cabin, 8 × 8 ft (id 80, POC-ATM-0808), supplied 2026-12-24: each website file keeps the VP8
   // picture data of the owner's dropped file, which pixel-matches a supplied original carrying signed OpenAI
-  // (ChatGPT, gpt-image) C2PA content credentials, digital source type trainedAlgorithmicMedia. Recorded as
-  // concept views on the owner's choice of 2026-12-25 ("Use the existing Concept view badge on AI-generated
-  // ATM Cabin renders"); the visible badge follows SHOW_IMAGE_LABELS like every other concept view.
+  // (ChatGPT, gpt-image) C2PA content credentials, digital source type trainedAlgorithmicMedia. Classified as
+  // concept views (internal classification and provenance only): no badge, label or overlay is shown on any
+  // image (owner's final image display policy, 2026-12-25, which supersedes the earlier badge choice).
   "portable-atm-cabin-front-corner.webp": "OpenAI C2PA content credentials on the supplied original (2026-12-24); IPTC trainedAlgorithmicMedia in the file's XMP",
   "portable-atm-cabin-front.webp": "OpenAI C2PA content credentials on the supplied original (2026-12-24); IPTC trainedAlgorithmicMedia in the file's XMP",
   "portable-atm-cabin-back.webp": "OpenAI C2PA content credentials on the supplied original (2026-12-24); IPTC trainedAlgorithmicMedia in the file's XMP",

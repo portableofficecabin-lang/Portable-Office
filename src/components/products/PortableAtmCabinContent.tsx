@@ -23,9 +23,9 @@ import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice 
  * sold online), so the two figures can never differ, and this file types no figure. The page renders the
  * component with no props, the one render-line form the page-branch auto-updater accepts
  * (scripts/ci/page-branch-rules.mjs DETAIL_SERVER_LINES). Nothing here charges a price or makes the ATM
- * cabin purchasable: the commerce record does (see SOLD ONLINE below), and the display-only record is gone
- * since it is sold online, so the line then reads fixedPriceText instead. src/data/portableAtmCabin.test.ts
- * guards it.
+ * cabin purchasable: the commerce record does (see SOLD ONLINE below), and quoteOnlyPackagePrice() returns no
+ * display-only record for a purchasable SKU, so the line then reads fixedPriceText instead.
+ * src/data/portableAtmCabin.test.ts (enquiry-only) and portableAtmCabinOnline.test.ts (sold online) guard it.
  *
  * SCOPE (owner's draft-PR instruction, 2026-12-24): the price box and "Price and Delivery" say that the ATM
  * machine, UPS equipment, CCTV cameras, the split AC unit and bank branding are not in the standard price;
@@ -38,8 +38,11 @@ import { packagePriceInclGst, quoteOnlyPackagePrice, type QuoteOnlyPackagePrice 
  * machine footprint, load distribution and anchoring), and only for the machine bay, never the whole cabin floor.
  * The layout's separate "Reinforced floor construction." point repeated it, so the owner had it removed (2026-12-24).
  *
- * SOLD ONLINE (owner's final approval, 2026-12-25, for this SKU only): when the commerce record makes the cabin
- * purchasable, the ONLINE_ lines below replace the quotation-only ones, so the page can never say "confirmed in
+ * SOLD ONLINE (owner's final approval, 2026-12-25, for this SKU only): a Merchant conversion candidate, so the
+ * commerce record makes the cabin purchasable only in an isolated test environment that passes every activation
+ * check (src/lib/commerce/conversionActivation.ts); everywhere else, production included, this renders the
+ * enquiry-only release, line for line. When purchasable, the ONLINE_ lines below replace the quotation-only ones,
+ * and the one-per-order sentence is added, so the page can never say "confirmed in
  * your written quotation" beside an Add to Cart button, nor offer online buying while it is enquiry-only. The
  * price line then reads the commerce record (fixedPriceText: the buy box, cart, checkout, Razorpay, JSON-LD and
  * feed figure); the dispatch window is the shared one the owner approved (7–10 working days, Monday to
@@ -312,7 +315,7 @@ export const PortableAtmCabinContent = ({ packagePrice = atmCabinPackagePrice() 
           {(online ? ONLINE_PRICE_AND_DELIVERY : PRICE_AND_DELIVERY).map((line) => (
             <p key={line}>{line}</p>
           ))}
-          {isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}
+          {online && isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}
         </div>
       </section>
 

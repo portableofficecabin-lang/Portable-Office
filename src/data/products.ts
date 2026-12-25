@@ -6,6 +6,7 @@ import labourColonyNew1 from "@/assets/products/labour-colony-new-1.webp";
 // runtime cycle — see the COMMERCE BRIDGE note in that file.
 import { getVariantById, variantAsProduct } from "@/data/productFamilies";
 import { DELIVERY_WORKING_DAYS, DISPATCH_WORKING_DAYS, TRANSIT_WORKING_DAYS } from "@/data/shippingZones";
+import { isConversionCandidateActive } from "@/lib/commerce/conversionActivation";
 
 /**
  * The "Door-to-Door Lead Time" spec value, derived from the confirmed windows in shippingZones.ts
@@ -4891,11 +4892,17 @@ export const products: Product[] = [
     /*
      * PORTABLE ATM CABIN, 8 × 8 ft (owner's page copy and images, 2026-12-24). A 64 sq ft prefabricated ATM
      * enclosure with a reinforced machine bay, a toughened glass front and entrance door, UPS cabinet space,
-     * CCTV wiring provisions, an illuminated signage band and a split AC provision. SOLD ONLINE, one cabin per
-     * order (owner's final approval, 2026-12-25; enquiry-only from launch): productCommerce.ts holds the ONE
-     * price (kind "product", priceConfirmed true), the figure of the buy box, cart, checkout, Razorpay order,
-     * JSON-LD Offer and Merchant feed; no price is stored here. Two or more cabins, or the cabin with other
-     * products, go to a quotation (singleUnitOffers.ts).
+     * CCTV wiring provisions, an illuminated signage band and a split AC provision. ENQUIRY-ONLY:
+     * productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no JSON-LD offer, no
+     * Merchant feed item). The copy's ONE GST-inclusive standard package price is page content only
+     * (quoteOnlyPackagePrices.ts); no price is stored here. The copy's "Request a Quote" and its "Site
+     * Preparation and Installation" steps (pricing, transportation and dispatch timelines confirmed in
+     * writing) are a quotation route, not an online sale.
+     * A MERCHANT CONVERSION CANDIDATE (owner's final approval, 2026-12-25; src/lib/commerce/conversionActivation.ts):
+     * only in an isolated test environment that passes every activation check is it SOLD ONLINE, one cabin per
+     * order (singleUnitOffers.ts), at productCommerce.ts's ONE price; there the short description and the
+     * door-hardware and shutter rows below read their sold-online wording. Everywhere else, production included,
+     * every line here is the enquiry-only release's.
      * The text is the owner's copy, word for word. Labels are in Title Case like every other page, and the
      * copy's "External size" row is labelled "External Dimensions", so the page's "Size:" line reads
      * 8 × 8 ft (ProductDetailServer sizeSpec). The three views (the front three-quarter view, the front and
@@ -4916,14 +4923,16 @@ export const products: Product[] = [
       "Its compact footprint makes it suitable for petrol pump forecourts, commercial properties, hospitals, colleges, factories and residential communities.\n\n" +
       "The cabin is supplied with the specified interior finishes and electrical fittings, ready for site placement and ATM equipment installation.",
     // Shown on related-product tiles on other pages too, so it carries no price.
-    shortDescription:
-      "An 8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front and entrance door, UPS cabinet space and split AC provision. One cabin per online order.",
+    shortDescription: isConversionCandidateActive("POC-ATM-0808")
+      ? "An 8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front and entrance door, UPS cabinet space and split AC provision. One cabin per online order."
+      : "An 8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front and entrance door, UPS cabinet space and split AC provision. Supplied on enquiry.",
     // The owner's construction and technical specifications, row for row and word for word. "External
     // Dimensions" is the copy's "External size": the page's "Size:" line shows the first row whose label
     // names dimensions, starts with size or names a floor area (ProductDetailServer sizeSpec). No price.
     // "Machine Bay Load Capacity" is the owner's confirmed wording (2026-12-24), for the reinforced machine bay only.
-    // Sold online (owner, 2026-12-25): door hardware and the shutter are confirmed with the specifications, before
-    // manufacturing (the dispatch window starts on that confirmation), no longer "in your written quotation".
+    // Sold online (the conversion candidate's test environment; owner, 2026-12-25): door hardware and the shutter
+    // are confirmed with the specifications, before manufacturing (the dispatch window starts on that
+    // confirmation), not "in your written quotation".
     specifications: [
       { label: "External Dimensions", value: "8 × 8 ft" },
       { label: "Floor Area", value: "64 sq ft" },
@@ -4933,7 +4942,12 @@ export const products: Product[] = [
       { label: "Wall Panels", value: "50 mm insulated sandwich panels" },
       { label: "Roof Panels", value: "50 mm insulated sandwich panels" },
       { label: "Front Elevation", value: "10 mm toughened glass" },
-      { label: "Entrance Door", value: "Toughened glass door; door hardware confirmed with the specifications, before manufacturing" },
+      {
+        label: "Entrance Door",
+        value: isConversionCandidateActive("POC-ATM-0808")
+          ? "Toughened glass door; door hardware confirmed with the specifications, before manufacturing"
+          : "Toughened glass door; door hardware confirmed in your written quotation",
+      },
       { label: "Door and Glass Frames", value: "Powder-coated aluminium" },
       { label: "Machine Bay", value: "Reinforced flooring with cable conduit and anchor provisions" },
       { label: "Machine Bay Load Capacity", value: "Reinforced floor section designed for a machine load of up to 1,200 kg, subject to the approved structural design, machine footprint, load distribution and anchoring requirements" },
@@ -4947,7 +4961,12 @@ export const products: Product[] = [
       { label: "CCTV", value: "2 camera wiring provisions" },
       { label: "Signage", value: "Illuminated front signage band" },
       { label: "AC Provision", value: "Bracket, drain sleeve and power point" },
-      { label: "Front Shutter", value: "If required, confirmed with the specifications, before manufacturing" },
+      {
+        label: "Front Shutter",
+        value: isConversionCandidateActive("POC-ATM-0808")
+          ? "If required, confirmed with the specifications, before manufacturing"
+          : "If required, confirmed in your written quotation",
+      },
       { label: "Estimated Cabin Weight", value: "Approximately 1.2 tonnes" },
       { label: "Transportation", value: "Proposed light commercial vehicle" },
     ],
@@ -4967,9 +4986,9 @@ export const products: Product[] = [
     // The owner's three views (2026-12-24): the front three-quarter view first (the card and share image),
     // then the front straight on and the back. Each served file is the owner's dropped picture with its VP8
     // data kept byte for byte, plus the IPTC AI source type: the supplied originals carry content credentials
-    // recording AI generation (provenance kept privately). Recorded as concept views (owner, 2026-12-25:
-    // the existing "Concept view" badge, which follows the site-wide SHOW_IMAGE_LABELS, off since 2026-12-15);
-    // each alt says "Concept view" and describes only what its view shows (productImageCaptions.ts). The views show an
+    // recording AI generation (provenance kept privately). Classified as concept views (CONCEPT_VIEW_IMAGES), with
+    // NO visible badge, label or overlay (owner's final image display policy, 2026-12-25; SHOW_IMAGE_LABELS stays
+    // false); each alt says "Concept view" and describes only what its view shows (productImageCaptions.ts). The views show an
     // ATM machine and signage lettering that the standard package does not include, so the gallery carries
     // one note of what is included (productGalleryNotes). The views are 4:3, the gallery's own frame.
     images: [

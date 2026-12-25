@@ -1,5 +1,6 @@
 import { DELIVERY_WORKING_DAYS } from "@/data/shippingZones";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { isConversionCandidateActive } from "@/lib/commerce/conversionActivation";
 
 /** Door-to-door window (dispatch + zone transit), the same 8–20 the Delivery chip shows. Was a hand-typed 7–21. */
 const DOOR_TO_DOOR = `${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} working days`;
@@ -38,6 +39,7 @@ const MAINTENANCE_WORKSHOP_PRICE = quoteOnlyPackagePrice("POC-PMW-4012", false);
 const TICKET_COUNTER_PRICE = quoteOnlyPackagePrice("POC-TCC-1008", false);
 
 /** The Portable ATM Cabin's display-only standard package price (id 80, enquiry-only), for its meta description below. */
+const ATM_CABIN_PRICE = quoteOnlyPackagePrice("POC-ATM-0808", false);
 
 /** The Portable First Aid Room Cabin's display-only base price (id 67, enquiry-only), for its meta description below. */
 const FIRST_AID_ROOM_PRICE = quoteOnlyPackagePrice("POC-FAR-2010", false);
@@ -773,12 +775,16 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (TICKET_COUNTER_PRICE ? ` ${packagePriceInclGst(TICKET_COUNTER_PRICE)} incl. GST.` : ""),
     keywords: "portable ticket counter cabin, ticket booth, billing counter cabin, parking ticket cabin, ticket counter cabin 10 x 8 ft, prefab ticket counter cabin, ticket counter cabin with service window, portable billing counter cabin",
   },
-  /* Portable ATM Cabin, 8 × 8 ft (id 80) — sold online, one cabin per order (owner's page copy, 2026-12-24;
-   * owner's final approval, 2026-12-25). `title` and `h1` are the owner's H1, word for word: it fits the 65
-   * characters the site inventory allows. The copy has no meta title, description or keywords, so the
-   * description is drawn from the copy's overview and features and, like the other cabins sold online one per
-   * order, states what the price leaves out and types no ₹ figure: the price is the buy box's, the JSON-LD
-   * Offer's and the feed's (productCommerce.ts). Every keyword names an ATM cabin,
+  /* Portable ATM Cabin, 8 × 8 ft (id 80) — enquiry-only (owner's page copy, 2026-12-24), and a Merchant
+   * conversion candidate (owner's final approval, 2026-12-25; src/lib/commerce/conversionActivation.ts).
+   * `title` and `h1` are the owner's H1, word for word: it fits the 65 characters the site inventory allows.
+   * The copy has no meta title, description or keywords, so the description is drawn from the copy's overview
+   * and features. Enquiry-only (everywhere but an isolated test environment that passes every activation
+   * check), its price is read from the same record as the price box (quoteOnlyPackagePrices.ts), so they can
+   * never differ, and the SKU is never fed and has no JSON-LD Offer. Sold online (that test environment only,
+   * until production activation), it states, like the other cabins sold online one per order, what the price
+   * leaves out and types no ₹ figure: the price is the buy box's, the JSON-LD Offer's and the feed's
+   * (productCommerce.ts). Every keyword names an ATM cabin,
    * a term no other product page targets, and none uses a term another page owns (the security, guard and
    * ticket counter cabins, the kiosk and shop cabins, the camera monitoring room and the broad portable
    * cabin terms; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to
@@ -786,8 +792,11 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "80": {
     title: "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
     h1: "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
-    description:
-      "8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front, UPS space and split AC provision. ATM machine and AC not included.",
+    description: isConversionCandidateActive("POC-ATM-0808")
+      ? "8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front, UPS space and split AC provision. ATM machine and AC not included."
+      : "8 × 8 ft portable ATM cabin with a reinforced machine bay, toughened glass front, UPS space and split AC provision." +
+        (ATM_CABIN_PRICE ? ` ${packagePriceInclGst(ATM_CABIN_PRICE)} incl. GST.` : "") +
+        " Request a quote.",
     keywords: "portable atm cabin, atm cabin, prefab atm cabin, atm cabin 8 x 8 ft, readymade atm cabin, atm room cabin, portable atm enclosure, atm cabin manufacturer india, atm cabin price, bank atm cabin",
   },
   /* Portable First Aid Room Cabin (id 67) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`

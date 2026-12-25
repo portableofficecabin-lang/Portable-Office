@@ -292,10 +292,9 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
   /*
    * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23), so no longer quote-only: the CCTV
    * Monitoring Room (POC-CMR-2010) and Resort Reception (POC-RRC-2010) cabins, and since the owner's brief of
-   * 2026-12-24 the Electrical Control Room (POC-ECR-2010), and since the owner's final approval of 2026-12-25
-   * the Portable ATM Cabin (POC-ATM-0808, one cabin per order). Their display-only base prices moved, unchanged,
-   * to productCommerce.ts basePrice (298000, 299000, 297000, 101000), the one figure the page, cart, checkout,
-   * Razorpay order, JSON-LD and feed now share. The entries are in git history should one return to enquiry-only.
+   * 2026-12-24 the Electrical Control Room (POC-ECR-2010). Their display-only base prices moved, unchanged, to
+   * productCommerce.ts basePrice (298000, 299000, 297000), the one figure the page, cart, checkout, Razorpay
+   * order, JSON-LD and feed now share. The entries are in git history should one return to enquiry-only.
    */
   /*
    * Portable Mobile Repair Shop Cabin (id 71). Owner's page copy, 2026-12-19: one 10 × 10 ft fitted phone
@@ -389,6 +388,25 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers:
       "The base price covers the fitted cabin ex-works from our Bangalore yard, including the counter, service window, night shutter and listed fittings. POS equipment, split AC and signage artwork are customer-supplied or quoted as options.",
     quotedSeparately: "Transport, placement and plinth work are quoted for your location.",
+  },
+  /*
+   * Portable ATM Cabin, 8 × 8 ft (id 80). Owner's page copy, 2026-12-24: one 8 × 8 ft prefabricated ATM
+   * enclosure with a reinforced machine bay, a toughened glass front and entrance door, UPS cabinet space,
+   * CCTV wiring provisions, an illuminated signage band and a split AC provision, enquiry-only with the
+   * copy's "Request a Quote" and never fed. The copy gives the price: "Standard package price: ₹1,19,180
+   * inclusive of GST." `label` is the copy's own words; `covers` is left out, because the copy's "Standard
+   * Package Includes" list is on the page; `quotedSeparately` is what the standard price leaves out (owner,
+   * 2026-12-24) followed by the copy's "Price and Delivery" transport sentence, word for word. Only the
+   * GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹1,19,180 including 18% GST exactly.
+   */
+  "POC-ATM-0808": {
+    label: "Standard package price",
+    basePrice: 101_000,
+    quotedSeparately:
+      "The standard package price does not include the ATM machine, UPS equipment, CCTV cameras, the split AC unit or bank branding. " +
+      "Transportation, unloading and placement charges are confirmed according to the delivery PIN code and site conditions.",
   },
   /*
    * Portable First Aid Room Cabin (id 67). Owner's page copy, 2026-12-19: one 20 × 10 ft fitted first aid

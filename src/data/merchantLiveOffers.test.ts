@@ -10,10 +10,11 @@ describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
     const xml = await merchantFeedGET().text();
     const fed = [...xml.matchAll(/<g:id>([^<]+)<\/g:id>/g)].map((m) => m[1]).sort();
     expect(MERCHANT_LIVE_SKUS.size).toBe(27);
-    // The Portable ATM Cabin (POC-ATM-0808) joins on the owner's final approval (2026-12-25), one cabin per order.
-    expect([...MERCHANT_BATCH_SKUS].sort()).toEqual(["POC-ATM-0808", "POC-CMR-2010", "POC-ECR-2010", "POC-RRC-2010"]);
+    // The Portable ATM Cabin (POC-ATM-0808) is a Merchant conversion candidate: never in the batch or the feed here
+    // (src/lib/commerce/conversionActivation.ts; portableAtmCabinOnline.test.ts covers its switched-on state).
+    expect([...MERCHANT_BATCH_SKUS].sort()).toEqual(["POC-CMR-2010", "POC-ECR-2010", "POC-RRC-2010"]);
     expect([...MERCHANT_BATCH_SKUS].filter((sku) => MERCHANT_LIVE_SKUS.has(sku))).toEqual([]);
-    expect(fed).toHaveLength(31);
+    expect(fed).toHaveLength(30);
     expect(fed).toEqual([...MERCHANT_LIVE_SKUS, ...MERCHANT_BATCH_SKUS].sort());
   });
 
@@ -46,8 +47,6 @@ describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
         "61 POC-RRC-2010",
         "64 POC-ECR-2010",
         "68 POC-CMR-2010",
-        // The Portable ATM Cabin, 8 × 8 ft (owner, 2026-12-25): orderable and fed, one cabin per order, not frozen.
-        "80 POC-ATM-0808",
       ].sort(),
     );
     for (const sku of MERCHANT_BATCH_SKUS) {

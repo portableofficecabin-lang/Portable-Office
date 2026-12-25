@@ -586,12 +586,12 @@ export const productImageAltText: Record<string, string> = {
   "portable-ticket-counter-cabin-back.webp":
     "Plain back wall of the ticket counter cabin in a green steel frame, standing on steel feet",
   // Portable ATM Cabin, 8 × 8 ft (id 80, POC-ATM-0808): the gallery, the front three-quarter view first, then
-  // the front and the back. Confirmed AI-generated images (CONCEPT_VIEW_IMAGES, productImageDisclosure.ts),
-  // recorded as concept views on the owner's choice (2026-12-25, Option A: the existing "Concept view"
-  // badge, no new label and no change to the site-wide image rules), so each alt says "Concept view" and
-  // names only what its view shows, never a photograph; the visible badge follows SHOW_IMAGE_LABELS. No
-  // CARD_IMAGE_DISCLOSURE entry. What the standard package leaves out of the views is said once, in the
-  // gallery note (productGalleryNotes), not in these alts.
+  // the front and the back. Confirmed AI-generated images, classified as concept views (CONCEPT_VIEW_IMAGES,
+  // productImageDisclosure.ts), so each alt says "Concept view" and names only what its view shows, never a
+  // photograph. No badge, label or overlay is shown on them (owner's final image display policy, 2026-12-25:
+  // no productImageLabels entry, SHOW_IMAGE_LABELS stays false) and they have no CARD_IMAGE_DISCLOSURE entry.
+  // What the standard package leaves out of the views is said once, in the gallery note (productGalleryNotes),
+  // not in these alts.
   "portable-atm-cabin-front-corner.webp":
     "Concept view of the 8 × 8 ft portable ATM cabin with a dark grey steel frame, white corrugated side walls, a toughened glass front and entrance door, and a blue signage band",
   "portable-atm-cabin-front.webp":
@@ -914,11 +914,8 @@ export const productImageLabels: Record<string, string> = {
   "used-20ft-shipping-container-as-is-concept-door-end.webp": CONCEPT_VIEW_LABEL,
   "used-20ft-shipping-container-as-is-concept-rear-wall.webp": CONCEPT_VIEW_LABEL,
   "used-20ft-shipping-container-as-is-concept-interior-doors-open.webp": CONCEPT_VIEW_LABEL,
-  // Portable ATM Cabin (id 80): confirmed AI-generated images, concept views on the owner's choice of
-  // 2026-12-25 (see their alt text above and CONCEPT_VIEW_IMAGES in productImageDisclosure.ts).
-  "portable-atm-cabin-front-corner.webp": CONCEPT_VIEW_LABEL,
-  "portable-atm-cabin-front.webp": CONCEPT_VIEW_LABEL,
-  "portable-atm-cabin-back.webp": CONCEPT_VIEW_LABEL,
+  // (Portable ATM Cabin, id 80: no label of its own. Its images are classified in CONCEPT_VIEW_IMAGES only, and
+  // no badge, label or overlay is shown on any image: owner's final image display policy, 2026-12-25.)
   // (60 × 24 ft G+1 Workmen Accommodation, id 39: no label on its images, owner 2026-12-13.)
   // VIP Container Office (id 41): the owner's own renders, source not on record (see their alt text
   // above). The front view gets its label from productImageDisclosure.ts.
