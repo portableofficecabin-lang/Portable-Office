@@ -31,9 +31,43 @@ import { ffmpegPath } from "./env";
 import { DURATION_TOLERANCE_SECONDS, TOTAL_TENTHS } from "./duration";
 import { isAcceptableMeasuredDuration } from "./duration";
 import { looksLikeMp4, probeDuration } from "./probe";
+import { tryAcquireSlot } from "./server/slots";
+import { allow4kExports } from "./switch";
 import { TOTAL_DURATION_SECONDS, type AspectRatio, type Resolution } from "./types";
 
 const FPS = 25;
+
+/* ffmpeg runs inside the website's own server, beside the shop. It is held to SLOTS.assemble
+ * encodes at a time (./server/slots.ts), FFMPEG_THREADS threads each, and FFMPEG_TIMEOUT_MS each,
+ * after which it is killed: a stuck or deliberately heavy encode must not take the server down. */
+const FFMPEG_THREADS = 2;
+const FFMPEG_TIMEOUT_MS = 240_000;
+
+export const ASSEMBLY_BUSY_MESSAGE =
+  "Another film is being assembled on this server right now. Please export again in a minute.";
+
+const RESOLUTIONS: Resolution[] = ["720p", "1080p", "4k"];
+
+/**
+ * The resolution an export is encoded at. A preview is always 720p. Otherwise the requested value
+ * if it is a known one (else the project's saved one); 4K only when the provider renders it AND
+ * ANIMATION_STUDIO_ALLOW_4K is on, and 1080p in its place otherwise.
+ */
+export function chooseExportResolution(input: {
+  kind: "preview" | "final";
+  requested: unknown;
+  saved: Resolution;
+  providerRenders4k: boolean;
+}): Resolution {
+  if (input.kind === "preview") return "720p";
+  const wanted = RESOLUTIONS.includes(input.requested as Resolution)
+    ? (input.requested as Resolution)
+    : RESOLUTIONS.includes(input.saved)
+      ? input.saved
+      : "1080p";
+  if (wanted === "4k" && !(allow4kExports() && input.providerRenders4k)) return "1080p";
+  return wanted;
+}
 
 /** Pixel dimensions for each (aspect, resolution) pair. 1080p means 1080 on the SHORT edge. */
 export function outputSize(aspect: AspectRatio, resolution: Resolution): { width: number; height: number } {
@@ -102,11 +136,24 @@ export interface AssemblyResult {
  *
  * Returns `{ ok: false, error }` rather than throwing, because every failure here is something
  * the visitor must be shown verbatim in the Failed state with a recovery instruction.
+ *
+ * Holds one of SLOTS.assemble for the whole encode; with none free it answers
+ * ASSEMBLY_BUSY_MESSAGE at once instead of starting a second ffmpeg.
  */
 export async function assembleClips(
   clips: AssemblyClip[],
   opts: AssemblyOptions,
 ): Promise<AssemblyResult> {
+  const release = tryAcquireSlot("assemble");
+  if (!release) return { ok: false, error: ASSEMBLY_BUSY_MESSAGE };
+  try {
+    return await assembleClipsNow(clips, opts);
+  } finally {
+    release();
+  }
+}
+
+async function assembleClipsNow(clips: AssemblyClip[], opts: AssemblyOptions): Promise<AssemblyResult> {
   const total = opts.totalSeconds ?? TOTAL_DURATION_SECONDS;
 
   if (clips.length === 0) return { ok: false, error: "There are no rendered clips to assemble." };
@@ -170,7 +217,7 @@ export async function assembleClips(
     // Poster from one third in: far enough past the opening fade to be a usable thumbnail.
     let posterBytes: Uint8Array | undefined;
     const poster = await runFfmpeg([
-      "-y", "-ss", (total / 3).toFixed(2), "-i", outPath,
+      "-y", "-ss", (total / 3).toFixed(2), "-i", outPath, "-threads", String(FFMPEG_THREADS),
       "-frames:v", "1", "-vf", `scale=${width}:${height}`, "-q:v", "3", posterPath,
     ]);
     if (poster.ok) {
@@ -252,6 +299,7 @@ function buildFilterArgs(
     // Exactly the requested length: the frame count is fixed, so the container duration is too.
     "-frames:v", String(Math.round((o.total * TOTAL_TENTHS * FPS) / TOTAL_TENTHS)),
     "-movflags", "+faststart",
+    "-threads", String(FFMPEG_THREADS),
   );
   return args;
 }
@@ -268,15 +316,28 @@ function runFfmpeg(args: string[]): Promise<{ ok: boolean; error?: string }> {
     let stderr = "";
     try {
       const child = spawn(bin, args);
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        child.kill("SIGKILL");
+      }, FFMPEG_TIMEOUT_MS);
       child.stderr.on("data", (d) => {
         stderr += String(d);
         // ffmpeg is extremely chatty; keep only the tail, which is where errors land.
         if (stderr.length > 8000) stderr = stderr.slice(-8000);
       });
-      child.on("error", (err) => resolve({ ok: false, error: err.message }));
-      child.on("close", (code) =>
-        code === 0 ? resolve({ ok: true }) : resolve({ ok: false, error: lastMeaningfulLine(stderr) }),
-      );
+      child.on("error", (err) => {
+        clearTimeout(timer);
+        resolve({ ok: false, error: err.message });
+      });
+      child.on("close", (code) => {
+        clearTimeout(timer);
+        if (timedOut) {
+          resolve({ ok: false, error: `the encode took longer than ${FFMPEG_TIMEOUT_MS / 1000} seconds and was stopped` });
+        } else {
+          resolve(code === 0 ? { ok: true } : { ok: false, error: lastMeaningfulLine(stderr) });
+        }
+      });
     } catch (err) {
       resolve({ ok: false, error: err instanceof Error ? err.message : String(err) });
     }

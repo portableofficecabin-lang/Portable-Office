@@ -33,10 +33,16 @@ import type {
   StudioAsset,
   StudioScene,
 } from "../types";
+import { allow4kExports } from "../switch";
 import { getObject, putObject, type LoadedProject } from "./repo";
 import type { Admin } from "./context";
 
 const MAX_ATTEMPTS = 3;
+
+/** The settings a scene is rendered with: 4K becomes 1080p unless 4K is allowed. */
+export function renderSettings(settings: ProjectSettings): ProjectSettings {
+  return settings.resolution === "4k" && !allow4kExports() ? { ...settings, resolution: "1080p" } : settings;
+}
 
 export interface SubmitOutcome {
   submitted: number;
@@ -83,16 +89,20 @@ async function loadImage(
  *
  * Returns the job row id on success. Any failure is written onto a job row too — a render that
  * never reached the provider still needs a visible Failed state with a reason, not silence.
+ *
+ * A project saved at 4K is rendered at 1080p unless ANIMATION_STUDIO_ALLOW_4K is on: a 4K scene
+ * costs several times a 1080p one at the provider, and the visitor chooses the setting.
  */
 export async function submitScene(
   admin: Admin,
   loaded: LoadedProject,
   scene: StudioScene,
   features: BuildingFeatures,
-  settings: ProjectSettings,
+  savedSettings: ProjectSettings,
   webhookUrl: string | null,
   attempt = 1,
 ): Promise<{ ok: true; jobId: string; reused: boolean } | { ok: false; error: string }> {
+  const settings = renderSettings(savedSettings);
   const provider = resolveVideoProvider();
   if (!provider) {
     return { ok: false, error: "No video-generation provider is configured on this server." };

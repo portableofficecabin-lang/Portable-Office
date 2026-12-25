@@ -28,7 +28,10 @@ import {
   requireOwnedProject,
   withSession,
 } from "@/lib/animation/server/context";
-import { clampText, screenText } from "@/lib/animation/validation";
+import { clampText, MAX_TEXT_LENGTH, screenText } from "@/lib/animation/validation";
+
+/** The rewrite is asked to stay under 180 words; this leaves room without making it a free relay. */
+const MAX_OUTPUT_TOKENS = 1024;
 
 export const runtime = "nodejs";
 export const maxDuration = 45;
@@ -43,15 +46,23 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const limited = await enforceRateLimit(
     ctx,
     "improve-prompt",
-    60,
-    3600,
     "That is a lot of prompt rewrites in one hour. Please wait a few minutes.",
   );
   if (limited) return limited;
 
   const body = await readJson<{ sceneId?: string; prompt?: string }>(request);
+  // A rewrite is always for a scene of THIS project (the workspace always sends one). Without that
+  // rule this endpoint would relay any text to the configured model.
   const scene = loaded.project.scenes.find((s) => s.id === body?.sceneId);
-  const source = clampText(body?.prompt ?? scene?.prompt ?? "", 6000).trim();
+  if (!scene) return withSession(jsonError("Choose a scene of this project, then improve its prompt.", 400), ctx);
+  const raw = typeof body?.prompt === "string" ? body.prompt : scene.prompt;
+  if (raw.length > MAX_TEXT_LENGTH) {
+    return withSession(
+      jsonError(`That prompt is longer than ${MAX_TEXT_LENGTH} characters. Shorten it, then improve it.`, 400),
+      ctx,
+    );
+  }
+  const source = clampText(raw, MAX_TEXT_LENGTH).trim();
   if (!source) return withSession(jsonError("Write a prompt first, then improve it.", 400), ctx);
 
   const screened = screenText(source);
@@ -84,9 +95,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     const res = await fetch(`${env.baseUrl}/models/${encodeURIComponent(env.model)}:generateContent`, {
       method: "POST",
       headers: { "x-goog-api-key": env.apiKey, "Content-Type": "application/json" },
+      // Inside this route's maxDuration, so a slow model falls back to the rules pass below.
+      signal: AbortSignal.timeout(30_000),
       body: JSON.stringify({
         contents: [{ role: "user", parts: [{ text: instruction }] }],
-        generationConfig: { temperature: 0.4 },
+        generationConfig: { temperature: 0.4, maxOutputTokens: MAX_OUTPUT_TOKENS },
       }),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -100,7 +113,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     return withSession(
       NextResponse.json({
-        improved: clampText(text, 6000),
+        improved: clampText(text, MAX_TEXT_LENGTH),
         source: "model",
         notice: "Rewritten by the configured text model, with your locked building features included.",
       }),

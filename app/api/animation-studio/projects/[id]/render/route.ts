@@ -24,12 +24,15 @@ import { isAssemblyAvailable } from "@/lib/animation/assemble";
 import { missingVideoEnv, providerMisconfiguredMessage } from "@/lib/animation/env";
 import { resolveVideoProvider } from "@/lib/animation/providers";
 import {
+  checkLimits,
   enforceRateLimit,
   jsonError,
   readJson,
   requireOwnedProject,
   withSession,
 } from "@/lib/animation/server/context";
+import { BUSY_MESSAGE, LIMIT_CHECK_FAILED_MESSAGE } from "@/lib/animation/server/guard";
+import { tryAcquireSlot } from "@/lib/animation/server/slots";
 import { advanceJobs, cancelJob, MAX_ATTEMPTS, submitScene, syncProjectStatus } from "@/lib/animation/server/render";
 import { mapJob, withSignedUrls } from "@/lib/animation/server/repo";
 import { REQUIRED_ASSET_ROLES, TOTAL_DURATION_SECONDS } from "@/lib/animation/types";
@@ -75,11 +78,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
 
   // Renders cost real money at the provider. Six scenes per submission, ten submissions an hour.
+  // Each scene submitted is ALSO counted against a daily scene allowance ("render-scene" in
+  // src/lib/animation/server/guard.ts), per visitor, per address, per project and site-wide.
   const limited = await enforceRateLimit(
     ctx,
     "render-submit",
-    10,
-    3600,
     "You have started several renders in the last hour. Please wait a few minutes before starting another.",
   );
   if (limited) return limited;
@@ -120,27 +123,47 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   let submitted = 0;
   let reused = 0;
 
-  for (const scene of targets) {
-    const attempt = await attemptFor(scene.id);
-    if (attempt > MAX_ATTEMPTS) {
-      failed.push({ sceneId: scene.id, error: "This scene has used all its retries. Edit the prompt and try again." });
-      continue;
+  // One submission at a time in this process: each scene loads its start and end frames.
+  const release = tryAcquireSlot("render");
+  if (!release) return withSession(jsonError(BUSY_MESSAGE, 503), ctx);
+  try {
+    for (const [i, scene] of targets.entries()) {
+      const attempt = await attemptFor(scene.id);
+      if (attempt > MAX_ATTEMPTS) {
+        failed.push({ sceneId: scene.id, error: "This scene has used all its retries. Edit the prompt and try again." });
+        continue;
+      }
+      // The paid step. Counted before every submission (a reused job is counted too, which errs
+      // on the side of spending less); once any level refuses, no further scene is submitted.
+      const allowance = await checkLimits(ctx, "render-scene", loaded.raw.id);
+      if (!allowance.ok) {
+        const reason =
+          allowance.scope === "error"
+            ? LIMIT_CHECK_FAILED_MESSAGE
+            : allowance.scope === "global"
+              ? "The animation studio has rendered as many scenes as it can today. Please try again tomorrow."
+              : "You have rendered as many scenes as allowed for today. Please continue tomorrow.";
+        for (const rest of targets.slice(i)) failed.push({ sceneId: rest.id, error: reason });
+        break;
+      }
+      const outcome = await submitScene(
+        ctx.admin,
+        loaded,
+        scene,
+        loaded.project.features,
+        loaded.project.settings,
+        webhookUrl,
+        attempt,
+      );
+      if (outcome.ok) {
+        if (outcome.reused) reused += 1;
+        else submitted += 1;
+      } else {
+        failed.push({ sceneId: scene.id, error: outcome.error });
+      }
     }
-    const outcome = await submitScene(
-      ctx.admin,
-      loaded,
-      scene,
-      loaded.project.features,
-      loaded.project.settings,
-      webhookUrl,
-      attempt,
-    );
-    if (outcome.ok) {
-      if (outcome.reused) reused += 1;
-      else submitted += 1;
-    } else {
-      failed.push({ sceneId: scene.id, error: outcome.error });
-    }
+  } finally {
+    release();
   }
 
   await syncProjectStatus(ctx.admin, loaded.raw.id);

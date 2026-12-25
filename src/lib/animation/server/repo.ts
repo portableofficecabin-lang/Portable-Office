@@ -519,17 +519,19 @@ export async function snapshotVersion(
  * in-memory limit of 10 is really 10×N. The counter and its window live in a table and the
  * increment-and-test is a single atomic statement (see the migration).
  *
- * FAILS OPEN on a database error, deliberately. A visitor must not be locked out of a marketing
- * tool because a counter table hiccuped; the expensive operations are separately gated by
- * provider configuration and by ownership.
+ * Reports a database error as "error", and the caller REFUSES the action (./context.ts). It used
+ * to fail open; it no longer does, because these counters are what limits paid AI calls and
+ * storage (./guard.ts), and an unlimited studio is worse than a briefly unavailable one.
  */
+export type RateLimitResult = "ok" | "limited" | "error";
+
 export async function rateLimit(
   admin: Admin,
   bucket: string,
   identity: string,
   limit: number,
   windowSeconds: number,
-): Promise<boolean> {
+): Promise<RateLimitResult> {
   try {
     const { data, error } = await admin.rpc("animation_rate_limit_hit", {
       p_key: `${bucket}:${identity}`,
@@ -538,13 +540,39 @@ export async function rateLimit(
     });
     if (error) {
       console.error("[animation-studio] rate limit check failed:", error.message);
-      return true;
+      return "error";
     }
-    return data !== false;
+    if (data === true) return "ok";
+    if (data === false) return "limited";
+    console.error("[animation-studio] rate limit check returned no answer");
+    return "error";
   } catch (err) {
-    console.error("[animation-studio] rate limit threw:", err);
-    return true;
+    console.error("[animation-studio] rate limit threw:", err instanceof Error ? err.message : "unknown error");
+    return "error";
   }
+}
+
+/**
+ * How many saved (not deleted) projects this visitor holds, by either identity — the same rule as
+ * the project list. Null when the count could not be read; the caller then refuses to create.
+ */
+export async function countActiveProjects(
+  admin: Admin,
+  ownerSession: string,
+  userId: string | null,
+): Promise<number | null> {
+  const query = admin
+    .from("animation_projects")
+    .select("id", { count: "exact", head: true })
+    .is("deleted_at", null);
+  const { count, error } = userId
+    ? await query.or(`owner_session.eq.${ownerSession},owner_id.eq.${userId}`)
+    : await query.eq("owner_session", ownerSession);
+  if (error || typeof count !== "number") {
+    if (error) console.error("[animation-studio] project count failed:", error.message);
+    return null;
+  }
+  return count;
 }
 
 /* ------------------------------------------------------------------ *

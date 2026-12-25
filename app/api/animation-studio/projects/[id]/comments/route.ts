@@ -37,12 +37,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const ctx = await studioContext();
   if (ctx instanceof NextResponse) return ctx;
 
+  // Reviewers comment through a share link, so the project is counted by the id in the address;
+  // an id that does not exist is refused below, after the count.
   const limited = await enforceRateLimit(
     ctx,
     "comment",
-    60,
-    3600,
     "That is a lot of comments in one hour. Please wait a few minutes.",
+    { projectId: id },
   );
   if (limited) return limited;
 

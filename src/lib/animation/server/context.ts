@@ -15,7 +15,19 @@ import { createClient as createSupabaseServerClient } from "@/lib/supabase/serve
 
 import { missingStudioEnv } from "../env";
 import { STUDIO_OFF_MESSAGE, studioEnabled } from "../switch";
+import { JSON_BODY_MAX_BYTES, readBodyCapped } from "./body";
 import {
+  GLOBAL_LIMIT_MESSAGE,
+  LIMIT_CHECK_FAILED_MESSAGE,
+  MAX_ACTIVE_PROJECTS,
+  TOO_MANY_PROJECTS_MESSAGE,
+  limitChecks,
+  requestAddressKey,
+  type LimitBucket,
+  type LimitScope,
+} from "./guard";
+import {
+  countActiveProjects,
   loadProject,
   ownsProject,
   rateLimit,
@@ -32,6 +44,8 @@ export interface StudioContext {
   /** Set when a fresh cookie must be attached to the response. */
   setCookie: string | null;
   userId: string | null;
+  /** The client's address as a counter key (./guard.ts): an HMAC, never the address itself. */
+  addressKey: string;
 }
 
 export function jsonError(message: string, status: number, extra?: Record<string, unknown>) {
@@ -85,7 +99,13 @@ export async function studioContext(): Promise<StudioContext | NextResponse> {
     userId = null;
   }
 
-  return { admin, ownerSession: session.ownerSession, setCookie: session.setCookieValue, userId };
+  return {
+    admin,
+    ownerSession: session.ownerSession,
+    setCookie: session.setCookieValue,
+    userId,
+    addressKey: await requestAddressKey(),
+  };
 }
 
 /** Read-only context for routes that must NOT mint a cookie (e.g. the public share page). */
@@ -118,23 +138,61 @@ export async function requireOwnedProject(publicId: string): Promise<OwnedProjec
   return { ctx, loaded };
 }
 
-/** Enforce a limit; returns a 429 response when exceeded, or null when the caller may proceed. */
-export async function enforceRateLimit(
-  ctx: StudioContext,
-  bucket: string,
-  limit: number,
-  windowSeconds: number,
-  message: string,
-): Promise<NextResponse | null> {
-  const ok = await rateLimit(ctx.admin, bucket, ctx.ownerSession, limit, windowSeconds);
-  if (ok) return null;
-  return withSession(jsonError(message, 429), ctx);
+export type LimitOutcome = { ok: true } | { ok: false; scope: LimitScope | "error" };
+
+/**
+ * Count one use of `bucket` at every level of ./guard.ts LIMITS, in order, stopping at the first
+ * level that refuses. A counter that cannot be read refuses too ("error"): it fails closed.
+ */
+export async function checkLimits(
+  ctx: Pick<StudioContext, "admin" | "ownerSession" | "addressKey">,
+  bucket: LimitBucket,
+  projectId?: string,
+): Promise<LimitOutcome> {
+  for (const check of limitChecks(bucket, ctx, projectId)) {
+    const result = await rateLimit(ctx.admin, bucket, check.identity, check.window.limit, check.window.windowSeconds);
+    if (result === "error") return { ok: false, scope: "error" };
+    if (result === "limited") return { ok: false, scope: check.scope };
+  }
+  return { ok: true };
 }
 
-/** Parse a JSON body without letting a malformed one become a 500. */
+/**
+ * Enforce a bucket's limits. Returns null when the caller may proceed; otherwise a 429 carrying
+ * `message` (or the site-wide message, when it is the daily total that is used up), or a 503
+ * when the counters could not be checked.
+ */
+export async function enforceRateLimit(
+  ctx: StudioContext,
+  bucket: LimitBucket,
+  message: string,
+  opts?: { projectId?: string },
+): Promise<NextResponse | null> {
+  const outcome = await checkLimits(ctx, bucket, opts?.projectId);
+  if (outcome.ok) return null;
+  if (outcome.scope === "error") return withSession(jsonError(LIMIT_CHECK_FAILED_MESSAGE, 503), ctx);
+  return withSession(jsonError(outcome.scope === "global" ? GLOBAL_LIMIT_MESSAGE : message, 429), ctx);
+}
+
+/** Refuse a new project (create or duplicate) once the visitor holds MAX_ACTIVE_PROJECTS. */
+export async function enforceProjectCap(ctx: StudioContext): Promise<NextResponse | null> {
+  const active = await countActiveProjects(ctx.admin, ctx.ownerSession, ctx.userId);
+  if (active === null) return withSession(jsonError(LIMIT_CHECK_FAILED_MESSAGE, 503), ctx);
+  if (active >= MAX_ACTIVE_PROJECTS) return withSession(jsonError(TOO_MANY_PROJECTS_MESSAGE, 409), ctx);
+  return null;
+}
+
+/**
+ * Parse a JSON body without letting a malformed one become a 500.
+ *
+ * The body is read through readBodyCapped(), so one over JSON_BODY_MAX_BYTES is never held in
+ * memory: it is treated exactly like a malformed body (null).
+ */
 export async function readJson<T>(request: Request): Promise<T | null> {
+  const body = await readBodyCapped(request, JSON_BODY_MAX_BYTES);
+  if (!body.ok || body.bytes.byteLength === 0) return null;
   try {
-    return (await request.json()) as T;
+    return JSON.parse(new TextDecoder().decode(body.bytes)) as T;
   } catch {
     return null;
   }

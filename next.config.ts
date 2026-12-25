@@ -498,6 +498,13 @@ const nextConfig: NextConfig = {
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       })),
+      // The animation studio's API answers per-visitor data (their projects, comments and
+      // signed file links), and not every route sets Cache-Control itself. No browser, proxy
+      // or CDN may store any of it. (The public matcher below already leaves /api out.)
+      {
+        source: "/api/animation-studio/:path*",
+        headers: [{ key: "Cache-Control", value: NO_STORE }],
+      },
       // Public/SEO HTML — CDN-cacheable with background revalidation.
       {
         source: PUBLIC_HTML_MATCHER,

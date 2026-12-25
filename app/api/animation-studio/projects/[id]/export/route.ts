@@ -15,7 +15,8 @@
  * 16:9, 9:16 and 1:1 are produced from the SAME clips by scaling and padding, so a vertical cut
  * needs no re-render. `resolution` selects 720p (preview) or 1080p (final); 4K is only offered
  * when the configured provider advertises it, because upscaling 1080p and calling it 4K would be
- * a lie told in a filename.
+ * a lie told in a filename, AND the operator has allowed 4K exports (ANIMATION_STUDIO_ALLOW_4K=1),
+ * because a 4K encode is several times the CPU of a 1080p one. Any other value is ignored.
  */
 
 import { NextResponse } from "next/server";
@@ -23,6 +24,7 @@ import { NextResponse } from "next/server";
 import {
   ASSEMBLY_UNAVAILABLE_MESSAGE,
   assembleClips,
+  chooseExportResolution,
   isAssemblyAvailable,
   outputSize,
   type AssemblyClip,
@@ -37,7 +39,9 @@ import {
   withSession,
   type Admin as StudioAdmin,
 } from "@/lib/animation/server/context";
+import { BUSY_MESSAGE } from "@/lib/animation/server/guard";
 import { syncProjectStatus } from "@/lib/animation/server/render";
+import { SLOTS, slotsInUse } from "@/lib/animation/server/slots";
 import { getObject, putObject, withSignedUrls } from "@/lib/animation/server/repo";
 import {
   TOTAL_DURATION_SECONDS,
@@ -68,9 +72,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const limited = await enforceRateLimit(
     ctx,
     "export",
-    20,
-    3600,
     "You have exported this project several times in the last hour. Please wait a few minutes.",
+    { projectId: loaded.raw.id },
   );
   if (limited) return limited;
 
@@ -80,15 +83,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     ? (body!.aspectRatio as AspectRatio)
     : loaded.project.settings.aspectRatio;
 
-  let resolution: Resolution = kind === "preview" ? "720p" : (body?.resolution ?? loaded.project.settings.resolution);
-  if (resolution === "4k") {
-    // Only offer 4K when the provider genuinely produces it. Otherwise this would be an upscale
-    // sold as a native resolution.
-    const provider = resolveVideoProvider();
-    if (!provider?.capabilities.resolutions.includes("4k")) {
-      resolution = "1080p";
-    }
-  }
+  // Only a known resolution; 4K only when the provider renders it AND 4K exports are allowed.
+  const resolution: Resolution = chooseExportResolution({
+    kind,
+    requested: body?.resolution,
+    saved: loaded.project.settings.resolution,
+    providerRenders4k: resolveVideoProvider()?.capabilities.resolutions.includes("4k") === true,
+  });
 
   const scenes = [...loaded.project.scenes].sort((a, b) => a.index - b.index);
   if (scenes.length === 0) {
@@ -121,6 +122,12 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
   if (!(await isAssemblyAvailable())) {
     return withSession(jsonError(ASSEMBLY_UNAVAILABLE_MESSAGE, 503, { assemblyAvailable: false }), ctx);
+  }
+
+  // Early, friendly refusal while another export is encoding: nothing is recorded or loaded.
+  // assembleClips() holds the slot itself, so two exports can still never encode at once.
+  if (slotsInUse("assemble") >= SLOTS.assemble) {
+    return withSession(jsonError(BUSY_MESSAGE, 503), ctx);
   }
 
   const { data: job, error: jobErr } = await ctx.admin

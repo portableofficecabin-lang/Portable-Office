@@ -12,6 +12,7 @@
 import { NextResponse } from "next/server";
 
 import {
+  enforceProjectCap,
   enforceRateLimit,
   jsonError,
   readJson,
@@ -70,15 +71,16 @@ export async function POST(request: Request) {
   if (ctx instanceof NextResponse) return ctx;
 
   // A project row is cheap, but not free — and an unbounded create endpoint is a way to fill a
-  // table from a script. Twenty an hour is far above any real use of this tool.
+  // table from a script. The limits (src/lib/animation/server/guard.ts) are far above any real
+  // use of this tool, and a visitor may hold at most MAX_ACTIVE_PROJECTS saved projects.
   const limited = await enforceRateLimit(
     ctx,
     "project-create",
-    20,
-    3600,
     "You have created a lot of projects in the last hour. Please continue with an existing one, or try again shortly.",
   );
   if (limited) return limited;
+  const capped = await enforceProjectCap(ctx);
+  if (capped) return capped;
 
   const body = await readJson<{ title?: string; duplicateOf?: string }>(request);
   const title = clampText(body?.title ?? "", 200).trim() || "Untitled concept animation";

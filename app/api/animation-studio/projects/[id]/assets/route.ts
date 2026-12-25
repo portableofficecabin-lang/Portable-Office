@@ -17,6 +17,7 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 
+import { readBodyCapped, UPLOAD_BODY_MAX_BYTES } from "@/lib/animation/server/body";
 import {
   enforceRateLimit,
   jsonError,
@@ -54,19 +55,33 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const { ctx, loaded } = owned;
 
   // 60 uploads an hour per visitor: generous for a real session (a project holds at most 12),
-  // low enough that the endpoint is not a free image host.
+  // low enough that the endpoint is not a free image host. Also counted per project, per
+  // address and site-wide per day (src/lib/animation/server/guard.ts).
   const limited = await enforceRateLimit(
     ctx,
     "asset-upload",
-    60,
-    3600,
     "Too many uploads in the last hour. Please wait a few minutes and try again.",
+    { projectId: loaded.raw.id },
   );
   if (limited) return limited;
 
+  // The body is read with a cap BEFORE it is parsed: formData() alone would buffer a body of any
+  // size, and the per-file size check below only runs after that.
+  const raw = await readBodyCapped(request, UPLOAD_BODY_MAX_BYTES);
+  if (!raw.ok) {
+    return withSession(
+      raw.reason === "too-large"
+        ? jsonError(`That upload is too large. The limit is ${MAX_IMAGE_BYTES / (1024 * 1024)} MB per image.`, 413)
+        : jsonError("The upload could not be read. Please try again.", 400),
+      ctx,
+    );
+  }
+
   let form: FormData;
   try {
-    form = await request.formData();
+    form = await new Response(raw.bytes, {
+      headers: { "Content-Type": request.headers.get("content-type") ?? "" },
+    }).formData();
   } catch {
     return withSession(jsonError("The upload could not be read. Please try again.", 400), ctx);
   }
