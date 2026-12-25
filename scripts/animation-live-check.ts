@@ -134,6 +134,12 @@ if (!flag("confirm")) {
   );
 }
 
+// This check exists to prove the PAID pipeline end to end, and runs only after --confirm. So it
+// turns the website's two spending switches on for ITS OWN PROCESS ONLY: the website reads its
+// own settings and stays exactly as configured (see src/lib/animation/switch.ts).
+process.env.ANIMATION_STUDIO_RENDER_ENABLED = "1";
+process.env.ANIMATION_STUDIO_AI_ASSIST_ENABLED = "1";
+
 const sceneCount = Math.max(1, Math.min(6, Number(option("scenes", "2")) || 2));
 const resolution = option("resolution", "720p") === "1080p" ? "1080p" : "720p";
 const keepArtifacts = flag("keep");
@@ -182,6 +188,7 @@ async function main(): Promise<void> {
   // The website's switch is reported, not required: this check runs in its own process and builds
   // its own client, so it can prove the pipeline while the studio stays off for visitors.
   log(`website studio switch: ${studioEnabled() ? "ON (ANIMATION_STUDIO_ENABLED=1)" : "OFF (ANIMATION_STUDIO_ENABLED is not 1)"}`);
+  log("spending switches (render, AI assist): ON for this check's own process only");
   const studioEnv = supabaseOk ? readStudioEnv() : null;
   const admin = studioEnv ? createSupabaseAdminClient(studioEnv.supabaseUrl, studioEnv.serviceKey) : null;
   if (admin && !skipUpload) {

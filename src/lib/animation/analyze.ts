@@ -138,9 +138,13 @@ export async function analyzeBuilding(input: AnalysisInput): Promise<AnalysisRes
       {
         method: "POST",
         headers: { "x-goog-api-key": env.apiKey, "Content-Type": "application/json" },
+        // Inside the analyze route's 60-second budget, so a slow model ends in the unverified
+        // panel rather than a killed request.
+        signal: AbortSignal.timeout(45_000),
         body: JSON.stringify({
           contents: [{ role: "user", parts }],
-          generationConfig: { temperature: 0.1, responseMimeType: "application/json" },
+          // The answer is one small JSON object; the cap bounds what one call can cost.
+          generationConfig: { temperature: 0.1, responseMimeType: "application/json", maxOutputTokens: 4096 },
         }),
       },
     );

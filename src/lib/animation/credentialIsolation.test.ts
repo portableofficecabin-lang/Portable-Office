@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { NextRequest } from "next/server";
 import ts from "typescript";
 
+import { CHILD_ENV_NAMES, childProcessEnv } from "./childEnv";
 import { studioClient } from "./server/repo";
 
 /**
@@ -14,7 +15,8 @@ import { studioClient } from "./server/repo";
  * could read also holds the payment gateway's keys and the database service key. These tests
  * pin down that the studio's code never asks for a payment setting, reads only the settings
  * listed below, and never returns, logs or sends a payment setting — with the studio switched
- * off (the state it is in until the owner turns it on) and with it switched on.
+ * off (the state it is in until the owner turns it on) and with it switched on. ffmpeg and
+ * ffprobe, which read visitors' files, are started with a short environment of their own.
  *
  * Part 1 reads the code: every file reachable by import from the studio's API routes, its
  * share page and its editor components (project files only, never node_modules).
@@ -31,8 +33,22 @@ const ROOT = path.resolve(process.cwd());
 /** Every setting the studio's code may read. A new read anywhere in the studio fails this test,
  *  so it is seen in review. Nothing here belongs to the payment gateway. */
 const ALLOWED_SETTINGS = [
-  // the switch
+  // the switches
   "ANIMATION_STUDIO_ENABLED",
+  "ANIMATION_STUDIO_AI_ASSIST_ENABLED",
+  "ANIMATION_STUDIO_RENDER_ENABLED",
+  "ANIMATION_STUDIO_ALLOW_4K",
+  // which request header carries the visitor's address (usage limits)
+  "ANIMATION_STUDIO_CLIENT_IP_HEADER",
+  // the short environment handed to ffmpeg and ffprobe (childEnv.ts)
+  "PATH",
+  "LD_LIBRARY_PATH",
+  "LANG",
+  "LC_ALL",
+  "TMPDIR",
+  "TEMP",
+  "TMP",
+  "SystemRoot",
   // the studio's own storage, session and tools
   "ANIMATION_STUDIO_BUCKET",
   "ANIMATION_STUDIO_SESSION_SECRET",
@@ -243,6 +259,35 @@ describe("the studio's code and the payment settings", () => {
   it("imports no payment code (the gateway client, its settings, the payment routes)", () => {
     const payment = [...closure.keys()].map(rel).filter((f) => /razorpay|\/api\/(checkout|payment)/i.test(f));
     expect(payment).toEqual([]);
+  });
+
+  it("starts every child process (ffmpeg, ffprobe) with its own short environment", () => {
+    const inheriting: string[] = [];
+    for (const f of closure.values()) inheriting.push(...f.inheritingChildren);
+    expect(inheriting).toEqual([]);
+  });
+});
+
+describe("childProcessEnv", () => {
+  it("passes on only the search path, library path, locale and temp settings", () => {
+    const names = ["RAZORPAY_KEY_SECRET", "SUPABASE_SERVICE_ROLE_KEY", "GEMINI_API_KEY", "PATH"];
+    const before = Object.fromEntries(names.map((n) => [n, process.env[n]]));
+    process.env.RAZORPAY_KEY_SECRET = "MARKER-razorpay-key-secret-not-real";
+    process.env.SUPABASE_SERVICE_ROLE_KEY = "MARKER-service-role-key-not-real";
+    process.env.GEMINI_API_KEY = "MARKER-gemini-key-not-real";
+    try {
+      const env = childProcessEnv();
+      expect({
+        extraNames: Object.keys(env).filter((n) => !(CHILD_ENV_NAMES as readonly string[]).includes(n)),
+        markers: Object.values(env).filter((v) => typeof v === "string" && v.includes("MARKER-")),
+        keepsPath: env.PATH === process.env.PATH,
+      }).toEqual({ extraNames: [], markers: [], keepsPath: true });
+    } finally {
+      for (const n of names) {
+        if (before[n] === undefined) delete process.env[n];
+        else process.env[n] = before[n];
+      }
+    }
   });
 });
 

@@ -24,6 +24,7 @@ import { NextResponse } from "next/server";
 
 import { firstStr } from "@/lib/animation/json";
 import { resolveVideoProvider } from "@/lib/animation/providers";
+import { readBodyCapped, WEBHOOK_BODY_MAX_BYTES } from "@/lib/animation/server/body";
 import { studioClient } from "@/lib/animation/server/repo";
 import { studioEnabled } from "@/lib/animation/switch";
 
@@ -45,7 +46,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ pro
     return NextResponse.json({ error: "Not found." }, { status: 404 });
   }
 
-  const raw = await request.text();
+  // A status notification is small. A larger body is refused before it is read in full, and
+  // before the signature check spends any time on it.
+  const body = await readBodyCapped(request, WEBHOOK_BODY_MAX_BYTES);
+  if (!body.ok) {
+    return body.reason === "too-large"
+      ? NextResponse.json({ error: "Payload too large." }, { status: 413 })
+      : NextResponse.json({ error: "Invalid payload." }, { status: 400 });
+  }
+  const raw = new TextDecoder().decode(body.bytes);
   if (!provider.verifyWebhook(raw, request.headers)) {
     console.error(`[animation-studio] webhook signature rejected for provider ${providerId}`);
     return NextResponse.json({ error: "Invalid signature." }, { status: 401 });

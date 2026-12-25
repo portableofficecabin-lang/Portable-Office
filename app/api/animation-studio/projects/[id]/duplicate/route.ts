@@ -17,13 +17,17 @@
 import { NextResponse } from "next/server";
 
 import {
+  enforceProjectCap,
   enforceRateLimit,
   jsonError,
   readJson,
   requireOwnedProject,
   withSession,
+  type StudioContext,
 } from "@/lib/animation/server/context";
-import { getObject, putObject, sceneToRow } from "@/lib/animation/server/repo";
+import { BUSY_MESSAGE } from "@/lib/animation/server/guard";
+import { getObject, putObject, sceneToRow, type LoadedProject } from "@/lib/animation/server/repo";
+import { tryAcquireSlot } from "@/lib/animation/server/slots";
 import { clampText } from "@/lib/animation/validation";
 
 export const runtime = "nodejs";
@@ -39,12 +43,24 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const limited = await enforceRateLimit(
     ctx,
     "project-duplicate",
-    10,
-    3600,
     "You have duplicated projects several times in the last hour. Please wait a few minutes.",
   );
   if (limited) return limited;
+  const capped = await enforceProjectCap(ctx);
+  if (capped) return capped;
 
+  // A copy reads every image of the project into memory, one at a time, and stores it again: at
+  // most SLOTS.duplicate copies run at once in this process.
+  const release = tryAcquireSlot("duplicate");
+  if (!release) return withSession(jsonError(BUSY_MESSAGE, 503), ctx);
+  try {
+    return await copyProject(request, ctx, loaded);
+  } finally {
+    release();
+  }
+}
+
+async function copyProject(request: Request, ctx: StudioContext, loaded: LoadedProject): Promise<NextResponse> {
   const body = await readJson<{ title?: string }>(request);
   const title =
     clampText(body?.title ?? "", 200).trim() || `${loaded.project.title} (copy)`.slice(0, 200);

@@ -19,6 +19,7 @@
 import { NextResponse } from "next/server";
 
 import { analyzeBuilding } from "@/lib/animation/analyze";
+import { analysisConfigured } from "@/lib/animation/env";
 import { buildStoryboard } from "@/lib/animation/storyboard";
 import { isExactTotal } from "@/lib/animation/duration";
 import {
@@ -28,6 +29,8 @@ import {
   requireOwnedProject,
   withSession,
 } from "@/lib/animation/server/context";
+import { BUSY_MESSAGE } from "@/lib/animation/server/guard";
+import { tryAcquireSlot } from "@/lib/animation/server/slots";
 import {
   getObject,
   removeObjects,
@@ -54,9 +57,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const limited = await enforceRateLimit(
     ctx,
     "analyze",
-    12,
-    3600,
     "You have run the analysis several times in the last hour. Please wait a few minutes before trying again.",
+    { projectId: loaded.raw.id },
   );
   if (limited) return limited;
 
@@ -79,31 +81,45 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     );
   }
 
-  await ctx.admin.from("animation_projects").update({ status: "analyzing" }).eq("id", loaded.raw.id);
+  // The images are read into memory only when a model will actually look at them (AI assist on,
+  // see src/lib/animation/switch.ts). Then at most SLOTS.analyze analyses run at once in this
+  // process, because each one holds up to six full-size images.
+  const analysing = analysisConfigured();
+  const release = analysing ? tryAcquireSlot("analyze") : () => undefined;
+  if (!release) return withSession(jsonError(BUSY_MESSAGE, 503), ctx);
 
-  const load = async (role: AssetRole) => {
-    const asset = byRole.get(role);
-    if (!asset) return null;
-    const bytes = await getObject(ctx.admin, asset.storagePath);
-    return bytes ? { bytes, mimeType: asset.mimeType } : null;
-  };
+  let analysis: Awaited<ReturnType<typeof analyzeBuilding>>;
+  try {
+    await ctx.admin.from("animation_projects").update({ status: "analyzing" }).eq("id", loaded.raw.id);
 
-  const references = await Promise.all(
-    loaded.project.assets
-      .filter((a) => a.role === "reference")
-      .slice(0, 3)
-      .map(async (a) => {
-        const bytes = await getObject(ctx.admin, a.storagePath);
-        return bytes ? { bytes, mimeType: a.mimeType } : null;
-      }),
-  );
+    const load = async (role: AssetRole) => {
+      const asset = byRole.get(role);
+      if (!asset || !analysing) return null;
+      const bytes = await getObject(ctx.admin, asset.storagePath);
+      return bytes ? { bytes, mimeType: asset.mimeType } : null;
+    };
 
-  const analysis = await analyzeBuilding({
-    exterior: await load("exterior"),
-    interior: await load("interior"),
-    references: references.filter((r): r is { bytes: Uint8Array; mimeType: string } => r !== null),
-    floorPlan: await load("floor_plan"),
-  });
+    const references = analysing
+      ? await Promise.all(
+          loaded.project.assets
+            .filter((a) => a.role === "reference")
+            .slice(0, 3)
+            .map(async (a) => {
+              const bytes = await getObject(ctx.admin, a.storagePath);
+              return bytes ? { bytes, mimeType: a.mimeType } : null;
+            }),
+        )
+      : [];
+
+    analysis = await analyzeBuilding({
+      exterior: await load("exterior"),
+      interior: await load("interior"),
+      references: references.filter((r): r is { bytes: Uint8Array; mimeType: string } => r !== null),
+      floorPlan: await load("floor_plan"),
+    });
+  } finally {
+    release();
+  }
 
   // Snapshot BEFORE the storyboard is replaced, so "undo" is real.
   await snapshotVersion(

@@ -14,7 +14,16 @@
  * list below and the workspace renders "Video provider configuration required". Uploads, image
  * validation, storage, analysis, the storyboard editor and project save/resume all still work.
  * The only thing that stops is submitting a render — because there is nowhere to submit it to.
+ *
+ * ── A KEY ON THE SERVER IS NOT PERMISSION TO SPEND IT ───────────────────────────────────────
+ * A configured key is used only when its spending switch is on (./switch.ts):
+ *   • ANIMATION_STUDIO_RENDER_ENABLED=1 before any video provider is selected. Off, the studio
+ *     behaves exactly as "no provider configured", and names that switch as the missing variable;
+ *   • ANIMATION_STUDIO_AI_ASSIST_ENABLED=1 before image analysis or "Improve prompt" may call a
+ *     model. Off, both use the built-in rules and say so.
  */
+
+import { aiAssistEnabled, renderEnabled } from "./switch";
 
 const present = (v: string | undefined): boolean => typeof v === "string" && v.trim().length > 0;
 const read = (name: string): string => (process.env[name] ?? "").trim();
@@ -27,6 +36,8 @@ export type ProviderId = "google-veo" | "generic";
 
 /** Which provider the operator selected. Defaults to Veo when a Veo key alone is present. */
 export function selectedProviderId(): ProviderId | null {
+  // The spending switch comes first: with rendering off, no provider is selected at all.
+  if (!renderEnabled()) return null;
   const explicit = read("VIDEO_PROVIDER").toLowerCase();
   if (explicit === "google-veo" || explicit === "veo" || explicit === "google") return "google-veo";
   if (explicit === "generic" || explicit === "custom") return "generic";
@@ -63,6 +74,7 @@ export function requiredEnvFor(provider: ProviderId | null): string[] {
 
 /** Names of the variables the SELECTED provider needs but does not have. */
 export function missingVideoEnv(): string[] {
+  if (!renderEnabled()) return ["ANIMATION_STUDIO_RENDER_ENABLED"];
   const provider = selectedProviderId();
   if (!provider) return requiredEnvFor(null);
 
@@ -153,6 +165,7 @@ const DEFAULT_ANALYSIS_MODEL = "gemini-2.5-flash";
  * fabricated "detected: 3 floors" would not be.
  */
 export function readAnalysisEnv(): AnalysisEnv | null {
+  if (!aiAssistEnabled()) return null;
   const apiKey = read("BUILDING_ANALYSIS_API_KEY") || read("GEMINI_API_KEY") || read("GOOGLE_VEO_API_KEY");
   if (!apiKey) return null;
   return {

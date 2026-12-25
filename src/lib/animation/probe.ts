@@ -19,6 +19,7 @@
  */
 
 import { spawn } from "node:child_process";
+import { childProcessEnv } from "./childEnv";
 
 import { ffprobePath } from "./env";
 
@@ -66,7 +67,7 @@ export async function hasFfprobe(): Promise<boolean> {
   const bin = ffprobePath() ?? "ffprobe";
   ffprobeAvailable = await new Promise<boolean>((resolve) => {
     try {
-      const child = spawn(bin, ["-version"], { stdio: "ignore" });
+      const child = spawn(bin, ["-version"], { stdio: "ignore", env: childProcessEnv() });
       child.on("error", () => resolve(false));
       child.on("close", (code) => resolve(code === 0));
     } catch {
@@ -89,7 +90,7 @@ async function tryFfprobe(filePath: string): Promise<ProbeResult | null> {
     ];
     let out = "";
     try {
-      const child = spawn(bin, args);
+      const child = spawn(bin, args, { env: childProcessEnv() });
       child.stdout.on("data", (d) => {
         out += String(d);
       });
