@@ -10,6 +10,7 @@ import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
 import { MERCHANT_BATCH_SKUS, MERCHANT_LIVE_SKUS, isMerchantCard } from "./merchantLiveOffers";
 import { CATEGORY_LANDING_SLUGS, categoryModels } from "./categoryLandings";
 import { portableCabinRangeModels } from "./portableCabinRange";
+import { workmenSizeOptions } from "./workmenSizeSelector";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import {
   ENQUIRY_CARD_PRICE_NOTE,
@@ -78,9 +79,11 @@ const PRICED_ON_MAIN = [
   "POC-SSC", "POC-WDH", "POC-PTSB-4010",
 ];
 
-/** Enquiry-only listings whose card keeps its quotation wording. */
+/**
+ * Enquiry-only listings whose card keeps its quotation wording. Workmen Accommodation (POC-WA-G1) has its
+ * own test below: quotation while a size is unpriced, "Starting from" once every size is priced.
+ */
 const QUOTATION_ON_MAIN = [
-  "POC-WA-G1", // Workmen Accommodation: the 40 × 24 ft G+1 block has no confirmed price (decision 6)
   "POC-CO-MSCO", "POC-SC-SECAB", "POC-CSC-GUIDE", "POC-CC-GUIDE", "POC-CIB-RCC", "POC-CCR-CUSTOM", // no figure on the page
 ];
 
@@ -145,12 +148,43 @@ describe("Catalogue card prices: every enquiry-only card shows the figure its pr
     }
   });
 
-  it("keeps Workmen Accommodation on quotation: its 40 × 24 ft size has no confirmed price (decision 6)", () => {
+  it("keeps Workmen Accommodation on quotation while a size is unpriced, then 'Starting from ₹14,97,420' (decisions 6 and 9)", () => {
+    // Decision 6: no "Starting from" while the 40 × 24 ft G+1 block has no confirmed price. Owner's FINAL
+    // CONFIRMATION (2026-12-25): once its correction is live, the general card shows "Starting from
+    // ₹14,97,420 / Incl. GST · ex-works", worked out from the size records like every other card.
     const options = quoteOnlyPriceOptions("POC-WA-G1", false)!;
-    expect(options.options.find((o) => o.id === "40x24-g1")?.basePrice).toBeUndefined();
-    expect(options.options.filter((o) => o.basePrice !== undefined).length).toBeGreaterThan(0);
-    expect(enquiryCardPrice("39")).toBeUndefined();
-    expect(categoryTableEnquiryPrice("39")).toBeUndefined();
+    const unpriced = options.options.filter((o) => o.basePrice === undefined).map((o) => o.id);
+    if (unpriced.length > 0) {
+      expect(unpriced).toEqual(["40x24-g1"]);
+      expect(enquiryCardPrice("39")).toBeUndefined();
+      expect(categoryTableEnquiryPrice("39")).toBeUndefined();
+      return;
+    }
+    const card = enquiryCardPriceFor("39");
+    expect({ prefix: card?.prefix, amount: card?.amount, unit: card?.unit, note: card?.note, inr: card?.inr }).toEqual({
+      prefix: STARTING_FROM,
+      amount: "₹14,97,420",
+      unit: "",
+      note: ENQUIRY_CARD_PRICE_NOTE,
+      inr: 1_497_420,
+    });
+    expect(Math.min(...options.options.map((o) => sellPrice(o.basePrice!)))).toBe(1_497_420);
+    expect(enquiryCardPrice("39")).toBe("Starting from ₹14,97,420");
+    expect(categoryTableEnquiryPrice("39")).toBe("Starting from ₹14,97,420");
+    expect(isPurchasable("39")).toBe(false);
+  });
+
+  it("shows a chosen Workmen size its own approved price, never the starting price", () => {
+    // Owner (2026-12-25): "When a customer selects a specific size, display that variant's actual approved
+    // price rather than the starting price." The product page's size selector reads each size's own record.
+    const priceOptions = quoteOnlyPriceOptions("POC-WA-G1", false)!;
+    const sizes = workmenSizeOptions({ sku: "POC-WA-G1", priceOptions, galleryImages: [] })!;
+    expect(sizes.length).toBeGreaterThan(0);
+    for (const size of sizes) {
+      const basePrice = priceOptions.options.find((o) => o.id === size.id)?.basePrice;
+      expect({ id: size.id, price: size.price }).toEqual({ id: size.id, price: basePrice === undefined ? undefined : formatINR(sellPrice(basePrice)) });
+    }
+    expect(read("src/components/products/WorkmenSizeSelector.tsx")).not.toContain("Starting from");
   });
 
   it("keeps the first five cards exactly as before", () => {
