@@ -191,9 +191,9 @@ describe("Workmen Accommodation size selector", () => {
     expect(page).toContain('q: "Can I add the 40 × 24 ft G+1 block to an existing site?"');
     expect(page).not.toContain("Can I add this block to an existing site?");
     // The base package: the owner's sentence, then the eight items as a list, in the selector panel.
-    // The owner's 90 and 120 × 24 ft copy (2026-12-16) adds those priced blocks to the sentence; the list
-    // is unchanged.
-    expect(priceOptions!.includes).toBe("The listed base prices for the 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft blocks include the following.");
+    // The owner's 90 and 120 × 24 ft copy (2026-12-16) adds those priced blocks to the sentence, and the
+    // owner's wording of 2026-12-25 the 40 × 24 ft one; the list is unchanged.
+    expect(priceOptions!.includes).toBe("The listed base prices for the 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft blocks include the following:");
     expect(priceOptions!.includedItems).toEqual(["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"]);
     const pkg = readFileSync(join(process.cwd(), "src/components/products/QuoteOnlyBasePackage.tsx"), "utf8");
     expect(pkg).toMatch(/<p className="text-foreground">\{includes\}<\/p>\s*\{includedItems && includedItems\.length > 0 && \(\s*<ul/);

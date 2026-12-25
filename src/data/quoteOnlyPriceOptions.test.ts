@@ -91,13 +91,12 @@ describe("quote-only price options", () => {
     const o = quoteOnlyPriceOptions(SKU, false)!;
     expect(o.priceNote).toBe(NOTE);
     // Owner's follow-up, 2026-12-15: the sentence names the priced blocks (four since the owner's
-    // 90 × 24 ft copy and five since the 120 × 24 ft copy, both 2026-12-16), then the same eight items.
-    expect(o.includes).toBe("The listed base prices for the 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft blocks include the following.");
+    // 90 × 24 ft copy and five since the 120 × 24 ft copy, both 2026-12-16, and all six since the owner's 2026-12-25 wording), then the same eight items.
+    expect(o.includes).toBe("The listed base prices for the 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft blocks include the following:");
     expect(o.includedItems).toEqual(["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"]);
-    // The sentence names every priced option except the 40 × 24 ft one: the owner's 2026-12-25 brief set
-    // that size's price and authorised no other wording change.
-    const priced = o.options.filter((x) => x.basePrice !== undefined && x.id !== "40x24-g1").map((x) => `${x.lengthFt} × ${x.widthFt} ft`);
-    expect(priced).toEqual(["60 × 24 ft", "80 × 24 ft", "90 × 24 ft", "100 × 24 ft", "120 × 24 ft"]);
+    // The sentence names exactly the priced options.
+    const priced = o.options.filter((x) => x.basePrice !== undefined).map((x) => `${x.lengthFt} × ${x.widthFt} ft`);
+    expect(priced).toEqual(["40 × 24 ft", "60 × 24 ft", "80 × 24 ft", "90 × 24 ft", "100 × 24 ft", "120 × 24 ft"]);
     for (const size of priced) expect(o.includes).toContain(size);
     expect(o.quotedSeparately).toBe("Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.");
     expect(o.areaNote).toBe("Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.");

@@ -121,8 +121,8 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
    *
    * Owner, 2026-12-25: the 40 × 24 ft G+1 block now shows ₹14,97,420 incl. 18% GST, in the same format as
    * the other sizes, with "Request a Site Quote" kept: stored ex-GST as ₹12,69,000 (whole rupees;
-   * sellPrice() gives exactly ₹14,97,420). The owner authorised the price only, so the includes sentence
-   * still names the other five sizes.
+   * sellPrice() gives exactly ₹14,97,420). The owner confirmed the same day that the price covers the
+   * same eight items and gave the includes sentence, now naming all six sizes; the list is unchanged.
    */
   "POC-WA-G1": {
     options: [
@@ -136,7 +136,7 @@ const QUOTE_ONLY_PRICE_OPTIONS: Readonly<Record<string, QuoteOnlyPriceOptions>> 
     priceNote:
       "Base building price including GST. Freight, crane unloading and on-site stacking are extra and quoted separately based on the delivery PIN code and site access.",
     includes:
-      "The listed base prices for the 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft blocks include the following.",
+      "The listed base prices for the 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft blocks include the following:",
     includedItems: ["Steel frame", "Insulated panels", "Roof", "Doors", "Windows", "Fans", "Lights", "Wiring"],
     quotedSeparately: "Beds, lockers, kitchen equipment and separate toilet blocks are quoted separately.",
     areaNote: "Floor areas are gross, measured on the outside footprint. Usable room area depends on the final layout.",
