@@ -14,10 +14,13 @@ echo "call:$*$(cat)" >> "$CALLS"; exit "${DEPLOY_RC:-0}"   # $(cat): its input m
 S
 stub "$WORK/bin/curl" <<'S'
 #!/usr/bin/env bash
-[ -z "${DOWN:-}" ] || exit 22
+echo x >> "$WORK/asked"
+[ -z "${DOWN:-}" ] || exit 6
+[ -z "${HTTP:-}" ] || { printf '{}\n%s' "$HTTP"; exit 0; }
 case "$*" in *secret-token*) echo TOKEN-ON-COMMAND-LINE >> "$CALLS" ;; esac
 case " $* " in *" -d "*|*" -X "*|*" --data"*) echo WRITE-ATTEMPT >> "$CALLS" ;; esac
-case "${!#}" in */jobs) cat "$WORK/jobs" ;; */environments/*) cat "$WORK/env" ;; */check-runs*) cat "$WORK/checks" ;; *) cat "$WORK/runs" ;; esac
+case "${!#}" in */jobs) cat "$WORK/jobs" ;; */environments/*) cat "$WORK/env" ;; */check-runs*) cat "$WORK/checks" ;; */commits/main) echo '{"sha":"x"}' ;; *) cat "$WORK/runs" ;; esac
+printf '\n200'
 S
 # A Windows checkout has no flock; there the one-at-a-time check is left to CI.
 if ! command -v flock >/dev/null; then no_flock=1; stub "$WORK/bin/flock" <<<'#!/usr/bin/env bash'; fi
@@ -78,6 +81,19 @@ github 127 1 "$B" workflow_dispatch "Rollback production"; script; expect "a rol
 checks $ok3 test:completed:success; github 131 1 "$B"; mv "$WORK/token" "$WORK/t"; script; mv "$WORK/t" "$WORK/token"; expect "no credential: nothing done" ""
 github 132 1 "$B"; job in_progress 7 1 "" 14; script; expect "14 minutes after the job's start: still deploys" "call:deploy --commit B "
 github 133 1 "$B"; job in_progress 7 1 "" 17; script; expect "refused: too late, the workflow may stop waiting" ""
+github 134 1 "$B"; HTTP=401 script;      expect "expired or revoked credential: nothing done" ""
+says() { if tail -n 3 "$WORK/log" | grep -q "$2"; then echo "ok    $1"; else echo "FAIL  $1"; failures=$((failures + 1)); fi; }
+says "and the log says so" "expired or revoked"
+HTTP=500 script;                         expect "GitHub failing: nothing done" ""
+HTTP=429 script; : > "$WORK/asked"; script; expect "rate limited: nothing done, and it stops asking" ""
+if [ -s "$WORK/asked" ]; then echo "FAIL  it still asked GitHub"; failures=$((failures + 1)); fi
+echo 1 > "$STATE_DIR/retry-at"; script;  expect "after the pause the same run deploys" "call:deploy --commit B "
+github 135 1 "$B"; TOKEN_COMMAND="echo secret-token" TOKEN_FILE=/none script; expect "a token from a command works too" "call:deploy --commit B "
+github 136 1 "$B"; TOKEN_COMMAND=false script; expect "a failing token command: nothing done" ""
+if bash "$here/pull/portable-office-pull-deploy.sh" check >> "$WORK/log" 2>&1; then echo "ok    check: passes"; else echo "FAIL  check"; failures=$((failures + 1)); fi
+expect "check deploys nothing" ""
+if HTTP=403 bash "$here/pull/portable-office-pull-deploy.sh" check >> "$WORK/log" 2>&1; then echo "FAIL  check passed without permission"; failures=$((failures + 1)); else echo "ok    check: fails without permission"; fi
+if grep -q secret-token "$WORK/log"; then echo "FAIL  the token is in the log"; failures=$((failures + 1)); else echo "ok    the token is never logged"; fi
 github 109 1 "$B"; DOWN=1 script; expect "GitHub unreachable: nothing done" ""
 echo '<html>' > "$WORK/runs"; script;    expect "an unreadable answer: nothing done" ""
 github 109 1 "$B"; touch "$PAUSE_FILE"; script; expect "paused: nothing done" ""

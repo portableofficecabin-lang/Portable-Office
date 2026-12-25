@@ -21,7 +21,11 @@
 #     a commit that is not part of main or that is older than the live one.
 #   - Its first run records a run already in progress and does not act on it.
 #   - A run is acted on within 15 minutes of its job's start, or not at all.
+#   - Any failure to read GitHub (expired or revoked credential, rate limit, network) means no new deploy. The
+#     running site is never touched by it. After a rate limit it waits 5 minutes before asking again.
 #   - While PAUSE_FILE exists it does nothing (maintenance window).
+#
+# `portable-office-pull-deploy check` only tests the credential and deploys nothing.
 #
 # Runs as the `deploy` user from portable-office-pull-deploy.timer and uses the sudo rule that user already
 # has. Settings come from the environment only in the tests; the systemd unit sets none.
@@ -32,21 +36,57 @@ REPO=portableofficecabin-lang/Portable-Office
 API=${API:-https://api.github.com/repos/$REPO}
 # systemd hands the token over from a root-only file (LoadCredential).
 TOKEN_FILE=${TOKEN_FILE:-${CREDENTIALS_DIRECTORY:-/nonexistent}/github-token}
+# Alternative to the file: a command that prints a short-lived read-only token (GitHub App).
+TOKEN_COMMAND=${TOKEN_COMMAND:-}
 DEPLOY_COMMAND=${DEPLOY_COMMAND:-sudo -n /usr/local/bin/deploy-portable-office}
 PAUSE_FILE=${PAUSE_FILE:-/etc/portable-office-pull-deploy.paused}
 STATE_DIR=${STATE_DIR:-/var/lib/portable-office-pull-deploy}
 HANDLED=$STATE_DIR/handled-runs
+RETRY_AT=$STATE_DIR/retry-at
 
 log() { printf '%s  %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
 quit() { log "$1; nothing done, will ask again"; exit 0; }
-# The token travels through a pipe, never on a command line that `ps` could show.
-api() { local path=$1; shift; curl -fsS --max-time 30 -H @<(printf 'Authorization: Bearer %s\n' "$token") "$@" "$API/$path"; }
+# Reads one GitHub address. Prints the answer, or says on stderr (the journal) why there is none.
+# The token travels through a pipe: never on a command line that `ps` could show, never in the log.
+api() {
+  local answer http why
+  answer=$(curl -sS --max-time 30 -w '\n%{http_code}' -H @<(printf 'Authorization: Bearer %s\n' "$token") "$API/$1") || answer=$'\n000'
+  http=${answer##*$'\n'}
+  case "$http" in
+    200) printf '%s\n' "${answer%$'\n'*}"; return 0 ;;
+    401) why="the credential is expired or revoked; replace it (deploy/pull/README.md)" ;;
+    403 | 429) why="rate limit, or the credential lacks a permission; next try in 5 minutes"
+      echo "$(($(date +%s) + 300))" > "$RETRY_AT" ;;
+    000) why="no connection" ;;
+    *) why="unexpected answer" ;;
+  esac
+  log "GitHub answered $http for ${1%%\?*}: $why" >&2
+  return 1
+}
+read_token() {
+  if [ -n "$TOKEN_COMMAND" ]; then
+    local command; read -r -a command <<<"$TOKEN_COMMAND"
+    token=$("${command[@]}" 2>/dev/null) || token=""
+  else token=$(cat "$TOKEN_FILE" 2>/dev/null) || token=""; fi
+  [ -n "$token" ]
+}
+
+if [ "${1:-}" = check ]; then
+  RETRY_AT=/dev/null
+  read_token || { log "no GitHub credential"; exit 1; }
+  main=$(api commits/main | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>console.log(JSON.parse(s).sha))' 2>/dev/null) || { log "main could not be read"; exit 1; }
+  run=$(api "actions/workflows/deploy-hostinger.yml/runs?per_page=1" | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>console.log(JSON.parse(s).workflow_runs[0].id))' 2>/dev/null) || { log "the deploy runs could not be read"; exit 1; }
+  for path in "actions/runs/$run/jobs" environments/production "commits/$main/check-runs"; do api "$path" > /dev/null || exit 1; done
+  log "OK: everything a deploy needs can be read"
+  exit 0
+fi
 
 [ ! -e "$PAUSE_FILE" ] || exit 0
 mkdir -p "$STATE_DIR"
 exec 9>"$STATE_DIR/lock"
 flock -n 9 || exit 0   # the previous run is still deploying
-token=$(cat "$TOKEN_FILE" 2>/dev/null) && [ -n "$token" ] || quit "no GitHub credential"
+[ "$(date +%s)" -ge "$(cat "$RETRY_AT" 2>/dev/null || echo 0)" ] || exit 0
+read_token || quit "no GitHub credential"
 
 # The workflow's concurrency group allows one run at a time. Prints "<run> <attempt> <commit> <action>".
 record=$(api "actions/workflows/deploy-hostinger.yml/runs?branch=main&status=in_progress&per_page=5") || quit "GitHub's run list could not be read"

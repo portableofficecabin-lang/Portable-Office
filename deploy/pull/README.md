@@ -30,9 +30,9 @@ deploy fails are done by the release-based deploy script. This trigger adds none
 ## Security
 
 - No inbound port, allowlist or firewall change. The server connects to GitHub, never the other way.
-- The server's credential is a fine-grained token for this repository only, with Actions,
-  Environments and Metadata read and nothing else. It cannot write, merge, approve or start a run. It is kept in
-  `/etc/portable-office-pull-deploy.token` (root, mode 600) and systemd hands it to this unit alone.
+- The server's credential is named `portable-office-server-read`: this repository only; Actions, Environments and
+  Metadata read; everything else off. It cannot write, merge, approve, change a workflow or read a secret. It is
+  kept in a root-only file and systemd hands it to this unit alone. It is never logged.
 - curl checks GitHub's certificate on every request. The token identifies the server to GitHub; it does not
   authorise a release. The rules in step 3 do.
 - The workflow has read permission only, and no tag or branch signals a deploy, so there is none to forge.
@@ -57,9 +57,13 @@ Required:
 
 ## Install (root, once)
 
-The owner creates the token (GitHub → Settings → Developer settings → Fine-grained tokens): only this
-repository, the permissions above, 90 days (note the renewal date). It must be
-created on the account that owns the repository. It is pasted at the hidden prompt below and nowhere else.
+The owner chooses one of two credentials with those same permissions:
+
+- **A separate read-only GitHub App** (recommended): it does not depend on the shared account's password or tokens,
+  and its tokens last one hour. It needs a small command that prints such a token, set as `TOKEN_COMMAND` in a
+  systemd drop-in, with the App's key as the root-only file. That command is not part of this draft yet.
+- **A fine-grained token** of the account that owns the repository, 90 days. The steps below are for this one. It is
+  pasted at the hidden prompt and nowhere else: not in a chat, a file in git or a message.
 
 ```bash
 cp -a /usr/local/bin/deploy-portable-office /root/deploy-portable-office.before-pull      # for the rollback
@@ -86,12 +90,28 @@ run only records a run already in progress and does not act on it.
 - `journalctl -u portable-office-pull-deploy` shows each approved run and what was done with it.
 - The first approved run ends green, and `/api/build-info` names its commit.
 
-## Change the token
+Before removing the pause file, test the credential. This reads everything a deploy needs and deploys nothing:
 
-Create the new token, run the `read` line above again, then delete the old token on GitHub. No restart is needed.
-An expired token stops new deploys and nothing else; the journal then says that GitHub could not be read.
+```bash
+systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-token:/etc/portable-office-pull-deploy.token \
+  /usr/local/bin/portable-office-pull-deploy check
+```
 
-Revoking all tokens of the owner account also stops deploys until a new one is installed.
+## Renew the credential
+
+| | |
+|---|---|
+| Created on | (fill in at installation) |
+| Replace before | (created + 80 days; it stops working after 90) |
+
+1. Create the new one with the same name and permissions.
+2. Run the `read` line above again, then the `check` command. No restart is needed.
+3. Delete the old one on GitHub and write the new dates here.
+
+If it expires or is revoked, or GitHub limits or cannot be reached, no new deploy starts and the running site is
+not affected. The reason is in `journalctl -u portable-office-pull-deploy`. A run that waited longer than 15
+minutes is refused: fix the credential, then start a new run. Revoking all tokens of the shared account also stops
+a fine-grained token.
 
 ## Pause and roll back
 
