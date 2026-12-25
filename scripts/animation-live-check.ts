@@ -45,13 +45,15 @@ import { join } from "node:path";
 
 import { assembleClips, isAssemblyAvailable, ASSEMBLY_UNAVAILABLE_MESSAGE } from "../src/lib/animation/assemble";
 import { isAcceptableMeasuredDuration, rebalanceToTotal, sumDurations, isExactTotal } from "../src/lib/animation/duration";
-import { missingStudioEnv, missingVideoEnv, selectedProviderId } from "../src/lib/animation/env";
+import { missingStudioEnv, missingVideoEnv, readStudioEnv, selectedProviderId } from "../src/lib/animation/env";
 import { hasFfprobe, looksLikeMp4, probeDuration } from "../src/lib/animation/probe";
 import { requestDurationFor, resolveVideoProvider, scrubProviderError } from "../src/lib/animation/providers";
 import { buildScenePrompt } from "../src/lib/animation/prompts";
 import { defaultBuildingFeatures } from "../src/lib/animation/features";
 import { buildStoryboard } from "../src/lib/animation/storyboard";
-import { defaultSettings, getObject, putObject, removeObjects, signObject, studioClient } from "../src/lib/animation/server/repo";
+import { defaultSettings, getObject, putObject, removeObjects, signObject } from "../src/lib/animation/server/repo";
+import { studioEnabled } from "../src/lib/animation/switch";
+import { createSupabaseAdminClient } from "../src/lib/supabase/admin";
 import { TOTAL_DURATION_SECONDS } from "../src/lib/animation/types";
 
 /* ------------------------------------------------------------------ *
@@ -177,7 +179,11 @@ async function main(): Promise<void> {
   const supabaseOk = missingStudio.length === 0;
   assert(supabaseOk, "Supabase is configured", supabaseOk ? "" : `missing ${missingStudio.join(", ")}`);
 
-  const admin = supabaseOk ? studioClient() : null;
+  // The website's switch is reported, not required: this check runs in its own process and builds
+  // its own client, so it can prove the pipeline while the studio stays off for visitors.
+  log(`website studio switch: ${studioEnabled() ? "ON (ANIMATION_STUDIO_ENABLED=1)" : "OFF (ANIMATION_STUDIO_ENABLED is not 1)"}`);
+  const studioEnv = supabaseOk ? readStudioEnv() : null;
+  const admin = studioEnv ? createSupabaseAdminClient(studioEnv.supabaseUrl, studioEnv.serviceKey) : null;
   if (admin && !skipUpload) {
     const { error } = await admin.from("animation_projects").select("id").limit(1);
     if (!assert(!error, "animation_* schema is reachable", error ? redact(error.message) : "")) {

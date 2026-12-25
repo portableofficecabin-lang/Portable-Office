@@ -14,6 +14,7 @@ import { NextResponse } from "next/server";
 import { createClient as createSupabaseServerClient } from "@/lib/supabase/server";
 
 import { missingStudioEnv } from "../env";
+import { STUDIO_OFF_MESSAGE, studioEnabled } from "../switch";
 import {
   loadProject,
   ownsProject,
@@ -50,6 +51,10 @@ export function withSession<T extends NextResponse>(res: T, ctx: { setCookie: st
  * on a server with no Supabase credentials must say so plainly rather than 500 on the first query.
  */
 export async function studioContext(): Promise<StudioContext | NextResponse> {
+  // The switch comes first: switched off, every route answers the same way whatever else is
+  // configured, names no variable, mints no cookie and does no work.
+  if (!studioEnabled()) return jsonError(STUDIO_OFF_MESSAGE, 503);
+
   const missing = missingStudioEnv();
   if (missing.length > 0) {
     console.error(`[animation-studio] missing env: ${missing.join(", ")}`);
@@ -85,6 +90,7 @@ export async function studioContext(): Promise<StudioContext | NextResponse> {
 
 /** Read-only context for routes that must NOT mint a cookie (e.g. the public share page). */
 export async function readOnlyContext(): Promise<{ admin: Admin; ownerSession: string | null } | NextResponse> {
+  if (!studioEnabled()) return jsonError(STUDIO_OFF_MESSAGE, 503);
   const admin = studioClient();
   if (!admin) return jsonError("The animation studio is not configured on this server.", 503);
   return { admin, ownerSession: await readStudioSession() };

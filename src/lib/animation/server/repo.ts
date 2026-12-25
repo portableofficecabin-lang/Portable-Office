@@ -13,6 +13,7 @@
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 import { STUDIO_BUCKET, readStudioEnv } from "../env";
+import { studioEnabled } from "../switch";
 import { arr, get, isObject, num, str } from "../json";
 import { defaultBuildingFeatures } from "../features";
 import type {
@@ -32,8 +33,16 @@ import { BASE_NEGATIVE_PROMPT } from "../types";
 
 type Admin = ReturnType<typeof createSupabaseAdminClient>;
 
-/** The service-role client, or null when the server is not configured for Supabase. */
+/**
+ * The service-role client, or null when the studio is switched off (ANIMATION_STUDIO_ENABLED is
+ * not exactly "1", see ../switch.ts) or the server is not configured for Supabase.
+ *
+ * Every website path into the studio's tables and bucket comes through here, so a switched-off
+ * studio touches neither. Operator scripts that run outside the website (animation:live) build
+ * their own client from readStudioEnv() instead.
+ */
 export function studioClient(): Admin | null {
+  if (!studioEnabled()) return null;
   const env = readStudioEnv();
   if (!env) return null;
   return createSupabaseAdminClient(env.supabaseUrl, env.serviceKey);

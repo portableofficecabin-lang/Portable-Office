@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { getFamilyBySlug, publishedVariants, variantPath } from "@/data/productFamilies";
+import { studioEnabled } from "@/lib/animation/switch";
 
 // Optional HTTP Basic Auth gate for the admin area. It is activated ONLY when
 // the ADMIN_BASIC_AUTH env var ("username:password") is set, so an unset value
@@ -207,8 +208,9 @@ async function conceptAnimationGate(request: NextRequest): Promise<NextResponse 
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  // Not configured: the page will render its own "not configured" path. Do not guess.
-  if (!supabaseUrl || !serviceKey) return null;
+  // Switched off or not configured: no lookup. The page then answers 404 on its own, because the
+  // studio's database client is unavailable in both states (src/lib/animation/switch.ts).
+  if (!studioEnabled() || !supabaseUrl || !serviceKey) return null;
 
   try {
     /* Ask ONLY whether a live share exists. `select=share_slug` returns no project content, so

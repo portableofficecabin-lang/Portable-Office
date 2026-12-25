@@ -25,11 +25,15 @@ import { NextResponse } from "next/server";
 import { firstStr } from "@/lib/animation/json";
 import { resolveVideoProvider } from "@/lib/animation/providers";
 import { studioClient } from "@/lib/animation/server/repo";
+import { studioEnabled } from "@/lib/animation/switch";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request, { params }: { params: Promise<{ provider: string }> }) {
+  // Switched off: the same 404 as an unknown provider, before the body is read.
+  if (!studioEnabled()) return NextResponse.json({ error: "Not found." }, { status: 404 });
+
   const { provider: providerId } = await params;
 
   const provider = resolveVideoProvider();

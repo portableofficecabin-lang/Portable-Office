@@ -34,6 +34,7 @@ import { analysisConfigured } from "@/lib/animation/env";
 import { hasFfprobe } from "@/lib/animation/probe";
 import { providerStatus } from "@/lib/animation/providers";
 import { studioClient } from "@/lib/animation/server/repo";
+import { STUDIO_OFF_MESSAGE, studioEnabled } from "@/lib/animation/switch";
 import type { ProviderConfigStatus } from "@/lib/animation/types";
 
 export const runtime = "nodejs";
@@ -58,6 +59,11 @@ async function isDatabaseReady(): Promise<boolean> {
 }
 
 export async function GET() {
+  // Switched off: report nothing about this server's configuration and run no query.
+  if (!studioEnabled()) {
+    return NextResponse.json({ error: STUDIO_OFF_MESSAGE }, { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
+
   const status = providerStatus();
   const [assemblyAvailable, ffprobeAvailable, databaseReady] = await Promise.all([
     isAssemblyAvailable(),
