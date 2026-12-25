@@ -400,6 +400,23 @@ poll_start; deploy ok; poll_stop "S8 forward again"
 pass "S8: the explicit override deployed the rewound commit; restoring main moved forward again"
 bot_untouched "S8"
 
+# ── S8b: exactly the approved commit ───────────────────────────────────────────────────
+step "S8b deploy --commit: a newer main is not included; an unmerged commit is refused"
+BEFORE=$(live_build); RELEASES_BEFORE=$(ls "$APP_ROOT/releases")
+git -C "$WORK/src" checkout -q -b never-merged && git -C "$WORK/src" -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m "never merged"
+UNMERGED=$(git -C "$WORK/src" rev-parse HEAD); git -C "$WORK/src" push -q origin never-merged
+git -C "$WORK/src" checkout -q -
+deploy fail deploy --commit "$UNMERGED"
+grep -q "is not part of" "$WORK/last.log" || fail "S8b: the refusal did not name the reason"
+deploy fail deploy --commit main
+[ "$(live_build)" = "$BEFORE" ] && [ "$(ls "$APP_ROOT/releases")" = "$RELEASES_BEFORE" ] || fail "S8b: something was built or switched although the deploy was refused"
+git -C "$WORK/src" -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m "merged after the approval"
+NEWER=$(git -C "$WORK/src" rev-parse HEAD); git -C "$WORK/src" push -q origin "$NEWER:main"
+poll_start; deploy ok deploy --commit "$LATEST"; poll_stop "S8b"
+[ "$(cat "$(readlink -f "$APP_ROOT/current")/REVISION")" = "$LATEST" ] || fail "S8b: not exactly the approved commit was deployed"
+pass "S8b: exactly the approved commit was deployed, without the newer main"
+bot_untouched "S8b"
+
 # ── S9: interruptions ──────────────────────────────────────────────────────────────────
 # a) the SSH connection drops mid-deploy: the caller stops reading the output and the script gets
 #    SIGHUP. The deploy must carry on to the end, with its full log on disk.

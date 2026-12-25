@@ -1,64 +1,88 @@
 #!/usr/bin/env bash
-# Tests deploy/pull/portable-office-pull-deploy.sh against a throwaway git repository. The deploy command
-# is a stand-in that writes down how it was called. No network, no server, no root.
+# Tests deploy/pull/portable-office-pull-deploy.sh. Stand-ins replace GitHub (curl, git) and the deploy
+# command, which writes down how it was called. No network, no server, no root.
 set -Eeuo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
-work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
-export REMOTE_URL=$work/origin.git STATE_DIR=$work/state LOCK_FILE=$work/lock DEPLOY_COMMAND=$work/deploy CALLS=$work/calls PAUSE_FILE=$work/paused RUNS_API=file://$work/runs
+WORK=$(mktemp -d); export WORK; trap 'rm -rf "$WORK"' EXIT
+export STATE_DIR=$WORK/state DEPLOY_COMMAND=$WORK/deploy PAUSE_FILE=$WORK/paused API=api TOKEN_FILE=$WORK/token CALLS=$WORK/calls
+echo secret-token > "$WORK/token"
+mkdir "$WORK/bin"; PATH=$WORK/bin:$PATH
+stub() { cat > "$1"; chmod +x "$1"; }
+stub "$WORK/deploy" <<'S'
+#!/usr/bin/env bash
+echo "call:$*" >> "$CALLS"; exit "${DEPLOY_RC:-0}"
+S
+stub "$WORK/bin/curl" <<'S'
+#!/usr/bin/env bash
+[ -z "${DOWN:-}" ] || exit 22
+case "$*" in *secret-token*) echo TOKEN-ON-COMMAND-LINE >> "$CALLS" ;; esac
+case " $* " in *" -d "*|*" -X "*|*" --data"*) echo WRITE-ATTEMPT >> "$CALLS" ;; esac
+case "${!#}" in */jobs) cat "$WORK/jobs" ;; */environments/*) cat "$WORK/env" ;; */check-runs*) cat "$WORK/checks" ;; *) cat "$WORK/runs" ;; esac
+S
 # A Windows checkout has no flock; there the one-at-a-time check is left to CI.
-if ! command -v flock >/dev/null; then mkdir "$work/bin"; printf '#!/usr/bin/env bash\n' > "$work/bin/flock"; chmod +x "$work/bin/flock"; PATH=$work/bin:$PATH; no_flock=1; fi
-if command -v cygpath >/dev/null; then RUNS_API=file:///$(cygpath -m "$work")/runs; fi
-mkdir "$work/runs"
-printf '#!/usr/bin/env bash\necho "call:$*" >> "$CALLS"\nexit "${DEPLOY_RC:-0}"\n' > "$work/deploy"; chmod +x "$work/deploy"; : > "$CALLS"
-failures=0
-check() { if [ "$2" = "$3" ]; then echo "ok    $1"; else echo "FAIL  $1: expected [$2], got [$3]"; failures=$((failures + 1)); fi; }
-run() { bash "$here/pull/portable-office-pull-deploy.sh" >> "$work/log" 2>&1 || true; }
-calls() { tr '\n' ' ' < "$CALLS"; }
-g() { git -C "$work/clone" -c user.name=test -c user.email=test@example.invalid "$@"; }
-commit() { g commit -q --allow-empty -m "$1"; g push -q origin HEAD:main; }
-# record <run id> <attempt> <event> <commit> [status] [workflow path]: what GitHub says about the run
-record() { printf '{"id":%s,"run_attempt":%s,"path":"%s","head_branch":"main","status":"%s","event":"%s","head_sha":"%s"}' "$1" "$2" "${6:-.github/workflows/deploy-hostinger.yml}" "${5:-in_progress}" "$3" "$4" > "$work/runs/$1"; }
-tag() { g push -q origin "${2:-HEAD}:refs/tags/deploy/$1"; }
-# An approval as the workflow makes it: the run's record plus its tag.
-approve() { local run=${1%%-*} rest=${1#*-}; local event=push; case "$1" in *-rollback) event=workflow_dispatch ;; esac
-  record "$run" "${rest%%-*}" "$event" "$(g rev-parse "${2:-HEAD}")"; tag "$@"; }
+if ! command -v flock >/dev/null; then no_flock=1; stub "$WORK/bin/flock" <<<'#!/usr/bin/env bash'; fi
 
-git init -q --bare "$REMOTE_URL"; git clone -q "$REMOTE_URL" "$work/clone" 2>/dev/null
-commit one; approve 100-1
-run;                              check "first run acts on no old approval" "" "$(calls)"
-run;                              check "nothing new, nothing done" "" "$(calls)"
-commit two; run;                  check "a merge alone deploys nothing" "" "$(calls)"
-approve 101-1; run;               check "a new approval deploys once" "call: " "$(calls)"
-run; run;                         check "and is not repeated" "call: " "$(calls)"
-approve 101-2; run;               check "a second attempt of the same run deploys again" "call: call: " "$(calls)"
-approve 99-1; run;                check "an older run id is ignored" "call: call: " "$(calls)"
-: > "$CALLS"; commit three; approve 1000-1; DEPLOY_RC=1 run; run
-                                  check "a failed deploy is not looped; ids sort as numbers" "call: " "$(calls)"
-: > "$CALLS"; approve 1001-1; commit four; run
-                                  check "an approval main has moved past is skipped" "" "$(calls)"
-approve 1002-1; run;              check "the newer commit's approval deploys" "call: " "$(calls)"
-: > "$CALLS"; approve 1003-1-rollback HEAD~1; run; run
-                                  check "a rollback approval rolls back once" "call:rollback " "$(calls)"
-: > "$CALLS"; tag 1005-x; tag other; run
-                                  check "malformed tag names are ignored" "" "$(calls)"
-approve 1006-1; REMOTE_URL=$work/none run
-                                  check "GitHub unreachable: nothing done" "" "$(calls)"
-run;                              check "and the approval still counts afterwards" "call: " "$(calls)"
-: > "$CALLS"; approve 1007-1; exec 8>"$LOCK_FILE"
-if [ -z "${no_flock:-}" ]; then flock -n 8; run; check "a second copy does not run beside the first" "" "$(calls)"; flock -u 8; run; fi
-exec 8>&-
-: > "$CALLS"; sha=$(g rev-parse HEAD)
-tag 1010-1; run;                  check "a tag without GitHub's record waits" "" "$(calls)"
-record 1010 1 push "$sha"; run;   check "and deploys once the record can be read" "call: " "$(calls)"
-: > "$CALLS"
-record 1011 1 push "$sha" waiting; tag 1011-1; run;    check "refused: the production approval is still pending" "" "$(calls)"
-record 1012 1 push "$sha" completed; tag 1012-1; run;  check "refused: the run is over" "" "$(calls)"
-record 1013 1 push "$sha" in_progress .github/workflows/other.yml; tag 1013-1; run
-                                  check "refused: another workflow's run" "" "$(calls)"
-record 1014 1 push "$(g rev-parse HEAD~1)"; tag 1014-1; run
-                                  check "refused: the run is for another commit" "" "$(calls)"
-record 1015 1 push "$sha"; tag 1015-1-rollback; run;   check "refused: a rollback nobody dispatched" "" "$(calls)"
-touch "$PAUSE_FILE"; approve 1016-1; run;              check "paused: nothing done" "" "$(calls)"
-rm "$PAUSE_FILE"; run;            check "resumed: the approval still in progress deploys" "call: " "$(calls)"
-[ "$failures" = 0 ] || { cat "$work/log"; exit 1; }
+failures=0
+script() { bash "$here/pull/portable-office-pull-deploy.sh" >> "$WORK/log" 2>&1 || true; }
+expect() { local got; got=$(tr '\n' ' ' < "$CALLS"); : > "$CALLS"
+  got=${got//$A/A}; got=${got//$B/B}
+  if [ "$2" = "$got" ]; then echo "ok    $1"; else echo "FAIL  $1: expected [$2], got [$got]"; failures=$((failures + 1)); fi; }
+A=$(printf 'a%.0s' {1..40}); B=$(printf 'b%.0s' {1..40}); : > "$CALLS"
+none() { echo '{"workflow_runs":[]}' > "$WORK/runs"; }
+# github <run> <attempt> <commit> [event] [title] [status] [branch] [path]: the run in progress, its job started
+github() {
+  printf '{"workflow_runs":[{"id":%s,"run_attempt":%s,"head_sha":"%s","event":"%s","display_title":"%s","status":"%s","head_branch":"%s","path":"%s"}]}' \
+    "$1" "$2" "$3" "${4:-push}" "${5:-Merge}" "${6:-in_progress}" "${7:-main}" "${8:-.github/workflows/deploy-hostinger.yml}" > "$WORK/runs"
+  job in_progress 7 "$2"; }
+job() { printf '{"jobs":[{"name":"%s","status":"%s","runner_id":%s,"run_attempt":%s}]}' "${4:-Deploy to Hostinger VPS}" "$1" "$2" "$3" > "$WORK/jobs"; }
+
+# gate <reviewers json> <admins can bypass> <branch policy json>
+gate() { printf '{"protection_rules":[%s],"can_admins_bypass":%s,"deployment_branch_policy":%s}' "$1" "$2" "$3" > "$WORK/env"; }
+reviewer='{"type":"required_reviewers","reviewers":[{"type":"User"}]}'; policy='{"custom_branch_policies":true}'
+# checks <name:status:conclusion>...
+checks() { local c out=; for c; do IFS=: read -r n st co <<<"$c"; out+="${out:+,}{\"name\":\"$n\",\"status\":\"$st\",\"conclusion\":\"$co\",\"app\":{\"slug\":\"github-actions\"}}"; done; echo "{\"check_runs\":[$out]}" > "$WORK/checks"; }
+ok3="lint:completed:success typecheck:completed:success build:completed:success"
+gate "$reviewer" false "$policy"; checks $ok3 test:completed:success other:completed:failure
+
+github 100 1 "$A"; script; script;       expect "first run: a run already in progress is not acted on" ""
+none; script;                            expect "no run, nothing done" ""
+github 101 1 "$A"; script; script;       expect "an approved run deploys once" "call:deploy --commit A "
+github 101 2 "$A"; script;               expect "a second attempt of the same run deploys" "call:deploy --commit A "
+github 99 2 "$A"; script;                expect "so does a re-run of an older run" "call:deploy --commit A "
+github 102 1 "$A"; DEPLOY_RC=1 script; script; expect "a failed deploy is not looped" "call:deploy --commit A "
+github 103 1 "$B"; script;               expect "the approved commit is passed on, whatever main is" "call:deploy --commit B "
+github 104 1 "$B"; job queued null 1; script;  expect "the job has no runner yet (approval pending): waits" ""
+job in_progress 7 2; script;             expect "a job of another attempt does not count" ""
+job in_progress 7 1 "Other job"; script; expect "another job does not count" ""
+job in_progress 7 1; script;             expect "deploys once the job has started" "call:deploy --commit B "
+github 105 1 "$B" push Merge waiting; script;   expect "a run waiting for approval: nothing done" ""
+github 105 1 "$B" push Merge completed; script; expect "a finished run: nothing done" ""
+github 105 1 "$B" push Merge in_progress other; script; expect "another branch: nothing done" ""
+github 105 1 "$B" push Merge in_progress main .github/workflows/x.yml; script; expect "another workflow: nothing done" ""
+github 105 1 "$B" pull_request; script;  expect "another event: nothing done" ""
+github 106 1 "$A" workflow_dispatch "Rollback production"; script; script; expect "a manual rollback rolls back once" "call:rollback "
+github 107 1 "$B" push "Rollback production"; script; expect "a commit with that title only deploys" "call:deploy --commit B "
+github 108 1 "$B" workflow_dispatch "Deploy Portable Office"; script; expect "a manual deploy deploys" "call:deploy --commit B "
+gate "" false "$policy"; github 120 1 "$B"; script; expect "refused: production has no reviewer" ""
+gate "$reviewer" false "$policy"; script; expect "and turning the rule on later does not approve that run" ""
+gate "$reviewer" true "$policy"; github 121 1 "$B"; script; expect "refused: administrators can bypass the approval" ""
+gate "$reviewer" false null; github 122 1 "$B"; script; expect "refused: any branch may deploy" ""
+gate "" false "$policy"; github 123 1 "$B" workflow_dispatch "Rollback production"; script; expect "refused: a rollback without a reviewer rule" ""
+gate "$reviewer" false "$policy"
+checks $ok3 test:in_progress:; github 124 1 "$B"; script; expect "tests still running: waits" ""
+checks $ok3; script;                     expect "a missing check: waits" ""
+checks $ok3 test:completed:success; script; expect "deploys once all four passed" "call:deploy --commit B "
+checks $ok3 test:completed:failure; github 125 1 "$B"; script; checks $ok3 test:completed:success; script; expect "refused: a failed check, also when it is green later" ""
+checks $ok3 test:completed:skipped; github 126 1 "$B"; script; expect "refused: a skipped check is no success" ""
+github 127 1 "$B" workflow_dispatch "Rollback production"; script; expect "a rollback needs no checks" "call:rollback "
+checks $ok3 test:completed:success; github 131 1 "$B"; mv "$WORK/token" "$WORK/t"; script; mv "$WORK/t" "$WORK/token"; expect "no credential: nothing done" ""
+github 109 1 "$B"; DOWN=1 script; expect "GitHub unreachable: nothing done" ""
+echo '<html>' > "$WORK/runs"; script;    expect "an unreadable answer: nothing done" ""
+github 109 1 "$B"; touch "$PAUSE_FILE"; script; expect "paused: nothing done" ""
+rm "$PAUSE_FILE"; script;                expect "resumed: the run still in progress deploys" "call:deploy --commit B "
+if [ -z "${no_flock:-}" ]; then
+  github 110 1 "$B"; exec 8>"$STATE_DIR/lock"; flock -n 8; script; expect "a second copy does not run beside the first" ""
+  exec 8>&-; script; expect "and the run is not lost" "call:deploy --commit B "
+else echo "skip  one at a time (no flock here)"; fi
+[ "$failures" = 0 ] || { cat "$WORK/log"; exit 1; }
 echo "all pull-deploy tests passed"

@@ -10,54 +10,92 @@ the missing answers is not confirmed. This design removes the inbound connection
 
 ## How it works
 
-1. The workflow waits for the `production` approval, as today.
-2. It creates the tag `deploy/<run id>-<attempt>` on the approved commit (`-rollback` for a rollback).
-3. Once a minute the server reads main and those tags over outbound HTTPS, without a credential.
-4. For a new tag it asks GitHub's API about that run. It continues only if the run is this repository's
-   deploy workflow, on main, for that commit and attempt, and in progress.
-5. It runs the installed deploy command through the existing sudo rule.
-6. The workflow waits for `/api/build-info` to name the commit, then runs the same page checks as today.
+1. The workflow waits for the `production` approval, as today. Then its job starts, notes the live build, and waits.
+2. Every minute the server reads GitHub's record of the deploy workflow over outbound HTTPS, with its own token.
+3. It acts only on a run of that workflow, on main, in progress, whose deploy job has been given a runner. It
+   also requires that the commit's lint, typecheck, test and build checks all succeeded (it waits while they
+   run), and that `production` has a required reviewer, no administrator bypass and
+   a branch rule. A rollback needs the approval rules, not the checks.
+4. It runs the deploy command through the existing sudo rule, once per run attempt, with `deploy --commit
+   <approved commit>`. That command refuses a commit that is not part of main, exports and builds exactly that
+   commit, checks that the built release names it before switching, and leaves out anything merged later.
+5. The server has read-only access, so it reports nothing to GitHub; its log holds the reason for a refusal or a
+   failure. The workflow reads the result from the live site: SUCCESS only when the site shows a new build of
+   exactly that commit, FAILED when the site answers but has not switched, UNKNOWN when this runner cannot read
+   the site. A runner that cannot reach the site can never report a success.
+
+Building beside the running site, switching only after health checks, and keeping the previous release when a
+deploy fails are done by the release-based deploy script. This trigger adds none of that.
 
 ## Security
 
-- No inbound port, allowlist or firewall change. The server holds no GitHub credential.
-- Someone who can push tags cannot start a deploy with a tag alone (step 4). The approval is only as strong
-  as the `production` environment: it needs a required reviewer and "main only" to be a real gate.
-- The workflow job needs `contents: write` to create the tag.
-- After it has proved itself, the SSH key can be removed from GitHub (owner step).
+- No inbound port, allowlist or firewall change. The server connects to GitHub, never the other way.
+- The server's credential is a fine-grained token for this repository only, with Actions read and nothing else.
+  It cannot write, merge, approve or start a run. It is kept in
+  `/etc/portable-office-pull-deploy.token` (root, mode 600) and systemd hands it to this unit alone.
+- curl checks GitHub's certificate on every request. The token identifies the server to GitHub; it does not
+  authorise a release. The rules in step 3 do.
+- The workflow has read permission only, and no tag or branch signals a deploy, so there is none to forge.
+- Until `production` has those rules the server refuses every run, so installing this too early deploys
+  nothing. On 2026-12-25 the environment had no rules at all.
+- Someone who can change the workflow file on main can change what counts as an approval, as today. Branch
+  protection on main closes that.
+- After this has proved itself, the SSH key can be removed from GitHub (owner step).
 
 ## Before it can be used
 
-- The release-based deploy is active, and the owner has approved this change by PR number.
-- On the server, as `deploy`: `git ls-remote https://github.com/portableofficecabin-lang/Portable-Office.git
-  refs/heads/main` prints a commit, and `node`, `curl` and `flock` are found.
+Required:
+
+- The owner has approved this change by PR number, and the server installation separately.
+- On the server, as the `deploy` user (not root): `curl -sS -o /dev/null -w
+  '%{http_code}' https://api.github.com` prints 200, and `node`, `curl` and `flock` are found.
+- The owner has set the `production` rules: required reviewer, administrators cannot bypass, main only.
+- On a real run: GitHub shows the deploy job without a runner while the approval is pending.
+- The Linux tests pass, including the PM2 daemon case under "Limits".
+- The release-based deploy is active, with a deploy script that knows `--commit`. The older in-place script does
+  not, and it builds inside the live site.
 
 ## Install (root, once)
 
+The owner creates the token (GitHub → Settings → Developer settings → Fine-grained tokens): only this
+repository, the permission above, an expiry date. It is pasted at the hidden prompt below and nowhere else.
+
 ```bash
+cp -a /usr/local/bin/deploy-portable-office /root/deploy-portable-office.before-pull      # for the rollback
+install -m 750 deploy-portable-office.sh /usr/local/bin/deploy-portable-office           # the version with --commit
+( umask 077; read -rsp 'Token: ' t; printf '%s' "$t" > /etc/portable-office-pull-deploy.token )
 install -m 755 portable-office-pull-deploy.sh /usr/local/bin/portable-office-pull-deploy
 install -m 644 portable-office-pull-deploy.service portable-office-pull-deploy.timer /etc/systemd/system/
 touch /etc/portable-office-pull-deploy.paused          # installed, but paused
 systemctl daemon-reload && systemctl enable --now portable-office-pull-deploy.timer
 ```
 
-Then merge the workflow change, and remove the pause file while no run is waiting. The first run only records
-the approvals that already exist.
+Then merge the workflow change, and remove the pause file while no deploy run is in progress. The first
+run only records a run already in progress and does not act on it.
 
 ## Check
 
 - `systemctl list-timers portable-office-pull-deploy.timer` shows the next run.
-- `journalctl -u portable-office-pull-deploy` shows each approval and what was done with it.
+- `journalctl -u portable-office-pull-deploy` shows each approved run and what was done with it.
 - The first approved run ends green, and `/api/build-info` names its commit.
+
+## Change the token
+
+Create the new token, run the `read` line above again, then delete the old token on GitHub. No restart is needed.
+An expired token stops new deploys and nothing else; the journal then says that GitHub could not be read.
 
 ## Pause and roll back
 
-- Pause: `touch /etc/portable-office-pull-deploy.paused`. Resume: remove that file.
-- Remove: `systemctl disable --now portable-office-pull-deploy.timer`, then revert the workflow change. Deploys
-  go over SSH again, as long as the key is still in GitHub. The site itself is not touched by either step.
+- Pause: `touch /etc/portable-office-pull-deploy.paused`. Resume: remove that file. The file
+  stops new deploys, not one that is already running: before maintenance, also check that
+  `systemctl is-active portable-office-pull-deploy.service` prints `inactive`.
+- Remove: `systemctl disable --now portable-office-pull-deploy.timer`, copy
+  `/root/deploy-portable-office.before-pull` back to `/usr/local/bin/deploy-portable-office`, revoke the token on
+  GitHub, then revert the workflow change. Deploys go over SSH again, as long as the key is still in GitHub. The site itself is not touched by either step.
 
 ## Limits
 
-- A failed build on the server shows in the workflow only as a timeout; the reason is in the server's journal.
-- If main moves between the approval and the server's next check, that approval is skipped and its run times
-  out. The newer commit has its own run.
+- After UNKNOWN, look at `/api/build-info` from elsewhere before doing anything else.
+- If the server restarts during a deploy, that run is not repeated and ends as FAILED. Start a new run.
+- To test on Linux before installing: a PM2 daemon first started by a deploy must survive the end of the unit
+  (`KillMode=process`).

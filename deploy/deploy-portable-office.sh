@@ -10,7 +10,7 @@
 #                   The existing sudoers line (command without arguments) also permits
 #                   `... rollback` / `... status`, so nothing in sudoers changes.
 #
-# Usage:            deploy-portable-office [deploy [--allow-non-descendant] | rollback [release-id] |
+# Usage:            deploy-portable-office [deploy [--commit <sha> | --allow-non-descendant] | rollback [release-id] |
 #                                           status | preflight | list | prune]
 #
 # WHY (the 2026-10-10/12 incidents): the legacy script ran `next build` INSIDE the live app
@@ -465,11 +465,14 @@ check_moves_forward() { # live_release sha allow
 }
 
 cmd_deploy() {
-  local allow_non_descendant=0
+  local allow_non_descendant=0 commit=""
   case "${1:-}" in
     "") ;;
+    --commit)
+      commit=${2:-}
+      [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || die "deploy: --commit needs a full 40-character commit id" ;;
     --allow-non-descendant) allow_non_descendant=1 ;;
-    *) die "deploy: unknown option '$1' (only --allow-non-descendant)" ;;
+    *) die "deploy: unknown option '$1' (only --commit <sha> or --allow-non-descendant)" ;;
   esac
   preflight_checks
   local old_port new_port old_name new_name old_rel sha build_id
@@ -477,6 +480,14 @@ cmd_deploy() {
   old_name=$(slot_name_for_port "$old_port"); new_name=$(slot_name_for_port "$new_port")
   old_rel=$(readlink -e "$CURRENT" 2>/dev/null || true)
   sha=$(fetch_source)
+  # --commit builds exactly the approved commit, also when $BRANCH has moved on since the approval. The commit
+  # must be part of $BRANCH, so a commit that was never merged cannot be deployed.
+  if [ -n "$commit" ]; then
+    git -C "$REPO" merge-base --is-ancestor "$commit" "$sha" 2>/dev/null \
+      || die "deploy: $commit is not part of $BRANCH — nothing deployed"
+    [ "$sha" = "$commit" ] || log "deploy: $BRANCH has moved on to $sha; building the approved $commit only"
+    sha=$commit
+  fi
   log "deploy: $BRANCH @ $sha   live: $old_name:$old_port${old_rel:+ ($old_rel)}"
   check_moves_forward "$old_rel" "$sha" "$allow_non_descendant"
   if [ -n "$old_rel" ] && [ "$(cat "$old_rel/REVISION" 2>/dev/null)" = "$sha" ]; then
@@ -583,7 +594,7 @@ CMD=${1:-deploy}
 shift || true
 case "$CMD" in
   deploy|rollback|status|preflight|list|prune) ;;
-  *) echo "usage: deploy-portable-office [deploy [--allow-non-descendant] | rollback [release-id] | status | preflight | list | prune]" >&2; exit 2 ;;
+  *) echo "usage: deploy-portable-office [deploy [--commit <sha> | --allow-non-descendant] | rollback [release-id] | status | preflight | list | prune]" >&2; exit 2 ;;
 esac
 require_root
 mkdir -p "$LOG_DIR"

@@ -1,101 +1,124 @@
 #!/usr/bin/env bash
-# portable-office-pull-deploy: runs the installed deploy command when GitHub holds a NEW approval.
+# portable-office-pull-deploy: runs the installed deploy command when GitHub shows a NEW approved deploy run.
 #
-# WHY: the "Deploy Portable Office" workflow used to reach this server over SSH. Since 2026-12-15 most
-# GitHub runners hosted on AWS get no answer on port 22, so deploys failed at random. Here the server asks
-# GitHub instead, over outbound HTTPS and without a credential. Nothing inbound is needed, and the firewall
-# stays as it is.
+# WHY: the "Deploy Portable Office" workflow used to reach this server over SSH, and since 2026-12-15 many
+# runners get no answer on port 22. Here the server asks GitHub instead, over outbound HTTPS and with a
+# credential of its own (see README). Nothing inbound is needed, and the firewall stays as it is.
 #
-# AN APPROVAL is a tag the workflow creates after the `production` environment gate:
-#     deploy/<run id>-<attempt>            deploy the commit the tag points at
-#     deploy/<run id>-<attempt>-rollback   re-activate the previous release
-# Run ids only grow, so the highest one is the latest approval.
+# AN APPROVAL is GitHub's own public record of a run of deploy-hostinger.yml on main that is in progress AND
+# whose job has been given a runner. That job names the `production` environment, so with a required reviewer
+# it gets a runner only after the approval. No tag or branch signals a deploy.
+#
+# REFUSED, whatever the run says:
+#   - every deploy and rollback while `production` has no required reviewer, lets administrators bypass it, or
+#     accepts any branch. Without those rules a run in progress is not an approval.
+#   - a commit whose lint, typecheck, test and build checks did not all succeed. Checks still running: wait.
 #
 # RULES
-#   - Each approval is acted on ONCE, also when it fails or the server restarts half-way. Trying again
-#     takes a new workflow run, never a loop on the server.
-#   - A deploy runs only while its commit is still the head of main, because the deploy command builds
-#     main's head. An approval that main has moved past is skipped; the newer merge has its own run.
-#   - On its first run it records the approvals that already exist and acts on none of them.
-#   - A tag alone is not enough. GitHub's record of that run must say: this repository's deploy workflow,
-#     on main, same commit, same attempt, in progress now. The run has one job, and that job waits for the
-#     production approval, so it is in progress only after the approval. Pushing a tag cannot fake that.
-#   - While PAUSE_FILE exists it does nothing (maintenance window). Approvals given meanwhile time out in
-#     the workflow and are then refused, because their run is no longer in progress.
+#   - Each run attempt is acted on ONCE, also when the deploy fails or the server restarts half-way. Trying
+#     again takes a new run on GitHub, never a loop on the server.
+#   - The deploy command is given the approved commit and builds that one, never "the latest main". It refuses
+#     a commit that is not part of main or that is older than the live one.
+#   - Its first run records a run already in progress and does not act on it.
+#   - While PAUSE_FILE exists it does nothing (maintenance window).
 #
 # Runs as the `deploy` user from portable-office-pull-deploy.timer and uses the sudo rule that user already
 # has. Settings come from the environment only in the tests; the systemd unit sets none.
 set -Eeuo pipefail
 umask 077
 
-REMOTE_URL=${REMOTE_URL:-https://github.com/portableofficecabin-lang/Portable-Office.git}
-RUNS_API=${RUNS_API:-https://api.github.com/repos/portableofficecabin-lang/Portable-Office/actions/runs}
+REPO=portableofficecabin-lang/Portable-Office
+API=${API:-https://api.github.com/repos/$REPO}
+# systemd hands the token over from a root-only file (LoadCredential).
+TOKEN_FILE=${TOKEN_FILE:-${CREDENTIALS_DIRECTORY:-/nonexistent}/github-token}
 DEPLOY_COMMAND=${DEPLOY_COMMAND:-sudo -n /usr/local/bin/deploy-portable-office}
 PAUSE_FILE=${PAUSE_FILE:-/etc/portable-office-pull-deploy.paused}
 STATE_DIR=${STATE_DIR:-/var/lib/portable-office-pull-deploy}
-LOCK_FILE=${LOCK_FILE:-$STATE_DIR/lock}
-STATE=$STATE_DIR/last-approval
+HANDLED=$STATE_DIR/handled-runs
 
 log() { printf '%s  %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
+quit() { log "$1; nothing done, will ask again"; exit 0; }
+# The token travels through a pipe, never on a command line that `ps` could show.
+api() { local path=$1; shift; curl -fsS --max-time 30 -H @<(printf 'Authorization: Bearer %s\n' "$token") "$@" "$API/$path"; }
 
 [ ! -e "$PAUSE_FILE" ] || exit 0
 mkdir -p "$STATE_DIR"
-exec 9>"$LOCK_FILE"
+exec 9>"$STATE_DIR/lock"
 flock -n 9 || exit 0   # the previous run is still deploying
+token=$(cat "$TOKEN_FILE" 2>/dev/null) && [ -n "$token" ] || quit "no GitHub credential"
 
-# One request, so main and the approvals are read at the same moment. GIT_TERMINAL_PROMPT=0: never wait
-# for a password. A network failure changes nothing; the timer asks again.
-if ! refs=$(GIT_TERMINAL_PROMPT=0 timeout 60 git ls-remote "$REMOTE_URL" refs/heads/main 'refs/tags/deploy/*'); then
-  log "GitHub could not be read; nothing done"
-  exit 0
-fi
-
-main=$(awk '$2 == "refs/heads/main" { print $1 }' <<<"$refs")
-latest=$(sed -nE 's#^([0-9a-f]{40})[[:space:]]+refs/tags/deploy/([0-9]+)-([0-9]+)(-rollback)?$#\2 \3 \1 \4#p' <<<"$refs" \
-  | sort -k1,1n -k2,2n | tail -n 1)
-
-if [ ! -f "$STATE" ]; then
-  read -r run attempt _ <<<"${latest:-0 0}"
-  echo "$run $attempt" > "$STATE"
-  log "first run: approvals up to $run-$attempt are recorded as already handled"
-  exit 0
-fi
-[ -n "$latest" ] || exit 0
-
-read -r run attempt commit action <<<"$latest"
-read -r done_run done_attempt < "$STATE"
-if [ "$run" -lt "$done_run" ] || { [ "$run" -eq "$done_run" ] && [ "$attempt" -le "$done_attempt" ]; }; then exit 0; fi
-
-handled() { echo "$run $attempt" > "$STATE.new" && mv "$STATE.new" "$STATE"; }
-
-# One API call per NEW tag only (GitHub allows 60 an hour without a credential). No answer: ask again on
-# the next tick. An answer that does not match: refuse this approval for good.
-if ! record=$(curl -fsS --max-time 30 "$RUNS_API/$run"); then
-  log "approval $run-$attempt: GitHub's record of the run could not be read; will ask again"
-  exit 0
-fi
-found=$(node -e '
+# The workflow's concurrency group allows one run at a time. Prints "<run> <attempt> <commit> <action>".
+record=$(api "actions/workflows/deploy-hostinger.yml/runs?branch=main&status=in_progress&per_page=5") || quit "GitHub's run list could not be read"
+runs=$(node -e '
   let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
-    const r = JSON.parse(s);
-    console.log([r.id, r.run_attempt, r.path, r.head_branch, r.status, r.event, r.head_sha].join(" "));
-  });' <<<"$record" 2>/dev/null) || found="an unreadable record"
-events=push; [ "$action" = "-rollback" ] && events=workflow_dispatch
-expected="$run $attempt .github/workflows/deploy-hostinger.yml main in_progress"
-case "$found" in
-  "$expected $events $commit" | "$expected workflow_dispatch $commit") ;;
-  *) handled; log "approval $run-$attempt REFUSED: GitHub's record is [$found]"; exit 0 ;;
-esac
+    for (const r of JSON.parse(s).workflow_runs) {
+      const manual = r.event === "workflow_dispatch";
+      if (r.path !== ".github/workflows/deploy-hostinger.yml" || r.head_branch !== "main" || r.status !== "in_progress") continue;
+      if (!manual && r.event !== "push") continue;
+      // The workflow sets this title for a manual rollback only. A commit can carry any title, a push never rolls back.
+      const action = manual && r.display_title === "Rollback production" ? "rollback" : "deploy";
+      console.log(r.id, r.run_attempt, r.head_sha, action);
+    }
+  });' <<<"$record" 2>/dev/null) || quit "GitHub's run list was not understood"
 
-# Recorded BEFORE acting: a crash half-way must not repeat the deploy by itself.
-handled
-read -r -a command <<<"$DEPLOY_COMMAND"
-if [ "$action" = "-rollback" ]; then
-  log "approval $run-$attempt: rollback"
-  exec "${command[@]}" rollback
-fi
-if [ "$commit" != "$main" ]; then
-  log "approval $run-$attempt is for ${commit:0:12}, but main is ${main:0:12}; skipped"
+if [ ! -f "$HANDLED" ]; then
+  awk 'NF { print $1 "-" $2 }' <<<"$runs" > "$HANDLED"
+  log "first run: ready; a run already in progress is not acted on"
   exit 0
 fi
-log "approval $run-$attempt: deploying ${commit:0:12}"
-exec "${command[@]}"
+
+while read -r run attempt commit action; do
+  [ -n "$run" ] || break
+  ! grep -qxF -- "$run-$attempt" "$HANDLED" || continue
+
+  # Has the gated job really started? Not yet is no refusal: ask again.
+  record=$(api "actions/runs/$run/jobs") || quit "run $run-$attempt: its jobs could not be read"
+  node -e '
+    let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
+      const started = JSON.parse(s).jobs.some((j) => j.name === "Deploy to Hostinger VPS" && j.status === "in_progress"
+        && j.runner_id > 0 && String(j.run_attempt) === process.argv[1]);
+      process.exit(started ? 0 : 1);
+    });' "$attempt" <<<"$record" 2>/dev/null || quit "run $run-$attempt: the approved job has not started"
+
+  name=$run-$attempt
+  refuse() { echo "$name" >> "$HANDLED"; log "run $name REFUSED: $1"; }
+  record=$(api "environments/production") || quit "run $name: the production rules could not be read"
+  gate=$(node -e '
+    let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
+      const e = JSON.parse(s);
+      const reviewer = e.protection_rules.some((r) => r.type === "required_reviewers" && r.reviewers.length > 0);
+      console.log(reviewer && e.can_admins_bypass === false && e.deployment_branch_policy ? "set" : "missing");
+    });' <<<"$record" 2>/dev/null) || quit "run $name: the production rules were not understood"
+  [ "$gate" = set ] || { refuse "production needs a required reviewer, no administrator bypass and a branch rule"; continue; }
+
+  if [ "$action" = deploy ]; then
+    record=$(api "commits/$commit/check-runs?per_page=100") || quit "run $name: the checks could not be read"
+    # The endpoint returns the latest result of each check.
+    checks=$(node -e '
+      let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
+        const runs = JSON.parse(s).check_runs.filter((c) => c.app.slug === "github-actions");
+        const state = ["lint", "typecheck", "test", "build"].map((name) => {
+          const own = runs.filter((c) => c.name === name);
+          if (own.some((c) => c.status === "completed" && c.conclusion !== "success")) return "failed";
+          return own.length > 0 && own.every((c) => c.status === "completed") ? "passed" : "waiting";
+        });
+        console.log(state.includes("failed") ? "failed" : state.includes("waiting") ? "waiting" : "passed");
+      });' <<<"$record" 2>/dev/null) || quit "run $name: the checks were not understood"
+    case "$checks" in
+      passed) ;;
+      failed) refuse "lint, typecheck, test and build did not all succeed for ${commit:0:12}"; continue ;;
+      *) quit "run $name: waiting for the checks of ${commit:0:12}" ;;
+    esac
+  fi
+  arguments=(rollback)
+  [ "$action" = rollback ] || arguments=(deploy --commit "$commit")
+
+  # Recorded BEFORE acting: a crash half-way must not repeat the deploy by itself.
+  echo "$name" >> "$HANDLED"
+  log "run $name: ${arguments[*]}"
+  read -r -a command <<<"$DEPLOY_COMMAND"
+  # 9>&-: a process manager started by the deploy must not keep this script's lock.
+  rc=0; "${command[@]}" "${arguments[@]}" 9>&- || rc=$?
+  log "run $name: finished with exit code $rc"
+  exit "$rc"
+done <<<"$runs"

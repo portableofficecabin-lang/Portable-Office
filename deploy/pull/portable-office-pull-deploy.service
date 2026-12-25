@@ -5,8 +5,15 @@ Wants=network-online.target
 
 [Service]
 Type=oneshot
+# If PM2's daemon is ever started by a deploy it belongs to this unit; the default would kill it, and the
+# site with it, when the unit ends.
+KillMode=process
 User=deploy
+# Root-only file; systemd shows it to this unit alone.
+LoadCredential=github-token:/etc/portable-office-pull-deploy.token
 # systemd creates /var/lib/portable-office-pull-deploy for that user.
 StateDirectory=portable-office-pull-deploy
 ExecStart=/usr/local/bin/portable-office-pull-deploy
-TimeoutStartSec=30min
+# Only against a hang. It ends this script, not a deploy still running (KillMode=process); GitHub then shows
+# the result as unknown, and the deploy script's own lock keeps a second deploy out.
+TimeoutStartSec=40min

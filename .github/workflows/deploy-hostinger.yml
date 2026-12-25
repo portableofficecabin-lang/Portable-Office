@@ -1,5 +1,8 @@
 name: Deploy Portable Office
 
+# The server reads this title to tell a manual rollback from a deploy (deploy/pull/). Empty = GitHub's default.
+run-name: ${{ github.event.inputs.action == 'rollback' && 'Rollback production' || '' }}
+
 on:
   push:
     branches:
@@ -29,11 +32,22 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment: production
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
-      contents: write # creates the approval tag
+      contents: read
 
     steps:
+      # The server is not contacted. Once a job of this name is running, i.e. after the production approval,
+      # the server sees that in GitHub's public record of this run and deploys (deploy/pull/).
+      # Keep this step first: it notes the live build before the server can replace it.
+      - name: Note the live build
+        shell: bash
+        run: |
+          set -euo pipefail
+          before=$(curl -fsS --max-time 20 --retry 3 --retry-all-errors https://portableofficecabin.com/api/build-info | jq -r '.buildId // ""' || true)
+          echo "$before" > "$RUNNER_TEMP/build-before"
+          echo "Live build before: ${before:-unknown}"
+
       # The page list for the post-deploy check comes from the commit that was just deployed,
       # so a city page that is in the code but not on the site is reported, not assumed.
       - name: Check out the deployed commit
@@ -59,51 +73,37 @@ jobs:
           echo "new=$new" >> "$GITHUB_OUTPUT"
           echo "Routes introduced by this deploy: ${new:-none}"
 
-      # The server is not contacted. This tag is the approval it looks for once a minute (deploy/pull/).
-      # The server also checks with GitHub that THIS run is in progress, which it is only after the
-      # production approval, so a tag pushed by hand deploys nothing.
-      - name: Hand the approved commit to the server
-        shell: bash
-        env:
-          ACTION: ${{ github.event.inputs.action || 'deploy' }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          tag="deploy/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          case "$ACTION" in
-            deploy)
-              main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
-              [ "$main" = "$GITHUB_SHA" ] || { echo "::error::main has moved on to $main; that commit's own run deploys it. Nothing was started."; exit 1; } ;;
-            rollback) tag="$tag-rollback" ;;
-            *) echo "::error::unknown action '$ACTION'"; exit 1 ;;
-          esac
-          before=$(curl -fsS --max-time 20 https://portableofficecabin.com/api/build-info | jq -r .startedAt || true)
-          date -u +%Y-%m-%dT%H:%M:%S > "$RUNNER_TEMP/approved-at"
-          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
-          echo "Approval $tag created. Live process before: ${before:-unknown}"
-
-      # Done when the site is served by a process started after the approval (and, for a deploy, built from
-      # this commit). 22 minutes: the build plus the server's one-minute check.
-      - name: Wait for the server to switch
+      # The server has read-only access to GitHub, so the result is read from the live site:
+      # SUCCESS  the site itself shows a new build id and, for a deploy, exactly this commit.
+      # FAILED   the site answers, and after 42 minutes it is still not on this commit's new build.
+      # UNKNOWN  the site does not answer this runner, so nothing can be said. Never a success.
+      # 42 minutes: longer than the server's own limit for one deploy (40).
+      - name: Wait for the live site to switch
         shell: bash
         env:
           ACTION: ${{ github.event.inputs.action || 'deploy' }}
         run: |
           set -euo pipefail
-          approved=$(cat "$RUNNER_TEMP/approved-at")
-          for _ in $(seq 1 88); do
-            info=$(curl -fsS --max-time 10 https://portableofficecabin.com/api/build-info 2>/dev/null || echo '{}')
+          before=$(cat "$RUNNER_TEMP/build-before")
+          result() { echo "### Deployment: $1" >> "$GITHUB_STEP_SUMMARY"; echo "$2" >> "$GITHUB_STEP_SUMMARY"; }
+          end=$((SECONDS + 42 * 60)); misses=0 # unanswered requests in a row
+          while [ "$SECONDS" -lt "$end" ]; do
+            info=$(curl -fsS --max-time 10 https://portableofficecabin.com/api/build-info 2>/dev/null) || info='{}'
+            build=$(jq -r '.buildId // ""' <<<"$info" 2>/dev/null || true)
             commit=$(jq -r '.commit // ""' <<<"$info" 2>/dev/null || true)
-            started=$(jq -r '.startedAt // ""' <<<"$info" 2>/dev/null || true)
-            if [[ "$started" > "$approved" ]] && { [ "$ACTION" = rollback ] || [ "$commit" = "$GITHUB_SHA" ]; }; then
-              echo "Live: $info"
-              { echo "DEPLOYED_REVISION=$commit"; echo "DEPLOYED_BUILD_ID=$(jq -r '.buildId // ""' <<<"$info")"; } > "$RUNNER_TEMP/deploy.log"
-              exit 0
+            if [ -n "$build" ]; then misses=0; else misses=$((misses + 1)); fi
+            if [ -n "$build" ] && [ -n "$before" ] && [ "$build" != "$before" ] && { [ "$ACTION" = rollback ] || [ "$commit" = "$GITHUB_SHA" ]; }; then
+              { echo "DEPLOYED_REVISION=$commit"; echo "DEPLOYED_BUILD_ID=$build"; } > "$RUNNER_TEMP/deploy.log"
+              result SUCCESS "Live: $info"; exit 0
             fi
             sleep 15
           done
-          echo "::error::The site did not switch within 22 minutes. Reason: journalctl -u portable-office-pull-deploy on the server. Last answer: $info"
-          exit 1
+          if [ -z "$before" ] || [ "$misses" -ge 4 ]; then
+            message="This runner could not read the live build (before: ${before:-no answer}; now: $info). The deploy may have worked. Open https://portableofficecabin.com/api/build-info elsewhere before doing anything: if it names $GITHUB_SHA, only the page checks are missing."
+            echo "::error::RESULT UNKNOWN. $message"; result UNKNOWN "$message"; exit 1
+          fi
+          message="The site is not on a new build of $GITHUB_SHA. The server refused, failed or never started. Reason: journalctl -u portable-office-pull-deploy on the server. Live now: $info"
+          echo "::error::FAILED. $message"; result FAILED "$message"; exit 1
 
       # ── Post-deploy verification ─────────────────────────────────────────────────────────
       # With the release-based server script (deploy/deploy-portable-office.sh) the new release

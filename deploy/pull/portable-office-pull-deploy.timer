@@ -1,5 +1,5 @@
 [Unit]
-Description=Portable Office: ask GitHub for a new deploy approval every minute
+Description=Portable Office: ask GitHub for a newly approved deploy every minute
 
 [Timer]
 OnBootSec=2min
