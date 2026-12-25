@@ -501,6 +501,22 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transportation, unloading, positioning and additional customisations are quoted separately according to the delivery PIN code, transportation route and project requirements.",
   },
+  /*
+   * Portable Cloud Kitchen, 20 × 10 ft (id 79). Owner's page copy, 2026-12-24: one 20 × 10 ft cloud kitchen
+   * with a 10 ft cooking line, an 8 ft exhaust hood, preparation and washing areas and a rider dispatch
+   * hatch, enquiry-only with the copy's "Request a Quote" and never fed. The copy gives the price: ₹5,25,100
+   * inclusive of 18% GST, ex-works. `covers` names the ex-works standard model and `quotedSeparately` is the
+   * copy's "Pricing" sentence on transportation, word for word. Only the GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹5,25,100 including 18% GST exactly.
+   */
+  "POC-PCK-2010": {
+    label: "Ex-works price",
+    basePrice: 445_000,
+    covers: "Ex-works price for the standard 20 × 10 ft Portable Cloud Kitchen.",
+    quotedSeparately:
+      "Transportation, unloading, positioning and additional customisation charges will be quoted separately according to the delivery location and project requirements.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
