@@ -61,12 +61,15 @@ The owner chooses one of two credentials with those same permissions:
 
 - **A separate read-only GitHub App** (recommended): it does not depend on the shared account's password or tokens,
   and its tokens last one hour. It needs a small command that prints such a token, set as `TOKEN_COMMAND` in a
-  systemd drop-in, with the App's key as the root-only file. That command is not part of this draft yet.
-  The command runs as the `deploy` user, so its path is set only in that drop-in
-  (`/etc/systemd/system/portable-office-pull-deploy.service.d/`), and the drop-in, the command's file and every
-  folder above it must belong to root and not be writable by `deploy`. Check with `namei -l <path>`. What it prints
-  is used as the token and never logged, and neither are its error messages: if it fails, the journal says only "no GitHub
-  credential".
+  systemd drop-in. The command is `gh-app-credential.mjs`, kept outside this repository; see "With a GitHub App".
+  - The key stays root-only on disk (root:root, 600). Never make it readable by `deploy`: an App key does not expire.
+    The unit gets it through its own `LoadCredential` line and reads it from systemd's credentials folder.
+  - Everything the command loads must belong to root and not be writable by `deploy`: the interpreter, the script and
+    every folder above them. The script is one file that uses only Node's built-in modules, because Node would
+    otherwise load a `node_modules` from any folder above it. The poller checks the interpreter, the script and their
+    folders on every run and refuses otherwise. Check by hand with `namei -l <path>`.
+  - What the command prints is used as the token and never logged, and neither are its error messages. The
+    journal says only that the command failed; run the `check` command to try again.
 - **A fine-grained token** of the account that owns the repository, 90 days. The steps below are for this one. It is
   pasted at the hidden prompt and nowhere else: not in a chat, a file in git or a message.
 
@@ -100,6 +103,34 @@ Before removing the pause file, test the credential. This reads everything a dep
 ```bash
 systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-token:/etc/portable-office-pull-deploy.token \
   /usr/local/bin/portable-office-pull-deploy check
+```
+
+### With a GitHub App
+
+Instead of the `read` line: put the App's key in `/etc/portable-office-pull-deploy.app-key.pem` (root, mode 600) and
+`gh-app-credential.mjs` in `/usr/local/lib/portable-office-pull-deploy/` (root, mode 644), then create
+`/etc/systemd/system/portable-office-pull-deploy.service.d/github-app.conf`:
+
+```ini
+[Service]
+# The empty line drops the token file of the main unit. %d is the folder where systemd puts the key.
+LoadCredential=
+LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem
+Environment=GH_APP_ID=<app id> GH_APP_INSTALLATION_ID=<installation id> GH_APP_PROFILE=server-read
+Environment=GH_APP_KEY_FILE=%d/github-app-key GH_APP_CACHE_DIR=/var/lib/portable-office-pull-deploy/token-cache
+Environment="TOKEN_COMMAND=/usr/bin/node /usr/local/lib/portable-office-pull-deploy/gh-app-credential.mjs token"
+```
+
+Run `systemctl daemon-reload` and `systemctl show portable-office-pull-deploy.service -p Environment -p LoadCredential`
+to see that it took effect. Use the path that `command -v node` prints. Before relying on it, run the helper's own
+tests once on the server as `deploy`. The `check` command does not read the drop-in, so it needs the settings itself:
+
+```bash
+systemd-run --wait --pipe --uid=deploy -p LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem \
+  bash -c 'GH_APP_ID=<app id> GH_APP_INSTALLATION_ID=<installation id> GH_APP_PROFILE=server-read \
+    GH_APP_KEY_FILE=$CREDENTIALS_DIRECTORY/github-app-key \
+    TOKEN_COMMAND="/usr/bin/node /usr/local/lib/portable-office-pull-deploy/gh-app-credential.mjs token" \
+    /usr/local/bin/portable-office-pull-deploy check'
 ```
 
 ## Renew the credential

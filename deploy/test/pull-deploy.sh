@@ -5,7 +5,7 @@ set -Eeuo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 WORK=$(mktemp -d); export WORK; trap 'rm -rf "$WORK"' EXIT
 export STATE_DIR=$WORK/state DEPLOY_COMMAND=$WORK/deploy PAUSE_FILE=$WORK/paused API=api TOKEN_FILE=$WORK/token CALLS=$WORK/calls
-echo secret-token > "$WORK/token"
+echo secret_token > "$WORK/token"
 mkdir "$WORK/bin"; PATH=$WORK/bin:$PATH
 stub() { cat > "$1"; chmod +x "$1"; }
 stub "$WORK/deploy" <<'S'
@@ -17,7 +17,7 @@ stub "$WORK/bin/curl" <<'S'
 echo x >> "$WORK/asked"
 [ -z "${DOWN:-}" ] || exit 6
 [ -z "${HTTP:-}" ] || { printf '{}\n%s' "$HTTP"; exit 0; }
-case "$*" in *secret-token*) echo TOKEN-ON-COMMAND-LINE >> "$CALLS" ;; esac
+case "$*" in *secret_token*) echo TOKEN-ON-COMMAND-LINE >> "$CALLS" ;; esac
 case " $* " in *" -d "*|*" -X "*|*" --data"*) echo WRITE-ATTEMPT >> "$CALLS" ;; esac
 case "${!#}" in */jobs) cat "$WORK/jobs" ;; */environments/*) cat "$WORK/env" ;; */check-runs*) cat "$WORK/checks" ;; */commits/main) echo '{"sha":"x"}' ;; *) cat "$WORK/runs" ;; esac
 printf '\n200'
@@ -88,12 +88,28 @@ HTTP=500 script;                         expect "GitHub failing: nothing done" "
 HTTP=429 script; : > "$WORK/asked"; script; expect "rate limited: nothing done, and it stops asking" ""
 if [ -s "$WORK/asked" ]; then echo "FAIL  it still asked GitHub"; failures=$((failures + 1)); fi
 echo 1 > "$STATE_DIR/retry-at"; script;  expect "after the pause the same run deploys" "call:deploy --commit B "
-github 135 1 "$B"; TOKEN_COMMAND="echo secret-token" TOKEN_FILE=/none script; expect "a token from a command works too" "call:deploy --commit B "
-github 136 1 "$B"; TOKEN_COMMAND=false script; expect "a failing token command: nothing done" ""
+github 135 1 "$B"
+refused() { : > "$WORK/log"; script; expect "$1" ""; says "and the log says so" "$2"; }
+printf '#!/bin/sh\necho secret_token\n' > "$WORK/cmd"; chmod 755 "$WORK/cmd"
+TOKEN_COMMAND="echo secret_token" refused "a token command without a full path: nothing done" "not root's"
+TOKEN_COMMAND="$WORK/cmd" ROOT_UID=$(id -u) refused "a token command this user can change: nothing done" "not root's"
+chmod 555 "$WORK/cmd"
+TOKEN_COMMAND="$WORK/cmd" ROOT_UID=$(id -u) refused "a folder above it this user can change: nothing done" "not root's"
+TOKEN_COMMAND="/bin/echo $WORK/cmd" refused "the same for a file given to the command: nothing done" "not root's"
+printf 'secret_token\r\n' > "$WORK/crlf"; printf 'secret\r_token' > "$WORK/cr"; printf 'secret_token\nX-Extra: 1\n' > "$WORK/two"; : > "$WORK/empty"
+# Git Bash on Windows drops a CR before the line end by itself, so that case needs a real Linux bash.
+files="cr two empty"; cr=$(printf 'x\r\n'); [ "${#cr}" = 1 ] || files="crlf $files"
+for f in $files; do TOKEN_FILE=$WORK/$f refused "a token file that is not one plain token ($f): nothing done" "not in a token's format"; done
+# These need a system command that this user cannot change. Not so in a Windows checkout; there CI covers them.
+if [ ! -w /bin/echo ] && [ "$(stat -c %u /bin/echo)" = 0 ]; then
+  TOKEN_COMMAND="/bin/echo two words" refused "a command that prints no plain token: nothing done" "not in a token's format"
+  TOKEN_COMMAND=/bin/false refused "a failing token command: nothing done" "the token command failed"
+  TOKEN_COMMAND="/bin/echo secret_token" TOKEN_FILE=/none script; expect "a token from root's command works" "call:deploy --commit B "
+else echo "skip  token commands that work (no root-owned commands here)"; script; expect "the same run deploys once the credential is fine" "call:deploy --commit B "; fi
 if bash "$here/pull/portable-office-pull-deploy.sh" check >> "$WORK/log" 2>&1; then echo "ok    check: passes"; else echo "FAIL  check"; failures=$((failures + 1)); fi
 expect "check deploys nothing" ""
 if HTTP=403 bash "$here/pull/portable-office-pull-deploy.sh" check >> "$WORK/log" 2>&1; then echo "FAIL  check passed without permission"; failures=$((failures + 1)); else echo "ok    check: fails without permission"; fi
-if grep -q secret-token "$WORK/log"; then echo "FAIL  the token is in the log"; failures=$((failures + 1)); else echo "ok    the token is never logged"; fi
+if grep -q secret_token "$WORK/log"; then echo "FAIL  the token is in the log"; failures=$((failures + 1)); else echo "ok    the token is never logged"; fi
 github 109 1 "$B"; DOWN=1 script; expect "GitHub unreachable: nothing done" ""
 echo '<html>' > "$WORK/runs"; script;    expect "an unreadable answer: nothing done" ""
 github 109 1 "$B"; touch "$PAUSE_FILE"; script; expect "paused: nothing done" ""

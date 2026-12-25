@@ -38,6 +38,7 @@ API=${API:-https://api.github.com/repos/$REPO}
 TOKEN_FILE=${TOKEN_FILE:-${CREDENTIALS_DIRECTORY:-/nonexistent}/github-token}
 # Alternative to the file: a command that prints a short-lived read-only token (GitHub App).
 TOKEN_COMMAND=${TOKEN_COMMAND:-}
+ROOT_UID=${ROOT_UID:-0}
 DEPLOY_COMMAND=${DEPLOY_COMMAND:-sudo -n /usr/local/bin/deploy-portable-office}
 PAUSE_FILE=${PAUSE_FILE:-/etc/portable-office-pull-deploy.paused}
 STATE_DIR=${STATE_DIR:-/var/lib/portable-office-pull-deploy}
@@ -63,17 +64,40 @@ api() {
   log "GitHub answered $http for ${1%%\?*}: $why" >&2
   return 1
 }
+# True if the path and every folder above it belong to root and this user cannot change them, for the path as
+# written and for the real file behind any links.
+only_roots() {
+  local path
+  for path in "$1" "$(readlink -f -- "$1")"; do
+    [ -e "$path" ] || return 1
+    while :; do
+      [ ! -w "$path" ] && [ "$(stat -c %u -- "$path")" = "$ROOT_UID" ] || return 1
+      [ "$path" != / ] || break
+      path=$(dirname -- "$path")
+    done
+  done
+}
+# Sets token, or problem. Checked on every run, because ownership can change long after the installation.
 read_token() {
+  local command word
+  token=""; problem="none found"
   if [ -n "$TOKEN_COMMAND" ]; then
-    local command; read -r -a command <<<"$TOKEN_COMMAND"
-    token=$("${command[@]}" 2>/dev/null) || token=""
-  else token=$(cat "$TOKEN_FILE" 2>/dev/null) || token=""; fi
-  [ -n "$token" ]
+    read -r -a command <<<"$TOKEN_COMMAND"
+    problem="the token command or a folder above it is not root's"
+    [[ "${command[0]}" = /* ]] || return 1
+    for word in "${command[@]}"; do [[ "$word" != /* ]] || only_roots "$word" || return 1; done
+    problem="the token command failed"
+    token=$("${command[@]}" 2>/dev/null </dev/null) || { token=""; return 1; }
+  else
+    token=$(cat "$TOKEN_FILE" 2>/dev/null) || { token=""; return 1; }
+  fi
+  # curl sends every line it is given as a header, so nothing but one plain token may pass.
+  [[ "$token" =~ ^[A-Za-z0-9_]+$ ]] || { token=""; problem="not in a token's format"; return 1; }
 }
 
 if [ "${1:-}" = check ]; then
   RETRY_AT=/dev/null
-  read_token || { log "no GitHub credential"; exit 1; }
+  read_token || { log "no GitHub credential ($problem)"; exit 1; }
   main=$(api commits/main | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>console.log(JSON.parse(s).sha))' 2>/dev/null) || { log "main could not be read"; exit 1; }
   run=$(api "actions/workflows/deploy-hostinger.yml/runs?per_page=1" | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>console.log(JSON.parse(s).workflow_runs[0].id))' 2>/dev/null) || { log "the deploy runs could not be read"; exit 1; }
   for path in "actions/runs/$run/jobs" environments/production "commits/$main/check-runs"; do api "$path" > /dev/null || exit 1; done
@@ -86,7 +110,7 @@ mkdir -p "$STATE_DIR"
 exec 9>"$STATE_DIR/lock"
 flock -n 9 || exit 0   # the previous run is still deploying
 [ "$(date +%s)" -ge "$(cat "$RETRY_AT" 2>/dev/null || echo 0)" ] || exit 0
-read_token || quit "no GitHub credential"
+read_token || quit "no GitHub credential ($problem)"
 
 # The workflow's concurrency group allows one run at a time. Prints "<run> <attempt> <commit> <action>".
 record=$(api "actions/workflows/deploy-hostinger.yml/runs?branch=main&status=in_progress&per_page=5") || quit "GitHub's run list could not be read"
