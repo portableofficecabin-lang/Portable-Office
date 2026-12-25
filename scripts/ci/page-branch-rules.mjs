@@ -6,8 +6,13 @@
  * The automation only ever finishes ONE kind of merge: main and a product-page branch both added
  * catalogue entries at the same place. Everything else stops with a "needs one update by hand" report:
  *   1. only PRs labelled auto-update-approved (APPROVAL_LABEL) from branches named content/...
- *      (APPROVED_BRANCH_PREFIXES), not drafts, not forks; the no-auto-update label (OPT_OUT_LABEL)
- *      overrides every other setting, including a manual run for that PR;
+ *      (APPROVED_BRANCH_PREFIXES), not forks; the no-auto-update label (OPT_OUT_LABEL)
+ *      overrides every other setting, including a manual run for that PR. A DRAFT PR follows exactly
+ *      the same rule: it is updated only while it carries the approval label, so a page waiting in
+ *      the approval queue as a draft no longer shows "This branch has conflicts" after every merge.
+ *      Updating a draft never marks it ready, approves it or merges it. (The header of
+ *      update-page-branches.yml still says "not drafts". That file is deliberately left unchanged:
+ *      a workflow change on main makes every open branch need one update by hand.)
  *   2. the branch may change only product-content files (CONTENT_FILES, CONTENT_PATTERNS, new src/data
  *      modules), never a path that looks like cart, checkout, payment, GST, shipping, Merchant feed,
  *      database, authentication, admin or security code (PROTECTED_PATTERNS), never delete a file; in
@@ -112,8 +117,9 @@ export function skipReason(pr, { onlyPr = 0 } = {}) {
   if (!pr.head?.repo || pr.head.repo.full_name !== pr.base?.repo?.full_name) return "branch is in a fork";
   if (pr.head.ref === BASE_BRANCH) return `head is ${BASE_BRANCH} itself`;
   if (!APPROVED_BRANCH_PREFIXES.some((p) => pr.head.ref.startsWith(p))) return `not a product-content branch (${APPROVED_BRANCH_PREFIXES.join(", ")})`;
-  if (pr.draft) return "draft";
-  if (!labelNames(pr).includes(APPROVAL_LABEL)) return `not labelled ${APPROVAL_LABEL}`;
+  // Drafts are not skipped for being drafts: the approval label below is what decides, for a draft
+  // exactly as for a PR that is ready for review (rule 1 above).
+  if (!labelNames(pr).includes(APPROVAL_LABEL)) return `${pr.draft ? "draft, " : ""}not labelled ${APPROVAL_LABEL}`;
   return null;
 }
 
