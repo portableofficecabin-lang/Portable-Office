@@ -13,7 +13,7 @@
 # The starting point (nginx + TLS, PM2, legacy app on :3000, the neighbour site, the one-time
 # migration) is the setup part of integration.sh, so both tests start from the same place.
 #
-# NOT covered: blocks U1, U2a, U2b, U3, R2 and R5, the VPS's own memory and disk, and the network. The production
+# NOT covered: blocks U1, U2a, U2b, U3, R2 and R5 (so not a retry after R2 either), the VPS's own memory and disk, and the network. The production
 # database is blocked, so pages are built from the code and its fallbacks only.
 # =====================================================================================
 set -Eeuo pipefail
@@ -233,7 +233,15 @@ newer_excluded() { # label
 }
 if [ "$MODE" = fake ]; then
   newer_excluded "P7"
+  links() { find "$APP_ROOT" -mindepth 1 -maxdepth 1 -printf '%y %f %l\n' | sort; }
+  r4b_refuses() { # label reason
+    local before now; before=$(links); now=$(state)
+    block R4b-PROPOSED "$A"; said "STOP:" "$1"; said "$2" "$1"; said "Nothing was renamed." "$1"
+    [ "$(links)" = "$before" ] && [ "$(state)" = "$now" ] || fail "$1: something changed although R4b refused"
+    pass "$1: refused ($2), nothing renamed"
+  }
   step "P8 R4: back to the old site, then the first release again"
+  r4b_refuses "P8 R4b while the new release is live" "nginx-is-not-on-3000"
   poll_start; block R4 "$A"; poll_stop "P8 R4"
   said "back on the legacy app" "P8"
   [ "$(info buildId)" = "$LEGACY_ID" ] && [ "$(upstream_port)" = 3000 ] || fail "P8: the old site is not live: $(state)"
@@ -246,9 +254,18 @@ if [ "$MODE" = fake ]; then
   said "production was NOT switched" "P8"
   unchanged "P8 retry without R4b is refused safely" "$B0"
   # R4b is a PROPOSED addition to the runbook (not one of its blocks yet).
-  block R4b-PROPOSED "$A"; said "ready for a new first release" "P8 R4b"
-  [ "$(info buildId)" = "$LEGACY_ID" ] || fail "P8: R4b disturbed the live site"
-  poll_start; block_ok U4b "$A" "deploy script exit code:"; poll_stop "P8 after R4b"; assert_live "P8 after R4b" "$A"
+  echo "setInterval(() => {}, 1000)" > "$WORK/idle.js"; pm2 start "$WORK/idle.js" --name portable-office-b >/dev/null
+  r4b_refuses "P8 R4b with a second slot present" "portable-office-b-still-exists"
+  pm2 delete portable-office-b >/dev/null
+  mkdir "$APP_ROOT/previous"
+  r4b_refuses "P8 R4b with a folder instead of a link" "previous-is-not-a-link"
+  rmdir "$APP_ROOT/previous"
+  poll_start; block R4b-PROPOSED "$A"; poll_stop "P8 R4b"
+  said "R4b OK: U4b can run again" "P8 R4b"; said "current   : -" "P8 R4b status"
+  [ "$(info buildId)" = "$LEGACY_ID" ] && [ ! -L "$APP_ROOT/current" ] || fail "P8: R4b disturbed the live site or left the link"
+  ls -d "$APP_ROOT"/current.before-r4-* >/dev/null || fail "P8: R4b did not keep the old link"
+  pass "P8: R4b set the link aside; the old site is still live"
+  poll_start; block_ok U4b "$A" "deploy script exit code:"; poll_stop "P8 after R4b"; assert_live "P8 after R4b" "$A"; bot_untouched "P8 after R4b"
 fi
 
 step "P9 U5, G2: a second pinned release"
