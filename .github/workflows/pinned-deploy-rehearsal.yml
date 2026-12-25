@@ -1,0 +1,46 @@
+name: pinned-deploy-rehearsal
+
+# Test branch only. Rehearses the commit-pinned server upgrade on throwaway GitHub runners.
+# It uses no secrets and never connects to the VPS or the live site.
+on:
+  push:
+    branches: [test/pinned-deploy-rehearsal]
+
+permissions:
+  contents: read
+
+jobs:
+  rehearsal:
+    name: pinned upgrade (${{ matrix.mode }} app)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [fake, real]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Static checks
+        run: |
+          bash -n deploy/test/pinned-rehearsal.sh
+          for f in deploy/test/pinned/*.sh; do bash -n "$f"; done
+          shellcheck -S warning deploy/test/pinned-rehearsal.sh
+      - name: Install nginx and PM2 (as in deploy-script-tests)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nginx >/dev/null
+          for b in node npm npx; do
+            [ -x "/usr/local/bin/$b" ] || sudo ln -sf "$(command -v "$b")" "/usr/local/bin/$b"
+          done
+          sudo /usr/local/bin/npm install -g pm2@7 --no-audit --no-fund --loglevel=error
+          node -v; sudo pm2 -v; nginx -v
+      - name: Rehearsal
+        run: sudo GITHUB_ACTIONS=true bash deploy/test/pinned-rehearsal.sh ${{ matrix.mode }}
+      - name: Logs on failure
+        if: failure()
+        run: |
+          sudo bash -c 'for f in $(ls -1t /var/log/deploy-portable-office/*.log | head -4); do echo "== $f"; tail -n 80 "$f"; done' || true
+          sudo tail -n 40 /var/log/nginx/error.log || true
+          sudo HOME=/root PM2_HOME=/root/.pm2 pm2 ls || true

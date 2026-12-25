@@ -3,6 +3,7 @@
 // for every city slug, its own hashed static chunk, and a webpack-cache marker. It imports a
 // devDependency, so the build fails if `npm ci` skipped devDependencies (the NODE_ENV bug).
 // Faults are read from fault.txt (one per line): build-fail | not-prerendered:<slug> | serve-404:<slug>
+// | slow-build:<seconds> (pinned-rehearsal.sh interrupts the build while it is running)
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
@@ -13,6 +14,9 @@ if (faults.includes("build-fail")) {
   console.error("fake build: failing on purpose (fault.txt: build-fail)");
   process.exit(1);
 }
+
+const slow = faults.find((f) => f.startsWith("slow-build:"));
+if (slow) await new Promise((r) => setTimeout(r, Number(slow.split(":")[1]) * 1000));
 
 mkdirSync(".next", { recursive: true });
 for (const e of readdirSync(".next")) if (e !== "cache") rmSync(join(".next", e), { recursive: true, force: true });
