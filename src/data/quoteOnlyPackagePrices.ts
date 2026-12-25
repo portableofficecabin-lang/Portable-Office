@@ -482,6 +482,25 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transport, unloading and placement are quoted for your delivery PIN code. Furniture, split AC units, blinds and the washroom option are priced separately.",
   },
+  /*
+   * Portable Restaurant Cabin (id 78). Owner's page copy, 2026-12-24: one 40 × 12 ft restaurant with a
+   * dining room for 24 and a dedicated kitchen, enquiry-only with "Request a Quote" and excluded from the
+   * Merchant feed. The copy's own "Price" line and "Pricing" section give the GST-inclusive ex-works figure.
+   * `covers` and `quotedSeparately` are the copy's "Pricing" section, word for word. The one exception:
+   * the owner's later condition (PR #555, when approving the page) that transportation, unloading and
+   * placement charges are confirmed separately for the delivery PIN code AND the transportation route,
+   * so "transportation route" is added to `quotedSeparately`. Only the GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹9,26,300 including 18% GST exactly.
+   */
+  "POC-PRC-4012": {
+    label: "Ex-works price",
+    basePrice: 785_000,
+    covers:
+      "The standard package includes the cabin structure, dining furniture, kitchen counters, sinks, exhaust hood, service pass, internal electrical fittings and plumbing provisions as specified.",
+    quotedSeparately:
+      "Transportation, unloading, positioning and additional customisations are quoted separately according to the delivery PIN code, transportation route and project requirements.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */
