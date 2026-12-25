@@ -13,7 +13,8 @@
 # The starting point (nginx + TLS, PM2, legacy app on :3000, the neighbour site, the one-time
 # migration) is the setup part of integration.sh, so both tests start from the same place.
 #
-# NOT covered: blocks U1, U2a, U2b, U3, R2 and R5, the VPS's own memory and disk, and the network.
+# NOT covered: blocks U1, U2a, U2b, U3, R2 and R5, the VPS's own memory and disk, and the network. The production
+# database is blocked, so pages are built from the code and its fallbacks only.
 # =====================================================================================
 set -Eeuo pipefail
 MODE=${1:?fake or real}
@@ -24,13 +25,33 @@ unset GITHUB_ACTIONS   # the build must not behave differently from the server
 
 REAL_SHA=e126c3329221b1c99e482c0afb3571d5a67d16f0
 SCRIPT_SHA256=b98d926ad4d393ec457477f31445e0b4d5a3339d9725b3c71aeda2ec6e1fd7ce
+FEED_SHA256=fd549cccb4aac1ad925c037aaf99afb0c781ee146b49d9e98141f5f3fbf58b6e   # the live feed recorded on 24 Dec 2026
 GITHUB_URL=https://github.com/portableofficecabin-lang/Portable-Office.git
 CAND=/usr/local/sbin/deploy-portable-office.candidate
 T=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 BLOCKS=$T/pinned
 
 # Every request to the site's own name stays on this machine (block R4 uses the public address).
-echo "127.0.0.1 portableofficecabin.com www.portableofficecabin.com" >> /etc/hosts
+# The production database is blocked too (owner's restriction: no production database access).
+DB_HOST=qsrlfsjtuymuhvwnsegq.supabase.co
+cat >> /etc/hosts <<EOF
+127.0.0.1 portableofficecabin.com www.portableofficecabin.com
+::1 portableofficecabin.com www.portableofficecabin.com
+0.0.0.0 $DB_HOST
+:: $DB_HOST
+EOF
+# Fails when the name resolves to anything but this machine, or when anything answers as it.
+db_blocked() {
+  local a found=0
+  for a in $(getent ahosts "$DB_HOST" | awk '{print $1}' | sort -u); do
+    found=1
+    case "$a" in 0.0.0.0|::|127.0.0.1|::1) ;; *) echo "FAIL: $DB_HOST resolves to $a"; exit 1 ;; esac
+  done
+  [ "$found" = 1 ] || { echo "FAIL: could not check the address of $DB_HOST"; exit 1; }
+  if curl -s -o /dev/null -m 10 "https://$DB_HOST/rest/v1/"; then echo "FAIL: $DB_HOST is reachable"; exit 1; fi
+  echo "production database unreachable from the runner"
+}
+db_blocked
 
 MARK='^# ── S1: first release'
 [ "$(grep -c "$MARK" "$T/integration.sh")" = 1 ] || { echo "integration.sh changed: setup marker not found"; exit 2; }
@@ -118,6 +139,7 @@ if [ "$MODE" = real ]; then
   git clone --quiet "$GITHUB_URL" "$APP_ROOT/repo"
   git -C "$APP_ROOT/repo" checkout --quiet --detach "$A"
   echo "$SCRIPT_SHA256  $APP_ROOT/repo/deploy/deploy-portable-office.sh" | sha256sum --check --strict --quiet || fail "the script in the approved commit is not the reviewed one"
+  [ "$(git -C "$APP_ROOT/repo" grep -hoE '[a-z0-9]+\.supabase\.(co|in)' "$A" -- .env | sort -u)" = "$DB_HOST" ] || fail "the approved commit names another database address"
   echo "  main on GitHub now: $(git -C "$APP_ROOT/repo" rev-parse origin/main)"
 else
   # Approved commit, then one approved commit whose build fails, then newer unapproved commits.
@@ -270,8 +292,11 @@ else
   ITEMS=$(grep -o "<item>" "$WORK/feed.xml" | wc -l)
   echo "  Merchant feed: $ITEMS entries, sha256 $(sha256sum < "$WORK/feed.xml" | cut -d' ' -f1)"
   [ "$ITEMS" = 30 ] || fail "P15: the feed has $ITEMS entries, expected 30"
+  [ "$(sha256sum < "$WORK/feed.xml" | cut -d' ' -f1)" = "$FEED_SHA256" ] || fail "P15: 30 entries, but the content differs from the recorded live feed"
   ! grep -q "portable-cloud-kitchen" "$WORK/feed.xml" || fail "P15: Cloud Kitchen is in the Merchant feed"
-  pass "P15: Cloud Kitchen shows ₹5,25,100 and is not in the feed; the feed has 30 entries"
+  node "$T/pinned/enquiry-only.cjs" "$WORK/kitchen.html" || fail "P15: Cloud Kitchen is not clearly enquiry-only"
+  pass "P15: Cloud Kitchen shows ₹5,25,100, enquiry-only, not in the feed; all 30 feed entries match the recorded live feed"
 fi
 
+db_blocked   # still blocked at the end: every build and page above ran without the database
 echo; echo "ALL $PASS CHECKS PASSED ($MODE). Real switch-back races seen: $RACES"
