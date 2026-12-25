@@ -173,6 +173,36 @@ describe("Catalogue card prices: every enquiry-only card shows the figure its pr
     expect(ENQUIRY_CARD_PRICE_NOTE).toBe("Incl. GST · ex-works");
   });
 
+  it("pins the Portable Ice Cream Parlour at its approved ₹4,27,160 incl. GST whenever it is in the catalogue (owner, 2026-12-25)", () => {
+    // Owner: "Ensure the Ice Cream Parlour displays its approved price of ₹4,27,160 inclusive of GST. If the general
+    // catalogue price rule lands first, the Ice Cream Parlour session must not introduce a redundant manual
+    // override. Retain a regression test for its approved price." The figure comes from its own price record
+    // through the general rule; until its page is on main there is nothing to show.
+    const icp = products.find((p) => getCommerce(p.id)?.sku === "POC-ICP-2010");
+    if (!icp) {
+      expect(quoteOnlyPackagePrice("POC-ICP-2010", false)).toBeUndefined();
+      return;
+    }
+    const card = enquiryCardPriceFor(icp.id);
+    expect({ purchasable: isPurchasable(icp.id), prefix: card?.prefix, amount: card?.amount, unit: card?.unit, note: card?.note, inr: card?.inr }).toEqual({
+      purchasable: false,
+      prefix: undefined,
+      amount: "₹4,27,160",
+      unit: "",
+      note: ENQUIRY_CARD_PRICE_NOTE,
+      inr: 427160,
+    });
+  });
+
+  it("types no price and no per-product override in the helper: every figure comes from the price records", () => {
+    const code = strip(read("src/data/enquiryCardPrices.ts"));
+    expect(code).not.toMatch(/₹|\b\d{4,}\b|\b\d+_\d{3}\b/);
+    expect(code).not.toContain("POC-ICP-2010");
+    // The only per-SKU entries: the As-Is container's note (no figure) and P1's withheld list (no figure).
+    expect(skusWithCardPriceOverride()).toEqual(["POC-SC-KRMG"]);
+    expect(skusWithWithheldCardPrice()).toEqual(["POC-SC-KRSH", "POC-SC-SIPCOT", "POC-SC-CHN", "POC-SC-NRSP"]);
+  });
+
   it("says 'ex-works' only where the price record leaves transport out", () => {
     for (const p of products) {
       const card = enquiryCardPriceFor(p.id);
