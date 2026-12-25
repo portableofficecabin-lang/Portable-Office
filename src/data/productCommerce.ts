@@ -1660,6 +1660,53 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); the floral display chiller, air-conditioning unit, flowers, plants and stock, flower buckets and decorative accessories, POS machine and computer, custom signage lettering, civil foundation work and external utility connections are not included, the outdoor display shelf and rolling shutter are optional and quoted separately, and transportation, unloading and positioning are confirmed according to the delivery PIN code.",
   },
+  {
+    /* PORTABLE RESTAURANT CABIN (owner's page copy, 2026-12-24) — ENQUIRY-ONLY, with "Request a Quote" and
+     * excluded from the Merchant feed (kind "custom", priceConfirmed false, basePrice 0). Those make
+     * isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant feed item.
+     * "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window and the
+     * shipping-terms modal) and the sheet-steel grade row: the price is ex-works, and transportation,
+     * unloading and positioning are quoted for the delivery PIN code; freight for a 40 ft, 12 ft-wide unit is
+     * not yet confirmed. basePrice is 0 so no figure here can ever be charged. The owner's copy shows ONE
+     * GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts). h1Title is the owner's
+     * H1, word for word. feedTitle is the page <title> (this SKU is never fed) and must stay byte-identical
+     * to productSEO "78".title; no brand suffix, within the 65 characters the site inventory allows. */
+    id: "78", sku: "POC-PRC-4012", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Restaurant Cabin – 40 × 12 ft",
+    feedTitle: "Portable Restaurant Cabin – 40 × 12 ft | Kitchen and 24 Seats",
+    size: "40 × 12 ft (480 sq ft)",
+    material: "Mild-steel frame with 50 mm insulated sandwich panels",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Dine-in food outlets",
+    deliveryDays: "Confirmed in your written quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); cooking appliances, refrigeration, AC units, crockery, fire extinguishers and sign lettering are not included, and transportation, unloading and positioning are quoted for the delivery PIN code.",
+  },
+  {
+    /* PORTABLE CLOUD KITCHEN, 20 × 10 ft (owner's page copy, 2026-12-24) — ENQUIRY-ONLY, with the copy's
+     * "Request a Quote" and excluded from the Merchant feed (kind "custom", priceConfirmed false, basePrice 0).
+     * Those make isPurchasable() and feedEligible() false: no Add to Cart, no JSON-LD Offer and no Merchant
+     * feed item. "custom" also withholds the template's fixed delivery promises (the Pan-India dispatch window
+     * and the shipping-terms modal) and the sheet-steel grade row: the price is ex-works, transportation,
+     * unloading and positioning are quoted for the delivery location, and the copy's manufacturing period is
+     * subject to confirmation at the time of order. basePrice is 0 so no figure here can ever be charged. The
+     * copy shows ONE GST-inclusive ex-works price as page content only (quoteOnlyPackagePrices.ts). feedTitle
+     * is the page <title> (this SKU is never fed) and must stay byte-identical to productSEO "79".title; no
+     * brand suffix, within the 65 characters the site inventory allows. h1Title is the owner's H1, word for
+     * word. */
+    id: "79", sku: "POC-PCK-2010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Portable Cloud Kitchen – 20 × 10 ft",
+    feedTitle: "Portable Cloud Kitchen – 20 × 10 ft | Exhaust Hood & Rider Hatch",
+    size: "20 × 10 ft (200 sq ft)",
+    material: "Mild-steel frame, 50 mm insulated sandwich panels and stainless steel kitchen lining",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Cloud kitchens and takeaway",
+    deliveryDays: "Confirmed at the time of order",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); the commercial cooking stove, gas cylinders and gas supply installation, griddle, fryer, oven, refrigerator, freezer, utensils, fire extinguisher, fire blanket, signage lettering, civil foundation and external utility connections are not included, and transportation, unloading and positioning are quoted for the delivery location.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));
