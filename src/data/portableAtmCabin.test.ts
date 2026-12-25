@@ -11,7 +11,7 @@ import { feedEligible, getCommerce, getKeySpecs, isOutrightSale, isPurchasable, 
 import { getProductSEO } from "./productSEO";
 import { getBestProductImage } from "./productImages";
 import { getImageAltText, getImageBadge, getImageLabel, getProductGalleryFit, getProductGalleryNote } from "./productImageCaptions";
-import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, visibleImageCaption } from "./productImageDisclosure";
+import { CARD_IMAGE_DISCLOSURE, CONCEPT_VIEW_IMAGES, CONCEPT_VIEW_LABEL, SHOW_IMAGE_LABELS, visibleImageCaption, visibleImageLabel } from "./productImageDisclosure";
 import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
@@ -717,22 +717,26 @@ describe("Portable ATM Cabin: images", () => {
     });
   });
 
-  it("uses alts matched to the pictures, never calls a view a photo, and shows no label", () => {
+  it("records the renders as concept views, the existing badge (owner, 2026-12-25, Option A), with alts matched to the pictures and never a photo", () => {
     expect(GALLERY.map((src) => getImageAltText(src))).toEqual([
-      "8 × 8 ft portable ATM cabin with a dark grey steel frame, white corrugated side walls, a toughened glass front and entrance door, and a blue signage band",
-      "Front of the portable ATM cabin: a fixed toughened glass panel and a glass entrance door with a long pull handle, under the blue signage band",
-      "Rear of the portable ATM cabin: a plain white corrugated wall in a dark grey steel frame, with the blue band along the top",
+      "Concept view of the 8 × 8 ft portable ATM cabin with a dark grey steel frame, white corrugated side walls, a toughened glass front and entrance door, and a blue signage band",
+      "Concept view of the portable ATM cabin's front: a fixed toughened glass panel and a glass entrance door with a long pull handle, under the blue signage band",
+      "Concept view of the portable ATM cabin's rear: a plain white corrugated wall in a dark grey steel frame, with the blue band along the top",
     ]);
     for (const src of GALLERY) {
       const alt = getImageAltText(src)!;
-      expect({ src, photoOrLabel: /photo|concept|reference|illustrat|render|\bAI\b|real\b|visuali[sz]ation/i.test(alt) }).toEqual({
-        src,
-        photoOrLabel: false,
-      });
+      expect({ src, conceptAlt: alt.startsWith("Concept view of the ") }).toEqual({ src, conceptAlt: true });
+      // No other label wording, and never a photograph or "real".
+      expect({ src, otherWording: /photo|reference|illustrat|render|\bAI\b|real\b|visuali[sz]ation/i.test(alt) }).toEqual({ src, otherWording: false });
       const name = basename(src);
-      expect({ name, concept: name in CONCEPT_VIEW_IMAGES, card: name in CARD_IMAGE_DISCLOSURE }).toEqual({ name, concept: false, card: false });
-      expect({ src, label: getImageLabel(src), badge: getImageBadge(src) }).toEqual({ src, label: undefined, badge: undefined });
+      expect({ name, concept: name in CONCEPT_VIEW_IMAGES, card: name in CARD_IMAGE_DISCLOSURE }).toEqual({ name, concept: true, card: false });
+      expect(CONCEPT_VIEW_IMAGES[name]).toMatch(/OpenAI C2PA content credentials on the supplied original \(2026-12-24\); IPTC trainedAlgorithmicMedia/);
+      expect({ src, label: getImageLabel(src), badge: getImageBadge(src) }).toEqual({ src, label: CONCEPT_VIEW_LABEL, badge: CONCEPT_VIEW_LABEL });
     }
+    // The site-wide rule is unchanged: visible labels stay off (owner, 2026-12-15), so the badge shows only if
+    // every concept view's badge is turned back on.
+    expect(SHOW_IMAGE_LABELS).toBe(false);
+    expect(visibleImageLabel(getImageBadge(GALLERY[0]))).toBeUndefined();
   });
 
   it("carries the one note of what is included, shown in full, with no label wording", () => {

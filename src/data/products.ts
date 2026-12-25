@@ -4756,8 +4756,9 @@ export const products: Product[] = [
     // The owner's three views (2026-12-24): the front three-quarter view first (the card and share image),
     // then the front straight on and the back. Each served file is the owner's dropped picture with its VP8
     // data kept byte for byte, plus the IPTC AI source type: the supplied originals carry content credentials
-    // recording AI generation (provenance kept privately). No visible label or caption (owner rule,
-    // 2026-12-15); the alts describe only what each view shows (productImageCaptions.ts). The views show an
+    // recording AI generation (provenance kept privately). Recorded as concept views (owner, 2026-12-25:
+    // the existing "Concept view" badge, which follows the site-wide SHOW_IMAGE_LABELS, off since 2026-12-15);
+    // each alt says "Concept view" and describes only what its view shows (productImageCaptions.ts). The views show an
     // ATM machine and signage lettering that the standard package does not include, so the gallery carries
     // one note of what is included (productGalleryNotes). The views are 4:3, the gallery's own frame.
     images: [
