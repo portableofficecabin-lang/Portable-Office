@@ -400,14 +400,14 @@ switch_upstream() { # new_port old_port build_id release
 }
 
 retire_slot() { # name port
-  local name=$1 port=$2 i pid
+  local name=$1 port=$2 pid
   log "drain: ${DRAIN_SECONDS}s for in-flight requests on port $port"
   sleep "$DRAIN_SECONDS"
   if pm2_exists "$name"; then
     pm2 delete "$name" >/dev/null
     log "pm2: deleted $name"
   fi
-  for i in 1 2 3 4 5 6 7 8 9 10; do
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
     port_in_use "$port" || break
     sleep 2
   done
