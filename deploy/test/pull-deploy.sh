@@ -14,6 +14,7 @@ echo "call:$*$(cat)" >> "$CALLS"; exit "${DEPLOY_RC:-0}"   # $(cat): its input m
 S
 stub "$WORK/bin/curl" <<'S'
 #!/usr/bin/env bash
+cat > /dev/null   # like curl, read the header, so the sender never meets a closed pipe
 echo x >> "$WORK/asked"
 [ -z "${DOWN:-}" ] || exit 6
 [ -z "${HTTP:-}" ] || { printf '{"message":"%s"}\n%s' "${SAYS:-Nope}" "$HTTP"; exit 0; }
@@ -117,7 +118,8 @@ if [ ! -w /bin/echo ] && [ "$(stat -c %u /bin/echo)" = 0 ]; then
   CREDENTIALS_DIRECTORY=$WORK/cred TOKEN_COMMAND="/usr/bin/printenv GH_APP_KEY_FILE" refused "the App key's path reaches the command" "not in a token's format"
   TOKEN_COMMAND="/usr/bin/printenv GH_APP_KEY_FILE" refused "and is not set without the key" "the token command failed"
   TOKEN_COMMAND=/bin/false refused "a failing token command: nothing done" "the token command failed"
-  TOKEN_COMMAND="/bin/ls /etc/no-such-file" refused "its reason reaches the log" "the token command failed: .*no-such-file"
+  TOKEN_COMMAND="/bin/ls no-such-file" refused "its reason reaches the log" "the token command failed: .*no-such-file"
+  TOKEN_COMMAND="/bin/ls /etc/no-such-file" refused "a path that does not exist: refused before the command runs" "not root's"
   TOKEN_COMMAND="/bin/echo secret_token" TOKEN_FILE=/none script; expect "a token from root's command works" "call:deploy --commit B "
 else echo "skip  token commands that work (no root-owned commands here)"; script; expect "the same run deploys once the credential is fine" "call:deploy --commit B "; fi
 if bash "$here/pull/portable-office-pull-deploy.sh" check >> "$WORK/log" 2>&1; then echo "ok    check: passes"; else echo "FAIL  check"; failures=$((failures + 1)); fi
