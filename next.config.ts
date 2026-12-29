@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { gcrCspAdditions } from "./src/data/googleCustomerReviews";
+import { encodeBuildActivation, resolveConversionActivation } from "./src/lib/commerce/conversionActivation";
 
 /* ── DEPLOYMENT IDENTITY ──────────────────────────────────────────────────────────────────────
  * Ties the running site to the exact Git commit it was built from. It is read back from
@@ -96,6 +97,22 @@ function deploymentIdentity(): { commit: string; buildId: string; builtAt: strin
 }
 
 const identity = deploymentIdentity();
+
+/* ── MERCHANT CONVERSION CANDIDATES: TEST-ONLY ACTIVATION ─────────────────────────────────────
+ * See src/lib/commerce/conversionActivation.ts (owner, 2026-12-25). Worked out once per load, from this
+ * process's environment, and ALWAYS written into the bundle as POC_MERCHANT_CONVERSION_ACTIVE: "" unless every
+ * isolated-test condition holds, so a value of that name set directly in the environment never reaches the
+ * app. Production sets none of the test variables, so it builds "" and every candidate stays enquiry-only. The
+ * server checks its own environment again whenever the catalogue loads. Only refusal codes are printed, and
+ * only when an activation was requested, so a production build log is unchanged. */
+const conversionActivation = resolveConversionActivation(process.env);
+if (conversionActivation.requested) {
+  console.log(
+    conversionActivation.refusals.length === 0
+      ? `merchant conversion test activation: ON for ${conversionActivation.active.join(", ")} (isolated test environment)`
+      : `merchant conversion test activation: OFF (${conversionActivation.refusals.join(", ")})`,
+  );
+}
 
 /* ── CITY-PAGE <lastmod> AT BUILD ─────────────────────────────────────────────────────────────
  * The sitemap's city-page dates come from git history (scripts/seo/sitemap-lastmod.ts). During
@@ -260,6 +277,8 @@ const nextConfig: NextConfig = {
     BUILD_INFO_COMMIT: identity.commit,
     BUILD_INFO_BUILD_ID: identity.buildId,
     BUILD_INFO_BUILT_AT: identity.builtAt,
+    // Test-only Merchant conversion activation (above): "" unless every isolated-test condition holds.
+    POC_MERCHANT_CONVERSION_ACTIVE: encodeBuildActivation(conversionActivation),
   },
   experimental: {
     // Tree-shake large barrel packages so route chunks only include the icons /
