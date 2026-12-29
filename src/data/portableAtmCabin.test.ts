@@ -23,7 +23,8 @@ import { RELATED_RAIL_EXCLUSIONS, relatedRailExclusionsFor } from "./relatedRail
 import { PINNED_RELATED_RAILS, pinnedRelatedProducts } from "./merchantRelatedRails";
 import { CATEGORY_LINKS } from "./categoryLandings";
 import { MERCHANT_BATCH_SKUS } from "./merchantLiveOffers";
-import { isConversionCandidate, isConversionCandidateActive } from "@/lib/commerce/conversionActivation";
+import { CONVERSION_CANDIDATES, isConversionCandidate, isConversionCandidateActive } from "@/lib/commerce/conversionActivation";
+import { computeTotals } from "@/lib/pricing/orderTotals";
 import { ONE_PER_ORDER_TERMS } from "@/lib/pricing/singleUnitOffers";
 import { sellPrice } from "@/lib/pricing/gst";
 import { ProductKeySpecs } from "@/components/products/ProductKeySpecs";
@@ -102,6 +103,8 @@ const spec = (label: string) => product.specifications.find((s) => s.label === l
  */
 describe("Portable ATM Cabin (POC-ATM-0808): an enquiry-only listing", () => {
   it("is a Merchant conversion candidate, switched off here as in production, so it is its enquiry-only release", () => {
+    // Its own entry in the shared registry (the shared switch test checks only rules every entry must meet).
+    expect(CONVERSION_CANDIDATES[SKU]).toEqual({ productId: ID, name: "Portable ATM Cabin, 8 × 8 ft" });
     expect({ candidate: isConversionCandidate(SKU), active: isConversionCandidateActive(SKU) }).toEqual({ candidate: true, active: false });
     expect(MERCHANT_BATCH_SKUS.has(SKU)).toBe(false);
     expect(product.shortDescription).toBe(
@@ -149,6 +152,15 @@ describe("Portable ATM Cabin (POC-ATM-0808): an enquiry-only listing", () => {
     const xml = await merchantFeedGET().text();
     expect(xml).not.toContain(SKU);
     expect(xml).not.toContain(SLUG);
+  });
+
+  it("rejects a direct backend purchase: the order calculation skips the cabin, so nothing is payable", () => {
+    // The cart, checkout and Razorpay order route all price through computeTotals(); the order route refuses any
+    // order with a skipped line. Moved here from the shared switch test, which holds no product's own checks.
+    for (const quantity of [1, 2]) {
+      const t = computeTotals({ items: [{ productId: ID, quantity }], pincode: "560058", wantsInstallation: true });
+      expect({ quantity, payable: t.payable, lines: t.lines.length, skipped: t.skipped.map((s) => s.productId) }).toEqual({ quantity, payable: false, lines: 0, skipped: [ID] });
+    }
   });
 
   it("shows the copy's \"Available to Order\" as the availability pill every product shows", () => {

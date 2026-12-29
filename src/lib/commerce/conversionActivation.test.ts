@@ -27,14 +27,22 @@ import {
   razorpayKeyId,
   type FixtureEnv,
 } from "@/test/conversionFixtures";
-import { feedEligible, getCommerce, isPurchasable } from "@/data/productCommerce";
-import { MERCHANT_BATCH_SKUS } from "@/data/merchantLiveOffers";
-import { computeTotals } from "@/lib/pricing/orderTotals";
+import { PRODUCT_COMMERCE } from "@/data/productCommerce";
+import { MERCHANT_BATCH_SKUS, MERCHANT_LIVE_SKUS } from "@/data/merchantLiveOffers";
 
 /**
  * The test-only, fail-closed activation of Merchant conversion candidates (owner, 2026-12-25: "APPROVAL —
- * TEST-ONLY MERCHANT CONVERSION SAFEGUARD", §1–§3). Nothing in this process sets an activation, so the
- * catalogue here is production's: every candidate is its enquiry-only release.
+ * TEST-ONLY MERCHANT CONVERSION SAFEGUARD", §1–§3; owner, 2026-12-27: "FINAL OWNER APPROVAL — ATM SHARED TEST
+ * SWITCH AND PROTECTED MERCHANT PURCHASE FLOW"), merged on its own BEFORE any product uses it.
+ *
+ * ONE shared switch that each approved candidate EXTENDS on its own (owner, 2026-12-27: "Ensure other product
+ * sessions can independently extend the shared switch without overwriting existing entries or creating catalogue
+ * conflicts"). A product PR appends its line to CONVERSION_CANDIDATES, wraps its own record and keeps its own
+ * expectations (its registry entry, its wrapper, its feed item) in its own test files. Nothing below pins a count
+ * or a list that another candidate would have to edit: every rule is checked for whatever the registry holds, so
+ * two product PRs never contradict each other here, and a candidate dropped by a careless merge fails that
+ * candidate's own tests. Whatever is registered, switching on changes only the switched-on candidates' own
+ * records and feed items; every other product, price, feed item and checkout rule stays exactly as it is.
  */
 
 const ATM = "POC-ATM-0808";
@@ -158,27 +166,46 @@ describe("activeCandidatesFor: the build result is checked again where the code 
   });
 });
 
-describe("conversionCandidate and the catalogue in a process with no activation (production's state)", () => {
-  it("registers the Portable ATM Cabin, id 80, and nothing else", () => {
-    expect(CONVERSION_CANDIDATES).toEqual({ [ATM]: { productId: "80", name: "Portable ATM Cabin, 8 × 8 ft" } });
+const REGISTERED = Object.entries(CONVERSION_CANDIDATES);
+const REGISTERED_SKUS = REGISTERED.map(([sku]) => sku);
+const ALL_REGISTERED = REGISTERED_SKUS.join(",");
+
+describe("the registry: one shared list, each approved candidate appended to it", () => {
+  it("lists the Portable ATM Cabin, id 80 (owner, 2026-12-25 and 2026-12-27)", () => {
+    expect(CONVERSION_CANDIDATES[ATM]).toEqual({ productId: "80", name: "Portable ATM Cabin, 8 × 8 ft" });
     expect(isConversionCandidate(ATM)).toBe(true);
     expect(isConversionCandidate("POC-PC-20EX")).toBe(false);
   });
 
-  it("is switched off here, so the ATM Cabin is its enquiry-only record everywhere", () => {
-    expect(isConversionCandidateActive(ATM)).toBe(false);
-    const c = getCommerce("80")!;
-    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({ sku: ATM, kind: "custom", priceConfirmed: false, basePrice: 0 });
-    expect(isPurchasable("80")).toBe(false);
-    expect(feedEligible().some((x) => x.sku === ATM)).toBe(false);
-    expect(MERCHANT_BATCH_SKUS.has(ATM)).toBe(false);
+  it("gives every entry a well-formed SKU, its own product id and a name, so no two candidates can collide", () => {
+    for (const [sku, c] of REGISTERED) {
+      expect({ sku, ok: /^POC-[A-Z0-9]+(-[A-Z0-9]+)+$/.test(sku) && /^\d+$/.test(c.productId) && c.name.trim().length > 0 }).toEqual({ sku, ok: true });
+    }
+    const ids = REGISTERED.map(([, c]) => c.productId);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("rejects a direct backend purchase: computeTotals skips the cabin, so nothing is payable", () => {
-    for (const quantity of [1, 2]) {
-      const t = computeTotals({ items: [{ productId: "80", quantity }], pincode: "560058", wantsInstallation: true });
-      expect({ quantity, payable: t.payable, lines: t.lines.length, skipped: t.skipped.map((s) => s.productId) }).toEqual({ quantity, payable: false, lines: 0, skipped: ["80"] });
+  it("clashes with nothing in the catalogue: a listed id carries the entry's SKU, and no other product carries it", () => {
+    for (const [sku, c] of REGISTERED) {
+      const byId = PRODUCT_COMMERCE.filter((x) => x.id === c.productId).map((x) => x.sku);
+      const bySku = PRODUCT_COMMERCE.filter((x) => x.sku === sku).map((x) => x.id);
+      // A candidate's page may not be released yet (then neither list has it); once it is, both must agree.
+      expect({ sku, byId: [...new Set(byId)], bySku: [...new Set(bySku)] }).toEqual({
+        sku,
+        byId: byId.length ? [sku] : [],
+        bySku: bySku.length ? [c.productId] : [],
+      });
     }
+  });
+
+  it("lists only products that are not already in Merchant Center (owner, 2026-12-27, item 17)", () => {
+    for (const sku of REGISTERED_SKUS) {
+      expect({ sku, alreadyFed: MERCHANT_LIVE_SKUS.has(sku) || MERCHANT_BATCH_SKUS.has(sku) }).toEqual({ sku, alreadyFed: false });
+    }
+  });
+
+  it("is switched off in this process, which sets no activation (production's state)", () => {
+    for (const sku of REGISTERED_SKUS) expect({ sku, active: isConversionCandidateActive(sku) }).toEqual({ sku, active: false });
   });
 
   it("always returns the enquiry record for a mismatched or unregistered pair", () => {
@@ -189,7 +216,18 @@ describe("conversionCandidate and the catalogue in a process with no activation 
   });
 });
 
-describe("wiring: one decision, built by next.config.ts, read only through the catalogue", () => {
+/** The only app files a candidate's wiring may touch: its commerce record, its feed spread, its page and SEO data. */
+const ALLOWED_USERS = ["src/data/merchantLiveOffers.ts", "src/data/productCommerce.ts", "src/data/productSEO.ts", "src/data/products.ts"];
+const WRAPPER = "conversionCandidate<ProductCommerce>({";
+/** The id/SKU pairs inside each record written as conversionCandidate<ProductCommerce>({ enquiry, online }). */
+const wrappedRecords = (): [string, string][][] =>
+  read("src/data/productCommerce.ts").split(WRAPPER).slice(1).map((chunk) => {
+    const end = chunk.search(/\n {2}\}\),?\n/); // the wrapper's own closing "  })," line
+    const body = end === -1 ? chunk : chunk.slice(0, end); // unclosed: the rest of the file, so the pair count fails
+    return [...body.matchAll(/\bid:\s*"([^"]+)",\s*sku:\s*"([^"]+)"/g)].map((m): [string, string] => [m[1], m[2]]);
+  });
+
+describe("wiring: one decision, built by next.config.ts, used only by registered candidates' own records", () => {
   const files = (dir: string): string[] =>
     readdirSync(join(process.cwd(), dir)).flatMap((name) => {
       const p = join(dir, name);
@@ -211,9 +249,9 @@ describe("wiring: one decision, built by next.config.ts, read only through the c
     for (const f of [...app, "next.config.ts"]) expect({ f, publicSwitch: /NEXT_PUBLIC_[A-Z_]*(CONVERSION|ACTIVATION)/.test(read(f)) }).toEqual({ f, publicSwitch: false });
   });
 
-  it("is used by the ATM Cabin's own data only; the protected cart, checkout, merge, order, feed and JSON-LD code is untouched", () => {
+  it("is imported only by the candidate data files; the protected cart, checkout, merge, order, feed and JSON-LD code is untouched", () => {
     const users = app.filter((f) => f !== "src/lib/commerce/conversionActivation.ts" && read(f).includes("@/lib/commerce/conversionActivation")).sort();
-    expect(users).toEqual(["src/data/merchantLiveOffers.ts", "src/data/productCommerce.ts", "src/data/productSEO.ts", "src/data/products.ts"]);
+    expect(users.filter((f) => !ALLOWED_USERS.includes(f))).toEqual([]);
     for (const f of [
       "src/contexts/CartContext.tsx", "src/lib/products/merge.ts", "src/views/Cart.tsx", "src/views/Checkout.tsx",
       "app/api/razorpay/order/route.ts", "app/api/razorpay/verify/route.ts", "app/api/razorpay/webhook/route.ts",
@@ -221,39 +259,75 @@ describe("wiring: one decision, built by next.config.ts, read only through the c
     ]) {
       expect({ f, mentions: /conversionActivation|conversionCandidate/.test(read(f)) }).toEqual({ f, mentions: false });
     }
-    // The candidate wrapper is used for the ATM Cabin's record only.
-    const commerce = read("src/data/productCommerce.ts");
-    expect(commerce.split("conversionCandidate<ProductCommerce>({").length - 1).toBe(1);
+  });
+
+  it("wraps only registered candidates, each once, its enquiry and online records the same registered product", () => {
+    const wrapped = wrappedRecords().map((pairs) => {
+      const [id, sku] = pairs[0] ?? ["", "(no id/sku pair found)"];
+      return { sku, pairs: pairs.length, same: pairs.every(([i, s]) => i === id && s === sku), registered: CONVERSION_CANDIDATES[sku]?.productId === id };
+    });
+    for (const w of wrapped) expect(w).toEqual({ sku: w.sku, pairs: 2, same: true, registered: true });
+    expect(new Set(wrapped.map((w) => w.sku)).size).toBe(wrapped.length);
+    // Records are wrapped in productCommerce.ts only.
+    const callers = app.filter((f) => f !== "src/lib/commerce/conversionActivation.ts" && /\bconversionCandidate\s*[<(]/.test(read(f)));
+    expect(callers.filter((f) => f !== "src/data/productCommerce.ts")).toEqual([]);
+    // Every page or feed condition names a registered candidate (an unregistered one could never switch on).
+    for (const f of ALLOWED_USERS) {
+      for (const [, sku] of read(f).matchAll(/isConversionCandidateActive\("([^"]+)"\)/g)) expect({ f, sku, registered: isConversionCandidate(sku) }).toEqual({ f, sku, registered: true });
+    }
   });
 });
 
-describe("separate processes, as a tsx script or a server would load the catalogue", () => {
-  // Each runs the real catalogue in a fresh process with ONLY the given activation-related variables.
-  const probe = (env: FixtureEnv): { active: boolean; purchasable: boolean; fed: boolean; kind: string } => {
+describe("separate processes: switched on or off, only the switched-on candidates' own records and feed items can change", () => {
+  // Each runs the real catalogue and feed in a fresh process with ONLY the given activation-related variables, and
+  // reports them whole and with every registered candidate's own record and feed item left out.
+  const probe = (env: FixtureEnv): { active: string[]; catalogue: string; feed: string; others: string; othersFeed: string } => {
     const script = [
+      'const { createHash } = await import("node:crypto");',
+      'const sha = (s) => createHash("sha256").update(s).digest("hex");',
       'const a = await import("./src/lib/commerce/conversionActivation.ts");',
       'const c = await import("./src/data/productCommerce.ts");',
-      'console.log(JSON.stringify({ active: a.isConversionCandidateActive("POC-ATM-0808"), purchasable: c.isPurchasable("80"), fed: c.feedEligible().some((x) => x.sku === "POC-ATM-0808"), kind: c.getCommerce("80").kind }));',
+      'const f = await import("./app/api/merchant-feed/route.ts");',
+      'const feed = await f.GET().text();',
+      'const reg = Object.entries(a.CONVERSION_CANDIDATES);',
+      'const skus = reg.map(([s]) => s), ids = reg.map(([, x]) => x.productId);',
+      'const rows = c.PRODUCT_COMMERCE.map((x) => [x, c.isPurchasable(x.id)]);',
+      'const others = rows.filter(([x]) => !skus.includes(x.sku) && !ids.includes(x.id));',
+      'const othersFeed = feed.replace(/\\s*<item>[\\s\\S]*?<\\/item>/g, (item) => (skus.some((s) => item.includes("<g:id>" + s + "</g:id>")) ? "" : item));',
+      'console.log(JSON.stringify({ active: [...a.activeConversionCandidates()].sort(), catalogue: sha(JSON.stringify(rows)), feed: sha(feed), others: sha(JSON.stringify(others)), othersFeed: sha(othersFeed) }));',
     ].join("\n");
     const out = execFileSync(
       process.execPath,
       ["--import", "tsx", "--import", "./scripts/asset-stub-register.mjs", "--input-type=module", "-e", script],
-      { cwd: process.cwd(), env: cleanEnvWith(process.env, env) as NodeJS.ProcessEnv, encoding: "utf8", timeout: 120_000 },
+      { cwd: process.cwd(), env: cleanEnvWith(process.env, env) as NodeJS.ProcessEnv, encoding: "utf8", timeout: 120_000, maxBuffer: 64 * 1024 * 1024 },
     );
     return JSON.parse(out.trim().split("\n").pop()!);
   };
+  // Each environment runs once; the tests read the same results. Every registered candidate is requested at once.
+  const cache = new Map<string, ReturnType<typeof probe>>();
+  const once = (key: string, env: () => FixtureEnv) => cache.get(key) ?? cache.set(key, probe(env())).get(key)!;
+  const buildOnly = () => once("buildOnly", () => ({ [BUILD_ACTIVATION_VARIABLE]: ALL_REGISTERED, NEXT_PUBLIC_SUPABASE_URL: `https://${TEST_SUPABASE_REF}.supabase.co`, NEXT_PUBLIC_SITE_URL: TEST_SITE_URL }));
+  const production = () => once("production", () => ({ ...productionEnv(), [ACTIVATION_VARIABLES.activation]: ALL_REGISTERED, [ACTIVATION_VARIABLES.environment]: ISOLATED_TEST_ENVIRONMENT, [BUILD_ACTIVATION_VARIABLE]: ALL_REGISTERED }));
+  const isolated = () => once("isolated", () => ({ ...valid(), [ACTIVATION_VARIABLES.activation]: ALL_REGISTERED, [BUILD_ACTIVATION_VARIABLE]: ALL_REGISTERED }));
 
-  it("only the build variable set directly: off", () => {
-    expect(probe({ [BUILD_ACTIVATION_VARIABLE]: ATM, NEXT_PUBLIC_SUPABASE_URL: `https://${TEST_SUPABASE_REF}.supabase.co`, NEXT_PUBLIC_SITE_URL: TEST_SITE_URL }))
-      .toEqual({ active: false, purchasable: false, fed: false, kind: "custom" });
+  it("only the build variable set directly, or production values with the activation: off, and identical", () => {
+    expect(buildOnly().active).toEqual([]);
+    expect(production().active).toEqual([]);
+    const outputs = ({ catalogue, feed, others, othersFeed }: ReturnType<typeof probe>) => ({ catalogue, feed, others, othersFeed });
+    expect(outputs(production())).toEqual(outputs(buildOnly()));
   });
 
-  it("production values with the activation and build variables: off", () => {
-    expect(probe({ ...productionEnv(), [ACTIVATION_VARIABLES.activation]: ATM, [ACTIVATION_VARIABLES.environment]: ISOLATED_TEST_ENVIRONMENT, [BUILD_ACTIVATION_VARIABLE]: ATM }))
-      .toEqual({ active: false, purchasable: false, fed: false, kind: "custom" });
+  it("a complete, valid isolated test environment: every candidate on, every other product and feed item byte for byte as switched off", () => {
+    const on = isolated();
+    const offRun = buildOnly();
+    expect(on.active).toEqual([...REGISTERED_SKUS].sort()); // so the comparison is not vacuous
+    expect({ others: on.others, othersFeed: on.othersFeed }).toEqual({ others: offRun.others, othersFeed: offRun.othersFeed });
   });
 
-  it("a complete, valid isolated test environment: on (so the two checks above are not vacuous)", () => {
-    expect(probe({ ...valid(), [BUILD_ACTIVATION_VARIABLE]: ATM })).toEqual({ active: true, purchasable: true, fed: true, kind: "product" });
+  it("with no record wrapped (the switch on its own), nothing changes at all; a wrapped record really switches", () => {
+    const on = isolated();
+    const offRun = buildOnly();
+    if (wrappedRecords().length === 0) expect({ catalogue: on.catalogue, feed: on.feed }).toEqual({ catalogue: offRun.catalogue, feed: offRun.feed });
+    else expect(on.catalogue).not.toBe(offRun.catalogue);
   });
 });
