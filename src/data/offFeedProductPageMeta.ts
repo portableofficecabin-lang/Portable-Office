@@ -71,6 +71,11 @@ export const OFF_FEED_PRODUCT_PAGE_META: Readonly<Record<string, OffFeedProductP
     description:
       "Insulated 20 × 10 ft driver rest cabin with a waiting room, a separate dispatch room and a covered outdoor bench, for warehouses, transport yards and depots.",
   },
+  "POC-SITC-3012": {
+    // Portable Training Room Cabin (id 55): its introduction, the meta description until now, is 205 characters.
+    description:
+      "30 × 12 ft insulated training cabin with a PPE demonstration area, classroom seating and a trainer’s station, for new-worker inductions and toolbox talks.",
+  },
   "POC-LC-120G2": {
     // Was "120 × 24 ft G+2 Labour Colony for Sites with Limited Ground Space" (65).
     title: "120 × 24 ft G+2 Labour Colony for Sites with Limited Space",

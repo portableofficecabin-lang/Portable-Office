@@ -57,7 +57,7 @@ const OWNED_ELSEWHERE: Record<string, RegExp> = {
 
 describe("off-feed product pages: search-snippet title and meta description", () => {
   it("lists only catalogue SKUs outside the Merchant feed, each with one source per page", () => {
-    expect(entries.length).toBe(14);
+    expect(entries.length).toBe(15);
     for (const [sku, entry] of entries) {
       expect({ sku, catalogue: bySku.has(sku), fed: isInMerchantFeed(sku) }).toEqual({ sku, catalogue: true, fed: false });
       expect({ sku, pageTitles: !!PRODUCT_PAGE_TITLES[sku], held: !!HELD_PRODUCT_PAGE_META[sku] }).toEqual({ sku, pageTitles: false, held: false });
