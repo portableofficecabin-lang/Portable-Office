@@ -406,7 +406,9 @@ describe("Prefab Toilet & Bathroom Block for Labour Camps: images", () => {
     expect(getProductGalleryNote(SLUG)).toBeUndefined();
   });
 
-  it("puts the block in the portable cabin range under Toilets, with no price on its card", () => {
+  it("puts the block in the portable cabin range under Toilets, with no online price on its card", () => {
+    // model.price is the ONLINE price; the range card draws the display "Starting from" figure itself
+    // (PortableCabinRange.tsx, enquiryCardPrices.ts), so the range data is unchanged.
     const model = portableCabinRangeModels(products).find((m) => m.sku === SKU)!;
     expect(model).toBeDefined();
     expect({ group: model.group, price: model.price, name: model.name }).toEqual({

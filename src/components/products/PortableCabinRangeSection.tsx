@@ -8,6 +8,7 @@ import { ArrowRight } from "lucide-react";
 import type { Product } from "@/data/products";
 import { portableCabinRangeModels } from "@/data/portableCabinRange";
 import { CONCEPT_VIEW_LABEL, REFERENCE_IMAGE_LABEL, SHOW_IMAGE_LABELS } from "@/data/productImageDisclosure";
+import { enquiryCardPriceFor, type EnquiryCardPrice } from "@/data/enquiryCardPrices";
 import { PortableCabinRange } from "@/components/products/PortableCabinRange";
 
 const linkClass =
@@ -16,6 +17,13 @@ const linkClass =
 export function PortableCabinRangeSection({ products }: { products: Product[] }) {
   const models = portableCabinRangeModels(products);
   if (models.length === 0) return null;
+  // The display price of each model not sold online, from the same record as its product page and listing
+  // card (owner brief 2026-12-24). Worked out here, on the server, and handed to the client cards.
+  const enquiryPrices: Record<string, EnquiryCardPrice> = {};
+  for (const m of models) {
+    const enquiry = m.price === null ? enquiryCardPriceFor(m.id) : undefined;
+    if (enquiry) enquiryPrices[m.id] = enquiry;
+  }
 
   return (
     <section aria-labelledby="portable-cabin-models-heading">
@@ -23,9 +31,14 @@ export function PortableCabinRangeSection({ products }: { products: Product[] })
         Portable Cabin Models, Sizes &amp; Prices
       </h2>
       <p className="text-muted-foreground leading-relaxed mb-6 max-w-3xl">
-        Every model below shows its GST-inclusive price, the same figure you will see on its product page, in
-        the cart and at checkout, or &ldquo;Request a quote&rdquo; where it is built to your brief. Transport and
-        optional installation are calculated at checkout from your delivery PIN code.{" "}
+        {/* Models not sold online now show their product page's display price too (owner brief 2026-12-24), so
+            the cart-and-checkout promise is limited to the models sold online, and the owner's decision-7
+            sentence for enquiry-only products follows. */}
+        Every model below shows its GST-inclusive price, the same figure you will see on its product page, or
+        &ldquo;Request a quote&rdquo; where it is built to your brief. Models sold online are charged that price in
+        the cart and at checkout, where transport and optional installation are calculated from your delivery
+        PIN code. Final quotations for enquiry-only products depend on the selected configuration and applicable
+        delivery charges.{" "}
         {/* Explains the image labels, so it shows only while they do (SHOW_IMAGE_LABELS, owner 2026-12-15). */}
         {SHOW_IMAGE_LABELS && (
           <>
@@ -37,7 +50,7 @@ export function PortableCabinRangeSection({ products }: { products: Product[] })
         Open a model for its full specification table and gallery.
       </p>
 
-      <PortableCabinRange models={models} />
+      <PortableCabinRange models={models} enquiryPrices={enquiryPrices} />
 
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 max-w-5xl">
         <li className="rounded-xl border border-border/60 bg-card p-4 text-sm">

@@ -16,6 +16,10 @@
  *     figures come from src/data/shippingZones.ts — the table checkout itself charges from.
  *   • No "starting from", no price ranges, no strikethroughs. A model either shows its one fixed
  *     GST-inclusive price or "Price on request". A rental shows its monthly figure with "/ month".
+ *     The one exception is an enquiry-only row's display price (enquiryPriceLabel, marked "ex-works, on
+ *     enquiry"): the figure its card and product page show (enquiryCardPrices.ts), which for a listing with
+ *     several priced sizes or layouts is "Starting from" the lowest (owner decisions 9 and 11, 2026-12-24).
+ *     The authored copy and FAQs below still never use starting-price phrasing.
  *   • Copy describes categories, buying decisions and how the products are used. It does NOT
  *     restate a single model's specification in prose (the comparison table and the product page
  *     own those), so an owner edit to a product can never leave this copy contradicting it.
@@ -67,12 +71,13 @@ export interface CategoryModel {
   priceLabel?: string;
   /**
    * The owner-approved GST-inclusive ex-works price of an enquiry-only listing whose card shows it
-   * (enquiryCardPrices.ts, owner 2026-12-18), so the table matches the card above it. Never a cart
-   * price: priceLabel stays undefined, so the row still counts as supplied on enquiry, not sold online.
-   * Only for the listings the owner put in the table (categoryTableEnquiryPrice): the used As-Is
-   * container's card shows its price (owner 2026-12-22), but its row here is unchanged.
+   * (enquiryCardPrices.ts: every enquiry-only listing whose product page shows an approved display
+   * price, owner 2026-12-24 and 2026-12-31), so the table matches the card above it. Never a cart price:
+   * priceLabel stays undefined, so the row still counts as supplied on enquiry, not sold online.
    */
   enquiryPriceLabel?: string;
+  /** The line under that price: "ex-works, on enquiry", or "on enquiry" (enquiryCardPrices.ts). */
+  enquiryPriceNote?: string;
   /** Numeric GST-inclusive figure, for sorting only. */
   priceInr?: number;
   rental: boolean;
@@ -1265,6 +1270,7 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
       const offer = getCommerce(offerId);
       const purchasable = isPurchasable(offerId) && !!offer;
       const price = purchasable ? sellPrice(offer.basePrice) : undefined;
+      const enquiry = price === undefined ? categoryTableEnquiryPrice(p.id) : undefined;
       return {
         id: p.id,
         name: c?.h1Title || p.name,
@@ -1275,7 +1281,8 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
         bestFor: c?.bestFor || "—",
         priceInr: price,
         priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(offerId)}` : undefined,
-        enquiryPriceLabel: price === undefined ? categoryTableEnquiryPrice(p.id) : undefined,
+        enquiryPriceLabel: enquiry?.text,
+        enquiryPriceNote: enquiry?.note,
         rental: isRentalPrice(offerId),
       };
     });

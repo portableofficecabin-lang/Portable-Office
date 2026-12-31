@@ -29,6 +29,7 @@ import { ProductCardButtons, ProductCardHoverAddToCart } from "@/components/prod
 import { getCommerce, isPurchasable, offerProductIdFor, priceUnitSuffix } from "@/data/productCommerce";
 import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
 import { isMerchantCard } from "@/data/merchantLiveOffers";
+import { enquiryCardPriceFor } from "@/data/enquiryCardPrices";
 import { GST_PERCENT_LABEL, formatINR, sellPrice } from "@/lib/pricing/gst";
 
 /**
@@ -45,6 +46,8 @@ function cardOffer(product: Product) {
     purchasable,
     // ProductCard's badge rule, word for word (homepagePopularChoices.test.ts keeps the two identical).
     showsAvailabilityPill: product.inStock || (purchasable && !merchantCard),
+    // An enquiry-only listing's display price, as its listing card shows it (enquiryCardPrices.ts).
+    enquiryPrice: purchasable ? undefined : enquiryCardPriceFor(product.id),
   };
 }
 
@@ -93,7 +96,7 @@ export async function FeaturedProducts() {
 
         {/* Products Grid */}
         <div className="reveal-stagger grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {cards.map(({ product, offerId, purchasable, showsAvailabilityPill }, index) => (
+          {cards.map(({ product, offerId, purchasable, showsAvailabilityPill, enquiryPrice }, index) => (
             <div
               key={product.id}
               className="group bg-gradient-to-br from-card via-card to-muted/30 rounded-2xl overflow-hidden shadow-card hover:shadow-2xl transition-all duration-500 animate-fade-up border border-border/50 hover:border-accent/30"
@@ -201,6 +204,19 @@ export async function FeaturedProducts() {
                       <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
                         {formatINR(sellPrice(getCommerce(offerId)!.basePrice))}{priceUnitSuffix(offerId)}
                       </div>
+                    </div>
+                  ) : enquiryPrice !== undefined ? (
+                    /* An enquiry-only listing with a display price: the listing card's block, word for word
+                       ("Starting from" for several priced sizes, the figure, then its note). Display only:
+                       the buttons below stay WhatsApp and Call Us. */
+                    <div>
+                      {enquiryPrice.prefix && (
+                        <span className="block text-xs text-muted-foreground">{enquiryPrice.prefix}</span>
+                      )}
+                      <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
+                        {`${enquiryPrice.amount}${enquiryPrice.unit}`}
+                      </div>
+                      <span className="text-xs text-muted-foreground">{enquiryPrice.note}</span>
                     </div>
                   ) : (
                     <div>

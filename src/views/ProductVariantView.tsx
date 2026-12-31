@@ -436,6 +436,7 @@ export function ProductVariantView({
           {/* 8 — RELATED PRODUCT FAMILIES (genuinely different products, never synonyms). */}
           <RelatedProductFamilies
             family={family}
+            pageSku={variant.sku}
             allProducts={allProducts}
             className="mt-16"
             heading="Related products"

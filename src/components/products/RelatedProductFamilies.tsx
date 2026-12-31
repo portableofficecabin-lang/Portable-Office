@@ -4,6 +4,7 @@ import Image from "next/image";
 import { getProductDetailPath, type Product } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
 import { getCommerce } from "@/data/productCommerce";
+import { relatedTilePrices } from "@/data/relatedTilePrices";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import type { ProductFamily } from "@/data/productFamilies";
 
@@ -23,15 +24,19 @@ import type { ProductFamily } from "@/data/productFamilies";
  * card is dropped rather than guessed at.
  *
  * Each card carries a thumbnail, the product-family name, its category label and a real
- * crawlable link to the genuine product page.
+ * crawlable link to the genuine product page, and its approved price unless the page sells a
+ * Merchant offer (relatedTilePrices.ts).
  */
 export function RelatedProductFamilies({
   family,
+  pageSku,
   allProducts,
   className = "",
   heading = "Related products",
 }: {
   family: ProductFamily;
+  /** The SKU of the size this page sells. */
+  pageSku: string;
   /** The merged catalogue, so an admin image/name edit is reflected here too. */
   allProducts: Product[];
   className?: string;
@@ -44,6 +49,8 @@ export function RelatedProductFamilies({
     .filter((p): p is Product => !!p && p.id !== family.parentProductId);
 
   if (related.length === 0) return null;
+
+  const prices = relatedTilePrices({ productId: family.parentProductId, sku: pageSku }, related.map((p) => p.id));
 
   return (
     <section className={className} aria-labelledby="related-product-families">
@@ -62,6 +69,7 @@ export function RelatedProductFamilies({
             getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
           // The clean commercial name where one exists, so the card matches the page's H1.
           const name = getCommerce(product.id)?.h1Title || product.name;
+          const price = prices.get(product.id);
 
           return (
             <li key={product.id}>
@@ -86,6 +94,12 @@ export function RelatedProductFamilies({
                   <h3 className="mt-1 text-sm font-semibold text-foreground group-hover:text-accent transition-colors line-clamp-2">
                     {name}
                   </h3>
+                  {price && (
+                    <p className="mt-1 text-sm font-semibold text-foreground">
+                      {price.text}
+                      <span className="block text-xs font-normal text-muted-foreground">{price.note}</span>
+                    </p>
+                  )}
                 </div>
               </Link>
             </li>

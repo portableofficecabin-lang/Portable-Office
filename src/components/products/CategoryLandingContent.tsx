@@ -80,7 +80,7 @@ export function CategoryLandingContent({ landing }: { landing: ResolvedCategoryL
                       (m.enquiryPriceLabel !== undefined ? (
                         <>
                           {m.enquiryPriceLabel}
-                          <span className="block text-xs font-normal text-muted-foreground">ex-works, on enquiry</span>
+                          <span className="block text-xs font-normal text-muted-foreground">{m.enquiryPriceNote}</span>
                         </>
                       ) : (
                         "Price on request"
