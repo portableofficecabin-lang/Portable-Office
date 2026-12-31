@@ -170,7 +170,7 @@ describe("Catalogue card prices: every enquiry-only card shows the figure its pr
     });
     expect(Math.min(...options.options.map((o) => sellPrice(o.basePrice!)))).toBe(1_497_420);
     expect(enquiryCardPrice("39")).toBe("Starting from ₹14,97,420");
-    expect(categoryTableEnquiryPrice("39")).toBe("Starting from ₹14,97,420");
+    expect(categoryTableEnquiryPrice("39")).toEqual({ text: "Starting from ₹14,97,420", note: "ex-works, on enquiry" });
     expect(isPurchasable("39")).toBe(false);
   });
 
