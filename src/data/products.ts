@@ -4890,6 +4890,15 @@ export const products: Product[] = [
 ];
 
 /**
+ * CATALOGUE MODULES (docs/catalogue-modules.md): a product added from id 88 on lives in its own file under
+ * src/catalogue/products/ and is appended here, after every row above, in id order. Nothing in this file
+ * reads `products` before this point, so counts, lookups, slugs and the feed all see the modules. The
+ * modules import only TYPES from this file (no runtime cycle); like every import, this one is hoisted.
+ */
+import { catalogueProducts } from "@/catalogue/index";
+products.push(...catalogueProducts());
+
+/**
  * `productCount` is DERIVED here, never hand-maintained.
  *
  * It used to be typed by hand in each category literal and had drifted on six of them at once

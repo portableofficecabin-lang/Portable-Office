@@ -70,6 +70,10 @@ export const CONTENT_FILES = Object.freeze([
   "src/data/standaloneSleepingCabinSizes.ts",
   "src/data/productEnquirySizes.ts",
   "src/data/productInclusions.ts",
+  // Catalogue modules (docs/catalogue-modules.md): a module page adds one line under its own slot. Not
+  // resolvable: two branches can only conflict here by claiming the same id, which a person must settle.
+  "src/catalogue/registry.ts",
+  "src/catalogue/views.ts",
 ]);
 
 /** Product images a content branch may add or change (images hold no code, so the protected words do not apply). */
@@ -81,6 +85,8 @@ export const IMAGE_PATTERNS = Object.freeze([
 export const CONTENT_PATTERNS = Object.freeze([
   /^src\/components\/products\/[A-Za-z0-9]+\.tsx$/,
   /^src\/data\/[A-Za-z0-9]+\.test\.ts$/,
+  // A catalogue module and its own test (src/catalogue/products/p<id>-<slug>.ts).
+  /^src\/catalogue\/products\/p\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*(?:\.test)?\.ts$/,
 ]);
 /** A NEW module under src/data is content too (a page's own data file). */
 const NEW_DATA_MODULE = /^src\/data\/[A-Za-z0-9]+\.ts$/;

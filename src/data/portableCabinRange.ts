@@ -251,3 +251,12 @@ export function portableCabinRangeModels(products: Product[]): RangeModel[] {
       a.name.localeCompare(b.name),
   );
 }
+
+/**
+ * CATALOGUE MODULES (docs/catalogue-modules.md): each product module's range group and range-card alt, by
+ * product id, attached once while this file loads. A module can never replace an entry above: the attach
+ * throws on a key that is already present. Like every import, this one is hoisted.
+ */
+import { attachCatalogueEntries, catalogueRangeCardAlts, catalogueRangeGroups } from "@/catalogue/index";
+attachCatalogueEntries(GROUP_BY_ID, catalogueRangeGroups(), "portableCabinRange.ts GROUP_BY_ID");
+attachCatalogueEntries(MODEL_CARD_ALTS, catalogueRangeCardAlts(), "portableCabinRange.ts MODEL_CARD_ALTS");
