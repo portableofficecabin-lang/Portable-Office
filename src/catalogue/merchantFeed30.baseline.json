@@ -1,0 +1,126 @@
+{
+  "//": "The 30 live Merchant Center items (owner 381da73a: never altered). One entry per g:id: the sha256 of its whole <item>…</item> block and its price, from the live feed fd549ccc (282,102 bytes, 30 items). catalogueModules.test.ts rebuilds the feed in process and requires each of these blocks byte-identical. Change an entry only with the owner's approval of that product change.",
+  "feedSha256": "fd549cccb4aac1ad925c037aaf99afb0c781ee146b49d9e98141f5f3fbf58b6e",
+  "items": {
+    "POC-PC-20EX": {
+      "sha256": "9a92efe3f2ee411ae22255407e5f34d2a21aa0dcd77af73b5ad57807cd7d4d13",
+      "price": "336300.00 INR"
+    },
+    "POC-PSC-1010": {
+      "sha256": "53e2dd1009cce8194fcd0420206ec6d7d9453039e5c3fd979006296209f501b0",
+      "price": "177000.00 INR"
+    },
+    "POC-PC-MSPC": {
+      "sha256": "8c75850249b08285c9945de7d62b6b9bb14e5a593fff2e7f79f69a6bb0a7d83b",
+      "price": "519200.00 INR"
+    },
+    "POC-CSC-2040": {
+      "sha256": "c32dd5219c25dd59f2492b2d520448a73ecf816556cb737172481c89219f305b",
+      "price": "218300.00 INR"
+    },
+    "POC-PC-PREFAB": {
+      "sha256": "91abcd106e682083f17b49ecad40fe5d901d9048cfc1acac6b0b04afb4f22bce",
+      "price": "324500.00 INR"
+    },
+    "POC-SC-40HC": {
+      "sha256": "f6536238f3f592916cf60b2741f2e2e2cc31cdb8323e4422332fed5fe41830ee",
+      "price": "159300.00 INR"
+    },
+    "POC-CC-FS": {
+      "sha256": "b84b81ab7794662f6a93b52becfd1a13dfd38b4972908ab80cabc39d49e8d517",
+      "price": "147500.00 INR"
+    },
+    "POC-PC-OFFICE": {
+      "sha256": "643eff8668b2f041640cba3621bd36831c795095d83b76b9332f827cae94afca",
+      "price": "336300.00 INR"
+    },
+    "POC-LH-STAFF": {
+      "sha256": "fcaa0020cbd483630deeac921dba675ed677f4471a04982c09ad5ca7fc1daaf7",
+      "price": "295000.00 INR"
+    },
+    "POC-PC-PPCB": {
+      "sha256": "36e8edebd0fbf3be402e974b9d7f515a30e950339b7ed23c30b6d21259ad39b0",
+      "price": "330400.00 INR"
+    },
+    "POC-LH-WORKER": {
+      "sha256": "db426afc6a91a0177017a9aa4fe692bcaf9d40eb0f71a57ff487cfe19a1333c8",
+      "price": "236000.00 INR"
+    },
+    "POC-PC-CABPORT": {
+      "sha256": "c76a16649cc57599c5349ebf37e0f6e05627b84fc6e325fb339c6692430706de",
+      "price": "330400.00 INR"
+    },
+    "POC-CO-CABIN": {
+      "sha256": "0991cb516c6a74631ac5c92c4b83808d391a41b8cc475ada7473349e5ae4acb2",
+      "price": "177000.00 INR"
+    },
+    "POC-SOC-SPOC": {
+      "sha256": "375293e9d6fc1fe59acf80231edd53d4ab1bc7780e22589f8c73597bf319212c",
+      "price": "188800.00 INR"
+    },
+    "POC-CSC-PINK": {
+      "sha256": "9da7b5e3e0e7f7e5523b13a7b3b3a2bdf9f2c48e69121d8e759e3cbdc928f96c",
+      "price": "295000.00 INR"
+    },
+    "POC-SOC-20ST": {
+      "sha256": "7111c8a2d81dffce2b79c357fdeef4b91bf6128e7a0d843d1d8bb5759a728062",
+      "price": "401200.00 INR"
+    },
+    "POC-PC-40BH": {
+      "sha256": "913fd4adaa2cd66e53968afe79301e9e2ee4e198c723fe705d09654d4c1f747e",
+      "price": "1138700.00 INR"
+    },
+    "POC-CO-40MD": {
+      "sha256": "09648332afc2e31ceaa68131327bfe19d7ad15cb92adbecee4e46d475263e7a2",
+      "price": "1888000.00 INR"
+    },
+    "POC-PT-4UT": {
+      "sha256": "b543ba229834a8ae9c35037116dc4fb9dfca57516195a78f9a3ec3b6300536b3",
+      "price": "684400.00 INR"
+    },
+    "POC-SC-6GD": {
+      "sha256": "d76bd536b67b06445ffe369f42e327982b03be1ff11db894cfe52366d7728633",
+      "price": "566400.00 INR"
+    },
+    "POC-PH-2BHK": {
+      "sha256": "dbaba34ab5c92cee5fc76326d82350a83566c1a61a24aa273abc31c9039a151a",
+      "price": "2124000.00 INR"
+    },
+    "POC-PH-3LUX": {
+      "sha256": "32ee8c824e6d7e9bd2528fbad5f3a8fa3aef189ff782938d9cb0ed245812d781",
+      "price": "4248000.00 INR"
+    },
+    "POC-LC-PREFAB": {
+      "sha256": "1bdf9dba82d59fc1f9c9bd93be862c0c2f302f33a306174c206ec04c8943c933",
+      "price": "4956000.00 INR"
+    },
+    "POC-SOC-MFR": {
+      "sha256": "900926151b7872180ccde3bc9fc682c248fcac6663bb17c4029edfe22993ee4d",
+      "price": "330400.00 INR"
+    },
+    "POC-SC-CARGO": {
+      "sha256": "40bb071ee346eb72e6607b36effcc55a20783af0e7e9893fc7dc3e8c6bdda1c3",
+      "price": "171100.00 INR"
+    },
+    "POC-CSO-4010": {
+      "sha256": "3ddc7852c9415d583b623ced47f9d2adbc3748e1cf61ef3cab18ab7258ad1fb4",
+      "price": "731600.00 INR"
+    },
+    "POC-CO-20X10": {
+      "sha256": "d6780e0adcfa55a7cd90a979459f70f102e0ddcd401c0b857f048c0e82abd4f6",
+      "price": "283200.00 INR"
+    },
+    "POC-CMR-2010": {
+      "sha256": "634b21a8a31fc15379f27111cb3704c3393379d8627ff0585cb4db2284bc1eb1",
+      "price": "351640.00 INR"
+    },
+    "POC-RRC-2010": {
+      "sha256": "23e3ee0887a30674086bb4d2ade47122b5aa8149371f3ada62e4e5011f47f43d",
+      "price": "352820.00 INR"
+    },
+    "POC-ECR-2010": {
+      "sha256": "206134cec3aa1c1512842f41147e44e3d0fcb46b6919b9e8c83ae1521a2e78d6",
+      "price": "350460.00 INR"
+    }
+  }
+}

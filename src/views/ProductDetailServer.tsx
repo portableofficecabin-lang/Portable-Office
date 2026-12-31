@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Check, ChevronRight, Truck, Ruler } from "lucide-react";
+import { catalogueContentFor } from "@/catalogue/content";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/JsonLd";
@@ -395,6 +396,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
   );
 
   const cs = product.categorySlug;
+  /* A catalogue module's own page section (src/catalogue/views.ts, docs/catalogue-modules.md): undefined
+     for every product that is not a module or has no section, which then renders nothing. */
+  const CatalogueContent = catalogueContentFor(product.id);
 
   /* The shared site-office guide (SiteOfficeContainerContent) renders on the static site-office
      products that have no content component of their own: today the 20 ft × 8 ft Standard Site
@@ -1070,6 +1074,9 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {/* "What's included at this price" + a separate section for other sizes, grades and packages.
               Renders only for products with a verified entry in src/data/productInclusions.ts. */}
           <WhatsIncludedAtThisPrice productId={product.id} />
+
+          {/* A catalogue module's own page section (src/catalogue/views.ts); nothing for any other product. */}
+          {CatalogueContent && <div className="mt-16"><CatalogueContent /></div>}
 
           {/* Category-specific content (server-rendered) */}
           {/* No general toilet guide on portable-toilet PRODUCT pages (owner, 30 Nov 2026): PortableToiletContent is
