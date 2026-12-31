@@ -695,6 +695,34 @@ export const productImageAltText: Record<string, string> = {
     "Portable glass office cabin seen from above, with its profile-sheet roof and glazed front",
   "portable-glass-office-cabin-back.webp":
     "Rear of a portable glass office cabin with a solid insulated wall and two sliding windows",
+  // Portable Restaurant Cabin (id 78, POC-PRC-4012): the gallery, in the order the owner chose ("2, 1, 3,
+  // 4", 2026-12-24). No visible label or caption (owner rule, 2026-12-15), so they are not in
+  // CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. The copy lists no alt texts, so each alt
+  // names only what its view shows, never a photograph. The dining view shows more tables than the
+  // standard six, two wall-mounted split AC units and no kitchen, and the outside views show sign lettering:
+  // what the standard package includes is said once, in the gallery note (productGalleryNotes), not in
+  // these alts (owner, 2026-12-24: "Copy + one note").
+  "portable-restaurant-cabin-front-corner.webp":
+    "40 × 12 ft portable restaurant cabin with panoramic glass windows and double glass entrance doors in a wood-finish surround under an entrance canopy",
+  "portable-restaurant-cabin-front.webp":
+    "Front of the portable restaurant cabin straight on, with three panoramic window bays and the double glass entrance doors",
+  "portable-restaurant-cabin-interior.webp":
+    "Dining area inside the portable restaurant cabin, with wooden tables and chairs, wood-finish flooring, recessed ceiling lights and panoramic windows along one wall",
+  "portable-restaurant-cabin-rear.webp":
+    "Rear wall of the portable restaurant cabin in corrugated steel cladding, with three sliding windows",
+  // Portable Cloud Kitchen, 20 × 10 ft (id 79, POC-PCK-2010): the gallery, the front three-quarter view
+  // first, then the front, the roof from above and the back. No visible label or caption (owner rule,
+  // 2026-12-15), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt
+  // names only what its view shows, never a photograph. What the standard package leaves out of the views is
+  // said once, in the gallery note (productGalleryNotes), not in these alts.
+  "portable-cloud-kitchen-front-corner.webp":
+    "20 × 10 ft portable cloud kitchen with a light-grey corrugated exterior, a yellow fascia band, a lift-up rider dispatch hatch with an external shelf and a roof exhaust duct",
+  "portable-cloud-kitchen-front.webp":
+    "Front of the portable cloud kitchen: the insulated steel door with its vision panel and closer, the dispatch hatch with its stainless steel shelf and the sliding window",
+  "portable-cloud-kitchen-aerial.webp":
+    "Portable cloud kitchen seen from above, with its corrugated metal roof, the exhaust duct and cowl at one end and the dispatch hatch canopy at the front",
+  "portable-cloud-kitchen-back.webp":
+    "Rear of the portable cloud kitchen: a plain light-grey corrugated steel wall, with the exhaust duct rising above the roof",
   // 20ft Storage Container – Corten Steel (id 12, issue #100)
   "20ft-storage-container-corten-steel-three-quarter.webp":
     "20ft Corten Steel Storage Container – Portable Office Cabin",
@@ -1088,6 +1116,19 @@ export const productGalleryNotes: Record<string, string> = {
   // image label.
   "portable-glass-office-cabin":
     "The furniture, wall screen, lamps and plants shown are not part of the standard price. The pantry in the entrance lobby is not in view.",
+  // Portable Restaurant Cabin (id 78): the dining view shows more tables than the standard six, two
+  // wall-mounted split AC units and no kitchen, and the outside views show sign lettering; the copy seats
+  // 24 at six tables, has a separate 12 × 12 ft kitchen, and leaves AC units and custom signage lettering
+  // out of the price. Owner, 2026-12-24 ("Copy + one note"): this note, word for word, a what-is-included
+  // fact, not an image label.
+  "portable-restaurant-cabin":
+    "The standard package seats 24 at six tables and includes a separate 12 × 12 ft kitchen. Split AC units and sign lettering are not included.",
+  // Portable Cloud Kitchen (id 79): the views show signage lettering, which the copy lists under "Items Not
+  // Included", and steel utensils, equipment and paper food bags, which the standard package does not include
+  // (utensils and equipment are listed exclusions too): one note of what-is-included facts, not an image
+  // label.
+  "portable-cloud-kitchen":
+    "The signage lettering, utensils, equipment and food packaging shown are not part of the standard package.",
 };
 
 /** The visible gallery note for a product slug, if it has one. */
@@ -1208,6 +1249,10 @@ export const productGalleryFit: Record<string, "contain"> = {
   "electrical-control-room-cabin": "contain",
   // The owner's four views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-glass-office-cabin": "contain",
+  // The owner's four views are 16:9 and about 3:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-restaurant-cabin": "contain",
+  // The owner's four views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
+  "portable-cloud-kitchen": "contain",
 };
 
 /** The gallery fit for a product slug, if it is not the default. */
