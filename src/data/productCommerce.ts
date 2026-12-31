@@ -178,6 +178,48 @@ const CAT_CONSTRUCTION = "114"; // Business & Industrial > Construction
 const CAT_CONTAINERS = "5831"; // Business & Industrial > Industrial Storage > Shipping Containers
 
 export const PRODUCT_COMMERCE: ProductCommerce[] = [
+  // ── catalogue slots: commerce (docs/catalogue-modules.md) ──
+  // slot 88
+  // slot 89
+  // slot 90
+  // slot 91
+  // slot 92
+  // slot 93
+  // slot 94
+  // slot 95
+  // slot 96
+  // slot 97
+  // slot 98
+  // slot 99
+  // slot 100
+  // slot 101
+  // slot 102
+  // slot 103
+  // slot 104
+  // slot 105
+  // slot 106
+  // slot 107
+  // slot 108
+  // slot 109
+  // slot 110
+  // slot 111
+  // slot 112
+  // slot 113
+  // slot 114
+  // slot 115
+  // slot 116
+  // slot 117
+  // slot 118
+  // slot 119
+  // slot 120
+  // slot 121
+  // slot 122
+  // slot 123
+  // slot 124
+  // slot 125
+  // slot 126
+  // slot 127
+  // ── end of catalogue slots: commerce ──
   // ═════════ SELLABLE — price is consistent with the rest of the site ═════════
   {
     id: "1", sku: "POC-PC-20EX", basePrice: 285000, priceConfirmed: true, kind: "product", inStock: true,
