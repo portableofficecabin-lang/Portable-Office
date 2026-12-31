@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -94,7 +95,10 @@ describe("modular catalogue: the real catalogue", () => {
     const files = fs.existsSync(dir)
       ? fs.readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts")).map((f) => f.slice(0, -3))
       : [];
-    const registered = [...read(SLOT_BLOCK_FILES.modules).matchAll(/from "\.\/products\/([^"]+)"/g)].map((m) => m[1]);
+    // Only lines inside the slot block count: the file's doc comment shows an example line.
+    const registered = [...realBlock("modules").content.values()]
+      .flat()
+      .flatMap((line) => /from "\.\/products\/([^"]+)"/.exec(line)?.slice(1, 2) ?? []);
     expect([...registered].sort()).toEqual([...files].sort());
     expect(new Set(registered).size).toBe(registered.length);
     for (const m of catalogueModules()) {
@@ -226,6 +230,7 @@ function fixtureCommerce(id: number, change: Partial<ProductCommerce> = {}): Pro
     priceConfirmed: false,
     kind: "custom",
     inStock: true,
+    h1Title: `Fixture Cabin ${id}`,
     feedTitle: `Fixture Cabin ${id}`,
     size: "20 × 10 ft",
     material: "Mild steel",
@@ -260,9 +265,9 @@ describe("modular catalogue: each check fails when it should", () => {
   });
 
   it("the registry loader refuses a misnamed export, an id that disagrees with its name, and a module without SEO", () => {
-    expect(() => loadCatalogueModules({ p88: fixtureModule(88) })).toThrow(/unexpected export "p88"/);
-    expect(() => loadCatalogueModules({ [moduleExportName(a)]: fixtureModule(b) })).toThrow(/holds product id/);
-    expect(() => loadCatalogueModules({ [moduleExportName(a)]: { product: fixtureModule(a).product } })).toThrow(/needs product and seo/);
+    assert.throws(() => loadCatalogueModules({ p88: fixtureModule(88) }), /unexpected export "p88"/);
+    assert.throws(() => loadCatalogueModules({ [moduleExportName(a)]: fixtureModule(b) }), /holds product id/);
+    assert.throws(() => loadCatalogueModules({ [moduleExportName(a)]: { product: fixtureModule(a).product } }), /needs product and seo/);
     expect(loadCatalogueModules({ [moduleExportName(b)]: fixtureModule(b), [moduleExportName(a)]: fixtureModule(a) }).map((m) => m.product.id)).toEqual([
       String(a),
       String(b),
@@ -271,17 +276,17 @@ describe("modular catalogue: each check fails when it should", () => {
 
   it("the page-content loader refuses a misnamed export and content without a module", () => {
     const Content = () => null;
-    expect(() => loadCatalogueContent({ v88: Content }, new Set(["88"]))).toThrow(/unexpected export/);
-    expect(() => loadCatalogueContent({ [`v${String(a).padStart(3, "0")}`]: Content }, new Set())).toThrow(/has no catalogue module/);
+    assert.throws(() => loadCatalogueContent({ v88: Content }, new Set(["88"])), /unexpected export/);
+    assert.throws(() => loadCatalogueContent({ [`v${String(a).padStart(3, "0")}`]: Content }, new Set()), /has no catalogue module/);
   });
 
   it("two modules can never claim the same key, and a module can never replace an existing entry", () => {
     const twin = fixtureModule(b, (m) => {
       m.product.sku = `POC-FIX-${a}`;
     });
-    expect(() => catalogueImageEntries([fixtureModule(a), twin])).toThrow(/claimed by product/);
+    assert.throws(() => catalogueImageEntries([fixtureModule(a), twin]), /claimed by product/);
     const target: Record<string, string> = { existing: "kept" };
-    expect(() => attachCatalogueEntries(target, { existing: "replaced" }, "test record")).toThrow(/already has an entry/);
+    assert.throws(() => attachCatalogueEntries(target, { existing: "replaced" }, "test record"), /already has an entry/);
     attachCatalogueEntries(target, { added: "new" }, "test record");
     expect(target).toEqual({ existing: "kept", added: "new" });
   });
@@ -438,7 +443,7 @@ describe("modular catalogue: slot blocks", () => {
     // Every other line is exactly the file before, in order: nothing but comments is added.
     expect(lines.filter((_, i) => i <= open || i > open + block.length)).toEqual(textLines(plain));
     expect(anchored.includes("\r\n")).toBe(plain.includes("\r\n"));
-    expect(() => anchorCommerceSlots(anchored, modulesBlock.ids)).toThrow(/already there/);
+    assert.throws(() => anchorCommerceSlots(anchored, modulesBlock.ids), /already there/);
   });
 
   it("replenishing appends slots above each end line, keeps line endings, and refuses while a last slot is used", () => {
@@ -452,7 +457,7 @@ describe("modular catalogue: slot blocks", () => {
       expect(after.length).toBeGreaterThan(before.length);
     }
     const usedLast = insertBelowSlot(slotTexts().modules, SLOT_RANGE[1], [registryLine(SLOT_RANGE[1])]);
-    expect(() => addSlots(usedLast, "modules", 5)).toThrow(/are used/);
+    assert.throws(() => addSlots(usedLast, "modules", 5), /are used/);
   });
 
   it("with the commerce block, two products with different ids merge without conflicts in either order; the same id conflicts", () => {
