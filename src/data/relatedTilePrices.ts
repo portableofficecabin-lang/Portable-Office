@@ -1,7 +1,6 @@
 import { getCommerce, isPurchasable, offerProductIdFor, priceUnitSuffix } from "@/data/productCommerce";
 import { enquiryCardPriceFor, enquiryCardPriceText } from "@/data/enquiryCardPrices";
 import { isInMerchantFeed } from "@/data/offFeedProductPageMeta";
-import { isMerchantCard } from "@/data/merchantLiveOffers";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 
 /**
@@ -12,9 +11,10 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
  * enquiry-only listing, the display price from enquiryCardPrices.ts. Nothing is typed here.
  *
  * NEVER ON A MERCHANT LANDING PAGE. A page that sells a product in the Merchant feed must show no ₹ amount
- * but its own, so its tiles stay as they were. The test is the feed's own rule (isInMerchantFeed), so a
- * product that joins the feed later loses its tile prices by itself. A page that stands for a live offer
- * without being its feed link (a location page, the Container Office family page) counts as one too.
+ * but its own, so its tiles stay as they were. The test is the feed's own rule (isInMerchantFeed) on the SKU
+ * the page sells, so a product that joins the feed later loses its tile prices by itself. A location page that
+ * sells a fed product's offer (offerProductIdFor) counts as one; a size page is judged by its own size, so of
+ * the Container Office pages only the fed 20 × 10 ft size keeps its tiles without prices.
  *
  * Read by server components only: isInMerchantFeed brings the feed policy with it.
  */
@@ -28,13 +28,10 @@ export interface RelatedTilePrice {
 /** The line after a fixed online price; an enquiry-only listing keeps its own card's line. */
 export const ONLINE_TILE_NOTE = "Incl. GST";
 
-/** Must this page show no price but its own? `pageSku` is the SKU it sells, `pageProductId` its listing. */
-export function pageShowsOnlyItsOwnPrice(pageProductId: string, pageSku?: string): boolean {
-  const offerSku = getCommerce(offerProductIdFor(pageProductId))?.sku;
-  return (
-    isMerchantCard(pageProductId) ||
-    [pageSku, offerSku].some((sku) => sku !== undefined && isInMerchantFeed(sku))
-  );
+/** Must this page show no price but its own? `sizeSku` is the size a size page sells; any other page sells its listing's offer. */
+export function pageShowsOnlyItsOwnPrice(pageProductId: string, sizeSku?: string): boolean {
+  const sku = sizeSku ?? getCommerce(offerProductIdFor(pageProductId))?.sku;
+  return sku !== undefined && isInMerchantFeed(sku);
 }
 
 /** The approved price of one product as its catalogue card shows it; undefined where the card shows none. */

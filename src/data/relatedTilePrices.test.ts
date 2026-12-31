@@ -5,7 +5,7 @@ import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { products } from "./products";
 import { getCommerce, isPurchasable, offerProductIdFor } from "./productCommerce";
 import { enquiryCardPrice } from "./enquiryCardPrices";
-import { MERCHANT_BATCH_SKUS, MERCHANT_LIVE_SKUS, isMerchantCard } from "./merchantLiveOffers";
+import { MERCHANT_BATCH_SKUS, MERCHANT_LIVE_SKUS } from "./merchantLiveOffers";
 import { PRODUCT_FAMILIES } from "./productFamilies";
 import { catalogueTilePrice, pageShowsOnlyItsOwnPrice, relatedTilePrices } from "./relatedTilePrices";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
@@ -51,13 +51,24 @@ describe("Merchant landing pages: no tile price, so no ₹ amount but their own"
     }
   });
 
-  it("covers all 30 live offers by SKU, and the pages that stand for one", () => {
+  it("covers all 30 live offers by SKU, each on the page that sells it", () => {
     const covered = new Set(products.filter((p) => pageShowsOnlyItsOwnPrice(p.id)).map((p) => offerSkuOf(p.id)));
-    const familySkus = new Set(PRODUCT_FAMILIES.flatMap((f) => f.variants.map((v) => v.sku)));
+    for (const f of PRODUCT_FAMILIES) for (const v of f.variants) if (pageShowsOnlyItsOwnPrice(f.parentProductId, v.sku)) covered.add(v.sku);
     for (const sku of [...MERCHANT_LIVE_SKUS, ...MERCHANT_BATCH_SKUS]) {
-      expect({ sku, covered: covered.has(sku) || familySkus.has(sku) }).toEqual({ sku, covered: true });
+      expect({ sku, covered: covered.has(sku) }).toEqual({ sku, covered: true });
     }
-    for (const p of products.filter((x) => isMerchantCard(x.id))) expect(pageShowsOnlyItsOwnPrice(p.id)).toBe(true);
+  });
+
+  it("covers a location page that sells a fed product's offer", () => {
+    const locations = products.filter((p) => offerProductIdFor(p.id) !== p.id && MERCHANT_LIVE_SKUS.has(offerSkuOf(p.id) ?? ""));
+    expect(locations.length).toBeGreaterThan(0);
+    for (const p of locations) expect({ id: p.id, own: pageShowsOnlyItsOwnPrice(p.id) }).toEqual({ id: p.id, own: true });
+  });
+
+  it("judges a Container Office size page by its own size: only the fed 20 × 10 ft page keeps its tiles unpriced", () => {
+    const family = PRODUCT_FAMILIES.find((f) => f.parentProductId === "10")!;
+    expect(family.variants.filter((v) => pageShowsOnlyItsOwnPrice("10", v.sku)).map((v) => v.sku)).toEqual(["POC-CO-20X10"]);
+    expect(pageShowsOnlyItsOwnPrice("10")).toBe(false);
   });
 
   it("does show tile prices on a page outside the feed", () => {
