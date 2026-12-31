@@ -30,6 +30,10 @@ const EnquiryModal = dynamic(
 
 const PAGE_SIZE = 12;
 
+/** What the prices on a category's cards mean (owner decision 7, 2026-12-24, word for word). */
+const DISPLAYED_PRICES_SENTENCE =
+  "Displayed prices include GST. Final quotations for enquiry-only products depend on the selected configuration and applicable delivery charges.";
+
 type ProductsPageProps = {
   products: Product[];
   categories: Category[];
@@ -82,6 +86,11 @@ export function ProductsPageContent({
   const categoryHasFixedPrices = activeCategoryObj
     ? products.some((p) => p.categorySlug === activeCategoryObj.slug && isPurchasable(p.id))
     : true;
+  /* A category sold only on enquiry can still show approved prices on its cards (enquiryCardPrices.ts), so it
+   * must not say "there is no catalogue price" beside them (owner brief 2026-12-31). */
+  const categoryHasDisplayPrices = activeCategoryObj
+    ? products.some((p) => p.categorySlug === activeCategoryObj.slug && enquiryCardPriceFor(p.id) !== undefined)
+    : false;
 
   /* The A–Z index of every product (below) renders on the /products hub, and on a category only when
    * that category has no products of its own (its grid is empty, so the index is the way onward).
@@ -295,7 +304,7 @@ export function ProductsPageContent({
                      * The cards also show enquiry-only display prices (enquiryCardPrices.ts), so the
                      * sentence no longer calls every price fixed (owner decision 7, 2026-12-24, word for word). */
                     ? categoryHasFixedPrices
-                      ? `${activeCategoryObj.description}. Browse every ${activeCategoryObj.name.toLowerCase()} model below — each unit is engineered for Indian site conditions, delivered factory-finished, and backed by our standard warranty. Displayed prices include GST. Final quotations for enquiry-only products depend on the selected configuration and applicable delivery charges.`
+                      ? `${activeCategoryObj.description}. Browse every ${activeCategoryObj.name.toLowerCase()} model below — each unit is engineered for Indian site conditions, delivered factory-finished, and backed by our standard warranty. ${DISPLAYED_PRICES_SENTENCE}`
                       /* A QUOTE-ONLY CATEGORY GETS DIFFERENT WORDING, because the sentence above is
                          false for one. Home Construction is cast on the customer's own plot: nothing is
                          "delivered factory-finished", no warranty term has ever been supplied for it, and
@@ -303,6 +312,8 @@ export function ProductsPageContent({
                          GST-inclusive prices" contradicted the card directly beneath it on the same screen.
                          That is the landing-page price-mismatch class the Merchant rules exist to prevent,
                          so the claim is derived from the catalogue rather than asserted for every category. */
+                      : categoryHasDisplayPrices
+                      ? `${activeCategoryObj.description}. ${DISPLAYED_PRICES_SENTENCE}`
                       : `${activeCategoryObj.description}. Every project in this category is priced individually after a site visit and quoted against a written specification — there is no catalogue price, because there is no catalogue building.`
                     : "Explore our complete catalogue of portable cabins, container offices, prefab homes, security cabins, portable toilets and shipping containers. Every product is manufactured in-house at our Tamil Nadu factory near Hosur — just 40 km from Bangalore — and delivered installation-ready across India. Filter by category on the left or browse the paginated list — each card links to a full product page with specifications, dimensions and pricing."}
                 </p>

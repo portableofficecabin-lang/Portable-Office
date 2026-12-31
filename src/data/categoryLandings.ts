@@ -72,11 +72,12 @@ export interface CategoryModel {
   /**
    * The owner-approved GST-inclusive ex-works price of an enquiry-only listing whose card shows it
    * (enquiryCardPrices.ts: every enquiry-only listing whose product page shows an approved display
-   * price, owner 2026-12-24), so the table matches the card above it. Never a cart price: priceLabel
-   * stays undefined, so the row still counts as supplied on enquiry, not sold online. The used As-Is
-   * container's card shows its price (owner 2026-12-22), but its row here stays "Price on request".
+   * price, owner 2026-12-24 and 2026-12-31), so the table matches the card above it. Never a cart price:
+   * priceLabel stays undefined, so the row still counts as supplied on enquiry, not sold online.
    */
   enquiryPriceLabel?: string;
+  /** The line under that price: "ex-works, on enquiry", or "on enquiry" (enquiryCardPrices.ts). */
+  enquiryPriceNote?: string;
   /** Numeric GST-inclusive figure, for sorting only. */
   priceInr?: number;
   rental: boolean;
@@ -1269,6 +1270,7 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
       const offer = getCommerce(offerId);
       const purchasable = isPurchasable(offerId) && !!offer;
       const price = purchasable ? sellPrice(offer.basePrice) : undefined;
+      const enquiry = price === undefined ? categoryTableEnquiryPrice(p.id) : undefined;
       return {
         id: p.id,
         name: c?.h1Title || p.name,
@@ -1279,7 +1281,8 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
         bestFor: c?.bestFor || "—",
         priceInr: price,
         priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(offerId)}` : undefined,
-        enquiryPriceLabel: price === undefined ? categoryTableEnquiryPrice(p.id) : undefined,
+        enquiryPriceLabel: enquiry?.text,
+        enquiryPriceNote: enquiry?.note,
         rental: isRentalPrice(offerId),
       };
     });

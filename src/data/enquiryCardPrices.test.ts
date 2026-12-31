@@ -196,13 +196,14 @@ describe("Catalogue card prices: every enquiry-only card shows the figure its pr
       expect({ id, note: enquiryCardPriceNote(id), table: categoryTableEnquiryPrice(id) }).toEqual({
         id,
         note: ENQUIRY_CARD_PRICE_NOTE,
-        table: enquiryCardPrice(id),
+        table: { text: enquiryCardPrice(id), note: "ex-works, on enquiry" },
       });
     }
-    // Used 20 ft As-Is container: "Incl. GST" only, and its table row stays "Price on request".
+    // Used 20 ft As-Is container: "Incl. GST" only. Its table row shows the price too since the owner's
+    // site-wide brief of 2026-12-31, and does not say ex-works, because it comes from a yard.
     expect(enquiryCardPrice("29")).toBe("₹1,65,200");
     expect(enquiryCardPriceNote("29")).toBe("Incl. GST");
-    expect(categoryTableEnquiryPrice("29")).toBeUndefined();
+    expect(categoryTableEnquiryPrice("29")).toEqual({ text: "₹1,65,200", note: "on enquiry" });
     expect(skusWithCardPriceOverride()).toEqual(["POC-SC-KRMG"]);
     expect(ENQUIRY_CARD_PRICE_NOTE).toBe("Incl. GST · ex-works");
   });
@@ -380,27 +381,39 @@ describe("Where the figure is shown", () => {
     );
     expect(view).not.toContain("Prices shown are fixed GST-inclusive prices");
   });
+
+  it("never says 'there is no catalogue price' in a category whose cards show one (owner, 2026-12-31)", () => {
+    const view = strip(read("src/views/Products.tsx")); // the code only: a comment quotes the phrase too
+    const order = ["? categoryHasFixedPrices", ": categoryHasDisplayPrices", "there is no catalogue price"].map((s) => view.indexOf(s));
+    expect(order.every((at, i) => at > (order[i - 1] ?? 0))).toBe(true);
+    // Today that is Prefab Building: both of its listings are enquiry-only with an approved price.
+    const prefab = products.filter((p) => p.categorySlug === "prefab-building");
+    expect(prefab.some((p) => isPurchasable(p.id))).toBe(false);
+    expect(prefab.every((p) => enquiryCardPriceFor(p.id) !== undefined)).toBe(true);
+  });
 });
 
 describe("Category comparison tables: an enquiry-only row shows the card's figure (decision 11)", () => {
-  it("shows on every row the card's figure, or 'Price on request' where there is none or the owner kept it", () => {
+  it("shows on every row the card's figure, or 'Price on request' only where the card shows none", () => {
     for (const slug of CATEGORY_LANDING_SLUGS) {
       for (const m of categoryModels(slug, products)) {
         if (m.priceLabel !== undefined) {
           expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: undefined });
           continue;
         }
-        expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: categoryTableEnquiryPrice(m.id) });
-        if (m.enquiryPriceLabel !== undefined) {
-          expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: enquiryCardPrice(m.id) });
-        }
+        expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel, note: m.enquiryPriceNote }).toEqual({
+          slug,
+          id: m.id,
+          enquiry: enquiryCardPrice(m.id),
+          note: categoryTableEnquiryPrice(m.id)?.note,
+        });
       }
     }
   });
 
   it("marks the figure 'ex-works, on enquiry' and says so above the table", () => {
     const view = read("src/components/products/CategoryLandingContent.tsx");
-    expect(view).toContain('<span className="block text-xs font-normal text-muted-foreground">ex-works, on enquiry</span>');
+    expect(view).toContain('<span className="block text-xs font-normal text-muted-foreground">{m.enquiryPriceNote}</span>');
     expect(view).toContain(
       'A price marked "ex-works, on enquiry" is the base price shown on that product\'s page; its freight, placement and site work are quoted in writing for your site.',
     );

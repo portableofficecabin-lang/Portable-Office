@@ -48,8 +48,6 @@ export interface EnquiryCardPrice {
   readonly unit: string;
   /** The line under the figure on the card. */
   readonly note: string;
-  /** Also shown in its category's comparison table, marked "ex-works, on enquiry" there. */
-  readonly inCategoryTable: boolean;
   /** The same figure in whole rupees, never shown: for tests. */
   readonly inr: number;
 }
@@ -64,11 +62,12 @@ export const STARTING_FROM = "Starting from";
  * A listing's own card wording, where the owner set it.
  * Used 20 ft Shipping Container, As-Is Grade (id 29), owner brief 2026-12-22: the line under the figure says
  * "Incl. GST" only, as the owner wrote it (the container comes from a yard, not a works, and its page says its
- * transport and unloading are confirmed in the written quotation). The brief covered the card only, so its row
- * in the category comparison table still says "Price on request" (an existing exception, decision 11).
+ * transport and unloading are confirmed in the written quotation). That brief covered the card only, so its row
+ * in the category comparison table said "Price on request" until the owner's site-wide brief of 2026-12-31;
+ * the table now shows every price the card shows.
  */
-const CARD_PRICE_OVERRIDES: ReadonlyMap<string, { readonly note?: string; readonly inCategoryTable?: boolean }> = new Map([
-  ["POC-SC-KRMG", { note: "Incl. GST", inCategoryTable: false }],
+const CARD_PRICE_OVERRIDES: ReadonlyMap<string, { readonly note: string }> = new Map([
+  ["POC-SC-KRMG", { note: "Incl. GST" }],
 ]);
 
 /**
@@ -125,7 +124,6 @@ export function enquiryCardPriceFor(productId: string): EnquiryCardPrice | undef
     amount: formatINR(lowest),
     unit: page.perUnit ? " per unit" : priceUnitSuffix(offerId),
     note: override?.note ?? ENQUIRY_CARD_PRICE_NOTE,
-    inCategoryTable: override?.inCategoryTable ?? true,
     inr: lowest,
   };
 }
@@ -149,12 +147,13 @@ export function enquiryCardPriceNote(productId: string): string {
 }
 
 /**
- * The same line for the listing's row in its category comparison table (categoryLandings.ts); undefined
- * where there is none or the owner kept the row "Price on request", and the row then says so.
+ * What the listing's row in its category comparison table shows (categoryLandings.ts): the card's price, and
+ * under it "ex-works, on enquiry", or "on enquiry" where the card's own line does not say ex-works.
+ * undefined where the card shows no price, and the row then says "Price on request".
  */
-export function categoryTableEnquiryPrice(productId: string): string | undefined {
+export function categoryTableEnquiryPrice(productId: string): { readonly text: string; readonly note: string } | undefined {
   const price = enquiryCardPriceFor(productId);
-  return price?.inCategoryTable ? enquiryCardPriceText(price) : undefined;
+  return price && { text: enquiryCardPriceText(price), note: price.note === ENQUIRY_CARD_PRICE_NOTE ? "ex-works, on enquiry" : "on enquiry" };
 }
 
 /** The SKUs with their own card wording (for tests). */
