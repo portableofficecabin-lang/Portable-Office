@@ -135,6 +135,7 @@ import { PortableFlowerShopContent } from "@/components/products/PortableFlowerS
 import { PortableComputerLabContent } from "@/components/products/PortableComputerLabContent";
 import { PortableMaintenanceWorkshopContent } from "@/components/products/PortableMaintenanceWorkshopContent";
 import { PortableTicketCounterCabinContent } from "@/components/products/PortableTicketCounterCabinContent";
+import { PortableAtmCabinContent } from "@/components/products/PortableAtmCabinContent";
 import { PortableFirstAidRoomCabinContent } from "@/components/products/PortableFirstAidRoomCabinContent";
 import { PortableSalonCabinContent } from "@/components/products/PortableSalonCabinContent";
 import { PortableRetailShowroomContent } from "@/components/products/PortableRetailShowroomContent";
@@ -1148,6 +1149,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "portable-maintenance-workshop" && <div className="mt-16"><PortableMaintenanceWorkshopContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "portable-ticket-counter-cabin" && <div className="mt-16"><PortableTicketCounterCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only). Its "Price and Delivery" line reads the price-box record. */}
+          {slug === "portable-atm-cabin" && <div className="mt-16"><PortableAtmCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "portable-first-aid-room-cabin" && <div className="mt-16"><PortableFirstAidRoomCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
