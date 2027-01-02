@@ -128,6 +128,23 @@ test("a product-page branch passes; anything else, any deletion or any other cod
   }
 });
 
+test("a catalogue-module page branch passes; a module file outside the naming rule does not", () => {
+  const page = [
+    { status: "A", path: "public/images/products/portable-tea-stall/front.webp" },
+    { status: "A", path: "src/catalogue/products/p088-portable-tea-stall.ts" },
+    { status: "A", path: "src/catalogue/products/p088-portable-tea-stall.test.ts" },
+    { status: "A", path: "src/components/products/PortableTeaStallContent.tsx" },
+    { status: "M", path: "src/catalogue/registry.ts" },
+    { status: "M", path: "src/catalogue/views.ts" },
+    { status: "M", path: "src/data/productCommerce.ts" },
+  ];
+  assert.deepEqual(R.checkBranchFiles(page), []);
+  for (const path of ["src/catalogue/products/tea-stall.ts", "src/catalogue/index.ts", "src/catalogue/slots.ts"]) {
+    assert.match(R.checkBranchFiles([{ status: "A", path }])[0] ?? "", /not a product-content file/, path);
+  }
+  // Registry and views conflicts mean a duplicate id: never resolved automatically.
+  assert.deepEqual(R.unresolvableConflicts(["src/catalogue/registry.ts", "src/catalogue/views.ts"]), ["src/catalogue/registry.ts", "src/catalogue/views.ts"]);
+});
 test("conflicts are resolved only in the allowlisted catalogue files", () => {
   assert.deepEqual(R.unresolvableConflicts(["src/data/products.ts", "src/views/ProductDetailServer.tsx"]), []);
   assert.deepEqual(R.unresolvableConflicts(["src/data/products.ts", "src/data/portableFarmStayRoom.test.ts", "src/views/Checkout.tsx"]), [

@@ -961,3 +961,11 @@ export function getProductH1(productId: string, productName: string): string {
   const seo = getProductSEO(productId, productName);
   return seo.h1 || getProductSEOTitle(productId, productName) || productName;
 }
+
+/**
+ * CATALOGUE MODULES (docs/catalogue-modules.md): the meta data of each product module (src/catalogue), by
+ * product id, attached once while this file loads. A module can never replace an entry above: the attach
+ * throws on a key that is already present. Like every import, this one is hoisted.
+ */
+import { attachCatalogueEntries, catalogueSEOEntries } from "@/catalogue/index";
+attachCatalogueEntries(productSEOMap, catalogueSEOEntries(), "productSEO.ts productSEOMap");

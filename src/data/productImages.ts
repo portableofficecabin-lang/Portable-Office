@@ -439,3 +439,11 @@ export const getBestProductImage = (
   // Finally, fall back to category image
   return getProductImage(categorySlug);
 };
+
+/**
+ * CATALOGUE MODULES (docs/catalogue-modules.md): each product module's primary image (its first gallery
+ * image) under its id, SKU and slug, attached once while this file loads. A module can never replace an
+ * entry above: the attach throws on a key that is already present. Like every import, this one is hoisted.
+ */
+import { attachCatalogueEntries, catalogueImageEntries } from "@/catalogue/index";
+attachCatalogueEntries(productImages, catalogueImageEntries(), "productImages.ts productImages");

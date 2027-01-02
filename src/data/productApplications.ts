@@ -139,3 +139,11 @@ export function getProductApplication(categorySlug: string, productSlug?: string
     "Site offices, accommodation, storage & modular building solutions across India"
   );
 }
+
+/**
+ * CATALOGUE MODULES (docs/catalogue-modules.md): each product module's own application line, by slug,
+ * attached once while this file loads. A module can never replace an entry above: the attach throws on a key
+ * that is already present. Like every import, this one is hoisted.
+ */
+import { attachCatalogueEntries, catalogueApplications } from "@/catalogue/index";
+attachCatalogueEntries(productApplicationsBySlug, catalogueApplications(), "productApplications.ts productApplicationsBySlug");

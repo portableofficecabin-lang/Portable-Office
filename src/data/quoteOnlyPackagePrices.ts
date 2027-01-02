@@ -569,3 +569,13 @@ export const packagePriceGstBreakdown = (price: QuoteOnlyPackagePrice): string =
 /** The note under the figure: what the price covers, then what is quoted separately, as one paragraph. */
 export const packagePriceNote = (price: QuoteOnlyPackagePrice): string =>
   [price.covers, price.quotedSeparately].filter(Boolean).join(" ");
+
+/**
+ * CATALOGUE MODULES (docs/catalogue-modules.md): the display-only price of each ENQUIRY-ONLY product
+ * module, by SKU, attached once while this file loads. The same rules apply as to every entry above:
+ * quoteOnlyPackagePrice() shows it only while the SKU cannot be bought online, and quoteOnlyDisplayRules.test.ts
+ * holds every SKU here to the enquiry-only rule. A module can never replace an entry above: the attach throws
+ * on a key that is already present. Like every import, this one is hoisted.
+ */
+import { attachCatalogueEntries, catalogueQuoteOnlyPrices } from "@/catalogue/index";
+attachCatalogueEntries(QUOTE_ONLY_PACKAGE_PRICES, catalogueQuoteOnlyPrices(), "quoteOnlyPackagePrices.ts QUOTE_ONLY_PACKAGE_PRICES");

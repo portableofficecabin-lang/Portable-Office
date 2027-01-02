@@ -1335,3 +1335,22 @@ export function getImageBadge(imageUrl: string): string | undefined {
     (getImageAltText(imageUrl)?.startsWith(`${REFERENCE_IMAGE_LABEL} of `) ? REFERENCE_IMAGE_LABEL : undefined)
   );
 }
+
+/**
+ * CATALOGUE MODULES (docs/catalogue-modules.md): each product module's image alt text and captions (by
+ * image file basename), gallery note and gallery fit (by slug), attached once while this file loads. A
+ * module can never replace an entry above: the attach throws on a key that is already present. Modules have
+ * no visible image labels (owner rule, 2026-12-25), so productImageLabels gets nothing. Like every import,
+ * this one is hoisted.
+ */
+import {
+  attachCatalogueEntries,
+  catalogueGalleryFit,
+  catalogueGalleryNotes,
+  catalogueImageAltText,
+  catalogueImageCaptions,
+} from "@/catalogue/index";
+attachCatalogueEntries(productImageAltText, catalogueImageAltText(), "productImageCaptions.ts productImageAltText");
+attachCatalogueEntries(productImageCaptions, catalogueImageCaptions(), "productImageCaptions.ts productImageCaptions");
+attachCatalogueEntries(productGalleryNotes, catalogueGalleryNotes(), "productImageCaptions.ts productGalleryNotes");
+attachCatalogueEntries(productGalleryFit, catalogueGalleryFit(), "productImageCaptions.ts productGalleryFit");
