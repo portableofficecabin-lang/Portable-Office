@@ -10,7 +10,7 @@ import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { ProductCardButtons, ProductCardHoverAddToCart } from "@/components/products/ProductCardActions";
 import { getCardImageDisclosure, visibleImageLabel } from "@/data/productImageDisclosure";
-import { enquiryCardPrice, enquiryCardPriceNote } from "@/data/enquiryCardPrices";
+import { enquiryCardPriceFor } from "@/data/enquiryCardPrices";
 import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
 import { isMerchantCard } from "@/data/merchantLiveOffers";
 
@@ -38,8 +38,8 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
 
   // Same commerce catalog, same isPurchasable() gate as the product page and the JSON-LD, so
   // the card price is the identical GST-inclusive integer the product page shows. Quote-only
-  // SKUs show no cart CTA, and no price unless the owner approved showing their display price
-  // on the card (enquiryCardPrices.ts: four enquiry-only Prefab Homes and the used As-Is container).
+  // SKUs show no cart CTA, and the display price their own product page shows, where it shows one
+  // (enquiryCardPrices.ts reads the page's price records; owner brief 2026-12-24).
   // offerId is product.id for every product except a location page that sells another
   // product's offer (offerProductIdFor): its card shows and adds that product, at its price.
   const offerId = offerProductIdFor(product.id);
@@ -48,7 +48,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
   const sellingPrice = commerce ? sellPrice(commerce.basePrice) : undefined;
   // Display only: the same figure as the product page's price box. The WhatsApp and Call
   // buttons below stay, because the listing still cannot be bought online.
-  const enquiryPrice = purchasable ? undefined : enquiryCardPrice(product.id);
+  const enquiryPrice = purchasable ? undefined : enquiryCardPriceFor(product.id);
   // The storefront card of one of the 27 live Merchant offers (merchantLiveOffers.ts), including the
   // Container Office family card: it renders exactly as before the 2026-12-22 card update.
   const merchantCard = isMerchantCard(product.id);
@@ -167,10 +167,15 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
             </div>
           ) : enquiryPrice !== undefined ? (
             <div>
+              {/* "Starting from" above the lowest figure of a listing with several priced sizes or
+                  layouts (owner decision 9); a listing with one price shows the figure alone. */}
+              {enquiryPrice.prefix && (
+                <span className="block text-xs text-muted-foreground">{enquiryPrice.prefix}</span>
+              )}
               <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
-                {enquiryPrice}
+                {`${enquiryPrice.amount}${enquiryPrice.unit}`}
               </div>
-              <span className="text-xs text-muted-foreground">{enquiryCardPriceNote(product.id)}</span>
+              <span className="text-xs text-muted-foreground">{enquiryPrice.note}</span>
             </div>
           ) : (
             <span className="text-muted-foreground text-sm font-medium">Contact us for pricing</span>

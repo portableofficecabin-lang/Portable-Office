@@ -78,6 +78,7 @@ import { PortableCabinGuideLinks } from "@/components/products/PortableCabinGuid
 import { ProductContextLinks } from "@/components/products/ProductContextLinks";
 import { CATEGORY_LINKS } from "@/data/categoryLandings";
 import { pinnedRelatedProducts } from "@/data/merchantRelatedRails";
+import { relatedTilePrices } from "@/data/relatedTilePrices";
 import { PortaCabinContent } from "@/components/products/PortaCabinContent";
 import { MSPortableCabinContent } from "@/components/products/MSPortableCabinContent";
 import { SteelPortableCabinContent } from "@/components/products/SteelPortableCabinContent";
@@ -209,6 +210,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           )
           .slice(0, 3 - relatedProducts.length);
   const relatedRail = [...relatedProducts, ...crossSellProducts];
+  /** Each tile's approved price, as its catalogue card shows it; none on a Merchant landing page. */
+  const relatedPrices = relatedTilePrices({ productId: product.id }, relatedRail.map((p) => p.id));
   /** Thumbnail for a related card — same order as the gallery: the product's first real image,
    *  else the catalogue's best image for it. The old rail drew a placeholder icon on every card. */
   const relatedImageFor = (p: Product): string =>
@@ -1246,6 +1249,7 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {relatedRail.map((related) => {
                   const tileImage = relatedImageFor(related);
+                  const tilePrice = relatedPrices.get(related.id);
                   /* The tile badges its image as the product's own gallery does (getImageBadge); a
                    * product with no exact photo badges any other image too. A badged tile image with
                    * recorded alt text ("Concept view of …", "Reference image of …") uses it, so the
@@ -1291,6 +1295,12 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                       <p className="text-sm text-muted-foreground mt-1 line-clamp-1">
                         {related.shortDescription}
                       </p>
+                      {tilePrice && (
+                        <p className="mt-2 font-semibold text-foreground">
+                          {tilePrice.text}
+                          <span className="block text-xs font-normal text-muted-foreground">{tilePrice.note}</span>
+                        </p>
+                      )}
                     </div>
                   </Link>
                   );

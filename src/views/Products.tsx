@@ -13,6 +13,7 @@ import dynamic from "next/dynamic";
 import { Product, Category, getProductDetailPath } from "@/data/products";
 import { getCommerce, isPurchasable, offerProductIdFor, priceUnitSuffix } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
+import { enquiryCardPriceFor } from "@/data/enquiryCardPrices";
 import { categoryServiceLinks as CATEGORY_SERVICE_LINKS } from "@/lib/site-navigation";
 import { CATEGORY_H1, PortableCabinsCategoryContent } from "@/components/products/PortableCabinsCategoryContent";
 import { PrefabBuildingCategoryContent } from "@/components/products/PrefabBuildingCategoryContent";
@@ -28,6 +29,10 @@ const EnquiryModal = dynamic(
 );
 
 const PAGE_SIZE = 12;
+
+/** What the prices on a category's cards mean (owner decision 7, 2026-12-24, word for word). */
+const DISPLAYED_PRICES_SENTENCE =
+  "Displayed prices include GST. Final quotations for enquiry-only products depend on the selected configuration and applicable delivery charges.";
 
 type ProductsPageProps = {
   products: Product[];
@@ -81,6 +86,11 @@ export function ProductsPageContent({
   const categoryHasFixedPrices = activeCategoryObj
     ? products.some((p) => p.categorySlug === activeCategoryObj.slug && isPurchasable(p.id))
     : true;
+  /* A category sold only on enquiry can still show approved prices on its cards (enquiryCardPrices.ts), so it
+   * must not say "there is no catalogue price" beside them (owner brief 2026-12-31). */
+  const categoryHasDisplayPrices = activeCategoryObj
+    ? products.some((p) => p.categorySlug === activeCategoryObj.slug && enquiryCardPriceFor(p.id) !== undefined)
+    : false;
 
   /* The A–Z index of every product (below) renders on the /products hub, and on a category only when
    * that category has no products of its own (its grid is empty, so the index is the way onward).
@@ -290,9 +300,11 @@ export function ProductsPageContent({
                   {activeCategoryObj
                     /* Price wording MUST match the cards below, which render sellPrice() figures
                      * labelled "incl. GST" — the previous "excluding GST" text contradicted them
-                     * on the same screen (the exact mismatch class behind the Merchant suspension). */
+                     * on the same screen (the exact mismatch class behind the Merchant suspension).
+                     * The cards also show enquiry-only display prices (enquiryCardPrices.ts), so the
+                     * sentence no longer calls every price fixed (owner decision 7, 2026-12-24, word for word). */
                     ? categoryHasFixedPrices
-                      ? `${activeCategoryObj.description}. Browse every ${activeCategoryObj.name.toLowerCase()} model below — each unit is engineered for Indian site conditions, delivered factory-finished, and backed by our standard warranty. Prices shown are fixed GST-inclusive prices in INR; transport and installation are quoted separately for your site.`
+                      ? `${activeCategoryObj.description}. Browse every ${activeCategoryObj.name.toLowerCase()} model below — each unit is engineered for Indian site conditions, delivered factory-finished, and backed by our standard warranty. ${DISPLAYED_PRICES_SENTENCE}`
                       /* A QUOTE-ONLY CATEGORY GETS DIFFERENT WORDING, because the sentence above is
                          false for one. Home Construction is cast on the customer's own plot: nothing is
                          "delivered factory-finished", no warranty term has ever been supplied for it, and
@@ -300,6 +312,8 @@ export function ProductsPageContent({
                          GST-inclusive prices" contradicted the card directly beneath it on the same screen.
                          That is the landing-page price-mismatch class the Merchant rules exist to prevent,
                          so the claim is derived from the catalogue rather than asserted for every category. */
+                      : categoryHasDisplayPrices
+                      ? `${activeCategoryObj.description}. ${DISPLAYED_PRICES_SENTENCE}`
                       : `${activeCategoryObj.description}. Every project in this category is priced individually after a site visit and quoted against a written specification — there is no catalogue price, because there is no catalogue building.`
                     : "Explore our complete catalogue of portable cabins, container offices, prefab homes, security cabins, portable toilets and shipping containers. Every product is manufactured in-house at our Tamil Nadu factory near Hosur — just 40 km from Bangalore — and delivered installation-ready across India. Filter by category on the left or browse the paginated list — each card links to a full product page with specifications, dimensions and pricing."}
                 </p>
@@ -435,14 +449,19 @@ export function ProductsPageContent({
                               the legacy static `p.price` field, which drifts from the catalog and
                               published a DIFFERENT figure than the card directly above it — the
                               exact landing-page price mismatch that got the Merchant Center account
-                              suspended. Quote-only products show no figure at all. */}
+                              suspended. A quote-only product shows the display price its card shows
+                              (enquiryCardPrices.ts, owner decision 10, 2026-12-24), else no figure. */}
                           <span className="text-accent font-semibold">
                             {(() => {
                               // A location page shows the offer it sells (offerProductIdFor).
                               const offerId = offerProductIdFor(p.id);
                               const c = getCommerce(offerId);
-                              return isPurchasable(offerId) && c
-                                ? `${formatINR(sellPrice(c.basePrice))} incl. GST${priceUnitSuffix(offerId)}`
+                              if (isPurchasable(offerId) && c) {
+                                return `${formatINR(sellPrice(c.basePrice))} incl. GST${priceUnitSuffix(offerId)}`;
+                              }
+                              const enquiry = enquiryCardPriceFor(p.id);
+                              return enquiry
+                                ? `${enquiry.prefix ? `${enquiry.prefix} ` : ""}${enquiry.amount} incl. GST${enquiry.unit}`
                                 : "Contact for price";
                             })()}
                           </span>
