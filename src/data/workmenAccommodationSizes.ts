@@ -14,7 +14,7 @@
  * never disagree with the footprint it states. The listing is enquiry-only. Each block's base building
  * price is display-only and lives in quoteOnlyPriceOptions.ts under the same id, never here and never
  * in the commerce record (owner, 2026-12-13/14: prices in the page content only). The 40 × 24 ft block
- * has no price: its row shows "Request a Site Quote" instead (owner, 2026-12-15).
+ * was listed without a price until the owner set one on 2026-12-25.
  */
 export interface WorkmenBlockSize {
   /** Stable key, e.g. "60x24-g1". */

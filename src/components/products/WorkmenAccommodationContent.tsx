@@ -45,7 +45,7 @@ const PRICE_OPTIONS = quoteOnlyPriceOptions(getCommerce(WORKMEN_ID)?.sku, isPurc
 
 /**
  * A size's GST-inclusive base building price, followed immediately by the owner's note. Nothing for a
- * size listed without a price (the 40 × 24 ft block: "Request a Site Quote" instead, owner 2026-12-15).
+ * size listed without a price (none since the owner priced the 40 × 24 ft block, 2026-12-25).
  */
 const SizePrice = ({ blockId }: { blockId: string }) => {
   const option = quoteOnlyPriceOption(PRICE_OPTIONS, blockId);
@@ -101,7 +101,8 @@ const SiteQuoteButton = ({ blockId }: { blockId: string }) => (
  * Owner's 40 × 24 ft copy, 2026-12-15: "Add the row and section before the 60 × 24 ft option". The
  * 40 × 24 ft G+1 sleeping block is the first row of the comparison table, with "Request a Site Quote" in
  * its price column (no price), and the first size section here, with its own images (no visible label),
- * no price, and its own "Request a Site Quote" button; its two FAQs lead the FAQ list.
+ * no price, and its own "Request a Site Quote" button; its two FAQs lead the FAQ list. Owner, 2026-12-25:
+ * it now shows its approved price in the row and the section, like the other sizes; the button stays.
  *
  * Owner's selector brief, 2026-12-15: the top of the page is a size selector (WorkmenSizeSelector.tsx):
  * the gallery on the left, one card per size, the selected size's dimensions, floor area, price and
@@ -288,10 +289,9 @@ export const WorkmenAccommodationContent = () => {
           size section below. */}
 
       {/* ── Owner's 40 × 24 ft copy, 2026-12-15: "Add the row and section before the 60 × 24 ft option".
-          The owner's copy as written; the figures are computed from the size table. Its row in the
-          comparison table shows "Request a Site Quote" in the price column (owner), so this section shows
-          no price. Its "best suited for" line, from the owner's table row, is here, as for the 80 × 24 ft
-          block, and its two FAQs lead the FAQ list below. The images are treated as AI-generated and carry
+          The owner's copy as written; the figures are computed from the size table. Its price
+          (owner, 2026-12-25) is shown like the other sizes', in the comparison table and here.
+          Its "best suited for" line, from the owner's table row, is here, as for the 80 × 24 ft block, and its two FAQs lead the FAQ list below. The images are treated as AI-generated and carry
           no visible label (owner); their alts are in productImageCaptions.ts. ── */}
       <section id="workmen-accommodation-40x24-g1" aria-labelledby="workmen-accommodation-40x24-g1-heading">
         <h2 id="workmen-accommodation-40x24-g1-heading" className="text-2xl sm:text-3xl font-display font-bold text-foreground mb-6">
@@ -307,6 +307,7 @@ export const WorkmenAccommodationContent = () => {
             <strong className="font-semibold text-foreground">Best suited for:</strong> a compact, sleeping-only block for sites with existing dining, toilets and bathing facilities.
           </p>
         </div>
+        <SizePrice blockId="40x24-g1" />
         <div className="grid sm:grid-cols-2 gap-4 mt-6">
           {/* 3:2, as supplied (a 4:3 crop would cut the staircase from the front views). The first
               exterior view spans both columns, then two rows of two. */}
@@ -724,8 +725,8 @@ export const WorkmenAccommodationContent = () => {
                 owner's 60 × 24 ft and 80 × 24 ft blocks on 2026-12-13, for the 100 × 24 ft block on
                 2026-12-14, for the 40 × 24 ft block on 2026-12-15 and for the 90 × 24 ft and
                 120 × 24 ft blocks on 2026-12-16). The base building prices are in the
-                comparison table and the priced size sections above (the 40 × 24 ft block is quoted by
-                site); the room and bed layout, fittings and installation are set by the written quotation. */}
+                comparison table and the size sections above; the room and bed layout, fittings and
+                installation are set by the written quotation. */}
             <p>
               This page lists 40 × 24 ft, 60 × 24 ft, 80 × 24 ft, 90 × 24 ft, 100 × 24 ft and 120 × 24 ft G+1 (two-storey) workmen accommodation blocks built on a steel frame, supplied on enquiry. The room and bed layout, fittings and installation scope, including crane and stacking of the upper floor, are confirmed in your written quotation, so call or WhatsApp us with your headcount and site. Compare our{" "}
               <Link href="/products/category/g1-workmen-accommodation" className="font-medium text-accent hover:underline">G+1 workmen accommodation</Link>{" "}
