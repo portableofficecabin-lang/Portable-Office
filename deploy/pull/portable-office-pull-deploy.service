@@ -1,0 +1,20 @@
+[Unit]
+Description=Portable Office: deploy the commit approved on GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# If PM2's daemon is ever started by a deploy it belongs to this unit; the default would kill it, and the
+# site with it, when the unit ends.
+KillMode=process
+User=deploy
+# The GitHub App's key: a root-only file that systemd shows to this unit alone. The settings hold no secret.
+LoadCredential=github-app-key:/etc/portable-office-pull-deploy.app-key.pem
+EnvironmentFile=/etc/portable-office-pull-deploy.env
+# systemd creates /var/lib/portable-office-pull-deploy for that user.
+StateDirectory=portable-office-pull-deploy
+ExecStart=/usr/local/bin/portable-office-pull-deploy
+# Only against a hang. It ends this script, not a deploy still running (KillMode=process); The
+# workflow then reports what the live site shows, and the deploy script's own lock keeps a second deploy out.
+TimeoutStartSec=40min
