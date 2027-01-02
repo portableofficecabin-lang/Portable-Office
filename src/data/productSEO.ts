@@ -330,12 +330,12 @@ const productSEOMap: Record<string, ProductSEOData> = {
   },
   "32": {
     title: "Shipping Container in Chennai | Portable Office Cabin",
-    description: "Shipping containers in Chennai for sale, rent or conversion — storage, offices, homes & cafés. 7–10 working-day dispatch. Request a free quote.",
+    description: "Shipping containers in Chennai for sale, rent or conversion — storage, offices, homes & cafés. Availability and delivery confirmed in your quotation.",
     keywords: "shipping container Chennai, container office Chennai, used shipping container Chennai, container rental Chennai, container home ECR, shipping container Ennore, container café OMR, modular container Sriperumbudur",
   },
   "33": {
     title: "Shipping Container in Narsapura | Portable Office Cabin",
-    description: "Shipping containers in Narsapura Industrial Area for sale or rent — storage, offices & labour colonies for KIADB plots. 7–10 working-day dispatch.",
+    description: "Shipping containers in Narsapura Industrial Area for sale or rent — storage, offices & labour colonies for KIADB plots. Request a free quote.",
     keywords: "shipping container Narsapura, container office KIADB, shipping container Narsapura Industrial Area, container storage Kolar, portable office Narsapura, container Vemgal, container Malur, modular container Hoskote",
   },
   "34": {

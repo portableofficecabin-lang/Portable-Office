@@ -423,9 +423,10 @@ describe("Cargo Storage & Shipping Containers category: the tool crib is listed 
   it("names it in the intro without changing the count of listings sold online", () => {
     const intro = landing.intro.join(" ");
     // One sentence names every enquiry-only listing in the category: since 2026-12-21 the Used 20 ft As-Is
-    // container (POC-SC-KRMG, id 29) is enquiry-only too, so the sentence names both.
+    // container (POC-SC-KRMG, id 29) is enquiry-only too, and the four used and refurbished containers ids 30-33
+    // (owner C6 option A) as well. The enquiry-only rental (id 18) has its own sentence.
     expect(intro).toContain(
-      "The Used 20 ft Shipping Container (As-Is Grade) and Tool Store Container with Issue Counter are supplied on enquiry, with transport and placement quoted for your site.",
+      "The Used 20 ft Shipping Container (As-Is Grade), Refurbished 20 ft Shipping Container (Premium), Refurbished 20 ft Shipping Container (Industrial), Used 20 ft Shipping Container (Wind & Water Tight), Refurbished 20 ft Shipping Container and Tool Store Container with Issue Counter are supplied on enquiry, with transport and placement quoted for your site.",
     );
     // The outright-sale count follows isOutrightSale(), so the tool crib is not counted as sold online:
     // the count is the same with and without it.
@@ -438,8 +439,9 @@ describe("Cargo Storage & Shipping Containers category: the tool crib is listed 
   });
 
   it("without an enquiry-only listing the intro is word for word what it was", () => {
-    // Both enquiry-only listings left out: the tool crib and the Used 20 ft As-Is container (id 29, 2026-12-21).
-    const withoutIt = resolveCategoryLanding(CARGO, products.filter((p) => p.id !== ID && p.id !== "29"), categories)!;
+    // Every enquiry-only listing left out: the tool crib and the containers ids 29-33.
+    const enquiryOnly = new Set([ID, "29", "30", "31", "32", "33"]);
+    const withoutIt = resolveCategoryLanding(CARGO, products.filter((p) => !enquiryOnly.has(p.id)), categories)!;
     expect(withoutIt.intro.join(" ")).not.toContain("supplied on enquiry");
     expect(withoutIt.intro.join(" ")).toContain(
       "Cargo Storage Containers and Cargo Containers are buying guides with no single price: they compare sizes and grades, and link to the priced listings. Containers converted into offices, homes or cafés are priced by quotation.",

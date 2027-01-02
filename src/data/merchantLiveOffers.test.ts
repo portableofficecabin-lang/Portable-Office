@@ -33,11 +33,6 @@ describe("the 27 live Merchant offers (frozen, owner 2026-12-22)", () => {
       [
         "9 POC-PC-PORTA",
         "15 POC-SOC-CSPO",
-        "18 POC-SC-RENT",
-        "30 POC-SC-KRSH",
-        "31 POC-SC-SIPCOT",
-        "32 POC-SC-CHN",
-        "33 POC-SC-NRSP",
         "41 POC-VIP-40",
         "46 POC-PC-STEEL",
         // The 20 × 10 ft batch (MERCHANT_BATCH_SKUS): orderable and fed, but not frozen. Each is in stock,

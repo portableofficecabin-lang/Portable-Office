@@ -533,6 +533,38 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately:
       "Transportation, unloading, positioning and any additional customisation will be quoted separately based on the delivery location and site requirements.",
   },
+  /*
+   * The four used and refurbished container pages (ids 30–33), enquiry-only on the owner's decision of 2026-12-24
+   * (C6 option A; each keeps its current price as display-only content, as on the As-Is container).
+   */
+  "POC-SC-KRSH": {
+    basePrice: 150_000,
+    gstBreakdown: true,
+    quotedSeparately: "Availability is confirmed in your written quotation.",
+  },
+  "POC-SC-SIPCOT": {
+    basePrice: 150_000,
+    gstBreakdown: true,
+    quotedSeparately: "Availability is confirmed in your written quotation.",
+  },
+  "POC-SC-CHN": {
+    basePrice: 126_271,
+    gstBreakdown: true,
+    quotedSeparately: "Availability is confirmed in your written quotation.",
+  },
+  "POC-SC-NRSP": {
+    basePrice: 125_424,
+    gstBreakdown: true,
+    quotedSeparately: "Availability is confirmed in your written quotation.",
+  },
+  /* Shipping Container Rental (id 18): the MONTHLY rent, display-only (owner, 2026-12-24, option B). */
+  "POC-SC-RENT": {
+    label: "Monthly rent, standard 20 ft rental container",
+    basePrice: 14_000,
+    covers: "One month's rent for the standard 20 ft rental container.",
+    quotedSeparately:
+      "The security deposit, minimum rental period, transport to your site, pickup at off-hire and any fit-out are confirmed in your written rental agreement.",
+  },
 };
 
 /** The package price shown for `sku`, or undefined (show the normal quote-only block). */

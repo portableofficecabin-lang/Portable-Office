@@ -17,10 +17,10 @@ import { CITY_PAGES } from "./cityPages";
 describe("location container delivery line", () => {
   const entries = Object.entries(LOCATION_CONTAINER_PLACES);
 
-  it("covers exactly the five location container products, all of them purchasable", () => {
+  it("covers exactly the five location container products; only the Peenya page still leads to an online sale", () => {
     expect(entries.map(([id]) => id).sort()).toEqual(["30", "31", "32", "33", "34"]);
     for (const [id] of entries) {
-      expect({ id, purchasable: isPurchasable(offerProductIdFor(id)), commerce: !!getCommerce(id) }).toEqual({ id, purchasable: true, commerce: true });
+      expect({ id, purchasable: isPurchasable(offerProductIdFor(id)), commerce: !!getCommerce(id) }).toEqual({ id, purchasable: id === "34", commerce: true });
     }
   });
 

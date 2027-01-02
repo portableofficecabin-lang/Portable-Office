@@ -1,22 +1,18 @@
 import Link from "next/link";
-import { CheckCircle, Factory, Truck, Shield, Thermometer, Recycle, Building, MapPin, Wrench } from "lucide-react";
+import { CheckCircle, Factory, Truck, Shield, Thermometer, Recycle, Building, MapPin, Wrench, MessageCircle, Phone } from "lucide-react";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
-import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
-import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 import narsapuraYard from "@/assets/products/shipping-container-narsapura-yard.webp";
 import narsapuraSite from "@/assets/products/shipping-container-narsapura-site.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
 const NARSAPURA_PRODUCT_ID = "33";
-// Single authoritative customer price — same source as the buy box, cart, checkout and JSON-LD.
+// The display price, from the same record as the price box. Enquiry-only (owner, 2026-12-24).
 const narsapuraPrice = formatINR(sellPrice(getCommerce(NARSAPURA_PRODUCT_ID)!.basePrice));
 
-// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
-const deliveryLine = locationContainerDeliveryLine(NARSAPURA_PRODUCT_ID);
 
 // Areas that have their own page link to it; the rest stay plain labels.
 const serviceAreas: { area: string; href?: string }[] = [
@@ -31,7 +27,7 @@ const serviceAreas: { area: string; href?: string }[] = [
 ];
 
 const highlights = [
-  { icon: Truck, title: "7–10 Working-Day Dispatch", desc: "Bought online: dispatched from our Tamil Nadu factory near Hosur to Narsapura Industrial Area" },
+  { icon: Truck, title: "Dispatch on Quotation", desc: "Dispatched from our Tamil Nadu factory near Hosur to Narsapura Industrial Area, on the date confirmed in your written quotation" },
   { icon: Factory, title: "KIADB Plot Ready", desc: "Customized for KIADB plot specifications with minimal site preparation on PCC pads" },
   { icon: Shield, title: "Corten Steel Build", desc: "350 MPa yield strength with anti-corrosive epoxy paint for Kolar's climate" },
   { icon: Thermometer, title: "Climate Resistant", desc: "Handles 37°C summer peaks and heavy monsoon rains better than temporary alternatives" },
@@ -73,7 +69,7 @@ const solutions = [
 
 const faqs = [
   { q: "What shipping container sizes are available for Narsapura Industrial Area?", a: "We supply 10 ft, 20 ft, 40 ft GP, and 40 ft High Cube containers — both new and used. Custom-built units with partitions, roller shutters, and PUF insulation are also available for KIADB plots." },
-  { q: "How quickly can you deliver containers to Narsapura?", a: "The standard unit bought online is dispatched within 7–10 working days of order confirmation from our Tamil Nadu factory near Hosur, just off the Bengaluru road corridor, and checkout shows the delivery estimate for your PIN code. Customized container offices and fitted units follow the timeline in your written quotation." },
+  { q: "How quickly can you deliver containers to Narsapura?", a: "The dispatch date from our Tamil Nadu factory near Hosur, just off the Bengaluru road corridor, and the transport to your plot are confirmed in your written quotation. Customized container offices and fitted units follow the timeline in that quotation." },
   { q: "Do you supply used shipping containers for Narsapura factories?", a: "Yes. We stock CSC-recertified used containers that are rust-treated and repainted, for storage and utility applications." },
   { q: "Can containers be relocated within Narsapura or to other industrial areas?", a: "Absolutely. Containers can be shifted within the same campus or relocated to Malur, Hoskote, or other KIADB zones as operations grow." },
   { q: "What foundation is needed for container placement on KIADB plots?", a: "Simple PCC pads or concrete blocks at the four corners are sufficient. No deep foundations or extensive site preparation is required, enabling rapid deployment." },
@@ -111,10 +107,10 @@ export function ShippingContainerNarsapuraContent() {
           Refurbished 20 ft Shipping Container for Narsapura Industrial Area
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-4">
-          This page sells one refurbished 20 ft shipping container in Corten steel at a fixed {narsapuraPrice} including GST. On KIADB plots in Narsapura, about 55 km east of Bengaluru on NH-75, it is placed on PCC pads or concrete blocks as a lockable store for raw material, dies and finished parts while the plant is built or expanded.
+          This page lists one refurbished 20 ft shipping container in Corten steel, shown at {narsapuraPrice} including GST and supplied on enquiry. On KIADB plots in Narsapura, about 55 km east of Bengaluru on NH-75, it is placed on PCC pads or concrete blocks as a lockable store for raw material, dies and finished parts while the plant is built or expanded.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-4">
-          {deliveryLine} Add it to your cart, enter the plot&apos;s PIN code at checkout, add {INSTALLATION.label.toLowerCase()} if you want our team to place it, and pay online by UPI, card or net banking; it is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. 40 ft, high cube and fitted units are built to order and quoted in writing. Every container we sell is listed under{" "}
+          Call or WhatsApp us with the plot&apos;s PIN code: your written quotation confirms availability, the dispatch date, transport and the optional on-site installation &amp; positioning. 40 ft, high cube and fitted units are built to order and quoted in writing. Every container we sell is listed under{" "}
           <Link href="/products/category/cargo-storage-shipping-containers" className="text-accent hover:underline">cargo storage and shipping containers</Link>.
         </p>
         <p className="text-muted-foreground leading-relaxed mb-4">
@@ -244,16 +240,16 @@ export function ShippingContainerNarsapuraContent() {
         </div>
       </section>
 
-      {/* Fixed Online Price */}
+      {/* Displayed price */}
       <section>
-        <h2 className="text-2xl font-bold text-foreground mb-4">Fixed Online Price — Narsapura</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-4">Price — Narsapura</h2>
         <div className="bg-primary/5 border border-primary/20 rounded-xl p-6">
           <p className="text-muted-foreground mb-2">
-            The shipping container for Narsapura Industrial Area is available to buy online at a fixed price of{" "}
-            <span className="font-semibold text-foreground">{narsapuraPrice}</span> including GST — the same price shown in the buy box, cart and checkout.
+            The shipping container for Narsapura Industrial Area is shown at{" "}
+            <span className="font-semibold text-foreground">{narsapuraPrice}</span> including GST — the same figure as the price box above — and is supplied on enquiry, subject to availability.
           </p>
           <p className="text-sm text-muted-foreground">
-            Transport to your site is calculated at checkout from your delivery PIN code. Custom sizes, fitted container offices and modified configurations are available on request.
+            Transport to your site is confirmed in your written quotation. Custom sizes, fitted container offices and modified configurations are available on request.
           </p>
         </div>
       </section>
@@ -328,13 +324,21 @@ export function ShippingContainerNarsapuraContent() {
       {/* CTA */}
       <section className="bg-primary/5 border border-primary/20 rounded-xl p-8 text-center">
         <h2 className="text-2xl font-bold text-foreground mb-3">
-          Buy Your Shipping Container in Narsapura
+          Enquire About Your Shipping Container in Narsapura
         </h2>
         <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-          Order online at a fixed GST-inclusive price with secure payment and delivery to your site. We provide site visits for large or complex setups across Narsapura, Vemgal, Malur, and Hoskote.
+          Call or WhatsApp us about the container at the GST-inclusive price shown above, subject to availability. We provide site visits for large or complex setups across Narsapura, Vemgal, Malur, and Hoskote.
         </p>
         <div className="flex flex-wrap justify-center gap-3 mb-4">
           <BuyNowCTA productId={NARSAPURA_PRODUCT_ID} />
+          <a href="tel:+919731897976" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
+            <Phone className="h-4 w-4" />
+            Call Us Now
+          </a>
+          <a href="https://wa.me/919731897976" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Us
+          </a>
         </div>
         <p className="text-sm text-muted-foreground">
           Need customization first? Contact Portable Office Cabin — layout suggestion → fabrication → delivery and installation.
