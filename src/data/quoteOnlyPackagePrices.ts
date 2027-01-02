@@ -273,6 +273,28 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
       "Transport, crane placement, plinth work and external water and drainage connections are quoted for your location.",
   },
   /*
+   * Container Juice Bar, 10 × 10 ft (id 85). Owner's page copy, 2026-12-24: one 10 × 10 ft prefabricated juice
+   * bar with a serving hatch and ledge, a separate glass entrance door, an illuminated signage fascia, a
+   * stainless steel juicer and blender workstation, fruit display shelving, a two-basin wash sink, a hand-wash
+   * basin and a refrigeration bay, enquiry-only (the copy's process starts with an enquiry and a quotation)
+   * and never fed. The copy gives the price as its "Standard Package Price" table, whose last row is "Total
+   * price including GST: ₹2,32,460". `label` is the table's heading; `covers` is the copy's "Price basis"
+   * line, word for word; `quotedSeparately` is what the standard package leaves out (owner, 2026-12-24),
+   * then the copy's transport sentence after "Not Included in the Price", word for word. Only the
+   * GST-inclusive figure is published: the table's pre-GST and GST rows stay off the page, as on every
+   * other enquiry-only page (`gstBreakdown` would show them, if the owner asks).
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹2,32,460 including 18% GST exactly.
+   */
+  "POC-CJB-1010": {
+    label: "Standard package price",
+    basePrice: 197_000,
+    covers: "Price basis: Ex-works, standard configuration.",
+    quotedSeparately:
+      "The standard package price does not include juicers, blenders, refrigeration equipment, fruit, drinks or brand signage. The illuminated fascia is included without brand lettering or graphics. " +
+      "Transportation and unloading charges will be confirmed separately according to the delivery location.",
+  },
+  /*
    * Portable School Library (id 75). Owner's page copy, 2026-12-19: one 30 × 12 ft fitted library with
    * shelving, reading tables, a librarian's desk and counter and a children's corner, enquiry-only with
    * "Request a Site Quote" and kept out of the Merchant feed. The owner approved showing the base price the

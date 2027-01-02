@@ -4978,6 +4978,114 @@ export const products: Product[] = [
     featured: false,
     inStock: true,
   },
+  {
+    /*
+     * CONTAINER JUICE BAR, 10 × 10 ft (owner's page copy and images, 2026-12-24). A 100 sq. ft. prefabricated
+     * juice and beverage unit with a serving hatch and stainless steel serving ledge, a separate glass entrance
+     * door, an illuminated signage fascia, a stainless steel juicer and blender workstation with four 16 A
+     * sockets, fruit display shelving, a two-basin wash sink, a separate hand-wash basin and a refrigeration
+     * bay. ENQUIRY-ONLY: productCommerce.ts has kind "custom" and priceConfirmed false (no Add to Cart, no
+     * JSON-LD offer, no Merchant feed item). The copy's ONE GST-inclusive standard package price is page
+     * content only (quoteOnlyPackagePrices.ts); no price is stored here. The copy's "Order and Delivery
+     * Process" (an enquiry, then layout and quotation approval) is a quotation route, not an online sale.
+     * The text is the owner's copy, word for word, except the rolling shutter row: no production record
+     * confirms it, so it is an optional extra priced in the written quotation (owner, 2026-12-24). Labels
+     * are in Title Case like every other page, and the copy's "External dimensions" row comes first, so the
+     * page's "Size:" line reads 10 × 10 ft
+     * (ProductDetailServer sizeSpec). The three views (the perspective view, the front and the back) show the
+     * serving hatch, the glass entrance door, the signage fascia and the side and rear walls.
+     * Filed under Portable Cabins and moved to Shops in the portable cabin range (portableCabinRange.ts).
+     * Appended last, so every existing product keeps its position.
+     */
+    id: "85",
+    sku: "POC-CJB-1010",
+    name: "Container Juice Bar – 10 × 10 ft",
+    slug: "container-juice-bar",
+    category: "Portable Cabins",
+    categorySlug: "portable-cabins",
+    // The owner's product overview, word for word: the page's introduction beside the gallery.
+    description:
+      "Establish a modern juice and beverage business with our compact, factory-built Container Juice Bar.\n\n" +
+      "Designed specifically for fresh juice, smoothies, milkshakes and fruit-based beverage businesses, this 10 × 10 ft prefabricated unit provides 100 sq. ft. of functional commercial space with dedicated preparation, washing, refrigeration and customer service areas.\n\n" +
+      "The modern exterior features a wide serving hatch, a stainless steel service ledge, a separate glass entrance door and an illuminated fascia for customised business branding.\n\n" +
+      "Inside, the unit includes a dedicated stainless steel blender and juicer workstation, fruit display shelving, a two-basin wash sink, a separate hand-wash basin and electrical and drainage provisions for refrigeration equipment.\n\n" +
+      "Its insulated, relocatable construction makes it suitable for parks, gyms, shopping complexes, hospitals, colleges, tech parks, highway stops and tourist destinations.",
+    // Shown on related-product tiles on other pages too, so it carries no price.
+    shortDescription:
+      "A 10 × 10 ft container juice bar with a serving hatch, a stainless steel juicer and blender workstation, a two-basin wash sink and a refrigeration bay. Supplied on enquiry.",
+    // The owner's technical specifications, row for row and word for word. The first row names the
+    // dimensions: the page's "Size:" line shows the first row whose label names dimensions, starts with size
+    // or names a floor area (ProductDetailServer sizeSpec). No price.
+    specifications: [
+      { label: "External Dimensions", value: "10 × 10 ft" },
+      { label: "Total Floor Area", value: "100 sq. ft." },
+      { label: "Internal Clear Height", value: "8 ft 6 in" },
+      { label: "Structural Frame", value: "Mild steel, primed and painted" },
+      { label: "Wall Insulation", value: "50 mm sandwich panels" },
+      { label: "Roof Insulation", value: "50 mm sandwich panels" },
+      { label: "Front Glazing", value: "10 mm toughened glass" },
+      { label: "Entrance", value: "Glass door with closer" },
+      { label: "Serving Hatch", value: "4 × 2 ft" },
+      { label: "Rolling Shutter", value: "Optional extra, priced in your written quotation" },
+      { label: "Signage Fascia", value: "2 ft illuminated ACP band" },
+      { label: "Service Counter", value: "6 ft with POS provision" },
+      { label: "Preparation Bench", value: "5 ft stainless steel" },
+      { label: "Heavy-Duty Sockets", value: "Four 16 A sockets at workstation" },
+      { label: "Fruit Display", value: "Three-tier SS display trays" },
+      { label: "Washing Sink", value: "Two-basin SS sink with drain-board" },
+      { label: "Hand-Wash Basin", value: "One separate basin" },
+      { label: "Refrigeration Bay", value: "4 ft with socket and drainage" },
+      { label: "Floor Base", value: "18 mm cement board" },
+      { label: "Flooring", value: "Anti-skid ceramic tile" },
+      { label: "Floor Drainage", value: "Sloped flooring with strained trap" },
+      { label: "Wet-Area Lining", value: "Stainless steel up to 4 ft" },
+      { label: "Electrical Power Points", value: "Eight" },
+      { label: "Lighting", value: "LED panels and daylight-tone lamps" },
+      { label: "Electrical Protection", value: "DB with MCBs and earth leakage protection" },
+      { label: "AC Provision", value: "One 1-ton split AC" },
+      { label: "Ventilation", value: "Two louvres and exhaust fan point" },
+      { label: "Approximate Weight", value: "1.7 tonnes" },
+      { label: "Foundation", value: "Concrete support pads or level plinth" },
+      { label: "Transportation", value: "Single light truck with suitable deck size" },
+    ],
+    // The owner's key features, word for word and in order.
+    features: [
+      "Compact 10 × 10 ft prefabricated structure.",
+      "Modern corrugated steel exterior.",
+      "Insulated walls and roofing.",
+      "Dedicated customer serving hatch.",
+      "Stainless steel serving ledge.",
+      "Separate glass entrance door.",
+      "Customisable illuminated signage fascia.",
+      "Stainless steel juicer and blender workstation.",
+      "Four dedicated 16 A bench sockets.",
+      "Three-tier fruit display arrangement.",
+      "Two-basin stainless steel washing sink.",
+      "Separate hand-wash basin.",
+      "Dedicated refrigeration bay.",
+      "Anti-skid tiled flooring with drainage.",
+      "Integrated electrical and plumbing provisions.",
+      "Relocatable construction.",
+    ],
+    // The owner's views under the copy's own file names: the perspective view first (the card and share
+    // image), then the front and the back. The perspective and front views are the owner's revised views
+    // (2026-12-25), each encoded once from the owner's PNG original; the back view is the owner's dropped
+    // picture of 2026-12-24 with its VP8 data kept byte for byte. Every served file carries the IPTC AI source
+    // type: the supplied originals carry content credentials recording AI generation (provenance kept
+    // privately). No visible label, badge or caption (owner's final image policy, 2026-12-25); the alts are in
+    // productImageCaptions.ts. The revised views show the standard package only (no juicer, blender, chiller,
+    // fruit, drinks or lettering); the gallery's one note says the refrigeration bay is supplied empty and the
+    // concrete support blocks are foundation work (productGalleryNotes). The views are 16:9, so the
+    // gallery shows them whole (productGalleryFit "contain"). The copy's interior view is "when available":
+    // none was supplied.
+    images: [
+      "/images/products/container-juice-bar/container-juice-bar-10x10.webp",
+      "/images/products/container-juice-bar/container-juice-bar-front-view.webp",
+      "/images/products/container-juice-bar/container-juice-bar-back-view.webp",
+    ],
+    featured: false,
+    inStock: true,
+  },
 ];
 
 /**

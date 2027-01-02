@@ -81,6 +81,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a bakery outlet; this one is drawn from the copy's "Where it fits".
   "portable-bakery-outlet-cabin": "Street-facing bakery counters, first outlets for home bakers, and township, petrol station and highway sales points",
+  // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a juice bar; this one is drawn from the copy's "Suitable Applications".
+  "container-juice-bar": "Fresh juice, smoothie, milkshake and sugarcane juice businesses at gyms, parks, colleges, hospitals, tech parks, highway premises and tourist destinations",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a library; this one is drawn from the copy's "Where it fits".
   "portable-school-library": "School libraries, departmental reading rooms and community libraries for villages, residential developments and clubs",

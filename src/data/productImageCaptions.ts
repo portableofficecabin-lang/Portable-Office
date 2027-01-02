@@ -457,6 +457,21 @@ export const productImageAltText: Record<string, string> = {
     "Front of the 20 × 10 ft portable bakery outlet cabin with three display panes, a glazed entrance door and a canopy",
   "portable-bakery-outlet-cabin-rear.webp":
     "Plain rear wall of the 20 × 10 ft portable bakery outlet cabin",
+  // Container Juice Bar, 10 × 10 ft (id 85, POC-CJB-1010): the gallery, the perspective view first, then the
+  // front and the back, under the copy's own file names. The perspective and front views are the owner's
+  // revised views (2026-12-25), which show the standard package only: no lettering, appliances, fruit or
+  // drinks. The perspective and back alts are the copy's alt texts, word for word, and still match; the front
+  // alt names what the revised view shows, in place of the copy's "fruit displays". The copy's interior view
+  // ("when available") was not supplied, so its alt is not used. No visible label, badge or caption (owner's
+  // final image policy, 2026-12-25), so they are not in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE
+  // entry; each file carries its AI source type in its IPTC metadata. What the standard package leaves out of
+  // the views is said once, in the gallery note (productGalleryNotes), not in these alts.
+  "container-juice-bar-10x10.webp":
+    "10 × 10 ft container juice bar with yellow corrugated steel panels, charcoal frame, serving hatch and glass entrance",
+  "container-juice-bar-front-view.webp":
+    "Front view of a container juice bar with open serving hatch, stainless steel serving counter, two-basin sink and empty refrigeration bay",
+  "container-juice-bar-back-view.webp":
+    "Rear view of a 10 ft container juice bar with yellow corrugated panels and charcoal-grey structural frame",
   // Portable School Library (id 75, POC-PSL-3012): the gallery, in the order the owner chose ("All 4: order
   // 2, 4, 3, 1", 2026-12-19). No original of these views is on record, so the files are served exactly as
   // the owner dropped them, with no source claimed either way. No visible label or caption (owner rule,
@@ -1047,6 +1062,13 @@ export const productGalleryNotes: Record<string, string> = {
   // says which is which, a what-is-included fact.
   "portable-bakery-outlet-cabin":
     "The chilled display unit beside the billing counter, the computer, receipt printer and baked goods shown are not part of the standard price; the glass dry display at the far end of the counter is included.",
+  // Container Juice Bar (id 85): the owner's revised views (2026-12-25) show no juicer, blender, chiller, fruit,
+  // drinks or lettering. They show the refrigeration bay empty (the copy's "Dedicated 4 ft refrigeration bay";
+  // refrigerators and display chillers are under "Not Included in the Price") and the unit on concrete support
+  // blocks (civil foundation work, also not included). The rolling shutter, not in view, is an optional extra
+  // (owner, 2026-12-24), so the note leaves it out: one note of what-is-included facts, not an image label.
+  "container-juice-bar":
+    "The refrigeration bay is supplied empty. Refrigeration equipment and civil foundation work, such as the concrete support blocks shown, are not part of the standard package.",
   // Portable School Library (id 75): the views show books on the shelves and tables, which the copy says are
   // customer-supplied or quoted as options, and no view shows the entrance end, where the children's corner
   // and issue counter sit. Owner, 2026-12-19 ("Match pictures + note"): one note of what-is-included facts,
@@ -1233,6 +1255,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "prefabricated-classroom": "contain",
   // The owner's views are 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-bakery-outlet-cabin": "contain",
+  // The owner's three views are 16:9; "cover" would trim the juice bar's ends in the 4:3 frame.
+  "container-juice-bar": "contain",
   // The owner's four views are about 2.5:1; "cover" would trim the cabin's ends and the shelving in the 4:3
   // frame.
   "portable-school-library": "contain",

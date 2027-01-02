@@ -19,6 +19,9 @@ const CLASSROOM_PRICE = quoteOnlyPackagePrice("POC-PCR-3020", false);
 /** The Portable Bakery Outlet Cabin's display-only base price (id 72, enquiry-only), for its meta description below. */
 const BAKERY_OUTLET_PRICE = quoteOnlyPackagePrice("POC-BKO-2010", false);
 
+/** The Container Juice Bar's display-only standard package price (id 85, enquiry-only), for its meta description below. */
+const JUICE_BAR_PRICE = quoteOnlyPackagePrice("POC-CJB-1010", false);
+
 /** The Portable School Library's display-only base price (id 75, enquiry-only), for its meta description below. */
 const SCHOOL_LIBRARY_PRICE = quoteOnlyPackagePrice("POC-PSL-3012", false);
 
@@ -649,6 +652,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "20 × 10 ft portable bakery outlet with a glass front, cake display bay, billing counter, hand-wash basin and stock shelving." +
       (BAKERY_OUTLET_PRICE ? ` ${packagePriceInclGst(BAKERY_OUTLET_PRICE)} incl. GST.` : ""),
     keywords: "portable bakery outlet cabin, prefab bakery outlet, bakery display cabin, portable bakery cabin, 20 x 10 ft bakery outlet, bakery outlet with display counter, modular bakery outlet, cake and bread display cabin, prefab bakery counter cabin, portable cake counter cabin",
+  },
+  /* Container Juice Bar, 10 × 10 ft (id 85) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word; `title` adds the page's two defining fittings, the serving hatch and the copy's
+   * "Blender and juicer bench", within the 65 characters the site inventory allows. The copy has no meta
+   * title or description, so the description is drawn from the copy's overview and features; its price is
+   * read from the same record as the price box (quoteOnlyPackagePrices.ts), so they can never differ, and the
+   * SKU is never fed and has no JSON-LD Offer. `keywords` are the copy's "SEO Keywords", word for word and
+   * in order: each names a juice bar, a juice counter or a juice stall, terms no other product page targets,
+   * and none uses a term another page owns (the shop and kiosk cabins, the container cafe and restaurant, the
+   * coffee shop, bakery and ticket counter cabins and the broad portable cabin terms; no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "85".feedTitle, which is what renders (no brand suffix). */
+  "85": {
+    title: "Container Juice Bar – 10 × 10 ft | Serving Hatch & Juicer Bench",
+    h1: "Container Juice Bar – 10 × 10 ft",
+    description:
+      "10 × 10 ft container juice bar with a serving hatch, stainless steel juicer bench, fruit display, two-basin sink and chiller bay." +
+      (JUICE_BAR_PRICE ? ` ${packagePriceInclGst(JUICE_BAR_PRICE)} incl. GST.` : ""),
+    keywords: "container juice bar, portable juice bar, juice bar cabin, juice centre cabin, prefab juice bar, 10 x 10 ft juice bar, portable juice counter, readymade juice bar, portable fruit juice stall, juice bar container price India, prefabricated juice bar manufacturer India",
   },
   /* Portable School Library (id 75) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are
    * the owner's meta title and H1, word for word. `description` is the owner's meta description matched to

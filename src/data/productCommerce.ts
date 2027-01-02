@@ -1730,6 +1730,30 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     productType: "Portable Cabins",
     note: "Enquiry-only from launch (owner, 2026-12-24). The ex-works price is display-only page content (quoteOnlyPackagePrices.ts); the espresso machine, grinder, refrigerator, freezer, commercial cooking appliances, AC unit, exhaust fan, signage lettering, civil foundation and external utility connections are not included, and transportation, unloading and positioning are quoted for the delivery location.",
   },
+  {
+    /* CONTAINER JUICE BAR, 10 × 10 ft (owner's page copy, 2026-12-24) — ENQUIRY-ONLY, with the copy's
+     * enquiry-first "Order and Delivery Process", and excluded from the Merchant feed (kind "custom",
+     * priceConfirmed false, basePrice 0). Those make isPurchasable() and feedEligible() false: no Add to Cart,
+     * no JSON-LD Offer and no Merchant feed item. "custom" also withholds the template's fixed delivery
+     * promises (the Pan-India dispatch window and the shipping-terms modal) and the sheet-steel grade row: the
+     * copy confirms transportation and unloading charges for the delivery location, and the dispatch schedule
+     * at layout and quotation approval. basePrice is 0 so no figure here can ever be charged. The copy shows
+     * ONE GST-inclusive standard package price as page content only (quoteOnlyPackagePrices.ts). feedTitle is
+     * the page <title> (this SKU is never fed) and must stay byte-identical to productSEO "85".title: the
+     * owner's H1 and the page's two defining fittings, within the 65 characters the site inventory allows,
+     * with no brand suffix. h1Title is the owner's H1, word for word. */
+    id: "85", sku: "POC-CJB-1010", basePrice: 0, priceConfirmed: false, kind: "custom", inStock: true,
+    h1Title: "Container Juice Bar – 10 × 10 ft",
+    feedTitle: "Container Juice Bar – 10 × 10 ft | Serving Hatch & Juicer Bench",
+    size: "10 × 10 ft (100 sq ft)",
+    material: "Mild-steel frame, 50 mm insulated sandwich panels and a corrugated steel exterior",
+    // Short words only: the key-spec chip breaks a long word mid-word on a 320 px phone.
+    bestFor: "Juice and smoothie bars",
+    deliveryDays: "Confirmed in your quotation",
+    googleProductCategory: CAT_CONSTRUCTION,
+    productType: "Portable Cabins",
+    note: "Enquiry-only from launch (owner, 2026-12-24). The standard package price is display-only page content (quoteOnlyPackagePrices.ts); commercial juicers, blenders and mixers, sugarcane crushing machines, refrigerators and display chillers, ice machines and freezers, the air-conditioning unit, the POS machine and computer, stock, furniture, brand lettering and graphics, civil foundation work and external utility connections are not included, and transportation, unloading and placement are confirmed according to the delivery location.",
+  },
 ];
 
 const BY_ID = new Map(PRODUCT_COMMERCE.map((c) => [c.id, c]));
