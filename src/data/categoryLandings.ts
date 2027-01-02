@@ -31,6 +31,7 @@
 
 import { getProductDetailPath, type Category, type Product } from "@/data/products";
 import { getCommerce, isOutrightSale, isPurchasable, offerProductIdFor, priceUnitSuffix, isRentalPrice } from "@/data/productCommerce";
+import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
 import { cityPageBySlug } from "@/data/cityPages";
 import { DISPATCH_WORKING_DAYS, INSTALLATION, SHIPPING_ZONES, type ShippingZone } from "@/data/shippingZones";
 import { categoryTableEnquiryPrice } from "@/data/enquiryCardPrices";
@@ -73,6 +74,8 @@ export interface CategoryModel {
    * container's card shows its price (owner 2026-12-22), but its row here is unchanged.
    */
   enquiryPriceLabel?: string;
+  /** The line under that price: "ex-works, on enquiry", or "on enquiry" (enquiryCardPrices.ts). */
+  enquiryPriceNote?: string;
   /** Numeric GST-inclusive figure, for sorting only. */
   priceInr?: number;
   rental: boolean;
@@ -85,6 +88,8 @@ export interface CategoryFacts {
   modelCount: number;
   outrightCount: number;
   rental?: CategoryModel;
+  /** The enquiry-only rental's monthly rent, e.g. "₹16,520 per month" (its display price, never a sale price). */
+  rentalMonthly?: string;
   dispatch: string;
   installation: string;
   gst: string;
@@ -549,11 +554,13 @@ function guideSentence(f: CategoryFacts): string {
  * page copy 2026-12-17), which also show "Price on request" in the comparison table: every row without an
  * online price that is not a buying guide. Empty when there is none, so the intro is then word for word
  * what it was; follows isPurchasable() through priceLabel, so a listing later sold online drops out.
+ * The enquiry-only rental is left out: the intro already describes it with its monthly rent.
  */
 function enquiryListingSentence(f: CategoryFacts): string {
-  const quoted = f.models.filter((m) => m.priceLabel === undefined && !BUYING_GUIDE_IDS.has(m.id));
+  const quoted = f.models.filter((m) => m.priceLabel === undefined && !BUYING_GUIDE_IDS.has(m.id) && !m.rental);
   if (quoted.length === 0) return "";
-  const names = quoted.map((m) => m.name).join(" and ");
+  const all = quoted.map((m) => m.name);
+  const names = all.length > 2 ? `${all.slice(0, -1).join(", ")} and ${all.at(-1)}` : all.join(" and ");
   return ` The ${names} ${quoted.length === 1 ? "is" : "are"} supplied on enquiry, with transport and placement quoted for your site.`;
 }
 
@@ -894,8 +901,8 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
         "three decide the price far more than anything else.",
       `${f.outrightCount === 1 ? "The outright-sale listing has" : `All ${f.outrightCount} outright-sale listings have`} ` +
         `one fixed price that includes ${f.gst} GST, which is what you pay at checkout.` +
-        (f.rental
-          ? ` The rental listing is priced per month (${f.rental.priceLabel}) and is booked online as the first month's rent.`
+        (f.rentalMonthly
+          ? ` The rental listing is priced at ${f.rentalMonthly} including GST and is arranged on enquiry; the deposit, minimum period and transport are confirmed in your rental agreement.`
           : "") +
         guideSentence(f) +
         enquiryListingSentence(f) +
@@ -971,13 +978,13 @@ const LANDING_COPY: Record<string, CategoryLandingCopy> = {
           "a 40 ft roughly 67. The 20 ft is easier to deliver and place on a tight site; the 40 ft gives " +
           "more storage per unit where there is room for the trailer and the container.",
       },
-      ...(f.rental
+      ...(f.rentalMonthly
         ? [
             {
               question: "Can I rent a container instead of buying one?",
               answer:
-                `Yes. The rental listing is priced at ${f.rental.priceLabel}, booked online as the first ` +
-                "month's rent. Longer terms and different sizes are agreed in writing.",
+                `Yes. The rental listing is priced at ${f.rentalMonthly} including GST. Rentals are arranged on ` +
+                "enquiry: the term, size, deposit and transport are agreed in writing.",
             },
           ]
         : []),
@@ -1251,6 +1258,13 @@ export const CATEGORY_LANDING_SLUGS = Object.keys(LANDING_COPY);
 
 const AREA_SPEC = /^(floor area|total area|built-?up area|carpet area)$/i;
 
+/** The display-only monthly rent of the category's enquiry-only rental listing, or undefined. */
+function monthlyRentLabel(models: readonly CategoryModel[]): string | undefined {
+  const rental = models.find((m) => m.rental && m.priceLabel === undefined);
+  const price = rental && quoteOnlyPackagePrice(getCommerce(rental.id)?.sku, false);
+  return price ? `${packagePriceInclGst(price)} per month` : undefined;
+}
+
 /** The category's models, in comparison order: outright sales by price, then rentals, then unpriced. */
 export function categoryModels(slug: string, products: Product[]): CategoryModel[] {
   const rows = products
@@ -1265,6 +1279,7 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
       const offer = getCommerce(offerId);
       const purchasable = isPurchasable(offerId) && !!offer;
       const price = purchasable ? sellPrice(offer.basePrice) : undefined;
+      const enquiry = price === undefined ? categoryTableEnquiryPrice(p.id) : undefined;
       return {
         id: p.id,
         name: c?.h1Title || p.name,
@@ -1275,7 +1290,8 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
         bestFor: c?.bestFor || "—",
         priceInr: price,
         priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(offerId)}` : undefined,
-        enquiryPriceLabel: price === undefined ? categoryTableEnquiryPrice(p.id) : undefined,
+        enquiryPriceLabel: enquiry?.text,
+        enquiryPriceNote: enquiry?.note,
         rental: isRentalPrice(offerId),
       };
     });
@@ -1325,6 +1341,7 @@ function facts(slug: string, categoryName: string, products: Product[]): Categor
     modelCount: models.length,
     outrightCount: models.filter((m) => isOutrightSale(offerProductIdFor(m.id))).length,
     rental: models.find((m) => m.rental && m.priceLabel),
+    rentalMonthly: monthlyRentLabel(models),
     dispatch: `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`,
     installation: formatINR(INSTALLATION.rate),
     gst: GST_PERCENT_LABEL,

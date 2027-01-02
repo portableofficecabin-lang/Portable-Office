@@ -1,7 +1,7 @@
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
-import { Shield, Truck, IndianRupee, Recycle, Clock, Wrench, MapPin, Building2, Factory, Leaf, Lock, Users, Phone } from "lucide-react";
+import { Shield, Truck, IndianRupee, Recycle, Clock, Wrench, MapPin, Building2, Factory, Leaf, Lock, Users, Phone, MessageCircle } from "lucide-react";
 import sipcotYard from "@/assets/products/shipping-container-sipcot-yard.webp";
 import sipcotPort from "@/assets/products/shipping-container-sipcot-port.webp";
 import sipcotOpen from "@/assets/products/shipping-container-sipcot-open.webp";
@@ -10,20 +10,15 @@ import Link from "next/link";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
-import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
-import { FREE_DELIVERY_LINE, OTHER_ZONES_LINE } from "@/data/deliveryCopy";
-import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 
-/** Single source of truth for the on-page price — matches the buy box, cart and Razorpay. */
+/** The on-page display price, from the same record as the price box. Enquiry-only (owner, 2026-12-24). */
 const sipcotPrice = formatINR(sellPrice(getCommerce("31")!.basePrice));
 
-// Free or charged, per estate, read from the zone table checkout charges from (no ₹ figure).
-const deliveryLine = locationContainerDeliveryLine("31");
 
 const highlights = [
   { icon: Factory, title: "Built for SIPCOT Estates", description: "Purpose-designed containers for Sriperumbudur, Oragadam, Hosur, and Gummidipoondi industrial parks" },
-  { icon: Clock, title: "7–10 Working-Day Dispatch", description: "Bought online: factory-to-site delivery across Tamil Nadu SIPCOT locations" },
-  { icon: IndianRupee, title: "Buy Online", description: "One fixed GST-inclusive price — order online with secure checkout and delivery" },
+  { icon: Clock, title: "Dispatch on Quotation", description: "Dispatch date and delivery to your SIPCOT estate confirmed in your written quotation" },
+  { icon: IndianRupee, title: "Displayed Price", description: "One GST-inclusive price on display; availability, transport and placement confirmed in your quotation" },
   { icon: Truck, title: "Estate-to-Estate Relocation", description: "Move containers between Sriperumbudur, Oragadam, and other SIPCOT estates" },
   { icon: Lock, title: "Industrial Security", description: "Heavy-duty locking systems, CCTV provisions, and weather-resistant doors" },
   { icon: Users, title: "Labour Accommodation", description: "G+1 stacked dormitories with attached toilets, dining, and fire safety provisions" },
@@ -52,17 +47,17 @@ const sipcotEstates = [
 
 const whyBuy = [
   { factor: "Best for", purchase: "Permanent plant offices, long-term stores, fixed labour colonies" },
-  { factor: "Price", purchase: `${sipcotPrice} incl. GST — buy online` },
+  { factor: "Price", purchase: `${sipcotPrice} incl. GST — on enquiry` },
   { factor: "Customization", purchase: "Full flexibility" },
   { factor: "Includes", purchase: "The 20 ft container as listed" },
-  { factor: "Delivery", purchase: `${FREE_DELIVERY_LINE}. ${OTHER_ZONES_LINE}.` },
+  { factor: "Delivery", purchase: "Transport to your estate is confirmed in your written quotation." },
 ];
 
 const faqs = [
   { q: "Which SIPCOT estates do you serve?", a: "We deliver to all major SIPCOT estates including Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur." },
   { q: "What container sizes are available for SIPCOT projects?", a: "We offer 20 ft, 40 ft standard and high cube containers. Custom lengths and multi-container complexes can be fabricated to your specifications." },
   { q: "Can containers be used as permanent plant offices?", a: "Yes. With proper foundation, insulation, anti-corrosive coatings, and periodic maintenance, containers serve as permanent structures." },
-  { q: "How quickly can you deliver to SIPCOT Sriperumbudur?", a: "Standard units bought online are dispatched within 7–10 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Custom builds follow the timeline in your written quotation." },
+  { q: "How quickly can you deliver to SIPCOT Sriperumbudur?", a: "The dispatch date and transport to SIPCOT Sriperumbudur are confirmed in your written quotation, once the unit's availability is checked. Custom builds follow the timeline in that quotation." },
   { q: "Can I relocate containers between SIPCOT estates?", a: "Absolutely. We provide relocation support via crane and flatbed trailer between estates like Sriperumbudur and Oragadam with scheduled deliveries to minimise production disruption." },
   { q: "What customization options are available?", a: "Full customization including partitions, restrooms, pantry sections, data cabling, extra doors/windows, company branding, and documentation support for plant engineering teams." },
   { q: "Do you supply labour accommodation for SIPCOT factories?", a: "Yes. We design container-based dormitories with bunk houses, attached toilets, bathing areas, dining spaces, G+1 stacking, proper electrical layout, and firefighting provisions." },
@@ -111,10 +106,10 @@ export function ShippingContainerSIPCOTContent() {
           Refurbished 20 ft Shipping Container for SIPCOT Estates
         </h2>
         <p className="text-muted-foreground mb-4">
-          This page sells a refurbished 20 ft × 8 ft industrial-grade shipping container in Corten steel, at a fixed {sipcotPrice} including GST. Plants and EPC contractors on SIPCOT estates use it to keep raw material, spares and tools locked on their own plot, near the line, without waiting for a civil store to be built.
+          This page lists a refurbished 20 ft × 8 ft industrial-grade shipping container in Corten steel, shown at {sipcotPrice} including GST and supplied on enquiry. Plants and EPC contractors on SIPCOT estates use it to keep raw material, spares and tools locked on their own plot, near the line, without waiting for a civil store to be built.
         </p>
         <p className="text-muted-foreground mb-4">
-          {deliveryLine} Put the container in your cart and give the estate&apos;s PIN code at checkout: the transport for that PIN and the optional {INSTALLATION.label.toLowerCase()} are shown before you pay by UPI, card or net banking. Bought online, it is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. 40 ft units, fitted plant offices and labour colonies are built to order and quoted in writing.
+          Call or WhatsApp us with the estate&apos;s PIN code: your written quotation confirms availability, the dispatch date, transport and the optional on-site installation &amp; positioning. 40 ft units, fitted plant offices and labour colonies are built to order and quoted in writing.
         </p>
         <p className="text-muted-foreground mb-4">
           Industries operating here include automotive, electronics, FMCG, logistics, and engineering companies. These businesses constantly need project offices, secure storage for machinery and spare parts, worker accommodation, and security cabins at entry gates. Shipping containers meet these specific needs because they reduce construction time, require minimal land approvals, and can be relocated easily when needed.
@@ -182,7 +177,7 @@ export function ShippingContainerSIPCOTContent() {
             "UPVC/aluminium windows and LED lighting",
             "Split AC provisions (1.5–2 ton) and vinyl flooring",
             "Built-in workstations as required",
-            "Units bought online dispatched within 7–10 working days to Sriperumbudur, Gummidipoondi, or Oragadam",
+            "Delivery to Sriperumbudur, Gummidipoondi or Oragadam, on the dispatch date confirmed in your written quotation",
           ].map((item) => (
             <li key={item} className="flex items-start gap-2">
               <Shield className="h-5 w-5 text-accent shrink-0 mt-0.5" />
@@ -332,7 +327,7 @@ export function ShippingContainerSIPCOTContent() {
         <ul className="space-y-3">
           {[
             "Direct manufacturer with competitive pricing — no middlemen",
-            "One fixed GST-inclusive online price with straightforward outright purchase",
+            "One GST-inclusive price on display, confirmed with availability in your written quotation",
             "Fast delivery and installation support across all SIPCOT estates",
             "Full customization to meet plant engineering and corporate standards",
             "Quality assurance: high-grade steel, anti-rust coatings, fire-retardant insulation",
@@ -368,16 +363,27 @@ export function ShippingContainerSIPCOTContent() {
       {/* CTA */}
       <section className="bg-muted/30 rounded-xl p-8 text-center">
         <h2 className="font-display text-2xl font-bold text-foreground mb-3">
-          Buy Your SIPCOT Shipping Container Online
+          Enquire About Your SIPCOT Shipping Container
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
-          Order online at {sipcotPrice} including GST with secure payment and delivery to your SIPCOT estate. Whether you need storage, site offices, labour accommodation, or security cabins — we deliver on time across Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur. Prefer to talk first? Call us to plan your setup.
+          Call or WhatsApp us about the container shown at {sipcotPrice} including GST, subject to availability. Whether you need storage, site offices, labour accommodation, or security cabins, we deliver across Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur. Prefer to talk first? Call us to plan your setup.
         </p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <BuyNowCTA productId="31" />
+          <Link
+            href="/contact"
+            aria-label="Request a Quote for the Refurbished 20 ft Shipping Container, Industrial"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3 font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Request a Quote
+          </Link>
           <a href="tel:+919731897976" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
             <Phone className="h-4 w-4" />
             Call Us Now
+          </a>
+          <a href="https://wa.me/919731897976" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Us
           </a>
         </div>
       </section>

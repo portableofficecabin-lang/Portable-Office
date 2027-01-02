@@ -2,7 +2,7 @@ import Link from "next/link";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
-import { Shield, Truck, IndianRupee, Recycle, Clock, Wrench, MapPin, Building2, Factory, Leaf, Lock, Users, Anchor, Home, Phone } from "lucide-react";
+import { Shield, Truck, IndianRupee, Recycle, Clock, Wrench, MapPin, Building2, Factory, Leaf, Lock, Users, Anchor, Home, Phone, MessageCircle } from "lucide-react";
 import chennaiPort from "@/assets/products/shipping-container-chennai-port.webp";
 import chennaiOffice from "@/assets/products/shipping-container-chennai-office.webp";
 import chennaiYard from "@/assets/products/shipping-container-chennai-yard.webp";
@@ -13,19 +13,15 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
-import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
-import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 
-/** Single source of truth for the on-page price — matches the buy box, cart and Razorpay. */
+/** The on-page display price, from the same record as the price box. Enquiry-only (owner, 2026-12-24). */
 const chennaiPrice = formatINR(sellPrice(getCommerce("32")!.basePrice));
 
-// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
-const deliveryLine = locationContainerDeliveryLine("32");
 
 const highlights = [
   { icon: Anchor, title: "Chennai Port Proximity", description: "Containers supplied from yards near Chennai Port, Ennore, and Kattupalli" },
-  { icon: Clock, title: "Clear Timelines", description: "Bought online: dispatched in 7–10 working days; fitted offices and homes follow your written quotation" },
-  { icon: IndianRupee, title: "Fixed Online Price", description: `Buy online at ${chennaiPrice} incl. GST — the same price at cart, checkout, and payment` },
+  { icon: Clock, title: "Clear Timelines", description: "Dispatch date confirmed in your written quotation; fitted offices and homes follow the same quotation" },
+  { icon: IndianRupee, title: "Displayed Price", description: `${chennaiPrice} incl. GST, on enquiry — availability and transport confirmed in your written quotation` },
   { icon: Truck, title: "Turnkey Delivery", description: "20–40 ton trailers with Hydra crane placement across North and South Chennai" },
   { icon: Factory, title: "Industrial Coverage", description: "Sriperumbudur, Oragadam, OMR, ECR, Ennore, Kattupalli — all zones served" },
   { icon: Lock, title: "Coastal-Grade Build", description: "Corten steel with marine-grade epoxy coatings (120 microns DFT) for Chennai's salinity" },
@@ -76,9 +72,9 @@ const techSpecs = [
 
 const faqs = [
   { q: "What sizes of shipping containers are available in Chennai?", a: "We supply 10 ft, 20 ft, 40 ft GP and 40 ft HC containers. Custom sizes can be fabricated. The most common lengths are 20 ft and 40 ft, designed for transporting goods over long distances." },
-  { q: "How much does a used shipping container cost in Chennai?", a: `Our shipping container is priced at ${chennaiPrice} including GST — one fixed price you can order online with secure checkout. One-trip containers offer near-new condition; contact us for current grade availability.` },
+  { q: "How much does a used shipping container cost in Chennai?", a: `Our used shipping container is shown at ${chennaiPrice} including GST and is supplied on enquiry, subject to availability. One-trip containers offer near-new condition; contact us for current grade availability.` },
   { q: "Can containers withstand Chennai's coastal climate?", a: "Absolutely. Our containers use Corten (weathering) steel with corrosion resistance suited to Chennai's coastal salinity. We apply marine-grade epoxy coatings (120 microns DFT) and recommend 1–2m roof overhangs for monsoon protection." },
-  { q: "How quickly can you deliver containers in Chennai?", a: "The standard container bought online is dispatched within 7–10 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Fitted container offices and container homes with full interiors follow the timeline in your written quotation." },
+  { q: "How quickly can you deliver containers in Chennai?", a: "The dispatch date and delivery for the standard container are confirmed in your written quotation once availability is checked. Fitted container offices and container homes with full interiors follow the timeline in that quotation." },
   { q: "Do I need approvals for container structures in Chennai?", a: "Temporary structure permits (valid 1–3 years, renewable) may be required. Setback requirements are typically 3–5m. We guide clients on CMDA bylaws and Chennai Corporation documentation." },
   { q: "Can you convert containers into homes and cafés?", a: "Yes. We design container homes with partitioned bedrooms, pantry, attached toilets, and large sliding glass windows. Container cafés include SS counters, kitchen zoning, and exhaust hoods." },
   { q: "Which areas in Chennai do you cover?", a: "We cover all of Chennai including OMR, ECR, Ennore, Kattupalli, Sriperumbudur, Oragadam, Mahabalipuram, and surrounding industrial zones. Site visits are available for large or complex setups." },
@@ -147,10 +143,10 @@ export function ShippingContainerChennaiContent() {
           Used 20 ft Wind &amp; Water Tight Container for Chennai
         </h2>
         <p className="text-muted-foreground mb-4">
-          The container on this page is a used 20 ft × 8 ft shipping container graded wind &amp; water tight (WWT): Corten steel, with its door seals intact, for dry storage. It costs a fixed {chennaiPrice} including GST. Around Chennai Port, Ennore and Kattupalli it serves as a lock-up for cargo, spares and equipment; on OMR and ECR projects it keeps tools and materials secure on site.
+          The container on this page is a used 20 ft × 8 ft shipping container graded wind &amp; water tight (WWT): Corten steel, with its door seals intact, for dry storage. It is shown at {chennaiPrice} including GST and supplied on enquiry. Around Chennai Port, Ennore and Kattupalli it serves as a lock-up for cargo, spares and equipment; on OMR and ECR projects it keeps tools and materials secure on site.
         </p>
         <p className="text-muted-foreground mb-4">
-          {deliveryLine} Add the container to your cart, type the delivery PIN code at checkout to see that charge and the optional {INSTALLATION.label.toLowerCase()}, then pay online by UPI, card or net banking. Bought online, it is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days. Fitted offices, homes and cafés are built to order and quoted in writing: for a finished office in the city, see our{" "}
+          Call or WhatsApp us with the delivery PIN code: your written quotation confirms availability, the dispatch date, transport and the optional on-site installation &amp; positioning. Fitted offices, homes and cafés are built to order and quoted in writing: for a finished office in the city, see our{" "}
           <Link href="/cities-we-serve/container-office-in-chennai" className="text-accent hover:underline">container office in Chennai</Link>. Every container we sell is listed under{" "}
           <Link href="/products/category/cargo-storage-shipping-containers" className="text-accent hover:underline">cargo storage and shipping containers</Link>.
         </p>
@@ -222,7 +218,7 @@ export function ShippingContainerChennaiContent() {
           ))}
         </div>
         <p className="text-sm text-muted-foreground mt-4">
-          Every used container undergoes inspection for Corten steel integrity, door alignment, locking bars, floor condition, and rust treatment before sale. Buy online at {chennaiPrice} including GST. Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
+          Every used container undergoes inspection for Corten steel integrity, door alignment, locking bars, floor condition, and rust treatment before sale. It is shown at {chennaiPrice} including GST, on enquiry. Prefer renting instead? See our <Link href="/rental-service" className="text-accent hover:underline">rental service</Link>.
         </p>
       </section>
 
@@ -360,7 +356,7 @@ export function ShippingContainerChennaiContent() {
             <h3 className="font-semibold text-foreground mb-3">Timelines &amp; Site Rules</h3>
             <ul className="space-y-2">
               {[
-                "Standard container bought online: dispatched in 7–10 working days",
+                "Standard container: dispatch date confirmed in your written quotation",
                 "Fitted container offices and homes: timeline set out in your written quotation",
                 "Setback requirements: typically 3–5m",
                 "Temporary permits valid 1–3 years (renewable)",
@@ -445,7 +441,7 @@ export function ShippingContainerChennaiContent() {
         <h2 className="font-display text-2xl font-bold text-foreground mb-4">
           How to Get Started
         </h2>
-        <p className="text-muted-foreground mb-4">Buy the standard container online at the fixed GST-inclusive price shown above, or share these details for a customized proposal:</p>
+        <p className="text-muted-foreground mb-4">Ask about the standard container at the GST-inclusive price shown above, or share these details for a customized proposal:</p>
         <ul className="space-y-2 mb-4">
           {[
             "Intended use (storage, office, home, café, workshop, lab)",
@@ -465,16 +461,27 @@ export function ShippingContainerChennaiContent() {
       {/* CTA */}
       <section className="bg-muted/30 rounded-xl p-8 text-center">
         <h2 className="font-display text-2xl font-bold text-foreground mb-3">
-          Buy Your Shipping Container in Chennai Online
+          Enquire About Your Shipping Container in Chennai
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
-          Order online at {chennaiPrice} including GST with secure payment, or call us about turnkey container construction. Our team delivers the ideal solution for storage, offices, homes, cafés, and labour accommodation across Chennai, Ennore, Kattupalli, OMR, ECR, Sriperumbudur, and Oragadam.
+          Call or WhatsApp us about the container shown at {chennaiPrice} including GST, subject to availability, or about turnkey container construction. Our team delivers the ideal solution for storage, offices, homes, cafés, and labour accommodation across Chennai, Ennore, Kattupalli, OMR, ECR, Sriperumbudur, and Oragadam.
         </p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <BuyNowCTA productId="32" />
+          <Link
+            href="/contact"
+            aria-label="Request a Quote for the Used 20 ft Shipping Container, Wind and Water Tight"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3 font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Request a Quote
+          </Link>
           <a href="tel:+919731897976" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
             <Phone className="h-4 w-4" />
             Call Us Now
+          </a>
+          <a href="https://wa.me/919731897976" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Us
           </a>
         </div>
       </section>

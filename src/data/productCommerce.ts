@@ -697,9 +697,10 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Project-scale build, priced by the labour-colony calculator.",
   },
 
-  // ═════════ RENTAL — bookable online since Aug 2026 (owner decision); never a Shopping offer ═════════
+  // ═════════ RENTAL — enquiry-only since Jan 2027 (owner decision); never a Shopping offer ═════════
   {
-    id: "18", sku: "POC-SC-RENT", basePrice: 14000, priceConfirmed: true, kind: "product", inStock: true,
+    // Enquiry-only (owner, 2026-12-24, option B): arranged by written rental agreement.
+    id: "18", sku: "POC-SC-RENT", basePrice: 14000, priceConfirmed: false, kind: "product", inStock: true,
     // basePrice is RECURRING MONTHLY RENT, not a purchase price. This flag is what keeps it out
     // of feedEligible(), sale-price tables and the JSON-LD Offer block — it must not rely on a
     // whitelist entry someone could remove.
@@ -708,7 +709,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     feedTitle: "Shipping Container Rental 20ft & 40ft for Storage & Site Use | Portable Office Cabin",
     size: "20ft / 40ft", material: "Corten Steel", bestFor: "Short-Term Storage",
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
-    note: "₹14,000 base is the MONTHLY rent — the online Buy Now charge is one month's booking (₹16,520 incl. GST), never a sale price. Permanently feed-blocked.",
+    note: "Enquiry-only (owner, 2026-12-24, option B). ₹14,000 base is the MONTHLY rent, shown as ₹16,520 per month incl. GST, never a sale price. Permanently feed-blocked.",
   },
 
   // ═════════ SERVICE / CAPABILITY PAGE — purchasable on-site since Aug 2026 (owner decision) ═════════
@@ -864,7 +865,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     extraSpecs: [{ label: "Warranty", value: "12 months, structure" }],
   },
   {
-    id: "30", sku: "POC-SC-KRSH", basePrice: 150000, priceConfirmed: true, kind: "product", inStock: true,
+    // Enquiry-only (owner, 2026-12-24, C6 option A) until each unit has a stock record and a reservation.
+    id: "30", sku: "POC-SC-KRSH", basePrice: 150000, priceConfirmed: false, kind: "product", inStock: true,
     // Owner correction (Aug 2026): city removed from the title — the page still serves the
     // Krishnagiri area, but the product is the grade, not the place.
     h1Title: "Refurbished 20 ft Shipping Container (Premium)",
@@ -873,7 +875,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     deliveryDays: DELIVERY, googleProductCategory: CAT_CONTAINERS, productType: "Cargo Storage & Shipping Containers",
   },
   {
-    id: "31", sku: "POC-SC-SIPCOT", basePrice: 150000, priceConfirmed: true, kind: "product", inStock: true,
+    // Enquiry-only (owner, 2026-12-24, C6 option A) until each unit has a stock record and a reservation.
+    id: "31", sku: "POC-SC-SIPCOT", basePrice: 150000, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Refurbished 20 ft Shipping Container (Industrial)",
     feedTitle: "Refurbished 20 ft Shipping Container Industrial Grade | Portable Office Cabin",
     size: "20 ft × 8 ft — refurbished, industrial grade", material: "Corten Steel", bestFor: "Storage & Offices",
@@ -883,7 +886,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     // basePrice chosen so sellPrice() = exactly ₹1,49,000 incl. GST — the FINAL price the
     // owner supplied (Aug 2026). Never "correct" this base to a round number: the customer
     // price is the spec, the base is derived.
-    id: "32", sku: "POC-SC-CHN", basePrice: 126271, priceConfirmed: true, kind: "product", inStock: true,
+    // Enquiry-only (owner, 2026-12-24, C6 option A) until each unit has a stock record and a reservation.
+    id: "32", sku: "POC-SC-CHN", basePrice: 126271, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Used 20 ft Shipping Container (Wind & Water Tight)",
     feedTitle: "Used 20 ft Shipping Container WWT Grade, Chennai Port Delivery | Portable Office Cabin",
     size: "20 ft × 8 ft — used, wind & water tight", material: "Corten Steel", bestFor: "Storage & Offices",
@@ -891,7 +895,8 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
   },
   {
     // basePrice chosen so sellPrice() = exactly ₹1,48,000 incl. GST (owner-supplied final price).
-    id: "33", sku: "POC-SC-NRSP", basePrice: 125424, priceConfirmed: true, kind: "product", inStock: true,
+    // Enquiry-only (owner, 2026-12-24, C6 option A) until each unit has a stock record and a reservation.
+    id: "33", sku: "POC-SC-NRSP", basePrice: 125424, priceConfirmed: false, kind: "product", inStock: true,
     h1Title: "Refurbished 20 ft Shipping Container",
     feedTitle: "Refurbished 20 ft Shipping Container | Portable Office Cabin",
     size: "20ft / 40ft", material: "Corten Steel — 350 MPa Yield", bestFor: "Storage & Offices",
@@ -1740,7 +1745,7 @@ export function getCommerce(productId: string): ProductCommerce | undefined {
 
 /**
  * Can a customer put this in the cart and pay for it right now?
- * Gates Add to Cart / Buy Now. TRUE for a rental booking too — the rental IS payable online.
+ * Gates Add to Cart / Buy Now. Would be TRUE for a rental sold online too; the one rental is enquiry-only.
  *
  * NOT the right predicate for anything that presents a price as the cost of OWNING the unit.
  * Use isOutrightSale() for that (price tables, category price bands, ItemList/Offer schema,

@@ -47,10 +47,14 @@ export function CategoryLandingContent({ landing }: { landing: ResolvedCategoryL
         </h2>
         <p className="text-muted-foreground leading-relaxed mb-5 max-w-3xl">
           {/* An enquiry-only listing whose card shows its approved price (enquiryCardPrices.ts, owner
-              2026-12-18) shows it here too, marked "ex-works, on enquiry"; it is never charged online,
+              2026-12-18) shows it here too, marked "ex-works, on enquiry" or "on enquiry"; it is never charged online,
               so the sentence then says which prices reach the cart. Word for word as before otherwise. */}
           {landing.models.some((m) => m.enquiryPriceLabel !== undefined)
-            ? `Each price below includes ${landing.gst} GST. An online price is the same figure shown on the product page, in the cart and at checkout, and transport and optional installation are added at checkout from your delivery PIN code. A price marked "ex-works, on enquiry" is the base price shown on that product's page; its freight, placement and site work are quoted in writing for your site.`
+            ? `Each price below includes ${landing.gst} GST. An online price is the same figure shown on the product page, in the cart and at checkout, and transport and optional installation are added at checkout from your delivery PIN code.${
+                landing.models.some((m) => m.enquiryPriceNote?.startsWith("ex-works"))
+                  ? ` A price marked "ex-works, on enquiry" is the base price shown on that product's page; its freight, placement and site work are quoted in writing for your site.`
+                  : ` A price marked "on enquiry" is the price shown on that product's page; its availability, transport and placement are confirmed in writing for your site.`
+              }`
             : `Each price below includes ${landing.gst} GST and is the same figure shown on the product page, in the cart and at checkout. Transport and optional installation are added at checkout from your delivery PIN code.`}
         </p>
         {/* Focusable + labelled so keyboard users can scroll it when it overflows on a phone. */}
@@ -80,7 +84,7 @@ export function CategoryLandingContent({ landing }: { landing: ResolvedCategoryL
                       (m.enquiryPriceLabel !== undefined ? (
                         <>
                           {m.enquiryPriceLabel}
-                          <span className="block text-xs font-normal text-muted-foreground">ex-works, on enquiry</span>
+                          <span className="block text-xs font-normal text-muted-foreground">{m.enquiryPriceNote}</span>
                         </>
                       ) : (
                         "Price on request"

@@ -105,7 +105,7 @@ section("3. Copy and FAQs carry only computed ₹ figures, no starting-price phr
 for (const [slug, landing] of resolved) {
   const allowed = new Set<string>([
     formatINR(INSTALLATION.rate),
-    ...landing.models.flatMap((m) => (m.priceLabel ? [m.priceLabel, m.priceLabel.replace(" / month", "")] : [])),
+    ...landing.models.flatMap((m) => [m.priceLabel, m.enquiryPriceLabel].flatMap((l) => (l ? [l, l.replace(" / month", "")] : []))),
   ]);
   const texts = [
     landing.heading,

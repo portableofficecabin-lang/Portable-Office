@@ -1013,7 +1013,7 @@ export const products: Product[] = [
       { label: "Primary Use", value: "Storage, offices, labour accommodation, cafés, classrooms, security cabins" },
       { label: "Condition Options", value: "New / one-trip / cargo-worthy used / wind & water tight" },
       { label: "Fit-Out Options", value: "Insulation, windows, doors, electrical, AC provision, washroom, branding" },
-      { label: "Monthly Rent", value: "₹14,000 + 18% GST for the 20 ft unit (booked online as the first month)" },
+      { label: "Monthly Rent", value: "₹14,000 + 18% GST per month for the standard 20 ft unit" },
       { label: "Coverage", value: "Pan-India delivery with crane and trailer coordination" },
       { label: "Commercial Model", value: "Monthly rental, long-term lease, and rent-plus-buy options" },
     ],
@@ -1597,7 +1597,7 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF panels 50–100 mm" },
       { label: "AC Provision", value: "1.5–2 ton split AC" },
       { label: "Delivery Area", value: "Krishnagiri, Hosur, Rayakottai, Dharmapuri, Vellore" },
-      { label: "Dispatch Time", value: "7–10 working days (bought online); custom builds per written quotation" },
+      { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "20 ft and 40 ft ISO containers — standard and high cube",
@@ -1610,7 +1610,7 @@ export const products: Product[] = [
       "SIPCOT industrial area coverage in Krishnagiri district",
       "Relocatable via crane and flatbed trailer",
       "Corten steel construction — corrosion-resistant for monsoons",
-      "Dispatched within 7–10 working days when bought online",
+      "Dispatch date confirmed in your written quotation",
     ],
     images: [],
     price: 150000,
@@ -1626,11 +1626,11 @@ export const products: Product[] = [
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
     shortDescription: "Buy 20 ft & 40 ft shipping containers for SIPCOT industrial estates — storage, site offices, labour colonies & security cabins across Sriperumbudur, Oragadam, Hosur & Gummidipoondi.",
-    description: "Portable Office Cabin manufactures and supplies shipping containers and container-based structures designed specifically for SIPCOT industrial estates across Tamil Nadu. From storage containers and site offices to prefab labour colonies and security cabins, we serve automotive, electronics, FMCG, and engineering companies in Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur, with 7–10 working-day dispatch for units bought online and estate-to-estate relocation support.",
+    description: "Portable Office Cabin manufactures and supplies shipping containers and container-based structures designed specifically for SIPCOT industrial estates across Tamil Nadu. From storage containers and site offices to prefab labour colonies and security cabins, we serve automotive, electronics, FMCG, and engineering companies in Sriperumbudur, Oragadam, Irungattukottai, Gummidipoondi, Ranipet, and Hosur, with the dispatch date confirmed in your written quotation and estate-to-estate relocation support.",
     specifications: [
       { label: "Size", value: "20 ft" },
       { label: "Grade", value: "Refurbished (Industrial)" },
-      { label: "Dispatch Time", value: "7–10 working days (bought online)" },
+      { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "20 ft and 40 ft ISO containers — standard and high cube",
@@ -1658,7 +1658,7 @@ export const products: Product[] = [
     slug: "used-20ft-shipping-container-wind-water-tight", // was "shipping-container-in-chennai" (301 in next.config.ts; src/data/productSlugRenames.ts)
     category: "Cargo Storage & Shipping Containers",
     categorySlug: "cargo-storage-shipping-containers",
-    shortDescription: "Buy 20 ft & 40 ft shipping containers in Chennai — storage, offices, homes, cafés & labour camps, dispatched within 7–10 working days when bought online.",
+    shortDescription: "Buy 20 ft & 40 ft shipping containers in Chennai — storage, offices, homes, cafés & labour camps.",
     description: "Portable Office Cabin supplies new and used shipping containers across Chennai — from Chennai Port and Ennore to OMR, ECR, Sriperumbudur, and Oragadam. We offer sales, rentals, and turnkey modular conversions for container offices, homes, cafés, laboratories, and labour accommodation. With Corten steel construction, marine-grade anti-corrosion coatings, and PUF/Rockwool insulation suited to Chennai's coastal climate, our containers deliver fast deployment, cost savings, and eco-friendly construction.",
     specifications: [
       { label: "Sizes Available", value: "10 ft, 20 ft, 40 ft GP & 40 ft HC" },
@@ -1668,11 +1668,11 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF 50–100mm or Rockwool 80–100 kg/m³" },
       { label: "Anti-Corrosion", value: "SA2.5 sandblasting + marine epoxy 120 microns DFT" },
       { label: "Service Area", value: "Chennai Port, Ennore, Kattupalli, OMR, ECR, Sriperumbudur, Oragadam" },
-      { label: "Dispatch Time", value: "7–10 working days (bought online); fitted builds per written quotation" },
+      { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "20 ft, 40 ft GP and 40 ft HC ISO containers — new and used",
-      "Dispatched within 7–10 working days when bought online",
+      "Dispatch date confirmed in your written quotation",
       "Container offices with PUF insulation, split AC, and modular workstations",
       "Container homes and farm houses along ECR and near Mahabalipuram",
       "Container cafés with SS counters, exhaust hoods, and outdoor seating",
@@ -1704,7 +1704,7 @@ export const products: Product[] = [
       { label: "Insulation", value: "PUF 50–100mm or Rockwool (0.02 W/mK)" },
       { label: "Anti-Corrosion", value: "Epoxy paint with anti-rust primer" },
       { label: "Service Area", value: "Narsapura, Vemgal, Malur, Hoskote, Kolar, NH-75 corridor" },
-      { label: "Dispatch Time", value: "7–10 working days from our Tamil Nadu factory (bought online)" },
+      { label: "Dispatch Time", value: "Confirmed in your written quotation" },
     ],
     features: [
       "20 ft and 40 ft dry, high cube, reefer, and open-top containers",

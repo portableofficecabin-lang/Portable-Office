@@ -54,9 +54,9 @@ describe("purchasability vs sale price — two predicates, one truth", () => {
     expect(feedEligible().some((c) => c.id === RENTAL_ID)).toBe(false);
   });
 
-  it("the rental stays bookable on-site but is never an outright sale", () => {
+  it("the rental is enquiry-only (owner, 2026-12-24, option B) and never an outright sale", () => {
     expect(getCommerce(RENTAL_ID)).toBeDefined();
-    expect(isPurchasable(RENTAL_ID)).toBe(true); // Buy Now / Add to Cart must keep working
+    expect(isPurchasable(RENTAL_ID)).toBe(false); // arranged by written rental agreement
     expect(isRentalPrice(RENTAL_ID)).toBe(true);
     expect(isOutrightSale(RENTAL_ID)).toBe(false); // no price table, no Offer, no feed
   });

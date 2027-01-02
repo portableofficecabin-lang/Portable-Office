@@ -37,6 +37,13 @@ const QUOTE_ONLY_DELIVERY_NOTES: Readonly<Record<string, string>> = {
   // crane lift and stacking are planned for each site; its own copy says the quotation sets the
   // programme, so the page states no delivery window.
   "POC-WA-G1": "Dispatch, delivery and installation timelines are confirmed in your quotation.",
+  // The four used and refurbished container pages and the monthly rental (owner, 2026-12-24): enquiry-only, so
+  // no delivery window is stated.
+  "POC-SC-KRSH": "Dispatch date, transport and unloading are confirmed in your written quotation.",
+  "POC-SC-SIPCOT": "Dispatch date, transport and unloading are confirmed in your written quotation.",
+  "POC-SC-CHN": "Dispatch date, transport and unloading are confirmed in your written quotation.",
+  "POC-SC-NRSP": "Dispatch date, transport and unloading are confirmed in your written quotation.",
+  "POC-SC-RENT": "Delivery date, transport and pickup at off-hire are confirmed in your rental agreement.",
 };
 
 /** The note that replaces the delivery window for `sku`, or undefined (show the normal line). */

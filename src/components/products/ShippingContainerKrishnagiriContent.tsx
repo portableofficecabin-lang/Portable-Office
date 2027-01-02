@@ -3,28 +3,24 @@ import Link from "next/link";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent } from "@/components/ui/card";
-import { Shield, Truck, IndianRupee, Recycle, Clock, Wrench, MapPin, Building2, Phone } from "lucide-react";
+import { Shield, Truck, IndianRupee, Recycle, Clock, Wrench, MapPin, Building2, Phone, MessageCircle } from "lucide-react";
 import { BuyNowCTA } from "@/components/products/BuyNowCTA";
 import { getCommerce } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
-import { DISPATCH_WORKING_DAYS, INSTALLATION } from "@/data/shippingZones";
-import { locationContainerDeliveryLine } from "@/data/locationContainerDelivery";
 import krishnagiriStorage from "@/assets/products/shipping-container-krishnagiri-storage.webp";
 import krishnagiriOffice from "@/assets/products/shipping-container-krishnagiri-office.webp";
 import krishnagiriSite from "@/assets/products/shipping-container-krishnagiri-site.webp";
 import krishnagiriYard from "@/assets/products/shipping-container-krishnagiri-yard.webp";
 import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
-// Live GST-inclusive online price — the same source of truth as the buy box, cart,
-// checkout and Razorpay. Never hardcode a rupee figure beside it.
-const onlinePrice = formatINR(sellPrice(getCommerce("30")!.basePrice));
+// The GST-inclusive display price, from the same record as the price box. Enquiry-only (owner, 2026-12-24).
+// Never hardcode a rupee figure beside it.
+const displayPrice = formatINR(sellPrice(getCommerce("30")!.basePrice));
 
-// Free or charged, per place, read from the zone table checkout charges from (no ₹ figure).
-const deliveryLine = locationContainerDeliveryLine("30");
 
 const highlights = [
   { icon: Shield, title: "Corten Steel Durability", description: "Corrosion-resistant steel withstands hot summers and monsoon rains in Krishnagiri" },
-  { icon: Clock, title: "Clear Dispatch Window", description: "Bought online: dispatched in 7–10 working days; custom builds follow your written quotation" },
+  { icon: Clock, title: "Clear Written Quotation", description: "Availability, dispatch date and transport confirmed in your written quotation; custom builds quoted to your specification" },
   { icon: IndianRupee, title: "Cost Savings", description: "Lower than RCC buildings with predictable budgeting and minimal civil work" },
   { icon: Truck, title: "Relocatable Units", description: "Move containers between Krishnagiri, Hosur, and Dharmapuri as projects shift" },
   { icon: Recycle, title: "Sustainable Choice", description: "Repurposing containers reduces construction waste and embodied carbon" },
@@ -53,7 +49,7 @@ const applications = [
 ];
 
 const pricingRows = [
-  { type: "Shipping container (this page's offer)", range: `${onlinePrice} — GST included, buy online` },
+  { type: "Shipping container (this page's offer)", range: `${displayPrice} — GST included, on enquiry (subject to availability)` },
   { type: "Finished 20 ft container office", range: "Custom quote" },
   { type: "Finished 40 ft container office", range: "Custom quote" },
   { type: "Container home (fully fitted)", range: "Custom quote" },
@@ -63,10 +59,10 @@ const faqs = [
   { q: "What sizes of shipping containers are available in Krishnagiri?", a: "We supply standard 10 ft, 20 ft, and 40 ft containers in both standard height (8.6 ft) and high cube (9.6 ft) variants. Custom sizes can be fabricated on request." },
   { q: "Can shipping containers be used as permanent structures?", a: "Yes. With proper foundation, insulation, anti-corrosive coatings, and periodic maintenance, containers can serve as permanent structures." },
   { q: "Do I need approvals for placing a container in Krishnagiri?", a: "Check with your local panchayat or municipal authority. Commercial uses and structures on agricultural land may require specific permissions. We provide AutoCAD drawings to support your application." },
-  { q: "What is the delivery timeline for containers in Krishnagiri?", a: "The standard unit bought online is dispatched within 7–10 working days of order confirmation, and checkout shows the delivery estimate for your PIN code. Custom-built containers with interior fit-out follow the timeline in your written quotation." },
+  { q: "What is the delivery timeline for containers in Krishnagiri?", a: "The dispatch date and transport for this container are confirmed in your written quotation, once availability is checked. Custom-built containers with interior fit-out follow the timeline in that quotation." },
   { q: "Can I relocate the container later?", a: "Absolutely. Containers are designed for relocation via crane and flatbed trailer. We handle logistics for moves within Tamil Nadu and across India." },
   { q: "What is the difference between cargo-worthy and refurbished containers?", a: "Cargo-worthy containers have minor dents and are suitable for basic storage. Refurbished containers are sandblasted, repainted, and fitted with new flooring—ideal for offices and homes." },
-  { q: "Can I get help with custom container requirements in Krishnagiri?", a: "Yes. Beyond the fixed-price container on this page, our team supports custom sizes, fitted offices and container homes — call or WhatsApp us with your requirement." },
+  { q: "Can I get help with custom container requirements in Krishnagiri?", a: "Yes. Beyond the container on this page, our team supports custom sizes, fitted offices and container homes — call or WhatsApp us with your requirement." },
   { q: "What customization options are available?", a: "Full customization including PUF insulation (50–100 mm), electrical wiring, AC provisions, modular workstations, security locks, shelving, vinyl flooring, and external branding." },
 ];
 
@@ -123,10 +119,10 @@ export function ShippingContainerKrishnagiriContent() {
           Refurbished 20 ft Shipping Container for Krishnagiri
         </h2>
         <p className="text-muted-foreground mb-4">
-          The container sold on this page is a refurbished 20 ft × 8 ft premium-grade shipping container in Corten steel, at a fixed {onlinePrice} including GST. In Krishnagiri it is bought as a lockable store for tools, spares, farm equipment and stock beside a factory, a farm or a building site, and it can be lifted onto a trailer and moved again when the work moves.
+          The container on this page is a refurbished 20 ft × 8 ft premium-grade shipping container in Corten steel, shown at {displayPrice} including GST and supplied on enquiry. In Krishnagiri it is bought as a lockable store for tools, spares, farm equipment and stock beside a factory, a farm or a building site, and it can be lifted onto a trailer and moved again when the work moves.
         </p>
         <p className="text-muted-foreground mb-4">
-          {deliveryLine} To buy it, add the container to your cart, enter your delivery PIN code at checkout, choose whether you want {INSTALLATION.label.toLowerCase()}, and pay online by UPI, card or net banking. A container bought online is dispatched in {DISPATCH_WORKING_DAYS.min}–{DISPATCH_WORKING_DAYS.max} working days.
+          This unit is supplied on enquiry: call or WhatsApp us, and your written quotation confirms its availability, the dispatch date, transport to your site and the optional on-site installation &amp; positioning.
         </p>
         <p className="text-muted-foreground mb-4">
           A 40 ft unit, a fitted container office or a container home is built to order and quoted in writing. For a finished office at the estate, see our{" "}
@@ -276,7 +272,7 @@ export function ShippingContainerKrishnagiriContent() {
           </table>
         </div>
         <p className="text-sm text-muted-foreground mt-3">
-          The buy-online price includes GST — it is the same amount you pay at checkout, with transport calculated for your delivery PIN code. Custom configurations are quoted individually after site assessment.
+          The displayed price includes GST. Transport to your site and the optional placement are quoted for your delivery location in your written quotation. Custom configurations are quoted individually after site assessment.
         </p>
       </section>
 
@@ -317,7 +313,7 @@ export function ShippingContainerKrishnagiriContent() {
         <h2 className="font-display text-2xl font-bold text-foreground mb-4">
           How to Get Started
         </h2>
-        <p className="text-muted-foreground mb-4">The standard container on this page can be bought online right away at the fixed GST-inclusive price shown above. For custom builds, share these details with us for a detailed proposal:</p>
+        <p className="text-muted-foreground mb-4">The standard container on this page is supplied on enquiry at the GST-inclusive price shown above, subject to availability. For custom builds, share these details with us for a detailed proposal:</p>
         <ul className="space-y-2 mb-4">
           {[
             "Intended use (storage, office, home, café, labour camp)",
@@ -363,13 +359,24 @@ export function ShippingContainerKrishnagiriContent() {
           Buy Your Shipping Container in Krishnagiri Today
         </h2>
         <p className="text-muted-foreground max-w-2xl mx-auto mb-6">
-          Order the standard container online at {onlinePrice} — GST included — with secure payment, or call us about custom sizes, fitted offices, and container homes. Mention "shipping container in Krishnagiri" so we can prioritise your local requirements.
+          Call or WhatsApp us about the standard container ({displayPrice} incl. GST, subject to availability), custom sizes, fitted offices, and container homes. Mention "shipping container in Krishnagiri" so we can prioritise your local requirements.
         </p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <BuyNowCTA productId="30" />
+          <Link
+            href="/contact"
+            aria-label="Request a Quote for the Refurbished 20 ft Shipping Container, Premium"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3 font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Request a Quote
+          </Link>
           <a href="tel:+919731897976" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
             <Phone className="h-4 w-4" />
             Call Us Now
+          </a>
+          <a href="https://wa.me/919731897976" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Us
           </a>
         </div>
       </section>

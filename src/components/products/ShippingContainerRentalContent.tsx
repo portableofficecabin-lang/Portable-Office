@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Clock3, Container, IndianRupee, Phone, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, Clock3, Container, IndianRupee, Phone, ShieldCheck, Truck, MessageCircle } from "lucide-react";
 import rentalYardImage from "@/assets/products/shipping-container-rental-yard.webp";
 import rentalTransportImage from "@/assets/products/shipping-container-rental-transport.webp";
 import rentalOfficeImage from "@/assets/products/shipping-container-rental-office.webp";
@@ -13,10 +13,9 @@ import { resolveImageUrl } from "@/utils/resolveImageUrl";
 
 const RENTAL_PRODUCT_ID = "18";
 
-// The ONLY rupee figure allowed on this page: the fixed online booking amount
-// (first month of rental, inclusive of GST), derived from the same source of
-// truth as the buy box, cart and checkout. Never hardcode a rate beside it.
-const bookingAmount = formatINR(sellPrice(getCommerce(RENTAL_PRODUCT_ID)!.basePrice));
+// The ONLY rupee figure allowed on this page: the MONTHLY rent, inclusive of GST, from the same record
+// as the price box. Enquiry-only (owner, 2026-12-24, option B). Never hardcode a rate beside it.
+const monthlyRent = formatINR(sellPrice(getCommerce(RENTAL_PRODUCT_ID)!.basePrice));
 
 const highlights = [
   {
@@ -55,7 +54,7 @@ const gradeRows = [
 ];
 
 const steps = [
-  "Book the standard rental container online at the fixed first-month amount, or share your city, site address, size, duration, and intended use for a modified configuration.",
+  `Call or WhatsApp us with your city, site address, size, rental period and intended use. The standard 20 ft rental container is ${monthlyRent} per month including GST.`,
   "We recommend the right container type, grade, and modification package.",
   "We confirm transport, pickup, deposit, and lock-in terms for your rental agreement before dispatch.",
   "After confirmation, we arrange dispatch, crane placement, and installation support.",
@@ -116,7 +115,7 @@ export function ShippingContainerRentalContent() {
             Portable Office Cabin rents ISO shipping containers across India for storage, site offices, labour accommodation, cafés, security cabins, and prefab modular spaces. We support short projects, long leases, and customised container conversions without forcing buyers into heavy upfront capital spend.
           </p>
           <p className="text-base leading-7 text-muted-foreground">
-            The standard rental container listed on this page can be booked online for {bookingAmount} — your first month of rental, inclusive of 18% GST. Transport is calculated at checkout from your delivery pincode, and our team then confirms the rental agreement, delivery schedule, and extension options with you.
+            The standard 20 ft rental container on this page is {monthlyRent} per month, inclusive of 18% GST. Rentals are arranged on enquiry: your written rental agreement confirms the rental period, deposit, transport, delivery schedule and extension options.
           </p>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
@@ -124,8 +123,8 @@ export function ShippingContainerRentalContent() {
               <div className="mt-2 font-display text-2xl font-bold text-foreground">1 month–5 years</div>
             </div>
             <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <div className="text-sm text-muted-foreground">Book online — first month, incl. GST</div>
-              <div className="mt-2 font-display text-2xl font-bold text-foreground">{bookingAmount}</div>
+              <div className="text-sm text-muted-foreground">Monthly rent, 20 ft, incl. GST</div>
+              <div className="mt-2 font-display text-2xl font-bold text-foreground">{monthlyRent} / month</div>
             </div>
             <div className="rounded-2xl border border-border bg-card p-5 shadow-sm">
               <div className="text-sm text-muted-foreground">Coverage</div>
@@ -215,23 +214,31 @@ export function ShippingContainerRentalContent() {
         <div className="rounded-3xl border border-border bg-card p-6 shadow-card">
           <div className="flex items-center gap-3 text-foreground">
             <IndianRupee className="h-6 w-6 text-accent" />
-            <h3 className="font-display text-2xl font-bold">Book your container rental online</h3>
+            <h3 className="font-display text-2xl font-bold">Rent a container: enquire today</h3>
           </div>
           <p className="mt-3 leading-7 text-muted-foreground">
-            The standard rental container on this page has one fixed online booking amount — it covers your first month of rental and includes 18% GST. Pay securely online and our team confirms the rental agreement, delivery schedule, deposit, and extension terms with you.
+            The standard rental container is {monthlyRent} per month including 18% GST. Call or WhatsApp us and our team confirms the rental agreement, delivery schedule, deposit and extension terms with you.
           </p>
           <div className="mt-5 rounded-2xl border border-border bg-muted/30 p-6 text-center">
-            <div className="text-sm text-muted-foreground">Online booking amount — first month, incl. GST</div>
-            <div className="mt-2 font-display text-3xl font-bold text-foreground">{bookingAmount}</div>
+            <div className="text-sm text-muted-foreground">Monthly rent, standard 20 ft unit, incl. GST</div>
+            <div className="mt-2 font-display text-3xl font-bold text-foreground">{monthlyRent} / month</div>
           </div>
           <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-            <li>• Transport is calculated at checkout from your delivery pincode; pickup at off-hire is arranged with our team.</li>
+            <li>• Transport to your site and pickup at off-hire are confirmed in your rental agreement.</li>
             <li>• Fitted container offices, labour accommodation, and <Link href="/products/container-cafe-restaurant" className="text-accent underline-offset-4 hover:underline">container cafés</Link> are configured and priced per fit-out scope.</li>
             <li>• Crane costs apply where direct side-loader access is not possible.</li>
             <li>• Long-term agreements can qualify for lower effective monthly rates.</li>
           </ul>
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap gap-3">
             <BuyNowCTA productId={RENTAL_PRODUCT_ID} />
+            <a href="tel:+919731897976" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
+            <Phone className="h-4 w-4" />
+            Call Us Now
+          </a>
+            <a href="https://wa.me/919731897976" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Us
+          </a>
           </div>
         </div>
       </section>
@@ -314,15 +321,26 @@ export function ShippingContainerRentalContent() {
       </section>
 
       <section className="rounded-3xl bg-accent/10 p-8 text-center md:p-10">
-        <h3 className="mb-3 font-display text-2xl font-bold text-foreground md:text-3xl">Ready to Book Your Rental Container?</h3>
+        <h3 className="mb-3 font-display text-2xl font-bold text-foreground md:text-3xl">Ready to Rent a Container?</h3>
         <p className="mx-auto mb-6 max-w-3xl text-muted-foreground">
-          Book your first month online with secure payment and delivery coordination across India, or call us to plan fitted offices, labour accommodation, container cafés, or long-term rental agreements.
+          Call or WhatsApp us to arrange a rental with delivery coordination across India, or to plan fitted offices, labour accommodation, container cafés, or long-term rental agreements.
         </p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <BuyNowCTA productId={RENTAL_PRODUCT_ID} />
+          <Link
+            href="/contact"
+            aria-label="Request a Quote for the Shipping Container Rental"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3 font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Request a Quote
+          </Link>
           <a href="tel:+919731897976" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
             <Phone className="h-4 w-4" />
             Call Us Now
+          </a>
+          <a href="https://wa.me/919731897976" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp Us
           </a>
         </div>
       </section>
