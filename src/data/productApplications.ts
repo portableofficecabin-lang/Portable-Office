@@ -129,6 +129,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a cloud kitchen; this one is drawn from the copy's "Applications".
   "portable-cloud-kitchen": "Cloud kitchen and delivery-only food businesses, catering and tiffin services, central food preparation units, food franchises and corporate or industrial meal preparation",
+  // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a coffee shop; this one is drawn from the copy's "Applications".
+  "container-coffee-shop": "Independent and franchise coffee shops and takeaway coffee outlets at petrol stations, campuses, shopping complexes, hospitals, resorts and highway properties",
 };
 
 /** Application/use-case text for a product (slug override first), then its category, then a safe generic fallback. */
