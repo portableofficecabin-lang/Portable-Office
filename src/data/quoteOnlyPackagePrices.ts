@@ -291,9 +291,10 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
   },
   /*
    * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23), so no longer quote-only: the CCTV
-   * Monitoring Room (POC-CMR-2010) and Resort Reception (POC-RRC-2010) cabins. Their display-only base prices
-   * moved, unchanged, to productCommerce.ts basePrice (298000, 299000), the one figure the page, cart, checkout,
-   * Razorpay order, JSON-LD and feed now share. The entries are in git history should one return to enquiry-only.
+   * Monitoring Room (POC-CMR-2010) and Resort Reception (POC-RRC-2010) cabins, and since the owner's brief of
+   * 2026-12-24 the Electrical Control Room (POC-ECR-2010). Their display-only base prices moved, unchanged, to
+   * productCommerce.ts basePrice (298000, 299000, 297000), the one figure the page, cart, checkout, Razorpay
+   * order, JSON-LD and feed now share. The entries are in git history should one return to enquiry-only.
    */
   /*
    * Portable Mobile Repair Shop Cabin (id 71). Owner's page copy, 2026-12-19: one 10 × 10 ft fitted phone
@@ -313,6 +314,26 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers:
       "The base price covers the fitted cabin ex-works from our Bangalore yard, including the glass front, canopy, side window, entrance steps, accessory display, repair bench and storage. Tools, soldering equipment, POS machine and split AC are customer-supplied or quoted as options.",
     quotedSeparately: "Transport, lifting, placement and plinth work are quoted for your location.",
+  },
+  /*
+   * Portable Flower Shop, 10 × 10 ft (id 84). Owner's page copy, 2026-12-24: one 10 × 10 ft prefabricated flower
+   * shop with a toughened glass front and entrance, a fixed front canopy, a tiled wet floor
+   * with drainage, a stainless steel conditioning sink, a bucket-filling tap, a chiller bay and a bouquet and
+   * garland workstation, enquiry-only (the copy's order process starts with an enquiry and a quotation) and never
+   * fed. The copy gives the price as a table: the standard package price, GST at the site's one rate and the
+   * total including GST, so `gstBreakdown` shows the same breakdown in this box (the owner's copy asks for it, as
+   * the POC-SC-KRMG brief did). `label` is the copy's heading in its own words; `covers` is the copy's price
+   * basis and `quotedSeparately` its transport sentence (owner's words, 2026-12-24). The copy's "Included in the Price" and
+   * "Not Included in the Price" lists are on the page.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives the copy's total including GST exactly.
+   */
+  "POC-PFS-1010": {
+    label: "Standard package price",
+    basePrice: 195_000,
+    covers: "Price basis: Ex-works, standard configuration.",
+    quotedSeparately: "Transportation, unloading and positioning charges are confirmed separately according to your delivery PIN code.",
+    gstBreakdown: true,
   },
   /*
    * Portable Computer Lab (id 74). Owner's page copy, 2026-12-19: one 40 × 12 ft fitted computer lab with
@@ -446,25 +467,6 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     quotedSeparately: "Availability is confirmed in your written quotation.",
   },
   /*
-   * Electrical Control Room Cabin (id 64). Owner's page copy, 2026-12-19: one 20 × 10 ft panel-ready
-   * cabin for LT panels, MCCs and distribution boards, enquiry-only with "Request a Site Quote" and kept
-   * out of the Merchant feed. The copy's rule: use the GST-inclusive figure as the display price, keep the
-   * page enquiry-only and exclude it from the Merchant feed. `covers` and `quotedSeparately` are the first
-   * paragraph of the copy's "Delivery and site quotation", matched to the pictures (owner, 2026-12-19: no
-   * covered trench as standard). Only the GST-inclusive figure is published: the owner's tax breakdown and
-   * competitor benchmark stay internal, as the copy asks.
-   *
-   * Stored before GST in whole rupees; sellPrice() gives the owner's GST-inclusive figure exactly.
-   */
-  "POC-ECR-2010": {
-    label: "Base price",
-    basePrice: 297_000,
-    covers:
-      "The displayed base price covers the cabin, earthing studs, ventilation and listed fit-out ex-works from our Bangalore yard.",
-    quotedSeparately:
-      "Switchgear, field cabling, earth pits and the incoming supply are supplied by your electrical contractor. Transport, crane placement and plinth work are quoted separately.",
-  },
-  /*
    * Portable Glass Office Cabin (id 76). Owner's page copy, 2026-12-23: one 40 × 10 ft office with a
    * toughened glass front, a meeting room, a private office and a pantry, enquiry-only with "Request a Site
    * Quote" and excluded from the Merchant feed. The owner approved the price the same day ("Approve the
@@ -479,6 +481,57 @@ const QUOTE_ONLY_PACKAGE_PRICES: Readonly<Record<string, QuoteOnlyPackagePrice>>
     covers: "Ex-works price for the cabin as specified.",
     quotedSeparately:
       "Transport, unloading and placement are quoted for your delivery PIN code. Furniture, split AC units, blinds and the washroom option are priced separately.",
+  },
+  /*
+   * Portable Restaurant Cabin (id 78). Owner's page copy, 2026-12-24: one 40 × 12 ft restaurant with a
+   * dining room for 24 and a dedicated kitchen, enquiry-only with "Request a Quote" and excluded from the
+   * Merchant feed. The copy's own "Price" line and "Pricing" section give the GST-inclusive ex-works figure.
+   * `covers` and `quotedSeparately` are the copy's "Pricing" section, word for word. The one exception:
+   * the owner's later condition (PR #555, when approving the page) that transportation, unloading and
+   * placement charges are confirmed separately for the delivery PIN code AND the transportation route,
+   * so "transportation route" is added to `quotedSeparately`. Only the GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹9,26,300 including 18% GST exactly.
+   */
+  "POC-PRC-4012": {
+    label: "Ex-works price",
+    basePrice: 785_000,
+    covers:
+      "The standard package includes the cabin structure, dining furniture, kitchen counters, sinks, exhaust hood, service pass, internal electrical fittings and plumbing provisions as specified.",
+    quotedSeparately:
+      "Transportation, unloading, positioning and additional customisations are quoted separately according to the delivery PIN code, transportation route and project requirements.",
+  },
+  /*
+   * Portable Cloud Kitchen, 20 × 10 ft (id 79). Owner's page copy, 2026-12-24: one 20 × 10 ft cloud kitchen
+   * with a 10 ft cooking line, an 8 ft exhaust hood, preparation and washing areas and a rider dispatch
+   * hatch, enquiry-only with the copy's "Request a Quote" and never fed. The copy gives the price: ₹5,25,100
+   * inclusive of 18% GST, ex-works. `covers` names the ex-works standard model and `quotedSeparately` is the
+   * copy's "Pricing" sentence on transportation, word for word. Only the GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹5,25,100 including 18% GST exactly.
+   */
+  "POC-PCK-2010": {
+    label: "Ex-works price",
+    basePrice: 445_000,
+    covers: "Ex-works price for the standard 20 × 10 ft Portable Cloud Kitchen.",
+    quotedSeparately:
+      "Transportation, unloading, positioning and additional customisation charges will be quoted separately according to the delivery location and project requirements.",
+  },
+  /*
+   * Container Coffee Shop, 20 × 10 ft (id 77). Owner's page copy, 2026-12-24: one 20 × 10 ft coffee shop with a
+   * service counter, an espresso bench, a takeaway serving hatch and seating for up to eight, enquiry-only with
+   * the copy's "Request a Quote" and never fed. The copy gives the price: ₹4,22,440 inclusive of 18% GST,
+   * ex-works. `covers` names the ex-works standard model and `quotedSeparately` is the copy's "Pricing and
+   * Delivery" sentence, word for word. Only the GST-inclusive figure is published.
+   *
+   * Stored before GST in whole rupees; sellPrice() gives ₹4,22,440 including 18% GST exactly.
+   */
+  "POC-CCS-2010": {
+    label: "Ex-works price",
+    basePrice: 358_000,
+    covers: "Ex-works price for the standard 20 × 10 ft Container Coffee Shop.",
+    quotedSeparately:
+      "Transportation, unloading, positioning and any additional customisation will be quoted separately based on the delivery location and site requirements.",
   },
   /*
    * Rooftop Cafe Cabin, 40 × 10 ft (id 81). Owner's page copy, 2026-12-24: one 40 × 10 ft cafe in two

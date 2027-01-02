@@ -32,8 +32,12 @@ jobs:
         run: |
           bash -n deploy/deploy-portable-office.sh
           bash -n deploy/test/integration.sh
+          bash -n deploy/pull/portable-office-pull-deploy.sh
+          bash -n deploy/test/pull-deploy.sh
       - name: shellcheck
-        run: shellcheck --version && shellcheck -S warning deploy/deploy-portable-office.sh deploy/test/integration.sh
+        run: shellcheck --version && shellcheck -S warning deploy/deploy-portable-office.sh deploy/test/integration.sh deploy/pull/portable-office-pull-deploy.sh deploy/test/pull-deploy.sh
+      - name: pull-deploy tests
+        run: bash deploy/test/pull-deploy.sh
       - name: verify-release unit + local-server tests
         run: node --test scripts/deploy/verify-release.test.mjs
 
