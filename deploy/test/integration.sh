@@ -400,6 +400,46 @@ poll_start; deploy ok; poll_stop "S8 forward again"
 pass "S8: the explicit override deployed the rewound commit; restoring main moved forward again"
 bot_untouched "S8"
 
+# ── S8b: exactly the approved commit ───────────────────────────────────────────────────
+step "S8b deploy --commit: a newer main is not included; an unmerged commit is refused"
+BEFORE=$(live_build); RELEASES_BEFORE=$(ls "$APP_ROOT/releases")
+git -C "$WORK/src" checkout -q -b never-merged && git -C "$WORK/src" -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m "never merged"
+UNMERGED=$(git -C "$WORK/src" rev-parse HEAD); git -C "$WORK/src" push -q origin never-merged
+git -C "$WORK/src" checkout -q -
+deploy fail deploy --commit "$UNMERGED"
+grep -q "is not part of" "$WORK/last.log" || fail "S8b: the refusal did not name the reason"
+deploy fail deploy --commit main
+deploy fail deploy --commit "$LATEST" --allow-non-descendant
+[ "$(live_build)" = "$BEFORE" ] && [ "$(ls "$APP_ROOT/releases")" = "$RELEASES_BEFORE" ] || fail "S8b: something was built or switched although the deploy was refused"
+git -C "$WORK/src" -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m "merged after the approval"
+NEWER=$(git -C "$WORK/src" rev-parse HEAD); git -C "$WORK/src" push -q origin "$NEWER:main"
+poll_start; deploy ok deploy --commit "$LATEST"; poll_stop "S8b"
+[ "$(cat "$(readlink -f "$APP_ROOT/current")/REVISION")" = "$LATEST" ] || fail "S8b: not exactly the approved commit was deployed"
+pass "S8b: exactly the approved commit was deployed, without the newer main"
+bot_untouched "S8b"
+
+# ── S8c: nginx answers from both builds for a while after the reload ───────────────────
+# The next `systemctl reload nginx` first sends requests to both slots in turn, and only 5 s later to the new
+# one alone, as draining workers can. The deploy must wait that out, not switch back.
+step "S8c old and new build both answer after the switch → the deploy waits, no switch back"
+cat > /usr/local/sbin/systemctl <<'EOF_STUB'
+#!/usr/bin/env bash
+rm -f /usr/local/sbin/systemctl   # once only
+conf=/etc/nginx/conf.d/portable-office-upstream.conf
+final=$(cat "$conf")
+sed -i 's/^\( *\)server 127.*/\1server 127.0.0.1:3000;\n\1server 127.0.0.1:3010;/' "$conf"
+/usr/bin/systemctl reload nginx
+echo mixed > /tmp/dpo-s8c
+( sleep 5; printf '%s\n' "$final" > "$conf"; /usr/bin/systemctl reload nginx ) >/dev/null 2>&1 9>&- &
+EOF_STUB
+chmod +x /usr/local/sbin/systemctl; rm -f /tmp/dpo-s8c
+poll_start; deploy ok; poll_stop "S8c"
+[ -f /tmp/dpo-s8c ] || fail "S8c: the mixed phase never ran, so nothing was tested"
+if grep -q "switching back" "$WORK/last.log"; then fail "S8c: the deploy switched back"; fi
+[ "$(cat "$(readlink -f "$APP_ROOT/current")/REVISION")" = "$NEWER" ] || fail "S8c: the new commit is not live"
+pass "S8c: the mixed answers were waited out; the new build is live"
+bot_untouched "S8c"
+
 # ── S9: interruptions ──────────────────────────────────────────────────────────────────
 # a) the SSH connection drops mid-deploy: the caller stops reading the output and the script gets
 #    SIGHUP. The deploy must carry on to the end, with its full log on disk.

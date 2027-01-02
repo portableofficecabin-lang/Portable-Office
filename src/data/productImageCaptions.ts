@@ -723,6 +723,17 @@ export const productImageAltText: Record<string, string> = {
     "Portable cloud kitchen seen from above, with its corrugated metal roof, the exhaust duct and cowl at one end and the dispatch hatch canopy at the front",
   "portable-cloud-kitchen-back.webp":
     "Rear of the portable cloud kitchen: a plain light-grey corrugated steel wall, with the exhaust duct rising above the roof",
+  // Container Coffee Shop, 20 × 10 ft (id 77, POC-CCS-2010): the gallery, the front three-quarter view
+  // first, then the front and the back. No visible label or caption (owner rule, 2026-12-15), so they are not
+  // in CONCEPT_VIEW_IMAGES and have no CARD_IMAGE_DISCLOSURE entry. Each alt names only what its view shows,
+  // never a photograph. What the standard package leaves out of the views is said once, in the gallery note
+  // (productGalleryNotes), not in these alts.
+  "container-coffee-shop-front-corner.webp":
+    "20 × 10 ft container coffee shop with an olive-green corrugated exterior, wood-finish front cladding and a takeaway serving hatch under a lift-up canopy",
+  "container-coffee-shop-front.webp":
+    "Front of the container coffee shop, with the serving hatch and its external shelf between a glass window and the full-height glass entrance door",
+  "container-coffee-shop-back.webp":
+    "Rear of the container coffee shop: a plain olive-green corrugated steel wall",
   // Portable Mini Supermarket, 40 × 12 ft (id 82, POC-PMS-4012): the gallery, the front three-quarter view
   // first, then the front, the interior and the back. All four are AI-generated concept views, registered in
   // CONCEPT_VIEW_IMAGES (owner's final image policy, 2026-12-25), so each alt starts "Concept view of"; they
@@ -1144,6 +1155,12 @@ export const productGalleryNotes: Record<string, string> = {
   // label.
   "portable-cloud-kitchen":
     "The signage lettering, utensils, equipment and food packaging shown are not part of the standard package.",
+  // Container Coffee Shop (id 77): the views show an espresso machine and a grinder, which the copy lists under
+  // "Items Not Included", and bar stools, planters and the signage lettering, which the standard package does
+  // not include (its lettering is a listed exclusion too): one note of what-is-included facts, not an image
+  // label.
+  "container-coffee-shop":
+    "The espresso machine, grinder, bar stools, planters and signage lettering shown are not part of the standard package.",
   // Portable Mini Supermarket (id 82): the views show groceries, a billing computer and printer, a split AC
   // and the signage lettering, which the copy lists under "Items Not Included", and a wall fan, which the
   // standard package does not include; no view shows the stock room, its service door and windows, the
@@ -1275,6 +1292,8 @@ export const productGalleryFit: Record<string, "contain"> = {
   "portable-restaurant-cabin": "contain",
   // The owner's four views are 16:9 and 2:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-cloud-kitchen": "contain",
+  // The owner's three views are 3:2; "cover" would trim the cabin's ends in the 4:3 frame.
+  "container-coffee-shop": "contain",
   // The owner's four views are 16:9 and 3:1; "cover" would trim the cabin's ends in the 4:3 frame.
   "portable-mini-supermarket": "contain",
 };

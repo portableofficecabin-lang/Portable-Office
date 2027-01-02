@@ -298,6 +298,11 @@ export const productImages: Record<string, string | StaticImageData> = {
   "79": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
   "POC-PCK-2010": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
   "portable-cloud-kitchen": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
+  // Container Coffee Shop — the front three-quarter view (2026-12-24). Must stay identical to products.ts
+  // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "77": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
+  "POC-CCS-2010": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
+  "container-coffee-shop": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
   // Portable Mini Supermarket — the front three-quarter view (2026-12-24). Must stay identical to products.ts
   // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
   "82": "/images/products/portable-mini-supermarket/portable-mini-supermarket-front-corner.webp",
