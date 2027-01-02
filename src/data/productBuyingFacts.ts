@@ -30,3 +30,11 @@ export const INSTALLATION_NAME = INSTALLATION.label.toLowerCase();
 
 /** "7–10 working days" — dispatch after an online order. */
 export const DISPATCH_WINDOW_TEXT = `${DISPATCH_WORKING_DAYS.min}–${DISPATCH_WORKING_DAYS.max} working days`;
+
+/**
+ * The buying terms of a standard 20 × 10 ft cabin sold online, as one paragraph: dispatch, transport by PIN
+ * zone and who unloads (owner brief 2026-12-23: the site's existing PIN-zone freight for standard 20 × 10 ft
+ * cabins). Every fact is the one checkout, the Product JSON-LD and the Merchant feed use, and no ₹ figure is
+ * typed: the transport charge for a PIN code and the optional installation line are shown at checkout.
+ */
+export const ONLINE_CABIN_BUYING_TERMS = `Buy it online: the cabin is dispatched within ${DISPATCH_WINDOW_TEXT} of your order, plus transit to your PIN code. ${DELIVERY_SENTENCES} Unloading is not part of the transport charge: add the optional ${INSTALLATION_NAME} at checkout, which includes a crane or hydra for a standard single-unit placement, or arrange unloading at your site.`;

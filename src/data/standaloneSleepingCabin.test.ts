@@ -41,7 +41,11 @@ import { STANDALONE_SLEEPING_CABIN_FAQS } from "@/components/products/Standalone
  *   - changing the size updates the gallery, dimensions, furnishing package and price together, and the
  *     selected size goes with the enquiry;
  *   - images with alt text and no visible caption or label; the owner let us decide which images show
- *     which size, and asked for one interior per size, the shorter room with the smaller cabin.
+ *     which size, and asked for one interior per size, the shorter room with the smaller cabin;
+ *   - "Hide interior for 20×10" (2026-12-22): the 20 × 10 ft cabin shows its two exterior views only,
+ *     because its interior (four double bunks, four lockers, no table) is not the furnished package
+ *     (three bunks, six lockers, a folding table). Text, package and price are unchanged; the 30 × 10 ft
+ *     cabin keeps its own interior.
  * The owner's internal pricing comparison is not published anywhere.
  */
 
@@ -51,12 +55,13 @@ const SLUG = "standalone-sleeping-cabin";
 const AI_SOURCE = 'Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"';
 const NOTE = "Prices cover the furnished cabin. Transport and placement are quoted separately for your site.";
 
-/** The 20 × 10 ft cabin's views (live since #478): front corner, full side, bunk-and-locker interior. */
+/** The 20 × 10 ft cabin's views (live since #478): front corner and full side. No interior (owner, 2026-12-22). */
 const GALLERY_20X10 = [
   "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-front-corner.webp",
   "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-side.webp",
-  "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-interior.webp",
 ];
+/** The 20 × 10 ft interior, hidden on 2026-12-22: the file stays in public/ but no gallery shows it. */
+const HIDDEN_20X10_INTERIOR = "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-interior.webp";
 /** The 30 × 10 ft cabin's views (owner's drop of 2026-12-17): front, corner along the full side, interior. */
 const GALLERY_30X10 = [
   "/images/products/standalone-sleeping-cabin/standalone-sleeping-cabin-30x10-front.webp",
@@ -254,7 +259,7 @@ describe("Portable Worker Sleeping Cabin: the size selector", () => {
     expect(sizes.map((s) => s.id)).toEqual(priceOptions.options.map((o) => o.id));
   });
 
-  it("gives each size its own views, front first and its interior last, and never one image to both", () => {
+  it("gives each size its own views, front first, the 30 × 10 ft interior last, and never one image to both", () => {
     expect(Object.fromEntries(sizes.map((s) => [s.id, s.images]))).toEqual({
       "20x10": GALLERY_20X10,
       "30x10": GALLERY_30X10,
@@ -262,6 +267,24 @@ describe("Portable Worker Sleeping Cabin: the size selector", () => {
     expect([...SLEEPING_CABIN_30X10_IMAGES]).toEqual(GALLERY_30X10);
     const all = sizes.flatMap((s) => s.images);
     expect(new Set(all).size).toBe(all.length);
+  });
+
+  it("shows no interior for the 20 × 10 ft cabin, which does not match its furnished package (owner, 2026-12-22)", () => {
+    const small = sizes.find((s) => s.id === "20x10")!;
+    expect(small.images).toEqual(GALLERY_20X10);
+    expect(small.images.some((src) => /interior/i.test(src))).toBe(false);
+    // Nowhere else either: not the product gallery (also the og:image and JSON-LD images), not another size.
+    expect(product.images).not.toContain(HIDDEN_20X10_INTERIOR);
+    expect(sizes.flatMap((s) => s.images)).not.toContain(HIDDEN_20X10_INTERIOR);
+    // The file and its alt stay, so a matching view can replace it later; nothing was deleted.
+    expect(existsSync(join(process.cwd(), "public", HIDDEN_20X10_INTERIOR))).toBe(true);
+    expect(getImageAltText(HIDDEN_20X10_INTERIOR)).toMatch(/^Inside a sleeping cabin/);
+    // The package, sleeps and price the 20 × 10 ft card shows are unchanged.
+    expect({ sleeps: small.sleeps, furnishings: small.furnishings, price: small.price }).toEqual({
+      sleeps: "6 people",
+      furnishings: FURNISHINGS_20X10,
+      price: "₹1,99,420",
+    });
   });
 
   it("selects the 20 × 10 ft cabin on load, whose front corner is the gallery's first image, og:image and card image", () => {

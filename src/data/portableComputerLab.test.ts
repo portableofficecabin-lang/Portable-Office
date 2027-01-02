@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { getProductById, getProductDetailPath, products } from "./products";
@@ -52,18 +52,24 @@ const SKU = "POC-PCL-4012";
 const SLUG = "portable-computer-lab";
 const NAME = "Portable Computer Lab, 40 × 12 ft, 20 Workstations";
 
-/** The order the owner chose: front three-quarter, interior, front straight on, back. */
+/** The order the owner chose: front three-quarter (the cleaned -v2 copy since 2026-12-23), interior, front straight on, back. */
 const GALLERY = [
-  "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
-  "/images/products/portable-computer-lab/portable-computer-lab-interior.webp",
+  "/images/products/portable-computer-lab/portable-computer-lab-front-corner-v2.webp",
+  "/images/products/portable-computer-lab/portable-computer-lab-interior-v2.webp",
   "/images/products/portable-computer-lab/portable-computer-lab-front.webp",
   "/images/products/portable-computer-lab/portable-computer-lab-rear.webp",
 ];
 
-/** The owner's dropped files, byte for byte (cabin (2), (4), (1) and (3)). */
+/** The owner's dropped files, byte for byte (cabin (2), (1) and (3)), and in second place the owner's interior (4)
+ *  mirrored (2026-12-22): the exterior views put the door at the end of the window wall, hinged on the end-wall
+ *  side, and the interior showed that wall on the other side. The mirrored file was encoded once from the
+ *  owner's original at the same size (2172 × 724). The served copies keep their VP8 picture data and add only
+ *  the IPTC AI source type (src/test/webpAiSource.ts). In first place since 2026-12-23 is the cleaned front
+ *  three-quarter view, re-encoded once at the same size from the owner's original (2); the unedited file stays
+ *  in place, unreferenced. */
 const GALLERY_SHA256 = [
-  "bb9491711bbb15db493d68821fe0163a3a956be603a245d5f3175f10a0e097b5",
-  "92120595e4a6bb05182b06e0dd3250b29e05c07ab73701a9cd00bd85d8c7cd34",
+  "cd50b62c117f70f5c6510c386098b963e12b816da66b355a6171c33e6b4fd7aa",
+  "b8f1984183a6bc98a23f8ea535117fc2d0d55dd113d9657e55096961972f89a8",
   "e4f7879d9ff0702885753056028c8fe3608fd884b9f03d770570ef87debc19b5",
   "b2cddcefcda3466408ade04ddcd5706f67f59a5518f4e5eed5b60f5d84d3bc2c",
 ];
@@ -434,21 +440,45 @@ describe("Portable Computer Lab: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files exactly as the owner dropped them, with no embedded metadata", () => {
+  it("no longer shows the unmirrored interior, which stays on disk with the AI source type", () => {
+    const unmirrored = "/images/products/portable-computer-lab/portable-computer-lab-interior.webp";
+    expect(product.images).not.toContain(unmirrored);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", unmirrored)));
+    expect(served.droppedSha256).toBe("92120595e4a6bb05182b06e0dd3250b29e05c07ab73701a9cd00bd85d8c7cd34");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("no longer shows the unedited front three-quarter view, which stays on disk with the AI source type", () => {
+    const unedited = "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp";
+    expect(product.images).not.toContain(unedited);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(unedited);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", unedited)));
+    expect(served.droppedSha256).toBe("bb9491711bbb15db493d68821fe0163a3a956be603a245d5f3175f10a0e097b5");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the interior mirrored, the front three-quarter view as the cleaned copy), plus only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
       const buf = readFileSync(file);
-      expect({ src, sha256: createHash("sha256").update(buf).digest("hex") }).toEqual({ src, sha256: GALLERY_SHA256[i] });
       const bytes = buf.toString("latin1");
       expect({ src, webp: bytes.slice(0, 4) === "RIFF" && bytes.slice(8, 12) === "WEBP" }).toEqual({ src, webp: true });
-      expect({ src, sourceClaim: /DigitalSourceType|x:xmpmeta|c2pa/i.test(bytes) }).toEqual({ src, sourceClaim: false });
+      const served = describeServedWebp(buf);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256 }).toEqual({ src, dropped: GALLERY_SHA256[i] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     });
   });
 
   it("uses alts matched to the pictures, never calls a view a photo, and shows no label", () => {
     expect(GALLERY.map((src) => getImageAltText(src))).toEqual([
-      "40 × 12 ft portable computer lab with four sliding windows with grilles, a steel entrance door with steps and outdoor AC units on the end wall",
+      "40 × 12 ft portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
       "Two rows of workstation desks along the walls of the computer lab with a central aisle and a teacher’s desk at the far end",
       "Front of the portable computer lab with four sliding windows with grilles and a steel entrance door with steps",
       "Plain back wall of the 40 × 12 ft portable computer lab",

@@ -69,7 +69,7 @@ export const OFF_FEED_PRODUCT_PAGE_META: Readonly<Record<string, OffFeedProductP
   },
   "POC-DRDC-2010": {
     description:
-      "Insulated 20 × 10 ft driver rest cabin with a waiting room, a separate dispatch room and a covered outdoor bench, for warehouses, transport yards and depots.",
+      "Insulated 20 × 10 ft driver rest cabin with a steel bench, phone charging points and a dispatch counter in one room, for warehouses, transport yards and depots.",
   },
   "POC-SITC-3012": {
     // Portable Training Room Cabin (id 55): its introduction, the meta description until now, is 205 characters.

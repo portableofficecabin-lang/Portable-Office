@@ -66,8 +66,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // staffed tool room with an issue counter; this one is drawn from the copy.
   "tool-crib-issue-counter-container": "Tool rooms for factory maintenance teams and construction sites, for issuing, returning and securing tools",
   // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins, kiosks) would
-  // misdescribe a driver waiting and dispatch room; this one is drawn from the copy.
-  "driver-rest-dispatch-cabin": "Driver waiting and dispatch rooms for warehouses, transport yards, depots and freight terminals",
+  // misdescribe a driver waiting room with a dispatch counter; this one is drawn from the copy (matched to
+  // the views, 2026-12-22).
+  "driver-rest-dispatch-cabin": "Driver waiting rooms with a dispatch counter, for warehouses, transport yards, depots and freight terminals",
   // Owner's page copy (2026-12-18): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a laundry room; this one is drawn from the copy's "Suitable applications".
   "prefab-laundry-room-cabin": "Laundry and linen rooms for resorts, hostels, workforce accommodation sites and healthcare facilities",
@@ -89,6 +90,9 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a phone repair cabin; this one is drawn from the copy's "Where it fits".
   "portable-mobile-repair-shop-cabin": "First mobile phone repair outlets, service points beside electronics stores, and repair-and-accessories outlets at malls, markets, tech parks and bus stands",
+  // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a flower shop; this one is drawn from the copy's "Suitable Applications".
+  "portable-flower-shop": "Florists, bouquet makers and garland businesses, and flower counters at temple and hospital entrances, wedding and function halls, nurseries, residential townships and markets",
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a computer lab; this one is drawn from the copy's introduction.
   "portable-computer-lab": "Fitted computer labs with 20 workstations for schools, colleges and skill centres",
@@ -113,6 +117,18 @@ const productApplicationsBySlug: Record<string, string> = {
   // Owner's page copy (2026-12-19): the Portable Cabins line (site offices, security cabins, kiosks) would
   // misdescribe a panel room; this one is drawn from the copy's introduction.
   "electrical-control-room-cabin": "Electrical control rooms for LT panels, motor control centres (MCCs) and distribution boards",
+  // Owner's page copy (2026-12-23): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a glass office; this one is drawn from the copy's "Where it fits".
+  "portable-glass-office-cabin": "Client-facing offices at project locations, workspaces beside factories and warehouses, consultants’ offices and college or hospital administration",
+  // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a restaurant; this one is drawn from the copy's "Applications".
+  "portable-restaurant-cabin": "Highway restaurants and dhabas, family restaurants, resorts and farm stays, food franchise outlets and catering businesses",
+  // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a cloud kitchen; this one is drawn from the copy's "Applications".
+  "portable-cloud-kitchen": "Cloud kitchen and delivery-only food businesses, catering and tiffin services, central food preparation units, food franchises and corporate or industrial meal preparation",
+  // Owner's page copy (2026-12-24): the Portable Cabins line (site offices, security cabins, kiosks) would
+  // misdescribe a coffee shop; this one is drawn from the copy's "Applications".
+  "container-coffee-shop": "Independent and franchise coffee shops and takeaway coffee outlets at petrol stations, campuses, shopping complexes, hospitals, resorts and highway properties",
   // Owner's page copy (2026-12-17): the Portable Cabins line (site offices, security cabins…) would
   // misdescribe a training cabin; this one is drawn from the copy.
   "site-induction-training-cabin": "New-worker inductions, contractor briefings, toolbox talks and refresher training",

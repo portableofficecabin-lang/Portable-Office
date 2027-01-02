@@ -22,11 +22,11 @@ const BAKERY_OUTLET_PRICE = quoteOnlyPackagePrice("POC-BKO-2010", false);
 /** The Portable School Library's display-only base price (id 75, enquiry-only), for its meta description below. */
 const SCHOOL_LIBRARY_PRICE = quoteOnlyPackagePrice("POC-PSL-3012", false);
 
-/** The Portable CCTV Monitoring Room Cabin's display-only base price (id 68, enquiry-only), for its meta description below. */
-const CCTV_MONITORING_ROOM_PRICE = quoteOnlyPackagePrice("POC-CMR-2010", false);
-
 /** The Portable Mobile Repair Shop Cabin's display-only base price (id 71, enquiry-only), for its meta description below. */
 const MOBILE_REPAIR_SHOP_PRICE = quoteOnlyPackagePrice("POC-MRS-1010", false);
+
+/** The Portable Flower Shop's display-only standard package price (id 84, enquiry-only), for its meta description below. */
+const FLOWER_SHOP_PRICE = quoteOnlyPackagePrice("POC-PFS-1010", false);
 
 /** The Portable Computer Lab's display-only base price (id 74, enquiry-only), for its meta description below. */
 const COMPUTER_LAB_PRICE = quoteOnlyPackagePrice("POC-PCL-4012", false);
@@ -46,16 +46,24 @@ const SALON_CABIN_PRICE = quoteOnlyPackagePrice("POC-SLN-2010", false);
 /** The Portable Retail Showroom's display-only base price (id 65, enquiry-only), for its meta description below. */
 const RETAIL_SHOWROOM_PRICE = quoteOnlyPackagePrice("POC-PRS-3012", false);
 
-/**
- * The Resort Reception Cabin's display-only price (id 61), as its own meta description states it, read
- * from the one record the price box and the size table also read (quoteOnlyPackagePrices.ts), so the
- * three can never differ. The SKU is enquiry-only, so the "not purchasable" lookup always finds it.
+/*
+ * The CCTV Monitoring Room (68) and Resort Reception (61) cabins are sold online since the 20 × 10 ft Merchant
+ * batch (2026-12-23), and the Electrical Control Room (64) since the owner's brief of 2026-12-24, so their
+ * display-only price constants are gone: a purchasable page's meta description is built from the commerce record (productPageMeta.ts: price, delivery window and the buy-online line), and the
+ * `description` below is the Product JSON-LD description, which carries no price of its own (the Offer does).
  */
-const RESORT_RECEPTION_PRICE = quoteOnlyPackagePrice("POC-RRC-2010", false);
-const RESORT_RECEPTION_PRICE_SENTENCE = RESORT_RECEPTION_PRICE ? ` ${packagePriceInclGst(RESORT_RECEPTION_PRICE)} incl. GST.` : "";
 
-/** The Electrical Control Room Cabin's display-only base price (id 64, enquiry-only), for its meta description below. */
-const ELECTRICAL_CONTROL_ROOM_PRICE = quoteOnlyPackagePrice("POC-ECR-2010", false);
+/** The Portable Glass Office Cabin's display-only ex-works price (id 76, enquiry-only), for its meta description below. */
+const GLASS_OFFICE_CABIN_PRICE = quoteOnlyPackagePrice("POC-PGO-4010", false);
+
+/** The Portable Restaurant Cabin's display-only ex-works price (id 78, enquiry-only), for its meta description below. */
+const RESTAURANT_CABIN_PRICE = quoteOnlyPackagePrice("POC-PRC-4012", false);
+
+/** The Portable Cloud Kitchen's display-only ex-works price (id 79, enquiry-only), for its meta description below. */
+const PORTABLE_CLOUD_KITCHEN_PRICE = quoteOnlyPackagePrice("POC-PCK-2010", false);
+
+/** The Container Coffee Shop's display-only ex-works price (id 77, enquiry-only), for its meta description below. */
+const CONTAINER_COFFEE_SHOP_PRICE = quoteOnlyPackagePrice("POC-CCS-2010", false);
 
 // Unique, professionally written meta data for each product page
 // Aligned with Google SEO guidelines: titles < 60 chars, descriptions < 160 chars
@@ -497,8 +505,9 @@ const productSEOMap: Record<string, ProductSEOData> = {
     description: "A lockable steel tool room with five-tier shelving, two separately lockable mesh cages and a shuttered counter for issuing and returning tools. Designed for factory maintenance teams and construction sites.",
     keywords: "tool store container, site tool store, tool store container with issue counter, tool crib container, tool crib, tool crib with issue counter, tool room container, container tool room, lockable tool room, tool issue counter, tool store room for construction site, factory maintenance tool room, 20 x 8 ft tool room",
   },
-  /* Driver Rest Room Cabin for Warehouses (id 56) — enquiry-only (owner's page copy, 2026-12-17). `description` is
-   * the visible introduction in products.ts, word for word, as the meta and JSON-LD description. No other
+  /* Driver Rest Room Cabin for Warehouses (id 56) — enquiry-only (owner's page copy, 2026-12-17; layout text
+   * matched to the views, 2026-12-22). `description` is the visible introduction in products.ts, word for
+   * word, as the JSON-LD description. No other
    * product page targets "driver rest", "driver waiting room" or "dispatch cabin" (city pages only list
    * them among uses); the keywords leave "portable cabin", "security cabin" and "site office" to the
    * listings and city pages that own them (no keyword cannibalisation, owner rule 2026-11-05). `title`
@@ -507,7 +516,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "56": {
     title: "Driver Rest Room Cabin, 20 × 10 ft, with Dispatch Counter",
     h1: "Driver Rest Room Cabin for Warehouses",
-    description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.",
+    description: "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin is one room, with a steel bench and charging points for drivers and a dispatch counter for the clerk at the far end. It suits warehouses, transport yards, depots and freight terminals.",
     keywords: "driver rest room cabin, truck driver rest room cabin, driver rest room for warehouse, warehouse driver waiting room, driver rest cabin, driver rest room cabin, driver waiting room cabin, truck driver waiting room, dispatch cabin, dispatch office cabin for warehouse, transport yard dispatch cabin, driver lounge for logistics yard, 20 x 10 ft driver rest cabin",
   },
   /* Portable Courtyard House (id 60) — enquiry-only (owner's page copy, 2026-12-18). `title` and
@@ -659,10 +668,10 @@ const productSEOMap: Record<string, ProductSEOData> = {
       (SCHOOL_LIBRARY_PRICE ? ` ${packagePriceInclGst(SCHOOL_LIBRARY_PRICE)} incl. GST.` : ""),
     keywords: "portable school library, prefab library cabin, portable reading room, school library cabin, prefab school library, portable library 30 x 12 ft, modular library room, community library cabin",
   },
-  /* Portable CCTV Monitoring Room Cabin (id 68) — enquiry-only (owner's page copy, 2026-12-19). `title`,
-   * `h1` and `description` are the owner's meta title, H1 and meta description, word for word. Its price
-   * is read from the same record as the price box and the size table (quoteOnlyPackagePrices.ts), so they
-   * can never differ, and the SKU is never fed and has no JSON-LD Offer. `keywords` lead with the copy's
+  /* Portable CCTV Monitoring Room Cabin (id 68) — owner's page copy, 2026-12-19; sold online since the
+   * 20 × 10 ft Merchant batch (2026-12-23). `title`, `h1` and `description` are the owner's meta title, H1
+   * and meta description, word for word, less the price sentence: the page's meta description is now built
+   * from the commerce record (productPageMeta.ts) and the Offer carries the price. `keywords` lead with the copy's
    * three focus terms (portable CCTV monitoring room, CCTV monitoring cabin, camera monitoring room cabin);
    * each names a CCTV or camera room, and none uses the broad portable cabin, site office, container,
    * security cabin or control room terms other pages own (no keyword cannibalisation, owner rule
@@ -672,8 +681,7 @@ const productSEOMap: Record<string, ProductSEOData> = {
     title: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft, Two Seats",
     h1: "Portable CCTV Monitoring Room Cabin, 20 × 10 ft",
     description:
-      "20 × 10 ft portable CCTV monitoring room with a two-seat console, monitor mounts, a rack bay, UPS shelf and cable ducts." +
-      (CCTV_MONITORING_ROOM_PRICE ? ` ${packagePriceInclGst(CCTV_MONITORING_ROOM_PRICE)} incl. GST.` : ""),
+      "20 × 10 ft portable CCTV monitoring room with a two-seat console, monitor mounts, a rack bay, UPS shelf and cable ducts.",
     keywords: "portable cctv monitoring room, cctv monitoring cabin, camera monitoring room cabin, cctv monitoring room cabin, prefab cctv monitoring room, cctv monitoring room 20 x 10 ft, portable cctv room, cctv surveillance room cabin, camera surveillance room, cctv operator room",
   },
   /* Portable Mobile Repair Shop Cabin (id 71) — enquiry-only (owner's page copy, 2026-12-19). `title` and
@@ -692,6 +700,25 @@ const productSEOMap: Record<string, ProductSEOData> = {
       "10 × 10 ft portable phone repair shop with a glass front, accessory display, anti-static repair bench and lockable storage." +
       (MOBILE_REPAIR_SHOP_PRICE ? ` ${packagePriceInclGst(MOBILE_REPAIR_SHOP_PRICE)} incl. GST.` : ""),
     keywords: "portable mobile repair shop, mobile phone repair cabin, prefab electronics repair shop, phone repair cabin, mobile repair cabin, 10 x 10 ft phone repair cabin, mobile repair and accessories outlet, prefab phone repair outlet, modular phone repair unit, mobile repair service centre",
+  },
+  /* Portable Flower Shop, 10 × 10 ft (id 84) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word. The copy has no meta title or description, so `title` adds the copy's wet floor
+   * and chiller bay to the H1, within the 65 characters the site inventory allows, and `description` is drawn
+   * from the copy's overview and features; its price is read from the same record as the price box
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD Offer.
+   * `keywords` are the copy's "SEO Keywords", in order: every one names a flower shop or a florist, terms no
+   * other product page targets, and none uses a term another page owns (the shop cabin, kiosk and retail terms
+   * of the Portable Shop Cabin, the showroom, bakery, coffee shop, cafe, phone repair and franchise outlet
+   * pages, and the broad portable cabin terms; no keyword cannibalisation, owner rule 2026-11-05). `title` must
+   * stay byte-identical to productCommerce "84".feedTitle, which is what renders (no brand suffix). */
+  "84": {
+    title: "Portable Flower Shop – 10 × 10 ft | Wet Floor & Chiller Bay",
+    h1: "Portable Flower Shop – 10 × 10 ft",
+    description:
+      "10 × 10 ft portable flower shop with a glass front, front canopy, tiled wet floor, conditioning sink and chiller bay." +
+      (FLOWER_SHOP_PRICE ? ` ${packagePriceInclGst(FLOWER_SHOP_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "portable flower shop, florist cabin, prefab flower shop, portable florist unit, flower stall cabin, 10 x 10 ft flower shop, flower shop with chilled display, ready-made flower shop, roadside flower shop unit, flower shop setup price india, prefabricated flower shop manufacturer india",
   },
   /* Portable Computer Lab (id 74) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1` are the
    * owner's meta title and H1, and `description` the owner's meta description, within the 160 characters a
@@ -800,11 +827,13 @@ const productSEOMap: Record<string, ProductSEOData> = {
       " Request a site quote.",
     keywords: "portable retail showroom, glass-front showroom, prefab display showroom, portable showroom 30 x 12 ft, glass front showroom cabin, prefab retail showroom, roadside display showroom, modular showroom with stock room",
   },
-  /* Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61) — enquiry-only (owner's page copy,
-   * 2026-12-18). `title` and `h1` are the owner's meta title and heading; `title` must stay
-   * byte-identical to productCommerce "61".feedTitle, which is what renders (no brand suffix, 56
-   * characters). `description` is the owner's meta description (also the JSON-LD description), with the
-   * seat count matched to the pictures (owner, 2026-12-18) and the price read from the price record. The
+  /* Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61) — owner's page copy, 2026-12-18; sold
+   * online since the 20 × 10 ft Merchant batch (2026-12-23). `title` and `h1` are the owner's meta title and
+   * heading; `title` must stay byte-identical to productCommerce "61".feedTitle, which is what renders (no
+   * brand suffix, 56 characters). `description` is the owner's meta description (now the JSON-LD
+   * description only), with the seat count matched to the pictures (owner, 2026-12-18), less the price
+   * sentence and "Request a site quote.": the page's meta description is now built from the commerce record
+   * (productPageMeta.ts) and the Offer carries the price. The
    * keywords are the copy's search focus; every one names a reception or check-in cabin. No other product
    * page targets "reception cabin" or "check-in cabin" (city pages only list them among uses), and the
    * keywords leave "portable cabin", "studio", "1BHK", "cottage" and "courtyard" to the listings that own
@@ -814,15 +843,16 @@ const productSEOMap: Record<string, ProductSEOData> = {
   "61": {
     title: "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
     h1: "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter",
-    description: `20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.${RESORT_RECEPTION_PRICE_SENTENCE} Request a site quote.`,
+    description: "20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.",
     keywords: "resort reception cabin, check-in cabin, reception cabin with counter, campsite reception cabin, farm stay reception cabin, resort check-in cabin, reception cabin with check-in counter, guest check-in cabin, 20 x 10 ft reception cabin",
   },
-  /* Electrical Control Room Cabin (id 64) — enquiry-only (owner's page copy, 2026-12-19). `title` and `h1`
-   * are the owner's meta title and H1, word for word. `description` is the owner's meta description
-   * matched to the pictures (owner, 2026-12-19): no covered cable trench as standard, and louvred
-   * ventilation in place of exhaust ventilation. Its price is read from the same record as the price box
-   * and the size table (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed
-   * and has no JSON-LD Offer. `keywords` lead with the copy's three focus terms (electrical control room
+  /* Electrical Control Room Cabin (id 64) — owner's page copy, 2026-12-19; sold online one cabin per order
+   * since the owner's brief of 2026-12-24. `title` and `h1` are the owner's meta title and H1, word for word.
+   * `description` is the owner's meta description matched to the pictures (owner, 2026-12-19): no covered
+   * cable trench as standard, and louvred ventilation in place of exhaust ventilation, less the price
+   * sentence: the page's meta description is now built from the commerce record (productPageMeta.ts) and
+   * the Offer carries the price. Its last sentence is the owner's clarification (2026-12-24): the panels and
+   * split AC are not in the price. `keywords` lead with the copy's three focus terms (electrical control room
    * cabin, MCC panel room cabin, prefab switchgear room); each names an electrical, switchgear, MCC or
    * panel room, and none uses the broad portable cabin, site office, container or project control room
    * terms other pages own (no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
@@ -831,9 +861,81 @@ const productSEOMap: Record<string, ProductSEOData> = {
     title: "Electrical Control Room Cabin, 20 × 10 ft | Panel-Ready",
     h1: "Electrical Control Room Cabin, 20 × 10 ft",
     description:
-      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation." +
-      (ELECTRICAL_CONTROL_ROOM_PRICE ? ` ${packagePriceInclGst(ELECTRICAL_CONTROL_ROOM_PRICE)} incl. GST.` : ""),
+      "20 × 10 ft prefab electrical control room with double doors for panel entry, earthing studs and louvred ventilation. Panels and split AC are not included.",
     keywords: "electrical control room cabin, mcc panel room cabin, prefab switchgear room, prefab electrical control room, portable electrical control room, electrical control room 20 x 10 ft, lt panel room cabin, switchgear room cabin, electrical panel room cabin, prefab electrical panel room",
+  },
+  /* Portable Glass Office Cabin (id 76) — enquiry-only (owner's page copy, 2026-12-23). `title` and `h1`
+   * are the owner's meta title and H1, word for word. `description` is the owner's meta description
+   * matched to the pictures (owner, 2026-12-23: "Match the pictures"): a private office in place of the
+   * open workspace the views do not show. Its price is read from the same record as the price box
+   * (quoteOnlyPackagePrices.ts), so they can never differ, and the SKU is never fed and has no JSON-LD
+   * Offer. `keywords` are the copy's primary and supporting keywords, in order; each names a glass office,
+   * and none uses a term another page owns (container office, executive or VIP cabin, site office,
+   * showroom, glass office partition, marketing office, portable office cabin; no keyword cannibalisation,
+   * owner rule 2026-11-05). `title` must stay byte-identical to productCommerce "76".feedTitle, which is
+   * what renders (no brand suffix). */
+  "76": {
+    title: "Portable Glass Office Cabin, 40 × 10 ft | Toughened Glass Front",
+    h1: "Portable Glass Office Cabin, 40 × 10 ft",
+    description:
+      "40 × 10 ft portable glass office cabin with a toughened glass front, meeting room, private office and pantry." +
+      (GLASS_OFFICE_CABIN_PRICE ? ` ${packagePriceInclGst(GLASS_OFFICE_CABIN_PRICE)} incl. GST.` : "") +
+      " Request a site quote.",
+    keywords: "portable glass office cabin, glass office cabin, 40 ft glass office cabin, toughened glass office cabin, prefab glass office, glass front office cabin, portable office with glass wall, 40 x 10 ft glass office cabin",
+  },
+  /* Portable Restaurant Cabin (id 78) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the owner's
+   * H1, word for word. The copy gives no meta title or description, so both are drawn from the copy: the
+   * size, the kitchen and the 24 seats. The description's price is read from the same record as the price
+   * box (quoteOnlyPackagePrices.ts), so they can never differ; the SKU is never fed and has no JSON-LD
+   * Offer. Every keyword names a restaurant cabin or a portable restaurant; none uses a term another page
+   * owns: container restaurant, modular restaurant, container kitchen and cafe (Container Cafe and
+   * Restaurant, id 47), coffee shop (Container Coffee Shop, id 77), canteen, mess and dining hall
+   * (Portable Canteen Cabin for Workers, id 52), bakery (72) or shop (no keyword cannibalisation, owner
+   * rule 2026-11-05). `title` must stay byte-identical to productCommerce "78".feedTitle, which is what
+   * renders (no brand suffix). */
+  "78": {
+    title: "Portable Restaurant Cabin – 40 × 12 ft | Kitchen and 24 Seats",
+    h1: "Portable Restaurant Cabin – 40 × 12 ft",
+    description:
+      "A 40 × 12 ft portable restaurant cabin with a 12 × 12 ft kitchen, exhaust hood, six tables and 24 chairs, and panoramic glass windows." +
+      (RESTAURANT_CABIN_PRICE ? ` ${packagePriceInclGst(RESTAURANT_CABIN_PRICE)} incl. GST.` : ""),
+    keywords: "portable restaurant cabin, portable restaurant, restaurant cabin, prefab restaurant cabin, prefabricated restaurant, 40 x 12 ft restaurant cabin, 480 sq ft restaurant cabin, highway restaurant cabin, portable dhaba cabin",
+  },
+  /* Portable Cloud Kitchen, 20 × 10 ft (id 79) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word. The copy has no meta title, description or keywords, so these are drawn from
+   * the copy: the H1 with the exhaust hood and the rider hatch for the title, and the copy's own features for
+   * the description. Its price is read from the same record as the price box (quoteOnlyPackagePrices.ts), so
+   * they can never differ, and the SKU is never fed and has no JSON-LD Offer. Every keyword names a cloud
+   * kitchen, and none uses a term another page owns (the cafe, restaurant, container kitchen and coffee-kiosk
+   * terms of id 47, the shop and kiosk terms of id 48, the canteen and dining terms of id 52, bakery, coffee
+   * shop, portable cabin; no keyword cannibalisation, owner rule 2026-11-05). `title` must stay
+   * byte-identical to productCommerce "79".feedTitle, which is what renders (no brand suffix). */
+  "79": {
+    title: "Portable Cloud Kitchen – 20 × 10 ft | Exhaust Hood & Rider Hatch",
+    h1: "Portable Cloud Kitchen – 20 × 10 ft",
+    description:
+      "20 × 10 ft portable cloud kitchen with a 10 ft cooking line, 8 ft exhaust hood, stainless steel lining and rider hatch." +
+      (PORTABLE_CLOUD_KITCHEN_PRICE ? ` ${packagePriceInclGst(PORTABLE_CLOUD_KITCHEN_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "portable cloud kitchen, cloud kitchen cabin, prefab cloud kitchen, modular cloud kitchen, 20 x 10 ft cloud kitchen, cloud kitchen setup, ready-made cloud kitchen, cloud kitchen unit",
+  },
+  /* Container Coffee Shop, 20 × 10 ft (id 77) — enquiry-only (owner's page copy, 2026-12-24). `h1` is the
+   * owner's H1, word for word. The copy has no meta title, description or keywords, so these are drawn from
+   * the copy: the H1 with the takeaway hatch and the seating for the title, and the copy's own features for
+   * the description. Its price is read from the same record as the price box (quoteOnlyPackagePrices.ts), so
+   * they can never differ, and the SKU is never fed and has no JSON-LD Offer. Every keyword names a coffee
+   * shop, and none uses a term another page owns (the cafe, restaurant and coffee-kiosk terms of id 47, the
+   * shop-cabin and container-shop terms of id 48, retail, showroom, bakery, salon, portable cabin; no keyword
+   * cannibalisation, owner rule 2026-11-05). `title` must stay byte-identical to productCommerce
+   * "77".feedTitle, which is what renders (no brand suffix). */
+  "77": {
+    title: "Container Coffee Shop – 20 × 10 ft | Takeaway Hatch & Seating",
+    h1: "Container Coffee Shop – 20 × 10 ft",
+    description:
+      "20 × 10 ft container coffee shop with a service counter, espresso bench, takeaway hatch and seating for up to eight." +
+      (CONTAINER_COFFEE_SHOP_PRICE ? ` ${packagePriceInclGst(CONTAINER_COFFEE_SHOP_PRICE)} incl. GST.` : "") +
+      " Request a quote.",
+    keywords: "container coffee shop, coffee shop container, shipping container coffee shop, portable coffee shop, prefab coffee shop, 20 x 10 ft coffee shop, takeaway coffee shop, modular coffee shop",
   },
   /* Portable Training Room Cabin (id 55; it was "Site Induction & Training Cabin") — enquiry-only (owner's
    * page copy, 2026-12-17; keyword-led name, title and lead keyword approved by the owner the same day,

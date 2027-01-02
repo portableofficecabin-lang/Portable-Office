@@ -58,6 +58,7 @@ import { showsFeaturedBadge } from "@/data/pageOnlyFeaturedBadge";
 import { quoteOnlyPriceOptions } from "@/data/quoteOnlyPriceOptions";
 import { QuoteOnlyPriceOptionsTable } from "@/components/products/QuoteOnlyPriceOptionsTable";
 import { quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { relatedRailExclusionsFor } from "@/data/relatedRailExclusions";
 import { layoutChooserView, quoteOnlyLayoutPrices } from "@/data/quoteOnlyLayoutPrices";
 import { QuoteOnlyLayoutChooser } from "@/components/products/QuoteOnlyLayoutChooser";
 import { QuoteOnlyPackagePriceBox } from "@/components/products/QuoteOnlyPackagePriceBox";
@@ -76,6 +77,7 @@ import { ProductGuidesSection } from "@/components/products/ProductGuidesSection
 import { PortableCabinGuideLinks } from "@/components/products/PortableCabinGuideLinks";
 import { ProductContextLinks } from "@/components/products/ProductContextLinks";
 import { CATEGORY_LINKS } from "@/data/categoryLandings";
+import { pinnedRelatedProducts } from "@/data/merchantRelatedRails";
 import { PortaCabinContent } from "@/components/products/PortaCabinContent";
 import { MSPortableCabinContent } from "@/components/products/MSPortableCabinContent";
 import { SteelPortableCabinContent } from "@/components/products/SteelPortableCabinContent";
@@ -129,6 +131,7 @@ import { PortableBakeryOutletCabinContent } from "@/components/products/Portable
 import { PortableSchoolLibraryContent } from "@/components/products/PortableSchoolLibraryContent";
 import { PortableCctvMonitoringRoomCabinContent } from "@/components/products/PortableCctvMonitoringRoomCabinContent";
 import { PortableMobileRepairShopCabinContent } from "@/components/products/PortableMobileRepairShopCabinContent";
+import { PortableFlowerShopContent } from "@/components/products/PortableFlowerShopContent";
 import { PortableComputerLabContent } from "@/components/products/PortableComputerLabContent";
 import { PortableMaintenanceWorkshopContent } from "@/components/products/PortableMaintenanceWorkshopContent";
 import { PortableTicketCounterCabinContent } from "@/components/products/PortableTicketCounterCabinContent";
@@ -137,6 +140,10 @@ import { PortableSalonCabinContent } from "@/components/products/PortableSalonCa
 import { PortableRetailShowroomContent } from "@/components/products/PortableRetailShowroomContent";
 import { ResortReceptionCabinContent } from "@/components/products/ResortReceptionCabinContent";
 import { ElectricalControlRoomCabinContent } from "@/components/products/ElectricalControlRoomCabinContent";
+import { PortableGlassOfficeCabinContent } from "@/components/products/PortableGlassOfficeCabinContent";
+import { PortableRestaurantCabinContent } from "@/components/products/PortableRestaurantCabinContent";
+import { PortableCloudKitchenContent } from "@/components/products/PortableCloudKitchenContent";
+import { ContainerCoffeeShopContent } from "@/components/products/ContainerCoffeeShopContent";
 import { SiteInductionTrainingCabinContent } from "@/components/products/SiteInductionTrainingCabinContent";
 import { ProductBuyerGuide } from "@/components/products/ProductBuyerGuide";
 import { SiteOfficeOwnSection } from "@/components/products/SiteOfficeOwnSection";
@@ -172,17 +179,21 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
     return Array.from(new Set(list));
   })();
 
+  /** Products kept off this page's related rail (src/data/relatedRailExclusions.ts, owner 2026-12-23);
+   *  none for most pages. Dropping them from the rotated list leaves the rail it would have without them. */
+  const railExclusions = relatedRailExclusionsFor(product.id);
   /* RELATED PRODUCTS — the three products that FOLLOW this one in its category, wrapping round.
    * The old rule was "the first three products of the category", so every page in a category
    * showed the same trio, and the products at the top of the list were never linked from the ones
    * below them. Rotating from the current product's own position gives each product a different,
    * deterministic set of neighbours and links every product in the category at least once. The
-   * order is the merged catalogue order, so an admin re-sort is honoured. */
-  const relatedProducts = (() => {
+   * order is the merged catalogue order, so an admin re-sort is honoured. The new Merchant pages keep
+   * their pinned rows instead (merchantRelatedRails.ts), so a later listing cannot move them. */
+  const relatedProducts = pinnedRelatedProducts(product.id, allProducts) ?? (() => {
     const siblings = allProducts.filter((p) => p.categorySlug === product.categorySlug);
     const index = siblings.findIndex((p) => p.id === product.id);
     const rotated = index >= 0 ? [...siblings.slice(index + 1), ...siblings.slice(0, index)] : siblings;
-    return rotated.filter((p) => p.id !== product.id).slice(0, 3);
+    return rotated.filter((p) => p.id !== product.id && !railExclusions.includes(p.id)).slice(0, 3);
   })();
   /* A category with fewer than three other products left the rail short — the toilet block, the
    * only product in its category, had no related links at all. The gap is filled from the
@@ -193,7 +204,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
       ? []
       : (CATEGORY_LINKS[product.categorySlug]?.crossSellProductIds ?? [])
           .map((id) => allProducts.find((p) => p.id === id))
-          .filter((p): p is Product => !!p && p.id !== product.id && !relatedProducts.some((r) => r.id === p.id))
+          .filter(
+            (p): p is Product =>
+              !!p && p.id !== product.id && !railExclusions.includes(p.id) && !relatedProducts.some((r) => r.id === p.id),
+          )
           .slice(0, 3 - relatedProducts.length);
   const relatedRail = [...relatedProducts, ...crossSellProducts];
   /** Thumbnail for a related card — same order as the gallery: the product's first real image,
@@ -1026,7 +1040,10 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
             </section>
           )}
 
-          {/* Specifications */}
+          {/* Specifications. Below sm (640 px) the cells use 12 px side padding, and a value word too long for its
+              cell may break, so a long label or value never makes the table wider than its overflow-hidden card
+              (at 320 px the 24 px padding pushed long words past the card and cut them off). From sm up the cells
+              keep px-6 and normal wrapping, exactly as before. Wording and data are unchanged. */}
           <div className="mt-16">
             <h2 className="font-display text-2xl font-bold text-foreground mb-6">Specifications</h2>
             <div className="bg-card rounded-xl shadow-card overflow-hidden">
@@ -1034,8 +1051,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
                 <tbody>
                   {(product.specifications || []).map((spec, index) => (
                     <tr key={spec.label} className={index % 2 === 0 ? "bg-muted/30" : "bg-card"}>
-                      <td className="px-6 py-4 font-medium text-foreground w-1/3">{spec.label}</td>
-                      <td className="px-6 py-4 text-muted-foreground">{spec.value}</td>
+                      <td className="px-3 sm:px-6 py-4 font-medium text-foreground w-1/3">{spec.label}</td>
+                      <td className="px-3 sm:px-6 py-4 text-muted-foreground max-sm:[overflow-wrap:anywhere]">{spec.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1124,6 +1141,8 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "portable-cctv-monitoring-room-cabin" && <div className="mt-16"><PortableCctvMonitoringRoomCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "portable-mobile-repair-shop-cabin" && <div className="mt-16"><PortableMobileRepairShopCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only). Its price table and GST answer read the price-box record. */}
+          {slug === "portable-flower-shop" && <div className="mt-16"><PortableFlowerShopContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "portable-computer-lab" && <div className="mt-16"><PortableComputerLabContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
@@ -1140,6 +1159,14 @@ export function ProductDetailServer({ product, reviews, reviewSummary, allProduc
           {slug === "resort-reception-cabin" && <div className="mt-16"><ResortReceptionCabinContent /></div>}
           {/* Owner's page copy, 2026-12-19 (enquiry-only; its base price is also in the price box above). */}
           {slug === "electrical-control-room-cabin" && <div className="mt-16"><ElectricalControlRoomCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-23 (enquiry-only; its ex-works price is also in the price box above). */}
+          {slug === "portable-glass-office-cabin" && <div className="mt-16"><PortableGlassOfficeCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only; its ex-works price is also in the price box above). */}
+          {slug === "portable-restaurant-cabin" && <div className="mt-16"><PortableRestaurantCabinContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only). Its "Pricing" sentence reads the price-box record. */}
+          {slug === "portable-cloud-kitchen" && <div className="mt-16"><PortableCloudKitchenContent /></div>}
+          {/* Owner's page copy, 2026-12-24 (enquiry-only). Its "Pricing and Delivery" sentence reads the price-box record. */}
+          {slug === "container-coffee-shop" && <div className="mt-16"><ContainerCoffeeShopContent /></div>}
           {/* Owner's page copy, 2026-12-17 (enquiry-only; its ex-works base price is also in the price box above). */}
           {slug === "site-induction-training-cabin" && <div className="mt-16"><SiteInductionTrainingCabinContent /></div>}
           {/* marketing-office + prefab-marketing-office carry their own full narrative above —

@@ -51,18 +51,19 @@ const SKU = "POC-TCC-1008";
 const SLUG = "portable-ticket-counter-cabin";
 const NAME = "Portable Ticket Counter Cabin, 10 × 8 ft";
 
-/** The order the owner chose: front corner, interior, front, back. */
+/** The order the owner chose: front corner (the cleaned -v2 copy since 2026-12-23), interior, front, back. */
 const GALLERY = [
-  "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
+  "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner-v2.webp",
   "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-interior.webp",
   "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front.webp",
   "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-back.webp",
 ];
 
-/** SHA-256 of the owner's dropped files (cabin (2), (4), (3), (1)). The served copies keep their VP8 picture data byte for
- *  byte and add only the IPTC AI source type (src/test/webpAiSource.ts). */
+/** SHA-256 of the simple WebP rebuilt from each served file's VP8 data (src/test/webpAiSource.ts): the owner's dropped
+ *  files (4), (3) and (1), byte for byte, and in first place the cleaned front corner (2026-12-23), re-encoded once at
+ *  the same size from the owner's original (2). Every served file adds only the IPTC AI source type. */
 const GALLERY_SHA256 = [
-  "703ad537b0dab4f58937eaa7c7aac9955a370000068876bee3e6ad94dec19946",
+  "330ae4f6c046ae0a7f913eccfce240ce6c56997f9c9fb310ea786347a45ce4b6",
   "6e30e4e8bf3978fd6dc935c08123b1a794291c323f4fbb3c43868acbff046e1c",
   "6f655f7e1debd82580c65ee1ac4b5a7629209f13f4a9d5bae69f1966d4ebc57b",
   "5928f18e2cf5bd28bda09e7c8f70137d2aa293d594554a46471586513752a1b6",
@@ -366,7 +367,16 @@ describe("Portable Ticket Counter Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    const unedited = "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp";
+    expect(product.images).not.toContain(unedited);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(unedited);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", unedited)));
+    expect(served.droppedSha256).toBe("703ad537b0dab4f58937eaa7c7aac9955a370000068876bee3e6ad94dec19946");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the front corner as the cleaned copy), plus only the IPTC AI source type Google Merchant Center requires", () => {
     GALLERY.forEach((src, i) => {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });

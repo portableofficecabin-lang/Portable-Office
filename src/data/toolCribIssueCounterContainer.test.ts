@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { AI_DIGITAL_SOURCE_TYPE, describeServedWebp } from "../test/webpAiSource";
 
 import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { categories, getProductById, getProductDetailPath, products } from "./products";
@@ -339,13 +340,31 @@ describe("Tool Store Container with Issue Counter: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the files as the owner dropped them, with no source claimed either way", () => {
+  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+    // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
+    // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
+    const DROPPED_SHA256: Record<string, string> = {
+      "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-back.webp": "a1b45c85e40f8efd4d99dbaaa5f82a00a13f10a7f4085e401fe86cd2555e4fc4",
+      "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-front.webp": "4be8e30c394038ac6e6b5fcf7eca1a612e3c46cb67f2245b450676ca5382be5a",
+      "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-roof.webp": "967267b6eebee5abf9a1a4616ca927bd00483fb2991041464eb4d8a8840671b5",
+      "/images/products/tool-crib-issue-counter-container/tool-crib-issue-counter-container-three-quarter.webp": "fae42c98cfa89f60a9c8a55b8838cea0b71b96de652408a644fed2883c17d16c",
+    };
+    expect(Object.keys(DROPPED_SHA256).sort()).toEqual([...GALLERY].sort());
     for (const src of GALLERY) {
       const file = join(process.cwd(), "public", src);
       expect({ src, exists: existsSync(file) }).toEqual({ src, exists: true });
-      const bytes = readFileSync(file).toString("latin1");
+      const buf = readFileSync(file);
+      const bytes = buf.toString("latin1");
       expect({ src, webp: bytes.slice(0, 4) === "RIFF" && bytes.slice(8, 12) === "WEBP" }).toEqual({ src, webp: true });
-      expect({ src, sourceClaim: /DigitalSourceType|x:xmpmeta|c2pa/i.test(bytes) }).toEqual({ src, sourceClaim: false });
+      const served = describeServedWebp(buf);
+      expect({ src, chunks: served.chunkIds }).toEqual({ src, chunks: ["VP8X", "VP8", "XMP"] });
+      expect({ src, dropped: served.droppedSha256 }).toEqual({ src, dropped: DROPPED_SHA256[src] });
+      expect({ src, flags: served.vp8xFlags }).toEqual({ src, flags: 0x04 });
+      expect({ src, aiSource: served.xmp.includes(AI_DIGITAL_SOURCE_TYPE) }).toEqual({ src, aiSource: true });
+      expect({ src, otherClaim: /c2pa|CreatorTool|CreateDate|ChatGPT|OpenAI|photo|concept|reference|label/i.test(served.xmp) }).toEqual({
+        src,
+        otherClaim: false,
+      });
     }
   });
 

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import {
   MAX_COMPARE,
   CONFIRM_CONFIGURATION,
+  MODEL_CARD_ALTS,
   RANGE_GROUPS,
   UNCONFIRMED_CONSTRUCTION,
   UNCONFIRMED_SIZE,
@@ -216,14 +217,24 @@ describe("/products/portable-cabin range cards (owner brief, 2026-12-03)", () =>
       expect({ id, card: imageFileBasename(m.image) }).toEqual({ id, card: file });
     }
     for (const id of Object.keys(UNBADGED_MODEL_IMAGES)) expect(id in VERIFIED_MODEL_PHOTOS).toBe(false);
+    for (const [id, [file, alt]] of Object.entries(MODEL_CARD_ALTS)) {
+      const m = models.find((x) => x.id === id)!;
+      // A stale entry (the card image changed) would describe a different picture.
+      expect({ id, card: imageFileBasename(m.image), alt: m.imageAlt }).toEqual({ id, card: file, alt });
+    }
     for (const m of models) {
       const verified = m.id in VERIFIED_MODEL_PHOTOS;
       const unbadged = m.id in UNBADGED_MODEL_IMAGES;
+      const ownAlt = m.id in MODEL_CARD_ALTS;
       expect({ sku: m.sku, label: m.imageLabel }).toEqual({
         sku: m.sku,
         label: verified || unbadged ? undefined : getImageSourceLabel(m.image),
       });
-      if (unbadged) {
+      if (ownAlt) {
+        // An alt written for this model (MODEL_CARD_ALTS): it names the model and claims nothing about the picture.
+        expect(m.imageAlt.startsWith(`${m.name}: `)).toBe(true);
+        expect(m.imageAlt).not.toMatch(/Concept view|Reference image|Photograph|Illustrative/);
+      } else if (unbadged) {
         // No badge, and the alt claims nothing either: it names the model, never "Photograph of".
         expect(m.imageAlt.startsWith(m.name)).toBe(true);
         expect(m.imageAlt).not.toMatch(/Concept view|Reference image|Photograph|Illustrative/);

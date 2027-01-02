@@ -1,18 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowRight, Eye, MessageCircle, Phone, ShoppingCart, Zap } from "lucide-react";
+import { ArrowRight, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Product, getProductDetailPath } from "@/data/products";
 import { getBestProductImage } from "@/data/productImages";
 import { getCommerce, hasGenuineSalePrice, isPurchasable, offerProductIdFor, priceUnitSuffix } from "@/data/productCommerce";
 import { formatINR, sellPrice } from "@/lib/pricing/gst";
 import { OptimizedImage } from "@/components/OptimizedImage";
-import { useCart } from "@/contexts/CartContext";
-import { COMPANY } from "@/lib/company";
+import { ProductCardButtons, ProductCardHoverAddToCart } from "@/components/products/ProductCardActions";
 import { getCardImageDisclosure, visibleImageLabel } from "@/data/productImageDisclosure";
-import { ENQUIRY_CARD_PRICE_NOTE, enquiryCardPrice } from "@/data/enquiryCardPrices";
+import { enquiryCardPrice, enquiryCardPriceNote } from "@/data/enquiryCardPrices";
 import { AVAILABILITY_PILL_LABEL } from "@/data/quoteOnlyAvailabilityPill";
 import { isMerchantCard } from "@/data/merchantLiveOffers";
 
@@ -31,8 +29,6 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, priority = false, prefetch = false }: ProductCardProps) {
-  const { addToCart } = useCart();
-  const router = useRouter();
   const productImage = getBestProductImage(product.id, product.categorySlug, product.images?.[0], product.sku);
   // Accurate alt text and, for an image that is not a photograph of the unit, a visible "Reference
   // image" or "Concept view" badge (productImageDisclosure.ts).
@@ -43,7 +39,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
   // Same commerce catalog, same isPurchasable() gate as the product page and the JSON-LD, so
   // the card price is the identical GST-inclusive integer the product page shows. Quote-only
   // SKUs show no cart CTA, and no price unless the owner approved showing their display price
-  // on the card (enquiryCardPrices.ts: the four enquiry-only Prefab Homes).
+  // on the card (enquiryCardPrices.ts: four enquiry-only Prefab Homes and the used As-Is container).
   // offerId is product.id for every product except a location page that sells another
   // product's offer (offerProductIdFor): its card shows and adds that product, at its price.
   const offerId = offerProductIdFor(product.id);
@@ -129,12 +125,8 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
               View Details
             </Link>
           </Button>
-          {purchasable && (
-            <Button size="sm" variant="accent" className="shadow-lg" onClick={() => addToCart(offerId)}>
-              <ShoppingCart className="mr-2 h-4 w-4" />
-              Add to Cart
-            </Button>
-          )}
+          {/* Add to Cart for a purchasable product (ProductCardActions.tsx, shared with the homepage card). */}
+          <ProductCardHoverAddToCart productId={product.id} />
         </div>
       </div>
 
@@ -178,7 +170,7 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
               <div className="font-display font-bold text-xl bg-gradient-to-r from-accent to-amber-light bg-clip-text text-transparent">
                 {enquiryPrice}
               </div>
-              <span className="text-xs text-muted-foreground">{ENQUIRY_CARD_PRICE_NOTE}</span>
+              <span className="text-xs text-muted-foreground">{enquiryCardPriceNote(product.id)}</span>
             </div>
           ) : (
             <span className="text-muted-foreground text-sm font-medium">Contact us for pricing</span>
@@ -194,53 +186,9 @@ export function ProductCard({ product, priority = false, prefetch = false }: Pro
 
         {/* Purchasable → buying is the primary path (fixed price, payable in full):
             Buy Now adds the item and goes to the cart; Add to Cart stays on the page.
-            Quote-only → talk to us directly on WhatsApp or by phone (owner-chosen CTA). */}
-        {purchasable ? (
-          <div className="grid grid-cols-2 gap-3 mt-5">
-            <Button
-              variant="accent"
-              onClick={async () => {
-                await addToCart(offerId);
-                router.push("/cart");
-              }}
-              aria-label={`Buy ${product.name} now`}
-            >
-              <Zap className="mr-2 h-4 w-4" />
-              Buy Now
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => addToCart(offerId)}
-              aria-label={`Add ${product.name} to cart`}
-            >
-              <ShoppingCart className="mr-2 h-4 w-4" />
-              Add to Cart
-            </Button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 gap-3 mt-5">
-            <Button variant="accent" asChild>
-              <a
-                href={`${COMPANY.whatsapp.url}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`WhatsApp us about ${product.name}`}
-              >
-                <MessageCircle className="mr-2 h-4 w-4" />
-                WhatsApp
-              </a>
-            </Button>
-            <Button variant="outline" asChild>
-              <a
-                href={`tel:${COMPANY.phones[0].e164}`}
-                aria-label={`Call us about ${product.name}`}
-              >
-                <Phone className="mr-2 h-4 w-4" />
-                Call Us
-              </a>
-            </Button>
-          </div>
-        )}
+            Quote-only → talk to us directly on WhatsApp or by phone (owner-chosen CTA).
+            The buttons live in ProductCardActions.tsx, shared with the homepage card. */}
+        <ProductCardButtons productId={product.id} productName={product.name} />
       </div>
     </div>
   );

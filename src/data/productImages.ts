@@ -172,9 +172,10 @@ export const productImages: Record<string, string | StaticImageData> = {
   // Prefab Laundry Room Cabin — the front corner, the copy's main exterior view (2026-12-18). Must stay
   // identical to products.ts images[0] so the card, the product page and the OG image all show the same
   // primary view. Never fed.
-  "62": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
-  "POC-PLR-2010": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
-  "prefab-laundry-room-cabin": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "62": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp",
+  "POC-PLR-2010": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp",
+  "prefab-laundry-room-cabin": "/images/products/prefab-laundry-room-cabin/prefab-laundry-room-cabin-three-quarter-v2.webp",
   // Prefab Farm Stay Cottage — the front-corner view (owner, 2026-12-17: "All 4: order 2, 1, 3, 4"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.
@@ -184,21 +185,23 @@ export const productImages: Record<string, string | StaticImageData> = {
   // Weighbridge Operator Cabin — the front-corner view beside the weighbridge (owner, 2026-12-19: "All 5:
   // order 2, 1, 3, 4, 5"). Must stay identical to products.ts images[0] so the card, the product page and
   // the OG image all show the same primary view. Never fed.
-  "63": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
-  "POC-WOC-1008": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
-  "weighbridge-operator-cabin": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "63": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp",
+  "POC-WOC-1008": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp",
+  "weighbridge-operator-cabin": "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp",
   // Prefabricated Classroom — the front-corner view with the door and the rear end wall (owner, 2026-12-19:
   // "All 4: order 2, 3, 4, 1"). Must stay identical to products.ts images[0] so the card, the product page
   // and the OG image all show the same primary view. Never fed.
   "73": "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
   "POC-PCR-3020": "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
   "prefabricated-classroom": "/images/products/prefabricated-classroom/prefabricated-classroom-front-corner.webp",
-  // Portable Bakery Outlet Cabin — the front corner (owner, 2026-12-19: "All 4: order 2, 1, 3, 4"). Must
-  // stay identical to products.ts images[0] so the card, the product page and the OG image all show the same
-  // primary view. Never fed.
-  "72": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
-  "POC-BKO-2010": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
-  "portable-bakery-outlet-cabin": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner.webp",
+  // Portable Bakery Outlet Cabin — the front corner (owner, 2026-12-19: "All 4: order 2, 1, 3, 4"), as the
+  // cleaned -v2 view since 2026-12-22 (owner's choice, version B; see products.ts). Must stay identical to
+  // products.ts images[0] so the card, the product page and the OG image all show the same primary view.
+  // Never fed.
+  "72": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner-v2.webp",
+  "POC-BKO-2010": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner-v2.webp",
+  "portable-bakery-outlet-cabin": "/images/products/portable-bakery-outlet-cabin/portable-bakery-outlet-cabin-front-corner-v2.webp",
   // Portable School Library — the front-corner view (owner, 2026-12-19: "All 4: order 2, 4, 3, 1"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the same
   // primary view. Never fed.
@@ -208,21 +211,29 @@ export const productImages: Record<string, string | StaticImageData> = {
   // Portable CCTV Monitoring Room Cabin — the front three-quarter view, first in the owner's chosen order
   // (2026-12-19: "All 4: order 2, 3, 4, 1"). Must stay identical to products.ts images[0] so the card, the
   // product page and the OG image all show the same primary view. Never fed.
-  "68": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
-  "POC-CMR-2010": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
-  "portable-cctv-monitoring-room-cabin": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter.webp",
+  // Main image as the cleaned -v2 view since 2026-12-22 (see products.ts); the unedited file stays on disk.
+  "68": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter-v2.webp",
+  "POC-CMR-2010": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter-v2.webp",
+  "portable-cctv-monitoring-room-cabin": "/images/products/portable-cctv-monitoring-room-cabin/portable-cctv-monitoring-room-cabin-three-quarter-v2.webp",
   // Portable Mobile Repair Shop Cabin — the front corner (owner, 2026-12-19: "All 4: order 2, 4, 3, 1").
   // Must stay identical to products.ts images[0] so the card, the product page and the OG image all show
   // the same primary view. Never fed.
-  "71": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner.webp",
-  "POC-MRS-1010": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner.webp",
-  "portable-mobile-repair-shop-cabin": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner.webp",
-  // Portable Computer Lab — the front three-quarter view with the AC end wall (owner, 2026-12-19: "All 4:
+  // Main image as the cleaned -v2 view since 2026-12-22 (see products.ts); the unedited file stays on disk.
+  "71": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
+  "POC-MRS-1010": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
+  "portable-mobile-repair-shop-cabin": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
+  // Portable Flower Shop — the perspective (front three-quarter) view (2026-12-24). Must stay identical to
+  // products.ts images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "84": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+  "POC-PFS-1010": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+  "portable-flower-shop": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+  // Portable Computer Lab — the front three-quarter view with the end wall (owner, 2026-12-19: "All 4:
   // order 2, 4, 1, 3"). Must stay identical to products.ts images[0] so the card, the product page and the
   // OG image all show the same primary view. Never fed.
-  "74": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
-  "POC-PCL-4012": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
-  "portable-computer-lab": "/images/products/portable-computer-lab/portable-computer-lab-front-corner.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "74": "/images/products/portable-computer-lab/portable-computer-lab-front-corner-v2.webp",
+  "POC-PCL-4012": "/images/products/portable-computer-lab/portable-computer-lab-front-corner-v2.webp",
+  "portable-computer-lab": "/images/products/portable-computer-lab/portable-computer-lab-front-corner-v2.webp",
   // Portable Maintenance Workshop — the front three-quarter view with the double doors open (owner,
   // 2026-12-19: "All 4: order 2, 4, 3, 1"). Must stay identical to products.ts images[0] so the card, the
   // product page and the OG image all show the same primary view. Never fed.
@@ -232,21 +243,24 @@ export const productImages: Record<string, string | StaticImageData> = {
   // Portable Ticket Counter Cabin — the front-corner view with the service window (owner, 2026-12-19: "All 4:
   // order 2, 4, 3, 1"). Must stay identical to products.ts images[0] so the card, the product page and the
   // OG image all show the same primary view. Never fed.
-  "70": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
-  "POC-TCC-1008": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
-  "portable-ticket-counter-cabin": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "70": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner-v2.webp",
+  "POC-TCC-1008": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner-v2.webp",
+  "portable-ticket-counter-cabin": "/images/products/portable-ticket-counter-cabin/portable-ticket-counter-cabin-front-corner-v2.webp",
   // Portable First Aid Room Cabin — the front corner (owner, 2026-12-19: "All 4: order 2, 3, 4, 1"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.
-  "67": "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp",
-  "POC-FAR-2010": "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp",
-  "portable-first-aid-room-cabin": "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "67": "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner-v2.webp",
+  "POC-FAR-2010": "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner-v2.webp",
+  "portable-first-aid-room-cabin": "/images/products/portable-first-aid-room-cabin/portable-first-aid-room-cabin-front-corner-v2.webp",
   // Portable Salon Cabin — the front corner (owner, 2026-12-19: "All 4: order 2, 3, 4, 1"). Must stay
   // identical to products.ts images[0] so the card, the product page and the OG image all show the same
   // primary view. Never fed.
-  "66": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
-  "POC-SLN-2010": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
-  "portable-salon-cabin": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner.webp",
+  // Main image as the cleaned -v2 view since 2026-12-22 (see products.ts); the unedited file stays on disk.
+  "66": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp",
+  "POC-SLN-2010": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp",
+  "portable-salon-cabin": "/images/products/portable-salon-cabin/portable-salon-cabin-front-corner-v2.webp",
   // Portable Retail Showroom — the front-corner view (owner, 2026-12-19: "All 4: order 1, 4, 3, 2"). Must
   // stay identical to products.ts images[0] so the card, the product page and the OG image all show the
   // same primary view. Never fed.
@@ -256,15 +270,39 @@ export const productImages: Record<string, string | StaticImageData> = {
   // Resort Reception Cabin — the outside from a front corner (owner, 2026-12-18: "All 4: order 2, 3, 1,
   // 4"). Must stay identical to products.ts images[0] so the card, the product page and the OG image all
   // show the same primary view. Never fed.
-  "61": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
-  "POC-RRC-2010": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
-  "resort-reception-cabin": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
+  // Main image as the cleaned -v2 view since 2026-12-23 (see products.ts); the unedited file stays on disk.
+  "61": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp",
+  "POC-RRC-2010": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp",
+  "resort-reception-cabin": "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp",
   // Electrical Control Room Cabin — the front three-quarter view, first in the owner's chosen order
   // (2026-12-19: "All 5: order 2, 3, 4, 5, 1"). Must stay identical to products.ts images[0] so the card,
   // the product page and the OG image all show the same primary view. Never fed.
-  "64": "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp",
-  "POC-ECR-2010": "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp",
-  "electrical-control-room-cabin": "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter.webp",
+  // Main image as the cleaned -v2 view since 2026-12-22 (see products.ts); the unedited file stays on disk.
+  "64": "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter-v2.webp",
+  "POC-ECR-2010": "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter-v2.webp",
+  "electrical-control-room-cabin": "/images/products/electrical-control-room-cabin/electrical-control-room-cabin-three-quarter-v2.webp",
+  // Portable Glass Office Cabin — the front three-quarter view (owner, 2026-12-23: "2, 1, 4, 3"). Must stay
+  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "76": "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front-corner.webp",
+  "POC-PGO-4010": "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front-corner.webp",
+  "portable-glass-office-cabin": "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front-corner.webp",
+  // Portable Restaurant Cabin — the front three-quarter view (owner, 2026-12-24: "2, 1, 3, 4"). Must stay
+  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "78": "/images/products/portable-restaurant-cabin/portable-restaurant-cabin-front-corner.webp",
+  "POC-PRC-4012": "/images/products/portable-restaurant-cabin/portable-restaurant-cabin-front-corner.webp",
+  "portable-restaurant-cabin": "/images/products/portable-restaurant-cabin/portable-restaurant-cabin-front-corner.webp",
+  // Portable Cloud Kitchen — the front three-quarter view (2026-12-24). Must stay identical to products.ts
+  // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "79": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
+  "POC-PCK-2010": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
+  "portable-cloud-kitchen": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
+  // Container Coffee Shop — the front three-quarter view (2026-12-24). Must stay identical to products.ts
+  // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "77": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
+  "POC-CCS-2010": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
+  "container-coffee-shop": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
   // Portable Training Room Cabin — the interior with seating facing the display wall (owner, 2026-12-17:
   // "All 4: order 1, 4, 3, 2"). Must stay identical to products.ts images[0] so the card, the product page
   // and the OG image all show the same primary view. Never fed.

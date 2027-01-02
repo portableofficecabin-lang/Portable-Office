@@ -14,9 +14,14 @@ import { getProductApplication } from "./productApplications";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnlyPriceOptions";
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
-import { packagePriceInclGst, packagePriceLine, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { quoteOnlyPackagePrice, skusWithQuoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
+import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "./productBuyingFacts";
+import { MERCHANT_BATCH_SKUS } from "./merchantLiveOffers";
+import { DELIVERY_WORKING_DAYS } from "./shippingZones";
+import { buildProductPageMetadata } from "@/lib/seo/productPageMeta";
 import { sellPrice } from "@/lib/pricing/gst";
+import { feedItem, feedShipping } from "../test/merchantFeedItem";
 import {
   RELATED_GUEST_UNIT_IDS,
   RESORT_RECEPTION_FAQS,
@@ -41,8 +46,15 @@ import {
  *     or notice board), and a glazed door between two wide front windows;
  *   - "Two guests everywhere": the intro, the meta description and the size table seat two guests;
  *   - "Keep the storeroom": the storeroom part and its two FAQs stay as written;
- *   - "Add one note": one included-items sentence under the gallery.
+ *   - "Add one note": one included-items sentence under the gallery;
+ *   - owner, 2026-12-23: the outdoor light above the entrance is included, so the specifications and the
+ *     features name it, and the cleaned main image (-v2) keeps it.
  * Only the GST-inclusive price is published; the owner's GST split and benchmark stay off the site.
+ *
+ * Sold online since the 20 × 10 ft Merchant batch (owner brief 2026-12-23: the standard 20 × 10 ft cabins use
+ * the site's existing PIN-zone freight): the display-only ₹3,52,820 became the commerce price, so the page,
+ * buy box, cart, checkout, Razorpay order, JSON-LD and feed carry the one figure, and the page states the
+ * shared buying terms (dispatch window, transport by PIN zone, optional installation for unloading).
  */
 
 const ID = "61";
@@ -50,9 +62,9 @@ const SKU = "POC-RRC-2010";
 const SLUG = "resort-reception-cabin";
 const NAME = "Resort Reception Cabin, 20 × 10 ft, with Check-in Counter";
 
-/** The owner's order: front corner, reception inside, front straight on, back wall. */
+/** The owner's order: front corner (the cleaned -v2 copy since 2026-12-23), reception inside, front straight on, back wall. */
 const GALLERY = [
-  "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp",
+  "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp",
   "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp",
   "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp",
   "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp",
@@ -74,7 +86,7 @@ const prose = (src: string) =>
 /** The component's own text, without its doc comments. */
 const ownProse = prose(content.replace(/\/\*[\s\S]*?\*\//g, ""));
 
-describe("Resort Reception Cabin (POC-RRC-2010): an enquiry-only listing", () => {
+describe("Resort Reception Cabin (POC-RRC-2010): a listing sold online", () => {
   it("is its own catalogue product with a stable identity and URL, filed with the portable cabins", () => {
     expect(product).toBeDefined();
     expect({ sku: product.sku, name: product.name, category: product.categorySlug }).toEqual({
@@ -92,24 +104,36 @@ describe("Resort Reception Cabin (POC-RRC-2010): an enquiry-only listing", () =>
     expect(products.findIndex((p) => p.id === "56")).toBeGreaterThan(-1);
   });
 
-  it("cannot be bought online and never enters the Merchant feed", async () => {
+  it("is sold online at ₹3,52,820 and enters the Merchant feed at that price, in stock, with the standard cabin shipping", async () => {
     const c = getCommerce(ID)!;
-    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice }).toEqual({
+    expect({ sku: c.sku, kind: c.kind, priceConfirmed: c.priceConfirmed, basePrice: c.basePrice, inStock: c.inStock }).toEqual({
       sku: SKU,
-      kind: "custom",
-      priceConfirmed: false,
-      basePrice: 0,
+      kind: "product",
+      priceConfirmed: true,
+      basePrice: 299_000,
+      inStock: true,
     });
     expect(c.showIndicativePrice).toBeUndefined();
-    expect(isPurchasable(ID)).toBe(false);
-    expect(isOutrightSale(ID)).toBe(false);
-    expect(feedEligible().some((x) => x.id === ID || x.sku === SKU)).toBe(false);
-    // No legacy catalogue price either: the one figure on the page comes from quoteOnlyPackagePrices.ts.
+    expect(c.compareAtBasePrice).toBeUndefined();
+    expect(c.priceBasis).toBeUndefined();
+    expect(isPurchasable(ID)).toBe(true);
+    expect(isOutrightSale(ID)).toBe(true);
+    expect(feedEligible().filter((x) => x.id === ID || x.sku === SKU)).toHaveLength(1);
+    expect(MERCHANT_BATCH_SKUS.has(SKU)).toBe(true);
+    // No legacy catalogue price: the one figure is the commerce record's.
     expect(product.price).toBeUndefined();
     expect(product.priceLabel).toBeUndefined();
     const xml = await merchantFeedGET().text();
-    expect(xml).not.toContain(SKU);
-    expect(xml).not.toContain(SLUG);
+    const item = feedItem(xml, SKU);
+    expect(item.price).toBe("352820.00 INR");
+    expect(item.availability).toBe("in_stock");
+    expect(item.title).toBe(NAME);
+    expect(item.link).toBe(`https://portableofficecabin.com/products/${SLUG}`);
+    expect(item.imageLink).toBe(`https://portableofficecabin.com${GALLERY[0]}`);
+    expect(item.handling).toEqual({ min: "7", max: "10" });
+    // The same zone freight as every 20 × 10 ft cabin already fed (the Executive Portable Cabin, POC-PC-20EX).
+    expect(feedShipping(xml, SKU)).toEqual(feedShipping(xml, "POC-PC-20EX"));
+    expect(feedShipping(xml, SKU).length).toBeGreaterThan(0);
   });
 
   it("uses the owner's meta title as both <title> and H1, and the owner's meta description", () => {
@@ -122,12 +146,17 @@ describe("Resort Reception Cabin (POC-RRC-2010): an enquiry-only listing", () =>
     expect(c.feedTitle).toBe(seo.title);
     expect(seo.title).toBe(NAME);
     expect(seo.title.length).toBeLessThanOrEqual(65);
-    // The meta (and JSON-LD) description: the owner's, seating two guests (owner, 2026-12-18), with the
-    // price read from the same record as the price box, within a 160-character snippet.
+    // The JSON-LD description: the owner's, seating two guests (owner, 2026-12-18). Sold online, the Offer
+    // carries the price, and the page's meta description is built from the commerce record.
     expect(seo.description).toBe(
-      "20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage. ₹3,52,820 incl. GST. Request a site quote.",
+      "20 × 10 ft resort reception cabin with a fitted check-in counter, seating for two guests and lockable storage.",
     );
     expect(seo.description.length).toBeLessThanOrEqual(160);
+    const meta = buildProductPageMetadata(product, getProductDetailPath(product));
+    expect(meta.description).toBe(
+      `${NAME}. ₹3,52,820 (incl. GST). Delivery ${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days. Buy online with UPI, cards or net banking.`,
+    );
+    expect([...String(meta.description)].length).toBeLessThanOrEqual(160);
     expect(read("src/data/productSEO.ts")).not.toContain("3,52,820");
     expect(product.description).toBe(INTRO);
   });
@@ -167,14 +196,20 @@ describe("Resort Reception Cabin (POC-RRC-2010): an enquiry-only listing", () =>
     }
   });
 
-  it("makes no fixed delivery promise: the quotation confirms delivery, and the sheet-steel grade row is withheld", () => {
+  it("states the shared delivery terms of a cabin sold online: the delivery window, transport by PIN zone and the optional installation", () => {
     const c = getCommerce(ID)!;
-    expect(c.deliveryDays).toBe("Confirmed in your written quotation");
+    expect(c.deliveryDays).toBe(`${DELIVERY_WORKING_DAYS.min}–${DELIVERY_WORKING_DAYS.max} Working Days`);
     expect(c.size).toBe("20 × 10 ft (200 sq ft)");
-    // kind "custom" hides the "Pan-India Delivery · Dispatch …" line, the shipping-terms modal and the Steel Grade row.
+    // kind "product": the template shows its delivery line and the shipping-terms modal, as for every cabin sold online.
+    expect(c.kind).not.toBe("custom");
     expect(view).toContain('const isBuiltToBrief = commerce?.kind === "custom";');
     expect(read("src/components/products/ProductActions.tsx")).toContain('getCommerce(product.id)?.kind !== "custom"');
+    expect(quoteOnlyDeliveryNote(SKU, true)).toBeUndefined();
     expect(quoteOnlyDeliveryNote(SKU, false)).toBeUndefined();
+    // The page's own paragraph: the shared terms, with no ₹ figure typed (checkout shows the PIN code's charge).
+    expect(ONLINE_CABIN_BUYING_TERMS).toMatch(/^Buy it online: the cabin is dispatched within 7–10 working days of your order/);
+    expect(ONLINE_CABIN_BUYING_TERMS).not.toMatch(/₹|\d{2},\d{3}/);
+    expect(content).toContain("{ONLINE_CABIN_BUYING_TERMS}");
     const chips = getKeySpecs(c);
     expect(chips.find((s) => s.label === "Range")?.value).toBe("Portable Cabins");
     // Short words only in the Best For chip (it breaks a long word mid-word on a 320 px phone).
@@ -205,6 +240,15 @@ describe("Resort Reception Cabin (POC-RRC-2010): an enquiry-only listing", () =>
     );
   });
 
+  it("names the included outdoor light above the entrance, which the cleaned main image keeps (owner, 2026-12-23)", () => {
+    expect(product.specifications?.find((s) => s.label === "Electrical")?.value).toBe(
+      "Concealed wiring, MCB board, LED lights, an outdoor light above the entrance, two fans, six sockets and one AC point",
+    );
+    expect(product.features).toContain(
+      "50 mm PUF-insulated sandwich panels on a mild-steel tubular frame, with concealed wiring, LED lights, an outdoor light above the entrance, two fans and an AC point",
+    );
+  });
+
   it("states no certification, warranty, lifespan, other city or free delivery in its own text", () => {
     const c = getCommerce(ID)!;
     const own = [
@@ -214,9 +258,11 @@ describe("Resort Reception Cabin (POC-RRC-2010): an enquiry-only listing", () =>
       ownProse,
     ].join(" ");
     expect(own).not.toMatch(/\b(certif\w*|NBC|warrant\w*|guarantee\w*|lifespan|life span|service life|years?)\b/i);
-    // Standards in capitals only: "the indicative fabrication period is 3–4 weeks" is not an IS code.
+    // Standards in capitals only: a phrase such as "period is 3" is not an IS code.
     expect(own).not.toMatch(/\b(BIS|ISO|IS ?\d+)\b/);
-    // The copy names the Bangalore yard (ex-works) and no other place.
+    // Sold online, the price is no longer ex-works from a named yard, no fabrication period competes with the
+    // shared dispatch window, and no place is named.
+    expect(own).not.toMatch(/Bangalore|ex-works|3–4 weeks|indicative fabrication/i);
     expect(own).not.toMatch(/Bengaluru|Chennai|Mumbai|Hyderabad|Pune|Delhi|Kolkata|Ahmedabad|Hosur|Mysuru|Madurai|Kerala|Karnataka|Tamil Nadu/i);
     expect(own).not.toMatch(/free (delivery|shipping|transport)|pan-india|\d+\s*(working )?days/i);
     // The price is the owner's, not a draft: no "Proposed" price. ("Proposed cabin position" is the copy's
@@ -225,37 +271,33 @@ describe("Resort Reception Cabin (POC-RRC-2010): an enquiry-only listing", () =>
   });
 });
 
-describe("Resort Reception Cabin: the display-only ex-works base price", () => {
-  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID))!;
-
-  it("shows ONE GST-inclusive price, ₹3,52,820", () => {
-    expect(price).toBeDefined();
-    expect(price.basePrice).toBe(299_000);
-    expect(sellPrice(price.basePrice)).toBe(352_820);
-    expect(packagePriceInclGst(price)).toBe("₹3,52,820");
-    expect(packagePriceLine(price)).toBe("Ex-works base price · ₹3,52,820 including 18% GST");
+describe("Resort Reception Cabin: the price (sold online)", () => {
+  it("shows ONE GST-inclusive price, ₹3,52,820, the figure the page showed while enquiry-only", () => {
+    const c = getCommerce(ID)!;
+    expect(c.basePrice).toBe(299_000);
+    expect(sellPrice(c.basePrice)).toBe(352_820);
+    expect(fixedPriceText(ID)).toBe("₹3,52,820");
   });
 
-  it("states what the price covers and what is quoted separately, as the copy below says", () => {
-    expect(price.covers).toBe("The displayed base price covers the fitted cabin, ex-works from our Bangalore yard.");
-    expect(price.quotedSeparately).toBe("Transport, crane placement and plinth work are quoted separately for your location.");
-    // The copy below the gallery keeps the owner's full sentence ("… the fitted cabin listed above, …").
-    expect(ownProse).toContain("The displayed base price covers the fitted cabin listed above, ex-works from our Bangalore yard.");
-    expect(ownProse).toContain(price.quotedSeparately);
-    expect(JSON.stringify(price)).not.toMatch(/proposed/i);
+  it("states what the price covers, as the copy below says", () => {
+    expect(ownProse).toContain("The price covers the fitted cabin listed above. Plinth work is not part of the price.");
+    expect(ownProse).not.toMatch(/displayed base price|quoted separately for your location|crane placement/i);
   });
 
-  it("is shown only while the cabin is not sold online, and never also as price options or layouts", () => {
+  it("is no longer a display-only price, and never a price option or layout", () => {
+    expect(skusWithQuoteOnlyPackagePrice()).not.toContain(SKU);
+    expect(quoteOnlyPackagePrice(SKU, false)).toBeUndefined();
     expect(quoteOnlyPackagePrice(SKU, true)).toBeUndefined();
     expect(skusWithQuoteOnlyPriceOptions()).not.toContain(SKU);
     expect(quoteOnlyPriceOptions(SKU, false)).toBeUndefined();
     expect(quoteOnlyLayoutPrices(SKU, false)).toBeUndefined();
   });
 
-  it("renders in the price box and the size table with no buy path, and is typed nowhere in the copy", () => {
-    expect(view).toContain("<QuoteOnlyPackagePriceBox packagePrice={packagePrice} sku={commerce?.sku} />");
-    expect(content.match(/packagePriceInclGst\(price\)/g)).toHaveLength(1);
-    expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh|formatINR|sellPrice/i);
+  it("renders in the size table from the commerce record, beside the template's buy box, and is typed nowhere in the copy", () => {
+    expect(content.match(/fixedPriceText\(ID\)/g)).toHaveLength(1);
+    expect(content).toContain("{price");
+    expect(content).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b|lakh|formatINR|sellPrice|quoteOnlyPackagePrice/i);
+    // The buy path is the template's (ProductActions: Buy Now and Add to Cart), not a second one in the copy.
     expect(content).not.toMatch(/addToCart|useCart|BuyNowCTA/);
   });
 
@@ -278,14 +320,10 @@ describe("Resort Reception Cabin: the display-only ex-works base price", () => {
       product: JSON.stringify(product),
       seo: JSON.stringify(getProductSEO(ID, product.name)),
       commerce: JSON.stringify(getCommerce(ID)),
-      price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
-      priceRecordComment:
-        read("src/data/quoteOnlyPackagePrices.ts").split('"POC-RRC-2010"')[0].split("Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61)")[1] ?? "",
       commerceRecordComment: read("src/data/productCommerce.ts").split('id: "61", sku: "POC-RRC-2010"')[0].split("RESORT RECEPTION CABIN")[1] ?? "",
       productRecordComment: read("src/data/products.ts").split('id: "61",')[0].split("RESORT RECEPTION CABIN")[1] ?? "",
       seoRecordComment: read("src/data/productSEO.ts").split('"61": {')[0].split("Resort Reception Cabin, 20 × 10 ft, with Check-in Counter (id 61)")[1] ?? "",
     };
-    expect(sources.priceRecordComment.length).toBeGreaterThan(100);
     expect(sources.commerceRecordComment.length).toBeGreaterThan(100);
     expect(sources.productRecordComment.length).toBeGreaterThan(100);
     expect(sources.seoRecordComment.length).toBeGreaterThan(100);
@@ -301,16 +339,16 @@ describe("Resort Reception Cabin: the display-only ex-works base price", () => {
 describe("Resort Reception Cabin: the owner's copy below the gallery", () => {
   it("keeps the owner's sections, in order", () => {
     const sentences = [
-      "Size and base price",
+      "Size and price",
       "Layout and included fit-out",
       "Where it fits",
       "Delivery and site quotation",
-      "The displayed base price covers the fitted cabin listed above, ex-works from our Bangalore yard.",
-      "Transport, crane placement and plinth work are quoted separately for your location.",
+      "The price covers the fitted cabin listed above.",
+      "Plinth work is not part of the price.",
       "Delivery can be coordinated with your guest units if they are ordered together.",
-      "Share your delivery PIN code, proposed cabin position and guest arrival direction.",
+      "{ONLINE_CABIN_BUYING_TERMS}",
+      "For a different layout or options, share your delivery PIN code, proposed cabin position and guest arrival direction.",
       "We’ll confirm the layout, vehicle access, placement and utility connection points in your written quotation.",
-      "The indicative fabrication period is 3–4 weeks, subject to the agreed fit-out and production schedule.",
       "Request a Site Quote",
       "Frequently asked questions",
     ];
@@ -346,9 +384,9 @@ describe("Resort Reception Cabin: the owner's copy below the gallery", () => {
     );
   });
 
-  it("has the owner's size table row: size, gross footprint, guest seating, base price including GST", () => {
+  it("has the owner's size table row: size, gross footprint, guest seating, price including GST", () => {
     expect(RESORT_RECEPTION_SIZE_ROW).toEqual({ size: "20 × 10 ft", footprint: "200 sq ft", seating: "Two guests" });
-    expect(content).toContain("const PRICE_HEADING = `Base price incl. ${GST_PERCENT_LABEL} GST`;");
+    expect(content).toContain("const PRICE_HEADING = `Price incl. ${GST_PERCENT_LABEL} GST`;");
     const headers = [...content.matchAll(/<th scope="col"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1]);
     expect(headers).toEqual(["Size", "Gross footprint", "Guest seating", "{PRICE_HEADING}"]);
     // On phones the header row is hidden and the row stacks with its own labels, so nothing scrolls sideways.
@@ -417,7 +455,16 @@ describe("Resort Reception Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    const unedited = "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp";
+    expect(product.images).not.toContain(unedited);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(unedited);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", unedited)));
+    expect(served.droppedSha256).toBe("aadaa9dab3d17a656abb267f03bc014256ad5e92ea1a8d330275cd6feb69d4f5");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the front corner as the cleaned copy), plus only the IPTC AI source type Google Merchant Center requires", () => {
     // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
     // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
     // The chunks are read from the RIFF headers, not by scanning the bytes: the compressed image data of the
@@ -426,7 +473,7 @@ describe("Resort Reception Cabin: images", () => {
       "/images/products/resort-reception-cabin/resort-reception-cabin-back.webp": "8d84d338adaef7b39adb461886c644c72981725eb579434a08ca1dcc6fbe4d6e",
       "/images/products/resort-reception-cabin/resort-reception-cabin-front.webp": "f9721372729b90610606efc7de34f154ac08bc715d48ada5377a8ab352c220ac",
       "/images/products/resort-reception-cabin/resort-reception-cabin-interior.webp": "84d355e1db486bc4f51fa1a7cf5228d5a99aef736c9bebef8b25d56a865bef96",
-      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter.webp": "aadaa9dab3d17a656abb267f03bc014256ad5e92ea1a8d330275cd6feb69d4f5",
+      "/images/products/resort-reception-cabin/resort-reception-cabin-three-quarter-v2.webp": "405a6879c9a39392edf9a879eb9fecd8c4ca40d1ce123e8d2ff8c540372f0d52",
     };
     expect(Object.keys(DROPPED_SHA256).sort()).toEqual([...GALLERY].sort());
     for (const src of GALLERY) {
@@ -473,7 +520,7 @@ describe("Resort Reception Cabin: images", () => {
 });
 
 describe("Resort Reception Cabin: the portable cabin range card", () => {
-  it("joins Office & Site with no online price, linking to its own page", () => {
+  it("joins Office & Site with its online price, linking to its own page", () => {
     expect(rangeGroupOf(product)).toBe("office-site");
     const card = portableCabinRangeModels(products).find((m) => m.id === ID)!;
     expect(card).toBeDefined();
@@ -481,7 +528,7 @@ describe("Resort Reception Cabin: the portable cabin range card", () => {
       name: NAME,
       size: "20 × 10 ft (200 sq ft)",
       construction: "Mild-steel frame with 50 mm PUF-insulated sandwich panels",
-      price: null,
+      price: 352_820,
       href: `/products/${SLUG}`,
     });
     expect(card.confirmConfiguration).toBe(false);

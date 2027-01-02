@@ -67,9 +67,10 @@ const WHERE_IT_FITS: readonly string[] = [
   "Use it as a first aid room at a construction site, factory, warehouse, quarry or plantation, or as a sick room at a school, hostel or event venue. Share the workforce or visitor headcount and how the room will be staffed so the layout and equipment list can be planned for your site.",
 ];
 
-/** "Delivery and site quotation": what the price covers, then the "Request a Site Quote" paragraph. */
+/** "Delivery and site quotation": what the price covers (with the outdoor light above the entrance and the green
+ *  cross on the door, both included: owner, 2026-12-23), then the "Request a Site Quote" paragraph. */
 const DELIVERY =
-  "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional. Transport, crane placement, plinth work and external utility connections are quoted for your location.";
+  "The displayed base price covers the fitted cabin ex-works from our Bangalore yard, including the examination bed, dressing trolley, medicine cabinet, hand-wash basin, outdoor light above the entrance, green cross on the door, internal plumbing and wiring. Medicines, consumables and the oxygen set are customer-supplied or separately quoted. Split AC and geyser are optional. Transport, crane placement, plinth work and external utility connections are quoted for your location.";
 const SITE_QUOTE =
   "Share your delivery PIN code, expected headcount, proposed cabin location and available utility connections. We’ll provide a layout showing the bed, basin and storage, along with a fittings list for your safety team. The indicative fabrication period is 3–4 weeks, subject to the agreed fit-out and production schedule.";
 

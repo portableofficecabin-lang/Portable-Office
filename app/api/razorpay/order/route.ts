@@ -122,6 +122,12 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
+  if (totals.quotationRequired) {
+    // A cabin sold online one per order, on its own (src/lib/pricing/singleUnitOffers.ts), is in
+    // a cart with something else or more than one of it. Refused here, before any write or
+    // Razorpay call, so the rule holds even if the page is bypassed.
+    return NextResponse.json({ error: totals.quotationRequired }, { status: 400 });
+  }
   if (totals.lines.length === 0) {
     return NextResponse.json({ error: "Your cart is empty." }, { status: 400 });
   }

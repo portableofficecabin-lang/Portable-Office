@@ -49,6 +49,9 @@ function entry(
 const STATIC_PAGES: MetadataRoute.Sitemap = [
   entry("/", 1.0),
   entry("/products", 0.9),
+  /* Cabin selector (2026-12-23): choose by use, compare up to three models, request a layout and
+   * quote. A static route with no catalogue entry, no ₹ figure and no Product or Offer schema. */
+  entry("/cabin-selector", 0.7, "monthly"),
   // Dedicated product landing pages (static routes that win over /products/[slug]).
   // NOTE: /products/vip-container-office is a real catalog product now, so it is
   // emitted by the product loop below — do not list it here (avoids a duplicate).

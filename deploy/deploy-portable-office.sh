@@ -10,7 +10,7 @@
 #                   The existing sudoers line (command without arguments) also permits
 #                   `... rollback` / `... status`, so nothing in sudoers changes.
 #
-# Usage:            deploy-portable-office [deploy [--allow-non-descendant] | rollback [release-id] |
+# Usage:            deploy-portable-office [deploy [--commit <sha> | --allow-non-descendant] | rollback [release-id] |
 #                                           status | preflight | list | prune]
 #
 # WHY (the 2026-10-10/12 incidents): the legacy script ran `next build` INSIDE the live app
@@ -358,21 +358,27 @@ EOF
   mv -f "$tmp" "$UPSTREAM_CONF"
 }
 
+# After a reload nginx's old workers may still answer some requests from the previous build for a few seconds.
+# So: five answers in a row from the new build, then the full check, which gets three tries.
 verify_via_nginx() { # expected build id, release
-  local i body build_id=$1 rel=$2 identity
-  for i in 1 2 3 4 5 6; do
+  local body build_id=$1 rel=$2 identity in_a_row=0 try end=$((SECONDS + 40))
+  while [ "$in_a_row" -lt 5 ]; do
     body=$(curl -sS -m 20 --resolve "$HOST_NAME:443:127.0.0.1" "https://$HOST_NAME/" 2>/dev/null || true)
-    if serves_build "$build_id" "$body"; then break; fi
-    [ "$i" -lt 6 ] || return 1
-    sleep 2
+    if serves_build "$build_id" "$body"; then in_a_row=$((in_a_row + 1)); else in_a_row=0; fi
+    [ "$in_a_row" -lt 5 ] || break
+    [ "$SECONDS" -lt "$end" ] || return 1
+    sleep 0.5
   done
   # Every city page, through nginx + TLS, from the new build (already warm from the gate).
-  if [ -f "$rel/$VERIFY_SCRIPT" ]; then
-    mapfile -t identity < <(expect_commit_args "$rel")
-    ( cd "$rel" && node "$VERIFY_SCRIPT" --base "https://$HOST_NAME" --resolve 127.0.0.1 \
-        --host "$HOST_NAME" --release-dir "$rel" "${identity[@]}" --quick ) || return 1
-  fi
-  return 0
+  [ -f "$rel/$VERIFY_SCRIPT" ] || return 0
+  mapfile -t identity < <(expect_commit_args "$rel")
+  for try in 1 2 3; do
+    if ( cd "$rel" && node "$VERIFY_SCRIPT" --base "https://$HOST_NAME" --resolve 127.0.0.1 \
+        --host "$HOST_NAME" --release-dir "$rel" "${identity[@]}" --quick ); then return 0; fi
+    [ "$try" -lt 3 ] || return 1
+    log "verify: the public check failed (try $try of 3); again in 5 s"
+    sleep 5
+  done
 }
 
 switch_upstream() { # new_port old_port build_id release
@@ -394,14 +400,14 @@ switch_upstream() { # new_port old_port build_id release
 }
 
 retire_slot() { # name port
-  local name=$1 port=$2 i pid
+  local name=$1 port=$2 pid
   log "drain: ${DRAIN_SECONDS}s for in-flight requests on port $port"
   sleep "$DRAIN_SECONDS"
   if pm2_exists "$name"; then
     pm2 delete "$name" >/dev/null
     log "pm2: deleted $name"
   fi
-  for i in 1 2 3 4 5 6 7 8 9 10; do
+  for _ in 1 2 3 4 5 6 7 8 9 10; do
     port_in_use "$port" || break
     sleep 2
   done
@@ -465,18 +471,30 @@ check_moves_forward() { # live_release sha allow
 }
 
 cmd_deploy() {
-  local allow_non_descendant=0
+  local allow_non_descendant=0 commit="" extra=1
   case "${1:-}" in
     "") ;;
+    --commit)
+      commit=${2:-}; extra=2
+      [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || die "deploy: --commit needs a full 40-character commit id" ;;
     --allow-non-descendant) allow_non_descendant=1 ;;
-    *) die "deploy: unknown option '$1' (only --allow-non-descendant)" ;;
+    *) die "deploy: unknown option '$1' (only --commit <sha> or --allow-non-descendant)" ;;
   esac
+  [ "$#" -le "$extra" ] || die "deploy: too many options ($*)"
   preflight_checks
   local old_port new_port old_name new_name old_rel sha build_id
   old_port=$(active_port); new_port=$(other_port "$old_port")
   old_name=$(slot_name_for_port "$old_port"); new_name=$(slot_name_for_port "$new_port")
   old_rel=$(readlink -e "$CURRENT" 2>/dev/null || true)
   sha=$(fetch_source)
+  # --commit builds exactly the approved commit, also when $BRANCH has moved on since the approval. The commit
+  # must be part of $BRANCH, so a commit that was never merged cannot be deployed.
+  if [ -n "$commit" ]; then
+    git -C "$REPO" merge-base --is-ancestor "$commit" "$sha" 2>/dev/null \
+      || die "deploy: $commit is not part of $BRANCH — nothing deployed"
+    [ "$sha" = "$commit" ] || log "deploy: $BRANCH has moved on to $sha; building the approved $commit only"
+    sha=$commit
+  fi
   log "deploy: $BRANCH @ $sha   live: $old_name:$old_port${old_rel:+ ($old_rel)}"
   check_moves_forward "$old_rel" "$sha" "$allow_non_descendant"
   if [ -n "$old_rel" ] && [ "$(cat "$old_rel/REVISION" 2>/dev/null)" = "$sha" ]; then
@@ -583,7 +601,7 @@ CMD=${1:-deploy}
 shift || true
 case "$CMD" in
   deploy|rollback|status|preflight|list|prune) ;;
-  *) echo "usage: deploy-portable-office [deploy [--allow-non-descendant] | rollback [release-id] | status | preflight | list | prune]" >&2; exit 2 ;;
+  *) echo "usage: deploy-portable-office [deploy [--commit <sha> | --allow-non-descendant] | rollback [release-id] | status | preflight | list | prune]" >&2; exit 2 ;;
 esac
 require_root
 mkdir -p "$LOG_DIR"

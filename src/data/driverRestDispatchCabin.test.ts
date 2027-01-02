@@ -16,6 +16,7 @@ import { quoteOnlyPriceOptions, skusWithQuoteOnlyPriceOptions } from "./quoteOnl
 import { quoteOnlyLayoutPrices } from "./quoteOnlyLayoutPrices";
 import { packagePriceInclGst, packagePriceLine, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
 import { portableCabinRangeModels, rangeGroupOf } from "./portableCabinRange";
+import { OFF_FEED_PRODUCT_PAGE_META } from "./offFeedProductPageMeta";
 import { sellPrice } from "@/lib/pricing/gst";
 import {
   DRIVER_REST_DISPATCH_FAQS,
@@ -33,8 +34,12 @@ import {
  *     cooler's external water connection quoted separately). The draft's word "Proposed" is not shown;
  *   - "All 3: order 3, 1, 2": the outside from a front corner, the waiting room inside and the end door,
  *     with alt text only (no label, caption or note). No floor plan was supplied;
- *   - "Keep my copy as written": the outdoor bench, the separate dispatch room and seating on two walls
- *     stay in the copy, although the views show none of these.
+ *   - "Keep my copy as written" (2026-12-17), replaced on 2026-12-22 by "Text to match pictures": the copy
+ *     now names only what the three views show (one room, a perforated steel bench, a charging shelf,
+ *     two barred sliding windows, a ceiling fan and tube light, a counter across the far end, an end-wall
+ *     door under a small canopy with steel steps). The separate dispatch room, internal window, seating on
+ *     two walls, notice board, water-cooler point and outdoor bench are gone. The price was kept as
+ *     approved, for the owner to confirm against the fit-out as now described.
  * Only the GST-inclusive price is published.
  */
 
@@ -50,7 +55,11 @@ const GALLERY = [
 ];
 
 const INTRO =
-  "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin combines a driver waiting room, a separate dispatch room and a covered outdoor bench for busy periods. It suits warehouses, transport yards, depots and freight terminals.";
+  "Give drivers a shaded place to wait, charge their phones and collect paperwork while their vehicle is called forward. This 20 × 10 ft insulated cabin is one room, with a steel bench and charging points for drivers and a dispatch counter for the clerk at the far end. It suits warehouses, transport yards, depots and freight terminals.";
+
+/** Things the copy once claimed that none of the three views shows (owner, 2026-12-22: "Text to match pictures"). */
+const UNSEEN =
+  /outdoor bench|outdoor waiting|roof extension|dispatch room|internal (sliding )?window|two walls|notice board|cooler|document rack|lockable cupboard|yard-facing|service windows/i;
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const product = getProductById(ID)!;
@@ -150,8 +159,27 @@ describe("Driver Rest Room Cabin for Warehouses (POC-DRDC-2010): an enquiry-only
       expect({ word, short: word.length <= 9 }).toEqual({ word, short: true });
     }
     expect(getProductApplication(product.categorySlug, SLUG)).toBe(
-      "Driver waiting and dispatch rooms for warehouses, transport yards, depots and freight terminals",
+      "Driver waiting rooms with a dispatch counter, for warehouses, transport yards, depots and freight terminals",
     );
+  });
+
+  it("names nothing the three views do not show, anywhere in its own text (owner, 2026-12-22)", () => {
+    const sources = {
+      product: JSON.stringify({ d: product.description, s: product.shortDescription, sp: product.specifications, f: product.features }),
+      seo: JSON.stringify(getProductSEO(ID, product.name)),
+      meta: JSON.stringify(OFF_FEED_PRODUCT_PAGE_META[SKU]),
+      application: getProductApplication(product.categorySlug, SLUG) ?? "",
+      price: JSON.stringify(quoteOnlyPackagePrice(SKU, false)),
+      copy: ownProse,
+    };
+    for (const [source, text] of Object.entries(sources)) {
+      expect({ source, unseen: text.match(UNSEEN)?.[0] ?? null }).toEqual({ source, unseen: null });
+    }
+    // One room: the counter is in the same room as the bench, and the computer on it is not part of the package.
+    expect(ownProse).toContain("A counter across the far end of the same room");
+    expect(ownProse).toContain("Computer equipment is not included.");
+    // The one fan and one light the interior shows, not "fans" and "lights".
+    expect(`${sources.product} ${ownProse}`).not.toMatch(/\b(fans|lights)\b/i);
   });
 
   it("states no city, certification, warranty, lifespan, seat count or delivery window in its own text", () => {
@@ -188,9 +216,9 @@ describe("Driver Rest Room Cabin for Warehouses: the owner-approved ex-works pri
 
   it("states what the price covers and what is quoted separately, as the copy below says", () => {
     expect(price.covers).toBe(
-      "The ex-works package includes the cabin and the specified dispatch fit-out, including bench seating, charging points, dispatch counter, service windows, fans and shaded outdoor bench.",
+      "The ex-works package includes the cabin and its fit-out: the steel bench, the charging shelf with sockets and USB points, the dispatch counter, the barred sliding windows, the ceiling fan, the tube light, and the entrance steps and canopy.",
     );
-    expect(price.quotedSeparately).toBe("Transport, unloading, placement and the external water connection for the cooler are quoted separately.");
+    expect(price.quotedSeparately).toBe("Transport, unloading and placement are quoted separately.");
     expect(ownProse).toContain(price.covers);
     expect(ownProse).toContain(price.quotedSeparately);
     expect(JSON.stringify(price)).not.toMatch(/proposed/i);
@@ -247,18 +275,18 @@ describe("Driver Rest Room Cabin for Warehouses: the owner-approved ex-works pri
 });
 
 describe("Driver Rest Room Cabin for Warehouses: the owner's copy below the gallery", () => {
-  it("keeps the owner's sections, word for word and in order", () => {
+  it("keeps the owner's sections, in order, with the layout text matched to the views", () => {
     const sentences = [
       "Size and price",
       "How the cabin is arranged",
       "The cabin uses a mild-steel frame, insulated sandwich panels and a sloped sheet roof.",
-      "It arrives wired with lights, fans, sockets and an MCB distribution board.",
-      "The final site layout confirms the position of the entrance, yard-facing window and outdoor bench.",
+      "It arrives wired with a tube light, a ceiling fan, sockets with USB points and an MCB distribution board.",
+      "The final site layout confirms which way the door and windows face.",
       "Package and site quotation",
-      "The ex-works package includes the cabin and the specified dispatch fit-out, including bench seating, charging points, dispatch counter, service windows, fans and shaded outdoor bench.",
-      "Transport, unloading, placement and the external water connection for the cooler are quoted separately.",
+      "The ex-works package includes the cabin and its fit-out: the steel bench, the charging shelf with sockets and USB points, the dispatch counter, the barred sliding windows, the ceiling fan, the tube light, and the entrance steps and canopy.",
+      "Transport, unloading and placement are quoted separately.",
       "Share your delivery PIN code, peak number of waiting drivers and a sketch of the vehicle queue.",
-      "We’ll confirm the seating layout, service-window position and placement requirements in your written quotation.",
+      "We’ll confirm the seating, the counter position and placement requirements in your written quotation.",
       "Request a Site Quote",
       "Frequently asked questions",
     ];
@@ -270,19 +298,19 @@ describe("Driver Rest Room Cabin for Warehouses: the owner's copy below the gall
     }
   });
 
-  it("has the owner's three rooms under \"How the cabin is arranged\", word for word", () => {
+  it("has the one room's three parts under \"How the cabin is arranged\", as the views show them", () => {
     expect(DRIVER_REST_DISPATCH_ROOMS.map((r) => [r.title, r.text])).toEqual([
       [
-        "Driver waiting room.",
-        "Bench seating runs along two walls. A charging shelf with sockets and USB points keeps phones within reach. The room also has fans, a water-cooler connection point and a notice board for bay assignments and dispatch updates.",
+        "Driver waiting area.",
+        "A perforated steel bench gives drivers a place to sit. A wall shelf below sockets with USB points keeps phones charging within reach, and two barred sliding windows on the long wall look out on the yard. A ceiling fan and a tube light serve the room.",
       ],
       [
-        "Dispatch room.",
-        "An internal sliding window lets the clerk pass paperwork and keys to drivers in the waiting room. A second window faces the yard for handing over gate passes and signed challans. The clerk’s side includes a desk, document rack and lockable cupboard.",
+        "Dispatch counter.",
+        "A counter across the far end of the same room gives the clerk space for a computer and paperwork, so drivers collect gate passes, keys and signed challans without leaving the cabin. Computer equipment is not included.",
       ],
       [
-        "Shaded outdoor waiting.",
-        "A roof extension along the long wall covers a fixed steel bench, giving drivers another place to wait during peak periods.",
+        "Entrance.",
+        "A door in the end wall opens under a small sheet canopy on steel brackets, with chequer-plate steel steps down to the yard.",
       ],
     ]);
     // Rendered as a list, before the build paragraph.
@@ -294,7 +322,7 @@ describe("Driver Rest Room Cabin for Warehouses: the owner's copy below the gall
     expect(DRIVER_REST_DISPATCH_SIZE_ROW).toEqual({
       size: "20 × 10 ft",
       floorArea: "200 sq ft inside",
-      floorAreaNote: "plus a shaded outdoor bench",
+      floorAreaNote: "in one room",
     });
     expect(content).toContain("const PRICE_HEADING = `Base price incl. ${GST_PERCENT_LABEL} GST`;");
     const headers = [...content.matchAll(/<th scope="col"[^>]*>([^<]+)<\/th>/g)].map((m) => m[1]);
@@ -304,15 +332,15 @@ describe("Driver Rest Room Cabin for Warehouses: the owner's copy below the gall
     expect(content).toContain('<span className="sm:hidden">Floor area: </span>');
   });
 
-  it("has the owner's two FAQs and one quote button to the contact page", () => {
+  it("has two FAQs and one quote button to the contact page", () => {
     expect(DRIVER_REST_DISPATCH_FAQS.map((f) => [f.q, f.a])).toEqual([
       [
-        "Can the dispatch room have its own entrance?",
-        "Yes. The standard layout gives the clerk access through the waiting room. A separate end-wall door can be quoted if the clerk needs independent access.",
+        "Can the dispatch counter be in a separate room?",
+        "Yes. The standard cabin is one room, with the counter across the far end. A partition with a service window, or a second door for the clerk, can be quoted on request.",
       ],
       [
         "Can the cabin be air-conditioned?",
-        "Yes. The standard build is insulated and fan-cooled. Air conditioning can be quoted for the dispatch room alone or for the whole cabin.",
+        "Yes. The standard build is insulated and fan-cooled. Air conditioning can be quoted for the whole cabin.",
       ],
     ]);
     expect(content.match(/href="\/contact"/g)).toHaveLength(1);

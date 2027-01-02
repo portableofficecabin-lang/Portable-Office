@@ -2,16 +2,16 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { isPurchasable } from "@/data/productCommerce";
 import { GST_PERCENT_LABEL } from "@/lib/pricing/gst";
-import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPackagePrices";
+import { ONLINE_CABIN_BUYING_TERMS, fixedPriceText } from "@/data/productBuyingFacts";
+import { ONE_PER_ORDER_TERMS, isSingleUnitOfferSku } from "@/lib/pricing/singleUnitOffers";
 
 /**
  * Portable CCTV Monitoring Room Cabin, 20 × 10 ft (id 68, POC-CMR-2010): the owner's page copy,
  * 2026-12-19, below the gallery.
  *
- * The introduction is the product description (beside the gallery), the base price is also in the price
- * box there (quoteOnlyPackagePrices.ts), and every row of the specification table is in the page's
+ * The introduction is the product description (beside the gallery), the price is also in the buy box
+ * there (productCommerce.ts), and every row of the specification table is in the page's
  * Specifications table (products.ts), which the page template renders above this component. This
  * component holds the rest of the owner's copy, in the owner's order: "Size and base price" (the size
  * table), "Layout and included fit-out", "Where it fits", "Delivery and site quotation" with the "Request a
@@ -34,10 +34,13 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * v2.webp, new URL so no cache keeps the old one): door, hinges and window agree with the outside. Nothing
  * else in it changed; the room's fittings and the copy are as before.
  *
- * ENQUIRY-ONLY: the price is read from quoteOnlyPackagePrices.ts (never typed here) and shows only while
- * the cabin is not sold online; nothing here makes it purchasable. Only the GST-inclusive price is
- * published. The copy's gallery and publishing notes and its internal pricing are instructions, not page
- * copy. src/data/portableCctvMonitoringRoomCabin.test.ts guards it.
+ * SOLD ONLINE (20 × 10 ft Merchant batch, owner brief 2026-12-23; enquiry-only before). The price is read
+ * from the commerce record (fixedPriceText: the buy box, cart, checkout, JSON-LD and feed figure), never
+ * typed here, and only the GST-inclusive figure is published. The delivery paragraph states the shared
+ * online buying terms (ONLINE_CABIN_BUYING_TERMS), so this page cannot promise other terms than checkout;
+ * "Request a Site Quote" stays for layout changes and options. The copy's gallery and publishing notes and
+ * its internal pricing are instructions, not page copy. src/data/portableCctvMonitoringRoomCabin.test.ts
+ * guards it.
  */
 const ID = "68";
 const SKU = "POC-CMR-2010";
@@ -81,11 +84,12 @@ const LAYOUT: readonly { lead: string; text: string }[] = [
 const WHERE_IT_FITS =
   "Use it to centralise camera monitoring at construction sites, factories, warehouses, logistics parks, townships or event venues. The console, monitor wall and cable entry can be coordinated with your integrator’s equipment plan.";
 
-/** "Delivery and site quotation": the paragraph before the quote button, and the one after it. */
+/** "Delivery and site quotation": what the price covers, then (after the online buying terms) the paragraph
+ *  before the quote button, for layout changes and options. */
 const DELIVERY =
-  "The base price covers the cabin, fitted console, monitor mounts, rack bay, UPS shelf, cable ducts and internal wiring **ex-works from our Bangalore yard**. Your integrator supplies the monitors, recorders, switches, rack, UPS and AC. The rack, UPS and AC can also be quoted as options. Transport, crane placement and plinth work are quoted for your location.";
+  "The price covers the cabin, fitted console, monitor mounts, rack bay, UPS shelf, cable ducts and internal wiring. Your integrator supplies the monitors, recorders, switches, rack, UPS and AC. The rack, UPS and AC can also be quoted as options. Plinth work is not part of the price.";
 const SITE_QUOTE =
-  "Share your delivery PIN code, camera count, screen sizes, rack dimensions and proposed cable-entry side. We’ll provide a layout showing the console, monitor wall, equipment corner and duct position. The indicative fabrication period is **3–4 weeks**, subject to the agreed fit-out and production schedule.";
+  "For a different layout or options, share your delivery PIN code, camera count, screen sizes, rack dimensions and proposed cable-entry side. We’ll provide a layout showing the console, monitor wall, equipment corner and duct position.";
 
 /** The owner's FAQs, in order. The third is matched to the pictures (owner, 2026-12-19). */
 const FAQS: readonly { q: string; a: string }[] = [
@@ -135,17 +139,17 @@ function Emphasis({ text }: { text: string }) {
 }
 
 export const PortableCctvMonitoringRoomCabinContent = () => {
-  const price = quoteOnlyPackagePrice(SKU, isPurchasable(ID));
+  const price = fixedPriceText(ID);
   return (
     <div className="space-y-16">
       <section id="size-and-base-price" aria-labelledby="size-and-base-price-heading">
         <h2 id="size-and-base-price-heading" className={HEADING}>
-          Size and base price
+          Size and price
         </h2>
         {/* The copy's one-row table, turned on its side so it never runs wider than a 320 px phone. */}
         <div className="bg-card rounded-xl shadow-card border border-border px-4 sm:px-6">
           <table className="w-full text-left text-sm sm:text-base">
-            <caption className="sr-only">The Portable CCTV Monitoring Room Cabin’s size, standard layout and base price</caption>
+            <caption className="sr-only">The Portable CCTV Monitoring Room Cabin’s size, standard layout and price</caption>
             <tbody>
               {SIZE_ROWS.map((row) => (
                 <tr key={row.label} className="border-b border-border">
@@ -155,12 +159,12 @@ export const PortableCctvMonitoringRoomCabinContent = () => {
               ))}
               <tr>
                 <th scope="row" className="w-2/5 py-3 pr-3 align-top font-normal text-muted-foreground">
-                  Base price incl. {GST_PERCENT_LABEL} GST
+                  Price incl. {GST_PERCENT_LABEL} GST
                 </th>
                 <td className="py-3 pl-3 align-top" data-listed-price-line={SKU}>
                   {price ? (
                     <strong className="font-display text-xl sm:text-2xl font-bold text-foreground" data-listed-price={SKU}>
-                      {packagePriceInclGst(price)}
+                      {price}
                     </strong>
                   ) : (
                     <span className={STRONG}>Price on quotation</span>
@@ -200,6 +204,8 @@ export const PortableCctvMonitoringRoomCabinContent = () => {
           <p>
             <Emphasis text={DELIVERY} />
           </p>
+          <p data-buying-terms={SKU}>{ONLINE_CABIN_BUYING_TERMS}</p>
+          {isSingleUnitOfferSku(SKU) && <p data-one-per-order={SKU}>{ONE_PER_ORDER_TERMS}</p>}
           <p>
             <Emphasis text={SITE_QUOTE} />
           </p>

@@ -49,9 +49,9 @@ const SKU = "POC-WOC-1008";
 const SLUG = "weighbridge-operator-cabin";
 const NAME = "Weighbridge Operator Cabin, 10 × 8 ft";
 
-/** The order the owner chose: front corner, interior, front, back, roof from above. */
+/** The order the owner chose: front corner (the cleaned -v2 copy since 2026-12-23), interior, front, back, roof from above. */
 const GALLERY = [
-  "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp",
+  "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp",
   "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-interior.webp",
   "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-front.webp",
   "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-rear.webp",
@@ -350,7 +350,16 @@ describe("Weighbridge Operator Cabin: images", () => {
     expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).toBe(GALLERY[0]);
   });
 
-  it("serves the owner's pictures byte for byte, plus only the IPTC AI source type Google Merchant Center requires", () => {
+  it("no longer shows the unedited front corner, which stays on disk with the AI source type", () => {
+    const unedited = "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp";
+    expect(product.images).not.toContain(unedited);
+    expect(getBestProductImage(ID, product.categorySlug, product.images[0], SKU)).not.toBe(unedited);
+    const served = describeServedWebp(readFileSync(join(process.cwd(), "public", unedited)));
+    expect(served.droppedSha256).toBe("a9f7461b5e2715a807f5eaaa2a420b0e3e193b54681461e3e0b3d788913d27ee");
+    expect(served.xmp.includes(AI_DIGITAL_SOURCE_TYPE)).toBe(true);
+  });
+
+  it("serves the owner's pictures (the front corner as the cleaned copy), plus only the IPTC AI source type Google Merchant Center requires", () => {
     // SHA-256 of the owner's dropped files. The served copies keep that VP8 picture data byte for byte and add
     // only the IPTC AI source type (src/test/webpAiSource.ts); the originals' provenance is kept privately.
     const DROPPED_SHA256: Record<string, string> = {
@@ -358,7 +367,7 @@ describe("Weighbridge Operator Cabin: images", () => {
       "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-interior.webp": "aeecb9e5fa4fd1cb6fc92ef73ae63e3a154f45349cb61674b1e1758f40b7d52a",
       "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-rear.webp": "957426388cc7568829c4b068efd6bb60e20a70554767cb655b998f1338026270",
       "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-roof.webp": "32a52743369add1e362c2aee74481f0d85142f3d5306ed12bb4836e5a9f8fdd9",
-      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter.webp": "a9f7461b5e2715a807f5eaaa2a420b0e3e193b54681461e3e0b3d788913d27ee",
+      "/images/products/weighbridge-operator-cabin/weighbridge-operator-cabin-three-quarter-v2.webp": "9b1ee09b93b2c8e70ede7b67af1ce87a8aa2ede1a54a1697d23f3e3e44040263",
     };
     expect(Object.keys(DROPPED_SHA256).sort()).toEqual([...GALLERY].sort());
     for (const src of GALLERY) {
