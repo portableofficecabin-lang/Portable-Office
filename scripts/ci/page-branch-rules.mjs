@@ -15,7 +15,9 @@
  *      a workflow change on main makes every open branch need one update by hand.)
  *   2. the branch may change only product-content files (CONTENT_FILES, CONTENT_PATTERNS, new src/data
  *      modules), never a path that looks like cart, checkout, payment, GST, shipping, Merchant feed,
- *      database, authentication, admin or security code (PROTECTED_PATTERNS), never delete a file; in
+ *      database, authentication, admin or security code (PROTECTED_PATTERNS; product names such as "Security
+ *      Cabin" or "Shipping Container" in a page's own file names are not code: PRODUCT_NAME_COMPOUNDS), never
+ *      delete a file; in
  *      productCommerce.ts only the PRODUCT_COMMERCE records, in ProductDetailServer.tsx only a page's
  *      import, comment and render lines;
  *   3. conflicts may be resolved only in RESOLVABLE_FILES;
@@ -123,9 +125,30 @@ export function skipReason(pr, { onlyPr = 0 } = {}) {
   return null;
 }
 
+/**
+ * Product names that contain a protected word. "Security Cabin" and "Shipping Container" are products in the
+ * catalogue (SecurityCabinContent.tsx, ShippingContainerPeenyaContent.tsx, securityCabinListing.test.ts, a module
+ * such as p088-guard-security-cabin.ts), not security or shipping code. In a product-content location only (a
+ * page's content component, a page test, a src/data page module, a catalogue module), exactly these two
+ * compounds are set aside before the protected words are matched: "security" directly followed by "cabin(s)",
+ * "shipping" directly followed by "container(s)". Each word alone, in any other compound (securityHeaders,
+ * SecurityCabinet, ShippingDeliveryModal, shippingZones) and in every other location stays protected, and every
+ * other protected word in the same name still stops the update (owner, 31 Dec 2026, item 5).
+ */
+export const PRODUCT_NAME_COMPOUNDS = Object.freeze([
+  /(?:security|Security|SECURITY)(?=[-_]?(?:cabin|Cabin|CABIN)(?:s|S)?(?![a-z]))/g,
+  /(?:shipping|Shipping|SHIPPING)(?=[-_]?(?:container|Container|CONTAINER)(?:s|S)?(?![a-z]))/g,
+]);
+
+/** A path where a product page's own name appears: content components, page tests, page data modules. */
+function isProductContentLocation(path) {
+  return CONTENT_PATTERNS.some((re) => re.test(path)) || NEW_DATA_MODULE.test(path);
+}
+
 /** What a path is protected as, or null. */
 export function protectedAs(path) {
-  return PROTECTED_PATTERNS.find((p) => p.re.test(path))?.what ?? null;
+  const named = isProductContentLocation(path) ? PRODUCT_NAME_COMPOUNDS.reduce((p, re) => p.replace(re, ""), path) : path;
+  return PROTECTED_PATTERNS.find((p) => p.re.test(named))?.what ?? null;
 }
 
 /**

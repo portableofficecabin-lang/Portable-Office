@@ -93,6 +93,64 @@ test("cart, checkout, payment, GST, shipping, feed, database, auth, admin and se
   }
 });
 
+test("product names with a protected word pass in page files only; the words stay protected everywhere else", () => {
+  // Real page files on main: the product is called "Security Cabin" or "Shipping Container".
+  const pages = [
+    { status: "M", path: "src/components/products/SecurityCabinContent.tsx" },
+    { status: "M", path: "src/components/products/ShippingContainerPeenyaContent.tsx" },
+    { status: "M", path: "src/components/products/UsedShippingContainerForSaleContent.tsx" },
+    { status: "M", path: "src/components/products/CargoShippingContainerContent.tsx" },
+    { status: "M", path: "src/data/securityCabinListing.test.ts" },
+    { status: "A", path: "src/data/guardSecurityCabinSizes.ts" },
+    { status: "A", path: "src/data/shippingContainersGrades.test.ts" },
+    { status: "A", path: "public/images/products/guard-security-cabin-2/front.webp" }, // checkBranchFiles never asks protectedAs about images
+  ];
+  assert.deepEqual(R.checkBranchFiles(pages), []);
+  for (const { path } of pages) if (!R.IMAGE_PATTERNS.some((re) => re.test(path))) assert.equal(R.protectedAs(path), null, path);
+  for (const p of [
+    // The real shipping, delivery and feed code keeps its protection.
+    "src/data/shippingZones.ts",
+    "src/data/shippingPostalRanges.ts",
+    "src/components/products/ShippingDeliveryModal.tsx",
+    "src/components/products/ProductDeliveryInstallation.tsx",
+    "src/data/merchantFeedPolicy.ts",
+    // Only the two compounds are set aside: not the words alone, nor other compounds.
+    "src/components/products/SecurityHeadersContent.tsx",
+    "src/components/products/SecurityCabinetContent.tsx",
+    "src/components/products/ShippingContainerizedRatesContent.tsx",
+    "src/data/securityPolicy.ts",
+    // Any other protected word in the same name still stops the update.
+    "src/components/products/SecurityCabinCheckoutContent.tsx",
+    "src/components/products/ShippingContainerCartContent.tsx",
+    "src/data/securityCabinAdmin.ts",
+    "src/data/shippingContainerOrderTotals.ts",
+    // Outside page files the compounds stay protected, and so does every code path.
+    "src/lib/securityCabin.ts",
+    "src/lib/securityHeaders.ts",
+    "src/views/ShippingContainer.tsx",
+    "app/api/shipping-container/route.ts",
+    "app/api/payment/verify/route.ts",
+    "src/lib/pricing/orderTotals.ts",
+    "supabase/functions/security-cabin-enquiry/index.ts",
+    ".github/workflows/security-cabin.yml",
+    "scripts/deploy/security-cabin.sh",
+  ]) {
+    assert.ok(R.protectedAs(p), `${p} must stay protected`);
+    assert.notDeepEqual(R.checkBranchFiles([{ status: "A", path: p }]), [], `${p} must stop the update`);
+  }
+  // Every compound is set aside whatever the case, and only before a word boundary.
+  for (const name of ["security-cabin", "SECURITY_CABINS", "shipping-containers", "ShippingContainer"]) {
+    assert.equal(R.protectedAs(`src/data/${name.replace(/[-_]/g, "")}.test.ts`), null, name);
+  }
+  assert.ok(Object.isFrozen(R.PRODUCT_NAME_COMPOUNDS) && R.PRODUCT_NAME_COMPOUNDS.length === 2);
+  // With the catalogue module route (PR #568), a module named after a security cabin is product content too.
+  const modulePath = "src/catalogue/products/p088-guard-security-cabin.ts";
+  if (R.CONTENT_PATTERNS.some((re) => re.test(modulePath))) {
+    assert.deepEqual(R.checkBranchFiles([{ status: "A", path: modulePath }]), []);
+    assert.ok(R.protectedAs("src/catalogue/products/p088-security-cabin-checkout.ts"), "another protected word still stops a module");
+  }
+});
+
 test("no allowlisted content file is itself a protected path", () => {
   for (const f of R.CONTENT_FILES) assert.equal(R.protectedAs(f), null, f);
   for (const f of R.RESOLVABLE_FILES) assert.ok(R.CONTENT_FILES.includes(f), f);
