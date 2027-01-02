@@ -468,6 +468,13 @@ export function ShippingContainerChennaiContent() {
         </p>
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <BuyNowCTA productId="32" />
+          <Link
+            href="/contact"
+            aria-label="Request a Quote for the Used 20 ft Shipping Container, Wind and Water Tight"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-8 py-3 font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Request a Quote
+          </Link>
           <a href="tel:+919731897976" className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-8 py-3 font-semibold text-foreground transition-colors hover:bg-muted">
             <Phone className="h-4 w-4" />
             Call Us Now

@@ -38,9 +38,12 @@ const HOUSES: Record<string, { sku: string; price: string; unit: string }> = {
 /** Used 20 ft Shipping Container, As-Is Grade: the figure of its price box, and the line under it. */
 const CONTAINER = { id: "29", sku: "POC-SC-KRMG", price: "₹1,65,200", note: "Incl. GST" } as const;
 
+/** Enquiry-only since 2027-01-02, prices kept visible: usedContainersRentalEnquiryOnly.test.ts checks their figures. */
+const KEPT_PRICES: Record<string, string> = { "30": "POC-SC-KRSH", "31": "POC-SC-SIPCOT", "32": "POC-SC-CHN", "33": "POC-SC-NRSP", "18": "POC-SC-RENT" };
+
 describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the used As-Is container", () => {
-  it("covers exactly the four homes and the container the owner chose", () => {
-    expect(skusWithEnquiryCardPrice().sort()).toEqual([...Object.values(HOUSES).map((h) => h.sku), CONTAINER.sku].sort());
+  it("covers exactly the four homes, the As-Is container, and the four containers and rental of 2027-01-02", () => {
+    expect(skusWithEnquiryCardPrice().sort()).toEqual([...Object.values(HOUSES).map((h) => h.sku), CONTAINER.sku, ...Object.values(KEPT_PRICES)].sort());
     for (const id of Object.keys(HOUSES)) {
       expect({ id, category: products.find((p) => p.id === id)?.categorySlug }).toEqual({ id, category: "prefab-homes" });
     }
@@ -73,7 +76,7 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the u
       const pagePrice = quoteOnlyPackagePrice(sku, isPurchasable(id));
       expect(pagePrice).toBeDefined();
       expect({ id, card: enquiryCardPrice(id), page: packagePriceInclGst(pagePrice!) }).toEqual({ id, card: price + unit, page: price });
-      expect({ id, note: enquiryCardPriceNote(id), table: categoryTableEnquiryPrice(id) }).toEqual({ id, note: ENQUIRY_CARD_PRICE_NOTE, table: price + unit });
+      expect({ id, note: enquiryCardPriceNote(id), table: categoryTableEnquiryPrice(id) }).toEqual({ id, note: ENQUIRY_CARD_PRICE_NOTE, table: { text: price + unit, note: "ex-works, on enquiry" } });
     }
     expect(ENQUIRY_CARD_PRICE_NOTE).toBe("Incl. GST · ex-works");
   });
@@ -101,7 +104,7 @@ describe("Enquiry-only card prices: the four enquiry-only Prefab Homes and the u
 
   it("changes no other card: every other product keeps its online price or 'Contact us for pricing'", () => {
     for (const p of products) {
-      if (HOUSES[p.id] || p.id === CONTAINER.id) continue;
+      if (HOUSES[p.id] || p.id === CONTAINER.id || KEPT_PRICES[p.id]) continue;
       expect({ id: p.id, card: enquiryCardPrice(p.id) }).toEqual({ id: p.id, card: undefined });
       expect({ id: p.id, note: enquiryCardPriceNote(p.id) }).toEqual({ id: p.id, note: ENQUIRY_CARD_PRICE_NOTE });
     }
@@ -145,20 +148,21 @@ describe("Category comparison table: the enquiry-only rows show the same price a
     }
   });
 
-  it("changes no other category's table", () => {
+  it("changes no other category's table, apart from the five rows that kept their price", () => {
     for (const slug of CATEGORY_LANDING_SLUGS.filter((s) => s !== "prefab-homes")) {
       for (const m of categoryModels(slug, products)) {
-        expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: undefined });
+        expect({ slug, id: m.id, enquiry: m.enquiryPriceLabel }).toEqual({ slug, id: m.id, enquiry: KEPT_PRICES[m.id] ? enquiryCardPrice(m.id) : undefined });
       }
     }
   });
 
   it("marks the figure 'ex-works, on enquiry' and says so above the table, word for word as before elsewhere", () => {
     const view = read("src/components/products/CategoryLandingContent.tsx");
-    expect(view).toContain('<span className="block text-xs font-normal text-muted-foreground">ex-works, on enquiry</span>');
+    expect(view).toContain('<span className="block text-xs font-normal text-muted-foreground">{m.enquiryPriceNote}</span>');
     expect(view).toContain(
       'A price marked "ex-works, on enquiry" is the base price shown on that product\'s page; its freight, placement and site work are quoted in writing for your site.',
     );
+    expect(view).toContain('A price marked "on enquiry" is the price shown on that product\'s page; its availability, transport and placement are confirmed in writing for your site.');
     // Categories with no such row keep the original sentence.
     expect(view).toContain(
       "`Each price below includes ${landing.gst} GST and is the same figure shown on the product page, in the cart and at checkout. Transport and optional installation are added at checkout from your delivery PIN code.`",

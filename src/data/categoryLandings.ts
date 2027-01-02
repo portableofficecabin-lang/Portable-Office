@@ -74,6 +74,8 @@ export interface CategoryModel {
    * container's card shows its price (owner 2026-12-22), but its row here is unchanged.
    */
   enquiryPriceLabel?: string;
+  /** The line under that price: "ex-works, on enquiry", or "on enquiry" (enquiryCardPrices.ts). */
+  enquiryPriceNote?: string;
   /** Numeric GST-inclusive figure, for sorting only. */
   priceInr?: number;
   rental: boolean;
@@ -1277,6 +1279,7 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
       const offer = getCommerce(offerId);
       const purchasable = isPurchasable(offerId) && !!offer;
       const price = purchasable ? sellPrice(offer.basePrice) : undefined;
+      const enquiry = price === undefined ? categoryTableEnquiryPrice(p.id) : undefined;
       return {
         id: p.id,
         name: c?.h1Title || p.name,
@@ -1287,7 +1290,8 @@ export function categoryModels(slug: string, products: Product[]): CategoryModel
         bestFor: c?.bestFor || "—",
         priceInr: price,
         priceLabel: price !== undefined ? `${formatINR(price)}${priceUnitSuffix(offerId)}` : undefined,
-        enquiryPriceLabel: price === undefined ? categoryTableEnquiryPrice(p.id) : undefined,
+        enquiryPriceLabel: enquiry?.text,
+        enquiryPriceNote: enquiry?.note,
         rental: isRentalPrice(offerId),
       };
     });

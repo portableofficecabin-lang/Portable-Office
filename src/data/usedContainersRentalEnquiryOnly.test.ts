@@ -5,6 +5,8 @@ import { GET as merchantFeedGET } from "../../app/api/merchant-feed/route";
 import { getProductDetailPath, products } from "./products";
 import { feedEligible, getCommerce, isPurchasable, isRentalPrice } from "./productCommerce";
 import { packagePriceInclGst, quoteOnlyPackagePrice } from "./quoteOnlyPackagePrices";
+import { enquiryCardPrice, enquiryCardPriceNote } from "./enquiryCardPrices";
+import { categoryModels } from "./categoryLandings";
 import { quoteOnlyDeliveryNote } from "./quoteOnlyDeliveryNotes";
 import { computeTotals } from "@/lib/pricing/orderTotals";
 import { generateProductStructuredData } from "@/lib/seo/structured-data";
@@ -45,6 +47,13 @@ for (const { id, sku, price, file } of LISTINGS) describe(`${sku} is enquiry-onl
     expect(quoteOnlyDeliveryNote(sku, false)).toMatch(/confirmed in your (written quotation|rental agreement)/);
   });
 
+  it("keeps its price on the listing card and in the category comparison table", () => {
+    const shown = id === "18" ? `${price} / month` : price;
+    expect({ card: enquiryCardPrice(id), note: enquiryCardPriceNote(id) }).toEqual({ card: shown, note: "Incl. GST" });
+    const row = categoryModels("cargo-storage-shipping-containers", products).find((m) => m.id === id)!;
+    expect([row.priceLabel, row.enquiryPriceLabel, row.enquiryPriceNote]).toEqual([undefined, shown, "on enquiry"]);
+  });
+
   it("has no Offer in its structured data and no feed item", async () => {
     expect(JSON.stringify(generateProductStructuredData({ id, name: product.name, description: product.description, sku, slug: getProductDetailPath(product).replace(/^\/products\//, "") }))).not.toMatch(/"Offer"|"price"/);
     expect(await merchantFeedGET().text()).not.toContain(`<g:id>${sku}</g:id>`);
@@ -57,6 +66,7 @@ for (const { id, sku, price, file } of LISTINGS) describe(`${sku} is enquiry-onl
     expect(listing.match(ONLINE_SALE)).toBeNull();
     expect(page).toContain("https://wa.me/919731897976");
     expect(page).toContain("tel:+919731897976");
+    expect(page).toMatch(/href="\/contact"\s+aria-label="Request a Quote for the /);
   });
 });
 

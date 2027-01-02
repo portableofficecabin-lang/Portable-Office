@@ -28,14 +28,18 @@ import { packagePriceInclGst, quoteOnlyPackagePrice } from "@/data/quoteOnlyPack
  * unloading are confirmed in the written quotation. The brief covers the card only, so its row in the
  * category comparison table (categoryLandings.ts) still says "Price on request".
  *
+ * Owner, 2027-01-02: the four used and refurbished 20 ft containers (ids 30 to 33) and the monthly rental
+ * (id 18) became enquiry-only and keep their prices visible, so their cards and their rows in the category
+ * comparison table still show the figure they showed while sold online.
+ *
  * Keyed by SKU, the stable commerce identity. Adding a SKU here needs the owner's approval.
  */
 interface EnquiryCardPriceEntry {
-  /** What follows the figure: "" for a whole unit, " per unit" for a price per room. */
+  /** What follows the figure: "" for a whole unit, " per unit" for a price per room, " / month" for rent. */
   readonly unit: string;
   /** The line under the figure on the card. */
   readonly note: string;
-  /** Also shown in its category's comparison table, marked "ex-works, on enquiry" there. */
+  /** Also shown in its category's comparison table, marked "ex-works, on enquiry" or "on enquiry" there. */
   readonly inCategoryTable: boolean;
 }
 
@@ -53,6 +57,12 @@ const ENQUIRY_CARD_PRICE_SKUS: ReadonlyMap<string, EnquiryCardPriceEntry> = new 
   ["POC-PFSR-2012", { unit: " per unit", note: ENQUIRY_CARD_PRICE_NOTE, inCategoryTable: true }],
   // Used 20 ft Shipping Container, As-Is Grade (id 29): the card only
   ["POC-SC-KRMG", { unit: "", note: "Incl. GST", inCategoryTable: false }],
+  // Four used and refurbished 20 ft containers (ids 30, 31, 32, 33) and the monthly rental (id 18)
+  ["POC-SC-KRSH", { unit: "", note: "Incl. GST", inCategoryTable: true }],
+  ["POC-SC-SIPCOT", { unit: "", note: "Incl. GST", inCategoryTable: true }],
+  ["POC-SC-CHN", { unit: "", note: "Incl. GST", inCategoryTable: true }],
+  ["POC-SC-NRSP", { unit: "", note: "Incl. GST", inCategoryTable: true }],
+  ["POC-SC-RENT", { unit: " / month", note: "Incl. GST", inCategoryTable: true }],
 ]);
 
 /** The figure and entry of a listing on the list above, while it is not purchasable. */
@@ -82,11 +92,13 @@ export function enquiryCardPriceNote(productId: string): string {
 
 /**
  * The same figure for the listing's row in its category comparison table (categoryLandings.ts), only
- * where the owner asked for it there; undefined otherwise, and the row says "Price on request".
+ * where the owner asked for it there, and the line under it; undefined otherwise, and the row says
+ * "Price on request".
  */
-export function categoryTableEnquiryPrice(productId: string): string | undefined {
+export function categoryTableEnquiryPrice(productId: string): { text: string; note: string } | undefined {
   const listed = listedEnquiryPrice(productId);
-  return listed?.entry.inCategoryTable ? listed.figure : undefined;
+  if (!listed?.entry.inCategoryTable) return undefined;
+  return { text: listed.figure, note: listed.entry.note === ENQUIRY_CARD_PRICE_NOTE ? "ex-works, on enquiry" : "on enquiry" };
 }
 
 /** The SKUs whose card shows the price (for tests). */

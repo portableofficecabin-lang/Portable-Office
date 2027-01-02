@@ -697,7 +697,7 @@ export const PRODUCT_COMMERCE: ProductCommerce[] = [
     note: "Project-scale build, priced by the labour-colony calculator.",
   },
 
-  // ═════════ RENTAL — bookable online since Aug 2026 (owner decision); never a Shopping offer ═════════
+  // ═════════ RENTAL — enquiry-only since Jan 2027 (owner decision); never a Shopping offer ═════════
   {
     // Enquiry-only (owner, 2026-12-24, option B): arranged by written rental agreement.
     id: "18", sku: "POC-SC-RENT", basePrice: 14000, priceConfirmed: false, kind: "product", inStock: true,
@@ -1745,7 +1745,7 @@ export function getCommerce(productId: string): ProductCommerce | undefined {
 
 /**
  * Can a customer put this in the cart and pay for it right now?
- * Gates Add to Cart / Buy Now. TRUE for a rental booking too — the rental IS payable online.
+ * Gates Add to Cart / Buy Now. Would be TRUE for a rental sold online too; the one rental is enquiry-only.
  *
  * NOT the right predicate for anything that presents a price as the cost of OWNING the unit.
  * Use isOutrightSale() for that (price tables, category price bands, ItemList/Offer schema,
