@@ -79,6 +79,7 @@ const GROUP_BY_ID: Readonly<Record<string, RangeGroupId>> = {
   "49": "worker-accommodation", // Portable Worker Sleeping Cabin (enquiry only)
   "52": "worker-accommodation", // Portable Canteen Cabin for Workers (enquiry only)
   "66": "shops", // Portable Salon Cabin (enquiry only; owner, 2026-12-19)
+  "77": "shops", // Container Coffee Shop, 20 × 10 ft (enquiry only; owner's copy, 2026-12-24)
 };
 
 /**
@@ -116,6 +117,10 @@ export const MODEL_CARD_ALTS: Readonly<Record<string, readonly [string, string]>
   // alt text for the new range card, without modifying existing range cards." The sign, food packaging,
   // utensils and fascia colour in the view are not part of the standard package, so the alt leaves them out.
   "79": ["portable-cloud-kitchen-front-corner.webp", "Portable Cloud Kitchen – 20 × 10 ft: a light-grey corrugated steel cabin with a staff entrance door, a lift-up rider dispatch hatch with a stainless steel shelf, a sliding window and a roof exhaust duct"],
+  // Container Coffee Shop, 20 × 10 ft (POC-CCS-2010). Owner, 2026-12-24: "Use descriptive, product-specific
+  // alt text for the new range card only." The model's name, then the gallery's own description of the same
+  // picture (productImageCaptions.ts).
+  "77": ["container-coffee-shop-front-corner.webp", "Container Coffee Shop – 20 × 10 ft: an olive-green corrugated exterior, wood-finish front cladding and a takeaway serving hatch under a lift-up canopy"],
 };
 
 /**
