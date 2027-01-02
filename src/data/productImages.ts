@@ -222,6 +222,11 @@ export const productImages: Record<string, string | StaticImageData> = {
   "71": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
   "POC-MRS-1010": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
   "portable-mobile-repair-shop-cabin": "/images/products/portable-mobile-repair-shop-cabin/portable-mobile-repair-shop-cabin-front-corner-v2.webp",
+  // Portable Flower Shop — the perspective (front three-quarter) view (2026-12-24). Must stay identical to
+  // products.ts images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "84": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+  "POC-PFS-1010": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
+  "portable-flower-shop": "/images/products/portable-flower-shop/portable-flower-shop-10x10.webp",
   // Portable Computer Lab — the front three-quarter view with the end wall (owner, 2026-12-19: "All 4:
   // order 2, 4, 1, 3"). Must stay identical to products.ts images[0] so the card, the product page and the
   // OG image all show the same primary view. Never fed.
@@ -282,6 +287,22 @@ export const productImages: Record<string, string | StaticImageData> = {
   "76": "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front-corner.webp",
   "POC-PGO-4010": "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front-corner.webp",
   "portable-glass-office-cabin": "/images/products/portable-glass-office-cabin/portable-glass-office-cabin-front-corner.webp",
+  // Portable Restaurant Cabin — the front three-quarter view (owner, 2026-12-24: "2, 1, 3, 4"). Must stay
+  // identical to products.ts images[0] so the card, the product page and the OG image all show the same
+  // primary view. Never fed.
+  "78": "/images/products/portable-restaurant-cabin/portable-restaurant-cabin-front-corner.webp",
+  "POC-PRC-4012": "/images/products/portable-restaurant-cabin/portable-restaurant-cabin-front-corner.webp",
+  "portable-restaurant-cabin": "/images/products/portable-restaurant-cabin/portable-restaurant-cabin-front-corner.webp",
+  // Portable Cloud Kitchen — the front three-quarter view (2026-12-24). Must stay identical to products.ts
+  // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "79": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
+  "POC-PCK-2010": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
+  "portable-cloud-kitchen": "/images/products/portable-cloud-kitchen/portable-cloud-kitchen-front-corner.webp",
+  // Container Coffee Shop — the front three-quarter view (2026-12-24). Must stay identical to products.ts
+  // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
+  "77": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
+  "POC-CCS-2010": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
+  "container-coffee-shop": "/images/products/container-coffee-shop/container-coffee-shop-front-corner.webp",
   // Portable Franchise Outlet — the front three-quarter view (2026-12-24). Must stay identical to products.ts
   // images[0] so the card, the product page and the OG image all show the same primary view. Never fed.
   "83": "/images/products/portable-franchise-outlet/portable-franchise-outlet-front-corner.webp",

@@ -1,5 +1,6 @@
 /**
- * One cabin per online order, on its own (owner, 2026-12-23: "Option R").
+ * One cabin per online order, on its own (owner, 2026-12-23: "Option R"; extended to the Electrical Control
+ * Room Cabin, owner 2026-12-24).
  *
  * The 20 × 10 ft cabins below are sold online one at a time: a cart holding one of them may hold
  * exactly that one unit and nothing else. Freight is charged once per order (one truck), so two of
@@ -19,6 +20,7 @@
 export const SINGLE_UNIT_OFFER_SKUS: ReadonlySet<string> = new Set([
   "POC-CMR-2010", // Portable CCTV Monitoring Room Cabin, 20 × 10 ft
   "POC-RRC-2010", // Resort Reception Cabin, 20 × 10 ft, with Check-in Counter
+  "POC-ECR-2010", // Electrical Control Room Cabin, 20 × 10 ft (owner, 2026-12-24)
 ]);
 
 export function isSingleUnitOfferSku(sku: string): boolean {

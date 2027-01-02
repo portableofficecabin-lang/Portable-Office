@@ -1,3 +1,5 @@
 # Shell scripts here run on the Linux VPS and in CI; keep LF endings in every checkout
 # (a CRLF bash script fails with "$'\r': command not found" when copied to the server).
 *.sh text eol=lf
+*.service text eol=lf
+*.timer text eol=lf
