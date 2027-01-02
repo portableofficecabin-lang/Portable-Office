@@ -1,0 +1,30 @@
+{
+  "main": "e126c3329221b1c99e482c0afb3571d5a67d16f0",
+  "feedSha256": "fd549cccb4aac1ad925c037aaf99afb0c781ee146b49d9e98141f5f3fbf58b6e",
+  "feedItems": 30,
+  "pages": {
+    "77": {
+      "category": "portable-cabins",
+      "table": null,
+      "range": "Request a quote",
+      "card": "Contact us for pricing",
+      "index": "Contact for price",
+      "sha": "0f291a747c44865279ee6bef73ec9d851dc00ebf",
+      "path": "/products/container-coffee-shop",
+      "sku": "POC-CCS-2010",
+      "title": "Container Coffee Shop – 20 × 10 ft | Takeaway Hatch & Seating",
+      "h1": "Container Coffee Shop – 20 × 10 ft",
+      "price": "₹4,22,440",
+      "rupees": [
+        "₹4,22,440"
+      ],
+      "images": [
+        "container-coffee-shop-back.webp",
+        "container-coffee-shop-front-corner.webp",
+        "container-coffee-shop-front.webp"
+      ],
+      "note": "The espresso machine, grinder, bar stools, planters and signage lettering shown are not part of the standard package.",
+      "quote": "Request a Quote"
+    }
+  }
+}
