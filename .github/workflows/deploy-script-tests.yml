@@ -34,8 +34,11 @@ jobs:
           bash -n deploy/test/integration.sh
           bash -n deploy/pull/portable-office-pull-deploy.sh
           bash -n deploy/test/pull-deploy.sh
+          bash -n deploy/test/image-cache-wait.sh
       - name: shellcheck
-        run: shellcheck --version && shellcheck -S warning deploy/deploy-portable-office.sh deploy/test/integration.sh deploy/pull/portable-office-pull-deploy.sh deploy/test/pull-deploy.sh
+        run: shellcheck --version && shellcheck -S warning deploy/deploy-portable-office.sh deploy/test/integration.sh deploy/pull/portable-office-pull-deploy.sh deploy/test/pull-deploy.sh deploy/test/image-cache-wait.sh
+      - name: image-cache wait tests
+        run: bash deploy/test/image-cache-wait.sh
       - name: pull-deploy tests
         run: bash deploy/test/pull-deploy.sh
       - name: verify-release unit + local-server tests

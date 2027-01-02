@@ -38,6 +38,8 @@
 #      answer 200 and none may be the not-found page; the critical pages and redirects
 #      (scripts/deploy/critical-routes.json), their JS/CSS and images, and the LIVE build's
 #      chunks must all be served. Nothing has touched production yet.
+#      (between the two, one real image is requested and waited for, IMAGE_CACHE_TIMEOUT at
+#      most: see wait_for_image_cache)
 #   5. point the nginx upstream at the idle slot's port, `nginx -t`, graceful reload, then
 #      verify THROUGH nginx (TLS, real server_name) that the new BUILD_ID serves / and every
 #      city page — on any failure nginx is switched straight back to the old port
@@ -79,6 +81,7 @@ SLOT_B_NAME=portable-office-b; SLOT_B_PORT=3010
 
 HEALTH_PATHS=(/ /cities-we-serve /products /sitemap.xml /robots.txt)
 START_TIMEOUT=${START_TIMEOUT:-120}   # seconds to wait for the new process to answer
+IMAGE_CACHE_TIMEOUT=${IMAGE_CACHE_TIMEOUT:-180}   # seconds to wait for the new process to read its stored images
 DRAIN_SECONDS=${DRAIN_SECONDS:-15}    # grace for in-flight requests after the switch
 MIN_FREE_DISK_GB=${MIN_FREE_DISK_GB:-8}
 MIN_AVAIL_MEM_MB=${MIN_AVAIL_MEM_MB:-1500}
@@ -329,6 +332,37 @@ health_check() { # port release
   log "health: OK on port $port — BUILD_ID $build_id, ${#HEALTH_PATHS[@]} paths returned 200"
 }
 
+# Before its first next/image answer, a new Next process reads EVERY file in .next/cache/images, one after
+# another, and every image request waits for that (next 15.5: initCacheEntries in image-optimizer.js). The cache
+# is seeded from the live release, so on 2027-01-02 23,072 stored images held the route gate's first four image
+# requests past their 30 s limit and a good release was refused. So one real image of the release is requested
+# first, with its own limit. The gate below then runs unchanged, on every image, with its own limits.
+# Only a valid image URL starts the read (a bad one answers 400 at once), so it is taken from the release's pages.
+wait_for_image_cache() { # port release
+  local port=$1 rel=$2 path paths html url="" stored answer t0
+  local re='src="(/_next/image\?url=%2F[^"]+)"'
+  # /, /products, then the critical pages the gate asks for (one path per line, no spaces in them)
+  paths=$(node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).routes||[];console.log(r.map(x=>x.path||x).join("\n"))' \
+    "$rel/scripts/deploy/critical-routes.json" 2>/dev/null || true)
+  for path in / /products $paths; do
+    html=$(curl -sS -m 20 -H "Host: $HOST_NAME" "http://127.0.0.1:$port$path" || true)
+    if [[ "$html" =~ $re ]]; then url=${BASH_REMATCH[1]//&amp;/"&"}; break; fi
+  done
+  if [ -z "$url" ]; then
+    log "images: no next/image on /, /products or the critical pages — nothing to wait for"
+    return 0
+  fi
+  stored=$( (ls -1 "$rel/.next/cache/images" 2>/dev/null || true) | wc -l)
+  log "images: waiting for the first image while Next reads $stored stored images (timeout ${IMAGE_CACHE_TIMEOUT}s)"
+  t0=$SECONDS
+  answer=$(curl -s -o /dev/null -m "$IMAGE_CACHE_TIMEOUT" -H "Host: $HOST_NAME" \
+    -w '%{http_code} %{content_type}' "http://127.0.0.1:$port$url" || true)
+  case "$answer" in
+    "200 image/"*) log "images: ready after $((SECONDS - t0))s ($stored stored images)" ;;
+    *) die "images: $url answered '${answer:-nothing}' after $((SECONDS - t0))s (limit ${IMAGE_CACHE_TIMEOUT}s, $stored stored images) — NOT switching traffic" ;;
+  esac
+}
+
 # The full route gate (scripts/deploy/verify-release.mjs from the release itself). Releases built
 # from commits older than the verifier only get the health check above.
 verify_routes() { # port release [compare_port]
@@ -507,6 +541,7 @@ cmd_deploy() {
   NEW_SLOT_NAME=$new_name
   start_slot "$new_name" "$new_port" "$REL"
   health_check "$new_port" "$REL"
+  wait_for_image_cache "$new_port" "$REL"
   verify_routes "$new_port" "$REL" "$old_port"
   build_id=$(cat "$REL/.next/BUILD_ID")
   switch_upstream "$new_port" "$old_port" "$build_id" "$REL"
@@ -539,6 +574,7 @@ cmd_rollback() {
   REL=$target; NEW_SLOT_NAME=$new_name
   start_slot "$new_name" "$new_port" "$target"
   health_check "$new_port" "$target"
+  wait_for_image_cache "$new_port" "$target"
   verify_routes "$new_port" "$target"
   build_id=$(cat "$target/.next/BUILD_ID")
   switch_upstream "$new_port" "$old_port" "$build_id" "$target"
