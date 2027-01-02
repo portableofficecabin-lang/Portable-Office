@@ -1,0 +1,176 @@
+{
+  "main": "0f291a747c44865279ee6bef73ec9d851dc00ebf",
+  "feedSha256": "fd549cccb4aac1ad925c037aaf99afb0c781ee146b49d9e98141f5f3fbf58b6e",
+  "feedItems": 30,
+  "pages": {
+    "55": {
+      "category": "portable-cabins",
+      "table": null,
+      "range": "Request a quote",
+      "card": "Contact us for pricing",
+      "index": "Contact for price",
+      "sha": "aa1de7d5a22bd29272f20b9db695ba028e1bac75",
+      "path": "/products/site-induction-training-cabin",
+      "sku": "POC-SITC-3012",
+      "title": "Portable Training Room Cabin, 30 × 12 ft, Site Induction",
+      "h1": "Portable Training Room Cabin",
+      "price": "₹5,77,020",
+      "rupees": [
+        "₹5,77,020"
+      ],
+      "images": [
+        "site-induction-training-cabin-entrance.webp",
+        "site-induction-training-cabin-interior.webp",
+        "site-induction-training-cabin-roof.webp",
+        "site-induction-training-cabin-three-quarter.webp"
+      ],
+      "note": null,
+      "quote": "Request a Site Quote"
+    },
+    "80": {
+      "category": "portable-cabins",
+      "table": null,
+      "range": "Request a quote",
+      "card": "Contact us for pricing",
+      "index": "Contact for price",
+      "sha": "5c1ae7d8ed56e4e1cdd2f8f313bdf13c817d594e",
+      "path": "/products/portable-atm-cabin",
+      "sku": "POC-ATM-0808",
+      "title": "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
+      "h1": "Portable ATM Cabin, 8 × 8 ft, Glass Front with AC Provision",
+      "price": "₹1,19,180",
+      "rupees": [
+        "₹1,19,180"
+      ],
+      "images": [
+        "portable-atm-cabin-back.webp",
+        "portable-atm-cabin-front-corner.webp",
+        "portable-atm-cabin-front.webp"
+      ],
+      "note": "The ATM machine and the signage lettering shown are not part of the standard package.",
+      "quote": "Request a Quote"
+    },
+    "82": {
+      "category": "portable-cabins",
+      "table": null,
+      "range": "Request a quote",
+      "card": "Contact us for pricing",
+      "index": "Contact for price",
+      "sha": "dfd0f669dbc598f94b4d12d173c43a209d7d8e25",
+      "path": "/products/portable-mini-supermarket",
+      "sku": "POC-PMS-4012",
+      "title": "Portable Mini Supermarket, 40 × 12 ft, Fitted Shelving",
+      "h1": "Portable Mini Supermarket, 40 × 12 ft, Fitted Shelving",
+      "price": "₹7,77,620",
+      "rupees": [
+        "₹7,77,620"
+      ],
+      "images": [
+        "portable-mini-supermarket-back.webp",
+        "portable-mini-supermarket-front-corner.webp",
+        "portable-mini-supermarket-front.webp",
+        "portable-mini-supermarket-interior.webp"
+      ],
+      "note": "The groceries, billing computer and printer, split AC, wall fan and signage lettering shown are not part of the standard package. The stock room with its service door and windows, the second billing counter and the rolling shutter are not in view.",
+      "quote": "Request a Site Quote"
+    },
+    "83": {
+      "category": "portable-cabins",
+      "table": null,
+      "range": "Request a quote",
+      "card": "Contact us for pricing",
+      "index": "Contact for price",
+      "sha": "7cd5fb45e1325c0a7196f6072c0966aa2325d85b",
+      "path": "/products/portable-franchise-outlet",
+      "sku": "POC-PFO-2010",
+      "title": "Portable Franchise Outlet, 20 × 10 ft, Brand Fit-Out Ready",
+      "h1": "Portable Franchise Outlet, 20 × 10 ft, Brand Fit-Out Ready",
+      "price": "₹4,11,820",
+      "rupees": [
+        "₹4,11,820"
+      ],
+      "images": [
+        "portable-franchise-outlet-back.webp",
+        "portable-franchise-outlet-front-corner.webp",
+        "portable-franchise-outlet-front.webp"
+      ],
+      "note": "These images are product concepts shown for illustration and do not show an actual manufactured cabin. They show the non-food configuration; the rolling security shutter, menu-board rail, delivery collection hatch and back-of-house preparation area are not visible. The wood-finish front cladding shown is included in the standard package. The display shelving and stock, computer screen, planters and fascia lettering shown are not part of the standard package.",
+      "quote": "Request a Quote"
+    },
+    "85": {
+      "category": "portable-cabins",
+      "table": null,
+      "range": "Request a quote",
+      "card": "Contact us for pricing",
+      "index": "Contact for price",
+      "sha": "9beb42e975986ee290e67beef845a70889c94e75",
+      "path": "/products/container-juice-bar",
+      "sku": "POC-CJB-1010",
+      "title": "Container Juice Bar – 10 × 10 ft | Serving Hatch & Juicer Bench",
+      "h1": "Container Juice Bar – 10 × 10 ft",
+      "price": "₹2,32,460",
+      "rupees": [
+        "₹2,32,460"
+      ],
+      "images": [
+        "container-juice-bar-10x10.webp",
+        "container-juice-bar-back-view.webp",
+        "container-juice-bar-front-view.webp"
+      ],
+      "note": "The refrigeration bay is supplied empty. Refrigeration equipment and civil foundation work, such as the concrete support blocks shown, are not part of the standard package.",
+      "quote": "Request a Quote"
+    },
+    "86": {
+      "category": "portable-cabins",
+      "table": null,
+      "range": "Request a quote",
+      "card": "₹4,27,160 Incl. GST · ex-works",
+      "index": "Contact for price",
+      "sha": "a0ec0efbfae4faf2cd8bb6d395a360a7cc32d693",
+      "path": "/products/portable-ice-cream-parlour",
+      "sku": "POC-ICP-2010",
+      "title": "Portable Ice Cream Parlour – 20 × 10 ft | Freezer Bay & Seating",
+      "h1": "Portable Ice Cream Parlour – 20 × 10 ft",
+      "price": "₹4,27,160",
+      "rupees": [
+        "₹4,27,160",
+        "₹3,62,000",
+        "₹65,160"
+      ],
+      "images": [
+        "portable-ice-cream-parlour-20x10.webp",
+        "portable-ice-cream-parlour-back-view.webp",
+        "portable-ice-cream-parlour-front-view.webp",
+        "portable-ice-cream-parlour-top-view.webp"
+      ],
+      "note": "The display freezer, billing terminal, counter machine and signage lettering shown are not part of the standard package.",
+      "quote": null
+    },
+    "87": {
+      "category": "prefab-homes",
+      "table": "Price on request",
+      "range": null,
+      "card": "Contact us for pricing",
+      "index": "Contact for price",
+      "sha": "56d15407246ad0c375c09b27584e80d903dbe2fa",
+      "path": "/products/container-hotel-suite",
+      "sku": "POC-CHS-4012",
+      "title": "Container Hotel Suite – 40 × 12 ft | Ensuite, Lounge and Deck",
+      "h1": "Container Hotel Suite – 40 × 12 ft",
+      "price": "₹9,38,100",
+      "rupees": [
+        "₹9,38,100",
+        "₹7,95,000",
+        "₹1,43,100"
+      ],
+      "images": [
+        "container-hotel-suite-40x12.webp",
+        "container-hotel-suite-back-view.webp",
+        "container-hotel-suite-front-view.webp",
+        "container-hotel-suite-interior.webp"
+      ],
+      "note": "The mattress, bedding, curtains, rugs, lamps, artwork, coffee table, plants and other decorative accessories, and the outdoor chairs and table shown are not part of the standard package.",
+      "quote": "Request a Quote"
+    }
+  }
+}

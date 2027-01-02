@@ -1,0 +1,156 @@
+name: page-release-checks
+
+# Test branch only: it runs when this branch is pushed, never for main or a pull request.
+# It builds main and each page commit listed in verify/pages.json on throwaway runners, then checks that the new page
+# works in a browser, that guest checkout still works, and that the 30 Merchant products are unchanged.
+# It can only read this repository. It uses no secrets, deploys nothing and never contacts the live site. As in the PR
+# checks, the build reads the public product records with the public key in the repository.
+on:
+  push:
+    branches: [verify/page-release-checks]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: page-release-checks
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  list:
+    name: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      targets: ${{ steps.list.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: verify
+      - id: list
+        run: node verify/targets.mjs | tee -a "$GITHUB_OUTPUT"
+
+  site:
+    name: site ${{ matrix.target.id }}
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.list.outputs.targets) }}
+    steps:
+      - name: The checks
+        uses: actions/checkout@v4
+        with:
+          path: tools
+          persist-credentials: false
+          sparse-checkout: verify
+      - name: The commit to check
+        uses: actions/checkout@v4
+        with:
+          path: site
+          ref: ${{ matrix.target.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install dependencies
+        working-directory: site
+        run: npm ci
+      - name: Production build
+        working-directory: site
+        run: npm run build
+      - name: Start the production server
+        id: server
+        working-directory: site
+        run: |
+          nohup npx next start -H 127.0.0.1 -p 3000 > ../server.log 2>&1 &
+          curl -sS -o /dev/null --retry 60 --retry-delay 1 --retry-connrefused --retry-all-errors http://127.0.0.1:3000/
+      - name: Read the 30 Merchant products and the policy pages
+        run: node tools/verify/fed-pages-capture.mjs http://127.0.0.1:3000 out/capture
+      - name: Calculate the checkout result of every product
+        working-directory: site
+        run: node --import tsx --import ./scripts/asset-stub-register.mjs ../tools/verify/checkout-snapshot-30.ts ../out/capture/feed.xml ../out/checkout.json
+      - name: Guest checkout in a browser, 320 and 1440 px (never clicks Pay)
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
+        run: |
+          mkdir -p out/logs; code=0
+          for w in 320 1440; do
+            node tools/verify/guest-flow.mjs http://127.0.0.1:3000 $w /products/executive-portable-cabin-20ft "₹3,36,300" "Executive Portable Cabin 20ft" "560058,600032,400001" > out/logs/guest-$w.txt 2>&1 &
+            pids="$pids $!"
+          done
+          for p in $pids; do wait "$p" || code=1; done
+          cat out/logs/guest-*.txt; exit $code
+      - name: The new page in a browser, six widths
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.server.outcome == 'success' && matrix.target.id != 'main' }}
+        env:
+          ID: ${{ matrix.target.id }}
+        run: |
+          mkdir -p out/logs; code=0
+          for w in 320,360,390 430,768,1440; do
+            node tools/verify/page-check.mjs http://127.0.0.1:3000 tools/verify/pages.json "$ID" out/screenshots $w > "out/logs/page-$w.txt" 2>&1 &
+            pids="$pids $!"
+          done
+          for p in $pids; do wait "$p" || code=1; done
+          cat out/logs/page-*.txt; exit $code
+      - name: The page check notices a wrong price
+        timeout-minutes: 4
+        if: ${{ !cancelled() && steps.server.outcome == 'success' && matrix.target.id != 'main' }}
+        env:
+          ID: ${{ matrix.target.id }}
+        run: |
+          node -e 'const fs=require("fs"),p=JSON.parse(fs.readFileSync("tools/verify/pages.json"));p.pages[process.env.ID].price="₹1";p.pages[process.env.ID].rupees=["₹1"];fs.writeFileSync("wrong.json",JSON.stringify(p))'
+          if node tools/verify/page-check.mjs http://127.0.0.1:3000 wrong.json "$ID" wrong-shots 390 > wrong.txt 2>&1; then echo "the wrong price was NOT noticed"; exit 1; fi
+          grep '^FAIL' wrong.txt; [ "$(grep -c '^FAIL' wrong.txt)" = 1 ] && grep -q '^FAIL  price' wrong.txt
+      - name: Read every place that lists products with their price
+        timeout-minutes: 6
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
+        run: node tools/verify/cards.mjs http://127.0.0.1:3000 out/cards.json
+      - name: Server log
+        if: ${{ failure() }}
+        run: tail -n 100 server.log || true
+      - name: Keep the results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ matrix.target.id }}
+          path: out
+          retention-days: 14
+
+  compare:
+    name: compare with main
+    needs: [list, site]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          path: runs
+      - name: Merchant products, policies, checkout results and product cards
+        run: node verify/compare-all.mjs runs
+      - name: Keep the comparison
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: comparison
+          path: |
+            runs/summary.md
+            runs/site-*/compare-*.txt
+          retention-days: 14
