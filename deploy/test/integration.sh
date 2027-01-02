@@ -18,6 +18,10 @@
 #   S4c a page answering 200 with the not-found page (soft 404)      → gate blocks the switch
 #   S4d a page answering 200 with its body but the not-found HEAD    → gate blocks the switch
 #       (noindex, default title, no canonical: the 2026-11-25 cached-404 "hybrid")
+#   S4e the first image takes longer than IMAGE_CACHE_TIMEOUT        → never switched
+#   S4f Next reads its stored images for 34 s, longer than the gate's 30 s per request (the
+#      2027-01-02 refusal)                                           → waited for, then live;
+#      a rollback to that release waits as well (S5b)
 #   S5 a good commit (chunks of the 2 previous builds still served, redirect 301), then
 #      `rollback`                                                    → previous release live
 #   S6 two deploys at once                                           → the second is refused
@@ -338,11 +342,22 @@ grep -q "NOT switching traffic" "$WORK/last.log" || fail "S4d: no 'NOT switching
 pass "S4d: a 200 page with the not-found head (noindex) counted as a failure; production untouched"
 bot_untouched "S4d"
 
+# ── S4e: the stored images are not read within the limit ───────────────────────────────
+step "S4e the first image takes longer than the limit → never switched"
+echo "images:30" > "$WORK/src/fault.txt"
+V4E=$(commit "v4e: images never ready in time")
+poll_start; IMAGE_CACHE_TIMEOUT=3 deploy fail; poll_stop "S4e"
+[ "$(live_build)" = "$BEFORE" ] && [ "$(upstream_port)" = "$PORT_BEFORE" ] && [ "$(pm2_names)" = "$NAMES_BEFORE" ] || fail "S4e: production changed although the images were not ready"
+[ "$(cat "$(ls -1d "$APP_ROOT"/releases/*.failed | tail -n 1)/REVISION")" = "$V4E" ] || fail "S4e: the refused release was not set aside as .failed"
+grep -qE "ERROR: images: .*limit 3s.* NOT switching traffic" "$WORK/last.log" || fail "S4e: the limit was not reported"
+pass "S4e: images not ready within the limit; production untouched"
+bot_untouched "S4e"
+
 # ── S5: good commit, then rollback ─────────────────────────────────────────────────────
 step "S5 good commit, then rollback to the previous release"
 rm -f "$WORK/src/fault.txt"; set_cities city-a city-b city-new city-fixed
 V5=$(commit "v5: good")
-poll_start; deploy ok; poll_stop "S5 deploy"
+poll_start; deploy ok; poll_stop "S5 deploy"; cp "$WORK/last.log" "$WORK/s5.log"
 S5_REL=$(readlink -f "$APP_ROOT/current"); [ "$(cat "$S5_REL/REVISION")" = "$V5" ] || fail "S5: v5 not live"
 [ "$(live_code /cities-we-serve/city-fixed)" = 200 ] || fail "S5: city-fixed not 200"
 # Static continuity beyond one deploy: the S2 build (just replaced) AND the S1 build (two deploys
@@ -358,6 +373,34 @@ poll_start; deploy ok rollback; poll_stop "S5 rollback"
 grep -q "Rollback successful" "$WORK/last.log" || fail "S5: rollback message missing"
 pass "S5: v5 deployed, then rolled back to the previous release with zero downtime"
 bot_untouched "S5"
+
+# ── S4f + S5b: a long read of the stored images, in a deploy and in a rollback ─────────
+# 34 s is longer than the route gate's 30 s per request, so without the wait this good release is refused.
+step "S4f the stored images take 34 s to read → waited for, then the unchanged gate passes"
+echo "images:34" > "$WORK/src/fault.txt"
+V4F=$(commit "v4f: many stored images")
+poll_start; deploy ok; poll_stop "S4f"
+S4F_REL=$(readlink -f "$APP_ROOT/current"); [ "$(cat "$S4F_REL/REVISION")" = "$V4F" ] || fail "S4f: v4f not live"
+grep -q "images: no next/image" "$WORK/s5.log" || fail "S5: a release without next/image did not say there was nothing to wait for"
+grep -qE "images: ready after 3[3-9]s" "$WORK/last.log" || fail "S4f: the wait was not reported"
+[ "$(grep -n "images: ready" "$WORK/last.log" | cut -d: -f1)" -lt "$(grep -n "verify: every route" "$WORK/last.log" | cut -d: -f1)" ] || fail "S4f: the gate ran before the images were ready"
+pass "S4f: a 34 s read of the stored images no longer refuses a good release"
+step "S5b rollback to a release with many stored images: refused past the limit, else waited for"
+deploy ok rollback
+[ "$(readlink -f "$APP_ROOT/current")" = "$S2_REL" ] || fail "S5b: setup, the first rollback did not go back"
+B_BUILD=$(live_build); B_PORT=$(upstream_port); B_NAMES=$(pm2_names); B_DIRS=$(ls -1 "$APP_ROOT/releases")
+poll_start; IMAGE_CACHE_TIMEOUT=3 deploy fail rollback; poll_stop "S5b refused"
+[ "$(live_build)" = "$B_BUILD" ] && [ "$(upstream_port)" = "$B_PORT" ] && [ "$(pm2_names)" = "$B_NAMES" ] && [ "$(readlink -f "$APP_ROOT/current")" = "$S2_REL" ] || fail "S5b: production changed although the rollback was refused"
+[ "$(ls -1 "$APP_ROOT/releases")" = "$B_DIRS" ] || fail "S5b: a release was renamed or removed by the refused rollback"
+grep -qE "ERROR: images: .*limit 3s.* NOT switching traffic" "$WORK/last.log" || fail "S5b: the limit was not reported"
+pass "S5b: a rollback past the limit is refused; production and every release untouched"
+poll_start; deploy ok rollback; poll_stop "S5b"
+[ "$(readlink -f "$APP_ROOT/current")" = "$S4F_REL" ] || fail "S5b: the rollback did not re-activate v4f"
+grep -qE "images: ready after 3[3-9]s" "$WORK/last.log" || fail "S5b: the rollback did not wait for the images"
+pass "S5b: the rollback waited for the stored images, then passed the gate"
+deploy ok rollback   # back to the state S6 expects
+rm -f "$WORK/src/fault.txt"; commit "v5c: fault removed" >/dev/null
+bot_untouched "S5b"
 
 # ── S6: concurrent deploys ─────────────────────────────────────────────────────────────
 step "S6 two deploys at the same time"
