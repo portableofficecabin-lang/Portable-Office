@@ -1,5 +1,8 @@
 name: Deploy Portable Office
 
+# The server reads this title to tell a manual rollback from a deploy (deploy/pull/). Empty = GitHub's default.
+run-name: ${{ github.event.inputs.action == 'rollback' && 'Rollback production' || '' }}
+
 on:
   push:
     branches:
@@ -29,9 +32,22 @@ jobs:
     if: github.ref == 'refs/heads/main'
     environment: production
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
+    permissions:
+      contents: read
 
     steps:
+      # The server is not contacted. Once a job of this name is running, i.e. after the production approval,
+      # the server sees that in GitHub's public record of this run and deploys (deploy/pull/).
+      # Keep this step first: it notes the live build before the server can replace it.
+      - name: Note the live build
+        shell: bash
+        run: |
+          set -euo pipefail
+          before=$(curl -fsS --max-time 10 --retry 8 --retry-delay 10 --retry-max-time 120 --retry-all-errors https://portableofficecabin.com/api/build-info | jq -r '.buildId // ""' || true)
+          echo "$before" > "$RUNNER_TEMP/build-before"
+          echo "Live build before: ${before:-unknown}"
+
       # The page list for the post-deploy check comes from the commit that was just deployed,
       # so a city page that is in the code but not on the site is reported, not assumed.
       - name: Check out the deployed commit
@@ -57,42 +73,40 @@ jobs:
           echo "new=$new" >> "$GITHUB_OUTPUT"
           echo "Routes introduced by this deploy: ${new:-none}"
 
-      - name: Configure SSH
-        shell: bash
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          # ssh-keyscan occasionally gets no answer from a runner (seen 2026-10-12, run
-          # 38240690706); retry instead of failing the whole deploy before it starts.
-          for i in 1 2 3 4 5; do
-            if ssh-keyscan -T 15 -H 187.126.117.26 >> ~/.ssh/known_hosts 2>/dev/null && [ -s ~/.ssh/known_hosts ]; then break; fi
-            [ "$i" -lt 5 ] || { echo "::error::ssh-keyscan failed 5 times"; exit 1; }
-            echo "ssh-keyscan attempt $i failed; retrying"; sleep 10
-          done
-          chmod 600 ~/.ssh/known_hosts
-
-      # A push to main runs exactly the command it always ran (no arguments). Only a manual
-      # "rollback" run appends an argument; the sudoers entry on the VPS names the command
-      # without an argument list, so arguments are already permitted.
-      # The output is kept: the release-based server script ends with DEPLOYED_BUILD_ID=<id>,
-      # which the next step requires the live site to serve.
-      - name: Deploy production
+      # The server has read-only access to GitHub, so the result is read from the live site:
+      # SUCCESS  the site itself shows a new build id and, for a deploy, exactly this commit.
+      # FAILED   the site answers, and after 57 minutes it is still not on this commit's new build.
+      # UNKNOWN  the site does not answer this runner, so nothing can be said. Never a success.
+      # 57 minutes cover the latest start the server allows (15), its limit for one deploy (40) and a margin,
+      # so a slow build is not called failed while it is still running.
+      - name: Wait for the live site to switch
         shell: bash
         env:
           ACTION: ${{ github.event.inputs.action || 'deploy' }}
         run: |
-          args=""
-          case "$ACTION" in
-            deploy) ;;
-            rollback) args=" rollback" ;;
-            *) echo "::error::unknown action '$ACTION'"; exit 1 ;;
-          esac
-          ssh \
-            -i ~/.ssh/id_ed25519 \
-            -o BatchMode=yes \
-            deploy@187.126.117.26 \
-            "sudo -n /usr/local/bin/deploy-portable-office$args" | tee "$RUNNER_TEMP/deploy.log"
+          set -euo pipefail
+          before=$(cat "$RUNNER_TEMP/build-before")
+          result() { echo "### Deployment: $1" >> "$GITHUB_STEP_SUMMARY"; echo "$2" >> "$GITHUB_STEP_SUMMARY"; }
+          end=$((SECONDS + 57 * 60)); misses=0 # unanswered requests in a row
+          while [ "$SECONDS" -lt "$end" ]; do
+            info=$(curl -fsS --max-time 10 https://portableofficecabin.com/api/build-info 2>/dev/null) || info='{}'
+            build=$(jq -r '.buildId // ""' <<<"$info" 2>/dev/null || true)
+            commit=$(jq -r '.commit // ""' <<<"$info" 2>/dev/null || true)
+            if [ -n "$build" ]; then misses=0; else misses=$((misses + 1)); fi
+            if [ -n "$build" ] && [ -n "$before" ] && [ "$build" != "$before" ] && { [ "$ACTION" = rollback ] || [ "$commit" = "$GITHUB_SHA" ]; }; then
+              { echo "DEPLOYED_REVISION=$commit"; echo "DEPLOYED_BUILD_ID=$build"; } > "$RUNNER_TEMP/deploy.log"
+              result SUCCESS "Live: $info"; exit 0
+            fi
+            sleep 15
+          done
+          if [ -z "$before" ] || [ "$misses" -ge 4 ]; then
+            why="The site did not answer this runner at the end."
+          [ -n "$before" ] || why="The live build could not be read when this run started, so a switch cannot be recognised."
+          message="$why (before: ${before:-no answer}; now: $info) The deploy may have worked. Open https://portableofficecabin.com/api/build-info elsewhere before doing anything: if it names $GITHUB_SHA, only the page checks are missing."
+            echo "::error::RESULT UNKNOWN. $message"; result UNKNOWN "$message"; exit 1
+          fi
+          message="The site is not on a new build of $GITHUB_SHA. The server refused, failed or never started. Reason: journalctl -u portable-office-pull-deploy on the server. Live now: $info"
+          echo "::error::FAILED. $message"; result FAILED "$message"; exit 1
 
       # ── Post-deploy verification ─────────────────────────────────────────────────────────
       # With the release-based server script (deploy/deploy-portable-office.sh) the new release
